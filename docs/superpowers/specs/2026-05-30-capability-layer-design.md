@@ -1,0 +1,174 @@
+# Capability Layer — Plan 1b Design Spec
+
+- **Date:** 2026-05-30
+- **Status:** Approved design (brainstorming complete). Ready for implementation planning (writing-plans).
+- **Scope:** **Plan 1b only** — the lightweight, versioned capability layer: cluster the five roles' competencies into a role-agnostic `capability-library.yaml`, anchor each capability to SFIA 9 (O\*NET fallback), author cio's binary `maps_to`, and add a status-aware `capabilities validate` command enforcing Tier A. Out of scope: migrating cto/cpo/ciso/coo into spine form, authoring their `maps_to`, the Tier-B promotion to `stable`, and the personal layer (all Phase 2 / issue #9).
+- **Builds on:**
+  - `docs/superpowers/specs/2026-05-30-data-model-and-prompt-engine-design.md` — the approved Phase-1 design. **This document refines §3.6 (capability schema) and makes §3.8 (the two-tier validation contract) concrete.** §1, §3.8, and §H are locked and not relitigated.
+  - `docs/superpowers/plans/2026-05-30-phase1a-tools-spine-render-oracle.md` — the Plan 1a build that this layers on (the `tools/competency_tools` package, the cio spine, the render oracle).
+  - GitHub issue #5 (scope + acceptance) and #9 (the Phase-2 work this blocks).
+  - `CLAUDE.md` + `cio-framework/_shared/style.md` — integrity rules (binding).
+
+---
+
+## 1. Locked decisions (from the brief §1 / spec §3.8 / §H — not relitigated)
+
+- Lightweight, **versioned** capability layer: ~30–60 role-agnostic capabilities; each role competency tags capabilities via **binary** `maps_to` (weights deferred to v2).
+- Anchor = **SFIA 9 primary**; **O\*NET** only for non-IT/operations capabilities (COO) SFIA covers poorly.
+- **Two-tier validation (§3.8).** Tier A (provable now from clustering provenance) is enforced this plan; Tier B (per-role authored-`maps_to` counts + `provisional → stable` promotion) is gated to Phase 2 / #9.
+- **CAP-\* IDs are immutable from creation** (append-only). A rejected/split/merged capability is **superseded** (`state: superseded` + `superseded_by`) with an entry in the append-only `migrations` log — never renumbered or reused.
+- Library ships **`status: provisional`**. The personal layer is **not** built here and must bind only to a `stable` library.
+
+## 2. Resolved this session (the four genuinely-open 1b decisions)
+
+| Decision | Resolution |
+|---|---|
+| **Clustering corpus** | The **five roles that have competency lists**: cio (from `cio-framework/spine/competencies.yaml`) + cto/cpo/ciso/coo (from `<role>-framework/_shared/competencies.md`) = **70 competencies** (14 each). CAIO is *not* clustered — it exists only as a master prompt (`prompts/caio-framework.md`) and is Phase-2 native authoring (#9). The spec's "six roles" is five-with-lists; the ≥2-role existence check works fine at five. |
+| **Clustering methodology** | **Bottom-up affinity clustering, validated top-down against SFIA 9.** Cluster the 70 competencies into ~30–60 capabilities, then anchor + reconcile against the SFIA 9 taxonomy (catch over-merges and over-splits). Not a wholesale top-down derivation — SFIA is the validation lens, not the scaffold (it is IT-centric and misses ops/leadership). |
+| **Anchoring depth** | A **list of 1–3 verified SFIA 9 skill codes** per capability (primary first); **O\*NET** for ops/leadership gaps; an explicit **`[UNVERIFIED]` / no-clean-anchor tag** when neither fits. Every code verified live; none invented. |
+| **Provenance capture + "no 1:1 rename"** | Read the five lists **in place** (no spine migration). Each capability's `seeded_by[]` stores `{role, competency, name}` so the library is self-auditing. **No-rename** = `seeded_by` spans ≥2 *distinct* roles **AND** the capability `name` is not the verbatim name of any single seed. |
+
+---
+
+## 3. Clustering methodology (the build's core judgement work)
+
+A five-step pipeline over the 70 competencies:
+
+1. **Extract** `(role, C-id, name, one-line definition)` for all 70 competencies from the five sources, parsing each format in place:
+   - cio — `cio-framework/spine/competencies.yaml` (structured: `id`, `name`, `definition`).
+   - cto, cpo, coo — `_shared/competencies.md` markdown tables (columns differ; coo embeds archetype/KPI columns).
+   - ciso — `_shared/competencies.md` markdown bullet list (`**C-NN Name** — definition`).
+   No intermediate normalized file is created; the extraction feeds clustering directly and the result is recorded as `seeded_by` provenance in the library.
+
+2. **Affinity-cluster** the 70 into candidate capabilities. The corpus has three strata:
+   - **Cross-cutting executive** (seeded by 4–5 roles): strategy & roadmapping; stakeholder influence & executive communication; financial/economic management; talent, culture & org design; governance & regulatory fluency; risk & resilience; data/AI enablement; transformation & innovation.
+   - **Domain** (seeded by 2–3 roles): enterprise/solution architecture; cloud, platform & infrastructure; software delivery performance; service management & operational excellence; sourcing, vendor & supply chain; threat & security operations; operating-model & shared-services design.
+   - **Role-unique** competencies (see step 3).
+
+3. **Role-unique competencies do not spawn 1-role capabilities.** A competency with no cross-role twin (e.g. CPO product discovery/UX craft, COO EHS/safety, COO CEO-partnership/second-in-command, CISO detection engineering) **`maps_to` a broader shared capability** rather than minting a single-role capability. Examples: COO EHS → "Operational risk & compliance"; COO CEO-partnership/second-in-command → the cross-cutting "Stakeholder influence & executive communication" capability (no separate 1-role capability); CISO detection engineering → a shared "Threat & security operations" capability (with cio C-12 / cto C-09). The capability layer holds only abstractions ≥2 roles seed; the role-specific detail stays in the role's competency. This is what simultaneously (a) keeps every capability ≥2-role, (b) bounds the count to ~30–45, and (c) honors "no 1:1 rename."
+
+4. **SFIA 9 top-down validation pass** — the reconciliation that makes the result defensible:
+   - **Anchor** each candidate capability to SFIA 9 skill(s), verified live at `sfia-online.org` (and O\*NET where SFIA misses).
+   - **Over-merge check:** sweep the SFIA 9 categories; if the corpus clearly exercises a SFIA skill area that no capability represents, split a capability out.
+   - **Over-split check:** if two candidate capabilities collapse onto the same single SFIA skill with no distinguishing seed set, merge or re-scope them.
+   - Adjust the clusters; re-record `seeded_by`.
+
+5. **Author cio `maps_to`** (binary) in `cio-framework/spine/competencies.yaml`: every cio competency maps to ≥1 active CAP-\*; cio maps to **≥5** distinct capabilities overall; every target resolves to an `active` capability.
+
+**Target count.** The ≥2-role constraint is self-limiting: only themes ≥2 roles share become capabilities. Expected outcome ~30–45, comfortably inside the [30, 60] band. If clustering yields <30, that signals over-merging (re-run step 4's over-merge check); >60 signals role-unique competencies leaking into the library (re-run step 3).
+
+---
+
+## 4. `capability-library.yaml` schema (refines spec §3.6)
+
+```yaml
+status: provisional            # LIBRARY COVERAGE/validation state, NOT ID churn (§3.8).
+                               # `stable` only after the Tier-B gate + a complete migrations map.
+capabilities:
+  - id: CAP-strategy-translation   # immutable from creation; never renumbered/reused (§3.8).
+    state: active                  # active | superseded
+    name: Strategy translation and roadmapping
+    definition: Convert enterprise or functional strategy into a sequenced, owned delivery roadmap and set of bets.
+    anchor:
+      sfia9: ["<verified-sfia9-code>"]   # list of VERIFIED SFIA 9 codes, primary first; [] if none. Never invented — verified live at extraction.
+      onet: null                   # O*NET element id(s) for ops/leadership gaps; null if SFIA suffices.
+      status: anchored             # anchored | unverified
+      note: ""                     # optional rationale (required when status: unverified or onet is used)
+    seeded_by:                     # clustering provenance; the source-of-truth for the >=2-role check (§3.8 Tier A)
+      - { role: cio, competency: C-01, name: Enterprise Technology Strategy and Roadmapping }
+      - { role: cto, competency: C-01, name: Technology Vision, Strategy and Bets }
+      - { role: cpo, competency: C-01, name: Product Vision and Strategy }
+      # ... >=2 distinct roles ...
+  # supersede instead of renumber:
+  # - id: CAP-old-x
+  #     state: superseded
+  #     superseded_by: [CAP-new-a, CAP-new-b]   # split; or a single ID for rename/merge
+  #     seeded_by: [...]                          # retained for resolvability
+migrations: []   # append-only alias log: every superseded id -> replacement(s). Complete => eligible to promote.
+```
+
+**Two refinements over the spec's §3.6 representative schema** (folded back into §3.6 during staleness):
+
+1. **`seeded_by[].name`** — the source competency's name. Makes the library self-auditing and lets the no-rename lint run without re-parsing five heterogeneous markdown files. The source lists are locked contracts in Phase 1, so drift risk is low.
+2. **`anchor.status` (+ `note`)** — promotes the "[UNVERIFIED] / no clean anchor" state from prose to a machine-checkable field, satisfying the gate's "anchored **or** explicitly [UNVERIFIED]" with `status: unverified`.
+
+`id` immutability, `state`, `superseded_by`, and the append-only `migrations` log are exactly as §3.8.
+
+---
+
+## 5. `capabilities validate` — concrete checks (makes §3.8 mechanical)
+
+Status-aware, run from `tools/`. In `provisional` mode it enforces **Tier A** and **lists the deferred Tier-B invariants by name** (never silently passing them); in `--promote` / `stable` mode it adds **Tier B** + the migration-map completeness check.
+
+**Tier A — enforced now (non-zero exit on any violation):**
+
+| ID | Check |
+|---|---|
+| A1 | Every `active` capability is `seeded_by` ≥2 **distinct** roles. |
+| A2 | Total `active` capabilities ∈ **[30, 60]**. |
+| A3 | Every `active` capability is anchored (`sfia9` or `onet` non-empty) **or** `anchor.status: unverified` — unverified capabilities are **counted and listed loudly**, never silently passed. |
+| A4 | **No 1:1 rename:** an `active` capability's `name` does not equal (normalized: case/whitespace/punctuation-folded) the `name` of any single one of its seeds. |
+| A5 | cio `maps_to`: every target resolves to an `active` CAP-\*; cio maps to **≥5** distinct active capabilities; every cio competency maps to ≥1. |
+| A6 | Integrity: CAP-id format (`CAP-[a-z0-9-]+`) + uniqueness; every `superseded` capability has non-empty `superseded_by` **and** a `migrations` entry; no `superseded_by` / `maps_to` reference dangles. |
+
+**Tier B — printed as DEFERRED in provisional mode; enforced under `--promote`:**
+
+| ID | Check |
+|---|---|
+| B1 | Every non-cio migrated role's authored `maps_to` is ≥5. |
+| B2 | Every `active` capability is reachable from ≥2 roles' **authored** `maps_to` (not just clustering provenance). |
+| B3 | `migrations` map complete (every `superseded` id has a replacement entry). |
+| — | On B1–B3 passing: promote library `provisional → stable`. |
+
+**`validate <role>` extension (§3.8 / §6):** additionally check every `maps_to` target resolves to an `active` capability, and **refuse to certify the role publishable/stable while its capability library is `provisional`.**
+
+These three guards from §3.8 remain enforced by tooling, not prose:
+- **Containment** — `audit <role>` already fails if any `CAP-` token leaks into `output/` or `_shared/*.md` (wired in Plan 1a; verified non-regressing here).
+- **External-binding gate** — any surface persisting CAP-\* independently of the corpus (the personal layer) requires `status: stable`; design-only in Phase 1.
+- **Promotion contract** — `provisional → stable` requires Tier B **and** a complete `migrations` map.
+
+---
+
+## 6. Tooling
+
+- **New `tools/competency_tools/capabilities.py`:** dataclasses (`Capability`, `Anchor`, `Seed`, `CapabilityLibrary`) + `load_library(path)` + `validate_capabilities(library, role_maps)` returning a structured result (Tier-A failures, Tier-B deferred-or-failures). One responsibility: typed access + status-aware validation of the library.
+- **`cli.py`:** add a `capabilities validate [--promote]` subcommand (provisional: Tier A + list deferred Tier B; `--promote`: Tier A + Tier B + migrations completeness). Extend `validate <role>` per §5.
+- **`Makefile`:** add `make capabilities` (≙ `capabilities validate cio`) alongside `render` / `audit` / `check`.
+- **`tools/README.md`:** document `capabilities validate`.
+- **TDD throughout:** fixture libraries that each trip exactly one Tier-A check (1-role capability → A1; 29 or 61 capabilities → A2; unanchored+untagged → A3; verbatim rename → A4; cio<5 / dangling target → A5; bad id / dangling supersede → A6), plus a cio integration test that `capabilities validate cio` passes Tier A and prints the Tier-B deferral.
+
+---
+
+## 7. No-regression gate (must hold before 1b is done — STOP and checkpoint)
+
+- `capability-library.yaml`: ~30–60 active capabilities, `status: provisional`, every capability `seeded_by` ≥2 roles, every capability anchored or explicitly `unverified`, no 1:1 rename.
+- cio `maps_to` authored (≥5 distinct), every target an `active` CAP-\*.
+- `capabilities validate cio` passes **Tier A** and explicitly **lists the deferred Tier-B** invariants (neither blocks forever nor silently accepts).
+- **No regression:** `render cio` still byte-matches committed `output/` (maps_to is never rendered — the generated `_shared` competencies view omits it, so no CAP-\* leak path); `audit cio` still PASS incl. CAP-\* containment; full pytest suite + `ruff check` green.
+
+---
+
+## 8. Staleness (same branch, per the repo rule)
+
+Updated before the PR opens, in the `arch/capability-layer` branch:
+
+- **The main spec** (`...-data-model-and-prompt-engine-design.md`) — fold the two §3.6 refinements (`seeded_by[].name`, `anchor.status`) into the schema and note the Tier-A checks are now concretely specified in this 1b doc.
+- **`CLAUDE.md`** — add the `capabilities/` corpus dir, the `capabilities validate` command and `make capabilities`, and the capability-layer description (provisional library; cio `maps_to` authored; CAP-\* containment).
+- **`cio-framework/_scratch/_orchestrator-notes.md`** — note cio `maps_to` authored against the capability library.
+- **`cio-framework/output/_RUN-SUMMARY.md`** — note the capability layer was added (cio board-doc bytes unchanged).
+- **`tools/README.md`** — the new command.
+
+---
+
+## 9. Out of scope (Phase 2 / issue #9)
+
+- Migrating cto/cpo/ciso/coo into spine + prose + `role.yaml`; authoring their `maps_to`; native CAIO authoring (and clustering CAIO as a sixth seeding role).
+- The **Tier-B** gate (per-role authored-count checks + `provisional → stable` promotion).
+- Any personal-layer files, the fit computation, or app views.
+
+## 10. Risks / tensions held
+
+- **Single migrated role (cio).** Resolved by §3.8's two tiers: `seeded_by` makes the ≥2-role existence checks enforceable now from clustering all five lists; only the per-role authored-`maps_to` counts and the canonical freeze wait for Phase 2. Library ships `provisional`.
+- **Role-unique competencies.** Handled by §3 step 3 (map up to a shared capability, don't mint a 1-role capability) — never forced into the library, never dropped from the role.
+- **SFIA coverage of ops/leadership.** Handled by the O\*NET fallback + explicit `unverified` tag; A3 surfaces every gap loudly rather than fabricating an anchor.
+- **`maps_to` leaking CAP-\* into board docs.** Prevented by the Plan-1a containment audit (A-token scan of `output/` + `_shared/*.md`); re-verified in §7.
