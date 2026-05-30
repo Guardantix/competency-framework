@@ -1,0 +1,162 @@
+## 8) 90/180-Day Capability Plan
+
+This plan sequences a sitting Chief Information Security Officer (CISO) from quick wins to systemic change. Treat it as a working backlog, not a checklist: re-baseline against the competency self-assessment (Section 3) and the metric baselines (Section 7) before committing dates.
+
+**Days 0-30: Quick wins and baselining.**
+
+1. Establish a single-page risk-on-a-page view and a current-state read of the most board-relevant metrics: Security Program Maturity Score (M-24), KRIs Within Risk Appetite/Tolerance (M-25), Mean Time to Detect (M-01), and Mean Time to Contain (M-02). Do not wait for perfect data; publish what exists and label gaps. (C-14, C-03)
+2. Confirm crown-jewel assets, top enterprise risk scenarios, and the current Quantified Loss Exposure (M-28) for the top three scenarios using a Factor Analysis of Information Risk (FAIR) style estimate. (C-13, C-02)
+3. Validate that phishing-resistant or multi-factor authentication coverage (M-08) on privileged accounts is at or near 100 percent; close the most exposed gaps first. This is the highest-leverage quick win against credential-driven intrusion, the dominant initial-access vector in recent breach data [S30]. (C-05)
+4. Stand up or confirm an incident-response retainer, contact tree, and breach-notification decision path, including SEC Form 8-K Item 1.05 materiality triggers (see Section 11). (C-11, C-13)
+
+**Days 31-60: Foundational enablers.**
+
+5. Ratify a written risk-appetite and risk-tolerance statement with the Executive Leadership Team (ELT), expressed as KRI thresholds per scenario (calibration guidance below). This converts M-25 from a number into a governance instrument. (C-13, C-03)
+6. Define the operating rhythm and accountability model: a weekly operations review, a monthly risk-and-program review with business owners, and a quarterly Board or risk-committee report. Align the model to the operating-model pattern chosen in Section 9. (C-04, C-14)
+7. Establish baseline KPI dashboards for detection, vulnerability, and third-party domains, drawing definitions from Section 7. Prioritize Control Coverage vs Target Framework (M-07) against the chosen framework so investment debates have a denominator. (C-01, C-14)
+8. Assess talent posture: measure Security Role Vacancy and Time-to-Hire (M-29), identify single points of failure, and draft a succession map for the top three roles. (C-04)
+
+**Days 61-90: Systemic changes begin.**
+
+9. Publish the multi-year strategy and the funded, sequenced roadmap tied to business strategy and risk appetite, with M-07 and M-24 as the headline trajectory measures. (C-01, C-02)
+10. Run the first cross-functional tabletop exercise (ransomware and a third-party outage are high-value scenarios) and capture action items under Exercise Cadence and Action Closure (M-18). (C-11)
+11. Launch or refresh the third-party program: set Critical Third-Party Assessment Coverage (M-12) targets and a finding-closure SLA (M-13), prioritizing concentration and critical-supplier risk. (C-12)
+12. Calibrate the AI governance baseline: inventory deployed models (M-22) and require risk assessments for high-impact use cases (M-23), since AI is the most-cited driver of change for security leaders [S29]. (C-09, C-13)
+
+**Days 91-180: Embed and prove value.**
+
+13. Mature detection engineering toward measurable ATT&CK coverage (M-17) and demonstrate a downward trend in M-01 and M-02 from the 30-day baseline. (C-10, C-11)
+14. Demonstrate value realization: report Security Spend Efficiency (M-27) and at least one quantified risk-reduction outcome against M-28, linking spend to risk reduced rather than activity. (C-02, C-14)
+15. Close the talent loop: convert the succession map into development plans, reduce M-29 toward target, and address the skills gaps that most constrain the roadmap, since a majority of organizations report critical or significant skills needs (IANS and ISC2 context, see Section 9) [S31]. (C-04)
+16. Institutionalize recovery assurance: run a recovery test against Recovery Test Success (M-19) and confirm Recovery Time Objective and Recovery Point Objective (RTO/RPO) targets are achievable, not aspirational. (C-11)
+
+**Stakeholder map.** CEO and Board or risk committee: risk appetite, material decisions, and capital. Chief Financial Officer: budget, unit economics, and loss-exposure framing. Chief Information Officer and engineering leaders: roadmap delivery and shared accountability for M-04, M-06, and M-16. Chief Human Resources Officer: talent, culture, and M-11/M-29. General Counsel and Privacy Officer: regulatory and disclosure obligations (Section 10). Business-unit leaders: risk ownership and KRI accountability. Audit and external regulators: assurance and findings (M-26).
+
+**Board-reporting cadence.** Quarterly to the Board or risk committee using the metrics pack and risk narrative in Section 11; monthly to the ELT; immediate, out-of-cycle escalation for material incidents per the thresholding guidance in Section 11.
+
+**Risk-appetite calibration.** For each top scenario, set a green/amber/red KRI threshold tied to a tolerable loss band (M-28) and an explicit owner. Review thresholds quarterly and after any material incident or strategy change, so appetite stays a living control rather than a one-time statement (M-25). (C-13)
+
+**Talent actions.** Track M-29; build a succession bench for critical roles; reserve recurring development time for yourself and your leaders, a behavior associated with top-performing CISOs [S34]; and decide build-versus-buy for scarce skills using the sourcing mix in Section 9. (C-04)
+
+## 9) Operating Model Patterns and Benchmarks
+
+This section is the authoritative treatment that C-04 cross-references. It covers structural patterns, a Responsible-Accountable-Consulted-Informed (RACI) sketch, spans and layers, budget and team benchmarks, and the sourcing mix.
+
+**Centralized versus federated versus product-aligned.** Three patterns dominate, and most large enterprises run a hybrid.
+
+- *Centralized.* A single security function owns strategy, policy, and most execution. Strengths: consistency, clear accountability, and efficient tooling spend. Weaknesses: a bottleneck on delivery, distance from business context, and a tendency toward controls-first behavior (see Section 12). Best fit: smaller or single-line-of-business organizations, or turnaround situations needing tight control.
+- *Federated.* A central team sets standards, risk appetite, and assurance while embedded security leads execute within business units or regions. Strengths: business proximity, scalability, and faster local decisions. Weaknesses: inconsistency, duplicated tooling, and harder aggregate reporting. Best fit: large, multi-business or multi-geography enterprises. This pattern depends on a strong central metrics spine (C-14) to prevent fragmentation.
+- *Product-aligned.* Security capability is organized around products, platforms, or value streams, with security engineers embedded in product teams and a central platform team providing paved-road guardrails. Strengths: shift-left by design and developer enablement (C-07). Weaknesses: weaker coverage of enterprise-wide concerns (data governance, third-party risk) unless explicitly funded. Best fit: software-led and cloud-native organizations.
+
+The practical CISO move is to centralize what must be consistent (policy, risk appetite, identity, assurance, incident command) and federate or embed what benefits from proximity (application security, cloud platform engineering, business-unit risk ownership).
+
+**RACI sketch (illustrative).**
+
+| Activity | CISO | Business/Product owner | CIO/Engineering | Board/Risk cttee |
+|----------|------|------------------------|-----------------|------------------|
+| Risk appetite and policy | A/R | C | C | A |
+| Control implementation | A | R | R | I |
+| Vulnerability remediation (M-04) | A | C | R | I |
+| Incident command | A/R | C | C | I |
+| Risk acceptance | C | A/R | C | I |
+| Board reporting | R | I | I | A |
+
+A = Accountable, R = Responsible, C = Consulted, I = Informed. Note the deliberate pattern: business owners are accountable for accepting risk and responsible for remediating in their domain, while the CISO is accountable for the control framework and reporting. This separation prevents the CISO from owning risks the business will not fund.
+
+**Spans and layers.** Aim for a flat structure: typically three to four layers from CISO to individual contributor in a large enterprise, with team-lead spans of control commonly in the range of five to eight direct reports. These are practitioner rules of thumb, not benchmarked figures [UNVERIFIED - confirm before use]. The governing principle is verifiable: minimize layers between the CISO and the engineers closest to risk, and avoid spans so wide that coaching and detection-quality review degrade.
+
+**Budget and team benchmarks.** As of 2025, peer benchmark data indicates security spend of roughly 11 percent of the IT budget, specifically 10.9 percent, down about one percentage point from 11.9 percent in 2024, the first such decline after several years in which security claimed a steadily larger share [S36]. Reported security spend as a share of revenue sits in the low single digits and varies materially by sector and size, so confirm any revenue ratio against a sector-matched benchmark before publishing it [UNVERIFIED - confirm before use]. Anchor this to Security Spend Efficiency (M-27) and treat the plateau as a board-relevant signal that the era of automatic budget growth is closing and that efficiency, not headcount, is the new lever. On staffing, avoid quoting a single headcount ratio: the 2025 ISC2 Workforce Study pivoted away from a workforce-gap headcount estimate to a skills-gap focus, with a majority of organizations reporting critical or significant skills needs and AI the most-cited needed skill [S31]. A defensible team-size or analyst-per-asset ratio for a specific organization is [UNVERIFIED - confirm before use] and should be derived from that organization's own workload and risk profile, tracked via M-29.
+
+**Sourcing mix (FTE, managed services, automation).** Treat sourcing as a portfolio decision. Reserve full-time employees (FTEs) for judgment-heavy, context-dependent, and accountable roles: architecture, risk, incident command, detection engineering, and business partnering. Use managed services (managed detection and response, vulnerability operations, identity operations) for 24x7 coverage, surge capacity, and commodity operations where skills are scarce and expensive. Use automation and policy-as-code (M-16) to remove toil and scale coverage: automated guardrails, CSPM remediation, and detection-as-code reduce the marginal cost of consistency. The CISO's job is to push repeatable work down the FTE-to-automation stack so scarce human judgment concentrates on the risks that cannot be automated.
+
+After this section: most load-bearing citations are [S31] (ISC2 Workforce Study 2025, skills-gap focus) and [S36] (IANS 2025 Security Budget Benchmark, with Artico Search).
+
+## 10) Sector and Geography Modifiers
+
+This section is the authoritative regulatory and sector treatment that C-08, C-09, and C-13 cross-reference. It describes what tightens or loosens by sector, then summarizes the regulatory landscape by jurisdiction.
+
+**Financial services.** The tightest regime. Operational resilience, third-party and concentration risk, and rapid incident reporting are intensified. In the European Union (EU), the Digital Operational Resilience Act (DORA) has applied to EU financial entities and critical information and communication technology (ICT) third parties since 17 January 2025, mandating ICT risk management, incident reporting, resilience testing, and oversight of critical ICT providers [S17]. Expect stricter Recovery Test Success (M-19) and third-party coverage (M-12) expectations. Budgets and assurance maturity run above cross-industry norms (Section 9).
+
+**Healthcare and life sciences.** Patient safety and protected health information (PHI) dominate. In the United States (US), the HIPAA Security Rule (45 CFR Part 164 Subpart C) is the current, in-force obligation governing safeguards for electronic PHI [S21]. Note: a December 2024 Notice of Proposed Rulemaking to strengthen the Security Rule exists but is not final and faces a regulatory freeze, so do not plan against its proposed provisions as if they were in force [S21]. Life sciences adds intellectual-property protection and validated-system constraints that slow patching, raising the weight of Data Classification Coverage (M-20) and compensating controls.
+
+**Critical infrastructure and operational technology (OT).** Safety, availability, and cyber-physical consequence dominate, and patch windows are narrow. In the EU, the NIS2 Directive expands cybersecurity and incident-reporting obligations across essential and important entities; its 17 October 2024 transposition deadline was largely missed, and the Commission opened infringement procedures, so the applicable national regime varies by member state and should be confirmed locally [S16]. OT environments tighten segmentation and identity expectations (C-05) while loosening assumptions about rapid patching, shifting weight onto detection (M-17) and recovery (M-19).
+
+**Public sector.** Procurement-driven controls, sovereignty, and prescriptive baselines dominate. Requirements are typically explicit and audited, so Control Coverage vs Target Framework (M-07) and Audit/Regulatory Findings (M-26) carry more weight, and timelines are longer. Government suppliers that handle controlled unclassified information face specific safeguarding baselines such as NIST SP 800-171 Rev. 3 [S6].
+
+**Regulatory modifiers by theme and jurisdiction.**
+
+- *Incident disclosure.* US public companies must file Form 8-K Item 1.05 for a material cybersecurity incident, generally within four business days of the materiality determination, and describe risk management and governance under Regulation S-K Item 106 [S20]. This makes the materiality decision (Section 11) a governance event, not just an operational one.
+- *Privacy.* The EU General Data Protection Regulation (GDPR) has applied since 25 May 2018 and governs personal-data processing, lawful basis, and breach notification; it raises the weight of data security and privacy engineering (C-08) and DLP egress tracking (M-21) [S19].
+- *Artificial intelligence.* The EU AI Act applies in phases: prohibited practices and AI-literacy duties from 2 February 2025, general-purpose AI (GPAI) obligations from 2 August 2025, and most high-risk obligations from 2 August 2026 [S18]. This drives AI inventory (M-22) and AI risk-assessment (M-23) expectations for in-scope systems (C-09).
+- *Payment data.* PCI DSS v4.0.1 is the current standard; future-dated v4.x requirements became effective 31 March 2025, and v4.0 is retired [S22]. Any organization handling cardholder data should confirm it is operating against v4.0.1.
+- *United Kingdom.* The NCSC Cyber Security Toolkit for Boards, organized around the Cyber Governance Code of Practice, frames UK board engagement expectations [S26] and is a useful template even outside the UK (Section 11).
+
+**APAC highlights (brief).** The region is heterogeneous and fast-moving. Several jurisdictions operate comprehensive privacy laws and breach-notification regimes (for example, Singapore, Australia, and Japan), and financial regulators in major hubs impose operational-resilience and outsourcing-risk expectations broadly comparable in intent to DORA. Cross-border data-transfer and data-localization rules vary materially by country, so confirm specific obligations per jurisdiction rather than assuming a single regional standard [UNVERIFIED - confirm before use].
+
+## 11) Board and Regulator Engagement Toolkit
+
+This toolkit equips the CISO to govern up. It aligns with established board guidance: the UK NCSC board toolkit [S26], the NACD and ISA Director's Handbook on Cyber-Risk Oversight [S27], MIT CISR and Cybersecurity at MIT Sloan research on how boards govern cyber and digital risk [S28], and the WEF Global Cybersecurity Outlook 2026 [S29].
+
+**Quarterly board-deck outline (eight to ten slides).**
+
+1. Executive summary: top three risks, what changed this quarter, and the one decision you need.
+2. Risk posture: Security Program Maturity Score (M-24) trend against target tier.
+3. Risk appetite: KRIs Within Risk Appetite/Tolerance (M-25), with any breaches and owners named.
+4. Threat and incident landscape: notable events, M-01 and M-02 trends, and external context [S25].
+5. Top risk scenarios: Quantified Loss Exposure (M-28) and movement since last quarter.
+6. Roadmap and investment: progress, M-07 trajectory, and Security Spend Efficiency (M-27).
+7. Assurance: Audit/Regulatory Findings and Overdue Remediation (M-26).
+8. Regulatory and obligations watch: changes from Section 10 affecting the enterprise.
+9. Ask and decision: the explicit board action, risk acceptance, or funding request.
+
+**Metrics pack.** Lead with outcome and risk metrics, not activity. The core board pack: M-24 (maturity), M-25 (KRIs within appetite), M-26 (findings and overdue remediation), with M-01 (MTTD) and M-02 (MTTC) as the operational-resilience indicators. Support with M-28 (loss exposure) and M-27 (spend efficiency) when the conversation turns to investment. Present every metric with a trend, a target, and a "so what," consistent with outcome-driven metric and protection-level thinking (C-14) [S34].
+
+**Risk-narrative template.** Use a five-part structure for each top risk: (1) the business activity or asset at stake; (2) the threat and likelihood in plain terms, with external evidence [S30]; (3) the potential business impact, quantified where possible (M-28); (4) what is in place and the residual risk against appetite (M-25); (5) the decision, trade-off, or investment requested. This keeps the conversation in business terms (C-03) and avoids dashboard theater (Section 12).
+
+**Incident-thresholding guidance.** Pre-agree the criteria and the decision-makers before an incident, not during one. For US public companies, the trigger for Form 8-K Item 1.05 is a determination that an incident is material, generally requiring filing within four business days of that determination [S20]; the materiality determination should be made by a defined cross-functional group (security, legal, finance, and disclosure committee), without unreasonable delay. Use NIST SP 800-61r3 to structure detection, analysis, and severity classification and to map response to the CSF 2.0 functions, so the operational severity rating feeds a consistent, documented materiality conversation [S4]. Maintain a written escalation matrix mapping severity to notification audiences (ELT, Board, regulators, customers) and timelines per Section 10.
+
+**Scenario and tabletop outline.** Run at least one cross-functional exercise per quarter and track Exercise Cadence and Action Closure (M-18). A reusable structure: (1) scenario injection (for example, ransomware with data exfiltration, or a critical third-party outage); (2) detection and triage; (3) the materiality and disclosure decision (rehearse the M-26 and 8-K path); (4) crisis communications and stakeholder notification; (5) recovery decisions against RTO/RPO (M-19); (6) hot-wash and action assignment. Rotate executive and board participation so decision-makers practice their roles. Boards increasingly expect this kind of rehearsed oversight [S27], and AI-enabled threats are reshaping scenario design [S29].
+
+## 12) Failure Modes and Anti-Patterns
+
+These eight systemic failure modes are detailed here once. Competency-level anti-patterns in Section 3 are narrower and specific to each competency.
+
+1. **Controls-first with no business value.** Deploying controls and frameworks without tying them to business risk or outcomes, producing cost and friction the business resents. *Corrective move:* anchor every control to a risk scenario and an outcome metric (M-07 against M-28), and lead with the business activity at stake (C-02, C-13).
+2. **Dashboard theater.** Reporting volumes of activity (alerts handled, scans run) that look busy but say nothing about risk or whether the enterprise is safer. *Corrective move:* shift to outcome-driven metrics with trends, targets, and a "so what," using the board pack in Section 11 (C-14, C-03).
+3. **Tool sprawl.** Accumulating overlapping tools that raise cost, fragment data, and exceed the team's capacity to operate them well. *Corrective move:* rationalize to a platform and capability map, retire redundant tools, and reinvest the savings, tracking the result through Security Spend Efficiency (M-27) (C-04, C-02).
+4. **Unmanaged technical debt.** Letting unpatched systems, legacy identity, and brittle architecture accumulate until remediation is slow and risky. *Corrective move:* make debt visible as risk, set and enforce remediation SLAs (M-04, M-05, M-06), and fund paydown in the roadmap (C-05, C-01).
+5. **Weak identity program.** Treating identity as an IT chore rather than the primary control plane, leaving privileged access and authentication gaps that attackers exploit. *Corrective move:* drive phishing-resistant authentication coverage (M-08) and privileged-access recertification (M-09) toward target, given that stolen credentials are a leading initial-access vector [S30] (C-05).
+6. **Over-indexing on compliance.** Treating audit pass as security, so the program optimizes for findings closure while real risk goes unaddressed. *Corrective move:* use compliance as a floor, not the goal; pair M-26 with risk-based measures (M-24, M-25) so assurance and actual risk reduction move together (C-13, C-14).
+7. **Under-investing in incident response and exercises.** Having plans on paper that have never been rehearsed, so the first real test happens during a live crisis. *Corrective move:* run quarterly tabletops and recovery tests, closing actions and proving recoverability (M-18, M-19), and pre-agree the disclosure path in Section 11 (C-11).
+8. **Unmanaged AI risk.** Allowing AI and model adoption to outrun inventory and governance, creating shadow AI and ungoverned data flows. *Corrective move:* establish a sanctioned AI inventory (M-22) and require risk assessments for high-impact use cases (M-23), since AI is the most-cited driver of change for security leaders [S29] (C-09, C-13).
+
+## 13) Glossary and Abbreviations
+
+- **ALE (Annualized Loss Expectancy):** the expected monetary loss from a risk over a year, used in quantitative risk analysis; see FAIR.
+- **ATT&CK (MITRE ATT&CK):** a public knowledge base of adversary tactics and techniques used to plan and measure detection coverage.
+- **BCM/DR (Business Continuity Management / Disaster Recovery):** the disciplines that keep critical operations running during disruption and restore systems after one.
+- **CNAPP (Cloud-Native Application Protection Platform):** an integrated platform that secures cloud workloads and applications across build and runtime.
+- **CSF (NIST Cybersecurity Framework):** a voluntary framework organized around six functions (Govern, Identify, Protect, Detect, Respond, Recover) [S1].
+- **CSPM (Cloud Security Posture Management):** tooling that detects and helps remediate misconfigurations in cloud environments.
+- **DAST (Dynamic Application Security Testing):** testing a running application from the outside for vulnerabilities; see SAST and SCA.
+- **DLP (Data Loss Prevention):** controls that detect and prevent unauthorized movement of sensitive data.
+- **DORA (Digital Operational Resilience Act):** EU regulation on operational resilience for financial entities and critical ICT providers [S17].
+- **FAIR (Factor Analysis of Information Risk):** an open standard for quantifying cyber risk as loss-event frequency times loss magnitude [S15].
+- **GPAI (General-Purpose AI):** AI models with broad applicability, subject to specific obligations under the EU AI Act [S18].
+- **IaC (Infrastructure as Code):** managing and provisioning infrastructure through machine-readable definition files, enabling policy-as-code controls.
+- **KPI (Key Performance Indicator):** a measure of whether a program is achieving its objectives.
+- **KRI (Key Risk Indicator):** a forward-looking measure signaling rising risk, tracked against appetite and tolerance.
+- **MTTC (Mean Time to Contain):** average time from detection to containment of an incident (M-02).
+- **MTTD (Mean Time to Detect):** average time from initial compromise to detection (M-01).
+- **NIS2 (Network and Information Security Directive 2):** EU directive expanding cybersecurity and incident-reporting obligations [S16].
+- **ODM (Outcome-Driven Metrics):** metrics that link security operations to business outcomes, often paired with Protection-Level Agreements (PLAs) [S34].
+- **PETs (Privacy-Enhancing Technologies):** techniques (for example, tokenization, differential privacy) that protect data while enabling its use.
+- **PLA (Protection-Level Agreement):** an agreed, business-facing target for the level of protection a control or service provides [S34].
+- **RMF (NIST Risk Management Framework):** a seven-step process for managing security and privacy risk (Prepare, Categorize, Select, Implement, Assess, Authorize, Monitor) [S2].
+- **RPO (Recovery Point Objective):** the maximum tolerable amount of data loss, measured as time, after a disruption.
+- **RTO (Recovery Time Objective):** the maximum tolerable time to restore a system or process after a disruption.
+- **SAST (Static Application Security Testing):** analyzing source code for vulnerabilities without executing it; see DAST and SCA.
+- **SBOM (Software Bill of Materials):** a formal inventory of the components in a software product, used for supply-chain integrity.
+- **SCA (Software Composition Analysis):** identifying and assessing risk in open-source and third-party components.
+- **SSDF (Secure Software Development Framework):** NIST SP 800-218, secure-development practices across four groups [S7].
+- **ZTNA / Zero Trust:** an identity-centric security model that assumes no implicit trust and verifies every access request; ZTNA (Zero Trust Network Access) is the access-control technology pattern [S23].

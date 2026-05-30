@@ -1,0 +1,15 @@
+# Obsidian local/volatile state (machine-specific UI layout, caches)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+
+# Python bytecode cache (from the cio validation scripts)
+__pycache__/
+*.py[cod]
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*~
+.*.swp

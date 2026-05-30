@@ -1,0 +1,33 @@
+# Orchestrator notes (not a deliverable)
+
+## Orchestrator-verified version strings (my own WebSearch, 2026-05-29) — HIGH confidence
+These were verified directly by the orchestrator and override any conflicting sub-agent claim.
+
+- **ISO/IEC 38500:2024** — Edition 3, published Feb 2024 (NOT the old 2015 edition). Adds AI, cloud, cybersecurity governance, sustainability; aligned to ISO 37000. URL: https://www.iso.org/standard/81684.html
+- **SFIA 9** — published October 2024; current; no SFIA 10 exists. Adds AI/ML skills. URL: https://sfia-online.org/en/sfia-9/sfia-9
+- **Gartner 2026 CIO Agenda "A.R.T."** — Agile realignment, Risk readiness, Tenacity. PUBLICLY documented. Public stats: 94% of CIOs expect major plan changes within 24 months; only 48% of digital initiatives meet/exceed business targets; "only 18% embrace dynamic off-cycle reprioritization"; "CIOs who proactively manage geo risk 51% more likely to outperform, only 28% do". URLs: https://www.gartner.com/en/articles/cio-agenda ; https://www.gartner.com/en/documents/7061098 . Good for Crosswalk Table C [Public-documented].
+- **EU AI Act (Reg (EU) 2024/1689)** — in force 1 Aug 2024; prohibited practices 2 Feb 2025; GPAI obligations 2 Aug 2025; high-risk (Annex III) + most obligations 2 Aug 2026; full roll-out incl. high-risk-in-regulated-products 2 Aug 2027. NOTE: a 2025 "Digital Omnibus" delay was discussed; regulator (Agent 3) to confirm whether 2 Aug 2026 shifted. URL: https://artificialintelligenceact.eu/implementation-timeline/ ; European Parliament: https://www.europarl.europa.eu/RegData/etudes/ATAG/2025/772906/EPRS_ATA(2025)772906_EN.pdf
+- **FinOps Framework 2025 "Scopes"** — approved March 2025; Scopes = Public Cloud, SaaS, Data Center (Cloud+ approach extends to private cloud, licensing, AI). FOCUS 1.2. URLs: https://www.finops.org/insights/2025-finops-framework/ ; https://www.finops.org/insights/finops-scope/
+- **TOGAF Standard, 10th Edition** — released 25 April 2022; modular (Fundamental Content + Series Guides); 2024-2025 series guides added (Sustainable Information Systems 2024, Architecture Roles and Skills 2024); current. URL: https://www.opengroup.org/togaf/10thedition
+
+## Sub-agent corrections flagged (to fold into sources.md)
+- TBM Taxonomy is **v5.0.1** (not v4). TBM Council and FinOps Foundation did **NOT** merge (verify framing).
+- DORA (DevOps) metric renamed (failed-deployment recovery time). Latest State of DevOps/DORA report year per Agent 2.
+- EDM Council DCAM: v3 (30 Jun 2025) with possible v3.1 point release ambiguity (flag).
+- Korn Ferry Leadership Architect public structure: 4 factors / 12 clusters / 38 competencies + stallers/derailers (confirmed by Agent 4).
+- EU Accessibility Act: transposition 28 Jun 2022; application 28 Jun 2025 (Agent 3).
+- Benchmarks (Agent 5): a "35%" stat attribution to verify; Gartner IT Key Metrics gated; McKinsey date conflicts.
+
+## Fan-out plan (content agents, Step 2-3) — dispatch AFTER sources.md locked
+- Agent A -> _scratch/section3-domainsAB.md : Section 3 tables C-01..C-08 (Domains A+B). ~2200-3000w.
+- Agent B -> _scratch/section3-domainsCD.md : Section 3 tables C-09..C-14 (Domains C+D). ~1500-2200w.
+- Agent C -> _scratch/sections1-2-4.md : Sec 1 Snapshot, Sec 2 Exec Summary (MUST state locked scope assumptions + 1-line preview of 5-7 failure modes), Sec 4 Crosswalks A-D.
+- Agent D -> _scratch/sections5-6.md : Sec 5 Assessment Rubric, Sec 6 Question Bank (5-7 Qs x 14 comps).
+- Agent E -> _scratch/section7.md : Sec 7 KPI/OKR Library (expand all 30 metrics + >=5 worked examples).
+- Agent F -> _scratch/sections8-13.md : Sec 8 90/180 Plan, Sec 9 Operating Model+Benchmarks, Sec 10 Sector/Geo, Sec 11 Board Toolkit, Sec 12 Failure Modes (full), Sec 13 Glossary.
+- Section 14 References: orchestrator builds from sources.md in Step 4.
+
+## Assembly map (Step 4)
+- Part 1 (output/cio-framework-part1-framework-and-crosswalks.md): Sec 1-4 = sections1-2-4.md + section3-domainsAB.md + section3-domainsCD.md.
+- Part 2 (output/cio-framework-part2-assessment-and-metrics.md): Sec 5-7 = sections5-6.md + section7.md.
+- Part 3 (output/cio-framework-part3-plans-toolkits-references.md): Sec 8-14 = sections8-13.md + Section 14 (built from sources.md) + Limitations & Confidence note.

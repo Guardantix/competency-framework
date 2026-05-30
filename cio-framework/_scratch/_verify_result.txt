@@ -1,0 +1,18 @@
+ASSEMBLE: ok
+1 DASHES: none -> PASS
+2 BARE DORA: none -> PASS
+3 CROSSWALK HEADERS in P1: 1 -> PASS
+   leftover '## 4. Crosswalk': 0 -> PASS
+4 H1 in P1: 1 -> PASS
+4 H1 in P2: 1 -> PASS
+4 H1 in P3: 1 -> PASS
+5 METRICS defined in S7: 31 -> PASS
+6 KPI refs range: PASS | distinct: 31
+7 COMPETENCY headings in P1: 14 -> PASS
+8 CITATIONS: distinct used: 49 | S14 entries: 49
+   dangling(cited,no ref): none -> PASS
+   orphan(ref,never cited): none -> PASS
+9 MANIFEST leak: False | NEW- leak: False
+10 EU AI Act '2 December 2027' in P3: True | 'Digital Omnibus': True
+11 WORDS: P1=9577 P2=8111 P3=5060 total=22748
+12 UNVERIFIED tags: 40

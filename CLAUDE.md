@@ -1,0 +1,71 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+This is an **Obsidian vault** (note the `.obsidian/` directory; it is *not* a git repo) that produces **world-class competency frameworks for executive technology roles**: CTO, CIO, CPO, and CISO. The deliverables are board-ready research documents, not software. The "code" here is an orchestration *methodology* (the master prompts) plus a small set of Python validation scripts.
+
+Each role lives in `<role>-framework/` (`cto-framework/`, `cio-framework/`, `cpo-framework/`, `ciso-framework/`) with the same three-directory shape:
+
+- `_shared/` — the **locked contracts** every sub-agent inherits (see below).
+- `_scratch/` — per-sub-agent section drafts, the orchestrator's notes, and (cio only) the validation scripts.
+- `output/` — the three assembled final files plus `_RUN-SUMMARY.md`.
+
+`prompts/<role>-framework.md` is the master research prompt and the **entry point** for (re)generating that role's framework.
+
+## The two real "commands"
+
+There is no build/lint/test toolchain. Two operations matter:
+
+1. **Regenerate a framework:** run the contents of `prompts/<role>-framework.md` inside Claude Code. It is written for an orchestrator + sub-agent pipeline and is meant to run autonomously end-to-end.
+2. **Assemble + validate (cio only):** the Python scripts in `cio-framework/_scratch/`:
+   - `python3 cio-framework/_scratch/_assemble.py` — builds the three `output/` files from the `_scratch/` section drafts (strips each draft's trailing `=== MANIFEST ===` block, prepends the canonical Part titles, normalizes the Section 4 header).
+   - `python3 cio-framework/_scratch/_audit.py` — full integrity audit: forbidden dashes, bare "DORA", all metrics defined in §7, KPI IDs in range, KPI mislabel/swap detection, citation resolution to §14, competency headings present, word counts.
+   - `python3 cio-framework/_scratch/_kpicheck.py` — tight verifier that each distinctive metric phrase binds to its correct `M-id`.
+   - `python3 cio-framework/_scratch/_finalcheck.py` — runs assemble + audit and writes results to `_scratch/_verify_result.txt` (use when stdout is unreliable).
+
+   **These scripts are cio-tuned, not generic.** They hardcode absolute cio paths, the `M-01..M-31` range, `49` sources, the canonical metric phrases, and the `[n]` citation regex. Running them against another role produces garbage. To validate cto/cpo/ciso, re-path and re-tune (metric IDs, source count, and citation style) first. cto and cpo/ciso were assembled without committed scripts.
+
+## Architecture: the parts are one report
+
+The single most important thing to understand spans multiple files: **the three output parts form one document held together by cross-file referential integrity.** This is *why* the audit scripts exist.
+
+- **Part 1** (`...-part1-framework-and-crosswalks.md`) = Sections 1-4.
+- **Part 2** (`...-part2-assessment-and-metrics.md`) = Sections 5-7.
+- **Part 3** (`...-part3-plans-toolkits-references.md`) = Sections 8-14 + a closing Limitations note.
+
+The invariants that tie them together:
+- KPI IDs cited anywhere (e.g. `M-12`) must resolve to their **single definition in Part 2, Section 7**. KPIs are defined once, in §7, and referenced by ID everywhere else.
+- Competency IDs (`C-01..C-14`) are consistent across all three parts.
+- Numeric citations must resolve to a numbered entry in **Part 3, Section 14 (References)**.
+
+### Locked contracts (`_shared/`)
+
+The orchestrator writes these *first*, sequentially, before spawning any sub-agent — parallel agents diverge (rename competencies, collide KPI IDs, invent citations) unless the shared vocabulary is fixed up front. Every sub-agent reads all of them in full before writing:
+
+- `competencies.md` — 14 competencies (`C-01..C-14`) in 4 domains, with locked IDs/names and each competency's "Primary KPI refs".
+- `kpi-registry.md` — the locked metric registry (contiguous `M-01..M-NN`), one row per metric. **The count differs per role** (cio has 31); the invariant is "locked, contiguous IDs," not a specific number.
+- `sources.md` — the master verified citation list. Sub-agents cite *only* from here. **Citation style differs per role:** cio uses `[n]`, cto uses `[S-NN]`.
+- `style.md` — the binding style + integrity contract (see Integrity rules below).
+- `archetypes.md` — **CTO only.** A four-archetype model (`A-01..A-04`); every CTO competency carries an archetype-weighting note.
+
+### Generation pipeline (contract-first, then parallel fan-out)
+
+1. **Lock contracts.** Orchestrator does the foundational web research (verifying every framework version, regulation status, and benchmark live) and writes `_shared/`.
+2. **Fan out.** Dispatch ~6-7 content sub-agents (general-purpose, opus) in parallel, each producing one `_scratch/` section file from a shared preamble. Sub-agents must **not** edit `sources.md` (concurrent writes corrupt it); a genuinely new source is fetched live, cited inline as `[NEW-n]`, and recorded in the agent's manifest for the orchestrator to number during reconciliation. Each draft ends with a `=== MANIFEST ===` block, and the agent's chat return value is *only* that manifest.
+3. **Reconcile.** Orchestrator builds Section 14 from `sources.md`, assembles the three output files (assembly strips the manifests), and runs the audits.
+
+The per-agent section assignments and assembly map are not reproduced here — the source of truth is each role's `_scratch/_orchestrator-notes.md` and `_scratch/_dispatch-prompts.md`.
+
+## Integrity rules (non-negotiable; mechanically enforced)
+
+These come from `_shared/style.md` and are checked during reconciliation. Honor them in any edit to framework content:
+
+- **No em-dashes** (nor en-dash, horizontal bar, figure dash, or minus sign). Use commas, colons, parentheses, or restructure. A single one fails the audit. Hyphens in numeric ranges (`2022-2026`) are fine.
+- **Never fabricate** a URL, publication date, access date, or statistic. If a fact cannot be verified live, write the claim and tag it `[UNVERIFIED - confirm before use]`. A tagged gap is the rewarded outcome; a fabricated citation is a critical failure.
+- **Cite only from `_shared/sources.md`.** Every citation must resolve to a Section 14 entry.
+- **Locked identifiers.** Never rename or renumber competency IDs (`C-01..`), KPI IDs (`M-01..`), or CTO archetype IDs (`A-01..`).
+- **DORA disambiguation.** Never write bare "DORA". Always "DORA (DevOps, Four Keys)" for the delivery metrics or "EU DORA (Digital Operational Resilience Act)" for the regulation.
+- **Crosswalk Integrity Protocol** (for proprietary instruments: Korn Ferry, Spencer Stuart, Gartner). Map only to publicly documented structure; reproduce no proprietary definitions/lists. Tag every mapping with Confidence (High/Medium/Low) plus `[Public-documented]` or `[Inferred]`. Prefer "no public basis" over an invented cell.
+- **De-duplicate by reference.** KPIs expand only in §7; failure modes get full treatment only in §12; overlapping competencies cross-reference later sections rather than repeating.

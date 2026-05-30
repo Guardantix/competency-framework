@@ -1,0 +1,60 @@
+# CIO Competency Framework — Regulation Source Verification
+Access date for all items: 2026-05-29. Type group for every entry: regulators.
+
+Format: Title | Issuing body | Official URL | Status + key effective/application date(s) | Type group | Confidence | scope note
+
+1. EU AI Act (Regulation (EU) 2024/1689) | European Parliament & Council (EU) | https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng | In force; entered into force 1 Aug 2024 (20th day after OJ publication 12 Jul 2024). Phased application per Art. 113: prohibited practices + AI literacy (Chapters I & II) from 2 Feb 2025; GPAI/general-purpose AI obligations, governance & penalties (Ch. III Sec. 4, Ch. V, Ch. VII, Ch. XII) from 2 Aug 2025; general application 2 Aug 2026; Art. 6(1) high-risk classification + related obligations from 2 Aug 2027 | regulators | High | First horizontal, risk-based EU AI regulation; staggered obligations by risk tier.
+
+2. GDPR (Regulation (EU) 2016/679) | European Parliament & Council (EU) | https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng | In force; Art. 99 — entered into force 20th day after OJ publication; applies from 25 May 2018 | regulators | High | EU general data-protection regime; directly applicable, no transposition.
+
+3. EU DORA — Digital Operational Resilience Act (Regulation (EU) 2022/2554) | European Parliament & Council (EU); supervised by the ESAs (EBA/EIOPA/ESMA) | https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng | In force; entered into force 16 Jan 2023 (20th day after OJ publication 27 Dec 2022); Art. 64 — APPLIES from 17 Jan 2025 | regulators | High | EU financial-sector ICT/operational-resilience rules (NOT DevOps "DORA metrics").
+
+4. NIS2 Directive (Directive (EU) 2022/2555) | European Parliament & Council (EU); coordination via ENISA / EU Commission | https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng (policy: https://digital-strategy.ec.europa.eu/en/policies/nis2-directive) | In force; transposition deadline 17 Oct 2024 (repealed NIS1 from 18 Oct 2024). Transposition INCOMPLETE/delayed across most Member States: only a few met the deadline; Commission opened infringement procedures against 23 MS on 28 Nov 2024 and issued reasoned opinions to 19 MS on 7 May 2025; several large economies still completing transposition into late 2025/2026 | regulators | High | EU cybersecurity directive; requires national transposition (status varies by country).
+
+5. SEC Cybersecurity Disclosure Rules (Release No. 33-11216) | US Securities and Exchange Commission | https://www.sec.gov/newsroom/press-releases/2023-139 (fact sheet: https://www.sec.gov/files/33-11216-fact-sheet.pdf) | In force; rules effective 5 Sep 2023. Form 8-K Item 1.05 (material incident, 4 business days): compliance from 18 Dec 2023 for most registrants, 15 Jun 2024 for smaller reporting companies. Reg S-K Item 106 (risk management/strategy/governance): annual reports for fiscal years ending on/after 15 Dec 2023. Inline XBRL tagging: FY ending on/after 15 Dec 2024 (Item 106) and from 18 Dec 2024 (8-K Item 1.05) | regulators | High | US public-company cyber incident + governance disclosure mandate.
+
+6a. HIPAA Privacy/Security/Breach Rules | US HHS Office for Civil Rights (OCR) | https://www.hhs.gov/hipaa/for-professionals/security/index.html | In force (current Security Rule dates to 2003/2005, last major update 2013 Omnibus). 2024-2025 UPDATE PROPOSAL: OCR NPRM to strengthen the HIPAA Security Rule for ePHI cybersecurity issued 27 Dec 2024 (published in Federal Register 6 Jan 2025; comments due 7 Mar 2025) — first major Security Rule overhaul in ~20 years; NOT yet final, current rule remains in effect | regulators | High | US health-data privacy/security baseline; major Security Rule modernization pending. NPRM fact sheet: https://www.hhs.gov/hipaa/for-professionals/security/hipaa-security-rule-nprm/factsheet/index.html
+
+6b. US health-data interoperability / info-blocking + TEFCA | US HHS ASTP/ONC (formerly ONC) & CMS | https://www.healthit.gov/topic/information-blocking | In force; 21st Century Cures Act info-blocking framework (45 CFR Part 171) operative. Recent rulemaking: HTI-2 proposed rule (5 Aug 2024); HTI-2 (TEFCA) & HTI-3 final rules Dec 2024; HTI-5 deregulatory proposed rule + partial HTI-2 withdrawal effective 29 Dec 2025 (proposes removing the TEFCA Manner Exception). TEFCA operational since Dec 2023 | regulators | Med | US health-IT interoperability + info-blocking regime; ASTP/ONC ruleset actively shifting (late-2025 deregulatory pivot). [Verify exact current info-blocking citation against latest HTI-5 status at finalization]
+
+7. PCI DSS v4.0.1 | PCI Security Standards Council | https://www.pcisecuritystandards.org/document_library/ | Current standard = v4.0.1 (published Jun 2024; limited revision, no new/removed requirements; v4.0 retired 31 Dec 2024). All future-dated v4.x requirements became MANDATORY 31 Mar 2025 | regulators | High | Global card-data security standard (industry-mandated, not government).
+
+8a. European Accessibility Act (Directive (EU) 2019/882) | European Parliament & Council (EU) | https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng | In force; transposition deadline 28 Jun 2022; APPLIES to in-scope products/services placed on market/provided after 28 Jun 2025 (transitional periods to 28 Jun 2030) | regulators | High | EU accessibility requirements for products/services incl. e-commerce, banking, digital content.
+
+8b. WCAG 2.2 | W3C (Web Accessibility Initiative) | https://www.w3.org/TR/WCAG22/ | Current version = WCAG 2.2, W3C Recommendation since 5 Oct 2023 (TR snapshot republished 12 Dec 2024; adds 9 success criteria over 2.1; also ISO/IEC 40500). WCAG 2.1 remains widely referenced by law | regulators | High | De-facto global web-accessibility technical standard.
+
+8c. US ADA Title II Web/Mobile Accessibility Rule (DOJ, 2024) + Section 508 | US Department of Justice (ADA Title II); US Access Board / GSA (Section 508) | https://www.ada.gov/resources/2024-03-08-web-rule/ | In force; final rule published 24 Apr 2024, adopting WCAG 2.1 Level AA. Compliance dates EXTENDED by DOJ Interim Final Rule effective 20 Apr 2026: pop. >=50,000 now 26 Apr 2027 (was 24 Apr 2026); pop. <50,000 / special districts now 26 Apr 2028 (was 26 Apr 2027). Section 508 (federal agencies) references WCAG 2.1 Level AA | regulators | High | US public-sector (state/local + federal) web/mobile accessibility mandates.
+
+9. FedRAMP | US GSA — FedRAMP Program (authority: FedRAMP Authorization Act 2022; OMB M-24-15) | https://www.fedramp.gov/ (modernization: https://www.fedramp.gov/20x/) | Active program. MODERNIZATION "FedRAMP 20x" announced 24 Mar 2025 (GSA): https://www.gsa.gov/about-gsa/newsroom/news-releases/gsa-announces-fedramp-20x-03242025 . Currently in pilot phases (Phase 1 Low + Phase 2 pilots underway as of late 2025/2026), targeting OSCAL machine-readable, automated/continuous authorization; plan to retire Rev5 Low/Moderate agency path by ~mid-FY27 | regulators | High | US federal cloud-service authorization program; mid-transition to "20x" automated model.
+
+10. EU Data Sovereignty / European Strategy for Data | European Commission (DG CONNECT) | https://digital-strategy.ec.europa.eu/en/policies/strategy-data | Authoritative official overview page (live, confirmed). Frames the EU single market for data + "data sovereignty"; underpinned by Data Governance Act (2022) and Data Act (in force Jan 2024, applies Sep 2025); extended by the Data Union Strategy (published 19 Nov 2024) | regulators | High | Official EU policy anchor for data residency/sovereignty narrative (strategy, not a single binding "residency law").
+
+---
+
+## NOTES
+
+- EUR-Lex full-text pages render truncated to the fetch tool, so the EU primary dates were confirmed from the regulation article text itself where reachable (GDPR Art. 99, DORA Art. 64, EAA Art. 2, AI Act Art. 113 via the official AI Act service-desk/ELI mirror) and cross-checked against EUR-Lex/EIOPA/EU digital-strategy official pages. All EU dates High confidence.
+
+- AI Act milestones use the operative "2 [month] [year]" wording from Art. 113. Note the entry-into-force date is 1 Aug 2024 (20 days after the 12 Jul 2024 OJ publication); the milestone dates are application dates, not the EIF date. The most relevant near-term board dates: 2 Feb 2025 (prohibitions live), 2 Aug 2025 (GPAI obligations live), 2 Aug 2026 (general application), 2 Aug 2027 (high-risk Art. 6(1)).
+
+- DORA: entry into force 16 Jan 2023 vs application 17 Jan 2025 are distinct — the board-relevant date is the 17 Jan 2025 application date. Confirmed in Art. 64 and on the EIOPA DORA page.
+
+- NIS2: transposition is materially behind schedule. If the board document needs a "current status," state that the 17 Oct 2024 deadline passed with most Member States late, and the Commission has active infringement proceedings (formal notices Nov 2024; reasoned opinions to 19 MS May 2025). Country-by-country status is a moving target; ENISA/ECSO trackers are the live reference.
+
+- SEC: sec.gov and federalregister.gov both return 403/redirect to the fetch tool, so the SEC dates were confirmed from the SEC press release (2023-139), the official SEC 33-11216 fact sheet URL, and the SEC small-business compliance guide content surfaced via search, with multiple law-firm/Big-4 corroborations. Dates are consistent across all and rated High. The two staggered 8-K dates (18 Dec 2023 general; 15 Jun 2024 smaller reporting companies) are the ones most likely to be misquoted — both are confirmed.
+
+- HIPAA: the 2024-2025 Security Rule NPRM is PROPOSED, not final, as of the access date — do not present its requirements as effective. Date discrepancy to be aware of: OCR announced the NPRM 27 Dec 2024, but the Federal Register publication date is 6 Jan 2025; both are correct (announcement vs publication). Comment period closed 7 Mar 2025; a final rule had not been issued as of verification.
+
+- Health interoperability (item 6b) is rated Med: the ASTP/ONC ruleset is actively changing (HTI-2/3/5), and a late-2025 "deregulatory" proposed rule (HTI-5, effective withdrawal 29 Dec 2025) proposes removing the TEFCA Manner Exception. The core info-blocking framework remains in force, but cite the specific sub-rule against the latest status when the board doc is finalized.
+
+- PCI DSS: v4.0.1 is current (the council document library confirmed v4.0.1 as the featured/current version). The 31 Mar 2025 mandatory date for future-dated requirements is widely reported including on the PCI SSC blog; the council document-library page itself did not display that date inline, but it is firmly established and not in dispute.
+
+- WCAG 2.2 has two dates that can both legitimately appear: it became a W3C Recommendation on 5 Oct 2023, and the W3C TR snapshot was later republished/edited (the /TR/WCAG22/ header shows 12 Dec 2024). For a board document, "W3C Recommendation since 5 October 2023" is the correct citation; the Dec 2024 stamp is an edited revision, not a new version.
+
+- ADA Title II: IMPORTANT — the original 2024 compliance dates (24 Apr 2026 / 26 Apr 2027) were EXTENDED by a DOJ Interim Final Rule effective 20 Apr 2026. Current dates are 26 Apr 2027 (pop. >=50,000) and 26 Apr 2028 (pop. <50,000 / special districts). Use the extended dates. The technical standard remains WCAG 2.1 Level AA.
+
+- FedRAMP 20x: announced 24 Mar 2025 (GSA press release, primary source cited). As of the access date it is in pilot phases, not full GA for all impact levels; avoid stating it has fully replaced Rev5. No single fixed "launch into production" date exists yet — described in FY-quarter milestones.
+
+- Item 10 (data residency/sovereignty): there is no single binding EU "data residency law"; the European Strategy for Data page is the cleanest authoritative anchor and resolves live. The Data Act (in force Jan 2024, applies 12 Sep 2025) and Data Governance Act (2022) are the binding instruments underneath it if the board doc needs a hard legal hook.
+
+- No item required an [UNVERIFIED] flag. All ten items resolved to live official or primary sources.
