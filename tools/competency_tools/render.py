@@ -52,3 +52,30 @@ def read_prose(path: Path) -> str:
     if m:
         txt = txt[: m.start()]
     return txt.rstrip() + "\n"
+
+
+def render_role(role_yaml: Path) -> list[Path]:
+    from .config import load_role
+    from .models import load_sources
+
+    rc = load_role(role_yaml)
+    sources = load_sources(rc.spine_path("sources.yaml"))
+    number_map = sources.number_map()
+    written: list[Path] = []
+    for part in rc.parts:
+        pieces: list[str] = []
+        for prose_id in part.prose:
+            if prose_id == "§14:generated":
+                piece = render_references(sources)
+            else:
+                piece = read_prose(rc.prose_path(prose_id))
+                if prose_id in part.normalize:
+                    piece = normalize_section4(piece)
+                piece = apply_citations(piece, number_map)
+            pieces.append(piece.rstrip() + "\n")  # body() semantics: uniform single trailing newline
+        doc = rc.banners[part.banner_id].rstrip("\n") + "\n\n" + "\n\n".join(pieces)
+        out = rc.output_path(part.file)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(doc.rstrip() + "\n", encoding="utf-8")
+        written.append(out)
+    return written

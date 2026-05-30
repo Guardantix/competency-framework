@@ -1,0 +1,46 @@
+id: cio
+title: The World-Class CIO Competency Framework
+version: v1.0
+date: 2026-05-29
+citation_style: numeric
+anchor: sfia-9
+kpi_range: { prefix: M, first: 1, last: 31 }
+competency_range: { prefix: C, first: 1, last: 14 }
+source_count: 49
+forbidden_dashes: ["—", "–", "―", "‒", "−"]
+dora_rule: true
+parts:
+  - file: cio-framework-part1-framework-and-crosswalks.md
+    banner_id: part1
+    prose: [sections1-2, section3-domainsAB, section3-domainsCD, section4-crosswalks]
+    normalize: [section4-crosswalks]
+  - file: cio-framework-part2-assessment-and-metrics.md
+    banner_id: part2
+    prose: [sections5-6, section7]
+    normalize: []
+  - file: cio-framework-part3-plans-toolkits-references.md
+    banner_id: part3
+    prose: [sections8-13, "§14:generated", limitations]
+    normalize: []
+banners:
+  part1: |
+    # The World-Class CIO Competency Framework
+    ## Part 1 of 3: Framework and Crosswalks (Sections 1 to 4)
+
+    Version v1.0. Date 2026-05-29. This report is delivered in three parts that form one document. KPI identifiers (M-01 to M-31) cited in this part are defined in Part 2, Section 7. Competency identifiers C-01 to C-14 are consistent across all three parts.
+
+    ---
+  part2: |
+    # The World-Class CIO Competency Framework
+    ## Part 2 of 3: Assessment and Metrics (Sections 5 to 7)
+
+    Version v1.0. Date 2026-05-29. Section 7 is the single source of truth for every metric (M-01 to M-31) referenced by ID elsewhere in the report.
+
+    ---
+  part3: |
+    # The World-Class CIO Competency Framework
+    ## Part 3 of 3: Plans, Toolkits and References (Sections 8 to 14, plus Limitations)
+
+    Version v1.0. Date 2026-05-29. Section 14 lists every source cited across the three parts. The closing Limitations and Confidence note states what to verify before board use.
+
+    ---
