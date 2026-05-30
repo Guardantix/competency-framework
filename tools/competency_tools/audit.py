@@ -5,6 +5,29 @@ from pathlib import Path
 
 from .config import load_role
 
+# Section 14 (References) is sliced out of the last part before its numbered
+# entries are counted, so numbered lists elsewhere in the part (the §8 action
+# plan, the §11 deck outline, ...) are not miscounted as reference entries. The
+# anchor is line-start ^## ; ### subsections *inside* §14 are not matched, and
+# the slice ends at the next top-level heading or end-of-text.
+_SEC14 = re.compile(r"(?ms)^#{2}\s*Section\s+14\b.*?(?=^#{2}\s|\Z)")
+# Section 7 is the single source of truth for metric definitions (CLAUDE.md):
+# a metric counts as "defined" only when bolded here, not wherever **M-NN** may
+# also appear (a toolkit reference must not mask a deleted §7 definition).
+_SEC7 = re.compile(r"(?ms)^#{2,4}\s*Section\s+7\b.*?(?=^#{2}\s|\Z)")
+# A citation key that survived rendering (lowercase slug, >=2 chars to skip the
+# documented "[n]" convention placeholder). Any match did not resolve to a
+# source in sources.yaml and would leak into the board document.
+_UNRESOLVED_CITE = re.compile(r"\[([a-z][a-z0-9-]+)\]")
+
+
+def _section(pattern: re.Pattern, texts: list[str]) -> str:
+    for txt in texts:
+        m = pattern.search(txt)
+        if m:
+            return m.group(0)
+    return ""
+
 
 def audit_role(role_yaml: Path) -> list[str]:
     rc = load_role(role_yaml)
@@ -26,15 +49,16 @@ def audit_role(role_yaml: Path) -> list[str]:
                 post = txt[m.end():m.end() + 8]
                 if pre.endswith("EU ") or post.startswith(" (DevOps"):
                     continue
-                ctx = txt[m.start() - 15:m.end() + 10].strip()
+                ctx = txt[max(0, m.start() - 15):m.end() + 10].strip()
                 fail.append(f"{fn}: bare DORA near '...{ctx}...'")
 
-    # 3. all metrics defined as bold somewhere; 4. refs in range
+    # 3. every metric defined as bold in Section 7; 4. refs in range
     last = rc.kpi_last
-    defined = {int(x) for x in re.findall(r"\*\*M-0*(\d+)", whole)}
+    sec7 = _section(_SEC7, [t for _, t in parts])
+    defined = {int(x) for x in re.findall(r"\*\*M-0*(\d+)", sec7)}
     for i in range(rc.kpi_first, last + 1):
         if i not in defined:
-            fail.append(f"M-{i:02d} not defined in bold anywhere")
+            fail.append(f"M-{i:02d} not defined in bold in Section 7")
     refs = {int(x) for x in re.findall(r"M-0*(\d+)", whole)}
     oor = sorted(n for n in refs if n < rc.kpi_first or n > last)
     if oor:
@@ -49,10 +73,13 @@ def audit_role(role_yaml: Path) -> list[str]:
     if miss:
         fail.append(f"missing competency headings: {miss}")
 
-    # 6. citation resolution to Section 14 (last part)
+    # 6. citation resolution. Unresolved keys must not leak, and every numeric
+    #    [n] must resolve to a Section 14 entry (out-of-range [n] included).
+    unresolved = sorted(set(_UNRESOLVED_CITE.findall(whole)))
+    if unresolved:
+        fail.append(f"unresolved citation keys in output: {unresolved}")
     cites = {int(x) for x in re.findall(r"\[(\d{1,2})\]", whole)}
-    cites = {n for n in cites if 1 <= n <= rc.source_count}
-    refs14 = {int(x) for x in re.findall(r"(?m)^(\d{1,2})\.\s", parts[-1][1])}
+    refs14 = {int(x) for x in re.findall(r"(?m)^(\d{1,2})\.\s", _section(_SEC14, [parts[-1][1]]))}
     dangling = sorted(cites - refs14)
     if dangling:
         fail.append(f"citations not in Section 14: {dangling}")
