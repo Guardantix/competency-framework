@@ -29,3 +29,35 @@
 - SFIA 9 (Oct 2024) is current; no SFIA 10.
 - TBM Taxonomy is v5.0.1; the TBM Council did NOT merge into the FinOps Foundation.
 - EU AI Act high-risk dates deferred by the Digital Omnibus (see item 1).
+
+## Spine + tools migration (2026-05-30)
+
+The cio framework was migrated to the config-driven `tools/competency_tools` package (Plan 1a). The `output/` parts above remain the canonical board deliverables; this section records how they are now produced and verified.
+
+### What changed
+- Added `cio-framework/role.yaml` (run-config), `cio-framework/spine/{sources,kpi-registry,competencies}.yaml` (structured YAML spine), and `cio-framework/prose/*.md` (manifest-free section drafts, citations rewritten from numeric `[n]` to stable source keys `[key]`).
+- The three `output/` parts are now **rendered** (not assembled from `_scratch` drafts) via the `tools/competency_tools` package. Citations are keyed in prose/spine and numbered at render time, reproducing the committed [1]..[49] bibliography.
+
+### Commands (run from `tools/`)
+```
+python3 -m competency_tools.cli render   cio   # render output/ from spine + prose
+python3 -m competency_tools.cli audit    cio   # config-driven integrity audit
+python3 -m competency_tools.cli validate cio   # schema validation of spine YAML
+```
+Or via the Makefile: `make render ROLE=cio`, `make audit ROLE=cio`, `make check ROLE=cio`.
+
+### Mechanical oracle results
+- **Rendered output byte-identical** to the prior committed output (`git diff` on the three part files: empty).
+- **`audit cio`**: PASS.
+- **`_kpicheck.py`** (legacy tight binder): PASS — 0 mislabels across all 31 KPI bindings.
+- **`_audit.py` CHECK-5** (legacy swap heuristic): 21 adjacency false positives. These are a ±22-char adjacency heuristic tripped by competency prose listing KPIs in sequence — inherent to the committed reference text, not a regression, and confirmed not-real by the tight binder. This heuristic was never the orchestrator's gate.
+
+### What is deferred (not yet built)
+- **Capability layer** (`capability-library.yaml`, `maps_to` fields, `capabilities validate` command) — Plan 1b.
+- **Prompt engine** (core + delta prompts) and regenerating `_shared/*.md` contract views from the spine — Plan 1c. The `_shared/*.md` files are intentionally untouched; they hold orchestration metadata the spine does not yet replicate.
+- **Tight KPI-binding check** consolidated into the config-driven `audit.py` (currently backstopped by the legacy `_kpicheck.py`) — follow-up item.
+- **`crosswalks.yaml`** — Phase 2.
+- **Other roles** (cto, cpo, ciso, coo) remain in the legacy `_shared/_scratch/output` shape — Phase 2.
+
+### Legacy scripts (retained as migration oracle)
+`_assemble.py`, `_audit.py`, `_kpicheck.py`, `_finalcheck.py` are retained as read-only verifiers. Do **not** run `_assemble.py` or `_finalcheck.py` — they re-run the legacy assembler and would overwrite `output/` from the old `_scratch` drafts.

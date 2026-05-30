@@ -31,3 +31,11 @@ These were verified directly by the orchestrator and override any conflicting su
 - Part 1 (output/cio-framework-part1-framework-and-crosswalks.md): Sec 1-4 = sections1-2-4.md + section3-domainsAB.md + section3-domainsCD.md.
 - Part 2 (output/cio-framework-part2-assessment-and-metrics.md): Sec 5-7 = sections5-6.md + section7.md.
 - Part 3 (output/cio-framework-part3-plans-toolkits-references.md): Sec 8-14 = sections8-13.md + Section 14 (built from sources.md) + Limitations & Confidence note.
+
+## Migrated to spine + tools (2026-05-30)
+The cio framework is now driven by the config-driven `tools/competency_tools` package.
+- Canonical inputs: `cio-framework/role.yaml` (run-config), `cio-framework/spine/{sources,kpi-registry,competencies}.yaml` (structured spine), `cio-framework/prose/*.md` (manifest-free, citation-keyed section drafts).
+- `output/` is RENDERED via `python3 -m competency_tools.cli render cio` (or `make render ROLE=cio`); citations use stable source keys in prose and are numbered at render time, reproducing the committed [1]..[49].
+- Mechanical oracle (passing): rendered `output/` is byte-identical to the prior committed output; `audit cio` PASS; `_kpicheck.py` PASS. `_audit.py`'s CHECK-5 swap detector emits 21 adjacency false positives (non-authoritative; confirmed not-real by the tight binder).
+- Retained as oracle only: `_assemble.py`, `_audit.py`, `_kpicheck.py`, `_finalcheck.py` (do not run `_assemble.py`/`_finalcheck.py` — they overwrite `output/` from the old drafts).
+- Deferred: capability layer (Plan 1b); prompt engine core+delta and `_shared/*.md` view regeneration (Plan 1c); tight-binding check consolidation into `audit.py` (follow-up); `crosswalks.yaml` (Phase 2).
