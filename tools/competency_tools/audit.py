@@ -86,9 +86,15 @@ def audit_role(role_yaml: Path) -> list[str]:
     if len(refs14) != rc.source_count:
         fail.append(f"Section 14 has {len(refs14)} entries, expected {rc.source_count}")
 
-    # 7. CAP-* containment (spec §3.8): capability IDs must not leak into board docs
+    # 7. CAP-* containment (spec §3.8 guard 1): capability IDs must not leak into board docs
+    #    OR into the _shared contract views.
     for fn, txt in parts:
         if "CAP-" in txt:
             fail.append(f"{fn}: CAP-* token leaked into rendered output")
+    shared = rc.role_dir / "_shared"
+    if shared.is_dir():
+        for md in sorted(shared.glob("*.md")):
+            if "CAP-" in md.read_text(encoding="utf-8"):
+                fail.append(f"_shared/{md.name}: CAP-* token leaked into contract view")
 
     return fail
