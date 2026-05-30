@@ -1203,11 +1203,12 @@ git commit -m "Mechanical oracle part 2: legacy verifiers agree with config-driv
 
 ---
 
-## Task 12: CLI, `_shared` contract views, Makefile, pre-commit
+## Task 12: CLI, Makefile, pre-commit
+
+**DEFERRED to Plan 1c (decided during execution):** `render_shared_views` / regenerating `cio-framework/_shared/*.md` from the spine is **not** done here. The hand-written `_shared/competencies.md` carries orchestration metadata (agent assignments, overlap-resolution) that the spine does not yet hold; regenerating it lossily would clobber that before the prompt engine (Plan 1c) absorbs it. So the CLI `render` in 1a produces the three board parts only; `_shared` view regeneration moves to Plan 1c with the contract templates.
 
 **Files:**
 - Create: `tools/competency_tools/cli.py`, `tools/tests/test_cli.py`, `tools/README.md`, `Makefile`, `.pre-commit-config.yaml`
-- Modify: `tools/competency_tools/render.py` (add `render_shared_views`)
 
 - [ ] **Step 1: Write the failing test**
 
