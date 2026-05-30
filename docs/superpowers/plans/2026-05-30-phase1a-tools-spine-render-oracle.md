@@ -66,6 +66,10 @@ __version__ = "0.1.0"
 
 `tools/pyproject.toml`:
 ```toml
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "competency-tools"
 version = "0.1.0"
@@ -90,8 +94,8 @@ pythonpath = ["."]
 
 - [ ] **Step 4: Run test + lint to verify they pass**
 
-Run: `cd tools && python3 -m pip install -e . -q && python3 -m pytest tests/ -v && ruff check .`
-Expected: test PASS; `ruff check` reports "All checks passed!"
+Run: `cd tools && python3 -m pytest tests/ -v && ruff check .`
+Expected: test PASS; `ruff check` reports "All checks passed!". No editable install is needed — pytest's `pythonpath = ["."]` makes `competency_tools` importable, and the active `python3` already has pytest, ruff, and PyYAML. (`pip install -e .` is optional and works in this devenv if desired.)
 
 - [ ] **Step 5: Commit**
 
