@@ -1,0 +1,9 @@
+## Limitations and Confidence Note
+
+This framework is a synthesis of public sources, not an audited benchmark study. Read it as a defensible starting point, and verify the items below before you use specific figures or mappings with your Board, CEO, or CFO.
+
+**Most defensible.** The competency architecture (Section 3), the metric definitions and formulas (Section 7), and the open-standards crosswalk (Section 4, Table D) rest on published, primary frameworks (TOGAF, COBIT 2019, ITIL 4, SFIA 9, ISO/IEC 38500:2024, DORA (DevOps, Four Keys)) and are high confidence. The regulation catalogue (Section 10) was verified live against primary sources on 2026-05-29.
+
+**Least defensible.** The proprietary crosswalks (Section 4, Tables A, B, C) map to publicly documented structure only. Most Korn Ferry and Spencer Stuart cells are reasoned alignments tagged `[Inferred]`, because neither firm publishes a CIO-competency crosswalk; validate these against the licensed instrument before quoting them. Benchmark figures (cloud waste, IT spend as a percent of revenue, tech-debt share, the run/grow/transform split) are directional and self-reported; treat them as ranges, not targets, and confirm exact numbers against the cited report.
+
+**Verify before reliance.** First, the EU AI Act high-risk timeline: the deferral to 2 December 2027 (Annex III) and 2 August 2028 (Annex I) comes from the Digital Omnibus, a provisional Council and Parliament agreement dated 7 May 2026 that was not yet adopted in the Official Journal on the access date. Confirm the final text before planning to it. Second, ITIL 4 remains current, but a next generation is emerging; confirm before certification decisions. Worked-example calculations in Section 7 use illustrative assumptions, which are labeled. Where a figure could not be verified, it is tagged `[UNVERIFIED - confirm before use]` rather than estimated.
