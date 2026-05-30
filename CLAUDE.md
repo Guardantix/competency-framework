@@ -8,6 +8,8 @@ This is an **Obsidian vault** (note the `.obsidian/` directory) that produces **
 
 **Version control.** This vault is a git repo with a **private** remote at `Guardantix/competency-framework` (SSH `origin`), default branch `main`. `.gitignore` excludes only Obsidian UI state (`.obsidian/workspace.json`) and Python caches (`__pycache__/`, `*.pyc`); the rest of `.obsidian/` config and the `_scratch/` working dirs are intentionally tracked. No Claude attribution in commits/PRs (see global settings).
 
+**Staleness is the branch's job.** All documentation a branch makes stale — `CLAUDE.md`, the role's `_scratch/_orchestrator-notes.md` and `_dispatch-prompts.md`, `output/_RUN-SUMMARY.md`, and any `_shared/` contract it touches — is updated in that same branch before the PR opens; the merged PR is the complete atomic unit. In particular, a branch that edits a `_shared/` contract or a `_scratch/` section draft re-assembles (and, for cio, re-audits) the affected `output/` files in the same branch, so `output/` never lags its inputs.
+
 Each role lives in `<role>-framework/` (`cto-framework/`, `cio-framework/`, `cpo-framework/`, `ciso-framework/`) with the same three-directory shape:
 
 - `_shared/` — the **locked contracts** every sub-agent inherits (see below).
