@@ -178,9 +178,11 @@ Shape: per instrument (korn-ferry, spencer-stuart, gartner, open-standards) a li
 ### 3.6 `capabilities/capability-library.yaml` (corpus-level, shared)
 
 ```yaml
-status: provisional        # provisional in Phase 1; promoted to `stable` only after the §3.8 Tier-B gate passes
+status: provisional        # LIBRARY COVERAGE state, not ID churn (§3.8). provisional in Phase 1;
+                           # `stable` only after the Tier-B gate + a complete migration map.
 capabilities:
-  - id: CAP-strategy-translation
+  - id: CAP-strategy-translation   # immutable from creation, like source keys (locked §A). Never renumbered/reused.
+    state: active                  # active | superseded
     name: Strategy translation and roadmapping
     definition: Convert enterprise strategy into a sequenced, owned delivery roadmap.
     anchor:
@@ -189,6 +191,11 @@ capabilities:
     seeded_by:                 # clustering provenance: the role-competencies that clustered here.
       - { role: cio, competency: C-01 }   # Phase-1 source of truth for the >=2-role existence check (§3.8 Tier A)
       - { role: cto, competency: "C-0x" }
+  # supersede instead of renumber — a rejected/split/merged capability stays resolvable:
+  # - id: CAP-old-x
+  #     state: superseded
+  #     superseded_by: [CAP-new-a, CAP-new-b]   # split; or a single ID for rename/merge
+migrations: []   # append-only alias log; every superseded id -> replacement(s). Must be complete to promote to `stable`.
 ```
 
 Authored binary `maps_to` lives on each role's `competencies.yaml` (cio in Phase 1; the other five in Phase 2) and is the source of truth for the per-role *count* check and the canonical freeze (§3.8 Tier B). `seeded_by` is the source of truth for the cross-role *existence* check and is fully available in Phase 1 because the library is clustered from all six roles' competency sets.
@@ -215,13 +222,21 @@ The section-H bar has **two layers of source-of-truth**, validated in **two tier
 - every capability is reachable from ≥2 roles' *authored* `maps_to` (not just clustering);
 - on passing, the library is **promoted** from `provisional` to `stable`.
 
-**Library status + CAP-* stability contract.** The library ships `status: provisional` in Phase 1. While provisional, CAP-* IDs may be split, merged, or renumbered as roles are authored, so the **personal layer (built later) must reference only a `stable` library** — provisional CAP-* IDs are not canonical for profile/assessment storage. On passing Tier B across all migrated roles the library is promoted to `status: stable` and CAP-* IDs become immutable.
+**CAP-* IDs are immutable from creation** (append-only, never renumbered or reused) — consistent with the locked decision that `CAP-` IDs are stable non-positional identifiers (§A). `status: provisional` describes the library's *coverage/validation* state, **not** ID churn. When validation rejects a capability (1:1 rename) or extraction splits/merges one, it is **superseded, not renumbered**: the old ID stays in the library with `state: superseded` + `superseded_by`, and an entry is appended to `migrations`. So any reference to an old ID always resolves — to its replacement(s) or to an explicit `superseded` state — and never dangles.
+
+**Three enforceable guards (not just prose assertions):**
+
+1. **Containment / render rule.** CAP-* IDs are an internal spine concern (matching), and appear **only** in `capability-library.yaml` and roles' `competencies.yaml.maps_to`. They are **never** rendered into the board parts or the `_shared` contract views in Phase 1. `audit <role>` fails if any `CAP-` token appears in `output/` or `_shared/*.md`. This removes the leak path onto "stable contract surfaces" entirely.
+2. **External-binding gate.** Any surface that *persists* CAP-* references independently of the corpus (the personal layer; a future published/app export) must require `library.status == stable`; binding against a `provisional` library is refused. The personal layer is design-only in Phase 1 (no data, no runtime path), so this is a defined precondition its Phase-2+ build enforces — stated now so the build cannot silently violate it.
+3. **Promotion contract.** `provisional → stable` requires **both** Tier B passing **and** a complete `migrations` map (every `superseded` id has a replacement entry). Promotion is the only point CAP-* semantics freeze.
 
 **`capabilities validate` semantics (status-aware):**
 - `provisional`: run Tier A; exit non-zero on any Tier-A violation; **list the deferred Tier-B invariants by name** so they are never silently treated as passing. Because Tier A is satisfiable in Phase 1, the gate does not block Phase 1 permanently.
-- `stable` / `--promote`: run Tier A + Tier B; exit non-zero (block promotion) on any failure.
+- `stable` / `--promote`: run Tier A + Tier B + the migration-map completeness check; exit non-zero (block promotion) on any failure.
 
-This neither blocks Phase 1 forever nor silently accepts single-role/1:1 capabilities, and downstream references cannot bind to unstable IDs because the canonical freeze is gated on Tier B.
+`validate <role>` additionally requires every `maps_to` target to resolve to an **`active`** (non-superseded) capability, and refuses to certify a role as publishable/stable while the library it binds to is `provisional`.
+
+This neither blocks Phase 1 forever nor silently accepts single-role/1:1 capabilities; CAP-* IDs are stable by construction; and the containment + external-binding + promotion guards are enforced by `audit`/`validate`, not left to prose.
 
 ---
 
@@ -233,7 +248,7 @@ This neither blocks Phase 1 forever nor silently accepts single-role/1:1 capabil
 2. **Prose, spliced in:** every narrative section from `prose/*.md` — competency definitions, proficiency tables, evidence signals, anti-patterns, drills, the §7 expansions, the "KPIs/OKRs" commentary lines (these interleave author voice with IDs → prose, not spine).
 3. **Citation transform:** prose cites by source `key` (`[itil-4]`); render maps keys → numbers in group order, emitting `[7]` etc. — reproducing the committed numerals.
 
-Render also produces the `_shared/` **contract views** (`competencies.md`, `kpi-registry.md`, `sources.md`) from the spine, so the human/sub-agent contracts cannot drift from the YAML. These have a softer check (render cleanly; contain every ID) — the hard oracle is the three board parts.
+Render also produces the `_shared/` **contract views** (`competencies.md`, `kpi-registry.md`, `sources.md`) from the spine, so the human/sub-agent contracts cannot drift from the YAML. These have a softer check (render cleanly; contain every ID) — the hard oracle is the three board parts. **CAP-* IDs are never surfaced** in the board parts or the `_shared` views (§3.8 containment rule); they stay internal to the spine.
 
 **Declared normalizations** (the only permitted output diffs): citation-style unification (key → numeric, identical numerals for cio) and the §4 heading normalization. Anything else in the diff is a defect.
 
@@ -254,8 +269,8 @@ Render also produces the `_shared/` **contract views** (`competencies.md`, `kpi-
 One `competency` CLI, all reading `role.yaml`:
 
 - `render <role>` — spine + prose → three parts (+ `_shared` views).
-- `audit <role>` — config-driven integrity audit (see §7) subsuming the four cio scripts.
-- `validate <role>` — spine loads against the schema; `maps_to` targets exist; KPI/competency IDs contiguous and in range.
+- `audit <role>` — config-driven integrity audit (see §7) subsuming the four cio scripts; **also fails if any `CAP-` token leaks into `output/` or `_shared/*.md`** (§3.8 containment).
+- `validate <role>` — spine loads against the schema; every `maps_to` target resolves to an **`active`** capability; KPI/competency IDs contiguous and in range; refuses to certify the role publishable/stable while its capability library is `provisional` (§3.8).
 - `capabilities validate` — status-aware (§3.8): in `provisional` mode it enforces the Tier-A checks and lists the deferred Tier-B invariants (never silently passing them); in `stable`/`--promote` mode it enforces the full section-H bar and blocks promotion on any failure.
 - `assemble <role>` — retained as a thin alias of render for back-compat with the brief's vocabulary.
 
