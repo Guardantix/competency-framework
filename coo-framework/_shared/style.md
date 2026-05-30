@@ -14,7 +14,7 @@ The user confirmed the general defaults, so the framework runs on these document
 ## 2. Hard formatting rules
 - **NO DASH CHARACTERS other than the plain hyphen.** Do not use: em-dash (U+2014), en-dash (U+2013), horizontal bar (U+2015), figure dash (U+2012), or minus sign (U+2212). Use commas, colons, parentheses, or restructure the sentence. This is checked mechanically across all five codepoints; a single one fails reconciliation. The plain hyphen (U+002D) is allowed, including in numeric ranges like "2022-2026".
 - Markdown tables must render cleanly: header row, separator row, aligned pipes, no stray pipes inside cells (escape or rephrase).
-- Use footnote-style numeric citations in square brackets: `[1]`, `[12]`. Every number must resolve to an entry in `sources.md` (valid range [1] to [52]).
+- Use footnote-style numeric citations in square brackets: `[1]`, `[12]`. Every number must resolve to an entry in `sources.md` (valid range [1] to [53]).
 - After each crosswalk table and each metric block, list the 3 to 5 most load-bearing citation numbers.
 - Headings: use `##` and `###`. Do not invent a title page; the orchestrator assembles the three Part files.
 
