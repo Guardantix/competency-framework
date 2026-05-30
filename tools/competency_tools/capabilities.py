@@ -300,3 +300,75 @@ def _tier_a_external(library, *, sources, attestation, onet, onet_provenance):
         if key not in seeded and key not in excluded:
             fails.append(f"A9: source competency {src.role}/{src.id} not covered by any capability")
     return fails
+
+
+_TIER_B_NAMES = [
+    "B1: every non-cio migrated role maps to >=5 capabilities",
+    "B2: every active capability reachable from >=2 roles' authored maps_to",
+    "B3: migrations map complete (every superseded id has a replacement)",
+    "B4: no 'unverified' active capability survives promotion to stable",
+]
+
+
+@dataclass
+class ValidationResult:
+    tier_a_failures: list[str] = field(default_factory=list)
+    tier_b_failures: list[str] = field(default_factory=list)
+    deferred_tier_b: list[str] = field(default_factory=list)
+    unverified: list[str] = field(default_factory=list)
+    exclusions: list[str] = field(default_factory=list)
+
+    @property
+    def ok(self) -> bool:
+        return not self.tier_a_failures and not self.tier_b_failures
+
+
+def _tier_b(library, role_maps) -> list[str]:
+    fails: list[str] = []
+    active = library.active
+    by_id = library.by_id
+    # B1: every non-cio role present in role_maps maps to >=5 distinct active capabilities
+    for role, comp_map in role_maps.items():
+        if role == "cio":
+            continue
+        targets = {t for ts in comp_map.values() for t in ts if by_id.get(t) and by_id[t].state == "active"}
+        if len(targets) < 5:
+            fails.append(f"B1 {role}: maps to {len(targets)} capabilities, need >=5")
+    # B2: every active capability reachable from >=2 roles' authored maps_to
+    reach: dict[str, set[str]] = {}
+    for role, comp_map in role_maps.items():
+        for targets in comp_map.values():
+            for t in targets:
+                reach.setdefault(t, set()).add(role)
+    for cap in active:
+        n_roles = len(reach.get(cap.id, set()))
+        if n_roles < 2:
+            fails.append(f"B2 {cap.id}: reachable from {n_roles} roles' maps_to, need >=2")
+    # B3: migrations complete
+    for cap in library.capabilities:
+        if cap.state == "superseded" and not any(m.superseded == cap.id and m.replacement
+                                                  for m in library.migrations):
+            fails.append(f"B3 {cap.id}: superseded but no complete migrations entry")
+    # B4: no unverified active capability
+    for cap in active:
+        if cap.anchor.status != "anchored":
+            fails.append(f"B4 {cap.id}: status {cap.anchor.status!r} blocks promotion to stable")
+    return fails
+
+
+def validate_capabilities(library, *, mode="provisional", sources, attestation, onet,
+                          onet_provenance, role_maps) -> ValidationResult:
+    if mode not in ("provisional", "promote"):
+        raise ValueError(f"unknown mode {mode!r} (expected 'provisional' or 'promote')")
+    res = ValidationResult()
+    res.tier_a_failures = (_tier_a_inlib(library, role_maps)
+                           + _tier_a_external(library, sources=sources, attestation=attestation,
+                                              onet=onet, onet_provenance=onet_provenance))
+    res.unverified = [f"{c.id}: {c.anchor.note}" for c in library.active
+                      if c.anchor.status == "unverified"]
+    res.exclusions = [f"{e.role}/{e.competency}: {e.reason}" for e in library.coverage_exclusions]
+    if mode == "promote":
+        res.tier_b_failures = _tier_b(library, role_maps)
+    else:
+        res.deferred_tier_b = list(_TIER_B_NAMES)
+    return res
