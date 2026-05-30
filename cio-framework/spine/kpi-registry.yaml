@@ -178,7 +178,7 @@ metrics:
   - id: M-26
     name: Audit & regulatory findings
     definition: Count, severity, and closure rate of audit and regulator findings
-    unit: count + "%"
+    unit: "count + %"
     lead_lag: Lagging
     primary_competency: C-13
 
@@ -199,7 +199,7 @@ metrics:
   - id: M-29
     name: Engagement & regretted attrition
     definition: Workforce engagement score and the rate of regretted (unwanted) attrition
-    unit: score + "%"
+    unit: "score + %"
     lead_lag: Lagging
     primary_competency: C-14
 
