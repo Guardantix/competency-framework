@@ -1,0 +1,64 @@
+import shutil
+from pathlib import Path
+
+import yaml
+
+from competency_tools.capabilities import load_attestation
+from competency_tools.verify_anchors import parse_sfia_skill_codes, verify
+
+FIX = Path(__file__).parent / "fixtures"
+
+
+def test_parse_extracts_only_skill_subjects():
+    codes = parse_sfia_skill_codes((FIX / "mini_sfia.ttl").read_text(encoding="utf-8"))
+    assert codes == {"ITSP", "ARCH"}   # SkillLevel ARCH-3 and attribute ADAP excluded
+
+
+def test_load_attestation_parses_codes_as_set():
+    att = load_attestation(FIX / "mini_attestation.yaml")
+    assert att.skill_codes == {"ITSP", "ARCH"} and att.version == "9"
+
+
+def test_parse_handles_multitype_and_excludes_decoys():
+    ttl = (
+        'skills:ITSP a sfia:Skill ;\n    skos:notation "ITSP" .\n'
+        'skills:ARCH a sfia:Skill, skos:Concept ;\n    skos:notation "ARCH" .\n'
+        'skilllevels:ARCH-3 a sfia:SkillLevel ;\n    skos:notation "ARCH-3" .\n'
+        'attributes:ADAP a sfia:Attribute .\n'
+    )
+    assert parse_sfia_skill_codes(ttl) == {"ITSP", "ARCH"}
+
+
+def _caps(tmp_path, *, lib_codes, att_codes):
+    caps = tmp_path / "capabilities"
+    caps.mkdir()
+    shutil.copy(FIX / "mini_sfia.ttl", caps / "sfia.ttl")
+    lib = {"status": "provisional", "capabilities": [{
+        "id": "CAP-x", "state": "active", "name": "X", "definition": "d",
+        "anchor": {"sfia9": lib_codes, "onet": None, "status": "anchored", "note": ""},
+        "seeded_by": [{"role": "cio", "competency": "C-01", "name": "A"},
+                      {"role": "cto", "competency": "C-01", "name": "B"}],
+    }], "migrations": [], "coverage_exclusions": []}
+    (caps / "capability-library.yaml").write_text(yaml.safe_dump(lib), encoding="utf-8")
+    att = {"sfia": {"version": "9", "export": "sfia.ttl", "export_sha256": "",
+                    "verified_on": "2026-05-30", "skill_codes": att_codes}}
+    (caps / "anchors-attestation.yaml").write_text(yaml.safe_dump(att), encoding="utf-8")
+    return caps
+
+
+def test_verify_passes_when_all_codes_present(tmp_path):
+    caps = _caps(tmp_path, lib_codes=["ITSP"], att_codes=["ITSP", "ARCH"])
+    failures, codes = verify(caps, caps / "sfia.ttl")
+    assert failures == [] and codes == {"ITSP", "ARCH"}
+
+
+def test_verify_flags_library_code_absent_from_export(tmp_path):
+    caps = _caps(tmp_path, lib_codes=["NOPE"], att_codes=["ITSP", "ARCH"])
+    failures, _ = verify(caps, caps / "sfia.ttl")
+    assert any("NOPE" in f for f in failures)
+
+
+def test_verify_flags_attestation_code_absent_from_export(tmp_path):
+    caps = _caps(tmp_path, lib_codes=["ITSP"], att_codes=["ITSP", "ZZZZ"])
+    failures, _ = verify(caps, caps / "sfia.ttl")
+    assert any("ZZZZ" in f for f in failures)
