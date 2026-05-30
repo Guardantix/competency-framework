@@ -1,0 +1,19 @@
+access_date: 2026-05-29
+intro: Numbered endnotes, grouped by type.
+groups:
+  - name: Group One
+    sources:
+      - key: itil-4
+        title: ITIL 4
+        publisher: PeopleCert (Axelos)
+        url: https://www.peoplecert.org/itil-4
+        ref_note: Current generation.
+        confidence: High
+  - name: Group Two
+    sources:
+      - key: togaf-10th
+        title: TOGAF Standard, 10th Edition
+        publisher: The Open Group
+        url: https://www.opengroup.org/togaf/10thedition
+        ref_note: Released April 2022.
+        confidence: High

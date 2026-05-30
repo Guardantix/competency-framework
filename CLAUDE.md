@@ -16,6 +16,8 @@ Each role lives in `<role>-framework/` (`cto-framework/`, `cio-framework/`, `cpo
 - `_scratch/` — per-sub-agent section drafts, the orchestrator's notes, and the assembly/validation scripts (cio has the full suite; coo has a committed `_assemble.py` only).
 - `output/` — the three assembled final files plus `_RUN-SUMMARY.md`.
 
+**cio additionally has the new canonical shape** (going forward): `cio-framework/role.yaml` (run-config), `cio-framework/spine/{sources,kpi-registry,competencies}.yaml` (structured YAML spine), and `cio-framework/prose/*.md` (manifest-free, citation-keyed section drafts). The three `output/` parts are now **rendered** from the spine + prose (not assembled from `_scratch` drafts) via the `tools/competency_tools` package. The other roles remain in the legacy `_shared/_scratch/output` shape until Phase 2.
+
 `prompts/<role>-framework.md` is the master research prompt and the **entry point** for (re)generating that role's framework.
 
 ## The two real "commands"
@@ -23,13 +25,17 @@ Each role lives in `<role>-framework/` (`cto-framework/`, `cio-framework/`, `cpo
 There is no build/lint/test toolchain. Two operations matter:
 
 1. **Regenerate a framework:** run the contents of `prompts/<role>-framework.md` inside Claude Code. It is written for an orchestrator + sub-agent pipeline and is meant to run autonomously end-to-end.
-2. **Assemble + validate (cio only):** the Python scripts in `cio-framework/_scratch/`:
-   - `python3 cio-framework/_scratch/_assemble.py` — builds the three `output/` files from the `_scratch/` section drafts (strips each draft's trailing `=== MANIFEST ===` block, prepends the canonical Part titles, normalizes the Section 4 header).
-   - `python3 cio-framework/_scratch/_audit.py` — full integrity audit: forbidden dashes, bare "DORA", all metrics defined in §7, KPI IDs in range, KPI mislabel/swap detection, citation resolution to §14, competency headings present, word counts.
-   - `python3 cio-framework/_scratch/_kpicheck.py` — tight verifier that each distinctive metric phrase binds to its correct `M-id`.
-   - `python3 cio-framework/_scratch/_finalcheck.py` — runs assemble + audit and writes results to `_scratch/_verify_result.txt` (use when stdout is unreliable).
+2. **Render + validate (cio; legacy scripts for other roles):**
 
-   **These scripts are cio-tuned, not generic.** They resolve their own paths relative to the script's location (so they run from any checkout) but hardcode the `M-01..M-31` range, `49` sources, the canonical metric phrases, and the `[n]` citation regex. Running them against another role produces garbage. To validate another role, re-path and re-tune (metric IDs, source count, and citation style) first. cto, cpo, and ciso were assembled without committed scripts; coo committed only an assembler (`coo-framework/_scratch/_assemble.py`: it strips manifests, normalizes the Section 3 heading levels, promotes `[NEW-n]` sources, and prepends the Part banners), with its integrity audit run as one-off checks rather than a committed suite.
+   **cio — config-driven (current):** cio is migrated to the `tools/competency_tools` package. Run from the `tools/` directory:
+   - `python3 -m competency_tools.cli render cio` — renders the three `output/` parts from `cio-framework/spine/*.yaml` + `cio-framework/prose/*.md`, mapping stable source keys to numbered `[n]` citations at render time.
+   - `python3 -m competency_tools.cli audit cio` — config-driven integrity audit (forbidden dashes, bare "DORA", KPI range, citation resolution, competency headings). Returns PASS.
+   - `python3 -m competency_tools.cli validate cio` — schema validation of the spine YAML files.
+   - Or equivalently: `make render ROLE=cio`, `make audit ROLE=cio`, `make check ROLE=cio` (from `tools/`).
+
+   **cio — legacy scripts (migration oracle; read-only verifiers):** the four `_scratch/*.py` scripts are retained as the migration oracle and must not be used to regenerate `output/` (running `_assemble.py` or `_finalcheck.py` would overwrite `output/` from the old `_scratch` drafts). `_audit.py`'s swap heuristic (CHECK-5) is noisy and non-authoritative — it emits adjacency false positives inherent to the committed reference text; `_kpicheck.py` is the authoritative tight binder (PASS).
+
+   **Other roles (legacy):** cto, cpo, ciso, and coo still use per-role `_scratch/` scripts and the `_shared/_scratch/output` shape until Phase 2. coo committed only an assembler (`coo-framework/_scratch/_assemble.py`: it strips manifests, normalizes the Section 3 heading levels, promotes `[NEW-n]` sources, and prepends the Part banners), with its integrity audit run as one-off checks rather than a committed suite. cto, cpo, and ciso were assembled without committed scripts. To validate another role, re-path and re-tune (metric IDs, source count, and citation style) first.
 
 ## Architecture: the parts are one report
 

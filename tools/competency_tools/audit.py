@@ -1,0 +1,94 @@
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+from .config import load_role
+
+# Section 14 (References) is sliced out of the last part before its numbered
+# entries are counted, so numbered lists elsewhere in the part (the §8 action
+# plan, the §11 deck outline, ...) are not miscounted as reference entries. The
+# anchor is line-start ^## ; ### subsections *inside* §14 are not matched, and
+# the slice ends at the next top-level heading or end-of-text.
+_SEC14 = re.compile(r"(?ms)^#{2}\s*Section\s+14\b.*?(?=^#{2}\s|\Z)")
+# Section 7 is the single source of truth for metric definitions (CLAUDE.md):
+# a metric counts as "defined" only when bolded here, not wherever **M-NN** may
+# also appear (a toolkit reference must not mask a deleted §7 definition).
+_SEC7 = re.compile(r"(?ms)^#{2,4}\s*Section\s+7\b.*?(?=^#{2}\s|\Z)")
+# A citation key that survived rendering (lowercase slug, >=2 chars to skip the
+# documented "[n]" convention placeholder). Any match did not resolve to a
+# source in sources.yaml and would leak into the board document.
+_UNRESOLVED_CITE = re.compile(r"\[([a-z][a-z0-9-]+)\]")
+
+
+def _section(pattern: re.Pattern, texts: list[str]) -> str:
+    for txt in texts:
+        m = pattern.search(txt)
+        if m:
+            return m.group(0)
+    return ""
+
+
+def audit_role(role_yaml: Path) -> list[str]:
+    rc = load_role(role_yaml)
+    parts = [(p.file, rc.output_path(p.file).read_text(encoding="utf-8")) for p in rc.parts]
+    whole = "\n".join(t for _, t in parts)
+    fail: list[str] = []
+
+    # 1. forbidden dashes
+    for fn, txt in parts:
+        for ch in rc.forbidden_dashes:
+            if ch in txt:
+                fail.append(f"{fn}: contains forbidden dash {ch!r} ({txt.count(ch)}x)")
+
+    # 2. bare DORA
+    if rc.dora_rule:
+        for fn, txt in parts:
+            for m in re.finditer(r"DORA", txt):
+                pre = txt[max(0, m.start() - 3):m.start()]
+                post = txt[m.end():m.end() + 8]
+                if pre.endswith("EU ") or post.startswith(" (DevOps"):
+                    continue
+                ctx = txt[max(0, m.start() - 15):m.end() + 10].strip()
+                fail.append(f"{fn}: bare DORA near '...{ctx}...'")
+
+    # 3. every metric defined as bold in Section 7; 4. refs in range
+    last = rc.kpi_last
+    sec7 = _section(_SEC7, [t for _, t in parts])
+    defined = {int(x) for x in re.findall(r"\*\*M-0*(\d+)", sec7)}
+    for i in range(rc.kpi_first, last + 1):
+        if i not in defined:
+            fail.append(f"M-{i:02d} not defined in bold in Section 7")
+    refs = {int(x) for x in re.findall(r"M-0*(\d+)", whole)}
+    oor = sorted(n for n in refs if n < rc.kpi_first or n > last)
+    if oor:
+        fail.append(f"KPI refs out of range: {oor}")
+    undef = sorted(n for n in refs if rc.kpi_first <= n <= last and n not in defined)
+    if undef:
+        fail.append(f"KPI referenced but not defined: {undef}")
+
+    # 5. competency headings present
+    comps = {int(x) for x in re.findall(r"#{3,4} C-0*(\d+)", whole)}
+    miss = [n for n in range(rc.comp_first, rc.comp_last + 1) if n not in comps]
+    if miss:
+        fail.append(f"missing competency headings: {miss}")
+
+    # 6. citation resolution. Unresolved keys must not leak, and every numeric
+    #    [n] must resolve to a Section 14 entry (out-of-range [n] included).
+    unresolved = sorted(set(_UNRESOLVED_CITE.findall(whole)))
+    if unresolved:
+        fail.append(f"unresolved citation keys in output: {unresolved}")
+    cites = {int(x) for x in re.findall(r"\[(\d{1,2})\]", whole)}
+    refs14 = {int(x) for x in re.findall(r"(?m)^(\d{1,2})\.\s", _section(_SEC14, [parts[-1][1]]))}
+    dangling = sorted(cites - refs14)
+    if dangling:
+        fail.append(f"citations not in Section 14: {dangling}")
+    if len(refs14) != rc.source_count:
+        fail.append(f"Section 14 has {len(refs14)} entries, expected {rc.source_count}")
+
+    # 7. CAP-* containment (spec §3.8): capability IDs must not leak into board docs
+    for fn, txt in parts:
+        if "CAP-" in txt:
+            fail.append(f"{fn}: CAP-* token leaked into rendered output")
+
+    return fail

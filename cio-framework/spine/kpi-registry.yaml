@@ -1,0 +1,220 @@
+dora_note: "M-15..M-18 are DORA (DevOps, Four Keys)."
+metrics:
+  - id: M-01
+    name: IT spend as % of revenue
+    definition: Total IT spend divided by enterprise revenue, the headline cost-intensity ratio
+    unit: "%"
+    lead_lag: Lagging
+    primary_competency: C-02
+
+  - id: M-02
+    name: Run/Grow/Transform spend mix
+    definition: Share of IT spend across keeping the lights on, growing, and transforming the business
+    unit: "% split"
+    lead_lag: Lagging
+    primary_competency: C-02
+
+  - id: M-03
+    name: Benefits realization rate
+    definition: Realized benefits as a share of benefits promised in approved business cases
+    unit: "%"
+    lead_lag: Lagging
+    primary_competency: C-02
+
+  - id: M-04
+    name: Portfolio ROI / NPV
+    definition: Risk-adjusted return or net present value of the active investment book
+    unit: ratio or currency
+    lead_lag: Lagging
+    primary_competency: C-13
+
+  - id: M-05
+    name: Unit cost / cost-per-transaction
+    definition: IT cost per unit of business work (per transaction, per user, per order)
+    unit: currency/unit
+    lead_lag: Leading
+    primary_competency: C-02
+
+  - id: M-06
+    name: Cloud cost efficiency (waste %)
+    definition: Share of cloud spend that is unused, idle, or unoptimized (FinOps)
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-02
+
+  - id: M-07
+    name: Digital revenue contribution
+    definition: Share of enterprise revenue generated through digital channels, products, or models
+    unit: "%"
+    lead_lag: Lagging
+    primary_competency: C-03
+
+  - id: M-08
+    name: Digital & AI initiative success rate
+    definition: Share of digital/AI initiatives that meet their predefined target outcomes
+    unit: "%"
+    lead_lag: Lagging
+    primary_competency: C-01
+
+  - id: M-09
+    name: Innovation pipeline conversion
+    definition: Share of funded experiments that reach production and deliver measured value
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-03
+
+  - id: M-10
+    name: Application rationalization rate
+    definition: Share of the application estate retired, consolidated, or replaced over a period
+    unit: "%"
+    lead_lag: Lagging
+    primary_competency: C-07
+
+  - id: M-11
+    name: Technical debt remediation
+    definition: Progress reducing prioritized technical debt (backlog burndown or % effort allocated)
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-05
+
+  - id: M-12
+    name: Target-platform migration progress
+    definition: Share of workloads or applications moved to the target cloud/platform
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-06
+
+  - id: M-13
+    name: Data quality & governance maturity
+    definition: Composite of data quality scores and data-governance maturity (DAMA/DCAM-informed)
+    unit: index/score
+    lead_lag: Leading
+    primary_competency: C-08
+
+  - id: M-14
+    name: AI governance coverage
+    definition: Share of AI/ML use cases under formal governance (inventory, risk tier, controls)
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-08
+
+  - id: M-15
+    name: Deployment frequency
+    definition: "How often the organization deploys changes to production. DORA (DevOps, Four Keys)"
+    unit: count/time
+    lead_lag: Leading
+    primary_competency: C-09
+
+  - id: M-16
+    name: Lead time for changes
+    definition: "Time from code committed to running in production. DORA (DevOps, Four Keys)"
+    unit: duration
+    lead_lag: Leading
+    primary_competency: C-09
+
+  - id: M-17
+    name: Change failure rate
+    definition: "Share of deployments causing a degraded service needing remediation. DORA (DevOps, Four Keys)"
+    unit: "%"
+    lead_lag: Lagging
+    primary_competency: C-09
+
+  - id: M-18
+    name: Failed-deployment recovery time
+    definition: "Time to restore service after a failed deployment. DORA (DevOps, Four Keys)"
+    unit: duration
+    lead_lag: Lagging
+    primary_competency: C-09
+
+  - id: M-19
+    name: Flow efficiency / throughput
+    definition: Active work time as a share of total lead time, or delivered units per period
+    unit: "% or count"
+    lead_lag: Leading
+    primary_competency: C-09
+
+  - id: M-20
+    name: Service availability
+    definition: Uptime of critical services against target (the reliability headline)
+    unit: "%"
+    lead_lag: Lagging
+    primary_competency: C-10
+
+  - id: M-21
+    name: SLA / XLA attainment
+    definition: Share of service-level and experience-level targets met
+    unit: "%"
+    lead_lag: Lagging
+    primary_competency: C-10
+
+  - id: M-22
+    name: Major incident rate & MTTR
+    definition: Frequency of major incidents and mean time to restore service
+    unit: count + duration
+    lead_lag: Lagging
+    primary_competency: C-10
+
+  - id: M-23
+    name: ITSM change success rate
+    definition: Share of changes implemented without failure or rollback (ITIL change practice)
+    unit: "%"
+    lead_lag: Lagging
+    primary_competency: C-10
+
+  - id: M-24
+    name: Vendor performance attainment
+    definition: Share of vendor/managed-service scorecard and SLA targets met
+    unit: "%"
+    lead_lag: Lagging
+    primary_competency: C-11
+
+  - id: M-25
+    name: Sourcing mix ratio
+    definition: Balance of delivery capacity across FTE, managed services, and automation
+    unit: ratio
+    lead_lag: Leading
+    primary_competency: C-11
+
+  - id: M-26
+    name: Audit & regulatory findings
+    definition: Count, severity, and closure rate of audit and regulator findings
+    unit: "count + %"
+    lead_lag: Lagging
+    primary_competency: C-13
+
+  - id: M-27
+    name: Operational resilience (RTO/RPO)
+    definition: Share of critical services meeting recovery-time and recovery-point objectives
+    unit: "%"
+    lead_lag: Lagging
+    primary_competency: C-12
+
+  - id: M-28
+    name: Security posture
+    definition: Cyber maturity (NIST CSF 2.0) and critical-vulnerability remediation time
+    unit: score + duration
+    lead_lag: Leading
+    primary_competency: C-12
+
+  - id: M-29
+    name: Engagement & regretted attrition
+    definition: Workforce engagement score and the rate of regretted (unwanted) attrition
+    unit: "score + %"
+    lead_lag: Lagging
+    primary_competency: C-14
+
+  - id: M-30
+    name: Critical-skills & succession coverage
+    definition: Share of critical roles with ready successors and required skills covered (SFIA-informed)
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-14
+
+  - id: M-31
+    name: Business-partner satisfaction (IT NPS)
+    definition: Satisfaction or net promoter score of business stakeholders toward IT as a partner
+    unit: score/NPS
+    lead_lag: Lagging
+    primary_competency: C-04
+
+worked_example_suggestions: [M-16, M-01, M-02, M-05, M-06, M-03, M-10, M-20, M-08]
