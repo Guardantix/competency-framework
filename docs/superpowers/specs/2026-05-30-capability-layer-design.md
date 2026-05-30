@@ -25,8 +25,8 @@
 |---|---|
 | **Clustering corpus** | The **five roles that have competency lists**: cio (from `cio-framework/spine/competencies.yaml`) + cto/cpo/ciso/coo (from `<role>-framework/_shared/competencies.md`) = **70 competencies** (14 each). CAIO is *not* clustered — it exists only as a master prompt (`prompts/caio-framework.md`) and is Phase-2 native authoring (#9). The spec's "six roles" is five-with-lists; the ≥2-role existence check works fine at five. |
 | **Clustering methodology** | **Bottom-up affinity clustering, validated top-down against SFIA 9.** Cluster the 70 competencies into ~30–60 capabilities, then anchor + reconcile against the SFIA 9 taxonomy (catch over-merges and over-splits). Not a wholesale top-down derivation — SFIA is the validation lens, not the scaffold (it is IT-centric and misses ops/leadership). |
-| **Anchoring depth** | A **list of 1–3 verified SFIA 9 skill codes** per capability (primary first); **O\*NET** for ops/leadership gaps; an explicit **`[UNVERIFIED]` / no-clean-anchor tag** when neither fits. Every code verified live; none invented. |
-| **Provenance capture + "no 1:1 rename"** | Read the five lists **in place** (no spine migration). Each capability's `seeded_by[]` stores `{role, competency, name}` so the library is self-auditing. **No-rename** = `seeded_by` spans ≥2 *distinct* roles **AND** the capability `name` is not the verbatim name of any single seed. |
+| **Anchoring depth** | A **list of 1–3 verified SFIA 9 skill codes** per capability (primary first); **O\*NET** for ops/leadership gaps; an explicit **`[UNVERIFIED]` / no-clean-anchor tag** when neither fits. Every code verified live; none invented. Codes are not self-attested: they resolve against a **pinned SFIA 9 code catalogue** (and an O\*NET used-elements registry) checked in with version + access-date evidence (§4, §5 A3). |
+| **Provenance capture + "no 1:1 rename"** | Read the five lists **in place** (no spine migration). Each capability's `seeded_by[]` stores `{role, competency, name}` so the library is self-documenting. The stored name is **not** trusted: the validator re-derives `(role, C-id, name)` from the source files and asserts every seed matches (role known, C-id exists, name matches after normalization) — `seeded_by` is a **checked mirror**, not a self-attested claim (§5 A7). **No-rename** = `seeded_by` spans ≥2 *distinct* roles **AND** the capability `name` is not the verbatim name of any single seed. |
 
 ---
 
@@ -34,11 +34,11 @@
 
 A five-step pipeline over the 70 competencies:
 
-1. **Extract** `(role, C-id, name, one-line definition)` for all 70 competencies from the five sources, parsing each format in place:
+1. **Extract** `(role, C-id, name, one-line definition)` for all 70 competencies from the five sources, parsing each format in place via a small reusable reader (`competency_sources.py`, §6) with a per-role extractor:
    - cio — `cio-framework/spine/competencies.yaml` (structured: `id`, `name`, `definition`).
    - cto, cpo, coo — `_shared/competencies.md` markdown tables (columns differ; coo embeds archetype/KPI columns).
    - ciso — `_shared/competencies.md` markdown bullet list (`**C-NN Name** — definition`).
-   No intermediate normalized file is created; the extraction feeds clustering directly and the result is recorded as `seeded_by` provenance in the library.
+   No intermediate normalized file is created (this is read-only extraction, **not** a spine migration); the extraction feeds clustering directly and the result is recorded as `seeded_by` provenance in the library. **The same reader is the validation oracle** — `capabilities validate` re-runs it to verify every `seeded_by` entry against the live source files (§5 A7), so the reader is needed regardless and stored seed names can never drift unnoticed.
 
 2. **Affinity-cluster** the 70 into candidate capabilities. The corpus has three strata:
    - **Cross-cutting executive** (seeded by 4–5 roles): strategy & roadmapping; stakeholder influence & executive communication; financial/economic management; talent, culture & org design; governance & regulatory fluency; risk & resilience; data/AI enablement; transformation & innovation.
@@ -70,11 +70,11 @@ capabilities:
     name: Strategy translation and roadmapping
     definition: Convert enterprise or functional strategy into a sequenced, owned delivery roadmap and set of bets.
     anchor:
-      sfia9: ["<verified-sfia9-code>"]   # list of VERIFIED SFIA 9 codes, primary first; [] if none. Never invented — verified live at extraction.
-      onet: null                   # O*NET element id(s) for ops/leadership gaps; null if SFIA suffices.
-      status: anchored             # anchored | unverified
-      note: ""                     # optional rationale (required when status: unverified or onet is used)
-    seeded_by:                     # clustering provenance; the source-of-truth for the >=2-role check (§3.8 Tier A)
+      sfia9: ["<verified-sfia9-code>"]   # VERIFIED SFIA 9 codes, primary first; [] if none. Each must resolve to the pinned catalogue (A3). Never invented.
+      onet: null                   # O*NET element id(s) for ops/leadership gaps; each must resolve to the O*NET registry; null if SFIA suffices.
+      status: anchored             # anchored | unverified  (must be consistent with whether resolved codes are present — A3)
+      note: ""                     # rationale; REQUIRED when status: unverified or when an O*NET element is used
+    seeded_by:                     # clustering provenance, re-verified against source files each run (A7). >=2 distinct roles (A1).
       - { role: cio, competency: C-01, name: Enterprise Technology Strategy and Roadmapping }
       - { role: cto, competency: C-01, name: Technology Vision, Strategy and Bets }
       - { role: cpo, competency: C-01, name: Product Vision and Strategy }
@@ -89,10 +89,37 @@ migrations: []   # append-only alias log: every superseded id -> replacement(s).
 
 **Two refinements over the spec's §3.6 representative schema** (folded back into §3.6 during staleness):
 
-1. **`seeded_by[].name`** — the source competency's name. Makes the library self-auditing and lets the no-rename lint run without re-parsing five heterogeneous markdown files. The source lists are locked contracts in Phase 1, so drift risk is low.
+1. **`seeded_by[].name`** — the source competency's name. Makes the library self-documenting and is the basis of the no-rename lint (A4). It is **not trusted on its own**: A7 re-derives the name from the source file and fails on any mismatch, so it is a checked mirror, not an unverifiable claim.
 2. **`anchor.status` (+ `note`)** — promotes the "[UNVERIFIED] / no clean anchor" state from prose to a machine-checkable field, satisfying the gate's "anchored **or** explicitly [UNVERIFIED]" with `status: unverified`.
 
 `id` immutability, `state`, `superseded_by`, and the append-only `migrations` log are exactly as §3.8.
+
+### 4a. Pinned anchor registries (closes anchor self-attestation)
+
+A code in `anchor.sfia9`/`anchor.onet` must resolve to a checked-in, version-pinned registry — not merely be a non-empty string. Two corpus-level files under `capabilities/`:
+
+```yaml
+# capabilities/anchors-sfia9.yaml — the SFIA 9 skill catalogue, transcribed + verified live once.
+version: "9"
+accessed: 2026-05-30
+source_url: https://sfia-online.org/en/sfia-9
+skills:                       # the authoritative code -> official-name map; covers >= every code the library uses
+  "<SFIA9-CODE>": "<official skill name>"   # every entry transcribed from the published SFIA 9 list + verified live; none invented
+  # ...
+```
+
+```yaml
+# capabilities/anchors-onet.yaml — O*NET used-elements registry (O*NET is too large to pin wholesale).
+taxonomy: O*NET-SOC 2019      # or the live O*NET-OnLine content model version at access time
+accessed: 2026-05-30
+elements:                     # only the elements the library actually anchors to, each with live-verification evidence
+  - id: "<onet-element-id>"
+    title: "<official title>"
+    url: "<onet-online url>"
+    note: "<why SFIA does not cover this; what it anchors>"
+```
+
+The registries carry the live-verification evidence (version, access date, source URL). `capabilities validate` (A3) checks every library anchor code is present in the matching registry; this turns "invented/typo/obsolete code" from a silent pass into a hard failure. A genuinely un-anchorable capability uses `status: unverified` + a `note` instead of an empty-but-anchored claim.
 
 ---
 
@@ -106,10 +133,11 @@ Status-aware, run from `tools/`. In `provisional` mode it enforces **Tier A** an
 |---|---|
 | A1 | Every `active` capability is `seeded_by` ≥2 **distinct** roles. |
 | A2 | Total `active` capabilities ∈ **[30, 60]**. |
-| A3 | Every `active` capability is anchored (`sfia9` or `onet` non-empty) **or** `anchor.status: unverified` — unverified capabilities are **counted and listed loudly**, never silently passed. |
+| A3 | **Anchor resolves, not just non-empty.** Every `anchor.sfia9` code is present in `anchors-sfia9.yaml` and every `anchor.onet` id is present in `anchors-onet.yaml`; `anchor.status` is consistent (`anchored` ⟺ ≥1 resolved code present; `unverified` ⟺ no resolved code); a `note` is present whenever `status: unverified` or an O\*NET element is used. Capabilities with `status: unverified` are **counted and listed loudly**, never silently passed. |
 | A4 | **No 1:1 rename:** an `active` capability's `name` does not equal (normalized: case/whitespace/punctuation-folded) the `name` of any single one of its seeds. |
 | A5 | cio `maps_to`: every target resolves to an `active` CAP-\*; cio maps to **≥5** distinct active capabilities; every cio competency maps to ≥1. |
 | A6 | Integrity: CAP-id format (`CAP-[a-z0-9-]+`) + uniqueness; every `superseded` capability has non-empty `superseded_by` **and** a `migrations` entry; no `superseded_by` / `maps_to` reference dangles. |
+| A7 | **Seed-source verification (closes provenance self-attestation).** For every `seeded_by` entry, re-derive the competency from the live source file via the `competency_sources` reader and assert: the `role` is one of the five; the `C-id` exists in that role's source; the stored `name` matches the source name under the A4 normalization. Fail on any stale, missing, mismatched, or duplicated seed. `seeded_by` is thus validated against external evidence, not trusted as written. |
 
 **Tier B — printed as DEFERRED in provisional mode; enforced under `--promote`:**
 
@@ -131,17 +159,21 @@ These three guards from §3.8 remain enforced by tooling, not prose:
 
 ## 6. Tooling
 
-- **New `tools/competency_tools/capabilities.py`:** dataclasses (`Capability`, `Anchor`, `Seed`, `CapabilityLibrary`) + `load_library(path)` + `validate_capabilities(library, role_maps)` returning a structured result (Tier-A failures, Tier-B deferred-or-failures). One responsibility: typed access + status-aware validation of the library.
+- **New `tools/competency_tools/competency_sources.py`:** the read-only competency reader with a per-role extractor (cio from spine YAML; cto/cpo/coo from markdown tables; ciso from the bullet list). `iter_competencies(role) -> [(C-id, name, definition)]` and a `competency(role, c_id)` lookup. Used both as the clustering input (§3 step 1) and as the **A7 validation oracle**. Tolerant of the locked formats; raises on an unknown role or a malformed source rather than silently returning empty.
+- **New `tools/competency_tools/capabilities.py`:** dataclasses (`Capability`, `Anchor`, `Seed`, `CapabilityLibrary`, anchor-registry loaders) + `load_library(path)` + `validate_capabilities(library, *, sources, sfia9, onet, role_maps)` returning a structured result (Tier-A failures, Tier-B deferred-or-failures). It is injected with the source reader and the two pinned registries so A3/A7 check external evidence. One responsibility: typed access + status-aware validation.
+- **New corpus files** under `capabilities/`: `capability-library.yaml`, `anchors-sfia9.yaml` (pinned SFIA 9 catalogue), `anchors-onet.yaml` (O\*NET used-elements registry).
 - **`cli.py`:** add a `capabilities validate [--promote]` subcommand (provisional: Tier A + list deferred Tier B; `--promote`: Tier A + Tier B + migrations completeness). Extend `validate <role>` per §5.
 - **`Makefile`:** add `make capabilities` (≙ `capabilities validate cio`) alongside `render` / `audit` / `check`.
-- **`tools/README.md`:** document `capabilities validate`.
-- **TDD throughout:** fixture libraries that each trip exactly one Tier-A check (1-role capability → A1; 29 or 61 capabilities → A2; unanchored+untagged → A3; verbatim rename → A4; cio<5 / dangling target → A5; bad id / dangling supersede → A6), plus a cio integration test that `capabilities validate cio` passes Tier A and prints the Tier-B deferral.
+- **`tools/README.md`:** document `capabilities validate` and the anchor registries.
+- **TDD throughout:** fixture libraries + a fixture source set / fixture registries, each tripping exactly one check (1-role capability → A1; 29 or 61 capabilities → A2; code absent from the registry / `anchored` with no resolved code / O\*NET without a note → A3; verbatim rename → A4; cio<5 / dangling target → A5; bad id / dangling supersede → A6; stale-or-fabricated seed name / unknown C-id → A7), plus a cio integration test that `capabilities validate cio` passes Tier A against the **real** sources + registries and prints the Tier-B deferral.
 
 ---
 
 ## 7. No-regression gate (must hold before 1b is done — STOP and checkpoint)
 
 - `capability-library.yaml`: ~30–60 active capabilities, `status: provisional`, every capability `seeded_by` ≥2 roles, every capability anchored or explicitly `unverified`, no 1:1 rename.
+- Every `seeded_by` entry **verified against the live source file** (role/C-id/name) — no fabricated or stale provenance (A7).
+- Every anchor code **resolves to the pinned `anchors-sfia9.yaml` / `anchors-onet.yaml`** with consistent `status` — no invented/typo/obsolete codes (A3); registries carry version + access-date evidence.
 - cio `maps_to` authored (≥5 distinct), every target an `active` CAP-\*.
 - `capabilities validate cio` passes **Tier A** and explicitly **lists the deferred Tier-B** invariants (neither blocks forever nor silently accepts).
 - **No regression:** `render cio` still byte-matches committed `output/` (maps_to is never rendered — the generated `_shared` competencies view omits it, so no CAP-\* leak path); `audit cio` still PASS incl. CAP-\* containment; full pytest suite + `ruff check` green.
@@ -152,8 +184,8 @@ These three guards from §3.8 remain enforced by tooling, not prose:
 
 Updated before the PR opens, in the `arch/capability-layer` branch:
 
-- **The main spec** (`...-data-model-and-prompt-engine-design.md`) — fold the two §3.6 refinements (`seeded_by[].name`, `anchor.status`) into the schema and note the Tier-A checks are now concretely specified in this 1b doc.
-- **`CLAUDE.md`** — add the `capabilities/` corpus dir, the `capabilities validate` command and `make capabilities`, and the capability-layer description (provisional library; cio `maps_to` authored; CAP-\* containment).
+- **The main spec** (`...-data-model-and-prompt-engine-design.md`) — fold the two §3.6 refinements (`seeded_by[].name`, `anchor.status`) and the pinned anchor registries into the schema, and note the Tier-A checks (incl. A3 anchor-resolution and A7 seed-source verification) are now concretely specified in this 1b doc.
+- **`CLAUDE.md`** — add the `capabilities/` corpus dir (`capability-library.yaml` + `anchors-sfia9.yaml` + `anchors-onet.yaml`), the `capabilities validate` command and `make capabilities`, and the capability-layer description (provisional library; cio `maps_to` authored; seed/anchor verified against source + pinned registries; CAP-\* containment).
 - **`cio-framework/_scratch/_orchestrator-notes.md`** — note cio `maps_to` authored against the capability library.
 - **`cio-framework/output/_RUN-SUMMARY.md`** — note the capability layer was added (cio board-doc bytes unchanged).
 - **`tools/README.md`** — the new command.
@@ -172,3 +204,4 @@ Updated before the PR opens, in the `arch/capability-layer` branch:
 - **Role-unique competencies.** Handled by §3 step 3 (map up to a shared capability, don't mint a 1-role capability) — never forced into the library, never dropped from the role.
 - **SFIA coverage of ops/leadership.** Handled by the O\*NET fallback + explicit `unverified` tag; A3 surfaces every gap loudly rather than fabricating an anchor.
 - **`maps_to` leaking CAP-\* into board docs.** Prevented by the Plan-1a containment audit (A-token scan of `output/` + `_shared/*.md`); re-verified in §7.
+- **Self-attesting gates (adversarial-review finding).** A library that only validates fields *inside itself* could pass with fabricated provenance or invented anchors. Closed by checking **external evidence**: A7 re-derives every seed from the source files via `competency_sources`, and A3 resolves every anchor code against the pinned `anchors-sfia9.yaml` / `anchors-onet.yaml`. The cost — re-parsing the heterogeneous source formats and transcribing the SFIA 9 catalogue once — is borne by the reader that clustering needs anyway and a one-time, reusable, version-pinned fixture.
