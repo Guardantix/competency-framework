@@ -2,10 +2,11 @@
 """Assemble the three COO output files from the _scratch drafts.
 Strips manifests, normalizes heading levels, promotes [NEW-1] -> [53],
 prepends canonical Part banners. coo-tuned."""
-import os, re
+import os
 
-SCRATCH = "/home/guardantix/workspace/vaults/competency-framework/coo-framework/_scratch"
-OUT = "/home/guardantix/workspace/vaults/competency-framework/coo-framework/output"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+SCRATCH = SCRIPT_DIR
+OUT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "output"))
 
 def body(fn):
     with open(os.path.join(SCRATCH, fn), encoding="utf-8") as f:
@@ -45,10 +46,11 @@ def fix_cd(text):
             out.append(line)
     return "\n".join(out)
 
-banner = lambda part, sub, secs: (
-    "# The World-Class COO Competency Framework\n\n"
-    f"**Part {part} of 3: {sub} (Sections {secs}).** Version 1.0, prepared 2026-05-30.\n"
-)
+def banner(part, sub, secs):
+    return (
+        "# The World-Class COO Competency Framework\n\n"
+        f"**Part {part} of 3: {sub} (Sections {secs}).** Version 1.0, prepared 2026-05-30.\n"
+    )
 
 # ---- Part 1: Sections 1-4 ----
 sec3 = "## Section 3. COO Competency Framework\n\n" + demote_one(body("section3-domainsAB.md")) + "\n\n" + fix_cd(body("section3-domainsCD.md"))
@@ -80,6 +82,7 @@ files = {
     "coo-framework-part2-assessment-and-metrics.md": part2,
     "coo-framework-part3-plans-toolkits-references.md": part3,
 }
+os.makedirs(OUT, exist_ok=True)
 for fn, txt in files.items():
     with open(os.path.join(OUT, fn), "w", encoding="utf-8") as f:
         f.write(txt)

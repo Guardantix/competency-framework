@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import re, pathlib
 
-ROOT = pathlib.Path("/home/guardantix/workspace/vaults/competency-framework/cio-framework")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCR = ROOT / "_scratch"
 OUT = ROOT / "output"
 OUT.mkdir(exist_ok=True)
