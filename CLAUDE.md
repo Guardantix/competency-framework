@@ -4,16 +4,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-This is an **Obsidian vault** (note the `.obsidian/` directory) that produces **world-class competency frameworks for executive technology roles**: CTO, CIO, CPO, and CISO. The deliverables are board-ready research documents, not software. The "code" here is an orchestration *methodology* (the master prompts) plus a small set of Python validation scripts.
+This is an **Obsidian vault** (note the `.obsidian/` directory) that produces **world-class competency frameworks for senior executive roles**: CTO, CIO, CPO, CISO, and COO (the first four are technology and product seats; COO is the operations seat). The deliverables are board-ready research documents, not software. The "code" here is an orchestration *methodology* (the master prompts) plus a small set of Python validation scripts.
 
 **Version control.** This vault is a git repo with a **private** remote at `Guardantix/competency-framework` (SSH `origin`), default branch `main`. `.gitignore` excludes only Obsidian UI state (`.obsidian/workspace.json`) and Python caches (`__pycache__/`, `*.pyc`); the rest of `.obsidian/` config and the `_scratch/` working dirs are intentionally tracked. No Claude attribution in commits/PRs (see global settings).
 
 **Staleness is the branch's job.** All documentation a branch makes stale — `CLAUDE.md`, the role's `_scratch/_orchestrator-notes.md` and `_dispatch-prompts.md`, `output/_RUN-SUMMARY.md`, and any `_shared/` contract it touches — is updated in that same branch before the PR opens; the merged PR is the complete atomic unit. In particular, a branch that edits a `_shared/` contract or a `_scratch/` section draft re-assembles (and, for cio, re-audits) the affected `output/` files in the same branch, so `output/` never lags its inputs.
 
-Each role lives in `<role>-framework/` (`cto-framework/`, `cio-framework/`, `cpo-framework/`, `ciso-framework/`) with the same three-directory shape:
+Each role lives in `<role>-framework/` (`cto-framework/`, `cio-framework/`, `cpo-framework/`, `ciso-framework/`, `coo-framework/`) with the same three-directory shape:
 
 - `_shared/` — the **locked contracts** every sub-agent inherits (see below).
-- `_scratch/` — per-sub-agent section drafts, the orchestrator's notes, and (cio only) the validation scripts.
+- `_scratch/` — per-sub-agent section drafts, the orchestrator's notes, and the assembly/validation scripts (cio has the full suite; coo has a committed `_assemble.py` only).
 - `output/` — the three assembled final files plus `_RUN-SUMMARY.md`.
 
 `prompts/<role>-framework.md` is the master research prompt and the **entry point** for (re)generating that role's framework.
@@ -29,7 +29,7 @@ There is no build/lint/test toolchain. Two operations matter:
    - `python3 cio-framework/_scratch/_kpicheck.py` — tight verifier that each distinctive metric phrase binds to its correct `M-id`.
    - `python3 cio-framework/_scratch/_finalcheck.py` — runs assemble + audit and writes results to `_scratch/_verify_result.txt` (use when stdout is unreliable).
 
-   **These scripts are cio-tuned, not generic.** They hardcode absolute cio paths, the `M-01..M-31` range, `49` sources, the canonical metric phrases, and the `[n]` citation regex. Running them against another role produces garbage. To validate cto/cpo/ciso, re-path and re-tune (metric IDs, source count, and citation style) first. cto and cpo/ciso were assembled without committed scripts.
+   **These scripts are cio-tuned, not generic.** They resolve their own paths relative to the script's location (so they run from any checkout) but hardcode the `M-01..M-31` range, `49` sources, the canonical metric phrases, and the `[n]` citation regex. Running them against another role produces garbage. To validate another role, re-path and re-tune (metric IDs, source count, and citation style) first. cto, cpo, and ciso were assembled without committed scripts; coo committed only an assembler (`coo-framework/_scratch/_assemble.py`: it strips manifests, normalizes the Section 3 heading levels, promotes `[NEW-n]` sources, and prepends the Part banners), with its integrity audit run as one-off checks rather than a committed suite.
 
 ## Architecture: the parts are one report
 
@@ -49,10 +49,10 @@ The invariants that tie them together:
 The orchestrator writes these *first*, sequentially, before spawning any sub-agent — parallel agents diverge (rename competencies, collide KPI IDs, invent citations) unless the shared vocabulary is fixed up front. Every sub-agent reads all of them in full before writing:
 
 - `competencies.md` — 14 competencies (`C-01..C-14`) in 4 domains, with locked IDs/names and each competency's "Primary KPI refs".
-- `kpi-registry.md` — the locked metric registry (contiguous `M-01..M-NN`), one row per metric. **The count differs per role** (cio has 31); the invariant is "locked, contiguous IDs," not a specific number.
-- `sources.md` — the master verified citation list. Sub-agents cite *only* from here. **Citation style differs per role:** cio uses `[n]`, cto uses `[S-NN]`.
+- `kpi-registry.md` — the locked metric registry (contiguous `M-01..M-NN`), one row per metric. **The count differs per role** (cio and coo have 31); the invariant is "locked, contiguous IDs," not a specific number.
+- `sources.md` — the master verified citation list. Sub-agents cite *only* from here. **Citation style differs per role:** cio and coo use `[n]`, cto uses `[S-NN]`.
 - `style.md` — the binding style + integrity contract (see Integrity rules below).
-- `archetypes.md` — **CTO only.** A four-archetype model (`A-01..A-04`); every CTO competency carries an archetype-weighting note.
+- `archetypes.md` — **CTO only.** A four-archetype model (`A-01..A-04`); every CTO competency carries an archetype-weighting note. (COO also uses archetypes, the seven publicly published Bennett and Miles COO archetypes `A-01..A-07`, but embeds them inside its `competencies.md` rather than a separate file.)
 
 ### Generation pipeline (contract-first, then parallel fan-out)
 
@@ -66,10 +66,9 @@ The per-agent section assignments and assembly map are not reproduced here — t
 
 These come from `_shared/style.md` and are checked during reconciliation. Honor them in any edit to framework content:
 
-- **No em-dashes** (nor en-dash, horizontal bar, figure dash, or minus sign). Use commas, colons, parentheses, or restructure. A single one fails the audit. Hyphens in numeric ranges (`2022-2026`) are fine.
 - **Never fabricate** a URL, publication date, access date, or statistic. If a fact cannot be verified live, write the claim and tag it `[UNVERIFIED - confirm before use]`. A tagged gap is the rewarded outcome; a fabricated citation is a critical failure.
 - **Cite only from `_shared/sources.md`.** Every citation must resolve to a Section 14 entry.
-- **Locked identifiers.** Never rename or renumber competency IDs (`C-01..`), KPI IDs (`M-01..`), or CTO archetype IDs (`A-01..`).
+- **Locked identifiers.** Never rename or renumber competency IDs (`C-01..`), KPI IDs (`M-01..`), or archetype IDs (`A-01..`, CTO and COO).
 - **DORA disambiguation.** Never write bare "DORA". Always "DORA (DevOps, Four Keys)" for the delivery metrics or "EU DORA (Digital Operational Resilience Act)" for the regulation.
-- **Crosswalk Integrity Protocol** (for proprietary instruments: Korn Ferry, Spencer Stuart, Gartner). Map only to publicly documented structure; reproduce no proprietary definitions/lists. Tag every mapping with Confidence (High/Medium/Low) plus `[Public-documented]` or `[Inferred]`. Prefer "no public basis" over an invented cell.
+- **Crosswalk Integrity Protocol** (for proprietary instruments: Korn Ferry, Spencer Stuart, Gartner, Heidrick & Struggles). Map only to publicly documented structure; reproduce no proprietary definitions/lists. Tag every mapping with Confidence (High/Medium/Low) plus `[Public-documented]` or `[Inferred]`. Prefer "no public basis" over an invented cell.
 - **De-duplicate by reference.** KPIs expand only in §7; failure modes get full treatment only in §12; overlapping competencies cross-reference later sections rather than repeating.

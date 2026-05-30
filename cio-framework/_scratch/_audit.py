@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import re, pathlib
 
-ROOT = pathlib.Path("/home/guardantix/workspace/vaults/competency-framework/cio-framework")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "output"
 P1 = (OUT / "cio-framework-part1-framework-and-crosswalks.md").read_text(encoding="utf-8")
 P2 = (OUT / "cio-framework-part2-assessment-and-metrics.md").read_text(encoding="utf-8")
