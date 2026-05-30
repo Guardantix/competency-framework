@@ -1,7 +1,7 @@
 # Capability Layer — Plan 1b Design Spec
 
 - **Date:** 2026-05-30
-- **Status:** Approved design (brainstorming complete). Ready for implementation planning (writing-plans).
+- **Status:** Approved design (brainstorming complete), hardened across three adversarial-review rounds. Ready for implementation planning (writing-plans). The parent design spec §3.6/§3.8 is reconciled to this doc in the same branch (see §8); the code-describing binding docs (CLAUDE.md, README, notes, run-summary) are updated as the final implementation task per the repo's staleness rule.
 - **Scope:** **Plan 1b only** — the lightweight, versioned capability layer: cluster the five roles' competencies into a role-agnostic `capability-library.yaml`, anchor each capability to SFIA 9 (O\*NET fallback), author cio's binary `maps_to`, and add a status-aware `capabilities validate` command enforcing Tier A. Out of scope: migrating cto/cpo/ciso/coo into spine form, authoring their `maps_to`, the Tier-B promotion to `stable`, and the personal layer (all Phase 2 / issue #9).
 - **Builds on:**
   - `docs/superpowers/specs/2026-05-30-data-model-and-prompt-engine-design.md` — the approved Phase-1 design. **This document refines §3.6 (capability schema) and makes §3.8 (the two-tier validation contract) concrete.** §1, §3.8, and §H are locked and not relitigated.
@@ -25,7 +25,7 @@
 |---|---|
 | **Clustering corpus** | The **five roles that have competency lists**: cio (from `cio-framework/spine/competencies.yaml`) + cto/cpo/ciso/coo (from `<role>-framework/_shared/competencies.md`) = **70 competencies** (14 each). CAIO is *not* clustered — it exists only as a master prompt (`prompts/caio-framework.md`) and is Phase-2 native authoring (#9). The spec's "six roles" is five-with-lists; the ≥2-role existence check works fine at five. |
 | **Clustering methodology** | **Bottom-up affinity clustering, validated top-down against SFIA 9.** Cluster the 70 competencies into ~30–60 capabilities, then anchor + reconcile against the SFIA 9 taxonomy (catch over-merges and over-splits). Not a wholesale top-down derivation — SFIA is the validation lens, not the scaffold (it is IT-centric and misses ops/leadership). |
-| **Anchoring depth** | A **list of 1–3 verified SFIA 9 skill codes** per capability (primary first); **O\*NET** for ops/leadership gaps; an explicit **`[UNVERIFIED]` / no-clean-anchor tag** when neither fits. Every code verified live; none invented. Codes are not self-attested: they resolve against anchor registries (SFIA 9 catalogue + O\*NET used-elements) that are themselves **reproducibly generated from checksummed, re-downloadable authoritative exports** — regeneration-equality and per-export checksums are enforced, so a code can't be faked by editing a YAML (§4a, §5 A3+A8). |
+| **Anchoring depth** | A **list of 1–3 SFIA 9 skill codes** per capability (primary first); **O\*NET** for ops/leadership gaps; an explicit **`[UNVERIFIED]` / no-clean-anchor tag** when neither fits. **SFIA is license-restricted** — its content may not be committed — so only **bare codes** (identifiers, per the repo's Crosswalk Integrity Protocol: map to public structure, reproduce no proprietary names/lists) plus a checksummed **verification attestation** are committed; the authoritative SFIA check is a **local `verify-anchors`** run against a licensed export, deliberately kept out of CI. **O\*NET is public domain**, so it keeps the reproducible committed-export model. CI's Tier-A gate is deterministic from committed artifacts only (§4a, §5 A3+A8, §6). |
 | **Provenance capture + "no 1:1 rename"** | Read the five lists **in place** (no spine migration). Each capability's `seeded_by[]` stores `{role, competency, name}` so the library is self-documenting. The stored name is **not** trusted: the validator re-derives `(role, C-id, name)` from the source files and asserts every seed matches (role known, C-id exists, name matches after normalization) — `seeded_by` is a **checked mirror**, not a self-attested claim (§5 A7). **No-rename** = `seeded_by` spans ≥2 *distinct* roles **AND** the capability `name` is not the verbatim name of any single seed. |
 
 ---
@@ -70,8 +70,8 @@ capabilities:
     name: Strategy translation and roadmapping
     definition: Convert enterprise or functional strategy into a sequenced, owned delivery roadmap and set of bets.
     anchor:
-      sfia9: ["<verified-sfia9-code>"]   # VERIFIED SFIA 9 codes, primary first; [] if none. Each must resolve to the pinned catalogue (A3). Never invented.
-      onet: null                   # O*NET element id(s) for ops/leadership gaps; each must resolve to the O*NET registry; null if SFIA suffices.
+      sfia9: ["<SFIA9-CODE>"]      # BARE SFIA codes only (identifiers, no names — license). Each must be in the attestation's skill_codes (A3). Never invented.
+      onet: null                   # O*NET element id(s) for ops/leadership gaps; each must resolve to anchors-onet.yaml; null if SFIA suffices.
       status: anchored             # anchored | unverified  (must be consistent with whether resolved codes are present — A3)
       note: ""                     # rationale; REQUIRED when status: unverified or when an O*NET element is used
     seeded_by:                     # clustering provenance, re-verified against source files each run (A7). >=2 distinct roles (A1).
@@ -94,54 +94,56 @@ migrations: []   # append-only alias log: every superseded id -> replacement(s).
 
 `id` immutability, `state`, `superseded_by`, and the append-only `migrations` log are exactly as §3.8.
 
-### 4a. Anchor registries — reproducible, checksummed derivatives (closes anchor self-attestation)
+### 4a. Anchor provenance — split by license (closes anchor self-attestation without breaking CI)
 
-A code in `anchor.sfia9`/`anchor.onet` must resolve to a checked-in registry — but a hand-typed registry just **moves** the trust boundary (an invented code could be added to both the library and the registry). So the registries are **generated artifacts, not hand-authored**: each is the deterministic output of a generator run over a **pinned, checksummed authoritative export**, and validation re-checks both the checksum and the regeneration.
+A code in `anchor.sfia9`/`anchor.onet` must resolve to a checked-in artifact — but a hand-typed list just **moves** the trust boundary, and (the harder constraint) **SFIA content may not be committed** (its license forbids copying framework content onto our own assets). The two anchor sources therefore have **different, license-appropriate provenance models**, and **CI's Tier-A gate reads only committed artifacts** so a fresh checkout / CI / a reviewer without a SFIA license can still pass.
 
 Layout under `capabilities/`:
 
 ```
 capabilities/
   capability-library.yaml
-  anchors-sfia9.yaml          # GENERATED — do not hand-edit
-  anchors-onet.yaml           # GENERATED — do not hand-edit
-  anchors-manifest.yaml       # provenance: per raw export -> source_url, version, accessed, sha256
-  _sources/                   # the pinned authoritative raw exports the registries are generated from
-    sfia-9-skills.<ext>       #   (committed when redistributable; checksummed in the manifest either way)
-    onet-content-model.<ext>
+  anchors-attestation.yaml    # SFIA: bare codes + checksummed verification receipt (NO SFIA content)
+  anchors-onet.yaml           # O*NET (public domain): GENERATED registry — do not hand-edit
+  anchors-manifest.yaml       # O*NET export provenance: source_url, version, accessed, sha256
+  _sources/
+    onet-content-model.<ext>  # the pinned O*NET export (public domain — committable + checksummed)
+                              # NO SFIA export here — licensed, not redistributable
 ```
 
+**SFIA (license-restricted) — bare codes + a checksummed attestation, authoritative check run locally.** SFIA 9 is distributed as RDF/TTL + Excel (`sfia:Skill` nodes carrying a `skos:notation` code under the `https://rdf.sfia-online.org/9/` namespace; ~148 skills). We commit only the **bare notation codes** (identifiers, like citing a standard's clause number — permitted by the Crosswalk Integrity Protocol) and a receipt of the verification, never the names/descriptions:
+
 ```yaml
-# capabilities/anchors-manifest.yaml — the provenance record validation checks against.
+# capabilities/anchors-attestation.yaml — verification receipt; bare identifiers + provenance only, NO SFIA content.
+sfia:
+  framework: SFIA
+  version: "9"
+  rdf_namespace: https://rdf.sfia-online.org/9/
+  export: SFIA_9_2025-02-27.ttl       # the licensed export verified against (NOT committed)
+  export_sha256: "<hex>"              # lets any licensee re-run verify-anchors and confirm
+  licensed_not_redistributable: true
+  verified_on: 2026-05-30
+  verified_by: "<author>"
+  skill_codes: ["<SFIA9-CODE>", ...]  # SFIA skill notations the library anchors to; bare codes only, no names
+```
+
+The authoritative "does this code exist in SFIA 9" check is **`capabilities verify-anchors`** (§6) — run locally against the licensed export (`$SFIA_EXPORT` or `~/Downloads/sfia/*.ttl`). It checks `export_sha256` matches, every `skill_codes` entry exists in the export, and every library `anchor.sfia9` code exists in the export; it refreshes `verified_on`/`export_sha256`/`skill_codes`. It prints SFIA names locally for human sanity-check but **never writes them**. It is deliberately **outside** the CI Tier-A gate (CI has no SFIA license); the PR author runs it and any reviewer with a SFIA license can re-run it, and the run (export + sha256 + date) is recorded in `_RUN-SUMMARY.md`.
+
+**O\*NET (public domain) — committed export + reproducible generation.** O\*NET DB releases are public domain, so the strong model holds: the pinned export lives under `_sources/`, `anchors-manifest.yaml` records its `source_url`/`version`/`accessed`/`sha256`, and `build_anchors` deterministically generates `anchors-onet.yaml` (an `elements: [{id, title}]` list; O\*NET titles are public-domain-OK to commit). Capability-specific rationale for an O\*NET fallback stays on the capability's `anchor.note`, not the registry.
+
+```yaml
+# capabilities/anchors-manifest.yaml — O*NET export provenance (SFIA provenance lives in the attestation).
 sources:
-  - id: sfia9
-    source_url: https://sfia-online.org/en/sfia-9          # authoritative, re-downloadable
-    version: "9"
-    accessed: 2026-05-30
-    raw: _sources/sfia-9-skills.<ext>                       # the pinned export (or retrieval instructions if license-restricted)
-    sha256: "<hex>"                                         # bytes of the pinned export; re-downloadable + re-checksummable
-    generated: anchors-sfia9.yaml
   - id: onet
     source_url: https://www.onetcenter.org/database.html    # O*NET DB release (public domain)
-    version: "O*NET-SOC 2019 / DB <release>"
+    version: "<O*NET-SOC / DB release>"
     accessed: 2026-05-30
     raw: _sources/onet-content-model.<ext>
     sha256: "<hex>"
     generated: anchors-onet.yaml
 ```
 
-```yaml
-# capabilities/anchors-sfia9.yaml (GENERATED). Each entry traces to a row in the pinned export.
-generated_from: sfia9          # manifest source id
-skills:
-  "<SFIA9-CODE>": "<official skill name>"   # produced by build_anchors from the pinned export; none hand-added
-```
-
-`anchors-onet.yaml` is generated the same way (an `elements:` list of `{id, title}` filtered to those the library uses, each traceable to the O\*NET export; capability-specific `note`s explaining the SFIA gap stay on the capability's `anchor.note`, not the registry).
-
-**Trust boundary (held tension, not an unbounded regress).** No *offline* check can prove a code exists in SFIA/O\*NET without trusting some committed artifact — and the authoritative sites are not reliably machine-fetchable in CI (the repo's own `sources.yaml` notes such blocking). A8 (below) therefore reduces the trust boundary to its minimal honest form: a **checksummed, re-downloadable authoritative export** plus a **deterministic generator**, with regeneration-equality enforced. Fabricating a code now requires editing the pinned export in a way that breaks the recorded `sha256` (re-downloadable by any reviewer), not just typing a string into a YAML. Anything not traceable to the pinned export is not registry-eligible: the capability uses `status: unverified` + `note` (surfaced loudly by A3), never a silent anchor.
-
-If SFIA's license forbids committing the bulk export, `_sources/sfia-9-skills.*` holds retrieval instructions instead of the bytes; the manifest still records the `sha256` of the expected export and `build_anchors` reads a locally-provided copy, so regeneration-equality is still checkable wherever the export is present and validation **fails loudly** (not silently passes) when it is absent.
+**Trust boundary (held tension, not an unbounded regress).** No *offline* check can prove a code exists in SFIA without trusting some committed artifact, and SFIA's content can't be committed at all. So the honest split: **O\*NET** is checked reproducibly in CI (checksum + regeneration, A8); **SFIA** is checked authoritatively **at authoring time** by `verify-anchors` against a checksummed licensed export, and CI then enforces only that every anchored SFIA code is covered by that recorded, checksummed attestation (A3 + A8). A fabricated SFIA code is caught by `verify-anchors` (run by the author, re-runnable by any licensee against the recorded `export_sha256`), not by CI — the maximal mechanical guarantee the license permits. Anything `verify-anchors` cannot confirm is routed to `status: unverified` + `note` (surfaced loudly by A3), never a silent anchor.
 
 ---
 
@@ -155,12 +157,12 @@ Status-aware, run from `tools/`. In `provisional` mode it enforces **Tier A** an
 |---|---|
 | A1 | Every `active` capability is `seeded_by` ≥2 **distinct** roles. |
 | A2 | Total `active` capabilities ∈ **[30, 60]**. |
-| A3 | **Anchor resolves, not just non-empty.** Every `anchor.sfia9` code is present in `anchors-sfia9.yaml` and every `anchor.onet` id is present in `anchors-onet.yaml`; `anchor.status` is consistent (`anchored` ⟺ ≥1 resolved code present; `unverified` ⟺ no resolved code); a `note` is present whenever `status: unverified` or an O\*NET element is used. Capabilities with `status: unverified` are **counted and listed loudly**, never silently passed. |
+| A3 | **Anchor resolves, not just non-empty** (committed artifacts only). Every `anchor.sfia9` code is present in `anchors-attestation.yaml.sfia.skill_codes`; every `anchor.onet` id is present in `anchors-onet.yaml`; `anchor.status` is consistent (`anchored` ⟺ ≥1 resolved code present; `unverified` ⟺ no resolved code); a `note` is present whenever `status: unverified` or an O\*NET element is used. Capabilities with `status: unverified` are **counted and listed loudly**, never silently passed. |
 | A4 | **No 1:1 rename:** an `active` capability's `name` does not equal (normalized: case/whitespace/punctuation-folded) the `name` of any single one of its seeds. |
 | A5 | cio `maps_to`: every target resolves to an `active` CAP-\*; cio maps to **≥5** distinct active capabilities; every cio competency maps to ≥1. |
 | A6 | Integrity: CAP-id format (`CAP-[a-z0-9-]+`) + uniqueness; every `superseded` capability has non-empty `superseded_by` **and** a `migrations` entry; no `superseded_by` / `maps_to` reference dangles. |
 | A7 | **Seed-source verification (closes provenance self-attestation).** For every `seeded_by` entry, re-derive the competency from the live source file via the `competency_sources` reader and assert: the `role` is one of the five; the `C-id` exists in that role's source; the stored `name` matches the source name under the A4 normalization. Fail on any stale, missing, mismatched, or duplicated seed. `seeded_by` is thus validated against external evidence, not trusted as written. |
-| A8 | **Registry provenance (closes anchor-registry self-attestation).** The anchor registries are not trusted as written: (i) every `anchors-manifest.yaml` source records `source_url` + `version` + `accessed` + `sha256`; (ii) where the pinned export is present under `_sources/`, its bytes match the manifest `sha256` **and** re-running `build_anchors` regenerates `anchors-sfia9.yaml`/`anchors-onet.yaml` byte-for-byte (deterministic generation); (iii) every registry entry traces to a row in the pinned export (no hand-added entries). Fail on checksum mismatch, regeneration drift, an untraceable entry, or a missing pinned export. A fabricated code now requires tampering with a re-downloadable, checksummed authoritative export — not editing a YAML. |
+| A8 | **Anchor-source provenance (committed artifacts only; closes self-attestation as far as each license allows).** *O\*NET (public domain):* `anchors-manifest.yaml` records the export `source_url`+`version`+`accessed`+`sha256`; the committed `_sources/` export bytes match that `sha256`; re-running `build_anchors` regenerates `anchors-onet.yaml` byte-for-byte; every `anchors-onet.yaml` entry traces to the export — fail on checksum mismatch, regeneration drift, or an untraceable entry. *SFIA (licensed, export not committed):* `anchors-attestation.yaml` is well-formed (records `version`+`export`+`export_sha256`+`verified_on`) and every library `anchor.sfia9` code ∈ `skill_codes` (no anchor outpaces the attestation) — fail otherwise. The authoritative SFIA membership check is `verify-anchors` (§6), run at authoring time, **not** in this CI gate. |
 
 **Tier B — printed as DEFERRED in provisional mode; enforced under `--promote`:**
 
@@ -183,13 +185,14 @@ These three guards from §3.8 remain enforced by tooling, not prose:
 ## 6. Tooling
 
 - **New `tools/competency_tools/competency_sources.py`:** the read-only competency reader with a per-role extractor (cio from spine YAML; cto/cpo/coo from markdown tables; ciso from the bullet list). `iter_competencies(role) -> [(C-id, name, definition)]` and a `competency(role, c_id)` lookup. Used both as the clustering input (§3 step 1) and as the **A7 validation oracle**. Tolerant of the locked formats; raises on an unknown role or a malformed source rather than silently returning empty.
-- **New `tools/competency_tools/build_anchors.py`:** the deterministic registry generator. Reads each pinned authoritative export under `capabilities/_sources/` (per `anchors-manifest.yaml`) and writes `anchors-sfia9.yaml` / `anchors-onet.yaml`. Pure + idempotent (same export → identical bytes) so A8 can assert regeneration-equality. Also exposes `verify_manifest()` (checksum each pinned export) and `regenerate_matches()` (re-generate in-memory, diff against the committed registry) for the validator to call.
-- **New `tools/competency_tools/capabilities.py`:** dataclasses (`Capability`, `Anchor`, `Seed`, `CapabilityLibrary`, anchor-registry + manifest loaders) + `load_library(path)` + `validate_capabilities(library, *, sources, sfia9, onet, manifest, source_dir, role_maps)` returning a structured result (Tier-A failures, Tier-B deferred-or-failures). Injected with the source reader, the two registries, and the manifest/source dir so A3/A7/A8 check external evidence. One responsibility: typed access + status-aware validation.
-- **New corpus files** under `capabilities/`: `capability-library.yaml`; the **generated** `anchors-sfia9.yaml` / `anchors-onet.yaml`; `anchors-manifest.yaml` (provenance + checksums); and `_sources/` (the pinned authoritative exports, or retrieval instructions + expected checksum if license-restricted).
-- **`cli.py`:** add `capabilities validate [--promote]` (provisional: Tier A + list deferred Tier B; `--promote`: Tier A + Tier B + migrations completeness) and `capabilities build-anchors` (regenerate the registries from `_sources/`). Extend `validate <role>` per §5.
-- **`Makefile`:** add `make capabilities` (≙ `capabilities validate cio`) alongside `render` / `audit` / `check`.
-- **`tools/README.md`:** document `capabilities validate` / `build-anchors`, the registries, and the manifest/`_sources/` provenance model.
-- **TDD throughout:** fixture libraries + a fixture source set + fixture exports/registries/manifest, each tripping exactly one check (1-role capability → A1; 29 or 61 capabilities → A2; code absent from the registry / `anchored` with no resolved code / O\*NET without a note → A3; verbatim rename → A4; cio<5 / dangling target → A5; bad id / dangling supersede → A6; stale-or-fabricated seed name / unknown C-id → A7; tampered checksum / hand-edited registry that fails regeneration / untraceable registry entry → A8), plus a cio integration test that `capabilities validate cio` passes Tier A against the **real** sources + generated registries + manifest and prints the Tier-B deferral.
+- **New `tools/competency_tools/build_anchors.py`:** the deterministic **O\*NET** registry generator (O\*NET is public domain). Reads the pinned export under `capabilities/_sources/` (per `anchors-manifest.yaml`) and writes `anchors-onet.yaml`. Pure + idempotent (same export → identical bytes) so A8 can assert regeneration-equality. Exposes `verify_manifest()` (checksum the export) and `regenerate_matches()` (re-generate in-memory, diff against the committed registry).
+- **New `tools/competency_tools/verify_anchors.py` + `verify-anchors` CLI (license-gated, OUT of CI):** parses the **licensed SFIA export** (TTL via the `sfia:Skill`/`skos:notation` structure, or the Excel) found at `--sfia-export` / `$SFIA_EXPORT` / `~/Downloads/sfia/*.ttl`; extracts the authoritative skill-code set; asserts `anchors-attestation.yaml.export_sha256` matches the export, every `skill_codes` entry exists in it, and every library `anchor.sfia9` code exists in it; refreshes `verified_on`/`export_sha256`/`skill_codes`. Prints SFIA names locally for human review; **never writes SFIA content**. Exits non-zero on any unverifiable code (the author then fixes the code or sets `status: unverified`).
+- **New `tools/competency_tools/capabilities.py`:** dataclasses (`Capability`, `Anchor`, `Seed`, `CapabilityLibrary`, attestation + O\*NET-registry + manifest loaders) + `load_library(path)` + `validate_capabilities(library, *, sources, attestation, onet, manifest, source_dir, role_maps)` returning a structured result (Tier-A failures, Tier-B deferred-or-failures). Injected with the source reader, the attestation, the O\*NET registry, and the manifest/source dir so A3/A7/A8 check committed external evidence **without needing a SFIA license**. One responsibility: typed access + status-aware validation.
+- **New corpus files** under `capabilities/`: `capability-library.yaml`; `anchors-attestation.yaml` (SFIA receipt — bare codes + checksum); the **generated** `anchors-onet.yaml`; `anchors-manifest.yaml` (O\*NET export provenance); and `_sources/` (the pinned **O\*NET** export only — no SFIA file).
+- **`cli.py`:** add `capabilities validate [--promote]` (provisional: Tier A + list deferred Tier B; `--promote`: Tier A + Tier B + migrations completeness), `capabilities build-anchors` (regenerate `anchors-onet.yaml` from `_sources/`), and `capabilities verify-anchors` (the license-gated SFIA check above). Extend `validate <role>` per §5.
+- **`Makefile`:** add `make capabilities` (≙ `capabilities validate cio`) alongside `render` / `audit` / `check`. `verify-anchors` is intentionally not a CI/Make default (needs the licensed export).
+- **`tools/README.md`:** document `capabilities validate` / `build-anchors` / `verify-anchors`, the attestation vs. O\*NET-registry split, and the manifest/`_sources/` provenance model.
+- **TDD throughout:** fixture libraries + a fixture source set + fixture O\*NET export/registry/manifest + a fixture SFIA attestation, each tripping exactly one check (1-role capability → A1; 29 or 61 capabilities → A2; SFIA code absent from the attestation / O\*NET id absent from the registry / `anchored` with no resolved code / O\*NET without a note → A3; verbatim rename → A4; cio<5 / dangling target → A5; bad id / dangling supersede → A6; stale-or-fabricated seed name / unknown C-id → A7; tampered O\*NET checksum / hand-edited registry that fails regeneration / untraceable entry / SFIA code outpacing the attestation / malformed attestation → A8). The SFIA TTL parser is unit-tested against a **tiny synthetic TTL fixture** (not real SFIA content); the cio integration test runs `capabilities validate cio` against the **real** committed artifacts (no SFIA license needed) and prints the Tier-B deferral.
 
 ---
 
@@ -197,23 +200,26 @@ These three guards from §3.8 remain enforced by tooling, not prose:
 
 - `capability-library.yaml`: ~30–60 active capabilities, `status: provisional`, every capability `seeded_by` ≥2 roles, every capability anchored or explicitly `unverified`, no 1:1 rename.
 - Every `seeded_by` entry **verified against the live source file** (role/C-id/name) — no fabricated or stale provenance (A7).
-- Every anchor code **resolves to the `anchors-sfia9.yaml` / `anchors-onet.yaml`** with consistent `status` — no invented/typo/obsolete codes (A3).
-- The registries are **reproducibly generated from checksummed authoritative exports**: manifest checksums match, `build_anchors` regenerates the committed registries byte-for-byte, every entry traces to the pinned export — no hand-edited or untraceable entries (A8).
+- Every anchor code **resolves to committed evidence** with consistent `status` (A3): SFIA codes ∈ `anchors-attestation.yaml.skill_codes`; O\*NET ids ∈ `anchors-onet.yaml`.
+- **O\*NET registry** reproducibly generated from a checksummed public-domain export (`build_anchors` regenerates byte-for-byte; every entry traceable; A8). **SFIA attestation** well-formed and covers every anchored SFIA code (A8), **and** `verify-anchors` has been run against the licensed export (`export` + `export_sha256` + `verified_on` recorded in the attestation and `_RUN-SUMMARY.md`).
+- `capabilities validate cio` passes **Tier A** **deterministically from committed artifacts** (no SFIA license needed) and explicitly **lists the deferred Tier-B** invariants (neither blocks forever nor silently accepts).
 - cio `maps_to` authored (≥5 distinct), every target an `active` CAP-\*.
-- `capabilities validate cio` passes **Tier A** and explicitly **lists the deferred Tier-B** invariants (neither blocks forever nor silently accepts).
 - **No regression:** `render cio` still byte-matches committed `output/` (maps_to is never rendered — the generated `_shared` competencies view omits it, so no CAP-\* leak path); `audit cio` still PASS incl. CAP-\* containment; full pytest suite + `ruff check` green.
 
 ---
 
 ## 8. Staleness (same branch, per the repo rule)
 
-Updated before the PR opens, in the `arch/capability-layer` branch:
+Two timing buckets on the `arch/capability-layer` branch. The repo rule is "a branch makes its own docs non-stale before the PR opens" — so the docs that describe **code/commands that don't exist yet** (CLAUDE.md, README, notes, run-summary) are updated as the **final implementation task**, not now (documenting non-existent commands would itself be inaccurate). The one binding **design input** that could mislead implementation — the parent design spec — is reconciled **now**, so no one implements against a stale schema (the medium adversarial-review finding).
 
-- **The main spec** (`...-data-model-and-prompt-engine-design.md`) — fold the two §3.6 refinements (`seeded_by[].name`, `anchor.status`) and the pinned anchor registries into the schema, and note the Tier-A checks (incl. A3 anchor-resolution and A7 seed-source verification) are now concretely specified in this 1b doc.
-- **`CLAUDE.md`** — add the `capabilities/` corpus dir (`capability-library.yaml`; generated `anchors-sfia9.yaml`/`anchors-onet.yaml`; `anchors-manifest.yaml` + `_sources/`), the `capabilities validate` / `build-anchors` commands and `make capabilities`, and the capability-layer description (provisional library; cio `maps_to` authored; seeds verified against source + anchors reproducibly generated from checksummed exports; CAP-\* containment).
+**Reconciled now (design input — done in this branch alongside this doc):**
+- **The parent spec** (`...-data-model-and-prompt-engine-design.md`) §3.6/§3.8 — fold in the `seeded_by[].name` refinement, the `anchor.status` field, the license-split anchor model (bare SFIA codes + attestation; public-domain O\*NET registry), and a pointer making **this 1b doc authoritative** for the capability schema + the concrete Tier-A/B checks. Until that edit lands, this doc + the parent spec must not disagree.
+
+**Updated as the final implementation task (describe code that must exist first):**
+- **`CLAUDE.md`** — add the `capabilities/` corpus dir (`capability-library.yaml`; `anchors-attestation.yaml`; generated `anchors-onet.yaml`; `anchors-manifest.yaml` + `_sources/`), the `capabilities validate` / `build-anchors` / `verify-anchors` commands and `make capabilities`, and the capability-layer description (provisional library; cio `maps_to` authored; seeds verified against source; SFIA bare-codes-via-attestation + local `verify-anchors`; O\*NET reproducible registry; CAP-\* containment).
 - **`cio-framework/_scratch/_orchestrator-notes.md`** — note cio `maps_to` authored against the capability library.
-- **`cio-framework/output/_RUN-SUMMARY.md`** — note the capability layer was added (cio board-doc bytes unchanged).
-- **`tools/README.md`** — the new command.
+- **`cio-framework/output/_RUN-SUMMARY.md`** — note the capability layer was added (cio board-doc bytes unchanged) and record the `verify-anchors` run (SFIA export + sha256 + date).
+- **`tools/README.md`** — the new commands + the anchor-provenance model.
 
 ---
 
@@ -229,4 +235,5 @@ Updated before the PR opens, in the `arch/capability-layer` branch:
 - **Role-unique competencies.** Handled by §3 step 3 (map up to a shared capability, don't mint a 1-role capability) — never forced into the library, never dropped from the role.
 - **SFIA coverage of ops/leadership.** Handled by the O\*NET fallback + explicit `unverified` tag; A3 surfaces every gap loudly rather than fabricating an anchor.
 - **`maps_to` leaking CAP-\* into board docs.** Prevented by the Plan-1a containment audit (A-token scan of `output/` + `_shared/*.md`); re-verified in §7.
-- **Self-attesting gates (adversarial-review findings).** A library that only validates fields *inside itself* could pass with fabricated provenance or invented anchors. Closed in layers by checking **external evidence**: A7 re-derives every seed from the source files via `competency_sources`; A3 resolves every anchor code against the registries; and A8 makes the registries themselves reproducible derivatives of **checksummed, re-downloadable authoritative exports** (regeneration-equality enforced) rather than hand-typed lists. The residual trust is the authoritative SFIA 9 / O\*NET export, which any reviewer can re-download and re-checksum — the minimal honest boundary, since the authoritative sites are not reliably machine-fetchable in CI. Anything not traceable to a pinned export is routed to `status: unverified` (surfaced), never silently anchored.
+- **Self-attesting gates (adversarial-review findings).** A library that only validates fields *inside itself* could pass with fabricated provenance or invented anchors. Closed in layers by checking **external evidence**, split by license: A7 re-derives every seed from the source files via `competency_sources`; for **O\*NET** (public domain) A8 makes the registry a reproducible derivative of a checksummed committed export (regeneration-equality enforced); for **SFIA** (licensed, content not committable) the authoritative membership check is `verify-anchors` against a checksummed licensed export at authoring time, with CI enforcing only that every anchored code is covered by that recorded attestation. Residual trust differs by source and is the minimal each license allows; anything unconfirmable is `status: unverified` (surfaced), never silently anchored.
+- **SFIA license (real-world constraint).** SFIA content may not be committed, and CI has no SFIA license — so the strong "CI re-derives from a committed export" model is impossible for SFIA. Handled by the bare-codes + attestation + local `verify-anchors` split (§4a), which keeps CI reproducible from committed artifacts while keeping the authoritative check real (run by the author, re-runnable by any licensee). The residual gap — a careless author could write a fake code + fake checksum that CI accepts — is the price of the license and is mitigated by `verify-anchors` being part of the PR/run-summary record.
