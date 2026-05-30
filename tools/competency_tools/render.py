@@ -17,10 +17,13 @@ def render_references(sources: Sources) -> str:
         lines += ["", f"### {group.name}", ""]
         for src in group.sources:
             n += 1
-            lines.append(
+            entry = (
                 f"{n}. {src.title}, {src.publisher}. {src.url} "
-                f"(accessed {sources.access_date}). {src.ref_note}"
+                f"(accessed {sources.access_date})."
             )
+            if src.ref_note:
+                entry += f" {src.ref_note}"
+            lines.append(entry)
     return "\n".join(lines)
 
 

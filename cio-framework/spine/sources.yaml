@@ -1,0 +1,315 @@
+access_date: 2026-05-29
+intro: "Numbered endnotes, grouped by type. Every citation used in this report resolves\
+  \ to an entry here. All URLs were fetched or resolved live on the access date shown.\
+  \ Where a primary catalogue page (notably iso.org) intermittently blocked automated\
+  \ retrieval, the edition was cross-confirmed against the standards committee listing\
+  \ or another authoritative source. Access date for all entries: 2026-05-29."
+groups:
+  - name: Standards and frameworks (IT leadership and delivery)
+    sources:
+      - key: itil-4
+        title: ITIL 4
+        publisher: PeopleCert (Axelos)
+        url: https://www.peoplecert.org/itil-4
+        ref_note: Current generation; see the Limitations note on the emerging next generation.
+        confidence: High
+      - key: cobit-2019
+        title: COBIT 2019
+        publisher: ISACA
+        url: https://www.isaca.org/resources/cobit
+        ref_note: Governance and management of enterprise IT, including the Evaluate, Direct, Monitor (EDM) domain.
+        confidence: High
+      - key: iso-38500
+        title: "ISO/IEC 38500:2024"
+        publisher: ISO/IEC
+        url: https://www.iso.org/standard/81684.html
+        ref_note: Edition 3, February 2024; corporate governance of IT.
+        confidence: High
+      - key: iso-20000
+        title: "ISO/IEC 20000-1:2018"
+        publisher: ISO/IEC
+        url: https://www.iso.org/standard/70636.html
+        ref_note: IT service management system requirements.
+        confidence: High
+      - key: togaf-10th
+        title: TOGAF Standard, 10th Edition
+        publisher: The Open Group
+        url: https://www.opengroup.org/togaf/10thedition
+        ref_note: Released April 2022; enterprise architecture and the ADM.
+        confidence: High
+      - key: sfia-9
+        title: SFIA 9
+        publisher: SFIA Foundation
+        url: https://sfia-online.org/en/sfia-9/sfia-9
+        ref_note: October 2024; skills and competency framework.
+        confidence: High
+      - key: tbm-taxonomy
+        title: TBM Taxonomy v5.0.1
+        publisher: TBM Council
+        url: https://www.tbmcouncil.org/learn-tbm/tbm-taxonomy/
+        ref_note: Technology Business Management cost-and-value taxonomy.
+        confidence: High
+      - key: finops-framework-2025
+        title: FinOps Framework 2025 (Scopes / Cloud+)
+        publisher: FinOps Foundation
+        url: https://www.finops.org/insights/2025-finops-framework/
+        ref_note: Extends FinOps to broader technology spend.
+        confidence: High
+      - key: dora-devops
+        title: Accelerate State of DevOps Report 2024
+        publisher: "DORA (DevOps, Four Keys) / Google Cloud"
+        url: https://dora.dev/research/2024/dora-report/
+        ref_note: The four delivery metrics plus reliability.
+        confidence: High
+      - key: dama-dmbok2
+        title: DAMA-DMBOK2
+        publisher: DAMA International
+        url: https://www.dama.org/cpages/body-of-knowledge
+        ref_note: Data Management Body of Knowledge, 2nd edition.
+        confidence: High
+      - key: edm-dcam
+        title: EDM Council DCAM
+        publisher: EDM Council
+        url: https://edmcouncil.org/frameworks/dcam/
+        ref_note: Data Management Capability Assessment Model; v3 (2025), v3.1 current point release.
+        confidence: High
+      - key: safe-6
+        title: SAFe 6.0
+        publisher: "Scaled Agile, Inc"
+        url: https://framework.scaledagile.com/
+        ref_note: Scaled agile delivery framework.
+        confidence: High
+      - key: pmi-da
+        title: PMI Disciplined Agile
+        publisher: Project Management Institute
+        url: https://www.pmi.org/disciplined-agile
+        ref_note: Scaled and portfolio agile toolkit.
+        confidence: High
+      - key: nist-ai-rmf
+        title: NIST AI RMF (AI 100-1)
+        publisher: NIST
+        url: https://www.nist.gov/itl/ai-risk-management-framework
+        ref_note: AI Risk Management Framework 1.0, January 2023.
+        confidence: High
+      - key: nist-ai-600-1
+        title: NIST AI 600-1, Generative AI Profile
+        publisher: NIST
+        url: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
+        ref_note: July 2024 companion profile.
+        confidence: High
+      - key: iso-42001
+        title: "ISO/IEC 42001:2023"
+        publisher: ISO/IEC
+        url: https://www.iso.org/standard/42001
+        ref_note: AI management system, December 2023.
+        confidence: High
+      - key: nist-csf-2
+        title: NIST CSF 2.0
+        publisher: NIST
+        url: https://www.nist.gov/cyberframework
+        ref_note: Cybersecurity Framework 2.0, February 2024; adds the GOVERN function.
+        confidence: High
+      - key: iso-27001
+        title: "ISO/IEC 27001:2022"
+        publisher: ISO/IEC
+        url: https://www.iso.org/standard/27001
+        ref_note: Information security management systems, October 2022.
+        confidence: High
+  - name: Governance and board
+    sources:
+      - key: nacd-cyber
+        title: NACD Director's Handbook on Cyber-Risk Oversight
+        publisher: National Association of Corporate Directors
+        url: https://www.nacdonline.org/all-governance/governance-resources/principles-and-frameworks/
+        ref_note: Fifth edition (2026), with the Internet Security Alliance.
+        confidence: High
+      - key: mit-cisr-archetypes
+        title: "MIT CISR, operating-model archetypes and Future Ready research"
+        publisher: MIT Sloan Center for Information Systems Research
+        url: https://cisr.mit.edu/
+        ref_note: The four operating-model archetypes and four transformation pathways.
+        confidence: High
+      - key: mit-cisr-boards
+        title: "MIT CISR, digitally savvy boards and executives"
+        publisher: MIT Sloan CISR
+        url: https://cisr.mit.edu/publication
+        ref_note: Research linking board digital savvy to performance.
+        confidence: High
+      - key: wef-future-jobs-2025
+        title: WEF Future of Jobs Report 2025
+        publisher: World Economic Forum
+        url: https://www.weforum.org/publications/the-future-of-jobs-report-2025/
+        ref_note: Skills and technology outlook.
+        confidence: High
+  - name: Regulators and authorities
+    sources:
+      - key: eu-ai-act
+        title: EU AI Act (Regulation (EU) 2024/1689)
+        publisher: European Union
+        url: https://artificialintelligenceact.eu/implementation-timeline/
+        ref_note: "Phased application; high-risk dates amended by the Digital Omnibus\
+          \ (see the Limitations note). Council statement: https://www.consilium.europa.eu/en/press/press-releases/2026/05/07/artificial-intelligence-council-and-parliament-agree-to-simplify-and-streamline-rules/\
+          \ (accessed 2026-05-29)."
+        confidence: High
+      - key: gdpr
+        title: GDPR (Regulation (EU) 2016/679)
+        publisher: European Union
+        url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+        ref_note: Applies since 25 May 2018.
+        confidence: High
+      - key: eu-dora
+        title: EU DORA (Digital Operational Resilience Act, Regulation (EU) 2022/2554)
+        publisher: European Union
+        url: https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en
+        ref_note: Applies since 17 January 2025.
+        confidence: High
+      - key: eu-nis2
+        title: EU NIS2 Directive (Directive (EU) 2022/2555)
+        publisher: European Union
+        url: https://eur-lex.europa.eu/eli/dir/2022/2555/oj
+        ref_note: "Transposition deadline 17 October 2024; uneven national transposition."
+        confidence: High
+      - key: sec-cyber-2023
+        title: US SEC cybersecurity disclosure rules (2023)
+        publisher: US Securities and Exchange Commission
+        url: https://www.sec.gov/newsroom/press-releases/2023-139
+        ref_note: Form 8-K Item 1.05 and Regulation S-K Item 106.
+        confidence: High
+      - key: hipaa
+        title: HIPAA
+        publisher: US HHS Office for Civil Rights
+        url: https://www.hhs.gov/hipaa/index.html
+        ref_note: "Privacy and Security Rules; a Security Rule update is proposed, not final."
+        confidence: High
+      - key: us-health-interop
+        title: "US health-data interoperability (ONC/ASTP HTI-1, CMS info-blocking, TEFCA)"
+        publisher: US HHS
+        url: https://www.healthit.gov/topic/information-blocking
+        ref_note: ""
+        confidence: High
+      - key: pci-dss-4
+        title: PCI DSS v4.0.1
+        publisher: PCI Security Standards Council
+        url: https://www.pcisecuritystandards.org/document_library/
+        ref_note: Future-dated v4.0 requirements mandatory since 31 March 2025.
+        confidence: High
+      - key: eu-accessibility-act
+        title: EU Accessibility Act (Directive (EU) 2019/882)
+        publisher: European Union
+        url: https://eur-lex.europa.eu/eli/dir/2019/882/oj
+        ref_note: Applies from 28 June 2025.
+        confidence: High
+      - key: wcag-2-2
+        title: WCAG 2.2 (and 2.1)
+        publisher: W3C
+        url: https://www.w3.org/TR/WCAG22/
+        ref_note: Current web content accessibility guidelines.
+        confidence: High
+      - key: us-section-508
+        title: US Section 508
+        publisher: US GSA
+        url: https://www.section508.gov/
+        ref_note: Federal ICT accessibility, aligned to WCAG.
+        confidence: High
+      - key: ada-title-ii-2024
+        title: ADA Title II web rule (2024)
+        publisher: US Department of Justice
+        url: https://www.ada.gov/resources/2024-03-08-web-rule/
+        ref_note: State and local government web and app accessibility.
+        confidence: High
+      - key: fedramp
+        title: FedRAMP
+        publisher: US GSA
+        url: https://www.fedramp.gov/
+        ref_note: "Federal cloud authorization; FedRAMP 20x modernization underway."
+        confidence: High
+      - key: data-residency-eu
+        title: Data residency and sovereignty (EU data strategy)
+        publisher: European Commission
+        url: https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/europe-fit-digital-age/european-data-strategy_en
+        ref_note: Orientation source on a multi-jurisdiction topic.
+        confidence: High
+  - name: Research and analyst
+    sources:
+      - key: gartner-cio-agenda
+        title: Gartner 2026 CIO Agenda ("A.R.T.")
+        publisher: Gartner
+        url: https://www.gartner.com/en/articles/cio-agenda
+        ref_note: "Publicly described pillars: Agile realignment, Risk readiness, Tenacity."
+        confidence: High
+      - key: gartner-it-score
+        title: Gartner IT Score
+        publisher: Gartner
+        url: https://www.gartner.com/en/information-technology/products/it-score
+        ref_note: "Function maturity diagnostic; detailed descriptors gated."
+        confidence: High
+      - key: gartner-odm
+        title: Gartner Outcome-Driven Metrics (ODM)
+        publisher: Gartner
+        url: https://www.gartner.com/en/information-technology/glossary/outcome-driven-metrics
+        ref_note: "Links IT metrics to business outcomes; metric trees gated."
+        confidence: High
+      - key: mckinsey-tech-debt
+        title: "McKinsey, tech debt and technology value"
+        publisher: McKinsey and Company
+        url: https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/tech-debt-reclaiming-tech-equity
+        ref_note: Tech debt framed as a share of the technology estate.
+        confidence: High
+      - key: isg-index
+        title: ISG Index
+        publisher: Information Services Group
+        url: https://isg-one.com/research/isg-index
+        ref_note: "Quarterly sourcing and managed-services benchmark."
+        confidence: High
+      - key: flexera-cloud-2025
+        title: Flexera 2025 State of the Cloud
+        publisher: Flexera
+        url: https://www.flexera.com/about-us/press-center/flexera-releases-2025-state-of-the-cloud-report
+        ref_note: Self-reported cloud waste in roughly the 27 to 32 percent range; confirm the exact figure against the report.
+        confidence: High
+      - key: flexera-itam-2025
+        title: Flexera 2025 State of ITAM
+        publisher: Flexera
+        url: https://www.flexera.com/
+        ref_note: IT asset management trends.
+        confidence: High
+  - name: Executive-search insights (public only)
+    sources:
+      - key: korn-ferry-architect
+        title: Korn Ferry Leadership Architect (public structure)
+        publisher: Korn Ferry
+        url: https://www.kornferry.com/capabilities/talent-acquisition/leadership-architect
+        ref_note: "Public structure described as four factors, twelve clusters, plus stallers and derailers."
+        confidence: High
+      - key: spencer-stuart-cio
+        title: "Spencer Stuart, CIO role and board readiness"
+        publisher: Spencer Stuart
+        url: https://www.spencerstuart.com/research-and-insight
+        ref_note: Public insight articles on the CIO role and the route to the boardroom.
+        confidence: High
+  - name: Industry surveys
+    sources:
+      - key: foundry-cio-2026
+        title: Foundry State of the CIO 2026
+        publisher: Foundry (an IDG company)
+        url: https://www.foundryco.com/tools-for-marketers/state-of-the-cio/
+        ref_note: CIO role and priorities survey.
+        confidence: High
+      - key: deloitte-tech-leadership
+        title: Deloitte Global Technology Leadership Study
+        publisher: Deloitte
+        url: https://www2.deloitte.com/us/en/insights/topics/leadership/global-technology-leadership-study.html
+        ref_note: Formerly the Global CIO Survey.
+        confidence: High
+      - key: tbm-state-2025
+        title: TBM Council State of TBM
+        publisher: TBM Council
+        url: https://www.tbmcouncil.org/
+        ref_note: Annual TBM adoption benchmark.
+        confidence: High
+      - key: finops-state-2025
+        title: FinOps Foundation State of FinOps 2025
+        publisher: FinOps Foundation
+        url: https://data.finops.org/2025-report/
+        ref_note: FinOps priorities and waste-reduction focus.
+        confidence: High
