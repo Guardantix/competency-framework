@@ -8,6 +8,10 @@
 __pycache__/
 *.py[cod]
 
+# SFIA 9 export — licensed, NOT redistributable (capability-layer spec §4a).
+# Lives here as the stable local source for `capabilities verify-anchors`; never committed.
+capabilities/_sfia-licensed/
+
 # OS / editor junk
 .DS_Store
 Thumbs.db
