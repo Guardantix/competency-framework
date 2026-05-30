@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-This is an **Obsidian vault** (note the `.obsidian/` directory; it is *not* a git repo) that produces **world-class competency frameworks for executive technology roles**: CTO, CIO, CPO, and CISO. The deliverables are board-ready research documents, not software. The "code" here is an orchestration *methodology* (the master prompts) plus a small set of Python validation scripts.
+This is an **Obsidian vault** (note the `.obsidian/` directory) that produces **world-class competency frameworks for executive technology roles**: CTO, CIO, CPO, and CISO. The deliverables are board-ready research documents, not software. The "code" here is an orchestration *methodology* (the master prompts) plus a small set of Python validation scripts.
+
+**Version control.** This vault is a git repo with a **private** remote at `Guardantix/competency-framework` (SSH `origin`), default branch `main`. `.gitignore` excludes only Obsidian UI state (`.obsidian/workspace.json`) and Python caches (`__pycache__/`, `*.pyc`); the rest of `.obsidian/` config and the `_scratch/` working dirs are intentionally tracked. No Claude attribution in commits/PRs (see global settings).
 
 Each role lives in `<role>-framework/` (`cto-framework/`, `cio-framework/`, `cpo-framework/`, `ciso-framework/`) with the same three-directory shape:
 
