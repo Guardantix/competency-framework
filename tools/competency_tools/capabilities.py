@@ -231,3 +231,72 @@ def _tier_a_inlib(library: CapabilityLibrary, role_maps: dict[str, dict[str, lis
             if ref not in by_id:
                 fails.append(f"A6 {cap.id}: superseded_by {ref} does not resolve")
     return fails
+
+
+def _tier_a_external(library, *, sources, attestation, onet, onet_provenance):
+    """A3 (anchor resolution + status), A7 (seed-source), A8 (onet provenance passthrough +
+    attestation well-formedness), A9 (full-corpus coverage). `sources` is a CompetencySources
+    (or compatible) object; `onet_provenance` is the list of A8 O*NET failures from build_anchors."""
+    fails: list[str] = []
+    active = library.active
+
+    # A3: every anchor code resolves to committed evidence; status consistency; notes
+    for cap in active:
+        resolved = 0
+        for code in cap.anchor.sfia9:
+            if code in attestation.skill_codes:
+                resolved += 1
+            else:
+                fails.append(f"A3 {cap.id}: SFIA code {code} not in attestation skill_codes")
+        for eid in cap.anchor.onet:
+            if eid in onet.elements:
+                resolved += 1
+            else:
+                fails.append(f"A3 {cap.id}: O*NET id {eid} not in anchors-onet.yaml")
+        if cap.anchor.status == "anchored" and resolved == 0:
+            fails.append(f"A3 {cap.id}: status 'anchored' but no resolved anchor code")
+        if cap.anchor.status == "unverified":
+            if resolved != 0:
+                fails.append(f"A3 {cap.id}: status 'unverified' but a resolved code is present")
+            if not cap.anchor.note.strip():
+                fails.append(f"A3 {cap.id}: status 'unverified' requires a note")
+        if cap.anchor.onet and not cap.anchor.note.strip():
+            fails.append(f"A3 {cap.id}: O*NET-backed anchor requires a note")
+        if cap.anchor.status not in ("anchored", "unverified"):
+            fails.append(f"A3 {cap.id}: unknown anchor.status {cap.anchor.status!r}")
+
+    # A7: every seed re-verified against the live source file
+    for cap in active:
+        for s in cap.seeded_by:
+            try:
+                src = sources.competency(s.role, s.competency)
+            except (ValueError, FileNotFoundError) as exc:
+                fails.append(f"A7 {cap.id}: seed {s.role}/{s.competency} source lookup failed: {exc}")
+                continue
+            if src is None:
+                fails.append(f"A7 {cap.id}: seed {s.role}/{s.competency} not found in source")
+            elif _norm(src.name) != _norm(s.name):
+                fails.append(f"A7 {cap.id}: seed {s.role}/{s.competency} name mismatch "
+                             f"({s.name!r} != source {src.name!r})")
+        seed_keys = [(s.role, s.competency) for s in cap.seeded_by]
+        if len(seed_keys) != len(set(seed_keys)):
+            fails.append(f"A7 {cap.id}: duplicate seed in seeded_by")
+
+    # A8: O*NET provenance failures (computed by build_anchors) surface here, tagged
+    fails.extend(f"A8 {f}" for f in onet_provenance)
+    if (not attestation.version or not attestation.export
+            or not attestation.export_sha256 or not attestation.verified_on):
+        fails.append("A8 attestation: missing version/export/export_sha256/verified_on")
+    seeded_sfia = {c for cap in active for c in cap.anchor.sfia9}
+    outpacing = sorted(seeded_sfia - attestation.skill_codes)
+    if outpacing:
+        fails.append(f"A8 attestation: SFIA codes anchored but not attested: {outpacing}")
+
+    # A9: every source (role, C-id) appears in some active seeded_by or coverage_exclusions
+    seeded = {(s.role, s.competency) for cap in active for s in cap.seeded_by}
+    excluded = {(e.role, e.competency) for e in library.coverage_exclusions}
+    for src in sources.all_competencies():
+        key = (src.role, src.id)
+        if key not in seeded and key not in excluded:
+            fails.append(f"A9: source competency {src.role}/{src.id} not covered by any capability")
+    return fails
