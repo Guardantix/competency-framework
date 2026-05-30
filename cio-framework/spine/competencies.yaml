@@ -1,0 +1,143 @@
+domains:
+  - id: A
+    name: Business Leadership and Value
+    blurb: The CIO as an enterprise leader who sets technology direction, runs IT as a business, drives digital growth, and commands the executive room.
+
+  - id: B
+    name: Technology and Architecture
+    blurb: "The CIO as chief technologist: architecture, platforms, the application estate, and the data/AI foundation."
+
+  - id: C
+    name: Delivery, Operations and Sourcing
+    blurb: The CIO as the engine of throughput, reliability, and sourced capability.
+
+  - id: D
+    name: Governance, Risk and People
+    blurb: The CIO as steward of risk, compliance, decision rights, and the technology workforce.
+
+competencies:
+  - id: C-01
+    name: Enterprise Technology Strategy and Roadmapping
+    domain: A
+    definition: Translate enterprise strategy into a coherent, sequenced technology vision, roadmap, and set of bets that are owned with the business, not for it.
+    primary_kpi_refs: [M-01, M-08, M-07, M-03]
+    weighting: "balanced; tilts TtB for bets and digital strategy."
+    provenance: Absorbs candidate #1.
+    maps_to: []
+
+  - id: C-02
+    name: IT Financial Management and Value Realization
+    domain: A
+    definition: "Run technology as an investment portfolio with transparent cost-to-value, using TBM and FinOps to connect spend to business outcomes and to prove benefits against approved cases."
+    primary_kpi_refs: [M-01, M-02, M-03, M-05, M-06]
+    weighting: "M-01/M-02/M-06 tilt RtB (cost discipline); M-03 tilts TtB (value)."
+    provenance: "Merges candidate #2 (IT Financial Management) with candidate #15 (Performance and Business-Value Metrics). Outcome-driven metrics and value/cost transparency live here. Cross-reference Section 9 for budget benchmarks."
+    maps_to: []
+
+  - id: C-03
+    name: Digital Transformation and Innovation
+    domain: A
+    definition: "Build and govern an innovation and digital-business portfolio (new models, experimentation, emerging-tech and AI adoption) that converts pilots into realized revenue or cost outcomes."
+    primary_kpi_refs: [M-07, M-08, M-09, M-03]
+    weighting: strongly TtB.
+    provenance: Absorbs candidate #3.
+    maps_to: []
+
+  - id: C-04
+    name: Stakeholder Influence and Executive Communication
+    domain: A
+    definition: "Earn trust and shape decisions across Board, CEO, CFO, business-unit leaders, and customers through narrative, demand management, and credible delivery, turning IT from order-taker to partner."
+    primary_kpi_refs: [M-31, M-03, M-08, M-21, M-24]
+    weighting: "balanced; foundational to both. (M-31 business-partner satisfaction is the direct signal; the rest are supporting proxies.)"
+    provenance: "Absorbs candidate #13. Board engagement mechanics are detailed in Section 11 (cross-reference, do not duplicate)."
+    maps_to: []
+
+  - id: C-05
+    name: Enterprise and Solution Architecture
+    domain: B
+    definition: "Set architecture standards, interoperability, and platform strategy (TOGAF-informed) and govern technical debt so the estate stays coherent, secure, and changeable."
+    primary_kpi_refs: [M-10, M-11, M-12, M-08]
+    weighting: "balanced; M-11 tilts RtB, platform strategy tilts TtB."
+    provenance: Absorbs candidate #4.
+    maps_to: []
+
+  - id: C-06
+    name: Infrastructure, Cloud and Platform Engineering
+    domain: B
+    definition: "Deliver resilient, cost-efficient hybrid and multi-cloud infrastructure with infrastructure-as-code, site-reliability practice, and internal platform engineering."
+    primary_kpi_refs: [M-05, M-06, M-12, M-20]
+    weighting: "tilts RtB (reliability, cost), platform engineering enables TtB."
+    provenance: Absorbs candidate #5.
+    maps_to: []
+
+  - id: C-07
+    name: Application Portfolio Management and Modernization
+    domain: B
+    definition: Rationalize and modernize the application and core-systems estate (ERP, legacy, SaaS) to cut cost and risk while raising business fit.
+    primary_kpi_refs: [M-10, M-11, M-01, M-12]
+    weighting: "balanced; modernization tilts TtB."
+    provenance: Absorbs candidate #6.
+    maps_to: []
+
+  - id: C-08
+    name: Data, Analytics and AI Enablement
+    domain: B
+    definition: "Build the governed data foundation and analytics/AI capability (data management, AI strategy, model and AI risk) in partnership with the CDO/CAIO, so the enterprise can act on data responsibly."
+    primary_kpi_refs: [M-13, M-14, M-08, M-07]
+    weighting: "strongly TtB; governance component is balanced."
+    provenance: "Absorbs candidate #7. AI regulatory obligations are cross-referenced to C-13 and Section 10."
+    maps_to: []
+
+  - id: C-09
+    name: Delivery Operating Model and Engineering Culture
+    domain: C
+    definition: "Shape how IT is organized and delivers, the shift from project-and-plan-build-run toward product-and-platform, agile and DevOps practice, and the engineering culture that lifts throughput and quality."
+    primary_kpi_refs: [M-15, M-16, M-17, M-18, M-19]
+    weighting: "balanced; throughput tilts TtB, stability balanced."
+    provenance: "Merges candidate #10 (Delivery Operating Model and Engineering Culture) with candidate #16 (Operating Model and Capability Maturity): operating-model patterns, RACI, spans and layers, and maturity belong here at competency level. Detailed pattern trade-offs and benchmarks live in Section 9 (cross-reference, do not duplicate). Uses DORA (DevOps, Four Keys) per the disambiguation rule."
+    maps_to: []
+
+  - id: C-10
+    name: IT Service Management and Operational Excellence
+    domain: C
+    definition: "Run services reliably at a defined experience level (ITIL/ITSM incident, problem, change) with strong availability, fast recovery, and experience-level as well as service-level agreements."
+    primary_kpi_refs: [M-20, M-21, M-22, M-23]
+    weighting: strongly RtB.
+    provenance: Absorbs candidate #9.
+    maps_to: []
+
+  - id: C-11
+    name: Sourcing, Vendor and Ecosystem Management
+    domain: C
+    definition: "Architect and govern the sourcing mix (FTE, managed services, automation) and partner ecosystem to realize contracted value and manage concentration and lock-in risk."
+    primary_kpi_refs: [M-24, M-25, M-01, M-06]
+    weighting: "balanced; cost discipline tilts RtB, ecosystem partnering tilts TtB."
+    provenance: Absorbs candidate #11.
+    maps_to: []
+
+  - id: C-12
+    name: Cybersecurity, Technology Risk and Resilience
+    domain: D
+    definition: "Govern technology and cyber risk in partnership with the CISO (peer or report), own business-continuity and disaster recovery, and build operational resilience. Referenced via NIST CSF 2.0 and ISO/IEC 27001:2022, not re-derived."
+    primary_kpi_refs: [M-27, M-28, M-26, M-20]
+    weighting: "strongly RtB; resilience is board-level both."
+    provenance: "Absorbs candidate #8. EU DORA (Digital Operational Resilience Act) obligations cross-reference C-13 and Section 10."
+    maps_to: []
+
+  - id: C-13
+    name: Governance, Compliance and Regulatory Fluency
+    domain: D
+    definition: "Set IT governance, decision rights, and investment/portfolio prioritization (COBIT and ISO/IEC 38500 informed) and stay fluent in the regulations the CIO must operate under."
+    primary_kpi_refs: [M-26, M-03, M-04, M-14]
+    weighting: "balanced; compliance tilts RtB."
+    provenance: "Merges candidate #14 (IT Governance and Decision Rights) with candidate #17 (Global Regulatory and Compliance Fluency). Specific regulations (EU AI Act, GDPR, EU DORA, NIS2, SEC, accessibility, residency) get full sector/geo treatment in Section 10 (cross-reference, do not duplicate the regulation catalogue here)."
+    maps_to: []
+
+  - id: C-14
+    name: Talent, Culture and Org Design
+    domain: D
+    definition: "Build the workforce, skills, leadership bench, and culture (SFIA-informed skills strategy, succession, hiring, engagement) and design the organization to deliver the operating model."
+    primary_kpi_refs: [M-29, M-30, M-19, M-24]
+    weighting: "balanced; foundational to both."
+    provenance: "Absorbs candidate #12 (org design lives here; structural operating-model patterns live in C-09 and Section 9)."
+    maps_to: []
