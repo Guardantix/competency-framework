@@ -12,6 +12,11 @@ class Part:
     banner_id: str
     prose: list[str]
     normalize: list[str]
+    # Join this part's pieces with a single blank line instead of the default two.
+    # Opt-in per part for oracles whose sections are separated by "---" rules + a
+    # single blank (cto) rather than the two-blank convention (cio). Default off ->
+    # every position-keyed/cio part is byte-identical.
+    tight_join: bool = False
 
 
 @dataclass
@@ -63,7 +68,10 @@ def load_role(role_yaml: Path) -> RoleConfig:
     raw = yaml.safe_load(role_yaml.read_text(encoding="utf-8"))
     kr, cr = raw["kpi_range"], raw["competency_range"]
     parts = [
-        Part(file=p["file"], banner_id=p["banner_id"], prose=p["prose"], normalize=p.get("normalize", []))
+        Part(
+            file=p["file"], banner_id=p["banner_id"], prose=p["prose"],
+            normalize=p.get("normalize", []), tight_join=p.get("tight_join", False),
+        )
         for p in raw["parts"]
     ]
     return RoleConfig(

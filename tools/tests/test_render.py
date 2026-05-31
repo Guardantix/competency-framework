@@ -128,6 +128,33 @@ def test_render_references_bulleted_ungrouped_template():
     assert "### Group One" not in out  # ungrouped: no group headings
 
 
+def test_render_references_marker_template():
+    # cto oracle shape: each source carries a per-entry marker ([P] primary / [S] secondary)
+    # threaded into the §14 entry. The marker is a per-source datum, not a fixed literal.
+    s = load_sources(FIX / "mini_sources_marker.yaml")
+    cfg = {
+        "grouped": True,
+        "section_heading": "# 14) References",
+        "group_heading": "**{name}**",
+        "entry_template": "{n}. (S-{sid}) {title}. {url} {marker} Accessed {date}.",
+    }
+    out = render_references(s, cfg)
+    assert "1. (S-1) Alpha. https://example.org/a [P] Accessed 2026-05-29." in out
+    assert "2. (S-7) Bravo. https://example.org/b [S] Accessed 2026-05-29." in out
+
+
+def test_render_references_marker_defaults_empty_for_cio():
+    # cio-safe: a source with no marker field + a template that omits {marker} renders
+    # byte-identically to before (default empty marker, never interpolated).
+    s = load_sources(FIX / "mini_sources.yaml")
+    out = render_references(s)
+    assert (
+        "1. ITIL 4, PeopleCert (Axelos). https://www.peoplecert.org/itil-4"
+        " (accessed 2026-05-29). Current generation."
+    ) in out
+    assert "[P]" not in out and "[S]" not in out
+
+
 def test_number_map_uses_explicit_sid_when_present():
     # Decoupled S-id (ciso oracle shape): key -> sid, not list position.
     s = load_sources(FIX / "mini_sources_sid.yaml")

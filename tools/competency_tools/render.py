@@ -57,12 +57,13 @@ def render_references(sources: Sources, ref_cfg: dict | None = None) -> str:
         for src in group.sources:
             n += 1
             # {n} is the positional §14 list numeral; {sid} is the source's explicit
-            # citation id (decoupled from position; defaults to {n}). A role whose
-            # entry_template omits {sid} renders byte-identically to before.
+            # citation id (decoupled from position; defaults to {n}); {marker} is the
+            # source's per-entry label ([P]/[S] for cto). A role whose entry_template
+            # omits {sid}/{marker} renders byte-identically to before.
             entry = tmpl.format(
                 n=n, sid=src.sid if src.sid is not None else n,
                 title=src.title, publisher=src.publisher,
-                url=src.url, date=sources.access_date,
+                url=src.url, date=sources.access_date, marker=src.marker,
             )
             if src.ref_note:
                 entry += f" {src.ref_note}"
@@ -211,7 +212,11 @@ def render_role(role_yaml: Path) -> list[Path]:
                 except ValueError as e:
                     raise ValueError(f"{rc.prose_path(prose_id).name}: {e}") from e
             pieces.append(piece.rstrip() + "\n")  # body() semantics: uniform single trailing newline
-        doc = rc.banners[part.banner_id].rstrip("\n") + "\n\n" + "\n\n".join(pieces)
+        # Default: two blank lines between pieces (cio's section convention). tight_join:
+        # one blank line, for oracles that separate sections with "---" rules (cto). Each
+        # piece already ends with one "\n", so joining on "\n" yields a single blank line.
+        sep = "\n" if part.tight_join else "\n\n"
+        doc = rc.banners[part.banner_id].rstrip("\n") + "\n\n" + sep.join(pieces)
         out = rc.output_path(part.file)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(doc.rstrip() + "\n", encoding="utf-8")

@@ -127,7 +127,29 @@ def test_metric_definition_must_live_in_section7(tmp_path):  # Issue E
 2. Source two, Pub. https://b (accessed 2026-05-29).
 """
     fails = audit_role(_role(tmp_path, body))
-    assert any("M-02 not defined in bold in Section 7" in f for f in fails), fails
+    assert any("M-02 not defined in Section 7" in f for f in fails), fails
+
+
+def test_metric_definition_accepts_section7_registry_table(tmp_path):
+    # cto's §7 defines each metric in a registry table (| M-NN | ... |) rather than a
+    # bold heading; a leading-cell M-NN inside §7 counts as defined.
+    body = """# T
+
+## Section 7. Metrics
+| M-ID | Name |
+|---|---|
+| M-01 | Alpha |
+| M-02 | Beta |
+
+### C-01 First
+### C-02 Second
+
+## Section 14. References
+1. Source one, Pub. https://a (accessed 2026-05-29).
+2. Source two, Pub. https://b (accessed 2026-05-29).
+"""
+    fails = audit_role(_role(tmp_path, body))
+    assert not any("not defined in Section 7" in f for f in fails), fails
 
 
 def test_bare_dora_context_window_is_anchored_at_start(tmp_path):  # Issue B

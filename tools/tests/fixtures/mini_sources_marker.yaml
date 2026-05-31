@@ -1,0 +1,19 @@
+access_date: 2026-05-29
+intro: Numbered endnotes grouped by source type.
+groups:
+  - name: Group One
+    sources:
+      - key: alpha
+        sid: 1
+        marker: "[P]"
+        title: Alpha
+        publisher: Pub A
+        url: https://example.org/a
+        ref_note: ""
+      - key: bravo
+        sid: 7
+        marker: "[S]"
+        title: Bravo
+        publisher: Pub B
+        url: https://example.org/b
+        ref_note: ""

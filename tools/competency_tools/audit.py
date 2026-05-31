@@ -147,13 +147,17 @@ def audit_role(role_yaml: Path) -> list[str]:
     # 2. role-configured term rules (banned bare terms; e.g. DORA, "PM", OpEx)
     fail += term_rule_failures(rc.term_rules, parts)
 
-    # 3. every metric defined as bold in Section 7; 4. refs in range
+    # 3. every metric defined in Section 7; 4. refs in range. A metric counts as
+    #    "defined" when it appears in §7 either bolded (**M-NN ...**, cio's convention)
+    #    or as a leading registry-table cell (| M-NN | ..., cto's convention). Both are
+    #    a single-definition-in-§7 signal; neither is matched outside the §7 slice.
     last = rc.kpi_last
     sec7 = slice_section(7, [t for _, t in parts])
     defined = {int(x) for x in re.findall(r"\*\*M-0*(\d+)", sec7)}
+    defined |= {int(x) for x in re.findall(r"(?m)^\|\s*M-0*(\d+)\s*\|", sec7)}
     for i in range(rc.kpi_first, last + 1):
         if i not in defined:
-            fail.append(f"M-{i:02d} not defined in bold in Section 7")
+            fail.append(f"M-{i:02d} not defined in Section 7")
     refs = {int(x) for x in re.findall(r"M-0*(\d+)", whole)}
     oor = sorted(n for n in refs if n < rc.kpi_first or n > last)
     if oor:
