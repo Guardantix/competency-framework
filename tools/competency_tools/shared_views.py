@@ -99,6 +99,7 @@ def render_archetypes_view(arch, chrome: dict[str, str]) -> str:
         "# _shared/archetypes.md — Locked Archetype Model",
         chrome.get("preamble", "").strip(),
         f"Model: {arch.model_name}." if arch.model_name else "",
+        arch.intro.strip(),
         "---",
         "\n\n".join(rows),
     )

@@ -79,3 +79,4 @@ def test_render_archetypes_view_lists_every_id_and_model():
     assert "Mini Archetypes" in out
     assert "### A-01 The Builder" in out and "### A-02 The Scaler" in out
     assert "CAP-" not in out
+    assert "A small archetype set for tests." in out  # intro now rendered

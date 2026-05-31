@@ -847,11 +847,13 @@ Given role `<r>` with the targets in the table below, the subagent:
 
 ### Per-role targets
 
+> **Authority note:** Author `citation_style` and the §14 format from each role's COMMITTED OUTPUT, not its `style.md` — they can diverge (cpo's `style.md` says `[S-NN]` but its output uses `[n]`); the byte-oracle is the arbiter. The audit's §7/§14 slicing is heading-format-tolerant (`slice_section`), so no role.yaml section-heading config is needed even though cto uses `# N)` (H1) and cpo/ciso use `## N)` (H2).
+
 | `<r>` | `citation_style` | comps | kpis | `source_count` | `archetypes` | term_rules (beyond DORA) | §14 `references` notes |
 |---|---|---|---|---|---|---|---|
-| **cto** | `s-id-padded` | C-01..14 | M-01..32 | 109 | `{view: separate}`, A-01..04 | Platform sense; Architecture sense | grouped; `entry_template: "{n}. (S-{n}) {title}. {url} [S] Accessed {date}."`, `entry_id_regex: "^(\d+)\.\s"` |
-| **cpo** | `s-id-padded` | C-01..14 | M-01..30 | 103 | none | "PM" ban (Product/Project Manager, PMM) | grouped; reproduce committed `[S-NN]` entry shape |
-| **ciso** | `s-id-bare` | C-01..14 | M-01..29 | 36 | none | Spencer-Stuart CISO-archetype caution lives in crosswalk prose | `entry_template: "- **[S{n}]** …"`, `entry_id_regex: "^- \*\*\[S(\d+)\]\*\*"`, `grouped` per committed file |
+| **cto** | `s-id-padded` | C-01..14 | M-01..32 | 109 | `{view: separate}`, A-01..04 | Platform sense; Architecture sense | grouped; `entry_template: "{n}. (S-{n}) {title}. {url} {marker} Accessed {date}."` where `{marker}` is a per-source field (`[P]` primary ×36 / `[S]` secondary ×16 — NOT a fixed literal); cto adds a `marker` field to each `sources.yaml` entry and a small render extension threads it into `render_references`; `entry_id_regex: "^(\d+)\.\s"` |
+| **cpo** | `numeric` | C-01..14 | M-01..30 | 103 | none | "PM" ban (Product/Project Manager, PMM) | plain numbered `[n]` entries (cio-shape) — cpo's committed output uses `[n]` despite `style.md` saying `[S-NN]` |
+| **ciso** | `s-id-bare` | C-01..14 | M-01..29 | 36 | none | Spencer-Stuart CISO-archetype caution lives in crosswalk prose | numbered entries `{n}. [S{n}] {title}. {url}` (NOT bulleted); the DEFAULT `entry_id_regex` `^(\d+)\.\s` works |
 | **coo** | `numeric` | C-01..14 | M-01..31 | 53 | `{view: embedded}`, A-01..07 (Bennett & Miles) | OpEx vs Operational Excellence; BPM; Operational Resilience; DORA = EU only | default numbered grouped (cio-shape) |
 
 The exact `entry_template`/`grouped`/`entry_id_regex` and term-rule regexes are **tuned against the byte-oracle** — the committed `output/` is the source of truth; adjust until the diff is empty.

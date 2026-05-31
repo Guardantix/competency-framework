@@ -48,17 +48,17 @@ Counted, not estimated (survey of each role's `_shared/*` + `output/`). These ar
 |---|---|---|---|---|---|---|
 | **cio** (done) | `[n]` numeric | C-01..14 | M-01..31 | 49 | none | DORA (DevOps/EU) |
 | **cto** | `[S-NN]` padded | C-01..14 | M-01..**32** | **109** | **4** (A-01..04), separate `archetypes.md` | DORA; Platform sense; Architecture sense |
-| **cpo** | `[S-NN]` padded | C-01..14 | M-01..30 | **103** | none | DORA; **"PM" ban** (Product/Project Manager, PMM) |
+| **cpo** | `[n]` numeric (cpo's `style.md` says `[S-NN]` but its committed output uses `[n]`) | C-01..14 | M-01..30 | **103** | none | DORA; **"PM" ban** (Product/Project Manager, PMM) |
 | **ciso** | `[S#]` bare | C-01..14 | M-01..29 | 36 | none | DORA; Spencer-Stuart CISO-archetype caution (crosswalk) |
 | **coo** | `[n]` numeric | C-01..14 | M-01..31 | 53 | **7** (A-01..07), **embedded** in `competencies.md`, Bennett & Miles | DORA (EU-only); OpEx vs Operational Excellence; BPM; Operational Resilience |
 
 References-section formats differ and must each reproduce byte-exact:
-- **cto:** numbered entries carrying the stable label and an `[S]` marker, grouped under headings — e.g. `41. (S-41) MIT CISR … [S] Accessed 2026-05-29.`
-- **ciso:** bullet entries — e.g. `- **[S4]** …`
+- **cto:** numbered entries where the per-entry marker VARIES (`[P]` = primary ×36, `[S]` = secondary ×16) — so the marker is a per-source datum, not a fixed template literal — grouped under headings — e.g. `41. (S-41) MIT CISR … [P] Accessed 2026-05-29.`
+- **ciso:** NUMBERED entries (not bulleted) with an inline `[Sn]` label — e.g. `1. [S1] NIST CSF 2.0 …` — grouped under headings. The default `entry_id_regex` `^(\d+)\.\s` works for it.
 - **coo / cio:** plain numbered entries — e.g. `1. Title, Publisher. URL (accessed …).`
-- **cpo:** `[S-NN]`-labeled entries (confirm exact shape during migration).
+- **cpo:** plain numbered entries with numeric `[n]` citations — e.g. `1. Silicon Valley Product Group … https://… [1]`.
 
-All four migration roles use the **same 14-section structure as cio** (Part 1 = §1–4, Part 2 = §5–7, Part 3 = §8–14 + Limitations); **§7 = KPI registry, §14 = References**. So the audit's section anchors (`_SEC7`, `_SEC14`) generalize unchanged. (caio's 15-section structure — with §8 = KPI library, §15 = References, and a new §2 Role Definition — is the Spec-2 exception.)
+All four migration roles use the **same 14-section structure as cio** (Part 1 = §1–4, Part 2 = §5–7, Part 3 = §8–14 + Limitations); **§7 = KPI registry, §14 = References**. The section *content* generalizes, but **§7/§14 heading formats differ across roles**: cio/coo use `## Section N.` (H2); cto uses `# N)` (H1); cpo/ciso use `## N)` (H2). The audit's section slicing was therefore made heading-format-tolerant and level-aware (`slice_section`) rather than generalizing unchanged — no role.yaml section-heading config is needed. (caio's 15-section structure — with §8 = KPI library, §15 = References, and a new §2 Role Definition — is the Spec-2 exception.)
 
 ---
 
