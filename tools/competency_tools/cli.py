@@ -90,9 +90,11 @@ def _validate_crosswalks(rc_dir: Path, comp_ids: list[str], source_keys: set[str
 def _validate_prose_citations(rc, source_keys: set[str]) -> list[str]:
     """Canonical-input gate (spec §3.4): board-doc prose must cite only by sources.yaml
     key. The key arm mirrors render's _CITE_KEY/_CITE_PLACEHOLDERS (exactly as strict as
-    apply_citations); the positional arm catches [S-NN]/[S#]/[n] tokens apply_citations
-    silently passes through — the empty-diff oracle's blind spot."""
-    from .render import _CITE_KEY, _CITE_PLACEHOLDERS, _POSITIONAL_CITE
+    apply_citations). The positional arm flags [S-NN]/[S#]/[n] tokens at validate time —
+    before render runs; apply_citations also raises on these now, but validate catches
+    them at the authoring gate (the empty-diff oracle alone could not — a positional token
+    renders to the token the output already expects)."""
+    from .render import _POSITIONAL_CITE
 
     problems: list[str] = []
     seen: set[str] = set()
@@ -222,6 +224,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.cmd == "validate":
         from .capabilities import load_library
+        from .config import load_role
         from .models import load_competencies, load_kpis, load_sources
 
         rc_dir = role_yaml.parent
@@ -231,8 +234,6 @@ def main(argv: list[str] | None = None) -> int:
         source_keys = set(load_sources(sources_path).by_key) if sources_path.exists() else set()
         # maps_to targets must resolve to an active capability; refuse "publishable" on a provisional lib
         lib_path = CAPS / "capability-library.yaml"
-        from .config import load_role
-
         rc = load_role(role_yaml)
         problems: list[str] = _validate_crosswalks(
             rc_dir, [c.id for c in comp.competencies], source_keys
