@@ -31,9 +31,11 @@ class RoleConfig:
     comp_last: int
     source_count: int
     forbidden_dashes: list[str]
-    dora_rule: bool
     parts: list[Part]
     banners: dict[str, str]
+    # Banned-bare-term rules enforced by the audit (spec §3.3). Each: {label, banned,
+    # allow_when:[...]}. Replaces the cio-only dora_rule bool.
+    term_rules: list[dict] = field(default_factory=list)
     # Per-role, non-spine chrome for the _shared/*.md contract views (preambles,
     # orchestration metadata). Spine rows are generated; this is the surrounding text.
     contract_views: dict[str, dict[str, str]] = field(default_factory=dict)
@@ -76,9 +78,9 @@ def load_role(role_yaml: Path) -> RoleConfig:
         comp_last=cr["last"],
         source_count=raw["source_count"],
         forbidden_dashes=raw["forbidden_dashes"],
-        dora_rule=raw["dora_rule"],
         parts=parts,
         banners=raw["banners"],
+        term_rules=raw.get("term_rules", []),
         contract_views=raw.get("contract_views", {}),
         references=raw.get("references", {}),
     )

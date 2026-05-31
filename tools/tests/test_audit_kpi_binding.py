@@ -79,7 +79,7 @@ _BASE_ROLE = {
     "citation_style": "numeric", "anchor": "sfia-9",
     "kpi_range": {"prefix": "M", "first": 1, "last": 2},
     "competency_range": {"prefix": "C", "first": 1, "last": 2},
-    "source_count": 2, "forbidden_dashes": ["—", "–"], "dora_rule": True,
+    "source_count": 2, "forbidden_dashes": ["—", "–"], "term_rules": [],
     "parts": [{"file": "part1.md", "banner_id": "part1", "prose": [], "normalize": []}],
     "banners": {"part1": "# T\n"},
 }

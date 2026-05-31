@@ -23,7 +23,7 @@ _BASE_ROLE = {
     "competency_range": {"prefix": "C", "first": 1, "last": 2},
     "source_count": 2,
     "forbidden_dashes": ["—", "–"],
-    "dora_rule": True,
+    "term_rules": [{"label": "DORA", "banned": "DORA", "allow_when": ["EU DORA", "DORA (DevOps"]}],
     "parts": [{"file": "part1.md", "banner_id": "part1", "prose": [], "normalize": []}],
     "banners": {"part1": "# T\n"},
 }
@@ -148,5 +148,16 @@ DORA without disambiguation here.
 2. Source two, Pub. https://b (accessed 2026-05-29).
 """
     fails = audit_role(_role(tmp_path, body))
-    dora = [f for f in fails if "bare DORA" in f]
+    dora = [f for f in fails if "banned term 'DORA'" in f]
     assert dora and "DORA without" in dora[0], fails
+
+
+def test_term_rule_flags_bare_but_allows_disambiguated_forms():
+    from competency_tools.audit import term_rule_failures
+
+    rules = [{"label": "DORA", "banned": "DORA", "allow_when": ["EU DORA", "DORA (DevOps"]}]
+    clean = [("f.md", "We use DORA (DevOps, Four Keys) and EU DORA today.")]
+    assert term_rule_failures(rules, clean) == []
+    bad = [("f.md", "We track DORA metrics weekly.")]
+    fails = term_rule_failures(rules, bad)
+    assert len(fails) == 1 and "DORA" in fails[0]

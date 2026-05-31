@@ -32,6 +32,23 @@ def _section(pattern: re.Pattern, texts: list[str]) -> str:
     return ""
 
 
+def term_rule_failures(rules: list[dict], parts: list[tuple[str, str]]) -> list[str]:
+    """A banned bare term is a failure unless an allowed disambiguated form appears
+    in a small window around it. Generalizes the cio-only DORA check (spec §3.3)."""
+    fails: list[str] = []
+    for rule in rules:
+        pattern, allow = rule["banned"], rule.get("allow_when", [])
+        label = rule.get("label", pattern)
+        for fn, txt in parts:
+            for m in re.finditer(pattern, txt):
+                window = txt[max(0, m.start() - 6):m.end() + 24]
+                if any(a in window for a in allow):
+                    continue
+                snippet = txt[max(0, m.start() - 15):m.end() + 10].strip()
+                fails.append(f"{fn}: banned term {label!r} near '...{snippet}...'")
+    return fails
+
+
 def kpi_binding_failures(phrases: dict[int, str], whole: str) -> tuple[int, list[str]]:
     """Tight KPI phrase->M-id binding check (ports legacy _kpicheck.py).
 
@@ -73,16 +90,8 @@ def audit_role(role_yaml: Path) -> list[str]:
             if ch in txt:
                 fail.append(f"{fn}: contains forbidden dash {ch!r} ({txt.count(ch)}x)")
 
-    # 2. bare DORA
-    if rc.dora_rule:
-        for fn, txt in parts:
-            for m in re.finditer(r"DORA", txt):
-                pre = txt[max(0, m.start() - 3):m.start()]
-                post = txt[m.end():m.end() + 8]
-                if pre.endswith("EU ") or post.startswith(" (DevOps"):
-                    continue
-                ctx = txt[max(0, m.start() - 15):m.end() + 10].strip()
-                fail.append(f"{fn}: bare DORA near '...{ctx}...'")
+    # 2. role-configured term rules (banned bare terms; e.g. DORA, "PM", OpEx)
+    fail += term_rule_failures(rc.term_rules, parts)
 
     # 3. every metric defined as bold in Section 7; 4. refs in range
     last = rc.kpi_last
