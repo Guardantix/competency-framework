@@ -126,9 +126,13 @@ def write_shared_views(rc) -> list[Path]:
             load_sources(rc.spine_path("sources.yaml")), cv["sources"]
         ),
     }
-    if rc.archetypes and "archetypes" in cv:
+    # Render whenever the role declares an archetypes spine — NOT gated on the
+    # optional contract_views.archetypes chrome. A role with archetypes: but a
+    # missing/misspelled chrome block would otherwise silently drop the roster
+    # (and its locked A-ids) from _shared with no error or audit coverage.
+    if rc.archetypes:
         arch = load_archetypes(rc.spine_path("archetypes.yaml"))
-        rendered = render_archetypes_view(arch, cv["archetypes"])
+        rendered = render_archetypes_view(arch, cv.get("archetypes", {}))
         if rc.archetypes.get("view") == "embedded":
             views["competencies.md"] = views["competencies.md"].rstrip() + "\n\n" + rendered
         else:
