@@ -66,3 +66,16 @@ def test_shared_views_are_idempotent():
     render_shared_views(CIO / "role.yaml")
     b = first.read_text(encoding="utf-8")
     assert a == b
+
+
+def test_render_archetypes_view_lists_every_id_and_model():
+    from competency_tools.models import load_archetypes
+    from competency_tools.shared_views import render_archetypes_view
+
+    fix = Path(__file__).parent / "fixtures"
+    arch = load_archetypes(fix / "mini_archetypes.yaml")
+    out = render_archetypes_view(arch, {"preamble": "Two archetypes."})
+    assert "Two archetypes." in out
+    assert "Mini Archetypes" in out
+    assert "### A-01 The Builder" in out and "### A-02 The Scaler" in out
+    assert "CAP-" not in out
