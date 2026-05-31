@@ -93,6 +93,29 @@ def test_render_references_s_id_template():
     assert expected in out
 
 
+def test_render_references_configurable_section_and_group_chrome():
+    # cto/cpo shape: "# 14) References" (or "## 14) References") + bold group labels,
+    # not cio's "## Section 14. References" + "### {name}". Both are config now.
+    s = load_sources(FIX / "mini_sources.yaml")
+    cfg = {
+        "section_heading": "# 14) References",
+        "group_heading": "**{name}**",
+        "entry_template": "{n}. {title}",
+    }
+    out = render_references(s, cfg)
+    assert out.startswith("# 14) References\n")
+    assert "**Group One**" in out and "### Group One" not in out
+    assert "## Section 14. References" not in out
+
+
+def test_render_references_chrome_defaults_reproduce_cio():
+    # No references block -> the cio section heading and ### group label, unchanged.
+    s = load_sources(FIX / "mini_sources.yaml")
+    out = render_references(s)
+    assert out.startswith("## Section 14. References\n")
+    assert "### Group One" in out
+
+
 def test_render_references_bulleted_ungrouped_template():
     s = load_sources(FIX / "mini_sources.yaml")
     cfg = {"grouped": False, "entry_template": "- **[S{n}]** {title}, {publisher}. {url}"}

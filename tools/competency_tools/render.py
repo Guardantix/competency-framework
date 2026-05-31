@@ -37,17 +37,23 @@ def format_citation(style: str, n: int) -> str:
 _DEFAULT_REF = {
     "grouped": True,
     "entry_template": "{n}. {title}, {publisher}. {url} (accessed {date}).",
+    # §14 chrome (byte-exact per role): the section heading and the per-group label
+    # both vary across the committed oracles — cto "# 14) References" + bold group
+    # labels, cpo/ciso "## 14) References", cio/coo "## Section 14. References" +
+    # "### {name}". Defaults reproduce cio; a role overrides via its references block.
+    "section_heading": "## Section 14. References",
+    "group_heading": "### {name}",
 }
 
 
 def render_references(sources: Sources, ref_cfg: dict | None = None) -> str:
     cfg = {**_DEFAULT_REF, **(ref_cfg or {})}
     tmpl, grouped = cfg["entry_template"], cfg["grouped"]
-    lines = ["## Section 14. References", "", sources.intro]
+    lines = [cfg["section_heading"], "", sources.intro]
     n = 0
     for group in sources.groups:
         if grouped:
-            lines += ["", f"### {group.name}", ""]
+            lines += ["", cfg["group_heading"].format(name=group.name), ""]
         for src in group.sources:
             n += 1
             # {n} is the positional §14 list numeral; {sid} is the source's explicit

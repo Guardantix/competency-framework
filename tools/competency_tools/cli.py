@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 from .audit import audit_role
-from .render import _CITE_KEY, _CITE_PLACEHOLDERS, render_role
+from .render import _CITE_KEY, _CITE_PLACEHOLDERS, _POSITIONAL_CITE, render_role
 
 REPO = Path(__file__).resolve().parents[2]
 CAPS = REPO / "capabilities"
@@ -48,6 +48,13 @@ def _validate_crosswalks(rc_dir: Path, comp_ids: list[str], source_keys: set[str
                 continue
             if key not in source_keys:
                 problems.append(f"{loc}: cites unknown source [{key}]")
+        # These same fields render into Section 4 via apply_citations, which RAISES on a
+        # positional token (spec §3.4). The prose gate only scans prose/*.md, so without
+        # this arm a stale [7]/[S-07] in a crosswalk field passes validate yet breaks
+        # render — validate must mirror apply_citations on the crosswalk inputs too.
+        positional = sorted(set(_POSITIONAL_CITE.findall(text)))
+        if positional:
+            problems.append(f"{loc}: positional citation token(s) {positional} — must be source keys")
 
     # Chrome citations render into Section 4 too, so validate them, not just cell targets —
     # else validate can report OK while render leaks an unresolved [key] (audit's backstop).

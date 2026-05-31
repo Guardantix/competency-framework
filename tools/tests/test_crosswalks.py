@@ -170,6 +170,37 @@ def test_validate_crosswalks_catches_single_char_key_and_skips_placeholder(tmp_p
     assert "[n]" not in joined                                       # placeholder not flagged
 
 
+def test_validate_crosswalks_flags_positional_tokens_in_rendered_fields(tmp_path):
+    """A stale positional token ([7]/[S-07]) in a crosswalk field that renders into
+    Section 4 must fail validate — apply_citations RAISES on it at render, so the
+    authoring gate must mirror that rather than reporting OK while render breaks."""
+    spine = tmp_path / "spine"
+    spine.mkdir()
+    (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
+        intro: "i [5]"
+        integrity_protocol: "p"
+        closing: "c"
+        tables:
+          - id: t
+            title: "T"
+            target_header: "Theme"
+            note_column: true
+            preamble: "pre"
+            load_bearing: "lb"
+            cells:
+              - competency: C-01
+                target: "Foo"
+                note: "stale [S-07] ref"
+                confidence: High
+                basis: public-documented
+                source_key: real
+    """), encoding="utf-8")
+    problems = _validate_crosswalks(tmp_path, ["C-01"], {"real"})
+    joined = "\n".join(problems)
+    assert "crosswalks/intro: positional citation token(s) ['[5]']" in joined
+    assert "crosswalks t/C-01: positional citation token(s) ['[S-07]']" in joined
+
+
 def test_load_crosswalks_drops_explicit_null_fields(tmp_path):
     """An explicit YAML null must fall back to the typed default, not propagate as None."""
     from competency_tools.models import load_crosswalks
