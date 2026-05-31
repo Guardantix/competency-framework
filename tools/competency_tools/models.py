@@ -26,6 +26,11 @@ class Source:
     # numeral stays positional. Absent (cio and any position-keyed role) -> the
     # citation number is the 1-based position, exactly as before.
     sid: int | None = None
+    # Optional per-source §14 marker, threaded into the entry template as ``{marker}``.
+    # cto's committed oracle labels each entry [P] (primary, ~36) or [S] (secondary,
+    # ~16) — a per-source datum, not a fixed template literal. Default empty + a
+    # template that omits ``{marker}`` (cio/coo) renders byte-identically to before.
+    marker: str = ""
 
 
 @dataclass

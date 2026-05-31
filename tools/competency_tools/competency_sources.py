@@ -67,8 +67,13 @@ class CompetencySources:
         self._cache: dict[str, list[SourceCompetency]] = {}
 
     def _path(self, role: str) -> Path:
-        if role == "cio":
-            return self.root / "cio-framework" / "spine" / "competencies.yaml"
+        # A migrated role's canonical competency source is its spine YAML (cio, and now
+        # cto): its _shared/competencies.md is a RENDERED view of that spine, so re-reading
+        # the view would re-parse rendered chrome rather than the source of truth. Legacy
+        # roles still author the _shared/competencies.md table directly.
+        spine = self.root / f"{role}-framework" / "spine" / "competencies.yaml"
+        if spine.exists():
+            return spine
         return self.root / f"{role}-framework" / "_shared" / "competencies.md"
 
     def iter_competencies(self, role: str) -> list[SourceCompetency]:
@@ -80,7 +85,7 @@ class CompetencySources:
         if not path.exists():
             raise FileNotFoundError(path)
         text = path.read_text(encoding="utf-8")
-        if role == "cio":
+        if path.suffix in (".yaml", ".yml"):
             raw = yaml.safe_load(text)
             rows = [(c["id"], c["name"], c.get("definition", "")) for c in raw["competencies"]]
         elif role == "ciso":
