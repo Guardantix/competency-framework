@@ -75,7 +75,7 @@ contract_views:
     orchestration: |
       ## Merge ledger (do not re-create these as separate competencies)
       - Candidate Operating Performance Metrics (#2) + Financial and Commercial Acumen (#3) -> **C-03**; KPI definitions live in Section 7.
-      - Candidate Operational Excellence (#5) + Process Architecture / BPM (#6) -> **C-05**. Write "BPM" as Business Process Management in full on first use.
+      - Candidate Operational Excellence (#5) + Process Architecture / BPM (Business Process Management) (#6) -> **C-05**.
       - Candidate Service, Shared Services and GBS (#9): structural design and run -> **C-12**; service-level governance and customer/service quality -> **C-06**; digital service operations -> **C-08**. Section 9 owns shared-services and GBS operating-model benchmarks.
       - Candidate Operating Model and Organization Design (#15) + the org-design portion of Talent/Culture (#17) -> **C-12**; the people portion of #17 -> **C-14**. Section 9 owns operating-model patterns and benchmarks.
       - Candidate Regulatory and Compliance Fluency (#14) -> threaded through **C-09** (control and compliance), **C-10** (resilience regulation), and **C-11** (EHS, product-safety and sustainability regulation); Section 10 owns the full regulation catalogue.
@@ -94,9 +94,12 @@ contract_views:
       ## Coverage check (every competency references >= 3 metrics; every metric is referenced)
       C-01: M-07,06,01,28 | C-02: M-31,07,28 | C-03: M-01,02,03,04,05 | C-04: M-31,06,14 | C-05: M-08,09,10,11,12 | C-06: M-09,13,14,15,16 | C-07: M-13,17,18,05,04 | C-08: M-19,10,15,03 | C-09: M-20,21,22,29 | C-10: M-22,23,24,20 | C-11: M-25,26,27,30 | C-12: M-02,03,15,19 | C-13: M-28,06,07,12 | C-14: M-29,30,25,12.
   archetypes:
+    # The general archetype intro lives in spine/archetypes.yaml `intro` (it renders right
+    # below this). Keep the preamble to the heading + the Crosswalk Integrity note so the
+    # two do not duplicate in _shared/competencies.md.
     preamble: |
       ## Locked archetype model (Bennett and Miles, A-01..A-07)
-      The COO is the least standardized seat in the C-suite. This framework uses the seven publicly published Bennett and Miles archetypes (Harvard Business Review, May 2006, "Second in Command"; and the book "Riding Shotgun: The Role of the COO"). Handle per the Crosswalk Integrity Protocol (style.md): the archetype names are public and may be used and mapped with citation; reproduce no proprietary or gated content. Archetypes are not mutually exclusive; a sitting COO usually blends two or three. This report is calibrated to weight across all seven (the user did not specify one); Section 3 notes per-competency emphasis and Section 4 Table C details the re-weighting.
+      Handle per the Crosswalk Integrity Protocol (style.md): the archetype names are public and may be used and mapped with citation; reproduce no proprietary or gated content.
   kpi_registry:
     preamble: |
       The single source of truth for metric IDs. Section 3 references metrics **by M-ID only** (with a leading/lagging note); it never redefines a formula. **Section 7 (Agent E) expands every row** into full definition, formula (numerator/denominator), unit, data source, leading-vs-lagging tag, and typical range with a citation `[n]` where one exists (else `[UNVERIFIED - confirm before use]`), plus at least five worked examples. Do NOT invent new M-IDs; if a needed metric is missing, reference the closest existing M-ID and flag the gap in your manifest.

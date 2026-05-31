@@ -58,7 +58,7 @@ competencies:
     definition: "Builds the improvement engine and the end-to-end process system: Lean, Six Sigma, the Toyota Production System, Theory of Constraints, standard work, plus APQC PCF process ownership, process mining, standardization and simplification."
     primary_kpi_refs: [M-08, M-09, M-10, M-11, M-12]
     weighting: "Highest for Change Agent (A-02) and Mentor (A-03); high for Executor (A-01)."
-    provenance: "Merges candidate Operational Excellence (#5) with Process Architecture / BPM (#6). Write \"BPM\" as Business Process Management in full on first use."
+    provenance: "Merges candidate Operational Excellence (#5) with Process Architecture / BPM (Business Process Management) (#6)."
     maps_to: [CAP-operational-excellence]
 
   - id: C-06

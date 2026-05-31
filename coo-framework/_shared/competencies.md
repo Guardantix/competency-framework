@@ -30,7 +30,7 @@ Primary KPI refs: M-31, M-06, M-14. Weighting: Highest for Other Half (A-04), Pa
 ### C-05 Operational Excellence and Process Architecture
 Definition: Builds the improvement engine and the end-to-end process system: Lean, Six Sigma, the Toyota Production System, Theory of Constraints, standard work, plus APQC PCF process ownership, process mining, standardization and simplification.
 Primary KPI refs: M-08, M-09, M-10, M-11, M-12. Weighting: Highest for Change Agent (A-02) and Mentor (A-03); high for Executor (A-01).
-Merges candidate Operational Excellence (#5) with Process Architecture / BPM (#6). Write "BPM" as Business Process Management in full on first use.
+Merges candidate Operational Excellence (#5) with Process Architecture / BPM (Business Process Management) (#6).
 
 ### C-06 Quality, Service Management and Customer Experience
 Definition: Runs the quality system and the service engine: ISO 9001, voice of the customer, service operations and service-level (SLA/XLA) governance, and the customer-experience outcomes operations owns.
@@ -83,7 +83,7 @@ Absorbs the people portion of candidate Talent/Culture (#17); the org-design por
 
 ## Merge ledger (do not re-create these as separate competencies)
 - Candidate Operating Performance Metrics (#2) + Financial and Commercial Acumen (#3) -> **C-03**; KPI definitions live in Section 7.
-- Candidate Operational Excellence (#5) + Process Architecture / BPM (#6) -> **C-05**. Write "BPM" as Business Process Management in full on first use.
+- Candidate Operational Excellence (#5) + Process Architecture / BPM (Business Process Management) (#6) -> **C-05**.
 - Candidate Service, Shared Services and GBS (#9): structural design and run -> **C-12**; service-level governance and customer/service quality -> **C-06**; digital service operations -> **C-08**. Section 9 owns shared-services and GBS operating-model benchmarks.
 - Candidate Operating Model and Organization Design (#15) + the org-design portion of Talent/Culture (#17) -> **C-12**; the people portion of #17 -> **C-14**. Section 9 owns operating-model patterns and benchmarks.
 - Candidate Regulatory and Compliance Fluency (#14) -> threaded through **C-09** (control and compliance), **C-10** (resilience regulation), and **C-11** (EHS, product-safety and sustainability regulation); Section 10 owns the full regulation catalogue.
@@ -105,7 +105,7 @@ C-01: M-07,06,01,28 | C-02: M-31,07,28 | C-03: M-01,02,03,04,05 | C-04: M-31,06,
 # _shared/archetypes.md — Locked Archetype Model
 
 ## Locked archetype model (Bennett and Miles, A-01..A-07)
-The COO is the least standardized seat in the C-suite. This framework uses the seven publicly published Bennett and Miles archetypes (Harvard Business Review, May 2006, "Second in Command"; and the book "Riding Shotgun: The Role of the COO"). Handle per the Crosswalk Integrity Protocol (style.md): the archetype names are public and may be used and mapped with citation; reproduce no proprietary or gated content. Archetypes are not mutually exclusive; a sitting COO usually blends two or three. This report is calibrated to weight across all seven (the user did not specify one); Section 3 notes per-competency emphasis and Section 4 Table C details the re-weighting.
+Handle per the Crosswalk Integrity Protocol (style.md): the archetype names are public and may be used and mapped with citation; reproduce no proprietary or gated content.
 
 Model: Bennett and Miles (Second in Command), A-01..A-07.
 
