@@ -4,12 +4,24 @@ Config-driven render/audit for the competency frameworks. Run-config lives in ea
 `<role>-framework/role.yaml`; the spine lives in `<role>-framework/spine/*.yaml`; canonical
 prose in `<role>-framework/prose/*.md`; rendered board docs in `<role>-framework/output/`.
 
-- `python3 -m competency_tools.cli render <role>` — spine + prose -> the three output parts.
-- `python3 -m competency_tools.cli audit <role>` — integrity audit (dashes, DORA, KPI/competency IDs, citations, CAP containment).
+- `python3 -m competency_tools.cli render <role>` — spine + prose -> the three output parts, and (from the same spine + `role.yaml` `contract_views` chrome) regenerates the `_shared/*.md` contract views so they cannot drift from the YAML.
+- `python3 -m competency_tools.cli prompt <role>` — assemble `prompts/<role>-framework.md` from `prompts/_engine/core.md` (shared methodology) + `prompts/_deltas/<role>.md` (role seeds) + `role.yaml` run-config.
+- `python3 -m competency_tools.cli audit <role>` — integrity audit (dashes, DORA, KPI/competency IDs, citations, CAP containment in `output/` and `_shared/*.md`).
 - `python3 -m competency_tools.cli validate <role>` — spine loads + counts.
-- `make render ROLE=cio` / `make audit ROLE=cio` / `make check ROLE=cio`.
+- `make render ROLE=cio` / `make prompt ROLE=cio` / `make audit ROLE=cio` / `make check ROLE=cio`.
 
-Note: regenerating the `_shared/*.md` contract views from the spine is deferred to the prompt-engine plan (1c).
+## Prompt engine (Plan 1c)
+
+A role research prompt = `core + delta`, assembled by the CLI:
+
+- `prompts/_engine/core.md` — role-agnostic methodology (orchestration pipeline, integrity
+  rules, dispatch preamble, the 14-section OUTPUT SPEC frame) with `{{cfg.*}}` (from `role.yaml`)
+  and `{{delta.*}}` (from the role delta) placeholders.
+- `prompts/_engine/templates/` — spine/contract authoring templates + the sub-agent dispatch skeleton.
+- `prompts/_deltas/<role>.md` — role seeds in `<!-- BLOCK: name -->...<!-- END -->` spans
+  (persona, competency candidates, regulatory landscape, benchmark sources, role integrity rules).
+- The assembler fails loudly on any unresolved placeholder. The engine proof is structural
+  (the assembled prompt is equivalent in intent to the prior monolithic prompt), not a byte oracle.
 
 ## Capability layer (Plan 1b)
 

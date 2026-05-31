@@ -22,7 +22,7 @@ competencies:
     definition: Translate enterprise strategy into a coherent, sequenced technology vision, roadmap, and set of bets that are owned with the business, not for it.
     primary_kpi_refs: [M-01, M-08, M-07, M-03]
     weighting: "balanced; tilts TtB for bets and digital strategy."
-    provenance: Absorbs candidate #1.
+    provenance: "Absorbs candidate #1."
     maps_to: [CAP-strategy-roadmapping, CAP-roadmap-prioritization]
 
   - id: C-02
@@ -40,7 +40,7 @@ competencies:
     definition: "Build and govern an innovation and digital-business portfolio (new models, experimentation, emerging-tech and AI adoption) that converts pilots into realized revenue or cost outcomes."
     primary_kpi_refs: [M-07, M-08, M-09, M-03]
     weighting: strongly TtB.
-    provenance: Absorbs candidate #3.
+    provenance: "Absorbs candidate #3."
     maps_to: [CAP-transformation-change, CAP-innovation-emerging-tech, CAP-digital-operations-automation]
 
   - id: C-04
@@ -58,7 +58,7 @@ competencies:
     definition: "Set architecture standards, interoperability, and platform strategy (TOGAF-informed) and govern technical debt so the estate stays coherent, secure, and changeable."
     primary_kpi_refs: [M-10, M-11, M-12, M-08]
     weighting: "balanced; M-11 tilts RtB, platform strategy tilts TtB."
-    provenance: Absorbs candidate #4.
+    provenance: "Absorbs candidate #4."
     maps_to: [CAP-architecture]
 
   - id: C-06
@@ -67,7 +67,7 @@ competencies:
     definition: "Deliver resilient, cost-efficient hybrid and multi-cloud infrastructure with infrastructure-as-code, site-reliability practice, and internal platform engineering."
     primary_kpi_refs: [M-05, M-06, M-12, M-20]
     weighting: "tilts RtB (reliability, cost), platform engineering enables TtB."
-    provenance: Absorbs candidate #5.
+    provenance: "Absorbs candidate #5."
     maps_to: [CAP-platform-infrastructure]
 
   - id: C-07
@@ -76,7 +76,7 @@ competencies:
     definition: Rationalize and modernize the application and core-systems estate (ERP, legacy, SaaS) to cut cost and risk while raising business fit.
     primary_kpi_refs: [M-10, M-11, M-01, M-12]
     weighting: "balanced; modernization tilts TtB."
-    provenance: Absorbs candidate #6.
+    provenance: "Absorbs candidate #6."
     maps_to: [CAP-portfolio-lifecycle]
 
   - id: C-08
@@ -103,7 +103,7 @@ competencies:
     definition: "Run services reliably at a defined experience level (ITIL/ITSM incident, problem, change) with strong availability, fast recovery, and experience-level as well as service-level agreements."
     primary_kpi_refs: [M-20, M-21, M-22, M-23]
     weighting: strongly RtB.
-    provenance: Absorbs candidate #9.
+    provenance: "Absorbs candidate #9."
     maps_to: [CAP-service-management, CAP-operational-excellence]
 
   - id: C-11
@@ -112,7 +112,7 @@ competencies:
     definition: "Architect and govern the sourcing mix (FTE, managed services, automation) and partner ecosystem to realize contracted value and manage concentration and lock-in risk."
     primary_kpi_refs: [M-24, M-25, M-01, M-06]
     weighting: "balanced; cost discipline tilts RtB, ecosystem partnering tilts TtB."
-    provenance: Absorbs candidate #11.
+    provenance: "Absorbs candidate #11."
     maps_to: [CAP-sourcing-vendor]
 
   - id: C-12

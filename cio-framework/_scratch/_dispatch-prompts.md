@@ -1,3 +1,11 @@
+# NOTE (Plan 1c, 2026-05-30): the canonical dispatch pattern now lives in the prompt engine —
+# the shared preamble + per-section fan-out are generated into `prompts/cio-framework.md` from
+# `prompts/_engine/core.md` (§0.3 + the dispatch skeleton in `prompts/_engine/templates/`) and the
+# `fanout` block of `prompts/_deltas/cio.md`. The locked registry is 31 metrics (M-01..M-31); the
+# `_shared/*.md` contracts are now rendered from the spine via `competency render cio`. The text
+# below is the ORIGINAL run record (it predates M-31 and the engine) — kept for provenance, not as
+# the source of truth for a re-run.
+#
 # Content-agent dispatch prompts (Step 2-3). Dispatch all 7 (A-G) in parallel AFTER sources.md is locked. Model: opus (inherit). subagent_type: general-purpose. Before dispatch, replace __RANGE__ in the shared preamble with the highest source number in the locked sources.md.
 # Files produced: A=section3-domainsAB.md, B=section3-domainsCD.md, C=sections1-2.md, D=sections5-6.md, E=section7.md, F=sections8-13.md, G=section4-crosswalks.md.
 # Assembly: Part1 = sections1-2.md + section3-domainsAB.md + section3-domainsCD.md + section4-crosswalks.md (Sec1-4). Part2 = sections5-6.md + section7.md (Sec5-7). Part3 = sections8-13.md + Section14(orchestrator) + Limitations (Sec8-14).

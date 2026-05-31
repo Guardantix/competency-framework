@@ -89,7 +89,7 @@ def _capabilities(args) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="competency")
     sub = parser.add_subparsers(dest="cmd", required=True)
-    for name in ("render", "audit", "validate", "assemble"):
+    for name in ("render", "audit", "validate", "assemble", "prompt"):
         sp = sub.add_parser(name)
         sp.add_argument("role")
     cap = sub.add_parser("capabilities")
@@ -108,7 +108,13 @@ def main(argv: list[str] | None = None) -> int:
     role_yaml = _role_yaml(args.role)
     if args.cmd in ("render", "assemble"):
         written = render_role(role_yaml)
-        print(f"rendered {len(written)} parts for {args.role}")
+        print(f"rendered {len(written)} parts for {args.role} (+ _shared contract views)")
+        return 0
+    if args.cmd == "prompt":
+        from .prompt_engine import assemble_prompt
+
+        out = assemble_prompt(role_yaml)
+        print(f"assembled prompt: {out.relative_to(REPO)}")
         return 0
     if args.cmd == "audit":
         failures = audit_role(role_yaml)
