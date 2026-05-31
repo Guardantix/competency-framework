@@ -1,0 +1,140 @@
+id: ciso
+title: World-Class CISO Competency Framework
+version: v1.0
+date: 2026-05-29
+citation_style: s-id-bare
+anchor: sfia-9
+kpi_range: { prefix: M, first: 1, last: 29 }
+competency_range: { prefix: C, first: 1, last: 14 }
+source_count: 36
+# Exotic dash codepoints only; the em-dash and en-dash are allowed (see style.md, #20).
+forbidden_dashes: ["―", "‒", "−"]
+# term_rules (spec section 3.3): a banned bare term is a failure unless its span is
+# contained in an allow_when form. DORA is the one hard ban from style.md / CLAUDE.md
+# ("never the bare term"). The ciso oracle disambiguates the regulation as
+# "DORA (Digital Operational ..." and "EU DORA", and uses bare "DORA" only inside
+# enumerated regulator lists ("NIS2, DORA, GDPR, ...") and a few prose phrases that
+# follow an explicit "Operational Resilience Act ..." disambiguation in the same
+# sentence, so those forms are enumerated as allowed. (style.md's Spencer-Stuart
+# CISO-archetype caution is a Crosswalk Integrity Protocol matter handled in prose,
+# not a never-the-bare-word term ban.)
+term_rules:
+  - label: DORA
+    banned: "DORA"
+    allow_when:
+      - "EU DORA"
+      - "NIS2, DORA, GDPR"
+      - "Resilience Act, DORA"
+      - "Resilience Act (DORA)"
+      - "in intent to DORA"
+      - "DORA (Digital Operational"
+references:
+  grouped: true
+  section_heading: "## 14) References"
+  group_heading: "### {name}"
+  # ciso §14 entry: "{n}. [S{sid}] {title} {url}". The §14 list numeral is positional;
+  # the [S{sid}] label is the source's explicit S-id (1-31 == ordinal, but the last
+  # five are a fixed permutation: ordinals 32-33 carry sids 35-36 and ordinals 34-36
+  # carry sids 32-34). title carries its own trailing period; url has no suffix.
+  entry_template: "{n}. [S{sid}] {title} {url}"
+  # Entries butt directly against the group heading (no blank line between).
+  group_heading_blanks: 0
+  # The §14 audit resolves inline [S#] against the S-ids parsed from each entry's
+  # "[S#]" label, NOT the leading list numeral, because the S-ids are permuted.
+  entry_id_regex: "\\[S(\\d+)\\]"
+parts:
+  # Each output part is assembled banner + prose. Part 1 (§1-4, with Section 4
+  # crosswalks staying prose inside sections1-4.md) and Part 2 (§5-7) are each a single
+  # prose file. Part 3 has three pieces (§8-13 prose, the generated §14, and the
+  # Limitations note), separated by a single blank line, so it sets piece_blanks: 1.
+  - file: ciso-framework-part1-framework-and-crosswalks.md
+    banner_id: part1
+    prose: [sections1-4]
+    normalize: []
+  - file: ciso-framework-part2-assessment-and-metrics.md
+    banner_id: part2
+    prose: [sections5-7]
+    normalize: []
+  - file: ciso-framework-part3-plans-toolkits-references.md
+    banner_id: part3
+    prose: [sections8-13, "§14:generated", limitations]
+    normalize: []
+    piece_blanks: 1
+banners:
+  part1: |
+    # World-Class CISO Competency Framework
+
+    **Version:** v1.0  |  **Date:** 2026-05-29
+
+    **Part 1 of 3: Framework and Crosswalks (Sections 1 to 4)**
+
+    This is Part 1 of a three-part report that forms one document. Part 2 covers the assessment rubric, question bank, and KPI/OKR library (Sections 5 to 7). Part 3 covers plans, toolkits, references, and the closing limitations note (Sections 8 to 14). KPI IDs (M-xx) cited here resolve to full definitions in Part 2, Section 7; competency IDs (C-xx) are defined in Section 3.
+
+    ---
+  part2: |
+    # World-Class CISO Competency Framework
+
+    **Version:** v1.0  |  **Date:** 2026-05-29
+
+    **Part 2 of 3: Assessment and Metrics (Sections 5 to 7)**
+
+    Part 2 of three. Section 7 is the single source of truth for all metric IDs (M-01 to M-29) referenced throughout Parts 1 and 3.
+
+    ---
+  part3: |
+    # World-Class CISO Competency Framework
+
+    **Version:** v1.0  |  **Date:** 2026-05-29
+
+    **Part 3 of 3: Plans, Toolkits and References (Sections 8 to 14, plus the Limitations note)**
+
+    Part 3 of three. Section 14 lists every source cited across all three parts; the closing Limitations and Confidence note states what to verify before board use.
+
+    ---
+# Non-spine chrome for the rendered _shared/*.md contract views. The spine supplies the
+# rows (competencies, metrics, numbered sources); these blocks supply the preambles and
+# orchestration metadata the spine does not hold. The _shared views are a SOFTER check
+# (render cleanly + contain every C-/M- ID), not the byte oracle.
+contract_views:
+  competencies:
+    preamble: |
+      14 competencies in 4 domains. These names and IDs are FINAL. Do not rename, renumber, add, or merge. Section 3 develops each into a full table. Overlaps are already resolved below; honor the "content ownership" boundaries so sections do not duplicate each other.
+
+      How the 16 candidate competencies were resolved into 14:
+      - Candidate #15 "Resourcing and Operating Model" is merged into **C-04** (Culture, Talent and Operating Model). Detailed patterns/benchmarks live in **Section 9**, which C-04 cross-references.
+      - Candidate #16 "Global Regulatory Fluency" is merged into **C-13** (Governance, Risk, Compliance and Regulatory Fluency). Detailed sector/geography modifiers live in **Section 10**, which C-13 cross-references.
+      - Candidate #14 "Metrics, KRIs and Performance Management" is kept distinct as **C-14**.
+
+      The "Primary KPI refs" line for each competency lists the registry IDs (`_shared/kpi-registry.md`) Section 3 should reference (by ID only, never redefined).
+    orchestration: |
+      ## Content-ownership boundaries (prevents cross-section duplication)
+      - **Operating model:** full treatment = Section 9 (Agent F). C-04 competency table (Agent A) only summarizes and cross-references "see Section 9."
+      - **Regulatory detail / sector-geo:** full treatment = Section 10 (Agent F). C-13 competency table (Agent B) and C-08/C-09 only cross-reference "see Section 10."
+      - **Failure modes:** one-line preview = Executive Summary, Section 2 (Agent C); full 8-item treatment = Section 12 (Agent F). Competency-level "Anti-patterns" in Section 3 are 2-3 behaviors SPECIFIC to that competency and must not restate the Section 12 systemic list.
+      - **KPI definitions:** defined once in Section 7 (Agent E) from `kpi-registry.md`. All other sections reference KPIs by ID only (e.g., `M-12`) and never redefine them.
+
+      ## Section 3 assignment (load-balanced 7/7)
+      - **Agent A** owns Domain A + Domain C: **C-01, C-02, C-03, C-04, C-10, C-11, C-12**.
+      - **Agent B** owns Domain B + Domain D: **C-05, C-06, C-07, C-08, C-09, C-13, C-14**.
+  kpi_registry:
+    preamble: |
+      29 metrics. IDs are FINAL. Section 7 (Agent E) is the SINGLE source of truth: it expands each row below into a full entry (definition, formula with numerator/denominator, unit, data source, leading/lagging, typical range with citation, and worked examples for at least 5). Every other section references metrics by ID only (e.g., `M-12`) and must NOT redefine them.
+
+      "Primary competency" tells Section 3 authors which IDs are valid to cite for each competency. Every competency C-01..C-14 has at least 3 metrics available. Do not invent new M-IDs; if a genuinely missing metric is needed, propose it in your `_scratch` manifest for the orchestrator.
+    notes: |
+      ## Worked examples Section 7 must include (at least 5, with units and stated assumptions)
+      MTTD (M-01), MTTR-style (M-02 or M-05), vulnerability SLA compliance % (M-04), third-party finding closure rate (M-13), and control-coverage % (M-07). Add others as space allows (e.g., M-28 ALE via FAIR-style loss-event-frequency x loss-magnitude).
+  sources:
+    preamble: |
+      Single source of truth for every citation in the report. Cite by the stable **S-ID** (for example `[S4]`); reconciliation renders S-IDs into numbered Section 14 endnotes. Access date for all entries: **2026-05-29** (verified live by the orchestrator on this date).
+
+      Integrity rules for content agents:
+      - Do NOT edit or append to this file (concurrent agents would corrupt it). To add a source, `WebFetch` the page, confirm the fact, record the access date 2026-05-29, then report it in your `_scratch` manifest for the orchestrator to merge; never cite ad hoc.
+      - Never fabricate. Tag anything you cannot verify live as `[UNVERIFIED - confirm before use]`.
+
+      Type tags: STD = standard/framework; REG = regulator/authority; GOV = governance/board; BEN = benchmark/workforce; EXEC = executive-search/leadership (public only).
+    notes: |
+      ## NOTES (orchestrator; carry these into the Limitations note)
+      - **Executive-search / leadership instruments (Korn Ferry, Spencer Stuart, Gartner):** proprietary or gated. Crosswalks (Section 4) map to PUBLIC structure only, tagged [Public-documented] or [Inferred]. Do not reproduce proprietary cluster names or rubrics. Do NOT attribute the "Builder / Scaler / Turnaround" CISO archetypes to Spencer Stuart; those came from a non-Spencer-Stuart source and are unverified.
+      - **Regulatory dates:** confirm NIS2 national transposition, EU DORA, EU AI Act, the US SEC disclosure rules, and the proposed (not final) HIPAA Security Rule NPRM against the current official text before board use.
+      - **Benchmark figures:** confirm time-sensitive figures (Verizon DBIR 2025, IBM 2025 breach lifecycle, IANS 2025 budget percentages, ENISA Threat Landscape 2025, WEF Global Cybersecurity Outlook 2026) against the primary reports before quoting them.

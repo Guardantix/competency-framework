@@ -1,0 +1,211 @@
+dora_note: ""
+metrics:
+  - id: M-01
+    name: Mean Time to Detect (MTTD)
+    definition: Avg time from compromise/initial activity to detection
+    unit: hours
+    lead_lag: Lagging
+    primary_competency: C-10, C-11
+    binding_phrase: ''
+  - id: M-02
+    name: Mean Time to Contain (MTTC)
+    definition: Avg time from detection to containment
+    unit: hours
+    lead_lag: Lagging
+    primary_competency: C-11, C-10
+    binding_phrase: ''
+  - id: M-03
+    name: Mean Time to Recover (MTTRec)
+    definition: Avg time from containment to restored normal operations
+    unit: hours
+    lead_lag: Lagging
+    primary_competency: C-11
+    binding_phrase: ''
+  - id: M-04
+    name: Critical/High Vulnerability SLA Compliance
+    definition: Share of critical/high vulns remediated within policy SLA
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-05, C-07, C-13, C-09
+    binding_phrase: ''
+  - id: M-05
+    name: Mean Time to Remediate Critical Vulns (MTTR-vuln)
+    definition: Avg days to remediate a critical vulnerability
+    unit: days
+    lead_lag: Lagging
+    primary_competency: C-05, C-07
+    binding_phrase: ''
+  - id: M-06
+    name: Patch/Update Coverage within SLA
+    definition: Share of in-scope assets patched within SLA window
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-05, C-06
+    binding_phrase: ''
+  - id: M-07
+    name: Control Coverage vs Target Framework
+    definition: Implemented controls / target controls (e.g., CSF/CIS)
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-01, C-05, C-13
+    binding_phrase: ''
+  - id: M-08
+    name: MFA / Phishing-Resistant Auth Coverage
+    definition: Share of accounts (esp. privileged) on MFA/PR auth
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-05, C-08
+    binding_phrase: ''
+  - id: M-09
+    name: Privileged Access Review Completion
+    definition: Share of privileged accounts reviewed/recertified on cycle
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-05, C-09, C-13
+    binding_phrase: ''
+  - id: M-10
+    name: Phishing Simulation Failure (Click) Rate
+    definition: Share of users who click/submit in phishing simulations
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-04, C-10
+    binding_phrase: ''
+  - id: M-11
+    name: Security Training Completion
+    definition: Share of workforce completing required training on time
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-04
+    binding_phrase: ''
+  - id: M-12
+    name: Critical Third-Party Assessment Coverage
+    definition: Share of critical vendors with current risk assessment
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-12
+    binding_phrase: ''
+  - id: M-13
+    name: Third-Party Finding Closure
+    definition: Closure rate / mean time to close third-party findings
+    unit: "% or days"
+    lead_lag: Lagging
+    primary_competency: C-12
+    binding_phrase: ''
+  - id: M-14
+    name: SBOM Coverage for Critical Apps
+    definition: Share of critical apps with a current, ingested SBOM
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-12, C-07
+    binding_phrase: ''
+  - id: M-15
+    name: Cloud Critical Misconfiguration Rate (CSPM)
+    definition: Critical cloud misconfigurations per 100 resources
+    unit: count/100
+    lead_lag: Leading
+    primary_competency: C-06
+    binding_phrase: ''
+  - id: M-16
+    name: IaC Policy-as-Code Pass Rate
+    definition: Share of IaC builds passing security policy gates
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-06, C-07
+    binding_phrase: ''
+  - id: M-17
+    name: Detection Coverage vs MITRE ATT&CK
+    definition: Share of prioritized ATT&CK techniques with validated detections
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-10
+    binding_phrase: ''
+  - id: M-18
+    name: Exercise Cadence and Action Closure
+    definition: Tabletop/exercise frequency and % of action items closed
+    unit: count/%
+    lead_lag: Leading
+    primary_competency: C-11
+    binding_phrase: ''
+  - id: M-19
+    name: Recovery Test Success (RTO/RPO met)
+    definition: Share of recovery tests meeting RTO/RPO targets
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-11
+    binding_phrase: ''
+  - id: M-20
+    name: Data Classification Coverage
+    definition: Share of in-scope data assets classified per policy
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-08
+    binding_phrase: ''
+  - id: M-21
+    name: DLP / Sensitive-Data Egress Events
+    definition: Count of confirmed sensitive-data egress/DLP events
+    unit: count/period
+    lead_lag: Lagging
+    primary_competency: C-08
+    binding_phrase: ''
+  - id: M-22
+    name: Sanctioned AI/Model Inventory Coverage
+    definition: Share of deployed AI/models in the governed inventory
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-09
+    binding_phrase: ''
+  - id: M-23
+    name: AI Risk/Impact Assessment Completion
+    definition: Share of deployed AI use-cases with completed risk assessment
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-09, C-13
+    binding_phrase: ''
+  - id: M-24
+    name: Security Program Maturity Score
+    definition: Composite maturity (e.g., CSF tier, normalized)
+    unit: index 0-4
+    lead_lag: Lagging
+    primary_competency: C-01, C-02, C-03, C-13, C-14
+    binding_phrase: ''
+  - id: M-25
+    name: KRIs Within Risk Appetite/Tolerance
+    definition: Share of KRIs operating within stated appetite/tolerance
+    unit: "%"
+    lead_lag: Lagging
+    primary_competency: C-01, C-03, C-13, C-14
+    binding_phrase: ''
+  - id: M-26
+    name: Audit/Regulatory Findings and Overdue Remediation
+    definition: Open findings count and % past remediation due date
+    unit: count/%
+    lead_lag: Lagging
+    primary_competency: C-03, C-13, C-14
+    binding_phrase: ''
+  - id: M-27
+    name: Security Spend Efficiency
+    definition: Security spend as % of IT budget; cost per unit risk reduced
+    unit: "% / ratio"
+    lead_lag: Lagging
+    primary_competency: C-02
+    binding_phrase: ''
+  - id: M-28
+    name: Quantified Loss Exposure (ALE/FAIR)
+    definition: Annualized loss expectancy / quantified risk exposure
+    unit: currency
+    lead_lag: Lagging
+    primary_competency: C-01, C-02, C-13
+    binding_phrase: ''
+  - id: M-29
+    name: Security Role Vacancy / Time-to-Hire
+    definition: Vacancy rate and mean time to fill security roles
+    unit: "% / days"
+    lead_lag: Lagging
+    primary_competency: C-04
+    binding_phrase: ''
+worked_example_suggestions:
+  - "MTTD (M-01)"
+  - "MTTR-style (M-02 or M-05)"
+  - "vulnerability SLA compliance % (M-04)"
+  - "third-party finding closure rate (M-13)"
+  - "control-coverage % (M-07)"

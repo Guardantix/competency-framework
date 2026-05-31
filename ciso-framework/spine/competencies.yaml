@@ -1,0 +1,115 @@
+domains:
+  - id: A
+    name: Business and Leadership
+    blurb: How the CISO sets security strategy tied to business strategy and risk appetite, runs security as a value-and-risk portfolio, earns board and executive trust, and builds the culture, operating model, and talent to execute.
+
+  - id: B
+    name: Architecture and Technical
+    blurb: How the CISO architects identity-centric, segmented, defensible systems, secures cloud and platforms, embeds security in the SDLC, protects and governs data, and assures emerging technology and AI.
+
+  - id: C
+    name: Operations and Resilience
+    blurb: How the CISO engineers detection, runs incident response and cyber resilience, and manages third-party and supply-chain risk so the program holds up under real-world attack.
+
+  - id: D
+    name: Governance, Risk and Regulatory
+    blurb: How the CISO governs risk against appetite, runs control and assurance frameworks, stays fluent in the global regulatory landscape, and proves value through outcome-driven metrics.
+
+competencies:
+  - id: C-01
+    name: Enterprise Security Strategy and Roadmapping
+    domain: A
+    definition: "Set a multi-year security strategy tied to business strategy and risk appetite, sequenced into a fundable, measurable roadmap."
+    primary_kpi_refs: [M-07, M-24, M-25, M-28]
+    maps_to: [CAP-strategy-roadmapping]
+
+  - id: C-02
+    name: Business and Financial Acumen
+    domain: A
+    definition: "Run security as a value-and-risk portfolio: budgeting, unit economics, value realization, and risk-based investment trade-offs in business terms."
+    primary_kpi_refs: [M-24, M-27, M-28]
+    maps_to: [CAP-financial-value]
+
+  - id: C-03
+    name: Stakeholder Influence and Board Communication
+    domain: A
+    definition: "Earn trust and drive decisions with the Board, ELT, regulators, and customers through clear risk narratives and influence."
+    primary_kpi_refs: [M-24, M-25, M-26]
+    maps_to: [CAP-stakeholder-influence]
+
+  - id: C-04
+    name: Culture, Talent and Operating Model
+    domain: A
+    definition: "Build security culture, design the org and operating model (centralized / federated / product-aligned), and grow/retain talent and succession. Operating-model detail cross-references Section 9."
+    primary_kpi_refs: [M-10, M-11, M-29]
+    maps_to: [CAP-talent-workforce]
+
+  - id: C-05
+    name: Security Architecture and Zero Trust
+    domain: B
+    definition: "Architect identity-centric, segmented, defensible systems across identity, network, data, and endpoint, on a zero-trust trajectory."
+    primary_kpi_refs: [M-04, M-05, M-06, M-07, M-08, M-09]
+    maps_to: [CAP-architecture]
+
+  - id: C-06
+    name: Cloud and Platform Security
+    domain: B
+    definition: "Secure IaaS/PaaS/SaaS and platforms: IaC, CSPM/CNAPP, Kubernetes, secrets, and shared-responsibility execution at scale."
+    primary_kpi_refs: [M-06, M-15, M-16]
+    maps_to: [CAP-platform-infrastructure]
+
+  - id: C-07
+    name: Product, Application Security and Secure SDLC
+    domain: B
+    definition: "Embed security in the SDLC: DevSecOps, SAST/DAST/SCA, threat modeling, and developer enablement (shift-left and guardrails)."
+    primary_kpi_refs: [M-04, M-05, M-14, M-16]
+    maps_to: [CAP-application-security]
+
+  - id: C-08
+    name: Data Security and Privacy Engineering
+    domain: B
+    definition: "Classify, protect, and govern data: classification, DLP, encryption/key management, PETs, and PII/PHI handling. Privacy-law obligations cross-reference C-13 / Section 10."
+    primary_kpi_refs: [M-08, M-20, M-21]
+    maps_to: [CAP-data-management, CAP-data-security-privacy]
+
+  - id: C-09
+    name: Emerging Technology and AI Security
+    domain: B
+    definition: "Assure AI/LLM and emerging tech: model and data-pipeline risk, AI assurance/red-teaming, and AI governance/policy. AI regulation detail cross-references C-13 / Section 10."
+    primary_kpi_refs: [M-04, M-09, M-22, M-23]
+    maps_to: [CAP-innovation-emerging-tech, CAP-responsible-ai-ethics]
+
+  - id: C-10
+    name: Threat Management and Detection Engineering
+    domain: C
+    definition: "Threat intelligence, ATT&CK-informed detection engineering, hunting, and purple teaming to find and close detection gaps."
+    primary_kpi_refs: [M-01, M-02, M-10, M-17]
+    maps_to: [CAP-threat-security-operations]
+
+  - id: C-11
+    name: Incident Response, Crisis and Cyber Resilience
+    domain: C
+    definition: "IR, crisis management, BCM/DR, tabletop exercises, recovery assurance, and cyber-insurance readiness."
+    primary_kpi_refs: [M-01, M-02, M-03, M-18, M-19]
+    maps_to: [CAP-incident-resilience]
+
+  - id: C-12
+    name: Third-Party and Supply Chain Security
+    domain: C
+    definition: "Third-party risk management, SBOM, software integrity/provenance, and concentration/critical-supplier risk."
+    primary_kpi_refs: [M-12, M-13, M-14]
+    maps_to: [CAP-sourcing-vendor]
+
+  - id: C-13
+    name: Governance, Risk, Compliance and Regulatory Fluency
+    domain: D
+    definition: "Risk appetite/tolerance, NIST RMF and control frameworks, risk quantification (FAIR), assurance/audit, privacy program, and fluency in NIS2/DORA/GDPR/SEC/HIPAA/PCI and sectoral rules. Sector/geo detail cross-references Section 10."
+    primary_kpi_refs: [M-04, M-07, M-09, M-23, M-24, M-25, M-26, M-28]
+    maps_to: [CAP-governance-compliance, CAP-risk-internal-control]
+
+  - id: C-14
+    name: Metrics, KRIs and Performance Management
+    domain: D
+    definition: "Outcome-driven metrics (over activity), KRIs/KPIs, protection-level thinking, and a performance-management cadence that proves value."
+    primary_kpi_refs: [M-24, M-25, M-26]
+    maps_to: [CAP-risk-internal-control]

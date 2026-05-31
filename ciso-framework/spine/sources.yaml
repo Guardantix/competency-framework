@@ -1,0 +1,202 @@
+access_date: 2026-05-29
+# The ciso §14 list is NUMBERED (1., 2., ...) but inline citations are bare S-ids
+# ([S4]). Each source carries an explicit `sid`: for entries 1-31 the sid equals the
+# list ordinal, but the last five are a fixed PERMUTATION of list order — the
+# Benchmarks group's IBM/IANS sit at ordinals 32-33 with sids 35-36, while the
+# Executive-search group's Korn Ferry/Spencer Stuart/Gartner sit at ordinals 34-36
+# with sids 32-34. So the inline token and §14 label cannot be derived from position;
+# `sid` drives both (render maps key -> [S{sid}], the §14 list numeral stays positional).
+# The committed §14 intro is a single line (one blank separates it from the first
+# group label), so this string carries no trailing newline.
+intro: "Numbered sources cited across all three parts, grouped by type. Every URL was verified live on the access date 2026-05-29. More than half are primary or official sources (standards bodies, regulators, and recognized authorities). Citations in the text use these IDs (for example [S4])."
+groups:
+  - name: "Standards and frameworks"
+    sources:
+      - key: nist-csf
+        sid: 1
+        title: "NIST Cybersecurity Framework (CSF) 2.0, 2024 (six functions including the new Govern)."
+        publisher: ""
+        url: https://www.nist.gov/cyberframework
+      - key: nist-800-37
+        sid: 2
+        title: "NIST SP 800-37 Rev. 2, Risk Management Framework, 2018."
+        publisher: ""
+        url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+      - key: nist-800-53
+        sid: 3
+        title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls."
+        publisher: ""
+        url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+      - key: nist-800-61
+        sid: 4
+        title: "NIST SP 800-61 Rev. 3, Incident Response Recommendations (a CSF 2.0 Community Profile), 2025."
+        publisher: ""
+        url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+      - key: nist-800-160
+        sid: 5
+        title: "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems, 2022."
+        publisher: ""
+        url: https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final
+      - key: nist-800-171
+        sid: 6
+        title: "NIST SP 800-171 Rev. 3, Protecting Controlled Unclassified Information, 2024."
+        publisher: ""
+        url: https://csrc.nist.gov/pubs/sp/800/171/r3/final
+      - key: nist-ssdf
+        sid: 7
+        title: "NIST SP 800-218, Secure Software Development Framework (SSDF) v1.1, 2022."
+        publisher: ""
+        url: https://csrc.nist.gov/pubs/sp/800/218/final
+      - key: nist-ai-rmf
+        sid: 8
+        title: "NIST AI Risk Management Framework (AI RMF 1.0, AI 100-1), 2023."
+        publisher: ""
+        url: https://www.nist.gov/itl/ai-risk-management-framework
+      - key: nist-nice
+        sid: 9
+        title: "NIST NICE Workforce Framework for Cybersecurity (SP 800-181 Rev. 1), 2020."
+        publisher: ""
+        url: https://csrc.nist.gov/pubs/sp/800/181/r1/final
+      - key: iso-27001
+        sid: 10
+        title: "ISO/IEC 27001:2022, Information security management systems."
+        publisher: ""
+        url: https://www.iso.org/standard/27001
+      - key: iso-27002
+        sid: 11
+        title: "ISO/IEC 27002:2022, Information security controls (93 controls, 4 themes)."
+        publisher: ""
+        url: https://www.iso.org/standard/75652.html
+      - key: iso-42001
+        sid: 12
+        title: "ISO/IEC 42001:2023, Artificial Intelligence Management System."
+        publisher: ""
+        url: https://www.iso.org/standard/42001
+      - key: cobit
+        sid: 13
+        title: "ISACA COBIT 2019 (40 governance and management objectives, 5 domains)."
+        publisher: ""
+        url: https://www.isaca.org/resources/cobit
+      - key: cis-controls
+        sid: 14
+        title: "CIS Critical Security Controls v8.1, 2024 (18 Controls; adds a Governance function)."
+        publisher: ""
+        url: https://www.cisecurity.org/controls/v8-1
+      - key: fair
+        sid: 15
+        title: "FAIR / Open FAIR Body of Knowledge (Open Group; FAIR Institute)."
+        publisher: ""
+        url: https://www.opengroup.org/open-fair
+  - name: "Regulators and authorities"
+    sources:
+      - key: eu-nis2
+        sid: 16
+        title: "EU NIS2 Directive (Directive (EU) 2022/2555); transposition deadline 17 Oct 2024 (largely missed)."
+        publisher: ""
+        url: https://digital-strategy.ec.europa.eu/en/policies/nis2-directive
+      - key: eu-dora
+        sid: 17
+        title: "EU DORA (Regulation (EU) 2022/2554); applies from 17 Jan 2025."
+        publisher: ""
+        url: https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora
+      - key: eu-ai-act
+        sid: 18
+        title: "EU AI Act (Regulation (EU) 2024/1689); phased application from 2 Feb 2025."
+        publisher: ""
+        url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+      - key: gdpr
+        sid: 19
+        title: "EU GDPR (Regulation (EU) 2016/679); applicable since 25 May 2018."
+        publisher: ""
+        url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+      - key: sec-cyber-disclosure
+        sid: 20
+        title: "US SEC Cybersecurity Disclosure Rules, 2023 (Form 8-K Item 1.05; Reg S-K Item 106)."
+        publisher: ""
+        url: https://www.sec.gov/newsroom/press-releases/2023-139
+      - key: hipaa-security-rule
+        sid: 21
+        title: "HIPAA Security Rule (45 CFR Part 164 Subpart C), current; Dec 2024 NPRM is proposed, not final."
+        publisher: ""
+        url: https://www.hhs.gov/hipaa/for-professionals/security/index.html
+      - key: pci-dss
+        sid: 22
+        title: "PCI DSS v4.0.1, 2024; future-dated v4.x requirements effective 31 Mar 2025."
+        publisher: ""
+        url: https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1
+      - key: cisa-ztmm
+        sid: 23
+        title: "CISA Zero Trust Maturity Model v2.0, 2023 (five pillars)."
+        publisher: ""
+        url: https://www.cisa.gov/resources-tools/resources/zero-trust-maturity-model
+      - key: cisa-cpg
+        sid: 24
+        title: "CISA Cross-Sector Cybersecurity Performance Goals (CPGs)."
+        publisher: ""
+        url: https://www.cisa.gov/cross-sector-cybersecurity-performance-goals
+      - key: enisa-threat-landscape
+        sid: 25
+        title: "ENISA Threat Landscape 2025, Oct 2025."
+        publisher: ""
+        url: https://www.enisa.europa.eu/publications/enisa-threat-landscape-2025
+      - key: ncsc-board-toolkit
+        sid: 26
+        title: "UK NCSC Cyber Security Toolkit for Boards."
+        publisher: ""
+        url: https://www.ncsc.gov.uk/collection/board-toolkit
+  - name: "Governance and board"
+    sources:
+      - key: nacd-cyber-handbook
+        sid: 27
+        title: "NACD / ISA Director's Handbook on Cyber-Risk Oversight, 2023 edition (six principles)."
+        publisher: ""
+        url: https://www.nacdonline.org/all-governance/governance-resources/governance-research/director-handbooks/nacd-directors-handbook-on-cyber-risk-oversight/
+      - key: mit-cisr
+        sid: 28
+        title: "MIT CISR / Cybersecurity at MIT Sloan (CAMS), board cyber-governance research."
+        publisher: ""
+        url: https://cisr.mit.edu/
+      - key: wef-cyber-outlook
+        sid: 29
+        title: "WEF Global Cybersecurity Outlook 2026 (with Accenture), Jan 2026."
+        publisher: ""
+        url: https://www.weforum.org/publications/global-cybersecurity-outlook-2026/
+  - name: "Benchmarks and workforce"
+    sources:
+      - key: verizon-dbir
+        sid: 30
+        title: "Verizon 2025 Data Breach Investigations Report (DBIR), 18th annual edition."
+        publisher: ""
+        url: https://www.verizon.com/business/resources/reports/dbir/
+      - key: isc2-workforce
+        sid: 31
+        title: "ISC2 Cybersecurity Workforce Study 2025, Dec 2025 (skills-gap focus)."
+        publisher: ""
+        url: https://www.isc2.org/Insights/2025/12/2025-ISC2-Cybersecurity-Workforce-Study
+      - key: ibm-breach-cost
+        sid: 35
+        title: "IBM Cost of a Data Breach Report 2025 (global average US$4.44M; ~241-day lifecycle)."
+        publisher: ""
+        url: https://www.ibm.com/reports/data-breach
+      - key: ians-budget-benchmark
+        sid: 36
+        title: "IANS Research and Artico Search, 2025 Security Budget Benchmark (security at 10.9% of IT budget)."
+        publisher: ""
+        url: https://www.prnewswire.com/news-releases/ians-research-and-artico-search-release-security-budget-benchmark-report-302521455.html
+  - name: "Executive-search and leadership (public structure only, per the Crosswalk Integrity Protocol)"
+    sources:
+      - key: korn-ferry
+        sid: 32
+        title: "Korn Ferry Leadership Architect public structure (4 Factors, 12 Clusters, 38 Competencies)."
+        publisher: ""
+        url: https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
+      - key: spencer-stuart
+        sid: 33
+        title: "Spencer Stuart, public CISO-role and board-readiness articles."
+        publisher: ""
+        url: https://www.spencerstuart.com/what-we-do/functional-roles/technology-officer/chief-information-security-officer
+      - key: gartner-odm
+        sid: 34
+        title: "Gartner, Outcome-Driven Metrics (ODM), Protection-Level Agreements (PLAs), and CISO-effectiveness research (public)."
+        publisher: ""
+        url: https://www.gartner.com/en/information-technology/glossary/outcome-driven-metrics

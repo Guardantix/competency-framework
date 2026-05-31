@@ -1,3 +1,5 @@
+> **LEGACY PROMPT — DO NOT RUN AS-IS.** ciso has migrated to the spine + prose + `role.yaml` render pipeline (`tools/competency_tools`); the board document is now produced by `render ciso` from `ciso-framework/spine/*.yaml` + `ciso-framework/prose/*.md`, **not** by running this prompt. Running this orchestrator would regenerate the framework outside the render pipeline and overwrite the byte-exact rendered artifacts. It is retained as the research methodology of record (and the eventual basis for a prompt-engine delta), but must not be executed as the regeneration entry point. To regenerate, edit the spine/prose and run `render ciso`.
+
 # RESEARCH PROMPT: World-Class CISO Competency Framework
 
 Read Section 0 fully, draft a plan with TodoWrite, then execute the whole pipeline autonomously without pausing for me between steps.
