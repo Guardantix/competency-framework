@@ -1,5 +1,7 @@
 # RESEARCH PROMPT: World-Class CTO Competency Framework (v2, Claude Code edition)
 
+> **LEGACY PROMPT — DO NOT RUN AS-IS.** Since the Phase 2 migration, the **cto** framework is produced by the **spine + prose render pipeline** (`cto-framework/{role.yaml,spine/,prose/}` → `tools/competency_tools`), not by this prompt: the `output/` parts and `_shared/*.md` views are **rendered** and audited (`render cto`, `audit cto`, `validate cto`, from `tools/`), and `cto-framework/_scratch/` has been retired. Running the orchestrator + `_scratch` fan-out below would regenerate outside that pipeline and **overwrite the rendered, byte-exact canonical artifacts.** This file is retained only as the research-methodology of record until the prompt-engine migration (engine core + delta, as done for cio) lands.
+
 > Run this in Claude Code. It is written for an orchestrator + sub-agent workflow. Read Section 0 fully, draft a plan with TodoWrite, then execute the whole pipeline autonomously without pausing for me between steps.
 
 ---

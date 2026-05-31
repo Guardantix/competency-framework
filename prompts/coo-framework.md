@@ -1,5 +1,7 @@
 # RESEARCH PROMPT: World-Class COO Competency Framework
 
+> **LEGACY PROMPT — DO NOT RUN AS-IS.** Since the Phase 2 migration, the **coo** framework is produced by the **spine + prose render pipeline** (`coo-framework/{role.yaml,spine/,prose/}` → `tools/competency_tools`), not by this prompt: the `output/` parts and `_shared/*.md` views are **rendered** and audited (`render coo`, `audit coo`, `validate coo`, from `tools/`). Running the orchestrator + `_scratch` fan-out below would regenerate outside that pipeline and **overwrite the rendered, byte-exact canonical artifacts.** This file is retained only as the research-methodology of record until the prompt-engine migration (engine core + delta, as done for cio) lands.
+
 > This is written for an orchestrator + sub-agent workflow. Read Section 0 fully, draft a plan with TodoWrite, then execute the whole pipeline autonomously without pausing for me between steps.
 
 ---
