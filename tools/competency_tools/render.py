@@ -21,6 +21,16 @@ _CITE_KEY = re.compile(r"\[([a-z][a-z0-9-]*)\]")
 _CITE_PLACEHOLDERS = frozenset({"n"})
 
 
+def format_citation(style: str, n: int) -> str:
+    """Render a 1-based source position as the role's inline citation token.
+    numeric -> [7]; s-id-padded -> [S-07] (cto/cpo); s-id-bare -> [S7] (ciso)."""
+    if style == "s-id-padded":
+        return f"[S-{n:02d}]"
+    if style == "s-id-bare":
+        return f"[S{n}]"
+    return f"[{n}]"  # numeric (default)
+
+
 def render_references(sources: Sources) -> str:
     lines = ["## Section 14. References", "", sources.intro]
     n = 0

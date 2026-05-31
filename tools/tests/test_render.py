@@ -53,3 +53,13 @@ def test_apply_citations_raises_on_single_char_typo():
 def test_normalize_section4_collapses_header():
     raw = "#### Section 4: Crosswalk Tables\n\nbody line\n"
     assert normalize_section4(raw) == "## Section 4. Crosswalk Tables\n\nbody line"
+
+
+def test_format_citation_styles():
+    from competency_tools.render import format_citation
+
+    assert format_citation("numeric", 7) == "[7]"
+    assert format_citation("numeric", 109) == "[109]"
+    assert format_citation("s-id-padded", 7) == "[S-07]"
+    assert format_citation("s-id-padded", 109) == "[S-109]"
+    assert format_citation("s-id-bare", 7) == "[S7]"
