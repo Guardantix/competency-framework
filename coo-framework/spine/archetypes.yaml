@@ -1,0 +1,38 @@
+# The seven publicly published Bennett and Miles COO archetypes (A-01..A-07).
+# Source: HBR May 2006 "Second in Command" [bennett-miles-hbr] and the book
+# "Riding Shotgun: The Role of the COO" [riding-shotgun]. Archetype names are public
+# and may be used/mapped with citation (Crosswalk Integrity Protocol). The roster is
+# spine; the per-competency archetype-emphasis prose and Table C stay in prose. The
+# A-IDs are locked identifiers (never rename/renumber). view: embedded -> the roster
+# folds into _shared/competencies.md.
+model_name: "Bennett and Miles (Second in Command), A-01..A-07"
+intro: "The COO is the least standardized seat in the C-suite. This framework uses the seven publicly published Bennett and Miles archetypes (Harvard Business Review, May 2006, \"Second in Command\"; and the book \"Riding Shotgun: The Role of the COO\"). Archetypes are not mutually exclusive; a sitting COO usually blends two or three. This report is calibrated to weight across all seven; Section 3 notes per-competency emphasis and Section 4 Table C details the re-weighting."
+archetypes:
+  - id: A-01
+    name: The Executor
+    definition: Delivers the operating plan and runs the company day to day so the CEO can look outward.
+    source_key: bennett-miles-hbr
+  - id: A-02
+    name: The Change Agent
+    definition: Brought in to lead a specific transformation, turnaround, or strategic shift.
+    source_key: bennett-miles-hbr
+  - id: A-03
+    name: The Mentor
+    definition: A seasoned operator hired to coach and develop a young or first-time CEO.
+    source_key: bennett-miles-hbr
+  - id: A-04
+    name: The Other Half
+    definition: Complements the CEO's gaps; the two split the role by skill and temperament.
+    source_key: bennett-miles-hbr
+  - id: A-05
+    name: The Partner
+    definition: A co-leader paired with the CEO in a deliberate two-in-a-box leadership model.
+    source_key: bennett-miles-hbr
+  - id: A-06
+    name: The MVP
+    definition: A high performer promoted to COO partly to retain them and prevent defection.
+    source_key: bennett-miles-hbr
+  - id: A-07
+    name: The Heir Apparent
+    definition: A COO appointed to be groomed and tested as the CEO successor.
+    source_key: bennett-miles-hbr
