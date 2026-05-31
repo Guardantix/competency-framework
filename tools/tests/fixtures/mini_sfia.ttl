@@ -1,0 +1,17 @@
+@prefix sfia: <https://rdf.sfia-online.org/9/ontology/> .
+@prefix skills: <https://rdf.sfia-online.org/9/skills/> .
+@prefix skilllevels: <https://rdf.sfia-online.org/9/skilllevels/> .
+@prefix attributes: <https://rdf.sfia-online.org/9/attributes/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+skills:ITSP a sfia:Skill ;
+    skos:notation "ITSP" .
+
+skills:ARCH a sfia:Skill ;
+    skos:notation "ARCH" .
+
+skilllevels:ARCH-3 a sfia:SkillLevel ;
+    skos:notation "ARCH-3" .
+
+attributes:ADAP a sfia:Attribute ;
+    skos:notation "ADAP" .

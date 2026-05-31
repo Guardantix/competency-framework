@@ -26,7 +26,7 @@
 |---|---|
 | Storage format + render toolchain | **Flat YAML spine + Python/Jinja2 render**, inside one `tools/` package, ruff-linted. No database. |
 | Private personal-layer location | **Separate private repo**, referencing the corpus by stable ID. Phase 1 only stubs the schema + documents the ID boundary; no personal data is built. The design never assumes co-location. |
-| Capability validation bar + anchor | **SFIA 9 primary** anchor; **O\*NET** only for non-IT/operations capabilities (COO). Enforce the brief's **section-H bar** in two tiers (§3.8): the cross-role *existence* checks (each capability seeded by ≥2 roles, ~30–60 total, anchored, no 1:1 rename) are provable and enforced in Phase 1 from clustering all six competency lists; the per-role authored-`maps_to` count for the five non-cio roles and the canonical CAP-* freeze are gated to Phase 2. |
+| Capability validation bar + anchor | **SFIA 9 primary** anchor; **O\*NET** only for non-IT/operations capabilities (COO). Enforce the brief's **section-H bar** in two tiers (§3.8): the cross-role *existence* checks (each capability seeded by ≥2 roles, ~30–60 total, anchored, no 1:1 rename) are provable and enforced in Phase 1 from clustering all five competency lists (cio + cto/cpo/ciso/coo; caio has no list — Phase 2); the per-role authored-`maps_to` count for the non-cio roles and the canonical CAP-* freeze are gated to Phase 2. |
 | Per-role prose freedom | **Locked contract, free prose.** Schema enforces only the contract (IDs/citations resolve, each KPI defined once, a minimal required-block set per competency, the section spine present). Wording, optional sections, and role-specific framing stay free. |
 
 **Render seam (the one open fork): option (C) Balanced — confirmed.** Render generates from the spine only what is tabular/enumerable/cross-referential; prose keeps the voice. See §4.
@@ -177,6 +177,8 @@ Shape: per instrument (korn-ferry, spencer-stuart, gartner, open-standards) a li
 
 ### 3.6 `capabilities/capability-library.yaml` (corpus-level, shared)
 
+> **Refined by the Plan-1b design** (`docs/superpowers/specs/2026-05-30-capability-layer-design.md`, §4/§4a/§5), which is **authoritative** for the capability schema and the concrete Tier-A/B checks. Deltas folded in below: `seeded_by[].name` (so seeds are a source-verified *checked mirror*, A7); `anchor.status` (`anchored|unverified`, satisfying "anchored or explicitly [UNVERIFIED]"); and a **license-split anchor model** — SFIA content may not be committed, so the library carries **bare SFIA codes** validated against a checksummed `anchors-attestation.yaml` (authoritative check is the local, out-of-CI `verify-anchors`), while **public-domain O\*NET** uses a reproducibly-generated `anchors-onet.yaml`. The clustering corpus is the **five roles with competency lists** (cio + cto/cpo/ciso/coo = 70 competencies); caio has no list and is Phase-2 (#9).
+
 ```yaml
 status: provisional        # LIBRARY COVERAGE state, not ID churn (§3.8). provisional in Phase 1;
                            # `stable` only after the Tier-B gate + a complete migration map.
@@ -186,11 +188,13 @@ capabilities:
     name: Strategy translation and roadmapping
     definition: Convert enterprise strategy into a sequenced, owned delivery roadmap.
     anchor:
-      sfia9: ["<sfia-9-skill-code>"]   # verified against SFIA 9 during extraction; never invented
-      onet: null                       # set only for ops capabilities SFIA covers poorly
-    seeded_by:                 # clustering provenance: the role-competencies that clustered here.
-      - { role: cio, competency: C-01 }   # Phase-1 source of truth for the >=2-role existence check (§3.8 Tier A)
-      - { role: cto, competency: "C-0x" }
+      sfia9: ["<SFIA9-CODE>"]          # BARE codes only (identifiers, no SFIA names — license). In anchors-attestation.skill_codes; never invented.
+      onet: null                       # O*NET element id(s) for ops capabilities SFIA covers poorly; resolve to anchors-onet.yaml.
+      status: anchored                 # anchored | unverified  (consistent with whether a resolved code is present)
+      note: ""                         # rationale; required when status: unverified or an O*NET element is used
+    seeded_by:                 # clustering provenance: the role-competencies that clustered here. Re-verified against source files (1b A7).
+      - { role: cio, competency: C-01, name: Enterprise Technology Strategy and Roadmapping }   # source-of-truth for the >=2-role check (§3.8 Tier A)
+      - { role: cto, competency: "C-0x", name: "<source competency name>" }
   # supersede instead of renumber — a rejected/split/merged capability stays resolvable:
   # - id: CAP-old-x
   #     state: superseded
@@ -198,7 +202,7 @@ capabilities:
 migrations: []   # append-only alias log; every superseded id -> replacement(s). Must be complete to promote to `stable`.
 ```
 
-Authored binary `maps_to` lives on each role's `competencies.yaml` (cio in Phase 1; the other five in Phase 2) and is the source of truth for the per-role *count* check and the canonical freeze (§3.8 Tier B). `seeded_by` is the source of truth for the cross-role *existence* check and is fully available in Phase 1 because the library is clustered from all six roles' competency sets.
+Authored binary `maps_to` lives on each role's `competencies.yaml` (cio in Phase 1; the other roles in Phase 2) and is the source of truth for the per-role *count* check and the canonical freeze (§3.8 Tier B). `seeded_by` is the source of truth for the cross-role *existence* check and is fully available in Phase 1 because the library is clustered from all five roles' competency sets.
 
 ### 3.7 Personal layer (separate private repo) — stub only
 
@@ -206,9 +210,11 @@ Documented entities, no files created in Phase 1: `profile {id, capabilities: [{
 
 ### 3.8 Capability validation contract (resolves the Phase-1 gate)
 
-The section-H bar has **two layers of source-of-truth**, validated in **two tiers**, because extraction is bottom-up (cluster all six roles' ~70 competencies, available in Phase 1) while authored `maps_to` is curated per role (cio in Phase 1; the rest in Phase 2). Conflating the two is what makes a naive "enforce the full bar in Phase 1" gate either block forever or silently accept unstable capabilities.
+> **Made concrete by the Plan-1b design** (`docs/superpowers/specs/2026-05-30-capability-layer-design.md`, §5), which is **authoritative** for the enforced checks: Tier A = A1 (≥2 roles) / A2 (count ∈ [30,60]) / A3 (anchor resolves to committed evidence + status consistency) / A4 (no 1:1 rename) / A5 (cio `maps_to` ≥5, targets active) / A6 (id + supersede integrity) / **A7 (seeds re-verified against the live source files — provenance is a checked mirror)** / **A8 (anchor-source provenance: O\*NET reproducibly generated from a checksummed export; SFIA via a checksummed attestation + the out-of-CI `verify-anchors`)** / **A9 (full-corpus coverage: every one of the 70 source competencies appears in some active capability's `seeded_by` or an explicit `coverage_exclusions` record — no silent drop)**. Tier B adds B1–B3 (authored-`maps_to` counts, reachability, migrations completeness) and **B4 (no `unverified` active capability survives promotion to `stable`)**. The "anchor" bullet below is refined accordingly: SFIA codes resolve to `anchors-attestation.yaml` (license-restricted, bare codes) and O\*NET ids to a generated `anchors-onet.yaml`. The corpus is the **five roles with competency lists** (= ~70 competencies); the ≥2-role check works at five.
 
-- **Layer 1 — clustering provenance (`seeded_by`).** Each capability records the role-competencies that clustered into it. Available for all six roles in Phase 1; the basis for the cross-role *existence* invariants.
+The section-H bar has **two layers of source-of-truth**, validated in **two tiers**, because extraction is bottom-up (cluster the five roles' ~70 competencies, available in Phase 1) while authored `maps_to` is curated per role (cio in Phase 1; the rest in Phase 2). Conflating the two is what makes a naive "enforce the full bar in Phase 1" gate either block forever or silently accept unstable capabilities.
+
+- **Layer 1 — clustering provenance (`seeded_by`).** Each capability records the role-competencies that clustered into it. Available for all five roles with competency lists in Phase 1; the basis for the cross-role *existence* invariants.
 - **Layer 2 — authored `maps_to`.** Curated binary tags on each role's `competencies.yaml`; the basis for the per-role *count* check and the canonical freeze. Only cio's exists in Phase 1.
 
 **Tier A — enforced in Phase 1 (provable from `seeded_by` + cio `maps_to`):**
@@ -319,5 +325,5 @@ Build happens on a branch off the current `arch/data-model-and-prompt-engine-bri
 
 - **Flattening (tension H).** Seam (C) + "locked contract, free prose" keep all narrative in prose; only sources/banners are spine-generated. The spine never stores prose-grade definitions.
 - **Byte-exact §14 reproduction.** The fragile part. Mitigated by extracting §14 note strings verbatim into `ref_note` and reproducing the group order; the empty-diff oracle catches any drift.
-- **Capability extraction with one migrated role.** Resolved by the two-tier contract (§3.8). Because the library is clustered from all six competency lists, the ≥2-role existence/abstraction checks are *enforced* in Phase 1 (Tier A); only the per-role authored-`maps_to` counts for the five non-cio roles and the canonical CAP-* freeze are deferred (Tier B). The library ships `status: provisional`; CAP-* IDs are not canonical for the personal layer until promoted to `stable`. `capabilities validate` fails Tier-A violations and explicitly lists deferred Tier-B invariants — it neither blocks Phase 1 permanently nor silently accepts single-role/1:1 capabilities.
+- **Capability extraction with one migrated role.** Resolved by the two-tier contract (§3.8). Because the library is clustered from all five competency lists, the ≥2-role existence/abstraction checks are *enforced* in Phase 1 (Tier A); only the per-role authored-`maps_to` counts for the non-cio roles and the canonical CAP-* freeze are deferred (Tier B). The library ships `status: provisional`; CAP-* IDs are not canonical for the personal layer until promoted to `stable`. `capabilities validate` fails Tier-A violations and explicitly lists deferred Tier-B invariants — it neither blocks Phase 1 permanently nor silently accepts single-role/1:1 capabilities.
 - **Extraction creep.** `capabilities validate` enforces the H bar per §3.8; binary `maps_to` only (no weights).

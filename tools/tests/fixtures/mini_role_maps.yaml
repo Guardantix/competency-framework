@@ -1,0 +1,7 @@
+cio:
+  C-01: [CAP-strategy-translation]
+  C-02: [CAP-strategy-translation, CAP-ops-risk]
+  C-03: [CAP-strategy-translation]
+  C-04: [CAP-strategy-translation]
+  C-05: [CAP-ops-risk]
+  C-06: [CAP-ops-risk]

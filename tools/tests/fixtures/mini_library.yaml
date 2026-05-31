@@ -1,0 +1,28 @@
+status: provisional
+capabilities:
+  - id: CAP-strategy-translation
+    state: active
+    name: Strategy translation and roadmapping
+    definition: Convert strategy into a sequenced, owned roadmap.
+    anchor:
+      sfia9: [ITSP]
+      onet: null
+      status: anchored
+      note: ""
+    seeded_by:
+      - { role: cio, competency: C-01, name: Enterprise Technology Strategy and Roadmapping }
+      - { role: cto, competency: C-01, name: "Technology Vision, Strategy and Bets" }
+  - id: CAP-ops-risk
+    state: active
+    name: Operational risk and compliance
+    definition: Govern operational and technology risk and controls.
+    anchor:
+      sfia9: []
+      onet: ["4.A.4.b.4"]
+      status: anchored
+      note: SFIA does not cover physical-ops risk; O*NET work activity.
+    seeded_by:
+      - { role: ciso, competency: C-13, name: "Governance, Risk, Compliance and Regulatory Fluency" }
+      - { role: coo, competency: C-09, name: Operational Risk Management and Internal Control }
+migrations: []
+coverage_exclusions: []

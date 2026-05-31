@@ -53,7 +53,6 @@ Or via the Makefile: `make render ROLE=cio`, `make audit ROLE=cio`, `make check 
 - **`_audit.py` CHECK-5** (legacy swap heuristic): 21 adjacency false positives. These are a ±22-char adjacency heuristic tripped by competency prose listing KPIs in sequence — inherent to the committed reference text, not a regression, and confirmed not-real by the tight binder. This heuristic was never the orchestrator's gate.
 
 ### What is deferred (not yet built)
-- **Capability layer** (`capability-library.yaml`, `maps_to` fields, `capabilities validate` command) — Plan 1b.
 - **Prompt engine** (core + delta prompts) and regenerating `_shared/*.md` contract views from the spine — Plan 1c. The `_shared/*.md` files are intentionally untouched; they hold orchestration metadata the spine does not yet replicate.
 - **Tight KPI-binding check** consolidated into the config-driven `audit.py` (currently backstopped by the legacy `_kpicheck.py`) — follow-up item.
 - **`crosswalks.yaml`** — Phase 2.
@@ -61,3 +60,13 @@ Or via the Makefile: `make render ROLE=cio`, `make audit ROLE=cio`, `make check 
 
 ### Legacy scripts (retained as migration oracle)
 `_assemble.py`, `_audit.py`, `_kpicheck.py`, `_finalcheck.py` are retained as read-only verifiers. Do **not** run `_assemble.py` or `_finalcheck.py` — they re-run the legacy assembler and would overwrite `output/` from the old `_scratch` drafts.
+
+## Capability layer (2026-05-30, Plan 1b)
+
+The role-agnostic capability layer was added at `capabilities/`. **The cio board deliverables above are unchanged** — `render cio` remains byte-identical (`maps_to` is never rendered), and `audit cio` still PASSes (now including a `CAP-*` containment scan of `_shared/*.md`).
+
+- **Library:** `capabilities/capability-library.yaml`, `status: provisional` — 31 capabilities clustered from the five roles' 70 competencies; every capability `seeded_by` ≥2 distinct roles; all 70 competencies covered (A9); no capability name is a 1:1 rename of a single seed (A4). cio `maps_to` authored on all 14 competencies (23 distinct active capabilities).
+- **`capabilities validate cio`:** PASS (provisional); Tier A (A1–A9) enforced, Tier B listed DEFERRED. `--promote` FAILS (gated until other roles migrate in Phase 2).
+- **SFIA anchors (license-restricted):** only bare SFIA 9 codes are committed, plus the checksummed receipt `capabilities/anchors-attestation.yaml`. `verify-anchors` was run locally against the licensed export — export `SFIA_9_2025-02-27.ttl`, sha256 `0a09796c033933d6494348e62f98fd14d32752dcfa8323b538f5f50fbbcdb734`, verified 2026-05-30 (147 SFIA skills in the export; 58 anchored). The licensed export lives in the **gitignored** `capabilities/_sfia-licensed/` and is never committed; CI does not run `verify-anchors`.
+- **O\*NET anchors (public domain):** O\*NET 30.3 Content Model Reference pinned under `capabilities/_sources/onet/` (sha256 in `anchors-manifest.yaml`); `capabilities/anchors-onet.yaml` is generated from it. One capability (sourcing/supply chain/vendor) carries O\*NET work-activity anchors for the physical procurement/logistics dimension SFIA does not cover.
+- **Surfaced gaps:** zero `unverified` anchors; zero `coverage_exclusions` (every competency is seeded).

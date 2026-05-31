@@ -10,3 +10,16 @@ prose in `<role>-framework/prose/*.md`; rendered board docs in `<role>-framework
 - `make render ROLE=cio` / `make audit ROLE=cio` / `make check ROLE=cio`.
 
 Note: regenerating the `_shared/*.md` contract views from the spine is deferred to the prompt-engine plan (1c).
+
+## Capability layer (Plan 1b)
+
+- `python3 -m competency_tools.cli capabilities validate [cio] [--promote]` — status-aware capability
+  validation. Provisional (default): enforces Tier A (A1–A9) and lists the deferred Tier-B invariants.
+  `--promote`: also enforces Tier B (B1–B4, incl. no unverified anchor) for `provisional -> stable`.
+  Reads only committed artifacts; no SFIA license needed.
+- `python3 -m competency_tools.cli capabilities build-anchors` — regenerate `anchors-onet.yaml` from the
+  pinned public-domain O*NET export under `capabilities/_sources/` (deterministic; A8 checks it).
+- `python3 -m competency_tools.cli capabilities verify-anchors` — LICENSE-GATED, run locally only.
+  Checks the library's SFIA codes + the attestation against the licensed SFIA export in
+  `capabilities/_sfia-licensed/` (gitignored). Use `--refresh` to rewrite the attestation. Never in CI.
+- `make capabilities ROLE=cio`.

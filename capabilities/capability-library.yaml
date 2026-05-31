@@ -1,0 +1,290 @@
+status: provisional
+capabilities:
+  - id: CAP-strategy-roadmapping
+    state: active
+    name: "Strategy translation and roadmapping"
+    definition: "Convert enterprise or functional strategy into a sequenced, owned roadmap and set of bets."
+    anchor: { sfia9: [ITSP], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cio, competency: C-01, name: "Enterprise Technology Strategy and Roadmapping" }
+      - { role: cto, competency: C-01, name: "Technology Vision, Strategy and Bets" }
+      - { role: cpo, competency: C-01, name: "Product Vision and Strategy" }
+      - { role: ciso, competency: C-01, name: "Enterprise Security Strategy and Roadmapping" }
+      - { role: coo, competency: C-01, name: "Operating Strategy and Execution" }
+  - id: CAP-financial-value
+    state: active
+    name: "Financial management and value realization"
+    definition: "Run the function's economics: budgets, unit costs, investment cases, and realized value."
+    anchor: { sfia9: [FMIT, INVA, BENM], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cio, competency: C-02, name: "IT Financial Management and Value Realization" }
+      - { role: cto, competency: C-03, name: "Technology Economics and Build-vs-Buy" }
+      - { role: cpo, competency: C-03, name: "Product Economics, Pricing and Monetization" }
+      - { role: ciso, competency: C-02, name: "Business and Financial Acumen" }
+      - { role: coo, competency: C-03, name: "Operating Performance and Financial Acumen" }
+  - id: CAP-commercial-monetization
+    state: active
+    name: "Commercial models and monetization"
+    definition: "Shape pricing, packaging, build-vs-buy, and growth models that turn capability into commercial value."
+    anchor: { sfia9: [PROD, SALE, MKTG], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cpo, competency: C-03, name: "Product Economics, Pricing and Monetization" }
+      - { role: cpo, competency: C-10, name: "Growth, Lifecycle and Commercial Alignment" }
+      - { role: cto, competency: C-03, name: "Technology Economics and Build-vs-Buy" }
+  - id: CAP-stakeholder-influence
+    state: active
+    name: "Executive presence and stakeholder alignment"
+    definition: "Build trust and drive decisions with the board, peers, and the wider organization."
+    anchor: { sfia9: [RLMT], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cio, competency: C-04, name: "Stakeholder Influence and Executive Communication" }
+      - { role: cto, competency: C-14, name: "Stakeholder Influence and Executive Communication" }
+      - { role: cpo, competency: C-13, name: "Stakeholder Influence and Executive Communication" }
+      - { role: ciso, competency: C-03, name: "Stakeholder Influence and Board Communication" }
+      - { role: coo, competency: C-04, name: "Stakeholder Influence and Executive Communication" }
+      - { role: coo, competency: C-02, name: "CEO Partnership and Second-in-Command Effectiveness" }
+  - id: CAP-talent-workforce
+    state: active
+    name: "Talent, workforce and people leadership"
+    definition: "Attract, develop, and lead the people of the function; shape its culture and leadership bench."
+    anchor: { sfia9: [WFPL, RESC, PEMT], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cio, competency: C-14, name: "Talent, Culture and Org Design" }
+      - { role: cto, competency: C-12, name: "Engineering Talent, Culture and Leadership Bench" }
+      - { role: cpo, competency: C-12, name: "Product Organization, Talent and Coaching" }
+      - { role: ciso, competency: C-04, name: "Culture, Talent and Operating Model" }
+      - { role: coo, competency: C-14, name: "Talent, Culture and Frontline Leadership" }
+  - id: CAP-operating-model-org
+    state: active
+    name: "Operating model and organization design"
+    definition: "Design the operating model, structure, and shared-services shape the function runs on."
+    anchor: { sfia9: [ORDI, OCDV], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cto, competency: C-11, name: "Engineering Organization Design and Operating Model" }
+      - { role: coo, competency: C-12, name: "Operating Model, Shared Services and Organization Design" }
+      - { role: cio, competency: C-09, name: "Delivery Operating Model and Engineering Culture" }
+  - id: CAP-governance-compliance
+    state: active
+    name: "Governance and regulatory compliance"
+    definition: "Establish governance and meet regulatory, policy, and sustainability obligations."
+    anchor: { sfia9: [GOVN, PEDP, SUST], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cio, competency: C-13, name: "Governance, Compliance and Regulatory Fluency" }
+      - { role: cto, competency: C-13, name: "Technology Governance, Risk and Responsible AI" }
+      - { role: cpo, competency: C-14, name: "Product Governance, Trust and Regulatory Fluency" }
+      - { role: ciso, competency: C-13, name: "Governance, Risk, Compliance and Regulatory Fluency" }
+      - { role: coo, competency: C-11, name: "Health, Safety, Environment and Sustainability Operations" }
+  - id: CAP-risk-internal-control
+    state: active
+    name: "Enterprise and operational risk management"
+    definition: "Identify, treat, and control enterprise, technology, and operational risk and internal controls."
+    anchor: { sfia9: [BURM, AUDT], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: coo, competency: C-09, name: "Operational Risk Management and Internal Control" }
+      - { role: ciso, competency: C-13, name: "Governance, Risk, Compliance and Regulatory Fluency" }
+      - { role: cto, competency: C-13, name: "Technology Governance, Risk and Responsible AI" }
+      - { role: cio, competency: C-12, name: "Cybersecurity, Technology Risk and Resilience" }
+      - { role: ciso, competency: C-14, name: "Metrics, KRIs and Performance Management" }
+  - id: CAP-responsible-ai-ethics
+    state: active
+    name: "Responsible AI, data ethics and digital trust"
+    definition: "Govern the ethical, fair, and trustworthy use of AI and data across products and operations."
+    anchor: { sfia9: [AIDE], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cto, competency: C-13, name: "Technology Governance, Risk and Responsible AI" }
+      - { role: cpo, competency: C-14, name: "Product Governance, Trust and Regulatory Fluency" }
+      - { role: ciso, competency: C-09, name: "Emerging Technology and AI Security" }
+  - id: CAP-data-management
+    state: active
+    name: "Data management and engineering"
+    definition: "Treat data as a managed asset: pipelines, quality, governance, and engineering foundations."
+    anchor: { sfia9: [DATM, DENG], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cio, competency: C-08, name: "Data, Analytics and AI Enablement" }
+      - { role: cto, competency: C-07, name: "Data, AI/ML Engineering and Productization" }
+      - { role: ciso, competency: C-08, name: "Data Security and Privacy Engineering" }
+  - id: CAP-ai-ml-productization
+    state: active
+    name: "AI/ML productization"
+    definition: "Turn machine learning and AI into reliable, productized capabilities and offerings."
+    anchor: { sfia9: [MLNG, DATS], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cpo, competency: C-07, name: "AI and Data Product Strategy" }
+      - { role: cto, competency: C-07, name: "Data, AI/ML Engineering and Productization" }
+      - { role: cio, competency: C-08, name: "Data, Analytics and AI Enablement" }
+  - id: CAP-analytics-experimentation
+    state: active
+    name: "Analytics, measurement and experimentation"
+    definition: "Instrument outcomes and run analytics and experiments to steer decisions."
+    anchor: { sfia9: [DAAN, MEAS], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cpo, competency: C-09, name: "Product Analytics, Metrics and Experimentation" }
+      - { role: cio, competency: C-08, name: "Data, Analytics and AI Enablement" }
+  - id: CAP-architecture
+    state: active
+    name: "Architecture and technical standards"
+    definition: "Shape enterprise, solution, and security architecture and the standards that bind them."
+    anchor: { sfia9: [ARCH, STPL], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cio, competency: C-05, name: "Enterprise and Solution Architecture" }
+      - { role: cto, competency: C-04, name: "Enterprise and Software Architecture" }
+      - { role: ciso, competency: C-05, name: "Security Architecture and Zero Trust" }
+  - id: CAP-platform-infrastructure
+    state: active
+    name: "Cloud, platform and infrastructure engineering"
+    definition: "Build and run the cloud, platform, and infrastructure foundation, securely by default."
+    anchor: { sfia9: [IFDN, ITOP], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cio, competency: C-06, name: "Infrastructure, Cloud and Platform Engineering" }
+      - { role: cto, competency: C-08, name: "Platform and Infrastructure Engineering" }
+      - { role: ciso, competency: C-06, name: "Cloud and Platform Security" }
+  - id: CAP-software-delivery
+    state: active
+    name: "Engineering delivery and flow"
+    definition: "Drive high-performing software delivery and the operating model that sustains engineering flow."
+    anchor: { sfia9: [DLMG, RELM], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cto, competency: C-06, name: "Software Delivery Performance and Engineering Excellence" }
+      - { role: cio, competency: C-09, name: "Delivery Operating Model and Engineering Culture" }
+      - { role: cpo, competency: C-11, name: "Product Delivery, Operating Model and Technology Partnership" }
+      - { role: cto, competency: C-05, name: "Product Engineering Leadership" }
+  - id: CAP-quality-reliability
+    state: active
+    name: "Quality assurance and reliability engineering"
+    definition: "Sustain the quality, reliability, and standards that delivery and operations depend on."
+    anchor: { sfia9: [QUMG, QUAS], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cto, competency: C-09, name: "Technical Quality, Reliability and Security-by-Design" }
+      - { role: coo, competency: C-06, name: "Quality, Service Management and Customer Experience" }
+  - id: CAP-customer-market-insight
+    state: active
+    name: "Customer, market and competitive insight"
+    definition: "Understand markets, customers, and competitors well enough to place informed bets."
+    anchor: { sfia9: [MRCH, URCH], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cpo, competency: C-02, name: "Market, Customer and Competitive Insight" }
+      - { role: cpo, competency: C-05, name: "Product Discovery and Validation" }
+      - { role: coo, competency: C-06, name: "Quality, Service Management and Customer Experience" }
+  - id: CAP-experience-design
+    state: active
+    name: "Customer and user experience design"
+    definition: "Design products and services around the experience customers and users actually have."
+    anchor: { sfia9: [CEXP, HCEV], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cpo, competency: C-06, name: "UX, Design and Product Craft" }
+      - { role: coo, competency: C-06, name: "Quality, Service Management and Customer Experience" }
+  - id: CAP-discovery-validation
+    state: active
+    name: "Opportunity discovery and validation"
+    definition: "Discover and validate what is worth building before committing scarce delivery capacity."
+    anchor: { sfia9: [BUSA, FEAS], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cpo, competency: C-05, name: "Product Discovery and Validation" }
+      - { role: cto, competency: C-02, name: "R&D, Innovation and Emerging-Technology Management" }
+  - id: CAP-portfolio-lifecycle
+    state: active
+    name: "Portfolio stewardship across the lifecycle"
+    definition: "Govern a portfolio across its lifecycle: what to fund, sustain, modernize, or retire."
+    anchor: { sfia9: [POMG], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cpo, competency: C-04, name: "Portfolio and Lifecycle Governance" }
+      - { role: cpo, competency: C-08, name: "Outcome-Based Roadmapping and Prioritization" }
+      - { role: cio, competency: C-07, name: "Application Portfolio Management and Modernization" }
+      - { role: coo, competency: C-13, name: "Transformation, Program and Portfolio Leadership" }
+  - id: CAP-roadmap-prioritization
+    state: active
+    name: "Outcome-driven sequencing and prioritization"
+    definition: "Sequence work against outcomes and ruthlessly prioritize under constraint."
+    anchor: { sfia9: [DEMM, BENM], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cpo, competency: C-08, name: "Outcome-Based Roadmapping and Prioritization" }
+      - { role: cio, competency: C-01, name: "Enterprise Technology Strategy and Roadmapping" }
+      - { role: coo, competency: C-01, name: "Operating Strategy and Execution" }
+  - id: CAP-operational-excellence
+    state: active
+    name: "Process excellence and continuous improvement"
+    definition: "Architect and continuously improve the processes the operation runs on."
+    anchor: { sfia9: [BPRE], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: coo, competency: C-05, name: "Operational Excellence and Process Architecture" }
+      - { role: cio, competency: C-10, name: "IT Service Management and Operational Excellence" }
+  - id: CAP-service-management
+    state: active
+    name: "Service management and operational delivery"
+    definition: "Run services to agreed levels: incidents, problems, changes, and continual improvement."
+    anchor: { sfia9: [ITMG, SLMO], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cio, competency: C-10, name: "IT Service Management and Operational Excellence" }
+      - { role: coo, competency: C-06, name: "Quality, Service Management and Customer Experience" }
+  - id: CAP-digital-operations-automation
+    state: active
+    name: "Digital operations and automation"
+    definition: "Apply automation, digitization, and AI to run operations more effectively."
+    anchor: { sfia9: [BPRE, BSMO], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: coo, competency: C-08, name: "Digital Operations, Automation and AI" }
+      - { role: cio, competency: C-03, name: "Digital Transformation and Innovation" }
+  - id: CAP-sourcing-vendor
+    state: active
+    name: "Sourcing, supply chain and vendor management"
+    definition: "Source and manage suppliers, contracts, and the supply chain, including physical procurement and logistics, across the technology and operations estate."
+    anchor: { sfia9: [SORC, SUPP, ITCM], onet: ['4.A.3.a.2', '4.A.4.c.3'], status: anchored, note: "SFIA covers sourcing/vendor/contract management; the physical procurement and logistics dimension is anchored to O*NET generalized work activities." }
+    seeded_by:
+      - { role: cio, competency: C-11, name: "Sourcing, Vendor and Ecosystem Management" }
+      - { role: cto, competency: C-10, name: "Sourcing, Vendor, Open Source and Ecosystem" }
+      - { role: ciso, competency: C-12, name: "Third-Party and Supply Chain Security" }
+      - { role: coo, competency: C-07, name: "Supply Chain, Procurement and Logistics" }
+  - id: CAP-transformation-change
+    state: active
+    name: "Transformation and change leadership"
+    definition: "Lead enterprise transformation and the organizational change that makes it stick."
+    anchor: { sfia9: [CIPM, PGMG], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cio, competency: C-03, name: "Digital Transformation and Innovation" }
+      - { role: coo, competency: C-13, name: "Transformation, Program and Portfolio Leadership" }
+  - id: CAP-innovation-emerging-tech
+    state: active
+    name: "Innovation and emerging-technology management"
+    definition: "Scout, evaluate, and harness R&D and emerging technology for advantage."
+    anchor: { sfia9: [INOV, EMRG], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: cto, competency: C-02, name: "R&D, Innovation and Emerging-Technology Management" }
+      - { role: ciso, competency: C-09, name: "Emerging Technology and AI Security" }
+      - { role: cio, competency: C-03, name: "Digital Transformation and Innovation" }
+  - id: CAP-application-security
+    state: active
+    name: "Application and product security"
+    definition: "Build security into the SDLC and into products by design."
+    anchor: { sfia9: [SCTY, INAS], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: ciso, competency: C-07, name: "Product, Application Security and Secure SDLC" }
+      - { role: cto, competency: C-09, name: "Technical Quality, Reliability and Security-by-Design" }
+  - id: CAP-data-security-privacy
+    state: active
+    name: "Data protection and privacy by design"
+    definition: "Protect data and engineer privacy across its lifecycle."
+    anchor: { sfia9: [PEDP, INAS], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: ciso, competency: C-08, name: "Data Security and Privacy Engineering" }
+      - { role: cpo, competency: C-14, name: "Product Governance, Trust and Regulatory Fluency" }
+      - { role: cio, competency: C-12, name: "Cybersecurity, Technology Risk and Resilience" }
+  - id: CAP-threat-security-operations
+    state: active
+    name: "Threat management and security operations"
+    definition: "Detect, hunt, and respond to threats through engineered security operations."
+    anchor: { sfia9: [SCAD, THIN], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: ciso, competency: C-10, name: "Threat Management and Detection Engineering" }
+      - { role: cio, competency: C-12, name: "Cybersecurity, Technology Risk and Resilience" }
+      - { role: cto, competency: C-09, name: "Technical Quality, Reliability and Security-by-Design" }
+  - id: CAP-incident-resilience
+    state: active
+    name: "Incident response and operational resilience"
+    definition: "Respond to incidents and crises and keep critical operations running through disruption."
+    anchor: { sfia9: [USUP, COPL], onet: null, status: anchored, note: "" }
+    seeded_by:
+      - { role: ciso, competency: C-11, name: "Incident Response, Crisis and Cyber Resilience" }
+      - { role: coo, competency: C-10, name: "Business Continuity and Operational Resilience" }
+      - { role: cio, competency: C-12, name: "Cybersecurity, Technology Risk and Resilience" }
+migrations: []
+coverage_exclusions: []

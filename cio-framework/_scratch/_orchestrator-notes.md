@@ -38,4 +38,11 @@ The cio framework is now driven by the config-driven `tools/competency_tools` pa
 - `output/` is RENDERED via `python3 -m competency_tools.cli render cio` (or `make render ROLE=cio`); citations use stable source keys in prose and are numbered at render time, reproducing the committed [1]..[49].
 - Mechanical oracle (passing): rendered `output/` is byte-identical to the prior committed output; `audit cio` PASS; `_kpicheck.py` PASS. `_audit.py`'s CHECK-5 swap detector emits 21 adjacency false positives (non-authoritative; confirmed not-real by the tight binder).
 - Retained as oracle only: `_assemble.py`, `_audit.py`, `_kpicheck.py`, `_finalcheck.py` (do not run `_assemble.py`/`_finalcheck.py` — they overwrite `output/` from the old drafts).
-- Deferred: capability layer (Plan 1b); prompt engine core+delta and `_shared/*.md` view regeneration (Plan 1c); tight-binding check consolidation into `audit.py` (follow-up); `crosswalks.yaml` (Phase 2).
+- Deferred: prompt engine core+delta and `_shared/*.md` view regeneration (Plan 1c); tight-binding check consolidation into `audit.py` (follow-up); `crosswalks.yaml` (Phase 2).
+
+## Capability layer (2026-05-30, Plan 1b)
+- Built the role-agnostic capability library at `capabilities/capability-library.yaml` (`status: provisional`): 31 capabilities clustered from the five roles' 70 competencies, each `seeded_by` ≥2 distinct roles and anchored to SFIA 9 codes (one capability uses O\*NET for the physical supply-chain/logistics gap SFIA does not cover).
+- Authored cio `maps_to` on all 14 competencies in `cio-framework/spine/competencies.yaml` (23 distinct active capabilities; every competency maps to ≥1). Other roles' `maps_to` is Phase 2 (#9).
+- `capabilities validate cio` → **PASS (provisional)**, Tier-A enforced (incl. A7 seed-source re-verification and A9 full-corpus coverage), Tier-B listed as DEFERRED. `--promote` correctly FAILS (B2: capabilities reachable from only one role's `maps_to` until other roles migrate) — promotion to `stable` is genuinely gated, not a no-op.
+- No board-doc regression: `render cio` output is byte-identical (maps_to is never rendered); `audit cio` PASS incl. the new `_shared/*.md` CAP-* containment scan.
+- The library binds the personal layer only once promoted to `stable` (Phase 2); it ships `provisional` here.

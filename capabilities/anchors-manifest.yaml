@@ -1,0 +1,14 @@
+# O*NET export provenance (SFIA provenance lives in anchors-attestation.yaml).
+# O*NET data is public domain (U.S. Department of Labor, Employment and Training
+# Administration). Used under O*NET's open terms; see https://www.onetcenter.org/license_db.html
+sources:
+  - id: onet
+    source_url: https://www.onetcenter.org/database.html
+    version: "O*NET 30.3"
+    accessed: 2026-05-30
+    raw: "_sources/onet/Content Model Reference.txt"
+    sha256: "963cef6d043a58e16abcb645ea5e438f627704f510bf07a1fedf8e8e17893cc7"
+    generated: anchors-onet.yaml
+    id_col: Element ID
+    name_col: Element Name
+    attribution: "O*NET 30.3 Content Model Reference, U.S. DOL/ETA, public domain."

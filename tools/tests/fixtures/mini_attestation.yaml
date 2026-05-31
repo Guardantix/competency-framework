@@ -1,0 +1,7 @@
+sfia:
+  version: "9"
+  export: mini_sfia.ttl
+  export_sha256: ""
+  verified_on: 2026-05-30
+  verified_by: test
+  skill_codes: [ITSP, ARCH]

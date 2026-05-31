@@ -1,0 +1,103 @@
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+import yaml
+
+ROLES = ("cio", "cto", "cpo", "ciso", "coo")
+
+_CID = re.compile(r"\bC-(\d{2})\b")
+# ciso bullet: "- **C-01 Name Of Competency** — definition starts..."  (em dash or hyphen)
+_CISO = re.compile(r"^-\s+\*\*\s*C-(\d{2})\s+(.+?)\s*\*\*\s*[—\-]\s*(.*)$")
+
+
+@dataclass(frozen=True)
+class SourceCompetency:
+    role: str
+    id: str
+    name: str
+    definition: str
+
+
+def _cells(line: str) -> list[str]:
+    return [c.strip() for c in line.strip().strip("|").split("|")]
+
+
+def _parse_table(md: str) -> list[tuple[str, str, str]]:
+    rows: list[tuple[str, str, str]] = []
+    for line in md.splitlines():
+        if not line.lstrip().startswith("|"):
+            continue
+        cells = _cells(line)
+        if len(cells) < 3:
+            continue
+        m = _CID.search(cells[0])
+        if not m:
+            continue  # header, separator, or non-competency row
+        cid = f"C-{int(m.group(1)):02d}"
+        name = cells[1].strip().strip("*").strip()
+        rows.append((cid, name, cells[2].strip()))
+    return rows
+
+
+def _parse_ciso_bullets(md: str) -> list[tuple[str, str, str]]:
+    rows: list[list[str]] = []
+    cur: list[str] | None = None
+    for line in md.splitlines():
+        m = _CISO.match(line)
+        if m:
+            if cur:
+                rows.append(cur)
+            cur = [f"C-{int(m.group(1)):02d}", m.group(2).strip(), m.group(3).strip()]
+        elif cur is not None and line.startswith("  ") and line.strip():
+            cur[2] = (cur[2] + " " + line.strip()).strip()
+        elif cur is not None and not line.strip():
+            rows.append(cur)
+            cur = None
+    if cur:
+        rows.append(cur)
+    return [(r[0], r[1], r[2]) for r in rows]
+
+
+class CompetencySources:
+    def __init__(self, repo_root: Path):
+        self.root = Path(repo_root)
+        self._cache: dict[str, list[SourceCompetency]] = {}
+
+    def _path(self, role: str) -> Path:
+        if role == "cio":
+            return self.root / "cio-framework" / "spine" / "competencies.yaml"
+        return self.root / f"{role}-framework" / "_shared" / "competencies.md"
+
+    def iter_competencies(self, role: str) -> list[SourceCompetency]:
+        if role not in ROLES:
+            raise ValueError(f"unknown role {role!r}")
+        if role in self._cache:
+            return self._cache[role]
+        path = self._path(role)
+        if not path.exists():
+            raise FileNotFoundError(path)
+        text = path.read_text(encoding="utf-8")
+        if role == "cio":
+            raw = yaml.safe_load(text)
+            rows = [(c["id"], c["name"], c.get("definition", "")) for c in raw["competencies"]]
+        elif role == "ciso":
+            rows = _parse_ciso_bullets(text)
+        else:
+            rows = _parse_table(text)
+        comps = [SourceCompetency(role, cid, name, dfn) for cid, name, dfn in rows]
+        if len(comps) != 14:
+            raise ValueError(f"{role}: expected 14 competencies, parsed {len(comps)}")
+        self._cache[role] = comps
+        return comps
+
+    def competency(self, role: str, c_id: str) -> SourceCompetency | None:
+        return next((c for c in self.iter_competencies(role) if c.id == c_id), None)
+
+    def all_competencies(self) -> list[SourceCompetency]:
+        out: list[SourceCompetency] = []
+        for role in ROLES:
+            out.extend(self.iter_competencies(role))
+        return out
