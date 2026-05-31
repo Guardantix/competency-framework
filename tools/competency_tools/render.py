@@ -50,7 +50,11 @@ _DEFAULT_REF = {
 
 
 def render_references(sources: Sources, ref_cfg: dict | None = None) -> str:
-    cfg = {**_DEFAULT_REF, **(ref_cfg or {})}
+    # Drop explicit YAML nulls from the role's references block so they fall back to the
+    # typed defaults above rather than overriding them with None (e.g. a `group_heading_blanks:
+    # null` would otherwise reach `[""] * None`). A `.get(key, default)` would NOT help here:
+    # the key is still present (value None) after the merge. Mirrors load_crosswalks.
+    cfg = {**_DEFAULT_REF, **{k: v for k, v in (ref_cfg or {}).items() if v is not None}}
     tmpl, grouped = cfg["entry_template"], cfg["grouped"]
     lines = [cfg["section_heading"], "", sources.intro]
     n = 0

@@ -16,16 +16,26 @@ def _role_yaml(role: str) -> Path:
 
 
 def _role_maps() -> dict[str, dict[str, list[str]]]:
-    """maps_to for every role whose spine exists (cio always; cto and the rest as they
-    migrate). A5 reads cio's; Tier-B B1 (deferred in provisional) reads the rest."""
+    """maps_to for every role whose spine exists AND has at least one authored maps_to
+    target (cio always; cto and the rest as they migrate). A5 reads cio's; Tier-B B1
+    (deferred in provisional) reads the rest.
+
+    The gate is "an authored target", not merely ``spine.exists()``: a role mid-migration
+    can commit its competency spine before authoring maps_to (all empty). Including it on
+    file-existence alone would drop it out of the ``args.role not in role_maps`` refusal
+    below, and — Tier B being deferred in provisional — it would then validate an all-empty
+    map and PASS instead of returning "no authored maps_to yet"."""
     from .models import load_competencies
 
     out: dict[str, dict[str, list[str]]] = {}
     for role in ("cio", "cto", "cpo", "ciso", "coo"):
         spine = REPO / f"{role}-framework" / "spine" / "competencies.yaml"
-        if spine.exists():
-            comp = load_competencies(spine)
-            out[role] = {c.id: list(c.maps_to) for c in comp.competencies}
+        if not spine.exists():
+            continue
+        comp = load_competencies(spine)
+        role_map = {c.id: list(c.maps_to) for c in comp.competencies}
+        if any(role_map.values()):
+            out[role] = role_map
     return out
 
 

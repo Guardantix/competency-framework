@@ -72,7 +72,10 @@ def load_sources(path: Path) -> Sources:
     groups = [
         SourceGroup(
             name=g["name"],
-            sources=[Source(**{k: v for k, v in src.items()}) for src in g["sources"]],
+            # Drop explicit YAML nulls so an e.g. `marker: null` falls back to the typed
+            # default ("") instead of overriding it with None (which would render the
+            # literal "None" via the §14 entry template). Mirrors load_crosswalks.
+            sources=[Source(**{k: v for k, v in src.items() if v is not None}) for src in g["sources"]],
         )
         for g in raw["groups"]
     ]
@@ -140,9 +143,15 @@ class Competencies:
 
 def load_competencies(path: Path) -> Competencies:
     raw = _load(path)
+    # Drop explicit YAML nulls so an e.g. `maps_to: null` falls back to the typed default
+    # (empty list) instead of overriding it with None — `list(c.maps_to)` at the usage
+    # sites would otherwise crash. Mirrors load_crosswalks.
     return Competencies(
-        domains=[Domain(**d) for d in raw["domains"]],
-        competencies=[Competency(**c) for c in raw["competencies"]],
+        domains=[Domain(**{k: v for k, v in d.items() if v is not None}) for d in raw["domains"]],
+        competencies=[
+            Competency(**{k: v for k, v in c.items() if v is not None})
+            for c in raw["competencies"]
+        ],
     )
 
 

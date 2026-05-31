@@ -87,7 +87,10 @@ class CompetencySources:
         text = path.read_text(encoding="utf-8")
         if path.suffix in (".yaml", ".yml"):
             raw = yaml.safe_load(text)
-            rows = [(c["id"], c["name"], c.get("definition", "")) for c in raw["competencies"]]
+            # `or ""` not `.get(..., "")`: an explicit `definition: null` in YAML makes
+            # the key present with value None, which would violate SourceCompetency's str
+            # field; map that (and a missing key) to "".
+            rows = [(c["id"], c["name"], c.get("definition") or "") for c in raw["competencies"]]
         elif role == "ciso":
             rows = _parse_ciso_bullets(text)
         else:
