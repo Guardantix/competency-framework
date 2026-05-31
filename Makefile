@@ -1,7 +1,9 @@
 ROLE ?= cio
-.PHONY: render audit check capabilities
+.PHONY: render prompt audit check capabilities
 render:
 	cd tools && python3 -m competency_tools.cli render $(ROLE)
+prompt:
+	cd tools && python3 -m competency_tools.cli prompt $(ROLE)
 audit:
 	cd tools && python3 -m competency_tools.cli audit $(ROLE)
 check:

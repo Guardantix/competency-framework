@@ -57,6 +57,7 @@ def read_prose(path: Path) -> str:
 def render_role(role_yaml: Path) -> list[Path]:
     from .config import load_role
     from .models import load_sources
+    from .shared_views import write_shared_views
 
     rc = load_role(role_yaml)
     sources = load_sources(rc.spine_path("sources.yaml"))
@@ -78,4 +79,8 @@ def render_role(role_yaml: Path) -> list[Path]:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(doc.rstrip() + "\n", encoding="utf-8")
         written.append(out)
+    # The _shared/*.md contract views are rendered VIEWS of the same spine, so a
+    # single `render` keeps them from drifting (spec §4). The board parts remain
+    # the hard oracle and the sole return value.
+    write_shared_views(rc)
     return written

@@ -44,3 +44,53 @@ banners:
     Version v1.0. Date 2026-05-29. Section 14 lists every source cited across the three parts. The closing Limitations and Confidence note states what to verify before board use.
 
     ---
+# Non-spine chrome for the rendered _shared/*.md contract views. The spine supplies
+# the rows (competencies, metrics, numbered sources); these blocks supply the
+# preambles and the orchestration metadata that the spine does not hold.
+contract_views:
+  competencies:
+    preamble: |
+      The final competency set: **14 competencies in 4 domains.** These IDs and names are fixed. Every sub-agent uses them exactly, including Section 3 (tables), Section 4 (crosswalks), Section 5 (rubric), and Section 6 (question bank). Do not rename, renumber, merge, or add competencies.
+
+      The "Primary KPI refs" line for each competency lists the registry IDs (`_shared/kpi-registry.md`) that Section 3 should reference (3 to 5 per competency, by ID only, never redefined). Section 3 may add a relevant ID if it already exists in the registry; it must not invent metric IDs.
+
+      Mandate note: weighting shifts between run-the-business (RtB) and transform-the-business (TtB) are flagged per competency for Section 3 to develop.
+    orchestration: |
+      ## Domain-to-agent assignment for Section 3 (clean split, zero shared competencies)
+      - **Agent A:** Domain A (C-01..C-04) + Domain B (C-05..C-08). Eight competency tables.
+      - **Agent B:** Domain C (C-09..C-11) + Domain D (C-12..C-14). Six competency tables.
+
+      ## Overlap-resolution summary (already merged; downstream agents must NOT re-create these)
+      - Operating Model (old #16) is inside C-09; detailed benchmarks in Section 9.
+      - Performance/Value Metrics (old #15) is inside C-02.
+      - Regulatory (old #17) is inside C-13; regulation catalogue in Section 10.
+      - Org Design (old #12 part) is inside C-14; structural patterns in C-09/Section 9.
+  kpi_registry:
+    preamble: |
+      The single source of truth for metric identity. **31 metrics, IDs M-01 to M-31, contiguous, no gaps.** Section 3 competency tables reference these by ID only and never redefine a formula. **Section 7 (Agent E) expands each row** into full formula (numerator/denominator), data source, typical range with citation, and (for at least 5) a worked example. Leading/lagging tags below are the locked default; Agent E may add nuance in Section 7 but must not change an ID or rename a metric.
+
+      If a genuinely new metric is unavoidable, append it as M-32 upward and note it in the manifest. Do not reuse or renumber existing IDs.
+
+      DORA disambiguation: metrics M-15 to M-18 are **DORA (DevOps, Four Keys)** metrics. Never write the bare term "DORA".
+    notes: |
+      Note: M-31 was added after the registry was first drafted, so the library now holds 31 metrics (M-01 to M-31, contiguous). C-04 (Stakeholder Influence) should reference M-31 alongside its proxies.
+
+      ## Suggested worked examples for Section 7 (Agent E picks at least 5)
+      M-16 lead time for changes; M-01 + M-02 IT spend % of revenue and the run/grow/transform split; M-05 or M-06 cloud unit cost / cloud waste (FinOps); M-03 benefits realization; M-10 application rationalization; M-20 service availability and SLA attainment; M-08 digital/AI initiative success rate.
+  sources:
+    preamble: |
+      Single source of truth for every citation in the report. Cite by bracketed number, for example `[5]`. **Valid citation range: [1] to [49].** Section 14 (References) is built from this file during reconciliation.
+
+      Access date for every entry: **2026-05-29.** Every URL was fetched or resolved live this session by the orchestrator or a verification sub-agent. Where a primary catalogue page (notably iso.org) intermittently blocked automated fetch, the edition was cross-confirmed via the standards committee listing or another authoritative source and is noted.
+
+      Integrity rules for content agents:
+      - Do NOT edit or append to this file (concurrent agents would corrupt it). If you need a source outside [1]-[49], verify it live, cite inline as `[NEW-1]`, `[NEW-2]`, and record the full entry in your manifest. The orchestrator assigns permanent numbers in reconciliation.
+      - Never fabricate. Tag anything you cannot verify live as `[UNVERIFIED - confirm before use]`.
+
+      DORA disambiguation: source [9] is **DORA (DevOps, Four Keys)**; source [25] is **EU DORA (Digital Operational Resilience Act)**. Never write the bare term.
+    notes: |
+      ## NOTES (orchestrator; carry these into the Limitations note)
+      - **EU AI Act "Digital Omnibus" (RESOLVED 2026-05-29):** entry [23] now carries both the originally enacted dates AND the Digital Omnibus deferral. The high-risk Annex III date moved from 2 August 2026 to 2 December 2027 (Annex I product-embedded to 2 August 2028) by a provisional Council/Parliament agreement dated 7 May 2026, which is NOT yet adopted in the Official Journal. Section 10 must present the deferred dates with that "provisional, pending adoption" caveat, not the stale 2 August 2026 date. The Limitations note must tell the reader to confirm the final Official Journal text before relying on 2 December 2027.
+      - **Proprietary instruments [37-39, 44-45]:** Gartner, Korn Ferry, and Spencer Stuart specifics are gated. Crosswalks map to PUBLIC structure only, tagged [Public-documented] or [Inferred]. Do not invent cluster names, archetypes, codes, or maturity-level descriptors.
+      - **Benchmark figures [42, 46, 48]:** treat specific percentages as directional; the Limitations note must tell the reader to confirm exact figures against the current report before using them with the Board, CEO, or CFO.
+      - **ISO editions [3, 4, 16, 18]:** iso.org intermittently blocks automated fetch; editions cross-confirmed via committee listings and authoritative secondary sources.

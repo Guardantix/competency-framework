@@ -53,10 +53,11 @@ Or via the Makefile: `make render ROLE=cio`, `make audit ROLE=cio`, `make check 
 - **`_audit.py` CHECK-5** (legacy swap heuristic): 21 adjacency false positives. These are a ±22-char adjacency heuristic tripped by competency prose listing KPIs in sequence — inherent to the committed reference text, not a regression, and confirmed not-real by the tight binder. This heuristic was never the orchestrator's gate.
 
 ### What is deferred (not yet built)
-- **Prompt engine** (core + delta prompts) and regenerating `_shared/*.md` contract views from the spine — Plan 1c. The `_shared/*.md` files are intentionally untouched; they hold orchestration metadata the spine does not yet replicate.
 - **Tight KPI-binding check** consolidated into the config-driven `audit.py` (currently backstopped by the legacy `_kpicheck.py`) — follow-up item.
 - **`crosswalks.yaml`** — Phase 2.
 - **Other roles** (cto, cpo, ciso, coo) remain in the legacy `_shared/_scratch/output` shape — Phase 2.
+
+(Resolved in Plan 1c: the prompt engine and `_shared/*.md` regeneration — see the section below.)
 
 ### Legacy scripts (retained as migration oracle)
 `_assemble.py`, `_audit.py`, `_kpicheck.py`, `_finalcheck.py` are retained as read-only verifiers. Do **not** run `_assemble.py` or `_finalcheck.py` — they re-run the legacy assembler and would overwrite `output/` from the old `_scratch` drafts.
@@ -70,3 +71,13 @@ The role-agnostic capability layer was added at `capabilities/`. **The cio board
 - **SFIA anchors (license-restricted):** only bare SFIA 9 codes are committed, plus the checksummed receipt `capabilities/anchors-attestation.yaml`. `verify-anchors` was run locally against the licensed export — export `SFIA_9_2025-02-27.ttl`, sha256 `0a09796c033933d6494348e62f98fd14d32752dcfa8323b538f5f50fbbcdb734`, verified 2026-05-30 (147 SFIA skills in the export; 58 anchored). The licensed export lives in the **gitignored** `capabilities/_sfia-licensed/` and is never committed; CI does not run `verify-anchors`.
 - **O\*NET anchors (public domain):** O\*NET 30.3 Content Model Reference pinned under `capabilities/_sources/onet/` (sha256 in `anchors-manifest.yaml`); `capabilities/anchors-onet.yaml` is generated from it. One capability (sourcing/supply chain/vendor) carries O\*NET work-activity anchors for the physical procurement/logistics dimension SFIA does not cover.
 - **Surfaced gaps:** zero `unverified` anchors; zero `coverage_exclusions` (every competency is seeded).
+
+## Prompt engine + _shared views (2026-05-30, Plan 1c)
+
+**The cio board deliverables above are unchanged** — `render cio` output stays byte-identical, `audit cio` PASS. Plan 1c finished the two pieces deferred from 1a.
+
+- **Prompt engine (core + delta).** `prompts/cio-framework.md` is now **assembled** by `competency prompt cio` (or `make prompt ROLE=cio`) from `prompts/_engine/core.md` (role-agnostic methodology) + `prompts/_deltas/cio.md` (cio seeds) + `cio-framework/role.yaml` run-config. `prompts/_engine/templates/` carries the spine/contract authoring template and the sub-agent dispatch skeleton. The assembler fails on any unresolved placeholder; the engine proof is structural (equivalent in intent to the prior monolithic prompt), not a byte oracle. Edit the core/delta/role.yaml, not the assembled file.
+- **_shared views rendered from the spine.** `render cio` now also regenerates `_shared/{competencies,kpi-registry,sources}.md` from the spine rows + the `contract_views` chrome in `role.yaml` (preambles + the orchestration metadata the spine does not hold: Section-3 agent assignments, overlap-resolution summary, KPI worked-examples note, orchestrator source NOTES). `competencies.md` and `kpi-registry.md` regenerate byte-identical to the prior committed files; `sources.md` now carries the canonical (terser, more current — e.g., NACD 5th edition 2026) spine ref-notes while preserving the integrity rules, DORA disambiguation, and orchestrator NOTES verbatim. `_shared/style.md` remains hand-written.
+- **Containment held:** the audit's CAP-* containment scan covers the regenerated `_shared/*.md`; no capability id leaks into the contract views.
+- **Spine fix:** quoted seven `provenance: "Absorbs candidate #N."` values in `spine/competencies.yaml` (a bare `#` was parsed as a YAML comment, silently dropping the candidate number); output parts are unaffected.
+- **Verification:** full pytest + ruff green; `render cio` then `git diff` on the three `output/` parts is empty.

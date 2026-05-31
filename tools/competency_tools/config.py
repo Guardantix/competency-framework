@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
@@ -34,6 +34,9 @@ class RoleConfig:
     dora_rule: bool
     parts: list[Part]
     banners: dict[str, str]
+    # Per-role, non-spine chrome for the _shared/*.md contract views (preambles,
+    # orchestration metadata). Spine rows are generated; this is the surrounding text.
+    contract_views: dict[str, dict[str, str]] = field(default_factory=dict)
 
     def spine_path(self, name: str) -> Path:
         return self.role_dir / "spine" / name
@@ -72,4 +75,5 @@ def load_role(role_yaml: Path) -> RoleConfig:
         dora_rule=raw["dora_rule"],
         parts=parts,
         banners=raw["banners"],
+        contract_views=raw.get("contract_views", {}),
     )
