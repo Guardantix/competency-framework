@@ -71,3 +71,35 @@ def test_apply_citations_styles():
     assert apply_citations(text, nm) == "A [7] B [12]."  # numeric default unchanged
     assert apply_citations(text, nm, "s-id-padded") == "A [S-07] B [S-12]."
     assert apply_citations(text, nm, "s-id-bare") == "A [S7] B [S12]."
+
+
+def test_render_references_default_matches_cio_shape():
+    s = load_sources(FIX / "mini_sources.yaml")
+    out = render_references(s)  # no ref_cfg -> default numbered grouped
+    assert (
+        "### Group One\n\n1. ITIL 4, PeopleCert (Axelos). https://www.peoplecert.org/itil-4"
+        " (accessed 2026-05-29). Current generation."
+    ) in out
+
+
+def test_render_references_s_id_template():
+    s = load_sources(FIX / "mini_sources.yaml")
+    cfg = {"grouped": True, "entry_template": "{n}. (S-{n}) {title}. {url} [S] Accessed {date}."}
+    out = render_references(s, cfg)
+    expected = (
+        "1. (S-1) ITIL 4. https://www.peoplecert.org/itil-4"
+        " [S] Accessed 2026-05-29. Current generation."
+    )
+    assert expected in out
+
+
+def test_render_references_bulleted_ungrouped_template():
+    s = load_sources(FIX / "mini_sources.yaml")
+    cfg = {"grouped": False, "entry_template": "- **[S{n}]** {title}, {publisher}. {url}"}
+    out = render_references(s, cfg)
+    expected = (
+        "- **[S1]** ITIL 4, PeopleCert (Axelos)."
+        " https://www.peoplecert.org/itil-4 Current generation."
+    )
+    assert expected in out
+    assert "### Group One" not in out  # ungrouped: no group headings

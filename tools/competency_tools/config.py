@@ -37,6 +37,10 @@ class RoleConfig:
     # Per-role, non-spine chrome for the _shared/*.md contract views (preambles,
     # orchestration metadata). Spine rows are generated; this is the surrounding text.
     contract_views: dict[str, dict[str, str]] = field(default_factory=dict)
+    # Per-role §14 reference rendering (spec §3.2). Empty -> the default numbered,
+    # grouped format (cio/coo); migrated roles override entry_template/grouped to
+    # reproduce [S-NN]/[S#] reference shapes byte-exact.
+    references: dict = field(default_factory=dict)
 
     def spine_path(self, name: str) -> Path:
         return self.role_dir / "spine" / name
@@ -76,4 +80,5 @@ def load_role(role_yaml: Path) -> RoleConfig:
         parts=parts,
         banners=raw["banners"],
         contract_views=raw.get("contract_views", {}),
+        references=raw.get("references", {}),
     )

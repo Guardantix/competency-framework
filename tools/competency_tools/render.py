@@ -31,16 +31,25 @@ def format_citation(style: str, n: int) -> str:
     return f"[{n}]"  # numeric (default)
 
 
-def render_references(sources: Sources) -> str:
+_DEFAULT_REF = {
+    "grouped": True,
+    "entry_template": "{n}. {title}, {publisher}. {url} (accessed {date}).",
+}
+
+
+def render_references(sources: Sources, ref_cfg: dict | None = None) -> str:
+    cfg = {**_DEFAULT_REF, **(ref_cfg or {})}
+    tmpl, grouped = cfg["entry_template"], cfg["grouped"]
     lines = ["## Section 14. References", "", sources.intro]
     n = 0
     for group in sources.groups:
-        lines += ["", f"### {group.name}", ""]
+        if grouped:
+            lines += ["", f"### {group.name}", ""]
         for src in group.sources:
             n += 1
-            entry = (
-                f"{n}. {src.title}, {src.publisher}. {src.url} "
-                f"(accessed {sources.access_date})."
+            entry = tmpl.format(
+                n=n, title=src.title, publisher=src.publisher,
+                url=src.url, date=sources.access_date,
             )
             if src.ref_note:
                 entry += f" {src.ref_note}"
@@ -172,7 +181,7 @@ def render_role(role_yaml: Path) -> list[Path]:
         pieces: list[str] = []
         for prose_id in part.prose:
             if prose_id == "§14:generated":
-                piece = render_references(sources)
+                piece = render_references(sources, rc.references)
             elif prose_id == "§4:crosswalks":
                 piece = render_section4()
             else:
