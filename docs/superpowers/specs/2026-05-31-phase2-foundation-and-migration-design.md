@@ -86,7 +86,19 @@ Single-threaded; lands as one PR **before** any migration fan-out, because paral
 - **Per-metric `binding_phrase` stays optional** (empty → skipped). The tight KPI phrase→`M-id` check is best-effort per role: authored where a metric has a distinctive phrase, skipped otherwise. Roles without an authored phrase still PASS the rest of the audit.
 - **Untouched, already-generic checks:** forbidden em-dashes (`forbidden_dashes` list), §7-bold-definition coverage, KPI in-range, competency-heading presence, CAP-* containment in `output/` **and** `_shared/*.md`.
 
-### 3.4 What the foundation does **not** touch
+### 3.4 Prose citation-integrity — the canonical-input gate (closes the adversarial-review gap)
+
+**The empty-diff oracle has a blind spot the citation model must close.** `render.apply_citations` rewrites `[source-key]` → the role's styled token; a *positional* token left un-migrated in `prose/*.md` (a stale `[7]` for a numeric role, or `[S-07]` for an S-ID role) is passed through untouched and renders to the very token the output already expects — so the output diff stays **empty** even though the canonical prose still carries a positional citation. That defeats the whole point of key-based canonical citations: if `sources.yaml` is later reordered / regrouped / retemplated, the stale positional token does not move with its source and silently mis-cites. The byte-oracle (rendered output) cannot catch this; only validating the canonical *input* can.
+
+**Foundation adds a prose citation-integrity check to `validate <role>`** (plus a matching render-time guard). For every `prose/*.md` file — and, when a role later structures them, the citeable fields of `crosswalks.yaml` (`intro`, `integrity_protocol`, per-table `preamble`/`load_bearing`, cells) — every bracket token must be one of:
+- a `[source-key]` resolving to a key in `sources.yaml` (lowercase slug), or
+- a whitelisted non-citation tag: `[UNVERIFIED …]`, `[Public-documented]`, `[Inferred]`, `[Volatile …]`, the `[n]` convention placeholder (`_CITE_PLACEHOLDERS`), or a Markdown link `[text](url)`.
+
+Any **positional citation token** — `[S-NN]`, `[S#]`, or a bare-numeric `[n]` — or any unresolvable lowercase slug **fails** the check. Scope is deliberately the **board-document inputs** (`prose/*.md` + crosswalk chrome); it does **not** scan the `_shared`-view chrome (`role.yaml.contract_views`, `sources.yaml.intro`/`notes`), which legitimately *documents* citation forms with illustrative `[5]` / `[NEW-1]` examples and would false-positive.
+
+Defense-in-depth mirrors the issue-#10 posture: `apply_citations` raises at render time on an input positional token (primary guard, as it already does for unknown keys), and `validate` asserts it independently pre-render (authoritative gate, no render required). The foundation's cio-regression gate runs this check on cio too — confirming cio's Phase-1 prose is already key-only.
+
+### 3.5 What the foundation does **not** touch
 
 The prompt engine (no archetype-aware delta/core changes — that lands with caio in Spec 2), `crosswalks.yaml` structuring for the 4 roles (B2: prose), and citation unification.
 
@@ -101,7 +113,7 @@ Per role, a single subagent produces:
 2. **`spine/kpi-registry.yaml`** — extract the M-registry; author `binding_phrase` where a metric has a distinctive phrase (optional).
 3. **`spine/sources.yaml`** — extract every source with a stable `key`, preserving group order so positions reproduce the committed numerals; capture each §14 entry's verbatim strings (`ref_note`, lead text) for byte-exact reproduction.
 4. **`spine/archetypes.yaml`** — cto and coo only; the roster (§3.1).
-5. **`prose/*.md`** — move the `_scratch` section drafts; strip `=== MANIFEST ===` tails; rewrite inline `[S-NN]`/`[S#]`/`[n]` citations to `[source-key]`. **Section 4 crosswalks migrate as prose** (`prose/section4-crosswalks.md`), per B2.
+5. **`prose/*.md`** — move the `_scratch` section drafts; strip `=== MANIFEST ===` tails; rewrite inline `[S-NN]`/`[S#]`/`[n]` citations to `[source-key]`. The rewrite is **not assumed — it is checked** by the §3.4 canonical-input gate (no positional token may survive in prose). **Section 4 crosswalks migrate as prose** (`prose/section4-crosswalks.md`), per B2.
 6. **`role.yaml`** — `citation_style`, `kpi_range`, `competency_range`, `source_count`, `forbidden_dashes`, `term_rules`, optional `archetypes:`, the three Part banners (verbatim), and `contract_views` chrome (preambles + orchestration metadata the spine does not hold).
 
 ### 4.2 Section 4 as prose; structuring deferred (B2)
@@ -110,12 +122,12 @@ Crosswalks migrate as `prose/section4-crosswalks.md`, exactly as cio did in Phas
 
 ### 4.3 Per-role oracle (the gate — STOP and show the diff)
 
-Identical in spirit to the cio Phase-1 gate:
+The cio Phase-1 gate, **strengthened by the §3.4 canonical-input check that cio's gate lacked**:
 1. `competency render <role>` → `git diff <role>-framework/output/` is **empty modulo declared normalizations** (citation key→styled-token with identical tokens, plus any declared §4 heading normalization). Shown to the user.
 2. `competency audit <role>` → **PASS** (all checks in §3.3).
-3. `competency validate <role>` → **PASS** (spine loads against schema; IDs contiguous + in range; every `maps_to` target resolves to an **active** capability; refuses to certify publishable/stable while the library is `provisional`).
+3. `competency validate <role>` → **PASS**: spine loads against schema; IDs contiguous + in range; every `maps_to` target resolves to an **active** capability; refuses to certify publishable/stable while the library is `provisional`; **and the §3.4 prose citation-integrity check passes — every inline citation in `prose/*.md` is a `sources.yaml` key, with no positional `[S-NN]`/`[S#]`/`[n]` surviving.** This last check is what proves the citation *rewrite* actually happened, since an empty output diff alone cannot (§3.4).
 
-If a diff is non-empty for any non-declared reason, the migration dropped or altered content — fix it; **do not** widen the declared-normalizations list to paper over a defect.
+If a diff is non-empty for any non-declared reason, the migration dropped or altered content — fix it; **do not** widen the declared-normalizations list to paper over a defect. A clean diff is necessary but **not sufficient**: it must be paired with a passing §3.4 check, or a prose file silently retaining positional citations would still register as a clean migration.
 
 ---
 
@@ -156,6 +168,7 @@ Updated before each PR opens, in the same branch:
 
 ## 9. Risks / tensions held
 
+- **Empty-diff blind spot on citation migration (adversarial review, 2026-05-31).** A positional token left un-rewritten in prose renders to the expected output token, so the byte-oracle alone cannot prove the prose was migrated to keys — leaving the key-based citation model unenforced and prose that silently mis-cites once sources are reordered. Closed by the §3.4 canonical-input gate (`validate` scans prose for positional tokens; `apply_citations` raises on them). This is why the oracle (§4.3) now pairs the empty diff with a passing §3.4 check.
 - **Byte-exact §14 reproduction across four formats (§3.2)** — the fragile part, multiplied by four. Mitigated as cio was: extract entry strings verbatim into the spine, reproduce group order, and let the empty-diff oracle catch any drift. cto (109 sources, grouped, dual-label) is the hardest.
 - **Audit width/style assumptions (§3.3)** — the current `\d{1,2}` regexes silently undercount cto/cpo. The foundation must fix this *and* the foundation's cio-regression gate must still pass; a generalization that breaks cio is wrong.
 - **Flattening (brief tension H)** — held by keeping all archetype *emphasis* and all crosswalk narrative in prose; only the archetype *roster* and (later) crosswalk *cells* are structured. The spine never stores prose-grade definitions.
