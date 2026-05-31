@@ -163,6 +163,30 @@ def test_term_rule_flags_bare_but_allows_disambiguated_forms():
     assert len(fails) == 1 and "DORA" in fails[0]
 
 
+def test_term_rule_allows_long_prefix_disambiguator():
+    # Containment, not a fixed window: a disambiguator whose bare term sits at the
+    # END (long prefix) must still be excused. A small proximity window false-failed
+    # this; e.g. coo's planned "Operational Excellence (OpEx)" (23-char prefix).
+    from competency_tools.audit import term_rule_failures
+
+    rules = [{"label": "OpEx", "banned": "OpEx", "allow_when": ["Operational Excellence (OpEx)"]}]
+    clean = [("f.md", "We drive Operational Excellence (OpEx) across the org.")]
+    assert term_rule_failures(rules, clean) == []
+    bad = [("f.md", "We drive OpEx across the org.")]
+    assert len(term_rule_failures(rules, bad)) == 1
+
+
+def test_term_rule_flags_bare_near_a_disambiguated_form():
+    # Containment must NOT excuse a genuinely bare term that merely sits near a
+    # disambiguated one — the false negative a wide proximity window introduces.
+    from competency_tools.audit import term_rule_failures
+
+    rules = [{"label": "DORA", "banned": "DORA", "allow_when": ["EU DORA", "DORA (DevOps"]}]
+    txt = [("f.md", "DORA (DevOps, Four Keys) and also bare DORA here.")]
+    fails = term_rule_failures(rules, txt)
+    assert len(fails) == 1 and "bare DORA" in fails[0]
+
+
 def test_citation_failures_numeric_and_s_id_and_width():
     from competency_tools.audit import citation_failures
 

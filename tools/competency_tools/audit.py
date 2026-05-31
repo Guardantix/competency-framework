@@ -38,16 +38,30 @@ def slice_section(num: int, texts: list[str]) -> str:
 
 
 def term_rule_failures(rules: list[dict], parts: list[tuple[str, str]]) -> list[str]:
-    """A banned bare term is a failure unless an allowed disambiguated form appears
-    in a small window around it. Generalizes the cio-only DORA check (spec §3.3)."""
+    """A banned bare term is a failure unless that occurrence is *contained within*
+    an allowed disambiguated form. Generalizes the cio-only DORA check (spec §3.3).
+
+    Containment (the match's span lies inside an actual occurrence span of an
+    ``allow_when`` form) replaces a fixed proximity window, which was exact only
+    for the cio DORA forms: too small a window false-FAILS a long prefixed form
+    (``Operational Excellence (OpEx)``, the bare term at the end), while widening
+    it false-PASSES a genuinely bare term that merely sits near a disambiguated
+    one. Containment is correct for any prefix length and never excuses a separate
+    bare occurrence. ``allow_when`` forms are matched literally (they contain regex
+    metacharacters like ``(``); ``banned`` stays a raw regex.
+    """
     fails: list[str] = []
     for rule in rules:
         pattern, allow = rule["banned"], rule.get("allow_when", [])
         label = rule.get("label", pattern)
         for fn, txt in parts:
+            allowed_spans = [
+                (am.start(), am.end())
+                for a in allow
+                for am in re.finditer(re.escape(a), txt)
+            ]
             for m in re.finditer(pattern, txt):
-                window = txt[max(0, m.start() - 6):m.end() + 24]
-                if any(a in window for a in allow):
+                if any(s <= m.start() and m.end() <= e for s, e in allowed_spans):
                     continue
                 snippet = txt[max(0, m.start() - 15):m.end() + 10].strip()
                 fails.append(f"{fn}: banned term {label!r} near '...{snippet}...'")

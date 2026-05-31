@@ -105,6 +105,36 @@ def test_render_references_bulleted_ungrouped_template():
     assert "### Group One" not in out  # ungrouped: no group headings
 
 
+def test_number_map_uses_explicit_sid_when_present():
+    # Decoupled S-id (ciso oracle shape): key -> sid, not list position.
+    s = load_sources(FIX / "mini_sources_sid.yaml")
+    assert s.number_map() == {"alpha": 3, "bravo": 1, "charlie": 2}
+    # No sid anywhere -> unchanged key -> position.
+    plain = load_sources(FIX / "mini_sources.yaml")
+    assert plain.number_map() == {"itil-4": 1, "togaf-10th": 2}
+
+
+def test_decoupled_sid_renders_and_cites_consistently():
+    # The whole ciso path: list numeral stays positional, the citation token and
+    # the §14 entry both carry the permuted sid, and the two agree end-to-end.
+    s = load_sources(FIX / "mini_sources_sid.yaml")
+    cfg = {"grouped": False, "entry_template": "{n}. [S{sid}] {title}, {publisher}. {url}"}
+    refs = render_references(s, cfg)
+    assert "1. [S3] Alpha, Pub A. https://example.org/a" in refs  # pos 1, sid 3
+    assert "3. [S2] Charlie, Pub C. https://example.org/c" in refs  # pos 3, sid 2
+
+    inline = apply_citations("see [alpha] and [charlie]", s.number_map(), "s-id-bare")
+    assert inline == "see [S3] and [S2]"
+
+    # the §3.3 citation audit resolves the permuted sids when entry_id_regex reads
+    # the S-id (not the list numeral) out of §14.
+    from competency_tools.audit import citation_failures
+
+    assert citation_failures(
+        "s-id-bare", r"^\d+\.\s*\[S(\d+)\]", 3, inline, refs
+    ) == []
+
+
 def test_apply_citations_raises_on_positional_token():
     with pytest.raises(ValueError) as exc:
         apply_citations("stale [7] ref", {"itil-4": 1})

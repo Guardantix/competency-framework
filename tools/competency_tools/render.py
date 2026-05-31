@@ -50,8 +50,12 @@ def render_references(sources: Sources, ref_cfg: dict | None = None) -> str:
             lines += ["", f"### {group.name}", ""]
         for src in group.sources:
             n += 1
+            # {n} is the positional §14 list numeral; {sid} is the source's explicit
+            # citation id (decoupled from position; defaults to {n}). A role whose
+            # entry_template omits {sid} renders byte-identically to before.
             entry = tmpl.format(
-                n=n, title=src.title, publisher=src.publisher,
+                n=n, sid=src.sid if src.sid is not None else n,
+                title=src.title, publisher=src.publisher,
                 url=src.url, date=sources.access_date,
             )
             if src.ref_note:
