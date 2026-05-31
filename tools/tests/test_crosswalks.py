@@ -93,13 +93,13 @@ def test_validate_crosswalks_flags_schema_violations(tmp_path):
             preamble: "pre [ghostpre]"
             load_bearing: "lb [ghostlb]"
             cells:
-              - competency: C-01      # mapped with an out-of-enum confidence
+              - competency: C-01      # out-of-enum confidence + bad basis_note citation
                 target: Foo
                 confidence: Bogus
                 basis: inferred
-                basis_note: r
-              - competency: C-99      # competency id not in the spine
-                note: x
+                basis_note: r [ghostbasis]
+              - competency: C-99      # competency id not in the spine + bad note citation
+                note: x [ghostnote]
                 basis: none
               - competency: C-02      # unresolved inline citation + bad source_key
                 target: Bar [nope]
@@ -117,6 +117,9 @@ def test_validate_crosswalks_flags_schema_violations(tmp_path):
     assert "crosswalks/intro: cites unknown source [ghostintro]" in joined
     assert "crosswalks t/preamble: cites unknown source [ghostpre]" in joined
     assert "crosswalks t/load_bearing: cites unknown source [ghostlb]" in joined
+    # note and basis_note also render into the row, so their citations are validated too
+    assert "crosswalks t/C-99: cites unknown source [ghostnote]" in joined
+    assert "crosswalks t/C-01: cites unknown source [ghostbasis]" in joined
 
 
 def test_load_crosswalks_drops_explicit_null_fields(tmp_path):

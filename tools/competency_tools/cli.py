@@ -73,7 +73,10 @@ def _validate_crosswalks(rc_dir: Path, comp_ids: list[str], source_keys: set[str
                     problems.append(f"{loc}: source_key {cell.source_key!r} not in sources.yaml")
             elif cell.confidence or cell.source_key or cell.target:
                 problems.append(f"{loc}: no-public-basis cell must not carry target/confidence/source_key")
-            check_cites(cell.target, loc)
+            # target, note, and basis_note all render into the Section 4 row, so any
+            # inline citation in them must resolve (render now fails fast on a bad key).
+            for field_text in (cell.target, cell.note, cell.basis_note):
+                check_cites(field_text, loc)
         missing = [c for c in comp_ids if c not in seen]
         if missing:
             problems.append(f"crosswalks {table.id}: missing competencies {missing}")
