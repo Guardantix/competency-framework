@@ -72,6 +72,24 @@ def test_render_crosswalks_note_less_table_keeps_inline_citations():
     assert apply_citations(out, {"src": 7}).count("[7]") == 1
 
 
+def test_render_crosswalks_escapes_table_breaking_chars():
+    cw = Crosswalks(
+        intro="I", integrity_protocol="P", closing="C",
+        tables=[CrosswalkTable(
+            id="t", title="Table X", target_header="Theme", note_column=True,
+            preamble="pre", load_bearing="lb",
+            cells=[CrosswalkCell(competency="C-01", target="Run | Grow | Transform",
+                                 note="line one\nline two", confidence="High",
+                                 basis="inferred", basis_note="x")],
+        )],
+    )
+    out = render_crosswalks(cw, {"C-01": "Alpha"})
+    row = next(ln for ln in out.splitlines() if ln.startswith("| C-01"))
+    assert "Run \\| Grow \\| Transform" in row  # pipes escaped, not column breaks
+    assert "line one line two" in row           # embedded newline flattened
+    assert row.count(" | ") == 4                 # 5 columns -> 4 real separators intact
+
+
 def test_validate_crosswalks_real_cio_is_clean():
     comp_ids = [c.id for c in load_competencies(CIO / "spine" / "competencies.yaml").competencies]
     keys = set(load_sources(CIO / "spine" / "sources.yaml").by_key)

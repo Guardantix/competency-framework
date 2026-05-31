@@ -87,6 +87,13 @@ def _crosswalk_tag(cell: CrosswalkCell) -> str:
     return " ".join(parts)
 
 
+def _cell(text: str) -> str:
+    # Cell values are author-editable YAML now, so render owns row integrity: escape the
+    # column delimiter and flatten any embedded newline so a stray "|" (e.g. a target like
+    # "Run | Grow | Transform") or a multi-line value cannot silently corrupt the table.
+    return text.replace("\n", " ").replace("|", "\\|")
+
+
 def _crosswalk_row(cell: CrosswalkCell, comp_name: str, note_column: bool) -> str:
     competency = f"{cell.competency} {comp_name}"
     target = cell.target if cell.mapped else "no public basis"
@@ -95,7 +102,7 @@ def _crosswalk_row(cell: CrosswalkCell, comp_name: str, note_column: bool) -> st
     cols = [competency, target, cell.note, confidence, tag] if note_column else [
         competency, target, confidence, tag
     ]
-    return "| " + " | ".join(cols) + " |"
+    return "| " + " | ".join(_cell(c) for c in cols) + " |"
 
 
 def render_crosswalks(cw: Crosswalks, comp_names: dict[str, str]) -> str:
