@@ -19,6 +19,17 @@ def test_load_attestation_parses_codes_as_set():
     assert att.skill_codes == {"ITSP", "ARCH"} and att.version == "9"
 
 
+def test_load_attestation_null_version_is_empty_not_string_none(tmp_path):
+    # YAML null parses to None; str(None) == "None" is truthy and would slip past the
+    # A8 `not attestation.version` / `not attestation.verified_on` well-formedness guard.
+    p = tmp_path / "att.yaml"
+    p.write_text(yaml.safe_dump({"sfia": {"version": None, "verified_on": None,
+                                          "export": "x", "export_sha256": "y",
+                                          "skill_codes": []}}), encoding="utf-8")
+    att = load_attestation(p)
+    assert att.version == "" and att.verified_on == ""
+
+
 def test_parse_handles_multitype_and_excludes_decoys():
     ttl = (
         'skills:ITSP a sfia:Skill ;\n    skos:notation "ITSP" .\n'

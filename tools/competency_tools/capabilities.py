@@ -11,6 +11,12 @@ def _load(path: Path) -> dict:
     return yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
 
 
+def _str(v) -> str:
+    """str()-coerce (version may be an int, verified_on a date), but keep YAML null
+    falsy — str(None) == "None" is truthy and would slip past the A8 well-formedness guard."""
+    return "" if v is None else str(v)
+
+
 @dataclass
 class Anchor:
     sfia9: list[str] = field(default_factory=list)
@@ -117,10 +123,10 @@ def load_attestation(path: Path) -> SfiaAttestation:
         raise ValueError(f"missing top-level 'sfia' key in {path}")
     s = raw["sfia"]
     return SfiaAttestation(
-        version=str(s.get("version", "")),
+        version=_str(s.get("version")),
         export=s.get("export", ""),
         export_sha256=s.get("export_sha256", ""),
-        verified_on=str(s.get("verified_on", "")),
+        verified_on=_str(s.get("verified_on")),
         skill_codes=set(s.get("skill_codes") or []),
         verified_by=s.get("verified_by", ""),
     )
