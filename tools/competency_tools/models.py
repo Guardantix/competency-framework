@@ -168,7 +168,9 @@ def load_crosswalks(path: Path) -> Crosswalks:
             preamble=t["preamble"],
             load_bearing=t["load_bearing"],
             note_column=t.get("note_column", True),
-            cells=[CrosswalkCell(**c) for c in t["cells"]],
+            # Drop explicit YAML nulls so they fall back to the typed default ("")
+            # instead of a None overriding it and crashing render/validate.
+            cells=[CrosswalkCell(**{k: v for k, v in c.items() if v is not None}) for c in t["cells"]],
         )
         for t in raw["tables"]
     ]

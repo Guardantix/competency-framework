@@ -82,7 +82,7 @@ def test_validate_crosswalks_flags_schema_violations(tmp_path):
     spine = tmp_path / "spine"
     spine.mkdir()
     (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
-        intro: "i"
+        intro: "i [ghostintro]"
         integrity_protocol: "p"
         closing: "c"
         tables:
@@ -90,8 +90,8 @@ def test_validate_crosswalks_flags_schema_violations(tmp_path):
             title: "T"
             target_header: "Theme"
             note_column: true
-            preamble: "pre"
-            load_bearing: "lb"
+            preamble: "pre [ghostpre]"
+            load_bearing: "lb [ghostlb]"
             cells:
               - competency: C-01      # mapped with an out-of-enum confidence
                 target: Foo
@@ -113,3 +113,34 @@ def test_validate_crosswalks_flags_schema_violations(tmp_path):
     assert "unknown competency id" in joined        # C-99
     assert "unknown source [nope]" in joined        # inline citation in target
     assert "source_key 'ghost'" in joined           # unresolved source_key
+    # chrome citations render into Section 4, so they are validated too
+    assert "crosswalks/intro: cites unknown source [ghostintro]" in joined
+    assert "crosswalks t/preamble: cites unknown source [ghostpre]" in joined
+    assert "crosswalks t/load_bearing: cites unknown source [ghostlb]" in joined
+
+
+def test_load_crosswalks_drops_explicit_null_fields(tmp_path):
+    """An explicit YAML null must fall back to the typed default, not propagate as None."""
+    from competency_tools.models import load_crosswalks
+
+    spine = tmp_path / "spine"
+    spine.mkdir()
+    (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
+        intro: "i"
+        integrity_protocol: "p"
+        closing: "c"
+        tables:
+          - id: t
+            title: "T"
+            target_header: "Theme"
+            note_column: true
+            preamble: "pre"
+            load_bearing: "lb"
+            cells:
+              - competency: C-01
+                target: null
+                note: null
+                basis: none
+    """), encoding="utf-8")
+    cell = load_crosswalks(spine / "crosswalks.yaml").tables[0].cells[0]
+    assert cell.target == "" and cell.note == ""  # not None, not "None"
