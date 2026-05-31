@@ -55,7 +55,14 @@ def _capabilities(args) -> int:
         return 0
     if args.action == "verify-anchors":
         from .verify_anchors import main as verify_main
-        return verify_main([])
+        passthru: list[str] = []
+        if args.refresh:
+            passthru.append("--refresh")
+        if args.sfia_export:
+            passthru += ["--sfia-export", args.sfia_export]
+        if args.verified_by:
+            passthru += ["--verified-by", args.verified_by]
+        return verify_main(passthru)
     if args.action == "validate":
         if args.role != "cio":
             print(f"capabilities validate: only 'cio' is supported in Phase 1 (got {args.role!r}); "
@@ -89,6 +96,10 @@ def main(argv: list[str] | None = None) -> int:
     cap.add_argument("action", choices=["validate", "build-anchors", "verify-anchors"])
     cap.add_argument("role", nargs="?", default="cio")
     cap.add_argument("--promote", action="store_true")
+    cap.add_argument("--refresh", action="store_true",
+                     help="verify-anchors: rewrite the attestation from the licensed SFIA export")
+    cap.add_argument("--sfia-export", default=None, help="verify-anchors: path to the licensed SFIA export")
+    cap.add_argument("--verified-by", default=None, help="verify-anchors: name recorded in the attestation")
     args = parser.parse_args(argv)
 
     if args.cmd == "capabilities":
