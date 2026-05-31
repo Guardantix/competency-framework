@@ -6,6 +6,7 @@ metrics:
     unit: "%"
     lead_lag: Lagging
     primary_competency: C-02
+    binding_phrase: 'IT spend as (?:a )?(?:%|percent)'
 
   - id: M-02
     name: Run/Grow/Transform spend mix
@@ -13,6 +14,7 @@ metrics:
     unit: "% split"
     lead_lag: Lagging
     primary_competency: C-02
+    binding_phrase: 'run.?grow.?transform'
 
   - id: M-03
     name: Benefits realization rate
@@ -20,6 +22,7 @@ metrics:
     unit: "%"
     lead_lag: Lagging
     primary_competency: C-02
+    binding_phrase: 'benefits realization'
 
   - id: M-04
     name: Portfolio ROI / NPV
@@ -34,6 +37,7 @@ metrics:
     unit: currency/unit
     lead_lag: Leading
     primary_competency: C-02
+    binding_phrase: 'unit cost|cost.per.transaction'
 
   - id: M-06
     name: Cloud cost efficiency (waste %)
@@ -41,6 +45,7 @@ metrics:
     unit: "%"
     lead_lag: Leading
     primary_competency: C-02
+    binding_phrase: 'cloud (?:cost efficiency|waste)'
 
   - id: M-07
     name: Digital revenue contribution
@@ -48,6 +53,7 @@ metrics:
     unit: "%"
     lead_lag: Lagging
     primary_competency: C-03
+    binding_phrase: 'digital revenue'
 
   - id: M-08
     name: Digital & AI initiative success rate
@@ -55,6 +61,7 @@ metrics:
     unit: "%"
     lead_lag: Lagging
     primary_competency: C-01
+    binding_phrase: 'digital (?:and|&) AI initiative success'
 
   - id: M-09
     name: Innovation pipeline conversion
@@ -62,6 +69,7 @@ metrics:
     unit: "%"
     lead_lag: Leading
     primary_competency: C-03
+    binding_phrase: 'innovation (?:pipeline )?conversion'
 
   - id: M-10
     name: Application rationalization rate
@@ -69,6 +77,7 @@ metrics:
     unit: "%"
     lead_lag: Lagging
     primary_competency: C-07
+    binding_phrase: 'application rationali'
 
   - id: M-11
     name: Technical debt remediation
@@ -76,6 +85,7 @@ metrics:
     unit: "%"
     lead_lag: Leading
     primary_competency: C-05
+    binding_phrase: 'technical.debt remediation'
 
   - id: M-12
     name: Target-platform migration progress
@@ -83,6 +93,7 @@ metrics:
     unit: "%"
     lead_lag: Leading
     primary_competency: C-06
+    binding_phrase: 'target.platform migration|migration progress'
 
   - id: M-13
     name: Data quality & governance maturity
@@ -90,6 +101,7 @@ metrics:
     unit: index/score
     lead_lag: Leading
     primary_competency: C-08
+    binding_phrase: 'data quality'
 
   - id: M-14
     name: AI governance coverage
@@ -97,6 +109,7 @@ metrics:
     unit: "%"
     lead_lag: Leading
     primary_competency: C-08
+    binding_phrase: 'AI governance coverage'
 
   - id: M-15
     name: Deployment frequency
@@ -104,6 +117,7 @@ metrics:
     unit: count/time
     lead_lag: Leading
     primary_competency: C-09
+    binding_phrase: 'deployment frequency'
 
   - id: M-16
     name: Lead time for changes
@@ -111,6 +125,7 @@ metrics:
     unit: duration
     lead_lag: Leading
     primary_competency: C-09
+    binding_phrase: 'lead time for change'
 
   - id: M-17
     name: Change failure rate
@@ -118,6 +133,7 @@ metrics:
     unit: "%"
     lead_lag: Lagging
     primary_competency: C-09
+    binding_phrase: 'change failure rate'
 
   - id: M-18
     name: Failed-deployment recovery time
@@ -125,6 +141,7 @@ metrics:
     unit: duration
     lead_lag: Lagging
     primary_competency: C-09
+    binding_phrase: 'failed.deployment recovery'
 
   - id: M-19
     name: Flow efficiency / throughput
@@ -132,6 +149,7 @@ metrics:
     unit: "% or count"
     lead_lag: Leading
     primary_competency: C-09
+    binding_phrase: 'flow efficiency'
 
   - id: M-20
     name: Service availability
@@ -139,6 +157,7 @@ metrics:
     unit: "%"
     lead_lag: Lagging
     primary_competency: C-10
+    binding_phrase: 'service availability'
 
   - id: M-21
     name: SLA / XLA attainment
@@ -146,6 +165,7 @@ metrics:
     unit: "%"
     lead_lag: Lagging
     primary_competency: C-10
+    binding_phrase: 'SLA ?/? ?(?:and )?XLA'
 
   - id: M-22
     name: Major incident rate & MTTR
@@ -153,6 +173,7 @@ metrics:
     unit: count + duration
     lead_lag: Lagging
     primary_competency: C-10
+    binding_phrase: 'major incident rate|incident rate (?:and|&) MTTR'
 
   - id: M-23
     name: ITSM change success rate
@@ -160,6 +181,7 @@ metrics:
     unit: "%"
     lead_lag: Lagging
     primary_competency: C-10
+    binding_phrase: 'ITSM change success|change success rate'
 
   - id: M-24
     name: Vendor performance attainment
@@ -167,6 +189,7 @@ metrics:
     unit: "%"
     lead_lag: Lagging
     primary_competency: C-11
+    binding_phrase: 'vendor performance attainment'
 
   - id: M-25
     name: Sourcing mix ratio
@@ -174,6 +197,7 @@ metrics:
     unit: ratio
     lead_lag: Leading
     primary_competency: C-11
+    binding_phrase: 'sourcing mix'
 
   - id: M-26
     name: Audit & regulatory findings
@@ -181,6 +205,7 @@ metrics:
     unit: "count + %"
     lead_lag: Lagging
     primary_competency: C-13
+    binding_phrase: 'audit (?:and|&) regulatory findings'
 
   - id: M-27
     name: Operational resilience (RTO/RPO)
@@ -188,6 +213,7 @@ metrics:
     unit: "%"
     lead_lag: Lagging
     primary_competency: C-12
+    binding_phrase: 'operational resilience|RTO ?(?:and|/)? ?RPO'
 
   - id: M-28
     name: Security posture
@@ -195,6 +221,7 @@ metrics:
     unit: score + duration
     lead_lag: Leading
     primary_competency: C-12
+    binding_phrase: 'security posture'
 
   - id: M-29
     name: Engagement & regretted attrition
@@ -202,6 +229,7 @@ metrics:
     unit: "score + %"
     lead_lag: Lagging
     primary_competency: C-14
+    binding_phrase: 'engagement (?:and|&) regretted attrition|regretted attrition'
 
   - id: M-30
     name: Critical-skills & succession coverage
@@ -209,6 +237,7 @@ metrics:
     unit: "%"
     lead_lag: Leading
     primary_competency: C-14
+    binding_phrase: 'critical.skills (?:and|&) succession|succession coverage'
 
   - id: M-31
     name: Business-partner satisfaction (IT NPS)
@@ -216,5 +245,6 @@ metrics:
     unit: score/NPS
     lead_lag: Lagging
     primary_competency: C-04
+    binding_phrase: 'business.partner satisfaction|IT NPS'
 
 worked_example_suggestions: [M-16, M-01, M-02, M-05, M-06, M-03, M-10, M-20, M-08]

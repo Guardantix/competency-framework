@@ -65,6 +65,10 @@ class Metric:
     unit: str
     lead_lag: str
     primary_competency: str
+    # Distinctive-phrase regex for the audit's tight phrase->M-id binding check
+    # (issue #7). Like `Competency.maps_to`, this is spine metadata the audit
+    # consumes and the renderer never emits. Empty = non-distinctive, so skipped.
+    binding_phrase: str = ""
 
 
 @dataclass

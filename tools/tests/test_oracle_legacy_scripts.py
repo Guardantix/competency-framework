@@ -9,7 +9,10 @@ def _run(script: str) -> str:
     return r.stdout + r.stderr
 
 def test_legacy_kpicheck_tight_binding_passes():
-    # Authoritative legacy KPI verifier: every distinctive metric phrase binds to its correct M-id.
+    # Redundant cross-check: the tight KPI phrase->M-id binder is now authoritative in the
+    # config-driven audit (issue #7, see test_audit_kpi_binding.py), driven by the spine's
+    # per-metric `binding_phrase`. This legacy script is kept as an independent reimplementation
+    # that must agree -- every distinctive metric phrase binds to its correct M-id.
     out = _run("_kpicheck.py")
     assert "RESULT: PASS" in out, out
 

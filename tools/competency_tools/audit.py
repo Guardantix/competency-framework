@@ -29,6 +29,35 @@ def _section(pattern: re.Pattern, texts: list[str]) -> str:
     return ""
 
 
+def kpi_binding_failures(phrases: dict[int, str], whole: str) -> tuple[int, list[str]]:
+    """Tight KPI phrase->M-id binding check (ports legacy _kpicheck.py).
+
+    For each metric, its distinctive phrase must bind only to its own M-id in the
+    two DIRECT forms ``M-NN <phrase>`` and ``<phrase> (M-NN)``. ``phrases`` maps
+    the numeric id to a phrase regex (sourced from the spine's ``binding_phrase``).
+    Returns (bindings_tested, failure_messages). Deliberately omits _audit.py's
+    +/-22-char swap heuristic, which false-positives on in-sequence M-id lists.
+    """
+    checked = 0
+    fails: list[str] = []
+    for cid, ph in phrases.items():
+        # form 1: M-NN [optional short connector word] <phrase>
+        for m in re.finditer(rf"M-0*(?P<id>\d+)\s+(?:[a-zA-Z][\w/&%.\- ]{{0,4}} )?(?:{ph})", whole, re.I):
+            checked += 1
+            got = int(m.group("id"))
+            if got != cid:
+                ctx = whole[m.start():m.start() + 50].strip()
+                fails.append(f"KPI mislabel: phrase for M-{cid:02d} bound to M-{got:02d}: ...{ctx}...")
+        # form 2: <phrase> (M-NN)
+        for m in re.finditer(rf"(?:{ph})[\w/&%.\- ]{{0,3}}\(M-0*(?P<id>\d+)\)", whole, re.I):
+            checked += 1
+            got = int(m.group("id"))
+            if got != cid:
+                ctx = whole[max(0, m.start()):m.start() + 50].strip()
+                fails.append(f"KPI mislabel: phrase for M-{cid:02d} bound to (M-{got:02d}): ...{ctx}...")
+    return checked, fails
+
+
 def audit_role(role_yaml: Path) -> list[str]:
     rc = load_role(role_yaml)
     parts = [(p.file, rc.output_path(p.file).read_text(encoding="utf-8")) for p in rc.parts]
@@ -96,5 +125,18 @@ def audit_role(role_yaml: Path) -> list[str]:
         for md in sorted(shared.glob("*.md")):
             if "CAP-" in md.read_text(encoding="utf-8"):
                 fail.append(f"_shared/{md.name}: CAP-* token leaked into contract view")
+
+    # 8. tight KPI phrase->M-id binding (issue #7). Spine-driven: each metric's
+    #    distinctive `binding_phrase` must bind only to its own M-id. Roles whose
+    #    spine has not been authored yet (or synthetic test roles) carry no
+    #    registry file, so the check no-ops rather than erroring.
+    kpi_yaml = rc.spine_path("kpi-registry.yaml")
+    if kpi_yaml.exists():
+        from .models import load_kpis
+
+        kr = load_kpis(kpi_yaml)
+        phrases = {int(m.id.split("-")[1]): m.binding_phrase for m in kr.metrics if m.binding_phrase}
+        _, binding_fails = kpi_binding_failures(phrases, whole)
+        fail.extend(binding_fails)
 
     return fail
