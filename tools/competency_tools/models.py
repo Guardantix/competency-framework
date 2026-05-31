@@ -16,7 +16,11 @@ class Source:
     title: str
     publisher: str
     url: str
-    ref_note: str
+    # Optional in practice: renderers append it only `if src.ref_note`. A default lets a
+    # blank `ref_note:` (explicit YAML null) — dropped by load_sources' null filter — and a
+    # wholly omitted ref_note both fall back to "" rather than missing a required arg. The
+    # four fields above stay genuinely required, so a null on *them* still fails loud.
+    ref_note: str = ""
     confidence: str = ""
     verification_note: str = ""
     # Optional explicit citation id, decoupled from list position. Some committed
@@ -26,6 +30,11 @@ class Source:
     # numeral stays positional. Absent (cio and any position-keyed role) -> the
     # citation number is the 1-based position, exactly as before.
     sid: int | None = None
+    # Optional per-source §14 marker, threaded into the entry template as ``{marker}``.
+    # cto's committed oracle labels each entry [P] (primary, ~36) or [S] (secondary,
+    # ~16) — a per-source datum, not a fixed template literal. Default empty + a
+    # template that omits ``{marker}`` (cio/coo) renders byte-identically to before.
+    marker: str = ""
 
 
 @dataclass
@@ -67,7 +76,10 @@ def load_sources(path: Path) -> Sources:
     groups = [
         SourceGroup(
             name=g["name"],
-            sources=[Source(**{k: v for k, v in src.items()}) for src in g["sources"]],
+            # Drop explicit YAML nulls so an e.g. `marker: null` falls back to the typed
+            # default ("") instead of overriding it with None (which would render the
+            # literal "None" via the §14 entry template). Mirrors load_crosswalks.
+            sources=[Source(**{k: v for k, v in src.items() if v is not None}) for src in g["sources"]],
         )
         for g in raw["groups"]
     ]
@@ -135,9 +147,15 @@ class Competencies:
 
 def load_competencies(path: Path) -> Competencies:
     raw = _load(path)
+    # Drop explicit YAML nulls so an e.g. `maps_to: null` falls back to the typed default
+    # (empty list) instead of overriding it with None — `list(c.maps_to)` at the usage
+    # sites would otherwise crash. Mirrors load_crosswalks.
     return Competencies(
-        domains=[Domain(**d) for d in raw["domains"]],
-        competencies=[Competency(**c) for c in raw["competencies"]],
+        domains=[Domain(**{k: v for k, v in d.items() if v is not None}) for d in raw["domains"]],
+        competencies=[
+            Competency(**{k: v for k, v in c.items() if v is not None})
+            for c in raw["competencies"]
+        ],
     )
 
 

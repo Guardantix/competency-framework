@@ -43,26 +43,35 @@ _DEFAULT_REF = {
     # "### {name}". Defaults reproduce cio; a role overrides via its references block.
     "section_heading": "## Section 14. References",
     "group_heading": "### {name}",
+    # Blank lines after each group heading before its entries (cio 1; coo butts entries
+    # directly against the heading -> 0).
+    "group_heading_blanks": 1,
 }
 
 
 def render_references(sources: Sources, ref_cfg: dict | None = None) -> str:
-    cfg = {**_DEFAULT_REF, **(ref_cfg or {})}
+    # Drop explicit YAML nulls from the role's references block so they fall back to the
+    # typed defaults above rather than overriding them with None (e.g. a `group_heading_blanks:
+    # null` would otherwise reach `[""] * None`). A `.get(key, default)` would NOT help here:
+    # the key is still present (value None) after the merge. Mirrors load_crosswalks.
+    cfg = {**_DEFAULT_REF, **{k: v for k, v in (ref_cfg or {}).items() if v is not None}}
     tmpl, grouped = cfg["entry_template"], cfg["grouped"]
     lines = [cfg["section_heading"], "", sources.intro]
     n = 0
     for group in sources.groups:
         if grouped:
-            lines += ["", cfg["group_heading"].format(name=group.name), ""]
+            lines += ["", cfg["group_heading"].format(name=group.name)]
+            lines += [""] * cfg["group_heading_blanks"]
         for src in group.sources:
             n += 1
             # {n} is the positional §14 list numeral; {sid} is the source's explicit
-            # citation id (decoupled from position; defaults to {n}). A role whose
-            # entry_template omits {sid} renders byte-identically to before.
+            # citation id (decoupled from position; defaults to {n}); {marker} is the
+            # source's per-entry label ([P]/[S] for cto). A role whose entry_template
+            # omits {sid}/{marker} renders byte-identically to before.
             entry = tmpl.format(
                 n=n, sid=src.sid if src.sid is not None else n,
                 title=src.title, publisher=src.publisher,
-                url=src.url, date=sources.access_date,
+                url=src.url, date=sources.access_date, marker=src.marker,
             )
             if src.ref_note:
                 entry += f" {src.ref_note}"
@@ -211,7 +220,12 @@ def render_role(role_yaml: Path) -> list[Path]:
                 except ValueError as e:
                     raise ValueError(f"{rc.prose_path(prose_id).name}: {e}") from e
             pieces.append(piece.rstrip() + "\n")  # body() semantics: uniform single trailing newline
-        doc = rc.banners[part.banner_id].rstrip("\n") + "\n\n" + "\n\n".join(pieces)
+        # Spacing is config-driven, defaulting to cio. Each piece already ends with one
+        # "\n", so N blank lines between pieces is a join separator of N "\n"s; N blank
+        # lines after the (rstripped) banner is "\n" * (N + 1).
+        sep = "\n" * part.piece_blanks
+        banner_sep = "\n" * (part.post_banner_blanks + 1)
+        doc = rc.banners[part.banner_id].rstrip("\n") + banner_sep + sep.join(pieces)
         out = rc.output_path(part.file)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(doc.rstrip() + "\n", encoding="utf-8")

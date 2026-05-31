@@ -12,6 +12,12 @@ class Part:
     banner_id: str
     prose: list[str]
     normalize: list[str]
+    # Section spacing, per part, defaulting to cio's convention so every existing role is
+    # byte-identical. piece_blanks: blank lines BETWEEN rendered pieces (cio 2; cto's
+    # "---"-ruled parts 1). post_banner_blanks: blank lines AFTER the part banner before
+    # the first piece (cio 1; coo 2). Migrated roles set these from their committed oracle.
+    piece_blanks: int = 2
+    post_banner_blanks: int = 1
 
 
 @dataclass
@@ -63,7 +69,12 @@ def load_role(role_yaml: Path) -> RoleConfig:
     raw = yaml.safe_load(role_yaml.read_text(encoding="utf-8"))
     kr, cr = raw["kpi_range"], raw["competency_range"]
     parts = [
-        Part(file=p["file"], banner_id=p["banner_id"], prose=p["prose"], normalize=p.get("normalize", []))
+        Part(
+            file=p["file"], banner_id=p["banner_id"], prose=p["prose"],
+            normalize=p.get("normalize", []),
+            piece_blanks=p.get("piece_blanks", 2),
+            post_banner_blanks=p.get("post_banner_blanks", 1),
+        )
         for p in raw["parts"]
     ]
     return RoleConfig(

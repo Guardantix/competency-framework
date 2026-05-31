@@ -128,6 +128,56 @@ def test_render_references_bulleted_ungrouped_template():
     assert "### Group One" not in out  # ungrouped: no group headings
 
 
+def test_render_references_marker_template():
+    # cto oracle shape: each source carries a per-entry marker ([P] primary / [S] secondary)
+    # threaded into the §14 entry. The marker is a per-source datum, not a fixed literal.
+    s = load_sources(FIX / "mini_sources_marker.yaml")
+    cfg = {
+        "grouped": True,
+        "section_heading": "# 14) References",
+        "group_heading": "**{name}**",
+        "entry_template": "{n}. (S-{sid}) {title}. {url} {marker} Accessed {date}.",
+    }
+    out = render_references(s, cfg)
+    assert "1. (S-1) Alpha. https://example.org/a [P] Accessed 2026-05-29." in out
+    assert "2. (S-7) Bravo. https://example.org/b [S] Accessed 2026-05-29." in out
+
+
+def test_render_references_marker_defaults_empty_for_cio():
+    # cio-safe: a source with no marker field + a template that omits {marker} renders
+    # byte-identically to before (default empty marker, never interpolated).
+    s = load_sources(FIX / "mini_sources.yaml")
+    out = render_references(s)
+    assert (
+        "1. ITIL 4, PeopleCert (Axelos). https://www.peoplecert.org/itil-4"
+        " (accessed 2026-05-29). Current generation."
+    ) in out
+    assert "[P]" not in out and "[S]" not in out
+
+
+def test_render_references_group_heading_blanks_default_one():
+    # cio default: one blank line after each §14 group heading before its entries.
+    s = load_sources(FIX / "mini_sources.yaml")
+    assert "### Group One\n\n1. ITIL 4" in render_references(s)
+
+
+def test_render_references_group_heading_blanks_zero():
+    # coo convention: §14 entries butt directly against the group heading (0 blanks).
+    out = render_references(load_sources(FIX / "mini_sources.yaml"), {"group_heading_blanks": 0})
+    assert "### Group One\n1. ITIL 4" in out
+
+
+def test_load_sources_blank_or_missing_ref_note():
+    # A migrating role may write `ref_note:` (explicit null) or omit it. load_sources' null
+    # filter drops the key; ref_note's "" default must absorb that without a TypeError, and
+    # the renderer must emit no trailing note (entry ends at the access-date parenthetical).
+    s = load_sources(FIX / "mini_sources_null_refnote.yaml")
+    assert all(src.ref_note == "" for src in s.iter_sources())
+    out = render_references(s)
+    assert "1. Alpha, Pub A. https://example.org/a (accessed 2026-05-29).\n" in out + "\n"
+    assert "(accessed 2026-05-29). " not in out  # no note appended
+
+
 def test_number_map_uses_explicit_sid_when_present():
     # Decoupled S-id (ciso oracle shape): key -> sid, not list position.
     s = load_sources(FIX / "mini_sources_sid.yaml")

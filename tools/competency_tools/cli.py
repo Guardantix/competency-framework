@@ -15,10 +15,28 @@ def _role_yaml(role: str) -> Path:
     return REPO / f"{role}-framework" / "role.yaml"
 
 
-def _cio_role_maps() -> dict[str, dict[str, list[str]]]:
+def _role_maps() -> dict[str, dict[str, list[str]]]:
+    """maps_to for every role whose spine exists AND has at least one authored maps_to
+    target (cio always; cto and the rest as they migrate). A5 reads cio's; Tier-B B1
+    (deferred in provisional) reads the rest.
+
+    The gate is "an authored target", not merely ``spine.exists()``: a role mid-migration
+    can commit its competency spine before authoring maps_to (all empty). Including it on
+    file-existence alone would drop it out of the ``args.role not in role_maps`` refusal
+    below, and — Tier B being deferred in provisional — it would then validate an all-empty
+    map and PASS instead of returning "no authored maps_to yet"."""
     from .models import load_competencies
-    comp = load_competencies(REPO / "cio-framework" / "spine" / "competencies.yaml")
-    return {"cio": {c.id: list(c.maps_to) for c in comp.competencies}}
+
+    out: dict[str, dict[str, list[str]]] = {}
+    for role in ("cio", "cto", "cpo", "ciso", "coo"):
+        spine = REPO / f"{role}-framework" / "spine" / "competencies.yaml"
+        if not spine.exists():
+            continue
+        comp = load_competencies(spine)
+        role_map = {c.id: list(c.maps_to) for c in comp.competencies}
+        if any(role_map.values()):
+            out[role] = role_map
+    return out
 
 
 def _validate_crosswalks(rc_dir: Path, comp_ids: list[str], source_keys: set[str]) -> list[str]:
@@ -170,9 +188,11 @@ def _capabilities(args) -> int:
             passthru += ["--verified-by", args.verified_by]
         return verify_main(passthru)
     if args.action == "validate":
-        if args.role != "cio":
-            print(f"capabilities validate: only 'cio' is supported in Phase 1 (got {args.role!r}); "
-                  "other roles author maps_to in Phase 2 (#9)", file=sys.stderr)
+        role_maps = _role_maps()
+        if args.role not in role_maps:
+            print(f"capabilities validate: role {args.role!r} has no authored maps_to yet "
+                  f"(have {sorted(role_maps)}); migrate its spine first (Phase 2, #9)",
+                  file=sys.stderr)
             return 2
         lib_path = CAPS / "capability-library.yaml"
         if not lib_path.exists():
@@ -186,7 +206,7 @@ def _capabilities(args) -> int:
         res = validate_capabilities(
             library, mode="promote" if args.promote else "provisional",
             sources=CompetencySources(REPO), attestation=attestation, onet=onet,
-            onet_provenance=onet_prov, role_maps=_cio_role_maps(),
+            onet_provenance=onet_prov, role_maps=role_maps,
         )
         return _print_capabilities_result(res, "promote" if args.promote else "provisional")
     return 2
