@@ -41,14 +41,21 @@ def _default_export(capabilities_dir: Path) -> Path | None:
     return ttls[0]
 
 
-def verify(capabilities_dir: Path, export_path: Path) -> tuple[list[str], set[str]]:
+def verify(
+    capabilities_dir: Path, export_path: Path, *, ignore_export_sha: bool = False
+) -> tuple[list[str], set[str]]:
     """Returns (failures, authoritative_codes). Checks attestation sha256 + that every
-    attestation skill_code and every library SFIA anchor code exists in the export."""
+    attestation skill_code and every library SFIA anchor code exists in the export.
+
+    ``ignore_export_sha`` suppresses ONLY the checksum-mismatch failure — used in --refresh
+    mode, where a changed export is the expected reason to rewrite the attestation. The
+    code-presence checks still run, so refresh can never bless anchors absent from the export.
+    """
     failures: list[str] = []
     codes = parse_sfia_skill_codes(Path(export_path).read_text(encoding="utf-8"))
     att = load_attestation(capabilities_dir / "anchors-attestation.yaml")
     actual_sha = sha256_file(export_path)
-    if att.export_sha256 and att.export_sha256 != actual_sha:
+    if not ignore_export_sha and att.export_sha256 and att.export_sha256 != actual_sha:
         failures.append(f"attestation export_sha256 != export ({att.export_sha256} != {actual_sha})")
     for code in sorted(att.skill_codes):
         if code not in codes:
@@ -95,7 +102,7 @@ def main(argv: list[str] | None = None) -> int:
         print("verify-anchors: no SFIA export found (set --sfia-export or $SFIA_EXPORT, "
               "or place the licensed TTL in capabilities/_sfia-licensed/)", file=sys.stderr)
         return 2
-    failures, codes = verify(caps, export)
+    failures, codes = verify(caps, export, ignore_export_sha=args.refresh)
     if args.refresh and not failures:
         refresh_attestation(caps, export, args.verified_by)
         print(f"verify-anchors: refreshed attestation from {export.name} ({len(codes)} SFIA skills)")

@@ -40,7 +40,7 @@ def test_parse_handles_multitype_and_excludes_decoys():
     assert parse_sfia_skill_codes(ttl) == {"ITSP", "ARCH"}
 
 
-def _caps(tmp_path, *, lib_codes, att_codes):
+def _caps(tmp_path, *, lib_codes, att_codes, att_sha=""):
     caps = tmp_path / "capabilities"
     caps.mkdir()
     shutil.copy(FIX / "mini_sfia.ttl", caps / "sfia.ttl")
@@ -51,7 +51,7 @@ def _caps(tmp_path, *, lib_codes, att_codes):
                       {"role": "cto", "competency": "C-01", "name": "B"}],
     }], "migrations": [], "coverage_exclusions": []}
     (caps / "capability-library.yaml").write_text(yaml.safe_dump(lib), encoding="utf-8")
-    att = {"sfia": {"version": "9", "export": "sfia.ttl", "export_sha256": "",
+    att = {"sfia": {"version": "9", "export": "sfia.ttl", "export_sha256": att_sha,
                     "verified_on": "2026-05-30", "skill_codes": att_codes}}
     (caps / "anchors-attestation.yaml").write_text(yaml.safe_dump(att), encoding="utf-8")
     return caps
@@ -73,3 +73,26 @@ def test_verify_flags_attestation_code_absent_from_export(tmp_path):
     caps = _caps(tmp_path, lib_codes=["ITSP"], att_codes=["ITSP", "ZZZZ"])
     failures, _ = verify(caps, caps / "sfia.ttl")
     assert any("ZZZZ" in f for f in failures)
+
+
+def test_verify_flags_stale_export_sha(tmp_path):
+    # A committed checksum that no longer matches the export bytes fails the strict (non-refresh) check.
+    caps = _caps(tmp_path, lib_codes=["ITSP"], att_codes=["ITSP"], att_sha="staleshanotmatching")
+    failures, _ = verify(caps, caps / "sfia.ttl")
+    assert any("export_sha256" in f for f in failures)
+
+
+def test_refresh_mode_ignores_only_the_checksum_mismatch(tmp_path):
+    # In --refresh mode the changed export is the *reason* to rewrite, so the checksum
+    # mismatch must not block; the code-presence gates must still apply.
+    caps = _caps(tmp_path, lib_codes=["ITSP"], att_codes=["ITSP"], att_sha="staleshanotmatching")
+    failures, _ = verify(caps, caps / "sfia.ttl", ignore_export_sha=True)
+    assert failures == []
+
+
+def test_refresh_mode_still_blocks_on_missing_anchor(tmp_path):
+    # Suppressing the checksum must not bless a library anchor absent from the new export.
+    caps = _caps(tmp_path, lib_codes=["NOPE"], att_codes=["ITSP"], att_sha="staleshanotmatching")
+    failures, _ = verify(caps, caps / "sfia.ttl", ignore_export_sha=True)
+    assert any("NOPE" in f for f in failures)
+    assert not any("export_sha256" in f for f in failures)
