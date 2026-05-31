@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -19,6 +20,53 @@ def _cio_role_maps() -> dict[str, dict[str, list[str]]]:
     from .models import load_competencies
     comp = load_competencies(REPO / "cio-framework" / "spine" / "competencies.yaml")
     return {"cio": {c.id: list(c.maps_to) for c in comp.competencies}}
+
+
+_CW_KEY = re.compile(r"\[([a-z][a-z0-9-]*)\]")
+
+
+def _validate_crosswalks(rc_dir: Path, comp_ids: list[str], source_keys: set[str]) -> list[str]:
+    """Schema-check spine/crosswalks.yaml: every cell resolves to a real competency,
+    every mapped cell carries confidence + a basis tag (issue #8 acceptance), every
+    source_key / inline citation resolves, and each table covers all competencies once.
+    A no-op for roles that have not structured their crosswalks yet."""
+    from .models import load_crosswalks
+
+    path = rc_dir / "spine" / "crosswalks.yaml"
+    if not path.exists():
+        return []
+    cw = load_crosswalks(path)
+    comp_set = set(comp_ids)
+    valid_conf = {"High", "Medium", "Low"}
+    problems: list[str] = []
+    for table in cw.tables:
+        seen: list[str] = []
+        for cell in table.cells:
+            loc = f"crosswalks {table.id}/{cell.competency}"
+            seen.append(cell.competency)
+            if cell.competency not in comp_set:
+                problems.append(f"{loc}: unknown competency id")
+            if cell.basis not in {"public-documented", "inferred", "none"}:
+                problems.append(f"{loc}: basis {cell.basis!r} not public-documented|inferred|none")
+            if cell.mapped:
+                if cell.confidence not in valid_conf:
+                    problems.append(f"{loc}: confidence must be High|Medium|Low, got {cell.confidence!r}")
+                if not cell.target:
+                    problems.append(f"{loc}: mapped cell needs a target")
+                if cell.source_key and cell.source_key not in source_keys:
+                    problems.append(f"{loc}: source_key {cell.source_key!r} not in sources.yaml")
+            elif cell.confidence or cell.source_key or cell.target:
+                problems.append(f"{loc}: no-public-basis cell must not carry target/confidence/source_key")
+            for key in _CW_KEY.findall(cell.target):
+                if key not in source_keys:
+                    problems.append(f"{loc}: target cites unknown source [{key}]")
+        missing = [c for c in comp_ids if c not in seen]
+        if missing:
+            problems.append(f"crosswalks {table.id}: missing competencies {missing}")
+        dupes = sorted({c for c in seen if seen.count(c) > 1})
+        if dupes:
+            problems.append(f"crosswalks {table.id}: duplicate competencies {dupes}")
+    return problems
 
 
 def _print_capabilities_result(res, mode: str) -> int:
@@ -125,14 +173,18 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.cmd == "validate":
         from .capabilities import load_library
-        from .models import load_competencies, load_kpis
+        from .models import load_competencies, load_kpis, load_sources
 
         rc_dir = role_yaml.parent
         kr = load_kpis(rc_dir / "spine" / "kpi-registry.yaml")
         comp = load_competencies(rc_dir / "spine" / "competencies.yaml")
+        sources_path = rc_dir / "spine" / "sources.yaml"
+        source_keys = set(load_sources(sources_path).by_key) if sources_path.exists() else set()
         # maps_to targets must resolve to an active capability; refuse "publishable" on a provisional lib
         lib_path = CAPS / "capability-library.yaml"
-        problems: list[str] = []
+        problems: list[str] = _validate_crosswalks(
+            rc_dir, [c.id for c in comp.competencies], source_keys
+        )
         if lib_path.exists():
             lib = load_library(lib_path)
             active = {c.id for c in lib.active}
@@ -146,7 +198,16 @@ def main(argv: list[str] | None = None) -> int:
         if problems:
             print("VALIDATE FAIL:\n  - " + "\n  - ".join(problems))
             return 1
-        print(f"validate {args.role}: {len(kr.metrics)} metrics, {len(comp.competencies)} competencies OK")
+        cw_path = rc_dir / "spine" / "crosswalks.yaml"
+        cw_note = ""
+        if cw_path.exists():
+            from .models import load_crosswalks
+
+            cw_note = f", {len(load_crosswalks(cw_path).tables)} crosswalk tables"
+        print(
+            f"validate {args.role}: {len(kr.metrics)} metrics, "
+            f"{len(comp.competencies)} competencies{cw_note} OK"
+        )
         return 0
     return 2
 

@@ -171,9 +171,11 @@ groups:
 
 §14 render template: `{n}. {title}, {publisher}. {url} (accessed {access_date}). {ref_note}`, grouped under `### {group.name}`.
 
-### 3.5 `spine/crosswalks.yaml` — schema defined, populated in Phase 2
+### 3.5 `spine/crosswalks.yaml` — schema defined; **populated in issue #8**
 
-Shape: per instrument (korn-ferry, spencer-stuart, gartner, open-standards) a list of cells `{competency: C-01, target: "...", note: "...", confidence: High|Medium|Low, basis: public-documented|inferred, source_key: ...}`. **Phase 1 keeps the crosswalk tables as prose** in `prose/section4-crosswalks.md` (the one-line alignment notes are author voice; structuring them is a Phase-2 enhancement and not needed for the oracle).
+> **Resolved by issue #8 (2026-05-30).** cio's crosswalks are now structured and Section 4 renders from them; `prose/section4-crosswalks.md` was deleted. The cells match the shape below; the author-voice surround (intro, integrity protocol, closing, per-table preamble + load-bearing) is held as chrome next to the rows in the same YAML — the same pattern `sources.yaml` uses for the §14 intro — and a `basis: none` cell is the honest "no public basis" gap. Render emits Section 4 via a `§4:crosswalks` part token (sibling to `§14:generated`) and looks competency names up from `competencies.yaml`. The empty `output/` diff still holds (Section 4 is byte-identical). Other roles structure their crosswalks in Phase 2.
+
+Shape: per instrument (korn-ferry, spencer-stuart, gartner, open-standards) a list of cells `{competency: C-01, target: "...", note: "...", confidence: High|Medium|Low, basis: public-documented|inferred, source_key: ...}`. (Originally Phase 1 kept the crosswalk tables as prose; issue #8 brought the structuring forward for cio.)
 
 ### 3.6 `capabilities/capability-library.yaml` (corpus-level, shared)
 
@@ -315,7 +317,7 @@ Build happens on a branch off the current `arch/data-model-and-prompt-engine-bri
 ## 9. Out of scope (Phase 2 — separate spec after the oracle passes)
 
 - Migrating cto / cpo / ciso / coo into the schema (subagent-per-role); native **caio** authoring (proves the generation path).
-- Authoring the five non-cio roles' `maps_to`, the **Tier-B** capability gate (per-role authored-count checks + promotion of the library from `provisional` to `stable`, §3.8), and populating `crosswalks.yaml`. (Tier-A existence checks are enforced in Phase 1, not deferred.)
+- Authoring the five non-cio roles' `maps_to`, the **Tier-B** capability gate (per-role authored-count checks + promotion of the library from `provisional` to `stable`, §3.8), and structuring the non-cio roles' crosswalks. (Tier-A existence checks are enforced in Phase 1, not deferred; cio's `crosswalks.yaml` was populated early in issue #8, §3.5.)
 - The role authoring/QA pipeline (config-driven audit + follow-up-research agent that re-verifies sources/regs/benchmarks live).
 - Any personal-layer files, the fit computation, or app views.
 

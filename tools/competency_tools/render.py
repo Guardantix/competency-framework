@@ -3,7 +3,11 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from .models import Sources
+from .models import CrosswalkCell, Crosswalks, Sources
+
+# The protocol abbreviates Medium to "Med" in the rendered Confidence column; the
+# spine stores the canonical enum value.
+_CONF_DISPLAY = {"High": "High", "Medium": "Med", "Low": "Low"}
 
 _MANIFEST = re.compile(r"^\s*===\s*MANIFEST\s*===\s*$", re.M)
 _SEC4_HDR = re.compile(r"^\s*#{2,4}\s*(Section\s+)?4[.:]?\s*Crosswalk Tables\s*$")
@@ -71,6 +75,56 @@ def normalize_section4(text: str) -> str:
     return "## Section 4. Crosswalk Tables\n\n" + "\n".join(lines)
 
 
+def _crosswalk_tag(cell: CrosswalkCell) -> str:
+    if not cell.mapped:
+        return "no public basis"
+    label = "Public-documented" if cell.basis == "public-documented" else "Inferred"
+    parts = [f"[{label}]"]
+    if cell.source_key:
+        parts.append(f"[{cell.source_key}]")  # -> [n] after apply_citations
+    if cell.basis_note:
+        parts.append(cell.basis_note)
+    return " ".join(parts)
+
+
+def _crosswalk_row(cell: CrosswalkCell, comp_name: str, note_column: bool) -> str:
+    competency = f"{cell.competency} {comp_name}"
+    target = cell.target if cell.mapped else "no public basis"
+    confidence = _CONF_DISPLAY.get(cell.confidence, cell.confidence) if cell.mapped else "n/a"
+    tag = _crosswalk_tag(cell)
+    cols = [competency, target, cell.note, confidence, tag] if note_column else [
+        competency, target, confidence, tag
+    ]
+    return "| " + " | ".join(cols) + " |"
+
+
+def render_crosswalks(cw: Crosswalks, comp_names: dict[str, str]) -> str:
+    """Render Section 4 from the structured crosswalk spine (keys, not numbers).
+
+    Competency labels are looked up from the competency spine so they cannot drift
+    from it. Citation keys are mapped to numbers by the caller (apply_citations),
+    exactly as for prose. The "## Section 4." heading is emitted normalized, so no
+    separate heading-normalization pass is needed.
+    """
+    blocks = [
+        "## Section 4. Crosswalk Tables",
+        cw.intro.strip(),
+        cw.integrity_protocol.strip(),
+    ]
+    for table in cw.tables:
+        if table.note_column:
+            header = f"| Competency | {table.target_header} | Note | Confidence | Tag |"
+            sep = "|---|---|---|---|---|"
+        else:
+            header = f"| Competency | {table.target_header} | Confidence | Tag |"
+            sep = "|---|---|---|---|"
+        rows = [_crosswalk_row(c, comp_names[c.competency], table.note_column) for c in table.cells]
+        table_md = "\n".join([header, sep, *rows])
+        blocks += [f"### {table.title}", table.preamble.strip(), table_md, table.load_bearing.strip()]
+    blocks.append(cw.closing.strip())
+    return "\n\n".join(blocks)
+
+
 def read_prose(path: Path) -> str:
     txt = Path(path).read_text(encoding="utf-8")
     m = _MANIFEST.search(txt)
@@ -81,18 +135,29 @@ def read_prose(path: Path) -> str:
 
 def render_role(role_yaml: Path) -> list[Path]:
     from .config import load_role
-    from .models import load_sources
+    from .models import load_competencies, load_crosswalks, load_sources
     from .shared_views import write_shared_views
 
     rc = load_role(role_yaml)
     sources = load_sources(rc.spine_path("sources.yaml"))
     number_map = sources.number_map()
+
+    def render_section4() -> str:
+        cw = load_crosswalks(rc.spine_path("crosswalks.yaml"))
+        names = {c.id: c.name for c in load_competencies(rc.spine_path("competencies.yaml")).competencies}
+        try:
+            return apply_citations(render_crosswalks(cw, names), number_map)
+        except ValueError as e:  # hardened apply_citations (issue #10); add source context
+            raise ValueError(f"crosswalks.yaml: {e}") from e
+
     written: list[Path] = []
     for part in rc.parts:
         pieces: list[str] = []
         for prose_id in part.prose:
             if prose_id == "§14:generated":
                 piece = render_references(sources)
+            elif prose_id == "§4:crosswalks":
+                piece = render_section4()
             else:
                 piece = read_prose(rc.prose_path(prose_id))
                 if prose_id in part.normalize:

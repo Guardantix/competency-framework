@@ -53,10 +53,10 @@ Or via the Makefile: `make render ROLE=cio`, `make audit ROLE=cio`, `make check 
 - **`_audit.py` CHECK-5** (legacy swap heuristic): 21 adjacency false positives. These are a ±22-char adjacency heuristic tripped by competency prose listing KPIs in sequence — inherent to the committed reference text, not a regression, and confirmed not-real by the tight binder. This heuristic was never the orchestrator's gate.
 
 ### What is deferred (not yet built)
-- **`crosswalks.yaml`** — Phase 2.
+- **`crosswalks.yaml`** — DONE (issue #8); see the crosswalk-spine section below.
 - **Other roles** (cto, cpo, ciso, coo) remain in the legacy `_shared/_scratch/output` shape — Phase 2.
 
-(Resolved in Plan 1c: the prompt engine and `_shared/*.md` regeneration — see the section below. Resolved in issue #7: the tight KPI-binding check is now consolidated into the config-driven `audit`, driven by the spine registry.)
+(Resolved in Plan 1c: the prompt engine and `_shared/*.md` regeneration — see the section below. Resolved in issue #7: the tight KPI-binding check is now consolidated into the config-driven `audit`, driven by the spine registry. Resolved in issue #8: `crosswalks.yaml` is populated and Section 4 renders from it — see the crosswalk-spine section below.)
 
 ### Legacy scripts (retained as migration oracle)
 `_assemble.py`, `_audit.py`, `_kpicheck.py`, `_finalcheck.py` are retained as read-only verifiers. Do **not** run `_assemble.py` or `_finalcheck.py` — they re-run the legacy assembler and would overwrite `output/` from the old `_scratch` drafts.
@@ -80,3 +80,12 @@ The role-agnostic capability layer was added at `capabilities/`. **The cio board
 - **Containment held:** the audit's CAP-* containment scan covers the regenerated `_shared/*.md`; no capability id leaks into the contract views.
 - **Spine fix:** quoted seven `provenance: "Absorbs candidate #N."` values in `spine/competencies.yaml` (a bare `#` was parsed as a YAML comment, silently dropping the candidate number); output parts are unaffected.
 - **Verification:** full pytest + ruff green; `render cio` then `git diff` on the three `output/` parts is empty.
+
+## Crosswalk spine + Section 4 render (2026-05-30, issue #8)
+
+**The cio board deliverables above are unchanged** — `render cio` output stays byte-identical, `audit cio` PASS. This finishes the Phase-1a `crosswalks.yaml` deferral: Section 4 is now a rendered view of structured data, not a prose file.
+
+- **`cio-framework/spine/crosswalks.yaml`** holds the four crosswalk tables (Korn Ferry, Spencer Stuart, Gartner, open standards) as structured cells `{competency, target, note, confidence, basis, source_key}` (spec §3.5) plus the author-voice chrome (intro, integrity protocol, closing, and per-table title/preamble/load-bearing). `basis: none` is the honest "no public basis" cell. This is the same "rows + chrome co-located in one YAML" shape `sources.yaml` uses for the §14 intro.
+- **Section 4 renders from the spine.** `role.yaml` part 1 now lists the generated token `§4:crosswalks` (sibling to `§14:generated`) in place of the `section4-crosswalks` prose slice; `prose/section4-crosswalks.md` was deleted. Competency labels are looked up from `spine/competencies.yaml`, so a crosswalk row cannot drift from the competency spine. Citation keys map to numbers through the existing render pass; `Medium` abbreviates to `Med` per the protocol.
+- **Crosswalk Integrity Protocol preserved verbatim:** the structuring relocates the committed prose into YAML, it does not re-author it. Gated families (A/B/C) still map to public structure only, tagged `[Public-documented]`/`[Inferred]`, with the 7 "no public basis" cells intact; no proprietary content was added.
+- **Oracle + checks:** `render cio` then `git diff` on the three `output/` parts is **empty** (Section 4 byte-identical). `audit cio` PASS. New `validate cio` crosswalk checks: every cell resolves to a competency, every mapped cell carries confidence + a basis tag, every `source_key`/inline citation resolves, each table covers all 14 competencies exactly once. Full pytest (85) + ruff green.

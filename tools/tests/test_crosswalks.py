@@ -1,0 +1,115 @@
+import textwrap
+from pathlib import Path
+
+from competency_tools.cli import _validate_crosswalks
+from competency_tools.models import (
+    CrosswalkCell,
+    Crosswalks,
+    CrosswalkTable,
+    load_competencies,
+    load_crosswalks,
+    load_sources,
+)
+from competency_tools.render import apply_citations, render_crosswalks
+
+CIO = Path(__file__).resolve().parents[2] / "cio-framework"
+PART1 = CIO / "output" / "cio-framework-part1-framework-and-crosswalks.md"
+
+
+def test_rendered_crosswalks_match_committed_section4():
+    """The structured spine must reproduce the committed Section 4 byte-for-byte
+    (after key->number citation transform) — the issue-#8 oracle in miniature."""
+    cw = load_crosswalks(CIO / "spine" / "crosswalks.yaml")
+    names = {c.id: c.name for c in load_competencies(CIO / "spine" / "competencies.yaml").competencies}
+    number_map = load_sources(CIO / "spine" / "sources.yaml").number_map()
+
+    rendered = apply_citations(render_crosswalks(cw, names), number_map)
+    committed = PART1.read_text(encoding="utf-8")
+    section4 = committed[committed.index("## Section 4. Crosswalk Tables"):].rstrip()
+    assert rendered == section4
+
+
+def test_render_crosswalks_tag_and_no_public_basis():
+    cw = Crosswalks(
+        intro="I", integrity_protocol="P", closing="C",
+        tables=[CrosswalkTable(
+            id="t", title="Table X: themes", target_header="Theme", note_column=True,
+            preamble="pre", load_bearing="lb",
+            cells=[
+                CrosswalkCell(competency="C-01", target="Foo", note="n1",
+                              confidence="Medium", basis="public-documented", source_key="src"),
+                CrosswalkCell(competency="C-02", target="Bar", note="n2",
+                              confidence="High", basis="inferred", basis_note="reasoned"),
+                CrosswalkCell(competency="C-03", note="honest gap", basis="none"),
+            ],
+        )],
+    )
+    out = render_crosswalks(cw, {"C-01": "Alpha", "C-02": "Beta", "C-03": "Gamma"})
+    assert out.startswith("## Section 4. Crosswalk Tables\n\nI\n\nP\n\n### Table X: themes\n\npre\n\n")
+    assert "| Competency | Theme | Note | Confidence | Tag |" in out
+    # Medium abbreviates to Med; public-documented carries the source key inside the tag
+    assert "| C-01 Alpha | Foo | n1 | Med | [Public-documented] [src] |" in out
+    assert "| C-02 Beta | Bar | n2 | High | [Inferred] reasoned |" in out
+    # no-public-basis renders the n/a / "no public basis" trio
+    assert "| C-03 Gamma | no public basis | honest gap | n/a | no public basis |" in out
+    assert out.rstrip().endswith("\n\nC")
+
+
+def test_render_crosswalks_note_less_table_keeps_inline_citations():
+    cw = Crosswalks(
+        intro="I", integrity_protocol="P", closing="C",
+        tables=[CrosswalkTable(
+            id="d", title="Table D: open", target_header="Anchor", note_column=False,
+            preamble="pre", load_bearing="lb",
+            cells=[CrosswalkCell(competency="C-01", target="X [src]",
+                                 confidence="High", basis="public-documented")],
+        )],
+    )
+    out = render_crosswalks(cw, {"C-01": "Alpha"})
+    assert "| Competency | Anchor | Confidence | Tag |" in out
+    assert "| C-01 Alpha | X [src] | High | [Public-documented] |" in out
+    # inline keys survive render and are mapped by the caller's citation pass
+    assert apply_citations(out, {"src": 7}).count("[7]") == 1
+
+
+def test_validate_crosswalks_real_cio_is_clean():
+    comp_ids = [c.id for c in load_competencies(CIO / "spine" / "competencies.yaml").competencies]
+    keys = set(load_sources(CIO / "spine" / "sources.yaml").by_key)
+    assert _validate_crosswalks(CIO, comp_ids, keys) == []
+
+
+def test_validate_crosswalks_flags_schema_violations(tmp_path):
+    spine = tmp_path / "spine"
+    spine.mkdir()
+    (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
+        intro: "i"
+        integrity_protocol: "p"
+        closing: "c"
+        tables:
+          - id: t
+            title: "T"
+            target_header: "Theme"
+            note_column: true
+            preamble: "pre"
+            load_bearing: "lb"
+            cells:
+              - competency: C-01      # mapped with an out-of-enum confidence
+                target: Foo
+                confidence: Bogus
+                basis: inferred
+                basis_note: r
+              - competency: C-99      # competency id not in the spine
+                note: x
+                basis: none
+              - competency: C-02      # unresolved inline citation + bad source_key
+                target: Bar [nope]
+                confidence: High
+                basis: public-documented
+                source_key: ghost
+    """), encoding="utf-8")
+    problems = _validate_crosswalks(tmp_path, ["C-01", "C-02"], {"real"})
+    joined = "\n".join(problems)
+    assert "confidence must be" in joined          # Bogus confidence
+    assert "unknown competency id" in joined        # C-99
+    assert "unknown source [nope]" in joined        # inline citation in target
+    assert "source_key 'ghost'" in joined           # unresolved source_key
