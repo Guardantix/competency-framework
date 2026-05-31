@@ -8,7 +8,7 @@ kpi_range: { prefix: M, first: 1, last: 2 }
 competency_range: { prefix: C, first: 1, last: 2 }
 source_count: 2
 forbidden_dashes: ["—", "–"]
-dora_rule: true
+term_rules: []
 parts:
   - file: mini-part1.md
     banner_id: part1

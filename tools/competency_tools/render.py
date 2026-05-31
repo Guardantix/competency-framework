@@ -19,18 +19,50 @@ _CITE_KEY = re.compile(r"\[([a-z][a-z0-9-]*)\]")
 # other unresolved slug — including a truncated single-char key — must fail
 # fast. audit's _UNRESOLVED_CITE applies the same exemption as a backstop.
 _CITE_PLACEHOLDERS = frozenset({"n"})
+# A rendered positional citation (numeric [7], or [S-07]/[S7]) — the forms _CITE_KEY
+# does NOT match. In canonical prose these are un-migrated citations (spec §3.4).
+_POSITIONAL_CITE = re.compile(r"\[(?:S-?)?\d+\]")
 
 
-def render_references(sources: Sources) -> str:
-    lines = ["## Section 14. References", "", sources.intro]
+def format_citation(style: str, n: int) -> str:
+    """Render a 1-based source position as the role's inline citation token.
+    numeric -> [7]; s-id-padded -> [S-07] (cto/cpo); s-id-bare -> [S7] (ciso)."""
+    if style == "s-id-padded":
+        return f"[S-{n:02d}]"
+    if style == "s-id-bare":
+        return f"[S{n}]"
+    return f"[{n}]"  # numeric (default)
+
+
+_DEFAULT_REF = {
+    "grouped": True,
+    "entry_template": "{n}. {title}, {publisher}. {url} (accessed {date}).",
+    # §14 chrome (byte-exact per role): the section heading and the per-group label
+    # both vary across the committed oracles — cto "# 14) References" + bold group
+    # labels, cpo/ciso "## 14) References", cio/coo "## Section 14. References" +
+    # "### {name}". Defaults reproduce cio; a role overrides via its references block.
+    "section_heading": "## Section 14. References",
+    "group_heading": "### {name}",
+}
+
+
+def render_references(sources: Sources, ref_cfg: dict | None = None) -> str:
+    cfg = {**_DEFAULT_REF, **(ref_cfg or {})}
+    tmpl, grouped = cfg["entry_template"], cfg["grouped"]
+    lines = [cfg["section_heading"], "", sources.intro]
     n = 0
     for group in sources.groups:
-        lines += ["", f"### {group.name}", ""]
+        if grouped:
+            lines += ["", cfg["group_heading"].format(name=group.name), ""]
         for src in group.sources:
             n += 1
-            entry = (
-                f"{n}. {src.title}, {src.publisher}. {src.url} "
-                f"(accessed {sources.access_date})."
+            # {n} is the positional §14 list numeral; {sid} is the source's explicit
+            # citation id (decoupled from position; defaults to {n}). A role whose
+            # entry_template omits {sid} renders byte-identically to before.
+            entry = tmpl.format(
+                n=n, sid=src.sid if src.sid is not None else n,
+                title=src.title, publisher=src.publisher,
+                url=src.url, date=sources.access_date,
             )
             if src.ref_note:
                 entry += f" {src.ref_note}"
@@ -38,7 +70,7 @@ def render_references(sources: Sources) -> str:
     return "\n".join(lines)
 
 
-def apply_citations(text: str, number_map: dict[str, int]) -> str:
+def apply_citations(text: str, number_map: dict[str, int], style: str = "numeric") -> str:
     """Rewrite ``[source-key]`` tokens to their numeric ``[n]`` citations.
 
     A lowercase-slug bracket token (see ``_CITE_KEY``) that is neither a known
@@ -48,12 +80,17 @@ def apply_citations(text: str, number_map: dict[str, int]) -> str:
     no-silent-failure posture). ``apply_citations`` is therefore the primary
     guard; ``audit``'s unresolved-key check remains a backstop.
     """
+    positional = sorted(set(_POSITIONAL_CITE.findall(text)))
+    if positional:
+        raise ValueError(
+            f"positional citation token(s) must be source keys, not numbers: {positional}"
+        )
     unknown: set[str] = set()
 
     def repl(m: re.Match) -> str:
         key = m.group(1)
         if key in number_map:
-            return f"[{number_map[key]}]"
+            return format_citation(style, number_map[key])
         if key not in _CITE_PLACEHOLDERS:
             unknown.add(key)
         return m.group(0)
@@ -153,7 +190,7 @@ def render_role(role_yaml: Path) -> list[Path]:
         cw = load_crosswalks(rc.spine_path("crosswalks.yaml"))
         names = {c.id: c.name for c in load_competencies(rc.spine_path("competencies.yaml")).competencies}
         try:
-            return apply_citations(render_crosswalks(cw, names), number_map)
+            return apply_citations(render_crosswalks(cw, names), number_map, rc.citation_style)
         except ValueError as e:  # hardened apply_citations (issue #10); add source context
             raise ValueError(f"crosswalks.yaml: {e}") from e
 
@@ -162,7 +199,7 @@ def render_role(role_yaml: Path) -> list[Path]:
         pieces: list[str] = []
         for prose_id in part.prose:
             if prose_id == "§14:generated":
-                piece = render_references(sources)
+                piece = render_references(sources, rc.references)
             elif prose_id == "§4:crosswalks":
                 piece = render_section4()
             else:
@@ -170,7 +207,7 @@ def render_role(role_yaml: Path) -> list[Path]:
                 if prose_id in part.normalize:
                     piece = normalize_section4(piece)
                 try:
-                    piece = apply_citations(piece, number_map)
+                    piece = apply_citations(piece, number_map, rc.citation_style)
                 except ValueError as e:
                     raise ValueError(f"{rc.prose_path(prose_id).name}: {e}") from e
             pieces.append(piece.rstrip() + "\n")  # body() semantics: uniform single trailing newline

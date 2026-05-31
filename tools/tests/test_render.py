@@ -53,3 +53,114 @@ def test_apply_citations_raises_on_single_char_typo():
 def test_normalize_section4_collapses_header():
     raw = "#### Section 4: Crosswalk Tables\n\nbody line\n"
     assert normalize_section4(raw) == "## Section 4. Crosswalk Tables\n\nbody line"
+
+
+def test_format_citation_styles():
+    from competency_tools.render import format_citation
+
+    assert format_citation("numeric", 7) == "[7]"
+    assert format_citation("numeric", 109) == "[109]"
+    assert format_citation("s-id-padded", 7) == "[S-07]"
+    assert format_citation("s-id-padded", 109) == "[S-109]"
+    assert format_citation("s-id-bare", 7) == "[S7]"
+
+
+def test_apply_citations_styles():
+    nm = {"itil-4": 7, "togaf-10th": 12}
+    text = "A [itil-4] B [togaf-10th]."
+    assert apply_citations(text, nm) == "A [7] B [12]."  # numeric default unchanged
+    assert apply_citations(text, nm, "s-id-padded") == "A [S-07] B [S-12]."
+    assert apply_citations(text, nm, "s-id-bare") == "A [S7] B [S12]."
+
+
+def test_render_references_default_matches_cio_shape():
+    s = load_sources(FIX / "mini_sources.yaml")
+    out = render_references(s)  # no ref_cfg -> default numbered grouped
+    assert (
+        "### Group One\n\n1. ITIL 4, PeopleCert (Axelos). https://www.peoplecert.org/itil-4"
+        " (accessed 2026-05-29). Current generation."
+    ) in out
+
+
+def test_render_references_s_id_template():
+    s = load_sources(FIX / "mini_sources.yaml")
+    cfg = {"grouped": True, "entry_template": "{n}. (S-{n}) {title}. {url} [S] Accessed {date}."}
+    out = render_references(s, cfg)
+    expected = (
+        "1. (S-1) ITIL 4. https://www.peoplecert.org/itil-4"
+        " [S] Accessed 2026-05-29. Current generation."
+    )
+    assert expected in out
+
+
+def test_render_references_configurable_section_and_group_chrome():
+    # cto/cpo shape: "# 14) References" (or "## 14) References") + bold group labels,
+    # not cio's "## Section 14. References" + "### {name}". Both are config now.
+    s = load_sources(FIX / "mini_sources.yaml")
+    cfg = {
+        "section_heading": "# 14) References",
+        "group_heading": "**{name}**",
+        "entry_template": "{n}. {title}",
+    }
+    out = render_references(s, cfg)
+    assert out.startswith("# 14) References\n")
+    assert "**Group One**" in out and "### Group One" not in out
+    assert "## Section 14. References" not in out
+
+
+def test_render_references_chrome_defaults_reproduce_cio():
+    # No references block -> the cio section heading and ### group label, unchanged.
+    s = load_sources(FIX / "mini_sources.yaml")
+    out = render_references(s)
+    assert out.startswith("## Section 14. References\n")
+    assert "### Group One" in out
+
+
+def test_render_references_bulleted_ungrouped_template():
+    s = load_sources(FIX / "mini_sources.yaml")
+    cfg = {"grouped": False, "entry_template": "- **[S{n}]** {title}, {publisher}. {url}"}
+    out = render_references(s, cfg)
+    expected = (
+        "- **[S1]** ITIL 4, PeopleCert (Axelos)."
+        " https://www.peoplecert.org/itil-4 Current generation."
+    )
+    assert expected in out
+    assert "### Group One" not in out  # ungrouped: no group headings
+
+
+def test_number_map_uses_explicit_sid_when_present():
+    # Decoupled S-id (ciso oracle shape): key -> sid, not list position.
+    s = load_sources(FIX / "mini_sources_sid.yaml")
+    assert s.number_map() == {"alpha": 3, "bravo": 1, "charlie": 2}
+    # No sid anywhere -> unchanged key -> position.
+    plain = load_sources(FIX / "mini_sources.yaml")
+    assert plain.number_map() == {"itil-4": 1, "togaf-10th": 2}
+
+
+def test_decoupled_sid_renders_and_cites_consistently():
+    # The whole ciso path: list numeral stays positional, the citation token and
+    # the §14 entry both carry the permuted sid, and the two agree end-to-end.
+    s = load_sources(FIX / "mini_sources_sid.yaml")
+    cfg = {"grouped": False, "entry_template": "{n}. [S{sid}] {title}, {publisher}. {url}"}
+    refs = render_references(s, cfg)
+    assert "1. [S3] Alpha, Pub A. https://example.org/a" in refs  # pos 1, sid 3
+    assert "3. [S2] Charlie, Pub C. https://example.org/c" in refs  # pos 3, sid 2
+
+    inline = apply_citations("see [alpha] and [charlie]", s.number_map(), "s-id-bare")
+    assert inline == "see [S3] and [S2]"
+
+    # the §3.3 citation audit resolves the permuted sids when entry_id_regex reads
+    # the S-id (not the list numeral) out of §14.
+    from competency_tools.audit import citation_failures
+
+    assert citation_failures(
+        "s-id-bare", r"^\d+\.\s*\[S(\d+)\]", 3, inline, refs
+    ) == []
+
+
+def test_apply_citations_raises_on_positional_token():
+    with pytest.raises(ValueError) as exc:
+        apply_citations("stale [7] ref", {"itil-4": 1})
+    assert "positional" in str(exc.value)
+    with pytest.raises(ValueError):
+        apply_citations("stale [S-07] ref", {})

@@ -19,6 +19,13 @@ class Source:
     ref_note: str
     confidence: str = ""
     verification_note: str = ""
+    # Optional explicit citation id, decoupled from list position. Some committed
+    # oracles (e.g. ciso) carry an S-id that is a fixed permutation of list order:
+    # "32. [S35] ... 34. [S32]". When present, ``sid`` is the number emitted in the
+    # inline citation token AND exposed to the §14 entry template; the §14 list
+    # numeral stays positional. Absent (cio and any position-keyed role) -> the
+    # citation number is the 1-based position, exactly as before.
+    sid: int | None = None
 
 
 @dataclass
@@ -38,7 +45,17 @@ class Sources:
             yield from g.sources
 
     def number_map(self) -> dict[str, int]:
-        return {src.key: i for i, src in enumerate(self.iter_sources(), start=1)}
+        """Map each source key to the number used in its inline citation token.
+
+        That number is the source's explicit ``sid`` when set (the citation id is
+        decoupled from list order — see ``Source.sid``), otherwise its 1-based
+        position. Roles with no ``sid`` (cio and every position-keyed role) are
+        unchanged: key -> position.
+        """
+        return {
+            src.key: (src.sid if src.sid is not None else i)
+            for i, src in enumerate(self.iter_sources(), start=1)
+        }
 
     @property
     def by_key(self) -> dict[str, Source]:
@@ -179,4 +196,28 @@ def load_crosswalks(path: Path) -> Crosswalks:
         integrity_protocol=raw["integrity_protocol"],
         closing=raw["closing"],
         tables=tables,
+    )
+
+
+@dataclass
+class Archetype:
+    id: str
+    name: str
+    definition: str = ""
+    source_key: str = ""
+
+
+@dataclass
+class Archetypes:
+    model_name: str
+    intro: str
+    archetypes: list[Archetype]
+
+
+def load_archetypes(path: Path) -> Archetypes:
+    raw = _load(path)
+    return Archetypes(
+        model_name=raw.get("model_name", ""),
+        intro=raw.get("intro", ""),
+        archetypes=[Archetype(**a) for a in raw["archetypes"]],
     )

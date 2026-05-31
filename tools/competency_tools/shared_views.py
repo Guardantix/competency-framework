@@ -93,10 +93,22 @@ def render_sources_view(sources: Sources, chrome: dict[str, str]) -> str:
     )
 
 
+def render_archetypes_view(arch, chrome: dict[str, str]) -> str:
+    rows = [f"### {a.id} {a.name}\n{a.definition}".rstrip() for a in arch.archetypes]
+    return _doc(
+        "# _shared/archetypes.md — Locked Archetype Model",
+        chrome.get("preamble", "").strip(),
+        f"Model: {arch.model_name}." if arch.model_name else "",
+        arch.intro.strip(),
+        "---",
+        "\n\n".join(rows),
+    )
+
+
 def write_shared_views(rc) -> list[Path]:
     """Regenerate _shared/*.md from an already-loaded RoleConfig. Returns the
     written paths, or [] for a role that carries no contract_views chrome."""
-    from .models import load_competencies, load_kpis, load_sources
+    from .models import load_archetypes, load_competencies, load_kpis, load_sources
 
     cv = rc.contract_views
     if not cv:
@@ -114,6 +126,17 @@ def write_shared_views(rc) -> list[Path]:
             load_sources(rc.spine_path("sources.yaml")), cv["sources"]
         ),
     }
+    # Render whenever the role declares an archetypes spine — NOT gated on the
+    # optional contract_views.archetypes chrome. A role with archetypes: but a
+    # missing/misspelled chrome block would otherwise silently drop the roster
+    # (and its locked A-ids) from _shared with no error or audit coverage.
+    if rc.archetypes:
+        arch = load_archetypes(rc.spine_path("archetypes.yaml"))
+        rendered = render_archetypes_view(arch, cv.get("archetypes", {}))
+        if rc.archetypes.get("view") == "embedded":
+            views["competencies.md"] = views["competencies.md"].rstrip() + "\n\n" + rendered
+        else:
+            views["archetypes.md"] = rendered
     written: list[Path] = []
     for name, text in views.items():
         out = shared / name

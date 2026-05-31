@@ -6,16 +6,6 @@ from pathlib import Path
 from .config import load_role
 from .render import _CITE_PLACEHOLDERS
 
-# Section 14 (References) is sliced out of the last part before its numbered
-# entries are counted, so numbered lists elsewhere in the part (the §8 action
-# plan, the §11 deck outline, ...) are not miscounted as reference entries. The
-# anchor is line-start ^## ; ### subsections *inside* §14 are not matched, and
-# the slice ends at the next top-level heading or end-of-text.
-_SEC14 = re.compile(r"(?ms)^#{2}\s*Section\s+14\b.*?(?=^#{2}\s|\Z)")
-# Section 7 is the single source of truth for metric definitions (CLAUDE.md):
-# a metric counts as "defined" only when bolded here, not wherever **M-NN** may
-# also appear (a toolkit reference must not mask a deleted §7 definition).
-_SEC7 = re.compile(r"(?ms)^#{2,4}\s*Section\s+7\b.*?(?=^#{2}\s|\Z)")
 # A citation key that survived rendering (any lowercase slug). Any match did not
 # resolve to a source in sources.yaml and would leak into the board document.
 # The single documented exception is the "[n]" citation-convention placeholder
@@ -24,12 +14,93 @@ _SEC7 = re.compile(r"(?ms)^#{2,4}\s*Section\s+7\b.*?(?=^#{2}\s|\Z)")
 _UNRESOLVED_CITE = re.compile(r"\[([a-z][a-z0-9-]*)\]")
 
 
-def _section(pattern: re.Pattern, texts: list[str]) -> str:
+def slice_section(num: int, texts: list[str]) -> str:
+    """Return the text of section ``num`` (e.g. 7 or 14), tolerant of role heading
+    conventions: ``## Section 7.``, ``# 7)`` (H1), ``## 7)`` (H2), ``### Section 14``.
+    The slice ends at the next heading of the SAME-OR-SHALLOWER level, so ``### 7.1``
+    subsections stay inside §7 while the next sibling (``# 8)`` / ``## 8)`` /
+    ``## Section 8.``) ends it. §14, being the last section, runs to end-of-text.
+
+    Section 14 is sliced before counting reference entries so numbered lists elsewhere
+    (the §8 action plan, the §11 deck outline, ...) are not miscounted; Section 7 is
+    sliced so a metric counts as 'defined' only when bolded in §7 itself.
+    """
+    head = re.compile(rf"(?m)^(#{{1,4}})[ \t]*(?:Section[ \t]+)?0*{num}\b[.):]?")
     for txt in texts:
-        m = pattern.search(txt)
-        if m:
-            return m.group(0)
+        m = head.search(txt)
+        if not m:
+            continue
+        level = len(m.group(1))
+        rest = txt[m.end():]
+        nxt = re.compile(rf"(?m)^#{{1,{level}}}[ \t]").search(rest)
+        return txt[m.start():] if nxt is None else txt[m.start():m.end() + nxt.start()]
     return ""
+
+
+def term_rule_failures(rules: list[dict], parts: list[tuple[str, str]]) -> list[str]:
+    """A banned bare term is a failure unless that occurrence is *contained within*
+    an allowed disambiguated form. Generalizes the cio-only DORA check (spec §3.3).
+
+    Containment (the match's span lies inside an actual occurrence span of an
+    ``allow_when`` form) replaces a fixed proximity window, which was exact only
+    for the cio DORA forms: too small a window false-FAILS a long prefixed form
+    (``Operational Excellence (OpEx)``, the bare term at the end), while widening
+    it false-PASSES a genuinely bare term that merely sits near a disambiguated
+    one. Containment is correct for any prefix length and never excuses a separate
+    bare occurrence. ``allow_when`` forms are matched literally (they contain regex
+    metacharacters like ``(``); ``banned`` stays a raw regex.
+    """
+    fails: list[str] = []
+    for rule in rules:
+        pattern, allow = rule["banned"], rule.get("allow_when", [])
+        label = rule.get("label", pattern)
+        for fn, txt in parts:
+            allowed_spans = [
+                (am.start(), am.end())
+                for a in allow
+                for am in re.finditer(re.escape(a), txt)
+            ]
+            for m in re.finditer(pattern, txt):
+                if any(s <= m.start() and m.end() <= e for s, e in allowed_spans):
+                    continue
+                snippet = txt[max(0, m.start() - 15):m.end() + 10].strip()
+                fails.append(f"{fn}: banned term {label!r} near '...{snippet}...'")
+    return fails
+
+
+_INLINE_CITE = {
+    "numeric": r"\[(\d+)\]",
+    "s-id-padded": r"\[S-(\d+)\]",
+    "s-id-bare": r"\[S(\d+)\]",
+}
+
+
+def citation_failures(style: str, entry_id_regex: str, source_count: int,
+                      whole: str, sec14_text: str) -> list[str]:
+    """Style-aware, width-safe citation resolution (spec §3.3). Replaces the
+    numeric-only \\d{1,2}-capped checks so the [S-NN]/[S#] styles (cto/ciso)
+    resolve, and ids that are wide or sparse (cto's labels run to S-54 over 52
+    §14 entries) are handled. cpo/cio/coo are dense numeric and unchanged."""
+    fails: list[str] = []
+    inline_re = _INLINE_CITE.get(style, _INLINE_CITE["numeric"])
+    cites = {int(x) for x in re.findall(inline_re, whole)}
+    refs14 = {int(x) for x in re.findall(entry_id_regex, sec14_text, re.M)}
+    dangling = sorted(cites - refs14)
+    if dangling:
+        fails.append(f"citations not in Section 14: {dangling}")
+    if len(refs14) != source_count:
+        fails.append(f"Section 14 has {len(refs14)} entries, expected {source_count}")
+    # The valid id range is the set actually DEFINED in §14 (refs14), not 1..count:
+    # S-id labels can be SPARSE — cto's §14 has 52 entries but labels run to S-54
+    # (gaps at 40/42), so an upper bound of source_count would false-fail [S-54].
+    # `dangling` already catches any unresolved id; the range arm keeps a distinct
+    # message for an id below 1 or above the highest §14 label. For a dense numeric
+    # role max(refs14) == source_count, so cio is unchanged.
+    max_id = max(refs14) if refs14 else source_count
+    oor = sorted(n for n in cites if n < 1 or n > max_id)
+    if oor:
+        fails.append(f"citations out of range: {oor}")
+    return fails
 
 
 def kpi_binding_failures(phrases: dict[int, str], whole: str) -> tuple[int, list[str]]:
@@ -73,20 +144,12 @@ def audit_role(role_yaml: Path) -> list[str]:
             if ch in txt:
                 fail.append(f"{fn}: contains forbidden dash {ch!r} ({txt.count(ch)}x)")
 
-    # 2. bare DORA
-    if rc.dora_rule:
-        for fn, txt in parts:
-            for m in re.finditer(r"DORA", txt):
-                pre = txt[max(0, m.start() - 3):m.start()]
-                post = txt[m.end():m.end() + 8]
-                if pre.endswith("EU ") or post.startswith(" (DevOps"):
-                    continue
-                ctx = txt[max(0, m.start() - 15):m.end() + 10].strip()
-                fail.append(f"{fn}: bare DORA near '...{ctx}...'")
+    # 2. role-configured term rules (banned bare terms; e.g. DORA, "PM", OpEx)
+    fail += term_rule_failures(rc.term_rules, parts)
 
     # 3. every metric defined as bold in Section 7; 4. refs in range
     last = rc.kpi_last
-    sec7 = _section(_SEC7, [t for _, t in parts])
+    sec7 = slice_section(7, [t for _, t in parts])
     defined = {int(x) for x in re.findall(r"\*\*M-0*(\d+)", sec7)}
     for i in range(rc.kpi_first, last + 1):
         if i not in defined:
@@ -105,18 +168,16 @@ def audit_role(role_yaml: Path) -> list[str]:
     if miss:
         fail.append(f"missing competency headings: {miss}")
 
-    # 6. citation resolution. Unresolved keys must not leak, and every numeric
-    #    [n] must resolve to a Section 14 entry (out-of-range [n] included).
+    # 6. citation resolution. Unresolved lowercase keys must not leak (style-independent),
+    #    then style/width-safe numeric resolution of the role's inline tokens to §14.
     unresolved = sorted(set(_UNRESOLVED_CITE.findall(whole)) - _CITE_PLACEHOLDERS)
     if unresolved:
         fail.append(f"unresolved citation keys in output: {unresolved}")
-    cites = {int(x) for x in re.findall(r"\[(\d{1,2})\]", whole)}
-    refs14 = {int(x) for x in re.findall(r"(?m)^(\d{1,2})\.\s", _section(_SEC14, [parts[-1][1]]))}
-    dangling = sorted(cites - refs14)
-    if dangling:
-        fail.append(f"citations not in Section 14: {dangling}")
-    if len(refs14) != rc.source_count:
-        fail.append(f"Section 14 has {len(refs14)} entries, expected {rc.source_count}")
+    entry_id_regex = rc.references.get("entry_id_regex", r"^(\d+)\.\s")
+    fail += citation_failures(
+        rc.citation_style, entry_id_regex, rc.source_count,
+        whole, slice_section(14, [parts[-1][1]]),
+    )
 
     # 7. CAP-* containment (spec §3.8 guard 1): capability IDs must not leak into board docs
     #    OR into the _shared contract views.

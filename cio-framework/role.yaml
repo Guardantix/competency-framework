@@ -8,7 +8,8 @@ kpi_range: { prefix: M, first: 1, last: 31 }
 competency_range: { prefix: C, first: 1, last: 14 }
 source_count: 49
 forbidden_dashes: ["—", "–", "―", "‒", "−"]
-dora_rule: true
+term_rules:
+  - { label: DORA, banned: "DORA", allow_when: ["EU DORA", "DORA (DevOps"] }
 parts:
   - file: cio-framework-part1-framework-and-crosswalks.md
     banner_id: part1

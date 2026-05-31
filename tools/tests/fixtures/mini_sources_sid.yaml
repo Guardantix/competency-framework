@@ -1,0 +1,25 @@
+# Mirrors the ciso oracle shape: explicit S-ids are a fixed permutation of list
+# order (cf. "32. [S35] ... 34. [S32]"). List position 1/2/3 carry sid 3/1/2.
+access_date: 2026-05-29
+intro: Numbered endnotes, grouped by type.
+groups:
+  - name: Group One
+    sources:
+      - key: alpha
+        title: Alpha
+        publisher: Pub A
+        url: https://example.org/a
+        ref_note: ""
+        sid: 3
+      - key: bravo
+        title: Bravo
+        publisher: Pub B
+        url: https://example.org/b
+        ref_note: ""
+        sid: 1
+      - key: charlie
+        title: Charlie
+        publisher: Pub C
+        url: https://example.org/c
+        ref_note: ""
+        sid: 2

@@ -31,12 +31,22 @@ class RoleConfig:
     comp_last: int
     source_count: int
     forbidden_dashes: list[str]
-    dora_rule: bool
     parts: list[Part]
     banners: dict[str, str]
+    # Banned-bare-term rules enforced by the audit (spec §3.3). Each: {label, banned,
+    # allow_when:[...]}. Replaces the cio-only dora_rule bool.
+    term_rules: list[dict] = field(default_factory=list)
     # Per-role, non-spine chrome for the _shared/*.md contract views (preambles,
     # orchestration metadata). Spine rows are generated; this is the surrounding text.
     contract_views: dict[str, dict[str, str]] = field(default_factory=dict)
+    # Per-role §14 reference rendering (spec §3.2). Empty -> the default numbered,
+    # grouped format (cio/coo); migrated roles override entry_template/grouped to
+    # reproduce [S-NN]/[S#] reference shapes byte-exact.
+    references: dict = field(default_factory=dict)
+    # Optional archetype block (spec §3.1). None for roles without archetypes (cio/cpo/ciso).
+    # {view: separate} -> standalone _shared/archetypes.md (cto); {view: embedded} ->
+    # the roster folds into the competencies view (coo).
+    archetypes: dict | None = None
 
     def spine_path(self, name: str) -> Path:
         return self.role_dir / "spine" / name
@@ -72,8 +82,10 @@ def load_role(role_yaml: Path) -> RoleConfig:
         comp_last=cr["last"],
         source_count=raw["source_count"],
         forbidden_dashes=raw["forbidden_dashes"],
-        dora_rule=raw["dora_rule"],
         parts=parts,
         banners=raw["banners"],
+        term_rules=raw.get("term_rules", []),
         contract_views=raw.get("contract_views", {}),
+        references=raw.get("references", {}),
+        archetypes=raw.get("archetypes"),
     )

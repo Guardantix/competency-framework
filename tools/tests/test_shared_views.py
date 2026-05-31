@@ -1,8 +1,11 @@
 from pathlib import Path
 
+import pytest
+
 from competency_tools.shared_views import render_shared_views
 
 CIO = Path(__file__).resolve().parents[2] / "cio-framework"
+FIX = Path(__file__).parent / "fixtures"
 
 
 def test_render_shared_views_writes_three_contract_files():
@@ -66,3 +69,77 @@ def test_shared_views_are_idempotent():
     render_shared_views(CIO / "role.yaml")
     b = first.read_text(encoding="utf-8")
     assert a == b
+
+
+def test_render_archetypes_view_lists_every_id_and_model():
+    from competency_tools.models import load_archetypes
+    from competency_tools.shared_views import render_archetypes_view
+
+    fix = Path(__file__).parent / "fixtures"
+    arch = load_archetypes(fix / "mini_archetypes.yaml")
+    out = render_archetypes_view(arch, {"preamble": "Two archetypes."})
+    assert "Two archetypes." in out
+    assert "Mini Archetypes" in out
+    assert "### A-01 The Builder" in out and "### A-02 The Scaler" in out
+    assert "CAP-" not in out
+    assert "A small archetype set for tests." in out  # intro now rendered
+
+
+def _write_archetype_role(root: Path, view: str) -> Path:
+    """Build a minimal role tree that declares an archetypes spine but OMITS the
+    optional contract_views.archetypes chrome — the gating case the fix guards."""
+    spine = root / "spine"
+    spine.mkdir()
+    (spine / "competencies.yaml").write_text(
+        "domains:\n  - {id: A, name: First, blurb: first domain}\n"
+        "competencies:\n  - {id: C-01, name: Alpha, domain: A, definition: does alpha,"
+        " primary_kpi_refs: [M-01]}\n",
+        encoding="utf-8",
+    )
+    (spine / "kpi-registry.yaml").write_text(
+        "metrics:\n  - {id: M-01, name: One, definition: counts, unit: count,"
+        " lead_lag: Lag, primary_competency: C-01}\n",
+        encoding="utf-8",
+    )
+    (spine / "sources.yaml").write_text(
+        "access_date: 2026-05-31\nintro: test sources\n"
+        "groups:\n  - name: Group One\n    sources:\n"
+        "      - {key: src-1, title: One, publisher: Pub, url: https://example.com, ref_note: note}\n",
+        encoding="utf-8",
+    )
+    (spine / "archetypes.yaml").write_text(
+        (FIX / "mini_archetypes.yaml").read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    (root / "role.yaml").write_text(
+        f"id: minit\ntitle: Mini Tmp\nversion: v1.0\ndate: 2026-05-31\n"
+        f"citation_style: numeric\nanchor: sfia-9\n"
+        f"kpi_range: {{prefix: M, first: 1, last: 1}}\n"
+        f"competency_range: {{prefix: C, first: 1, last: 1}}\n"
+        f"source_count: 1\nforbidden_dashes: ['—']\n"
+        f"parts:\n  - {{file: part1.md, banner_id: part1, prose: [a]}}\n"
+        f"banners: {{part1: 'X'}}\n"
+        f"archetypes: {{view: {view}}}\n"
+        f"contract_views:\n"
+        f"  competencies: {{preamble: comp-pre, orchestration: comp-orch}}\n"
+        f"  kpi_registry: {{preamble: kpi-pre, notes: kpi-notes}}\n"
+        f"  sources: {{preamble: src-pre, notes: src-notes}}\n",
+        encoding="utf-8",
+    )
+    return root / "role.yaml"
+
+
+@pytest.mark.parametrize("view", ["separate", "embedded"])
+def test_archetypes_render_even_without_contract_views_chrome(tmp_path, view):
+    # Regression: a role declaring `archetypes:` but missing the optional
+    # contract_views.archetypes chrome must still emit the roster (and its locked
+    # A-ids) — previously this silently dropped it from _shared with no error.
+    role_yaml = _write_archetype_role(tmp_path, view)
+    render_shared_views(role_yaml)
+    shared = tmp_path / "_shared"
+    target = "competencies.md" if view == "embedded" else "archetypes.md"
+    txt = (shared / target).read_text(encoding="utf-8")
+    assert "### A-01 The Builder" in txt and "### A-02 The Scaler" in txt
+    if view == "separate":
+        assert (shared / "archetypes.md").exists()
+    else:
+        assert not (shared / "archetypes.md").exists()

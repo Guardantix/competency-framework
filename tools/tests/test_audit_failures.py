@@ -23,7 +23,7 @@ _BASE_ROLE = {
     "competency_range": {"prefix": "C", "first": 1, "last": 2},
     "source_count": 2,
     "forbidden_dashes": ["—", "–"],
-    "dora_rule": True,
+    "term_rules": [{"label": "DORA", "banned": "DORA", "allow_when": ["EU DORA", "DORA (DevOps"]}],
     "parts": [{"file": "part1.md", "banner_id": "part1", "prose": [], "normalize": []}],
     "banners": {"part1": "# T\n"},
 }
@@ -148,5 +148,114 @@ DORA without disambiguation here.
 2. Source two, Pub. https://b (accessed 2026-05-29).
 """
     fails = audit_role(_role(tmp_path, body))
-    dora = [f for f in fails if "bare DORA" in f]
+    dora = [f for f in fails if "banned term 'DORA'" in f]
     assert dora and "DORA without" in dora[0], fails
+
+
+def test_term_rule_flags_bare_but_allows_disambiguated_forms():
+    from competency_tools.audit import term_rule_failures
+
+    rules = [{"label": "DORA", "banned": "DORA", "allow_when": ["EU DORA", "DORA (DevOps"]}]
+    clean = [("f.md", "We use DORA (DevOps, Four Keys) and EU DORA today.")]
+    assert term_rule_failures(rules, clean) == []
+    bad = [("f.md", "We track DORA metrics weekly.")]
+    fails = term_rule_failures(rules, bad)
+    assert len(fails) == 1 and "DORA" in fails[0]
+
+
+def test_term_rule_allows_long_prefix_disambiguator():
+    # Containment, not a fixed window: a disambiguator whose bare term sits at the
+    # END (long prefix) must still be excused. A small proximity window false-failed
+    # this; e.g. coo's planned "Operational Excellence (OpEx)" (23-char prefix).
+    from competency_tools.audit import term_rule_failures
+
+    rules = [{"label": "OpEx", "banned": "OpEx", "allow_when": ["Operational Excellence (OpEx)"]}]
+    clean = [("f.md", "We drive Operational Excellence (OpEx) across the org.")]
+    assert term_rule_failures(rules, clean) == []
+    bad = [("f.md", "We drive OpEx across the org.")]
+    assert len(term_rule_failures(rules, bad)) == 1
+
+
+def test_term_rule_flags_bare_near_a_disambiguated_form():
+    # Containment must NOT excuse a genuinely bare term that merely sits near a
+    # disambiguated one — the false negative a wide proximity window introduces.
+    from competency_tools.audit import term_rule_failures
+
+    rules = [{"label": "DORA", "banned": "DORA", "allow_when": ["EU DORA", "DORA (DevOps"]}]
+    txt = [("f.md", "DORA (DevOps, Four Keys) and also bare DORA here.")]
+    fails = term_rule_failures(rules, txt)
+    assert len(fails) == 1 and "bare DORA" in fails[0]
+
+
+def test_citation_failures_numeric_and_s_id_and_width():
+    from competency_tools.audit import citation_failures
+
+    sec14 = "1. A\n2. B\n3. C\n"
+    assert citation_failures("numeric", r"^(\d+)\.\s", 3, "see [2] and [3]", sec14) == []
+    # S-ID style resolves against an (S-N)-labelled numbered list
+    sec14b = "1. (S-1) A\n2. (S-2) B\n"
+    assert citation_failures("s-id-padded", r"^(\d+)\.\s", 2, "see [S-01] and [S-02]", sec14b) == []
+    # 3-digit citation must not be silently dropped (the old \d{1,2} cap)
+    big = "".join(f"{i}. e\n" for i in range(1, 110))
+    assert citation_failures("numeric", r"^(\d+)\.\s", 109, "ref [109]", big) == []
+    # dangling citation is reported
+    assert any("not in Section 14" in f for f in
+               citation_failures("numeric", r"^(\d+)\.\s", 3, "ref [9]", sec14))
+
+
+def test_citation_failures_allows_sparse_s_ids():
+    from competency_tools.audit import citation_failures
+
+    # cto shape: 3 §14 entries but S-id labels are SPARSE (1, 2, 54 — gap, and the id
+    # is decoupled from list position). entry_id_regex reads the S-id, not the numeral.
+    sec14 = "1. (S-01) A\n2. (S-02) B\n3. (S-54) C\n"
+    eid = r"^\d+\.\s*\(S-(\d+)\)"
+    # source_count is the entry COUNT (3), not the max id; a cite to the high sparse id passes
+    assert citation_failures("s-id-padded", eid, 3, "see [S-02] and [S-54]", sec14) == []
+    # an id above the highest defined §14 label is still caught (dangling + out-of-range)
+    fails = citation_failures("s-id-padded", eid, 3, "see [S-99]", sec14)
+    assert any("not in Section 14" in f for f in fails)
+
+
+def test_slice_section_heading_formats():
+    from competency_tools.audit import slice_section
+
+    # cio/coo: "## Section 7." (H2), ### subsections inside, ends at "## Section 8."
+    cio = "## Section 7. KPIs\n**M-01** x.\n### M-01 detail\nbody\n## Section 8. Plans\nz\n"
+    s = slice_section(7, [cio])
+    assert "**M-01**" in s and "### M-01 detail" in s and "Section 8" not in s
+
+    # cto: "# 7)" (H1), ## subsections inside, ends at next H1 "# 8)"
+    cto = "# 7) KPIs\n**M-01** x.\n## 7.1 table\n**M-02** y.\n# 8) Plans\nz\n"
+    s = slice_section(7, [cto])
+    assert "**M-01**" in s and "## 7.1 table" in s and "**M-02**" in s and "8) Plans" not in s
+
+    # cpo/ciso: "## 7)" (H2), ### subsections inside, ends at "## 8)"
+    cpo = "## 7) KPIs\n**M-01** x.\n### 7.1 table\n**M-02** y.\n## 8) Plans\nz\n"
+    s = slice_section(7, [cpo])
+    assert "**M-01**" in s and "### 7.1 table" in s and "**M-02**" in s and "8) Plans" not in s
+
+    # §14 is the last section -> runs to EOF
+    doc = "## 1) Intro\nx\n## 14) References\n1. A\n2. B\n"
+    s = slice_section(14, [doc])
+    assert "1. A" in s and "2. B" in s
+
+    # number boundary: section 7 must not match "17)" or "7.1)" subsection-as-start when a
+    # real "## 7)" precedes; and "## 17)" alone is not section 7
+    assert slice_section(7, ["## 17) Seventeen\nbody\n"]) == ""
+
+
+def test_slice_section_matches_committed_role_outputs():
+    from pathlib import Path
+
+    from competency_tools.audit import slice_section
+
+    root = Path(__file__).resolve().parents[2]
+    for role in ("cto", "cpo", "ciso", "cio"):
+        parts = sorted((root / f"{role}-framework" / "output").glob(f"{role}-framework-part*.md"))
+        assert parts, f"{role}: no output parts found"
+        texts = [p.read_text(encoding="utf-8") for p in parts]
+        s7 = slice_section(7, texts)
+        assert "M-0" in s7, f"{role}: §7 slice missing metrics (heading not matched?)"
+        s14 = slice_section(14, [texts[-1]])
+        assert s14.strip(), f"{role}: §14 slice empty (heading not matched?)"
