@@ -103,3 +103,11 @@ def test_render_references_bulleted_ungrouped_template():
     )
     assert expected in out
     assert "### Group One" not in out  # ungrouped: no group headings
+
+
+def test_apply_citations_raises_on_positional_token():
+    with pytest.raises(ValueError) as exc:
+        apply_citations("stale [7] ref", {"itil-4": 1})
+    assert "positional" in str(exc.value)
+    with pytest.raises(ValueError):
+        apply_citations("stale [S-07] ref", {})

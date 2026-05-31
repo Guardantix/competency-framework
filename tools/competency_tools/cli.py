@@ -87,6 +87,37 @@ def _validate_crosswalks(rc_dir: Path, comp_ids: list[str], source_keys: set[str
     return problems
 
 
+def _validate_prose_citations(rc, source_keys: set[str]) -> list[str]:
+    """Canonical-input gate (spec §3.4): board-doc prose must cite only by sources.yaml
+    key. The key arm mirrors render's _CITE_KEY/_CITE_PLACEHOLDERS (exactly as strict as
+    apply_citations); the positional arm catches [S-NN]/[S#]/[n] tokens apply_citations
+    silently passes through — the empty-diff oracle's blind spot."""
+    from .render import _CITE_KEY, _CITE_PLACEHOLDERS, _POSITIONAL_CITE
+
+    problems: list[str] = []
+    seen: set[str] = set()
+    for part in rc.parts:
+        for prose_id in part.prose:
+            if prose_id.startswith("§") or prose_id in seen:
+                continue
+            seen.add(prose_id)
+            path = rc.prose_path(prose_id)
+            if not path.exists():
+                continue
+            txt = path.read_text(encoding="utf-8")
+            positional = sorted(set(_POSITIONAL_CITE.findall(txt)))
+            if positional:
+                problems.append(
+                    f"prose/{prose_id}.md: positional citation token(s) {positional} — must be source keys"
+                )
+            for key in _CITE_KEY.findall(txt):
+                if key in _CITE_PLACEHOLDERS:
+                    continue
+                if key not in source_keys:
+                    problems.append(f"prose/{prose_id}.md: cites unknown source [{key}]")
+    return problems
+
+
 def _print_capabilities_result(res, mode: str) -> int:
     extra_lines = []
     if res.unverified:
@@ -200,9 +231,13 @@ def main(argv: list[str] | None = None) -> int:
         source_keys = set(load_sources(sources_path).by_key) if sources_path.exists() else set()
         # maps_to targets must resolve to an active capability; refuse "publishable" on a provisional lib
         lib_path = CAPS / "capability-library.yaml"
+        from .config import load_role
+
+        rc = load_role(role_yaml)
         problems: list[str] = _validate_crosswalks(
             rc_dir, [c.id for c in comp.competencies], source_keys
         )
+        problems += _validate_prose_citations(rc, source_keys)
         if lib_path.exists():
             lib = load_library(lib_path)
             active = {c.id for c in lib.active}

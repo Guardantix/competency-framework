@@ -19,6 +19,9 @@ _CITE_KEY = re.compile(r"\[([a-z][a-z0-9-]*)\]")
 # other unresolved slug — including a truncated single-char key — must fail
 # fast. audit's _UNRESOLVED_CITE applies the same exemption as a backstop.
 _CITE_PLACEHOLDERS = frozenset({"n"})
+# A rendered positional citation (numeric [7], or [S-07]/[S7]) — the forms _CITE_KEY
+# does NOT match. In canonical prose these are un-migrated citations (spec §3.4).
+_POSITIONAL_CITE = re.compile(r"\[(?:S-?)?\d+\]")
 
 
 def format_citation(style: str, n: int) -> str:
@@ -67,6 +70,11 @@ def apply_citations(text: str, number_map: dict[str, int], style: str = "numeric
     no-silent-failure posture). ``apply_citations`` is therefore the primary
     guard; ``audit``'s unresolved-key check remains a backstop.
     """
+    positional = sorted(set(_POSITIONAL_CITE.findall(text)))
+    if positional:
+        raise ValueError(
+            f"positional citation token(s) must be source keys, not numbers: {positional}"
+        )
     unknown: set[str] = set()
 
     def repl(m: re.Match) -> str:
