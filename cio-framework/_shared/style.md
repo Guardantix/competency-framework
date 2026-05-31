@@ -6,7 +6,7 @@ Every sub-agent inherits these rules verbatim. They are not suggestions. The orc
 
 ## 1. Hard formatting rules
 
-- **NO EM-DASHES ANYWHERE.** Do not use the "—" character. Use commas, colons, parentheses, or restructure the sentence. This is checked mechanically; a single em-dash fails reconciliation. (En-dashes in numeric ranges like "2022-2026" are fine; write ranges with a hyphen.)
+- **STANDARD DASHES ONLY.** The plain hyphen, em-dash ("—"), and en-dash ("–") are all allowed. Only three exotic dash codepoints are banned: horizontal bar (U+2015), figure dash (U+2012), and minus sign (U+2212). This is checked mechanically; a single banned codepoint fails reconciliation.
 - Markdown tables must render cleanly: header row, separator row, aligned pipes, no stray pipes inside cells (escape or rephrase).
 - Use footnote-style numeric citations in square brackets: `[1]`, `[2]`. Every number must resolve to an entry in `_shared/sources.md`.
 - After each crosswalk table and each metric block, list the 3 to 5 most load-bearing citations with publisher, year, and access date.

@@ -20,7 +20,7 @@ Word counts are raw token counts; markdown tables inflate them, so readable pros
 - 14 competencies (C-01 to C-14) in 4 domains, each fully developed (levels, behaviors, evidence, referenced KPIs, anti-patterns, drills, "Try this next week").
 - 31 KPIs (M-01 to M-31): all referenced by ID in Section 3 and all defined once in Section 7; 10 worked examples (target was 5).
 - Citations: 53 sources; every inline `[n]` resolves to a Section 14 entry and every entry is cited at least once (no orphans); no leftover `[NEW-]` tokens.
-- Forbidden dashes (em, en, horizontal bar, figure dash, minus sign): 0 across all three files (pure ASCII).
+- Forbidden dash codepoints (horizontal bar, figure dash, minus sign): 0 across all three files (pure ASCII; em-dash and en-dash are now permitted but unused).
 - OpEx disambiguation, "operational resilience" as the regime, and "BPM" spelled out: applied throughout. Locked IDs (C, M, A) consistent across all parts.
 - At least half of the 53 sources are primary or official (standards bodies, regulators, official journals, peer-recognized research).
 

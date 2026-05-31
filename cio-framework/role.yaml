@@ -7,7 +7,8 @@ anchor: sfia-9
 kpi_range: { prefix: M, first: 1, last: 31 }
 competency_range: { prefix: C, first: 1, last: 14 }
 source_count: 49
-forbidden_dashes: ["—", "–", "―", "‒", "−"]
+# Exotic dash codepoints only; the em-dash and en-dash are allowed (see style.md).
+forbidden_dashes: ["―", "‒", "−"]
 term_rules:
   - { label: DORA, banned: "DORA", allow_when: ["EU DORA", "DORA (DevOps"] }
 parts:

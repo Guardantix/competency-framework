@@ -51,7 +51,7 @@ These were verified directly by the orchestrator and override any conflicting su
 ## Reconciliation checklist (Step 4)
 - Strip each draft's trailing `=== MANIFEST ===` block during assembly.
 - Renumber any `[NEW-n]` sources: verify each live, assign the next permanent number after [52], add to Section 14, rewrite the inline citations.
-- Grep for all five forbidden dash codepoints (U+2012, U+2013, U+2014, U+2015, U+2212). Zero allowed.
+- Grep for the three forbidden dash codepoints (U+2012, U+2015, U+2212); the em-dash (U+2014) and en-dash (U+2013) are allowed. Zero of the forbidden three allowed.
 - Every `M-id` reference resolves to its Section 7 definition; KPI IDs only in [M-01..M-31].
 - Every `[n]` resolves to a Section 14 entry; no orphan/fabricated entries.
 - OpEx (operating expense) vs Operational Excellence disambiguation applied everywhere; no bare "OpEx", "DORA", or ambiguous "BPM".

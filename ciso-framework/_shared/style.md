@@ -4,9 +4,9 @@ This file governs every word written to `_scratch/`. The orchestrator enforces i
 reconciliation pass. Violations will be corrected, so comply at source.
 
 ## Hard rules (non-negotiable)
-1. **No em-dashes anywhere.** Do not use the "—" character. Use commas, colons, parentheses,
-   or restructure the sentence. (Hyphens in compound words like "third-party" are fine.)
-   The reconciliation pass runs `grep -rn '—'` and fixes every hit; do not create work.
+1. **Standard dashes only.** The plain hyphen, em-dash ("—"), and en-dash ("–") are all
+   allowed. Only three exotic dash codepoints are banned: horizontal bar (U+2015), figure
+   dash (U+2012), and minus sign (U+2212). The reconciliation pass greps for those and fixes every hit.
 2. **Public information only.** Do not reproduce proprietary, gated, or paywalled content
    (Korn Ferry / Spencer Stuart / Gartner full models, scoring rubrics, verbatim competency
    lists). Paraphrase public summaries within fair use. Any quotation must be short (under ~25
