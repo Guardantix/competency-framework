@@ -1,0 +1,256 @@
+dora_note: "M-01..M-06 are DORA (DevOps, Four Keys) delivery metrics and DX Core 4 throughput proxies; read as a counterbalanced set (Goodhart caution). M-29 tracks EU DORA (Digital Operational Resilience Act) regulatory readiness."
+metrics:
+  - id: M-01
+    name: Deployment Frequency
+    definition: How often the org successfully releases to production.
+    unit: deploys / time
+    lead_lag: L
+    primary_competency: C-06
+    binding_phrase: 'deployment frequency'
+
+  - id: M-02
+    name: Lead Time for Changes
+    definition: Time from code committed to running in production.
+    unit: hours/days
+    lead_lag: L
+    primary_competency: C-06
+    binding_phrase: 'lead time for changes'
+
+  - id: M-03
+    name: Change Failure Rate
+    definition: Share of deployments causing a production failure requiring remediation.
+    unit: "%"
+    lead_lag: Lag
+    primary_competency: C-06
+    binding_phrase: 'change failure rate'
+
+  - id: M-04
+    name: Failed-Deployment Recovery Time
+    definition: Time to restore service after a failed deployment (formerly MTTR).
+    unit: hours
+    lead_lag: Lag
+    primary_competency: C-09
+    binding_phrase: 'failed.deployment recovery time'
+
+  - id: M-05
+    name: Reliability / Operational Performance
+    definition: Degree to which the service meets reliability targets (DORA fifth metric).
+    unit: "% / composite"
+    lead_lag: Lag
+    primary_competency: C-06
+
+  - id: M-06
+    name: Diffs (PRs) per Engineer
+    definition: "Throughput proxy: merged changes per engineer per period (DX Core 4 speed)."
+    unit: diffs / eng / wk
+    lead_lag: L
+    primary_competency: C-06
+    binding_phrase: 'diffs \(PRs\) per engineer|diffs per engineer'
+
+  - id: M-07
+    name: Developer Experience Index (DXI)
+    definition: 14-item survey score of friction/experience (DX Core 4 effectiveness; SPACE satisfaction; DevEx).
+    unit: index 0-100
+    lead_lag: L
+    primary_competency: C-05
+    binding_phrase: 'developer experience index'
+
+  - id: M-08
+    name: Percent Time on New Capabilities
+    definition: Share of engineering time on new value vs maintenance (DX Core 4 impact).
+    unit: "%"
+    lead_lag: Lag
+    primary_competency: C-05
+    binding_phrase: 'percent time on new capabilities'
+
+  - id: M-09
+    name: SLO Attainment / Error-Budget Burn
+    definition: Attainment of service-level objectives and rate of error-budget consumption.
+    unit: "% / burn rate"
+    lead_lag: L & Lag
+    primary_competency: C-09
+    binding_phrase: 'slo attainment'
+
+  - id: M-10
+    name: Escaped Defect and Rework Rate
+    definition: Defects found post-release; share of work that is rework.
+    unit: defects / KLOC; %
+    lead_lag: Lag
+    primary_competency: C-09
+    binding_phrase: 'escaped defect'
+
+  - id: M-11
+    name: Incident Frequency / MTBF
+    definition: Rate of production incidents; mean time between failures.
+    unit: count / period; hrs
+    lead_lag: Lag
+    primary_competency: C-09
+    binding_phrase: 'incident frequency'
+
+  - id: M-12
+    name: Critical Vulnerability Remediation Time
+    definition: Time to remediate critical/high vulnerabilities in product/SDLC.
+    unit: hours/days
+    lead_lag: L
+    primary_competency: C-09
+    binding_phrase: 'critical vulnerability remediation time'
+
+  - id: M-13
+    name: Software Supply-Chain Integrity
+    definition: "Composite: SBOM coverage, SLSA build level, OpenSSF Scorecard."
+    unit: "% / level / 0-10"
+    lead_lag: L
+    primary_competency: C-09
+    binding_phrase: 'software supply.chain integrity'
+
+  - id: M-14
+    name: Cloud Unit Cost / Cost-per-Transaction
+    definition: Cloud cost normalized to a business unit (per transaction/customer/request).
+    unit: "$ / unit"
+    lead_lag: Lag
+    primary_competency: C-03
+    binding_phrase: 'cloud unit cost'
+
+  - id: M-15
+    name: R&D Spend as % of Revenue
+    definition: Engineering/R&D spend over revenue.
+    unit: "%"
+    lead_lag: Lag
+    primary_competency: C-03
+    binding_phrase: 'r&d spend as % of revenue|r&d intensity'
+
+  - id: M-16
+    name: Software Capitalization Ratio
+    definition: Share of engineering cost capitalized vs expensed (capex/opex split).
+    unit: "%"
+    lead_lag: Lag
+    primary_competency: C-03
+    binding_phrase: 'software capitalization ratio'
+
+  - id: M-17
+    name: Technical-Debt Ratio
+    definition: Remediation cost over development cost (or debt as % of estate).
+    unit: "% / ratio"
+    lead_lag: Lag
+    primary_competency: C-03
+    binding_phrase: 'technical.debt ratio'
+
+  - id: M-18
+    name: Technology-Bet ROI / Engineering Cost-to-Value
+    definition: Value delivered per unit of engineering investment; bet payoff.
+    unit: ratio / $
+    lead_lag: Lag
+    primary_competency: C-03
+    binding_phrase: 'technology.bet roi'
+
+  - id: M-19
+    name: Architecture Fitness-Function Pass Rate
+    definition: Share of automated architecture fitness functions passing.
+    unit: "%"
+    lead_lag: L
+    primary_competency: C-04
+    binding_phrase: 'architecture fitness.function pass rate|fitness.function pass rate'
+
+  - id: M-20
+    name: Platform Adoption Rate
+    definition: Share of eligible teams/services using the internal developer platform.
+    unit: "%"
+    lead_lag: L
+    primary_competency: C-08
+    binding_phrase: 'platform adoption rate'
+
+  - id: M-21
+    name: Developer Onboarding Time-to-First-Commit
+    definition: Time for a new engineer to ship first production change.
+    unit: days
+    lead_lag: L
+    primary_competency: C-12
+    binding_phrase: 'developer onboarding time.to.first.commit|onboarding time.to.first.commit'
+
+  - id: M-22
+    name: Regretted Engineering Attrition
+    definition: Annualized voluntary loss of engineers the org wanted to keep.
+    unit: "% / yr"
+    lead_lag: Lag
+    primary_competency: C-12
+    binding_phrase: 'regretted engineering attrition|regretted .{0,6}attrition'
+
+  - id: M-23
+    name: Talent Density and Critical-Skills Coverage
+    definition: Coverage of critical skills vs demand (SFIA-informed).
+    unit: "% / index"
+    lead_lag: Lag
+    primary_competency: C-12
+    binding_phrase: 'talent density'
+
+  - id: M-24
+    name: Succession / Bench Coverage
+    definition: Share of critical roles with a ready successor.
+    unit: "%"
+    lead_lag: L
+    primary_competency: C-12
+    binding_phrase: 'succession . bench coverage|bench coverage'
+
+  - id: M-25
+    name: Time-to-Market
+    definition: Idea-to-production cycle time for a meaningful capability.
+    unit: days/weeks
+    lead_lag: Lag
+    primary_competency: C-05
+    binding_phrase: 'time.to.market'
+
+  - id: M-26
+    name: Innovation Portfolio Yield
+    definition: "% revenue from new bets; horizon mix; TRL progression for deep tech."
+    unit: "% / mix"
+    lead_lag: Lag & L
+    primary_competency: C-01
+    binding_phrase: 'innovation portfolio yield'
+
+  - id: M-27
+    name: AI/ML Model Lifecycle Velocity
+    definition: Model eval pass rate; deploy-to-production rate for ML/AI.
+    unit: "% / rate"
+    lead_lag: L
+    primary_competency: C-07
+    binding_phrase: 'model lifecycle velocity|ai.ml model lifecycle velocity'
+
+  - id: M-28
+    name: AI Governance Coverage
+    definition: "% of AI systems with documented risk assessment, model cards, evals."
+    unit: "%"
+    lead_lag: L
+    primary_competency: C-13
+    binding_phrase: 'ai governance coverage'
+
+  - id: M-29
+    name: Regulatory and Compliance Readiness
+    definition: Control coverage against applicable regimes (EU AI Act, EU DORA, CRA, sector).
+    unit: "%"
+    lead_lag: L
+    primary_competency: C-13
+    binding_phrase: 'regulatory and compliance readiness|regulatory .{0,4}compliance readiness'
+
+  - id: M-30
+    name: Executive Technology Confidence Index
+    definition: Structured board/CEO/CPO/CFO pulse on technology trust and delivery confidence.
+    unit: index 0-100
+    lead_lag: L
+    primary_competency: C-14
+    binding_phrase: 'executive technology confidence'
+
+  - id: M-31
+    name: Roadmap Commitment Reliability
+    definition: "Say-do ratio: committed roadmap outcomes delivered on time."
+    unit: "%"
+    lead_lag: L
+    primary_competency: C-14
+    binding_phrase: 'roadmap commitment reliability'
+
+  - id: M-32
+    name: External Technology Influence / DevRel Reach
+    definition: "Technical brand reach: community/contribution, standards participation, field/customer engagement."
+    unit: composite
+    lead_lag: Lag
+    primary_competency: C-14
+    binding_phrase: 'external technology influence'
