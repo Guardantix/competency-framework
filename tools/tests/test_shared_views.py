@@ -62,6 +62,25 @@ def test_sources_view_numbers_every_source_and_keeps_orchestrator_notes():
     assert "CAP-" not in txt
 
 
+def test_sources_view_renders_sid_and_marker_and_keeps_publisher_branch():
+    # Pin both entry branches independently of the cto/cio byte-oracles:
+    #  - cto-shaped: explicit sid (decoupled from list position) + a [P]/[S] marker
+    #    and no publisher -> "{sid}. **{title}** {url} {marker}" (no "— publisher." segment).
+    #  - cio/coo-shaped: a publisher and no marker -> "{n}. **{title}** — {publisher}. {url}"
+    #    numbered by position (sid absent), with nothing appended.
+    from competency_tools.models import Source, SourceGroup, Sources
+    from competency_tools.shared_views import render_sources_view
+
+    cto_src = Source(key="dx", title="DX Bench", publisher="", url="https://ex.com/dx", sid=54, marker="[P]")
+    cio_src = Source(key="itil", title="ITIL 4", publisher="PeopleCert", url="https://ex.com/itil")
+    out = render_sources_view(
+        Sources("2026-05-29", "intro", [SourceGroup("G", [cto_src, cio_src])]),
+        {"preamble": "p", "notes": "n"},
+    )
+    assert "54. **DX Bench** https://ex.com/dx [P]" in out
+    assert "2. **ITIL 4** — PeopleCert. https://ex.com/itil" in out
+
+
 def test_shared_views_are_idempotent():
     first = (CIO / "_shared" / "sources.md")
     render_shared_views(CIO / "role.yaml")
