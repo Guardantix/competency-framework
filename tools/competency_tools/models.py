@@ -180,3 +180,27 @@ def load_crosswalks(path: Path) -> Crosswalks:
         closing=raw["closing"],
         tables=tables,
     )
+
+
+@dataclass
+class Archetype:
+    id: str
+    name: str
+    definition: str = ""
+    source_key: str = ""
+
+
+@dataclass
+class Archetypes:
+    model_name: str
+    intro: str
+    archetypes: list[Archetype]
+
+
+def load_archetypes(path: Path) -> Archetypes:
+    raw = _load(path)
+    return Archetypes(
+        model_name=raw.get("model_name", ""),
+        intro=raw.get("intro", ""),
+        archetypes=[Archetype(**a) for a in raw["archetypes"]],
+    )

@@ -1,0 +1,10 @@
+model_name: Mini Archetypes
+intro: A small archetype set for tests.
+archetypes:
+  - id: A-01
+    name: The Builder
+    definition: Builds things.
+    source_key: itil-4
+  - id: A-02
+    name: The Scaler
+    definition: Scales things.
