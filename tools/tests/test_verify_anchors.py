@@ -82,17 +82,18 @@ def test_verify_flags_stale_export_sha(tmp_path):
     assert any("export_sha256" in f for f in failures)
 
 
-def test_refresh_mode_ignores_only_the_checksum_mismatch(tmp_path):
-    # In --refresh mode the changed export is the *reason* to rewrite, so the checksum
-    # mismatch must not block; the code-presence gates must still apply.
-    caps = _caps(tmp_path, lib_codes=["ITSP"], att_codes=["ITSP"], att_sha="staleshanotmatching")
-    failures, _ = verify(caps, caps / "sfia.ttl", ignore_export_sha=True)
+def test_refresh_mode_ignores_stale_attestation_metadata(tmp_path):
+    # In --refresh mode the receipt is about to be overwritten, so BOTH stale-attestation
+    # checks (the checksum and a skill_code retired from the export) must not block; only
+    # the library-anchor gate applies. ITSP (the sole library anchor) is in the export.
+    caps = _caps(tmp_path, lib_codes=["ITSP"], att_codes=["ITSP", "ZZZZ"], att_sha="staleshanotmatching")
+    failures, _ = verify(caps, caps / "sfia.ttl", ignore_stale_attestation=True)
     assert failures == []
 
 
 def test_refresh_mode_still_blocks_on_missing_anchor(tmp_path):
-    # Suppressing the checksum must not bless a library anchor absent from the new export.
+    # Suppressing stale-attestation metadata must not bless a library anchor absent from the new export.
     caps = _caps(tmp_path, lib_codes=["NOPE"], att_codes=["ITSP"], att_sha="staleshanotmatching")
-    failures, _ = verify(caps, caps / "sfia.ttl", ignore_export_sha=True)
+    failures, _ = verify(caps, caps / "sfia.ttl", ignore_stale_attestation=True)
     assert any("NOPE" in f for f in failures)
     assert not any("export_sha256" in f for f in failures)

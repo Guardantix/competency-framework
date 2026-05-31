@@ -42,24 +42,27 @@ def _default_export(capabilities_dir: Path) -> Path | None:
 
 
 def verify(
-    capabilities_dir: Path, export_path: Path, *, ignore_export_sha: bool = False
+    capabilities_dir: Path, export_path: Path, *, ignore_stale_attestation: bool = False
 ) -> tuple[list[str], set[str]]:
     """Returns (failures, authoritative_codes). Checks attestation sha256 + that every
     attestation skill_code and every library SFIA anchor code exists in the export.
 
-    ``ignore_export_sha`` suppresses ONLY the checksum-mismatch failure — used in --refresh
-    mode, where a changed export is the expected reason to rewrite the attestation. The
-    code-presence checks still run, so refresh can never bless anchors absent from the export.
+    ``ignore_stale_attestation`` suppresses the two checks derived from the *existing*
+    attestation receipt — the checksum match and the attestation skill_codes — because
+    --refresh is about to overwrite both (refresh_attestation recomputes skill_codes from
+    the library and the sha from the export). The library-anchor check still runs, so
+    refresh can never bless a library anchor absent from the export.
     """
     failures: list[str] = []
     codes = parse_sfia_skill_codes(Path(export_path).read_text(encoding="utf-8"))
     att = load_attestation(capabilities_dir / "anchors-attestation.yaml")
     actual_sha = sha256_file(export_path)
-    if not ignore_export_sha and att.export_sha256 and att.export_sha256 != actual_sha:
-        failures.append(f"attestation export_sha256 != export ({att.export_sha256} != {actual_sha})")
-    for code in sorted(att.skill_codes):
-        if code not in codes:
-            failures.append(f"attestation skill_code {code} not found in SFIA export")
+    if not ignore_stale_attestation:
+        if att.export_sha256 and att.export_sha256 != actual_sha:
+            failures.append(f"attestation export_sha256 != export ({att.export_sha256} != {actual_sha})")
+        for code in sorted(att.skill_codes):
+            if code not in codes:
+                failures.append(f"attestation skill_code {code} not found in SFIA export")
     library = load_library(capabilities_dir / "capability-library.yaml")
     for cap in library.active:
         for code in cap.anchor.sfia9:
@@ -102,7 +105,7 @@ def main(argv: list[str] | None = None) -> int:
         print("verify-anchors: no SFIA export found (set --sfia-export or $SFIA_EXPORT, "
               "or place the licensed TTL in capabilities/_sfia-licensed/)", file=sys.stderr)
         return 2
-    failures, codes = verify(caps, export, ignore_export_sha=args.refresh)
+    failures, codes = verify(caps, export, ignore_stale_attestation=args.refresh)
     if args.refresh and not failures:
         refresh_attestation(caps, export, args.verified_by)
         print(f"verify-anchors: refreshed attestation from {export.name} ({len(codes)} SFIA skills)")
