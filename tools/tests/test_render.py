@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from competency_tools.models import load_sources
 from competency_tools.render import apply_citations, normalize_section4, render_references
 
@@ -21,6 +23,23 @@ def test_apply_citations_maps_keys_to_numbers():
     nm = {"itil-4": 1, "togaf-10th": 2}
     text = "Use ITIL [itil-4] and TOGAF [togaf-10th]; keep [Inferred] and [UNVERIFIED]."
     assert apply_citations(text, nm) == "Use ITIL [1] and TOGAF [2]; keep [Inferred] and [UNVERIFIED]."
+
+
+def test_apply_citations_raises_on_unknown_key():
+    # A misspelled/stale citation key must fail at render time, not survive as a
+    # literal [key] in the board doc (issue #10 — repo no-silent-failure posture).
+    nm = {"itil-4": 1}
+    with pytest.raises(ValueError) as exc:
+        apply_citations("Good [itil-4], typo [itil-5].", nm)
+    assert "itil-5" in str(exc.value)
+    assert "itil-4" not in str(exc.value)  # resolved keys are not reported
+
+
+def test_apply_citations_preserves_n_convention_placeholder():
+    # "[n]" is the documented citation-style placeholder (Section 7 convention
+    # note), not a citation key: it is left untouched and must not raise.
+    nm = {"itil-4": 1}
+    assert apply_citations("Cited as [n], e.g. [itil-4].", nm) == "Cited as [n], e.g. [1]."
 
 
 def test_normalize_section4_collapses_header():

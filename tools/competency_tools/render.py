@@ -7,7 +7,10 @@ from .models import Sources
 
 _MANIFEST = re.compile(r"^\s*===\s*MANIFEST\s*===\s*$", re.M)
 _SEC4_HDR = re.compile(r"^\s*#{2,4}\s*(Section\s+)?4[.:]?\s*Crosswalk Tables\s*$")
-_CITE_KEY = re.compile(r"\[([a-z][a-z0-9-]*)\]")
+# A citation key is a lowercase slug of >=2 chars. The single-char "[n]" is the
+# documented citation-style placeholder, not a key, so it falls outside this
+# shape and is left untouched (same boundary as audit's _UNRESOLVED_CITE).
+_CITE_KEY = re.compile(r"\[([a-z][a-z0-9-]+)\]")
 
 
 def render_references(sources: Sources) -> str:
@@ -28,11 +31,28 @@ def render_references(sources: Sources) -> str:
 
 
 def apply_citations(text: str, number_map: dict[str, int]) -> str:
+    """Rewrite ``[source-key]`` tokens to their numeric ``[n]`` citations.
+
+    A citation-key-shaped token (see ``_CITE_KEY``) that resolves to no source is
+    a misspelled or stale key; we raise rather than silently passing it through
+    as literal text into the board document (issue #10 — the repo's
+    no-silent-failure posture). ``apply_citations`` is therefore the primary
+    guard; ``audit``'s unresolved-key check remains a backstop.
+    """
+    unknown: list[str] = []
+
     def repl(m: re.Match) -> str:
         key = m.group(1)
-        return f"[{number_map[key]}]" if key in number_map else m.group(0)
+        if key in number_map:
+            return f"[{number_map[key]}]"
+        unknown.append(key)
+        return m.group(0)
 
-    return _CITE_KEY.sub(repl, text)
+    out = _CITE_KEY.sub(repl, text)
+    if unknown:
+        keys = ", ".join(sorted(dict.fromkeys(unknown)))
+        raise ValueError(f"unknown citation key(s) not in sources: {keys}")
+    return out
 
 
 def normalize_section4(text: str) -> str:
@@ -72,7 +92,10 @@ def render_role(role_yaml: Path) -> list[Path]:
                 piece = read_prose(rc.prose_path(prose_id))
                 if prose_id in part.normalize:
                     piece = normalize_section4(piece)
-                piece = apply_citations(piece, number_map)
+                try:
+                    piece = apply_citations(piece, number_map)
+                except ValueError as e:
+                    raise ValueError(f"{rc.prose_path(prose_id).name}: {e}") from e
             pieces.append(piece.rstrip() + "\n")  # body() semantics: uniform single trailing newline
         doc = rc.banners[part.banner_id].rstrip("\n") + "\n\n" + "\n\n".join(pieces)
         out = rc.output_path(part.file)
