@@ -140,6 +140,36 @@ def test_validate_crosswalks_flags_schema_violations(tmp_path):
     assert "crosswalks t/C-01: cites unknown source [ghostbasis]" in joined
 
 
+def test_validate_crosswalks_catches_single_char_key_and_skips_placeholder(tmp_path):
+    """A one-char typo like [x] must be flagged (render raises on it), while the
+    documented [n] citation placeholder must not be — validate now mirrors render's
+    _CITE_KEY/_CITE_PLACEHOLDERS, not a >=2-char pattern that silently skipped [x]."""
+    spine = tmp_path / "spine"
+    spine.mkdir()
+    (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
+        intro: "cite convention: [n]"
+        integrity_protocol: "p"
+        closing: "c"
+        tables:
+          - id: t
+            title: "T"
+            target_header: "Theme"
+            note_column: true
+            preamble: "pre"
+            load_bearing: "lb"
+            cells:
+              - competency: C-01
+                target: "Foo [x]"
+                confidence: High
+                basis: public-documented
+                source_key: real
+    """), encoding="utf-8")
+    problems = _validate_crosswalks(tmp_path, ["C-01"], {"real"})
+    joined = "\n".join(problems)
+    assert "crosswalks t/C-01: cites unknown source [x]" in joined  # single-char typo caught
+    assert "[n]" not in joined                                       # placeholder not flagged
+
+
 def test_load_crosswalks_drops_explicit_null_fields(tmp_path):
     """An explicit YAML null must fall back to the typed default, not propagate as None."""
     from competency_tools.models import load_crosswalks

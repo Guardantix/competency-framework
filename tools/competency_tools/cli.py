@@ -1,12 +1,11 @@
 from __future__ import annotations
 
 import argparse
-import re
 import sys
 from pathlib import Path
 
 from .audit import audit_role
-from .render import render_role
+from .render import _CITE_KEY, _CITE_PLACEHOLDERS, render_role
 
 REPO = Path(__file__).resolve().parents[2]
 CAPS = REPO / "capabilities"
@@ -20,11 +19,6 @@ def _cio_role_maps() -> dict[str, dict[str, list[str]]]:
     from .models import load_competencies
     comp = load_competencies(REPO / "cio-framework" / "spine" / "competencies.yaml")
     return {"cio": {c.id: list(c.maps_to) for c in comp.competencies}}
-
-
-# Lowercase citation key; >=2 chars matches audit.py's _UNRESOLVED_CITE, which skips
-# the single-letter "[n]" citation-convention placeholder on purpose.
-_CW_KEY = re.compile(r"\[([a-z][a-z0-9-]+)\]")
 
 
 def _validate_crosswalks(rc_dir: Path, comp_ids: list[str], source_keys: set[str]) -> list[str]:
@@ -44,7 +38,14 @@ def _validate_crosswalks(rc_dir: Path, comp_ids: list[str], source_keys: set[str
     problems: list[str] = []
 
     def check_cites(text: str, loc: str) -> None:
-        for key in _CW_KEY.findall(text):
+        # Mirror render.apply_citations exactly (shared _CITE_KEY/_CITE_PLACEHOLDERS):
+        # every lowercase-slug bracket token is a citation key except the documented
+        # "[n]" placeholder. Using the renderer's own pattern means a single-char typo
+        # like [x] is caught here at validate time instead of only blowing up render
+        # on the generated Section 4.
+        for key in _CITE_KEY.findall(text):
+            if key in _CITE_PLACEHOLDERS:
+                continue
             if key not in source_keys:
                 problems.append(f"{loc}: cites unknown source [{key}]")
 
