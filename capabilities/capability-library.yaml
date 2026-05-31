@@ -25,8 +25,8 @@ capabilities:
   - id: CAP-commercial-monetization
     state: active
     name: "Commercial models and monetization"
-    definition: "Shape pricing, packaging, and growth/commercial models that turn capability into revenue."
-    anchor: { sfia9: [DEMM, SALE, BRMG], onet: null, status: anchored, note: "" }
+    definition: "Shape pricing, packaging, build-vs-buy, and growth models that turn capability into commercial value."
+    anchor: { sfia9: [PROD, SALE, MKTG], onet: null, status: anchored, note: "" }
     seeded_by:
       - { role: cpo, competency: C-03, name: "Product Economics, Pricing and Monetization" }
       - { role: cpo, competency: C-10, name: "Growth, Lifecycle and Commercial Alignment" }
@@ -63,7 +63,6 @@ capabilities:
       - { role: cto, competency: C-11, name: "Engineering Organization Design and Operating Model" }
       - { role: coo, competency: C-12, name: "Operating Model, Shared Services and Organization Design" }
       - { role: cio, competency: C-09, name: "Delivery Operating Model and Engineering Culture" }
-      - { role: ciso, competency: C-04, name: "Culture, Talent and Operating Model" }
   - id: CAP-governance-compliance
     state: active
     name: "Governance and regulatory compliance"
@@ -85,6 +84,7 @@ capabilities:
       - { role: ciso, competency: C-13, name: "Governance, Risk, Compliance and Regulatory Fluency" }
       - { role: cto, competency: C-13, name: "Technology Governance, Risk and Responsible AI" }
       - { role: cio, competency: C-12, name: "Cybersecurity, Technology Risk and Resilience" }
+      - { role: ciso, competency: C-14, name: "Metrics, KRIs and Performance Management" }
   - id: CAP-responsible-ai-ethics
     state: active
     name: "Responsible AI, data ethics and digital trust"
@@ -102,7 +102,6 @@ capabilities:
     seeded_by:
       - { role: cio, competency: C-08, name: "Data, Analytics and AI Enablement" }
       - { role: cto, competency: C-07, name: "Data, AI/ML Engineering and Productization" }
-      - { role: coo, competency: C-08, name: "Digital Operations, Automation and AI" }
       - { role: ciso, competency: C-08, name: "Data Security and Privacy Engineering" }
   - id: CAP-ai-ml-productization
     state: active
@@ -120,7 +119,7 @@ capabilities:
     anchor: { sfia9: [DAAN, MEAS], onet: null, status: anchored, note: "" }
     seeded_by:
       - { role: cpo, competency: C-09, name: "Product Analytics, Metrics and Experimentation" }
-      - { role: ciso, competency: C-14, name: "Metrics, KRIs and Performance Management" }
+      - { role: cio, competency: C-08, name: "Data, Analytics and AI Enablement" }
   - id: CAP-architecture
     state: active
     name: "Architecture and technical standards"
@@ -142,7 +141,7 @@ capabilities:
   - id: CAP-software-delivery
     state: active
     name: "Engineering delivery and flow"
-    definition: "Lead high-performing, reliable software delivery and the engineering practices behind it."
+    definition: "Drive high-performing software delivery and the operating model that sustains engineering flow."
     anchor: { sfia9: [DLMG, RELM], onet: null, status: anchored, note: "" }
     seeded_by:
       - { role: cto, competency: C-06, name: "Software Delivery Performance and Engineering Excellence" }
@@ -152,8 +151,8 @@ capabilities:
   - id: CAP-quality-reliability
     state: active
     name: "Quality assurance and reliability engineering"
-    definition: "Engineer for quality, reliability, and the non-functional properties services depend on."
-    anchor: { sfia9: [QUMG, NFTS], onet: null, status: anchored, note: "" }
+    definition: "Sustain the quality, reliability, and standards that delivery and operations depend on."
+    anchor: { sfia9: [QUMG, QUAS], onet: null, status: anchored, note: "" }
     seeded_by:
       - { role: cto, competency: C-09, name: "Technical Quality, Reliability and Security-by-Design" }
       - { role: coo, competency: C-06, name: "Quality, Service Management and Customer Experience" }
@@ -186,7 +185,7 @@ capabilities:
     state: active
     name: "Portfolio stewardship across the lifecycle"
     definition: "Govern a portfolio across its lifecycle: what to fund, sustain, modernize, or retire."
-    anchor: { sfia9: [POMG, DEMM], onet: null, status: anchored, note: "" }
+    anchor: { sfia9: [POMG], onet: null, status: anchored, note: "" }
     seeded_by:
       - { role: cpo, competency: C-04, name: "Portfolio and Lifecycle Governance" }
       - { role: cpo, competency: C-08, name: "Outcome-Based Roadmapping and Prioritization" }
@@ -221,28 +220,20 @@ capabilities:
     state: active
     name: "Digital operations and automation"
     definition: "Apply automation, digitization, and AI to run operations more effectively."
-    anchor: { sfia9: [BPRE, METL], onet: null, status: anchored, note: "" }
+    anchor: { sfia9: [BPRE, BSMO], onet: null, status: anchored, note: "" }
     seeded_by:
       - { role: coo, competency: C-08, name: "Digital Operations, Automation and AI" }
       - { role: cio, competency: C-03, name: "Digital Transformation and Innovation" }
   - id: CAP-sourcing-vendor
     state: active
-    name: "Sourcing, vendor and contract management"
-    definition: "Source and manage suppliers, partners, and contracts across the technology and operations estate."
-    anchor: { sfia9: [SORC, SUPP, ITCM], onet: null, status: anchored, note: "" }
+    name: "Sourcing, supply chain and vendor management"
+    definition: "Source and manage suppliers, contracts, and the supply chain, including physical procurement and logistics, across the technology and operations estate."
+    anchor: { sfia9: [SORC, SUPP, ITCM], onet: ['4.A.3.a.2', '4.A.4.c.3'], status: anchored, note: "SFIA covers sourcing/vendor/contract management; the physical procurement and logistics dimension is anchored to O*NET generalized work activities." }
     seeded_by:
       - { role: cio, competency: C-11, name: "Sourcing, Vendor and Ecosystem Management" }
       - { role: cto, competency: C-10, name: "Sourcing, Vendor, Open Source and Ecosystem" }
       - { role: ciso, competency: C-12, name: "Third-Party and Supply Chain Security" }
       - { role: coo, competency: C-07, name: "Supply Chain, Procurement and Logistics" }
-  - id: CAP-supply-chain-logistics
-    state: active
-    name: "Supply chain and logistics operations"
-    definition: "Plan and run the physical and operational supply chain, procurement, and logistics flow."
-    anchor: { sfia9: [], onet: ['4.A.3.a.2', '4.A.4.c.3'], status: anchored, note: "SFIA is IT-centric and does not cover physical supply-chain/logistics work; anchored to O*NET generalized work activities." }
-    seeded_by:
-      - { role: coo, competency: C-07, name: "Supply Chain, Procurement and Logistics" }
-      - { role: cto, competency: C-10, name: "Sourcing, Vendor, Open Source and Ecosystem" }
   - id: CAP-transformation-change
     state: active
     name: "Transformation and change leadership"

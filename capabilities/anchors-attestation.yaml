@@ -12,7 +12,7 @@ sfia:
   - AUDT
   - BENM
   - BPRE
-  - BRMG
+  - BSMO
   - BURM
   - BUSA
   - CEXP
@@ -38,16 +38,17 @@ sfia:
   - ITOP
   - ITSP
   - MEAS
-  - METL
+  - MKTG
   - MLNG
   - MRCH
-  - NFTS
   - OCDV
   - ORDI
   - PEDP
   - PEMT
   - PGMG
   - POMG
+  - PROD
+  - QUAS
   - QUMG
   - RELM
   - RESC

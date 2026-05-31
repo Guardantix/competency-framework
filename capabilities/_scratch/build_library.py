@@ -28,8 +28,8 @@ DESIGN = [
      [("cio", "C-02"), ("cto", "C-03"), ("cpo", "C-03"), ("ciso", "C-02"), ("coo", "C-03")]),
 
     ("CAP-commercial-monetization", "Commercial models and monetization",
-     "Shape pricing, packaging, and growth/commercial models that turn capability into revenue.",
-     ["DEMM", "SALE", "BRMG"], None, "anchored", "",
+     "Shape pricing, packaging, build-vs-buy, and growth models that turn capability into commercial value.",
+     ["PROD", "SALE", "MKTG"], None, "anchored", "",
      [("cpo", "C-03"), ("cpo", "C-10"), ("cto", "C-03")]),
 
     ("CAP-stakeholder-influence", "Executive presence and stakeholder alignment",
@@ -46,7 +46,7 @@ DESIGN = [
     ("CAP-operating-model-org", "Operating model and organization design",
      "Design the operating model, structure, and shared-services shape the function runs on.",
      ["ORDI", "OCDV"], None, "anchored", "",
-     [("cto", "C-11"), ("coo", "C-12"), ("cio", "C-09"), ("ciso", "C-04")]),
+     [("cto", "C-11"), ("coo", "C-12"), ("cio", "C-09")]),
 
     ("CAP-governance-compliance", "Governance and regulatory compliance",
      "Establish governance and meet regulatory, policy, and sustainability obligations.",
@@ -56,7 +56,7 @@ DESIGN = [
     ("CAP-risk-internal-control", "Enterprise and operational risk management",
      "Identify, treat, and control enterprise, technology, and operational risk and internal controls.",
      ["BURM", "AUDT"], None, "anchored", "",
-     [("coo", "C-09"), ("ciso", "C-13"), ("cto", "C-13"), ("cio", "C-12")]),
+     [("coo", "C-09"), ("ciso", "C-13"), ("cto", "C-13"), ("cio", "C-12"), ("ciso", "C-14")]),
 
     ("CAP-responsible-ai-ethics", "Responsible AI, data ethics and digital trust",
      "Govern the ethical, fair, and trustworthy use of AI and data across products and operations.",
@@ -66,7 +66,7 @@ DESIGN = [
     ("CAP-data-management", "Data management and engineering",
      "Treat data as a managed asset: pipelines, quality, governance, and engineering foundations.",
      ["DATM", "DENG"], None, "anchored", "",
-     [("cio", "C-08"), ("cto", "C-07"), ("coo", "C-08"), ("ciso", "C-08")]),
+     [("cio", "C-08"), ("cto", "C-07"), ("ciso", "C-08")]),
 
     ("CAP-ai-ml-productization", "AI/ML productization",
      "Turn machine learning and AI into reliable, productized capabilities and offerings.",
@@ -76,7 +76,7 @@ DESIGN = [
     ("CAP-analytics-experimentation", "Analytics, measurement and experimentation",
      "Instrument outcomes and run analytics and experiments to steer decisions.",
      ["DAAN", "MEAS"], None, "anchored", "",
-     [("cpo", "C-09"), ("ciso", "C-14")]),
+     [("cpo", "C-09"), ("cio", "C-08")]),
 
     ("CAP-architecture", "Architecture and technical standards",
      "Shape enterprise, solution, and security architecture and the standards that bind them.",
@@ -89,13 +89,13 @@ DESIGN = [
      [("cio", "C-06"), ("cto", "C-08"), ("ciso", "C-06")]),
 
     ("CAP-software-delivery", "Engineering delivery and flow",
-     "Lead high-performing, reliable software delivery and the engineering practices behind it.",
+     "Drive high-performing software delivery and the operating model that sustains engineering flow.",
      ["DLMG", "RELM"], None, "anchored", "",
      [("cto", "C-06"), ("cio", "C-09"), ("cpo", "C-11"), ("cto", "C-05")]),
 
     ("CAP-quality-reliability", "Quality assurance and reliability engineering",
-     "Engineer for quality, reliability, and the non-functional properties services depend on.",
-     ["QUMG", "NFTS"], None, "anchored", "",
+     "Sustain the quality, reliability, and standards that delivery and operations depend on.",
+     ["QUMG", "QUAS"], None, "anchored", "",
      [("cto", "C-09"), ("coo", "C-06")]),
 
     ("CAP-customer-market-insight", "Customer, market and competitive insight",
@@ -115,7 +115,7 @@ DESIGN = [
 
     ("CAP-portfolio-lifecycle", "Portfolio stewardship across the lifecycle",
      "Govern a portfolio across its lifecycle: what to fund, sustain, modernize, or retire.",
-     ["POMG", "DEMM"], None, "anchored", "",
+     ["POMG"], None, "anchored", "",
      [("cpo", "C-04"), ("cpo", "C-08"), ("cio", "C-07"), ("coo", "C-13")]),
 
     ("CAP-roadmap-prioritization", "Outcome-driven sequencing and prioritization",
@@ -135,20 +135,16 @@ DESIGN = [
 
     ("CAP-digital-operations-automation", "Digital operations and automation",
      "Apply automation, digitization, and AI to run operations more effectively.",
-     ["BPRE", "METL"], None, "anchored", "",
+     ["BPRE", "BSMO"], None, "anchored", "",
      [("coo", "C-08"), ("cio", "C-03")]),
 
-    ("CAP-sourcing-vendor", "Sourcing, vendor and contract management",
-     "Source and manage suppliers, partners, and contracts across the technology and operations estate.",
-     ["SORC", "SUPP", "ITCM"], None, "anchored", "",
+    ("CAP-sourcing-vendor", "Sourcing, supply chain and vendor management",
+     "Source and manage suppliers, contracts, and the supply chain, including physical procurement "
+     "and logistics, across the technology and operations estate.",
+     ["SORC", "SUPP", "ITCM"], ["4.A.3.a.2", "4.A.4.c.3"], "anchored",
+     "SFIA covers sourcing/vendor/contract management; the physical procurement and logistics "
+     "dimension is anchored to O*NET generalized work activities.",
      [("cio", "C-11"), ("cto", "C-10"), ("ciso", "C-12"), ("coo", "C-07")]),
-
-    ("CAP-supply-chain-logistics", "Supply chain and logistics operations",
-     "Plan and run the physical and operational supply chain, procurement, and logistics flow.",
-     [], ["4.A.3.a.2", "4.A.4.c.3"], "anchored",
-     "SFIA is IT-centric and does not cover physical supply-chain/logistics work; "
-     "anchored to O*NET generalized work activities.",
-     [("coo", "C-07"), ("cto", "C-10")]),
 
     ("CAP-transformation-change", "Transformation and change leadership",
      "Lead enterprise transformation and the organizational change that makes it stick.",
