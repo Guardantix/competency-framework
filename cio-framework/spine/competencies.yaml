@@ -23,7 +23,7 @@ competencies:
     primary_kpi_refs: [M-01, M-08, M-07, M-03]
     weighting: "balanced; tilts TtB for bets and digital strategy."
     provenance: Absorbs candidate #1.
-    maps_to: []
+    maps_to: [CAP-strategy-roadmapping, CAP-roadmap-prioritization]
 
   - id: C-02
     name: IT Financial Management and Value Realization
@@ -32,7 +32,7 @@ competencies:
     primary_kpi_refs: [M-01, M-02, M-03, M-05, M-06]
     weighting: "M-01/M-02/M-06 tilt RtB (cost discipline); M-03 tilts TtB (value)."
     provenance: "Merges candidate #2 (IT Financial Management) with candidate #15 (Performance and Business-Value Metrics). Outcome-driven metrics and value/cost transparency live here. Cross-reference Section 9 for budget benchmarks."
-    maps_to: []
+    maps_to: [CAP-financial-value]
 
   - id: C-03
     name: Digital Transformation and Innovation
@@ -41,7 +41,7 @@ competencies:
     primary_kpi_refs: [M-07, M-08, M-09, M-03]
     weighting: strongly TtB.
     provenance: Absorbs candidate #3.
-    maps_to: []
+    maps_to: [CAP-transformation-change, CAP-innovation-emerging-tech, CAP-digital-operations-automation]
 
   - id: C-04
     name: Stakeholder Influence and Executive Communication
@@ -50,7 +50,7 @@ competencies:
     primary_kpi_refs: [M-31, M-03, M-08, M-21, M-24]
     weighting: "balanced; foundational to both. (M-31 business-partner satisfaction is the direct signal; the rest are supporting proxies.)"
     provenance: "Absorbs candidate #13. Board engagement mechanics are detailed in Section 11 (cross-reference, do not duplicate)."
-    maps_to: []
+    maps_to: [CAP-stakeholder-influence]
 
   - id: C-05
     name: Enterprise and Solution Architecture
@@ -59,7 +59,7 @@ competencies:
     primary_kpi_refs: [M-10, M-11, M-12, M-08]
     weighting: "balanced; M-11 tilts RtB, platform strategy tilts TtB."
     provenance: Absorbs candidate #4.
-    maps_to: []
+    maps_to: [CAP-architecture]
 
   - id: C-06
     name: Infrastructure, Cloud and Platform Engineering
@@ -68,7 +68,7 @@ competencies:
     primary_kpi_refs: [M-05, M-06, M-12, M-20]
     weighting: "tilts RtB (reliability, cost), platform engineering enables TtB."
     provenance: Absorbs candidate #5.
-    maps_to: []
+    maps_to: [CAP-platform-infrastructure]
 
   - id: C-07
     name: Application Portfolio Management and Modernization
@@ -77,7 +77,7 @@ competencies:
     primary_kpi_refs: [M-10, M-11, M-01, M-12]
     weighting: "balanced; modernization tilts TtB."
     provenance: Absorbs candidate #6.
-    maps_to: []
+    maps_to: [CAP-portfolio-lifecycle]
 
   - id: C-08
     name: Data, Analytics and AI Enablement
@@ -86,7 +86,7 @@ competencies:
     primary_kpi_refs: [M-13, M-14, M-08, M-07]
     weighting: "strongly TtB; governance component is balanced."
     provenance: "Absorbs candidate #7. AI regulatory obligations are cross-referenced to C-13 and Section 10."
-    maps_to: []
+    maps_to: [CAP-data-management, CAP-ai-ml-productization]
 
   - id: C-09
     name: Delivery Operating Model and Engineering Culture
@@ -95,7 +95,7 @@ competencies:
     primary_kpi_refs: [M-15, M-16, M-17, M-18, M-19]
     weighting: "balanced; throughput tilts TtB, stability balanced."
     provenance: "Merges candidate #10 (Delivery Operating Model and Engineering Culture) with candidate #16 (Operating Model and Capability Maturity): operating-model patterns, RACI, spans and layers, and maturity belong here at competency level. Detailed pattern trade-offs and benchmarks live in Section 9 (cross-reference, do not duplicate). Uses DORA (DevOps, Four Keys) per the disambiguation rule."
-    maps_to: []
+    maps_to: [CAP-software-delivery, CAP-operating-model-org]
 
   - id: C-10
     name: IT Service Management and Operational Excellence
@@ -104,7 +104,7 @@ competencies:
     primary_kpi_refs: [M-20, M-21, M-22, M-23]
     weighting: strongly RtB.
     provenance: Absorbs candidate #9.
-    maps_to: []
+    maps_to: [CAP-service-management, CAP-operational-excellence]
 
   - id: C-11
     name: Sourcing, Vendor and Ecosystem Management
@@ -113,7 +113,7 @@ competencies:
     primary_kpi_refs: [M-24, M-25, M-01, M-06]
     weighting: "balanced; cost discipline tilts RtB, ecosystem partnering tilts TtB."
     provenance: Absorbs candidate #11.
-    maps_to: []
+    maps_to: [CAP-sourcing-vendor]
 
   - id: C-12
     name: Cybersecurity, Technology Risk and Resilience
@@ -122,7 +122,7 @@ competencies:
     primary_kpi_refs: [M-27, M-28, M-26, M-20]
     weighting: "strongly RtB; resilience is board-level both."
     provenance: "Absorbs candidate #8. EU DORA (Digital Operational Resilience Act) obligations cross-reference C-13 and Section 10."
-    maps_to: []
+    maps_to: [CAP-risk-internal-control, CAP-data-security-privacy, CAP-threat-security-operations, CAP-incident-resilience]
 
   - id: C-13
     name: Governance, Compliance and Regulatory Fluency
@@ -131,7 +131,7 @@ competencies:
     primary_kpi_refs: [M-26, M-03, M-04, M-14]
     weighting: "balanced; compliance tilts RtB."
     provenance: "Merges candidate #14 (IT Governance and Decision Rights) with candidate #17 (Global Regulatory and Compliance Fluency). Specific regulations (EU AI Act, GDPR, EU DORA, NIS2, SEC, accessibility, residency) get full sector/geo treatment in Section 10 (cross-reference, do not duplicate the regulation catalogue here)."
-    maps_to: []
+    maps_to: [CAP-governance-compliance]
 
   - id: C-14
     name: Talent, Culture and Org Design
@@ -140,4 +140,4 @@ competencies:
     primary_kpi_refs: [M-29, M-30, M-19, M-24]
     weighting: "balanced; foundational to both."
     provenance: "Absorbs candidate #12 (org design lives here; structural operating-model patterns live in C-09 and Section 9)."
-    maps_to: []
+    maps_to: [CAP-talent-workforce]
