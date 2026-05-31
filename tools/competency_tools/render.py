@@ -7,10 +7,14 @@ from .models import Sources
 
 _MANIFEST = re.compile(r"^\s*===\s*MANIFEST\s*===\s*$", re.M)
 _SEC4_HDR = re.compile(r"^\s*#{2,4}\s*(Section\s+)?4[.:]?\s*Crosswalk Tables\s*$")
-# A citation key is a lowercase slug of >=2 chars. The single-char "[n]" is the
-# documented citation-style placeholder, not a key, so it falls outside this
-# shape and is left untouched (same boundary as audit's _UNRESOLVED_CITE).
-_CITE_KEY = re.compile(r"\[([a-z][a-z0-9-]+)\]")
+# Any lowercase-slug bracket token is treated as a citation key (uppercase tags
+# like [Inferred]/[UNVERIFIED] and numeric [n] refs are not matched).
+_CITE_KEY = re.compile(r"\[([a-z][a-z0-9-]*)\]")
+# The only lowercase-slug token that is NOT a citation key: "[n]" is the
+# documented citation-style placeholder (the Section 7 convention note). Every
+# other unresolved slug — including a truncated single-char key — must fail
+# fast. audit's _UNRESOLVED_CITE applies the same exemption as a backstop.
+_CITE_PLACEHOLDERS = frozenset({"n"})
 
 
 def render_references(sources: Sources) -> str:
@@ -33,25 +37,26 @@ def render_references(sources: Sources) -> str:
 def apply_citations(text: str, number_map: dict[str, int]) -> str:
     """Rewrite ``[source-key]`` tokens to their numeric ``[n]`` citations.
 
-    A citation-key-shaped token (see ``_CITE_KEY``) that resolves to no source is
-    a misspelled or stale key; we raise rather than silently passing it through
-    as literal text into the board document (issue #10 — the repo's
+    A lowercase-slug bracket token (see ``_CITE_KEY``) that is neither a known
+    source key nor a documented placeholder (``_CITE_PLACEHOLDERS``) is a
+    misspelled or stale citation; we raise rather than silently passing it
+    through as literal text into the board document (issue #10 — the repo's
     no-silent-failure posture). ``apply_citations`` is therefore the primary
     guard; ``audit``'s unresolved-key check remains a backstop.
     """
-    unknown: list[str] = []
+    unknown: set[str] = set()
 
     def repl(m: re.Match) -> str:
         key = m.group(1)
         if key in number_map:
             return f"[{number_map[key]}]"
-        unknown.append(key)
+        if key not in _CITE_PLACEHOLDERS:
+            unknown.add(key)
         return m.group(0)
 
     out = _CITE_KEY.sub(repl, text)
     if unknown:
-        keys = ", ".join(sorted(dict.fromkeys(unknown)))
-        raise ValueError(f"unknown citation key(s) not in sources: {keys}")
+        raise ValueError(f"unknown citation key(s) not in sources: {', '.join(sorted(unknown))}")
     return out
 
 

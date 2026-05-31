@@ -42,6 +42,14 @@ def test_apply_citations_preserves_n_convention_placeholder():
     assert apply_citations("Cited as [n], e.g. [itil-4].", nm) == "Cited as [n], e.g. [1]."
 
 
+def test_apply_citations_raises_on_single_char_typo():
+    # Only "[n]" is exempt. Any OTHER single-char lowercase bracket (e.g. a
+    # truncated/typo'd key) must still fail fast, not slip through as a literal.
+    with pytest.raises(ValueError) as exc:
+        apply_citations("metric [x] target", {})
+    assert "sources: x" in str(exc.value)
+
+
 def test_normalize_section4_collapses_header():
     raw = "#### Section 4: Crosswalk Tables\n\nbody line\n"
     assert normalize_section4(raw) == "## Section 4. Crosswalk Tables\n\nbody line"
