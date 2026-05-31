@@ -63,3 +63,11 @@ def test_format_citation_styles():
     assert format_citation("s-id-padded", 7) == "[S-07]"
     assert format_citation("s-id-padded", 109) == "[S-109]"
     assert format_citation("s-id-bare", 7) == "[S7]"
+
+
+def test_apply_citations_styles():
+    nm = {"itil-4": 7, "togaf-10th": 12}
+    text = "A [itil-4] B [togaf-10th]."
+    assert apply_citations(text, nm) == "A [7] B [12]."  # numeric default unchanged
+    assert apply_citations(text, nm, "s-id-padded") == "A [S-07] B [S-12]."
+    assert apply_citations(text, nm, "s-id-bare") == "A [S7] B [S12]."

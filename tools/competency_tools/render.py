@@ -48,7 +48,7 @@ def render_references(sources: Sources) -> str:
     return "\n".join(lines)
 
 
-def apply_citations(text: str, number_map: dict[str, int]) -> str:
+def apply_citations(text: str, number_map: dict[str, int], style: str = "numeric") -> str:
     """Rewrite ``[source-key]`` tokens to their numeric ``[n]`` citations.
 
     A lowercase-slug bracket token (see ``_CITE_KEY``) that is neither a known
@@ -63,7 +63,7 @@ def apply_citations(text: str, number_map: dict[str, int]) -> str:
     def repl(m: re.Match) -> str:
         key = m.group(1)
         if key in number_map:
-            return f"[{number_map[key]}]"
+            return format_citation(style, number_map[key])
         if key not in _CITE_PLACEHOLDERS:
             unknown.add(key)
         return m.group(0)
@@ -163,7 +163,7 @@ def render_role(role_yaml: Path) -> list[Path]:
         cw = load_crosswalks(rc.spine_path("crosswalks.yaml"))
         names = {c.id: c.name for c in load_competencies(rc.spine_path("competencies.yaml")).competencies}
         try:
-            return apply_citations(render_crosswalks(cw, names), number_map)
+            return apply_citations(render_crosswalks(cw, names), number_map, rc.citation_style)
         except ValueError as e:  # hardened apply_citations (issue #10); add source context
             raise ValueError(f"crosswalks.yaml: {e}") from e
 
@@ -180,7 +180,7 @@ def render_role(role_yaml: Path) -> list[Path]:
                 if prose_id in part.normalize:
                     piece = normalize_section4(piece)
                 try:
-                    piece = apply_citations(piece, number_map)
+                    piece = apply_citations(piece, number_map, rc.citation_style)
                 except ValueError as e:
                     raise ValueError(f"{rc.prose_path(prose_id).name}: {e}") from e
             pieces.append(piece.rstrip() + "\n")  # body() semantics: uniform single trailing newline
