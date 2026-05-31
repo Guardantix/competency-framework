@@ -48,16 +48,15 @@ Or via the Makefile: `make render ROLE=cio`, `make audit ROLE=cio`, `make check 
 
 ### Mechanical oracle results
 - **Rendered output byte-identical** to the prior committed output (`git diff` on the three part files: empty).
-- **`audit cio`**: PASS.
-- **`_kpicheck.py`** (legacy tight binder): PASS — 0 mislabels across all 31 KPI bindings.
+- **`audit cio`**: PASS — now includes the tight KPI phrase→`M-id` binding check, driven by the spine's per-metric `binding_phrase` (issue #7).
+- **`_kpicheck.py`** (legacy tight binder): PASS — 0 mislabels across all 31 KPI bindings; retained only as a redundant cross-check (the config-driven `audit` reproduces it exactly: 111 bindings, 0 mislabels).
 - **`_audit.py` CHECK-5** (legacy swap heuristic): 21 adjacency false positives. These are a ±22-char adjacency heuristic tripped by competency prose listing KPIs in sequence — inherent to the committed reference text, not a regression, and confirmed not-real by the tight binder. This heuristic was never the orchestrator's gate.
 
 ### What is deferred (not yet built)
-- **Tight KPI-binding check** consolidated into the config-driven `audit.py` (currently backstopped by the legacy `_kpicheck.py`) — follow-up item.
 - **`crosswalks.yaml`** — Phase 2.
 - **Other roles** (cto, cpo, ciso, coo) remain in the legacy `_shared/_scratch/output` shape — Phase 2.
 
-(Resolved in Plan 1c: the prompt engine and `_shared/*.md` regeneration — see the section below.)
+(Resolved in Plan 1c: the prompt engine and `_shared/*.md` regeneration — see the section below. Resolved in issue #7: the tight KPI-binding check is now consolidated into the config-driven `audit`, driven by the spine registry.)
 
 ### Legacy scripts (retained as migration oracle)
 `_assemble.py`, `_audit.py`, `_kpicheck.py`, `_finalcheck.py` are retained as read-only verifiers. Do **not** run `_assemble.py` or `_finalcheck.py` — they re-run the legacy assembler and would overwrite `output/` from the old `_scratch` drafts.
