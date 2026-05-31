@@ -69,6 +69,14 @@ def test_unresolved_citation_key_is_caught(tmp_path):  # Issue C
     assert any("unresolved citation keys" in f and "itil-4" in f for f in fails), fails
 
 
+def test_single_char_unresolved_citation_key_is_caught(tmp_path):  # Issue #10 review
+    # Only "[n]" is the documented placeholder; a truncated/typo'd single-char
+    # key like "[x]" must still be flagged, not masked by the >=2-char shape.
+    body = _VALID.replace("definition.\n", "definition. See [x].\n")
+    fails = audit_role(_role(tmp_path, body))
+    assert any("unresolved citation keys" in f and "'x'" in f for f in fails), fails
+
+
 def test_out_of_range_citation_is_caught(tmp_path):  # Issue D
     body = _VALID.replace("definition.\n", "definition. See [50].\n")
     fails = audit_role(_role(tmp_path, body))

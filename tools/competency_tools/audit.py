@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 
 from .config import load_role
+from .render import _CITE_PLACEHOLDERS
 
 # Section 14 (References) is sliced out of the last part before its numbered
 # entries are counted, so numbered lists elsewhere in the part (the §8 action
@@ -15,10 +16,12 @@ _SEC14 = re.compile(r"(?ms)^#{2}\s*Section\s+14\b.*?(?=^#{2}\s|\Z)")
 # a metric counts as "defined" only when bolded here, not wherever **M-NN** may
 # also appear (a toolkit reference must not mask a deleted §7 definition).
 _SEC7 = re.compile(r"(?ms)^#{2,4}\s*Section\s+7\b.*?(?=^#{2}\s|\Z)")
-# A citation key that survived rendering (lowercase slug, >=2 chars to skip the
-# documented "[n]" convention placeholder). Any match did not resolve to a
-# source in sources.yaml and would leak into the board document.
-_UNRESOLVED_CITE = re.compile(r"\[([a-z][a-z0-9-]+)\]")
+# A citation key that survived rendering (any lowercase slug). Any match did not
+# resolve to a source in sources.yaml and would leak into the board document.
+# The single documented exception is the "[n]" citation-convention placeholder
+# (_CITE_PLACEHOLDERS); every other slug — including a truncated single-char key
+# — is flagged. Mirrors render.apply_citations so the two guards stay in lockstep.
+_UNRESOLVED_CITE = re.compile(r"\[([a-z][a-z0-9-]*)\]")
 
 
 def _section(pattern: re.Pattern, texts: list[str]) -> str:
@@ -104,7 +107,7 @@ def audit_role(role_yaml: Path) -> list[str]:
 
     # 6. citation resolution. Unresolved keys must not leak, and every numeric
     #    [n] must resolve to a Section 14 entry (out-of-range [n] included).
-    unresolved = sorted(set(_UNRESOLVED_CITE.findall(whole)))
+    unresolved = sorted(set(_UNRESOLVED_CITE.findall(whole)) - _CITE_PLACEHOLDERS)
     if unresolved:
         fail.append(f"unresolved citation keys in output: {unresolved}")
     cites = {int(x) for x in re.findall(r"\[(\d{1,2})\]", whole)}
