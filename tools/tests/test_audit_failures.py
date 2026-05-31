@@ -161,3 +161,19 @@ def test_term_rule_flags_bare_but_allows_disambiguated_forms():
     bad = [("f.md", "We track DORA metrics weekly.")]
     fails = term_rule_failures(rules, bad)
     assert len(fails) == 1 and "DORA" in fails[0]
+
+
+def test_citation_failures_numeric_and_s_id_and_width():
+    from competency_tools.audit import citation_failures
+
+    sec14 = "1. A\n2. B\n3. C\n"
+    assert citation_failures("numeric", r"^(\d+)\.\s", 3, "see [2] and [3]", sec14) == []
+    # S-ID style resolves against an (S-N)-labelled numbered list
+    sec14b = "1. (S-1) A\n2. (S-2) B\n"
+    assert citation_failures("s-id-padded", r"^(\d+)\.\s", 2, "see [S-01] and [S-02]", sec14b) == []
+    # 3-digit citation must not be silently dropped (the old \d{1,2} cap)
+    big = "".join(f"{i}. e\n" for i in range(1, 110))
+    assert citation_failures("numeric", r"^(\d+)\.\s", 109, "ref [109]", big) == []
+    # dangling citation is reported
+    assert any("not in Section 14" in f for f in
+               citation_failures("numeric", r"^(\d+)\.\s", 3, "ref [9]", sec14))

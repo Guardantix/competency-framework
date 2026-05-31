@@ -49,6 +49,33 @@ def term_rule_failures(rules: list[dict], parts: list[tuple[str, str]]) -> list[
     return fails
 
 
+_INLINE_CITE = {
+    "numeric": r"\[(\d+)\]",
+    "s-id-padded": r"\[S-(\d+)\]",
+    "s-id-bare": r"\[S(\d+)\]",
+}
+
+
+def citation_failures(style: str, entry_id_regex: str, source_count: int,
+                      whole: str, sec14_text: str) -> list[str]:
+    """Style-aware, width-safe citation resolution (spec §3.3). Replaces the
+    \\d{1,2}-capped numeric-only checks so cto (109 sources) / cpo (103) and the
+    [S-NN]/[S#] styles resolve correctly."""
+    fails: list[str] = []
+    inline_re = _INLINE_CITE.get(style, _INLINE_CITE["numeric"])
+    cites = {int(x) for x in re.findall(inline_re, whole)}
+    refs14 = {int(x) for x in re.findall(entry_id_regex, sec14_text, re.M)}
+    dangling = sorted(cites - refs14)
+    if dangling:
+        fails.append(f"citations not in Section 14: {dangling}")
+    if len(refs14) != source_count:
+        fails.append(f"Section 14 has {len(refs14)} entries, expected {source_count}")
+    oor = sorted(n for n in cites if n < 1 or n > source_count)
+    if oor:
+        fails.append(f"citations out of range: {oor}")
+    return fails
+
+
 def kpi_binding_failures(phrases: dict[int, str], whole: str) -> tuple[int, list[str]]:
     """Tight KPI phrase->M-id binding check (ports legacy _kpicheck.py).
 
@@ -114,18 +141,16 @@ def audit_role(role_yaml: Path) -> list[str]:
     if miss:
         fail.append(f"missing competency headings: {miss}")
 
-    # 6. citation resolution. Unresolved keys must not leak, and every numeric
-    #    [n] must resolve to a Section 14 entry (out-of-range [n] included).
+    # 6. citation resolution. Unresolved lowercase keys must not leak (style-independent),
+    #    then style/width-safe numeric resolution of the role's inline tokens to §14.
     unresolved = sorted(set(_UNRESOLVED_CITE.findall(whole)) - _CITE_PLACEHOLDERS)
     if unresolved:
         fail.append(f"unresolved citation keys in output: {unresolved}")
-    cites = {int(x) for x in re.findall(r"\[(\d{1,2})\]", whole)}
-    refs14 = {int(x) for x in re.findall(r"(?m)^(\d{1,2})\.\s", _section(_SEC14, [parts[-1][1]]))}
-    dangling = sorted(cites - refs14)
-    if dangling:
-        fail.append(f"citations not in Section 14: {dangling}")
-    if len(refs14) != rc.source_count:
-        fail.append(f"Section 14 has {len(refs14)} entries, expected {rc.source_count}")
+    entry_id_regex = rc.references.get("entry_id_regex", r"^(\d+)\.\s")
+    fail += citation_failures(
+        rc.citation_style, entry_id_regex, rc.source_count,
+        whole, _section(_SEC14, [parts[-1][1]]),
+    )
 
     # 7. CAP-* containment (spec §3.8 guard 1): capability IDs must not leak into board docs
     #    OR into the _shared contract views.
