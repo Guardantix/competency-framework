@@ -1,0 +1,17 @@
+access_date: 2026-05-29
+intro: Numbered endnotes grouped by source type.
+groups:
+  - name: Group One
+    sources:
+      # explicit YAML null note — load_sources' null filter drops the key; ref_note's
+      # default ("") must absorb that, not raise a missing-arg TypeError.
+      - key: alpha
+        title: Alpha
+        publisher: Pub A
+        url: https://example.org/a
+        ref_note:
+      # note key omitted entirely — same fallback.
+      - key: bravo
+        title: Bravo
+        publisher: Pub B
+        url: https://example.org/b

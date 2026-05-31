@@ -16,7 +16,11 @@ class Source:
     title: str
     publisher: str
     url: str
-    ref_note: str
+    # Optional in practice: renderers append it only `if src.ref_note`. A default lets a
+    # blank `ref_note:` (explicit YAML null) — dropped by load_sources' null filter — and a
+    # wholly omitted ref_note both fall back to "" rather than missing a required arg. The
+    # four fields above stay genuinely required, so a null on *them* still fails loud.
+    ref_note: str = ""
     confidence: str = ""
     verification_note: str = ""
     # Optional explicit citation id, decoupled from list position. Some committed

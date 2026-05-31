@@ -167,6 +167,17 @@ def test_render_references_group_heading_blanks_zero():
     assert "### Group One\n1. ITIL 4" in out
 
 
+def test_load_sources_blank_or_missing_ref_note():
+    # A migrating role may write `ref_note:` (explicit null) or omit it. load_sources' null
+    # filter drops the key; ref_note's "" default must absorb that without a TypeError, and
+    # the renderer must emit no trailing note (entry ends at the access-date parenthetical).
+    s = load_sources(FIX / "mini_sources_null_refnote.yaml")
+    assert all(src.ref_note == "" for src in s.iter_sources())
+    out = render_references(s)
+    assert "1. Alpha, Pub A. https://example.org/a (accessed 2026-05-29).\n" in out + "\n"
+    assert "(accessed 2026-05-29). " not in out  # no note appended
+
+
 def test_number_map_uses_explicit_sid_when_present():
     # Decoupled S-id (ciso oracle shape): key -> sid, not list position.
     s = load_sources(FIX / "mini_sources_sid.yaml")
