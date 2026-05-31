@@ -1,0 +1,20 @@
+model_name: Four-archetype CTO model (A-01..A-04)
+intro: |
+  The CTO is the most heterogeneous technology C-suite role; executive search treats it as no-one-size-fits-all. This report uses a four-archetype model, synthesized from public taxonomies (McKinsey Challenger/Owner/Influencer/Enabler; common Visionary/Product/Infrastructure-Operational/Big-Thinker editorial groupings), handled per the Crosswalk Integrity Protocol. Archetypes are not mutually exclusive; a single CTO usually blends two. This report is calibrated to a blended A-01 / A-02 / A-03 CTO (see style.md section 1); A-04 is a weighting modifier. Every Section 3 competency carries a one-line archetype-weighting note using these IDs. Sources for the public taxonomies: McKinsey CTO archetypes and the common editorial CTO archetype groupings (see _shared/sources.md).
+archetypes:
+  - id: A-01
+    name: Product / Engineering CTO
+    definition: 'Technology is the product; owns the engineering organization and product technology. Common in software, SaaS, product companies. Public-taxonomy anchor (per Protocol 0.4): "Product" editorial grouping; McKinsey "Owner" (centralized R&D, single product).'
+    source_key: editorial-cto-archetypes
+  - id: A-02
+    name: Visionary / Strategy CTO
+    definition: 'Externally and forward facing; owns technology strategy, innovation, ecosystem, and the technical narrative; often paired with a strong VP Engineering who owns execution. Public-taxonomy anchor (per Protocol 0.4): "Visionary" editorial grouping; McKinsey "Influencer/Challenger" (external-facing).'
+    source_key: editorial-cto-archetypes
+  - id: A-03
+    name: Infrastructure / Operations CTO
+    definition: 'Internally facing; owns platforms, reliability, and engineering operations; overlaps the CIO where both roles exist. Public-taxonomy anchor (per Protocol 0.4): "Infrastructure-Operational" editorial grouping; McKinsey "Enabler" (internal, enabling).'
+    source_key: editorial-cto-archetypes
+  - id: A-04
+    name: Big-Thinker / R&D / Deep-Tech CTO
+    definition: 'Owns research, applied science, IP, and technology readiness. Common in deep tech, hardware, semiconductors, life sciences, aerospace-defense. Public-taxonomy anchor (per Protocol 0.4): "Big-Thinker" editorial grouping; McKinsey "Challenger" (R&D scrutiny).'
+    source_key: editorial-cto-archetypes

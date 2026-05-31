@@ -7,11 +7,10 @@ This file governs all `_scratch/` output. Violations are caught and fixed in the
 - Board-ready, concise yet substantive, coaching-oriented, zero fluff, precise definitions, defensible claims. Reading level: senior executive.
 - Use second person ("you") for coaching moments (drills, "Try this next week" callouts). Otherwise neutral executive prose.
 
-## 2. Punctuation: NO EM-DASHES ANYWHERE
-- Never use the em-dash character (—). Also avoid the en-dash (–) as a sentence connector.
-- Replace with commas, colons, parentheses, or restructure the sentence.
+## 2. Punctuation: standard dashes only
+- The em-dash (—) and en-dash (–) are both allowed. Only three exotic dash codepoints are banned: horizontal bar (U+2015), figure dash (U+2012), and minus sign (U+2212).
 - Hyphens in compound words (top-decile, go-to-market, build-measure-learn) are fine.
-- A numeric range may use the word "to" or a hyphen in tables (e.g., 110-120%); never an em-dash.
+- A numeric range may use the word "to", a hyphen, or an en-dash in tables (e.g., 110-120%).
 
 ## 3. Product-role disambiguation rule (CRITICAL — checked during reconciliation)
 - "CPO" in this document always means **Chief Product Officer**. For peers sharing the acronym, write the full title: **Chief Procurement Officer**, **Chief People Officer (CHRO)**, **Chief Privacy Officer**. Never let a bare "CPO" stand for anything but the product role.

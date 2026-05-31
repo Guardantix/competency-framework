@@ -1,0 +1,158 @@
+id: cto
+title: World-Class CTO Competency Framework
+version: v1.0
+date: 2026-05-29
+citation_style: s-id-padded
+anchor: sfia-9
+kpi_range: { prefix: M, first: 1, last: 32 }
+competency_range: { prefix: C, first: 1, last: 14 }
+source_count: 52
+# Exotic dash codepoints only; the em-dash and en-dash are allowed (see style.md).
+forbidden_dashes: ["―", "‒", "−"]
+# term_rules (spec section 3.3): a banned bare term is a failure unless its span is
+# contained in an allow_when form. DORA is the one hard ban from style.md section 6
+# ("never the bare term"); the cto oracle disambiguates the metrics sense as
+# "DORA (DevOps, Four Keys)" and the regulation as "EU DORA", and uses bare "DORA"
+# only as the proper name of the DORA research program/report, so those program-name
+# forms are enumerated as allowed. (style.md's Platform-sense / Architecture-sense
+# guidance is soft "qualify the sense" prose, not a never-the-bare-word ban: the words
+# are ubiquitous and legitimately bare in dozens of places in the committed oracle, so
+# they cannot be encoded as a containment term-rule without false-failing the byte
+# oracle; they stay prose-level style guidance.)
+term_rules:
+  - label: DORA
+    banned: "DORA"
+    allow_when:
+      - "DORA (DevOps"
+      - "EU DORA"
+      - "DORA 2025"
+      - "DORA core program"
+      - "DORA performance tiers"
+      - "DORA report"
+      - "DORA Elite"
+      - "DORA and DX Core 4"
+      - "DORA dropped"
+      - "DORA edition"
+      - "DORA finding"
+      - "DORA fifth metric"
+      - "DORA five delivery"
+      - "DORA families"
+      - "DORA, SPACE"
+      - "DORA/SPACE"
+      - "DORA, CRA"
+      - "Google Cloud / DORA"
+references:
+  grouped: true
+  section_heading: "# 14) References"
+  group_heading: "**{name}**"
+  # cto §14 entry: "{n}. (S-{sid}) {title}. {url} {marker} Accessed {date}." The sid is
+  # the source's explicit S-id (sparse/decoupled from list position; labels run to S-54
+  # over 52 entries); marker is the per-source [P]/[S] datum (render extension).
+  entry_template: "{n}. (S-{sid:02d}) {title}. {url} {marker} Accessed {date}."
+  # The §14 audit resolves inline [S-NN] against the S-ids parsed from each entry's
+  # "(S-NN)" label, NOT the leading list numeral, because the S-ids are sparse.
+  entry_id_regex: "\\(S-(\\d+)\\)"
+archetypes:
+  model: Four-archetype CTO model (A-01..A-04)
+  view: separate
+parts:
+  # cto's committed output uses single-blank + "---" section separators. Part 1 and Part 2
+  # are each a SINGLE prose file (Section 4 crosswalks migrate as prose, but inside
+  # sections1-4.md rather than a standalone section4-crosswalks.md — a deferred cleanup now
+  # that piece_blanks makes per-part spacing configurable). Part 3 has multiple pieces, so
+  # it sets piece_blanks: 1 to keep the "---" section boundaries at a single blank line.
+  - file: cto-framework-part1-framework-and-crosswalks.md
+    banner_id: part1
+    prose: [sections1-4]
+    normalize: []
+  - file: cto-framework-part2-assessment-and-metrics.md
+    banner_id: part2
+    prose: [sections5-7]
+    normalize: []
+  # Part 3 has three pieces (§8-13 prose, the generated §14, and the Limitations note);
+  # piece_blanks: 1 keeps the "---"-separated section boundaries at a single blank line,
+  # as the committed oracle has them.
+  - file: cto-framework-part3-plans-toolkits-references.md
+    banner_id: part3
+    prose: [sections8-13, "§14:generated", limitations]
+    normalize: []
+    piece_blanks: 1
+banners:
+  part1: |
+    # World-Class CTO Competency Framework
+    ## Part 1 of 3: Framework and Crosswalks (Sections 1-4)
+    Version 1.0 | 2026-05-29 | Calibrated to a blended A-01 / A-02 / A-03 CTO
+
+    This report is delivered in three parts. Part 1 covers the Snapshot, Executive Summary, the 14-competency Framework, and the Crosswalk Tables. Part 2 covers Assessment, the Question Bank, and the KPI/OKR Library. Part 3 covers the 90/180-day plan, operating-model and sector modifiers, the board toolkit, failure modes, glossary, references, and limitations. KPI IDs (M-XX) cited here resolve to definitions in Part 2, Section 7. Source IDs (S-XX) resolve to Part 3, Section 14.
+
+    ---
+  part2: |
+    # World-Class CTO Competency Framework
+    ## Part 2 of 3: Assessment and Metrics (Sections 5-7)
+    Version 1.0 | 2026-05-29
+
+    Part 2 covers the Assessment Rubric (Section 5), the Interview and Reflection Question Bank (Section 6, all 14 competencies C-01 to C-14), and the KPI/OKR and Formulas Library (Section 7), which is the single source of truth for every metric ID (M-XX) referenced in Part 1.
+
+    ---
+  part3: |
+    # World-Class CTO Competency Framework
+    ## Part 3 of 3: Plans, Toolkits and References (Sections 8-14)
+    Version 1.0 | 2026-05-29
+
+    Part 3 covers the 90/180-Day Capability Plan (Section 8), Operating Model Patterns and Benchmarks (Section 9), Sector and Geography Modifiers (Section 10), the Board and Executive Engagement Toolkit (Section 11), Failure Modes and Anti-Patterns (Section 12), the Glossary and Abbreviations (Section 13), References (Section 14), and the closing Limitations and Confidence Note.
+
+    ---
+# Non-spine chrome for the rendered _shared/*.md contract views. The spine supplies the
+# rows (competencies, metrics, numbered sources, archetype roster); these blocks supply
+# the preambles and orchestration metadata the spine does not hold. The _shared views
+# are a SOFTER check (render cleanly + contain every C-/M-/A- ID), not the byte oracle.
+contract_views:
+  competencies:
+    preamble: |
+      The final CTO competency set: **14 competencies in 4 domains.** These IDs and names are fixed. Use them exactly everywhere, including Section 3 (tables), Section 4 (crosswalks), Section 5 (rubric), and Section 6 (question bank). Do not rename, renumber, merge, or add competencies. Overlaps from the candidate list are already merged here; do NOT re-create them.
+
+      The "Primary KPI refs" line for each competency lists the registry IDs (`_shared/kpi-registry.md`) Section 3 should reference (3 to 5 per competency, by ID only, never redefined). Each competency also carries its archetype weighting (which of A-01..A-04 weight it heavily vs lightly), using the defaults in `_shared/archetypes.md`.
+    orchestration: |
+      ## Merge ledger (do not re-create these as separate competencies)
+      - Candidate "Operating Model and Capability Maturity" (#17) -> merged into **C-11**; patterns/benchmarks in Section 9.
+      - Candidate "Global Regulatory and Compliance Awareness" (#18) -> merged into **C-13**; sector/geo detail in Section 10.
+      - Candidate "Intellectual Property and Technology Differentiation" (#13) -> threaded through **C-01** (strategy/moats) and **C-14** (narrative); weighted up for A-04.
+      - Candidate "External Technology Influence and Developer Relations" (#14) -> merged into **C-14**; weighted up for A-02.
+      - Technology Economics (C-03) cross-references FinOps (C-08) and Section 9 benchmarks rather than duplicating.
+
+      ## Domain-to-agent assignment for Section 3 (clean split, zero shared competencies)
+      - **Agent A:** Domain A (C-01..C-03) + Domain B (C-04..C-07). Seven competency tables.
+      - **Agent B:** Domain C (C-08..C-10) + Domain D (C-11..C-14). Seven competency tables.
+
+      ## Section 3 table template (every competency uses exactly this eight-part shape)
+      Definition; archetype weighting (A-01..A-04); proficiency levels (Practitioner, Advanced, Expert, World-Class) with observable behaviors; evidence signals; KPIs/OKRs (M-IDs only, leading vs lagging); anti-patterns (one-line, full treatment in Section 12); a 30 to 60 day practice drill; a "Try this next week" callout.
+  kpi_registry:
+    preamble: |
+      The single source of truth for metric identity. **32 metrics, IDs M-01 to M-32, contiguous, no gaps.** Section 3 competency tables reference these by ID only and never redefine a formula. **Section 7 (Agent H) expands each row** into full formula (numerator/denominator), data source, typical range with citation, and worked examples (5+). L = leading, Lag = lagging; some metrics legitimately serve as both (for example M-09 and M-26). Do NOT invent new M-IDs; if a needed metric is missing, flag it in the manifest.
+
+      DORA disambiguation: metrics M-01 to M-06 are **DORA (DevOps, Four Keys)** delivery metrics and DX Core 4 throughput proxies. Apply the Goodhart caution to all delivery/productivity metrics (M-01 to M-08): read as a counterbalanced set, never single numbers. M-29 tracks **EU DORA (Digital Operational Resilience Act)** regulatory readiness. Never write the bare term "DORA".
+    notes: |
+      ## Coverage check (every competency references >= 3)
+      C-01: M-25,26,18,15 | C-02: M-26,27,15,18 | C-03: M-14,15,16,17,18 | C-04: M-17,19,10,09 | C-05: M-01,02,25,08,07 | C-06: M-01,02,03,04,06 | C-07: M-27,28,25,14 | C-08: M-20,21,09,14 | C-09: M-09,04,10,11,12,13 | C-10: M-13,18,14 | C-11: M-22,20,07,25 | C-12: M-22,23,24,21,07 | C-13: M-28,29,12,13 | C-14: M-30,31,32,26.
+
+      ## Suggested worked examples for Section 7 (Agent H picks at least 5)
+      M-02 lead time for changes; M-03 change failure rate; M-09 SLO error-budget burn; M-04 failed-deployment recovery time; M-14 cloud unit cost / cost-per-transaction; M-17 technical-debt ratio; plus a bonus M-15 R&D spend as % of revenue.
+  sources:
+    preamble: |
+      Single source of truth for every citation in the report. Cite by the stable **S-ID** (for example `[S-07]`); reconciliation renumbers S-IDs into numbered Section 14 endnotes. **Valid S-IDs are sparse** (they run to S-54 over 52 entries, with gaps at S-40 and S-42); cite only the S-IDs listed here.
+
+      Access date for every entry: **2026-05-29.** Every URL was fetched or resolved live this session. Type = Primary/Official (P) or Secondary (S).
+
+      Integrity rules for content agents:
+      - Do NOT edit or append to this file (concurrent agents would corrupt it). To add a source, `WebFetch` the page, confirm the fact, record the access date 2026-05-29, then add a new S-ID row (set Type P or S); never cite ad hoc.
+      - Never fabricate. Tag anything you cannot verify live as `[UNVERIFIED - confirm before use]`.
+
+      DORA disambiguation: S-01 (DORA 2025) and S-02 (DORA core program) are **DORA (DevOps, Four Keys)**; S-30 is **EU DORA (Digital Operational Resilience Act)**. Never write the bare term where the sense is ambiguous.
+    notes: |
+      ## NOTES (orchestrator; carry these into the Limitations note)
+      - **Proprietary / executive-search instruments [S-44..S-50]:** Korn Ferry, Spencer Stuart, Heidrick & Struggles, Gartner, and the editorial CTO archetype groupings are proprietary, gated, or editorial. Crosswalks (Section 4) map to PUBLIC structure only, tagged [Public-documented] or [Inferred]. Do not reproduce proprietary cluster names, archetype codes, or rubrics.
+      - **DORA performance tiers (RESOLVED 2026-05-29):** the Elite/High/Medium/Low tiers were dropped in the 2025 DORA edition, which reframed around AI-assisted software development and seven team archetypes [S-01]. Section 7 typical ranges are mostly [UNVERIFIED]; the exceptions are the DX Core 4 2024 figures (M-03, M-06, M-08) backed by [S-54].
+      - **Regulatory dates [S-29..S-31]:** confirm the EU AI Act high-risk timeline (which faced simplification/possible-delay discussion in 2025), EU DORA, and the EU Cyber Resilience Act against the current Official Journal text before board use.
+  archetypes:
+    preamble: |
+      The CTO is the most heterogeneous technology C-suite role; this report reads every competency through a four-archetype model (A-01..A-04), handled per the Crosswalk Integrity Protocol (public taxonomy structure only, no proprietary reproduction). **A-IDs are locked; never rename or renumber.** The report is calibrated to a blended A-01 / A-02 / A-03 CTO; A-04 (R&D / deep-tech) is a weighting modifier. Every Section 3 competency carries a one-line archetype-weighting note using these IDs. The default competency-weighting profile and stage/model modifiers live in Section 3 and Section 1.

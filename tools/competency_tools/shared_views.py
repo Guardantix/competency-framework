@@ -83,7 +83,19 @@ def render_sources_view(sources: Sources, chrome: dict[str, str]) -> str:
             # against this list would land on the wrong source. Position-keyed roles
             # (cio) have sid=None -> falls back to n -> byte-identical.
             num = s.sid if s.sid is not None else n
-            entry = [f"{num}. **{s.title}** — {s.publisher}. {s.url}"]
+            # Publisher and marker are both optional and role-shaped: publisher-keyed
+            # roles (cio/coo) carry a publisher and render "— {publisher}.", while a
+            # sid-keyed role like cto carries no publisher but an explicit [P]/[S]
+            # {marker} (the same datum §14 renders). Emit each only when present, so
+            # cto shows its type marker (and no empty "— ." artifact) and the
+            # publisher-keyed roles render byte-identically to before.
+            head = f"{num}. **{s.title}**"
+            if s.publisher:
+                head += f" — {s.publisher}."
+            head += f" {s.url}"
+            if s.marker:
+                head += f" {s.marker}"
+            entry = [head]
             if s.ref_note:
                 entry.append(f"— {s.ref_note}")
             if s.confidence:

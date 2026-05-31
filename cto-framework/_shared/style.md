@@ -15,7 +15,7 @@ This report is calibrated to a **blended A-01 / A-02 / A-03 CTO** (Product/Engin
 **Peer scope:** separate CIO, CISO, and CDO/CAIO **exist**. Treat internal corporate IT (CIO), the broad security program (CISO), and enterprise data/AI governance (CDO/CAIO) as **partnerships** the CTO references but does not own. The CTO owns product technology, the engineering organization, security-by-design in the SDLC, and the engineering productization of data and AI. **Always note** that at the seed/early-stage end of scope the CTO commonly absorbs CIO/CISO/CDO scope.
 
 ## 2. Style rules
-- **No em-dashes anywhere.** Use commas, colons, parentheses, or restructure. (Reconciliation greps for the em-dash character and fails the build if any are found.)
+- **Standard dashes only.** The plain hyphen, em-dash (—), and en-dash (–) are all allowed. Only three exotic dash codepoints are banned: horizontal bar (U+2015), figure dash (U+2012), and minus sign (U+2212). (Reconciliation greps for those characters and fails the build if any are found.)
 - Board-ready, concise, coaching-oriented, zero fluff. Senior-executive reading level. Use second person ("you") for coaching moments; otherwise neutral executive prose.
 - Markdown tables must render cleanly (escape any literal pipe inside a cell).
 - Timestamp key claims with year ("As of 2025, ...").

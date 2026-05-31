@@ -10,7 +10,7 @@
 - 49 verified sources, all live-checked on 2026-05-29. All 49 are cited in-text; zero orphans, zero dangling references, zero fabricated entries. Roughly two-thirds are primary or official (standards bodies, regulators, NIST, ISO, EU).
 
 ## Integrity checks (all PASS)
-- No em-dashes or other forbidden dashes anywhere.
+- No forbidden dash codepoints (horizontal bar, figure dash, minus sign) anywhere; output is pure ASCII (em-dash and en-dash are permitted but unused).
 - DORA disambiguation applied everywhere (never bare "DORA").
 - All 31 KPIs (M-01..M-31) defined once in Section 7; every Section 3 reference resolves and is correctly labeled (111 direct bindings tested, 0 mislabels).
 - All 14 competencies (C-01..C-14) consistent across sections; one Section 3, one Section 4.

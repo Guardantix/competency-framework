@@ -12,6 +12,12 @@ __pycache__/
 # Lives here as the stable local source for `capabilities verify-anchors`; never committed.
 capabilities/_sfia-licensed/
 
+# Claude Code / Codex working directories
+.claude/
+.codex
+.worktrees/
+.superpowers/
+
 # OS / editor junk
 .DS_Store
 Thumbs.db

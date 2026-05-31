@@ -17,7 +17,7 @@ anchor: sfia-9                     # capability anchor; o*net fallback recorded 
 kpi_range: { prefix: M, first: 1, last: <N> }    # contiguous M-01..M-NN
 competency_range: { prefix: C, first: 1, last: <K> }
 source_count: <S>                  # exact Section 14 entry count (audited)
-forbidden_dashes: ["—", "–", "―", "‒", "−"]
+forbidden_dashes: ["―", "‒", "−"]   # exotic codepoints only; em-dash and en-dash are allowed
 dora_rule: true|false             # enforce DORA disambiguation
 parts:                            # the three rendered board files + their prose slices
   - { file: <...>-part1-...md, banner_id: part1, prose: [...], normalize: [...] }

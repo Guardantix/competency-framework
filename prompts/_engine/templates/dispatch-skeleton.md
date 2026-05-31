@@ -16,7 +16,7 @@ assignment skeleton. The orchestrator fills the role-specific fan-out from the d
 >    live this session, confirm it resolves, cite it inline as `[NEW-1]`, `[NEW-2]`,
 >    and record the full entry in your manifest. Do NOT edit `sources.md` (concurrent
 >    writes corrupt it).
-> 4. Obey `style.md`: no em-dashes, board-ready tone, confidence tags on crosswalks,
+> 4. Obey `style.md`: no exotic dashes, board-ready tone, confidence tags on crosswalks,
 >    the Crosswalk Integrity Protocol, and every role-specific disambiguation rule.
 > 5. Never fabricate a URL, date, or statistic. Tag anything unverifiable as
 >    `[UNVERIFIED - confirm before use]`. A tagged gap is the rewarded outcome.

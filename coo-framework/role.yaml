@@ -7,7 +7,8 @@ anchor: sfia-9
 kpi_range: { prefix: M, first: 1, last: 31 }
 competency_range: { prefix: C, first: 1, last: 14 }
 source_count: 53
-forbidden_dashes: ["—", "–", "―", "‒", "−"]
+# Exotic dash codepoints only; the em-dash and en-dash are allowed (see style.md).
+forbidden_dashes: ["―", "‒", "−"]
 # coo terminology disambiguation (style.md §7), generalized into banned-bare-term rules.
 # Containment semantics: a bare match contained within an allowed disambiguated form is
 # excused (e.g. "OpEx" inside "OpEx (operating expense)"). DORA here is EU-only.

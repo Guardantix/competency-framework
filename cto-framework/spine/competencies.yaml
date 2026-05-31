@@ -1,0 +1,129 @@
+domains:
+  - id: A
+    name: Technology Strategy and Vision
+    blurb: How the CTO sets technology direction, runs the innovation portfolio, and owns the economics of technology. Calibrated to a blended A-01 / A-02 / A-03 CTO, with A-04 (R&D / deep-tech) applied as a weighting modifier.
+
+  - id: B
+    name: Architecture and Engineering Excellence
+    blurb: How the CTO sets architectural direction, leads the engineering of the product, drives delivery performance, and productizes data and AI.
+
+  - id: C
+    name: Delivery, Platform and Operations
+    blurb: The substrate, reliability, security-by-design, and sourcing that turn engineering intent into reliable, defensible production capability.
+
+  - id: D
+    name: Organization, Governance and Influence
+    blurb: How the CTO shapes the engineering organization, governs technology and risk, and earns influence across the board, peer C-suite, and the external technical world.
+
+competencies:
+  - id: C-01
+    name: Technology Vision, Strategy and Bets
+    domain: A
+    definition: "Sets the multi-horizon technology direction: technology radar, North-star architecture, build-vs-buy-vs-partner posture, and where to place and where to kill bets. Folds in IP/differentiation as a strategic thread (weighted up for A-04)."
+    primary_kpi_refs: [M-25, M-26, M-18, M-15]
+    weighting: "Very High for A-02; High for A-01 and A-04; Medium for A-03."
+    maps_to: [CAP-strategy-roadmapping]
+
+  - id: C-02
+    name: R&D, Innovation and Emerging-Technology Management
+    domain: A
+    definition: "Runs the innovation portfolio: experimentation, horizon scanning, Technology Readiness Levels, and systems engineering where deep tech applies."
+    primary_kpi_refs: [M-26, M-27, M-15, M-18]
+    weighting: "Very High for A-04; High for A-02; Medium for A-01; Low for A-03."
+    maps_to: [CAP-discovery-validation, CAP-innovation-emerging-tech]
+
+  - id: C-03
+    name: Technology Economics and Build-vs-Buy
+    domain: A
+    definition: "Owns the economics of technology: R&D budget, capex/opex and software capitalization, cloud unit economics (FinOps partnership), engineering efficiency, ROI of bets. Cross-references Section 9 benchmarks."
+    primary_kpi_refs: [M-14, M-15, M-16, M-17, M-18]
+    weighting: "High for A-01 and A-03; Medium for A-02 and A-04."
+    maps_to: [CAP-financial-value, CAP-commercial-monetization]
+
+  - id: C-04
+    name: Enterprise and Software Architecture
+    domain: B
+    definition: "TOGAF-informed plus modern practice: evolutionary architecture and fitness functions, ISO/IEC/IEEE 42010, standards, interoperability, technical-debt management. Disambiguate architecture senses per style.md section 6."
+    primary_kpi_refs: [M-17, M-19, M-10, M-09]
+    weighting: "High for A-01, A-03, and A-04; Medium for A-02."
+    maps_to: [CAP-architecture]
+
+  - id: C-05
+    name: Product Engineering Leadership
+    domain: B
+    definition: "Where technology is the product: CPO partnership, shipping, time-to-market, product quality and craft."
+    primary_kpi_refs: [M-01, M-02, M-25, M-08, M-07]
+    weighting: "Very High for A-01; Medium for A-02 and A-03; Low for A-04."
+    maps_to: [CAP-software-delivery]
+
+  - id: C-06
+    name: Software Delivery Performance and Engineering Excellence
+    domain: B
+    definition: "DORA (DevOps, Four Keys), DX Core 4, SPACE/DevEx, CI/CD, testing, throughput and quality. Apply the Goodhart caution."
+    primary_kpi_refs: [M-01, M-02, M-03, M-04, M-06]
+    weighting: "Very High for A-01; High for A-03; Medium for A-04; Low for A-02."
+    maps_to: [CAP-software-delivery]
+
+  - id: C-07
+    name: Data, AI/ML Engineering and Productization
+    domain: B
+    definition: "Data platform, MLOps and model lifecycle, AI product strategy, model risk, generative/agentic adoption. Partner with CDO/CAIO; governance lives in C-13."
+    primary_kpi_refs: [M-27, M-28, M-25, M-14]
+    weighting: "High for A-01, A-02, and A-04; Medium for A-03."
+    maps_to: [CAP-data-management, CAP-ai-ml-productization]
+
+  - id: C-08
+    name: Platform and Infrastructure Engineering
+    domain: C
+    definition: "Hybrid/multi-cloud, infrastructure as code, SRE/reliability, internal developer platforms, CNCF platform maturity. Disambiguate platform sense per style.md section 6."
+    primary_kpi_refs: [M-20, M-21, M-09, M-14]
+    weighting: "Very High for A-03; Medium for A-01 and A-04; lightest for A-02."
+    maps_to: [CAP-platform-infrastructure]
+
+  - id: C-09
+    name: Technical Quality, Reliability and Security-by-Design
+    domain: C
+    definition: "SLOs and error budgets, resilience, secure SDLC (SSDF/SLSA/OpenSSF). Partner with the CISO; CTO owns security-by-design in product/SDLC."
+    primary_kpi_refs: [M-09, M-04, M-10, M-11, M-12, M-13]
+    weighting: "Very High for A-03; High for A-01 and A-04; lightest for A-02."
+    maps_to: [CAP-quality-reliability, CAP-application-security, CAP-threat-security-operations]
+
+  - id: C-10
+    name: Sourcing, Vendor, Open Source and Ecosystem
+    domain: C
+    definition: "Strategic sourcing, open-source strategy and OSPO, software-supply-chain integrity and SBOM, partner ecosystems, technology due diligence."
+    primary_kpi_refs: [M-13, M-18, M-14]
+    weighting: "High for A-02 and A-03; Medium for A-01 and A-04."
+    maps_to: [CAP-sourcing-vendor]
+
+  - id: C-11
+    name: Engineering Organization Design and Operating Model
+    domain: D
+    definition: "Team Topologies, product operating model, Conway's Law, spans and layers, scaling, engineering culture. Merges candidate Operating Model #17; full operating-model patterns in Section 9."
+    primary_kpi_refs: [M-22, M-20, M-07, M-25]
+    weighting: "High for A-01 and A-03; Medium for A-02 and A-04."
+    maps_to: [CAP-operating-model-org]
+
+  - id: C-12
+    name: Engineering Talent, Culture and Leadership Bench
+    domain: D
+    definition: "Hiring and leveling, SFIA-informed skills, staff-plus and management tracks, succession, retention, developer experience as a talent lever."
+    primary_kpi_refs: [M-22, M-23, M-24, M-21, M-07]
+    weighting: "High for A-01 and A-03; Medium for A-02 and A-04."
+    maps_to: [CAP-talent-workforce]
+
+  - id: C-13
+    name: Technology Governance, Risk and Responsible AI
+    domain: D
+    definition: "Architecture/technology governance, technical risk, AI governance, regulatory awareness. Merges candidate Regulatory #18; full sector/geo detail in Section 10. Partner with CIO/CISO/CAIO."
+    primary_kpi_refs: [M-28, M-29, M-12, M-13]
+    weighting: "High for A-02, A-03, and A-04; Medium for A-01."
+    maps_to: [CAP-governance-compliance, CAP-risk-internal-control, CAP-responsible-ai-ethics]
+
+  - id: C-14
+    name: Stakeholder Influence and Executive Communication
+    domain: D
+    definition: "CEO/Board/CPO/CFO/peer-C-suite/customers; translating technology into business value; roadmap and demand negotiation. Folds in External Technology Influence / Developer Relations (weighted up for A-02) and the IP/differentiation narrative."
+    primary_kpi_refs: [M-30, M-31, M-32, M-26]
+    weighting: "Very High for A-02; High for A-01 and A-04; Medium for A-03."
+    maps_to: [CAP-stakeholder-influence]

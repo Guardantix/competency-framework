@@ -1,5 +1,7 @@
 # RESEARCH PROMPT: World-Class CTO Competency Framework (v2, Claude Code edition)
 
+> **LEGACY PROMPT — DO NOT RUN AS-IS.** Since the Phase 2 migration, the **cto** framework is produced by the **spine + prose render pipeline** (`cto-framework/{role.yaml,spine/,prose/}` → `tools/competency_tools`), not by this prompt: the `output/` parts and `_shared/*.md` views are **rendered** and audited (`render cto`, `audit cto`, `validate cto`, from `tools/`), and `cto-framework/_scratch/` has been retired. Running the orchestrator + `_scratch` fan-out below would regenerate outside that pipeline and **overwrite the rendered, byte-exact canonical artifacts.** This file is retained only as the research-methodology of record until the prompt-engine migration (engine core + delta, as done for cio) lands.
+
 > Run this in Claude Code. It is written for an orchestrator + sub-agent workflow. Read Section 0 fully, draft a plan with TodoWrite, then execute the whole pipeline autonomously without pausing for me between steps.
 
 ---
@@ -29,7 +31,7 @@
   - `competencies.md`: the final 12-14 competencies grouped into the four domains, each with a one-line definition and a stable ID (e.g., `C-03`). Merge the known overlaps (Operating Model vs Org Design, Technology Economics vs FinOps/benchmarks, Governance vs Regulatory, IP vs External Influence) here so no downstream agent re-creates them.
   - `kpi-registry.md`: the KPI/OKR registry as a skeleton, one row per metric: stable ID (e.g., `M-12`), name, one-line definition, unit, leading/lagging tag. (The Section 7 agent later expands each into full formula, range, and worked example; Section 3 agents only reference IDs.)
   - `sources.md`: the master, deduped source list with verified URLs and access dates. Every citation used anywhere must trace to this file. An agent needing a new source appends it here rather than citing ad hoc.
-  - `style.md`: the binding constraints (no em-dashes, board-ready tone, confidence tags, fair-use and no-proprietary rules, plus the terminology disambiguation rules in 0.6) so every sub-agent inherits them.
+  - `style.md`: the binding constraints (no exotic dashes, board-ready tone, confidence tags, fair-use and no-proprietary rules, plus the terminology disambiguation rules in 0.6) so every sub-agent inherits them.
 - **Step 2, spawn parallel sub-agents on the Opus model via the Task tool.** Give each agent the five `_shared/` contracts plus its assignment, and require it to (a) use only the locked archetype model, competency set, and KPI IDs, (b) cite only from `sources.md` (appending new verified sources as needed), (c) obey `style.md`, and (d) write its output to a named file in `_scratch/` and return a short manifest (file path, sections covered, KPI IDs referenced, new sources added). Recommended fan-out (rebalance for load if needed):
   - Agent A: Section 3 competency tables, Domains A + B.
   - Agent B: Section 3 competency tables, Domains C + D.
@@ -38,7 +40,7 @@
   - Agent E: Section 7 (full KPI/OKR Library, expanding the registry, including the 5+ worked examples).
   - Agent F: Sections 8-13 (90/180 Plan, Operating Model, Sector/Geo, Board Toolkit, Failure Modes, Glossary).
 - **Step 3, run the sub-agents concurrently.** All assignments depend only on the Step-1 contracts, so they parallelize cleanly. Section 14 (References) is built from `sources.md` in Step 4, not by a sub-agent.
-- **Step 4, reconciliation pass (orchestrator).** Assemble the `_scratch/` outputs into the three `output/` files, then verify: every KPI reference resolves to the registry; competency names and IDs are consistent across all sections; archetype IDs and weightings are consistent everywhere; no duplicated failure-mode or operating-model content; Section 14 is built from the deduped `sources.md` with no orphan or fabricated entries; word budgets are roughly met; the terminology disambiguation rules are applied everywhere; no em-dashes anywhere. Fix inconsistencies directly, then write the closing Limitations and Confidence note into Part 3.
+- **Step 4, reconciliation pass (orchestrator).** Assemble the `_scratch/` outputs into the three `output/` files, then verify: every KPI reference resolves to the registry; competency names and IDs are consistent across all sections; archetype IDs and weightings are consistent everywhere; no duplicated failure-mode or operating-model content; Section 14 is built from the deduped `sources.md` with no orphan or fabricated entries; word budgets are roughly met; the terminology disambiguation rules are applied everywhere; no exotic dash codepoints (horizontal bar, figure dash, minus sign). Fix inconsistencies directly, then write the closing Limitations and Confidence note into Part 3.
 - **Step 5, print a one-screen summary:** the three output paths, word count per file, total source count, and any `[UNVERIFIED]` items I must confirm before using this with my Board, CEO, CPO, or investors.
 
 **0.4 Crosswalk Integrity Protocol (Korn Ferry / Spencer Stuart / Heidrick / Gartner / public archetype taxonomies).** These are proprietary or gated instruments, or third-party editorial taxonomies. For every mapping:
@@ -88,7 +90,7 @@ Build a rigorous, research-backed, world-class CTO competency framework I can us
 - **Public information only.** Do not reproduce proprietary or gated content. Paraphrase and cite. Obey fair-use limits: prefer paraphrase over quotation; any quote must be short and attributed.
 - **Facts over speculation.** Timestamp key claims with year and citation (e.g., "As of 2025, ..."). When authorities conflict (e.g., what to measure for developer productivity across DORA vs SPACE vs DevEx vs DX Core 4; whether time-to-restore is a throughput or stability measure; build-vs-buy in an AI-coding era; whether the CTO or CIO owns a given surface), present both views and the practical implication for a CTO.
 - **De-duplicate by reference.** Each KPI is defined once in the locked registry (`_shared/kpi-registry.md`) and expanded in the central KPI/OKR Library (Section 7); competency tables reference KPIs by ID (e.g., `M-12`) rather than re-defining them. Failure modes get a one-line mention in the Executive Summary and full treatment only in Section 12. Where a competency overlaps a later section (notably Operating Model, Technology Economics, and Regulatory awareness), cross-reference instead of repeating.
-- **Style:** No em-dashes anywhere in the output (use commas, colons, parentheses, or restructure). Apply the terminology disambiguation rules (0.6). Consistent terminology. Define jargon in the glossary. Markdown tables must render cleanly.
+- **Style:** The plain hyphen, em-dash, and en-dash are all fine; only the exotic dash codepoints (horizontal bar U+2015, figure dash U+2012, minus sign U+2212) are banned. Apply the terminology disambiguation rules (0.6). Consistent terminology. Define jargon in the glossary. Markdown tables must render cleanly.
 - **Recency:** Prioritize 2022-2026 sources for leadership and market trends; include foundational older sources where appropriate (for example Accelerate, 2018). Verify the current status/version of each item before citing.
 
 ## SOURCE SEED LIST (starting set; expand as needed, verify each)
@@ -204,7 +206,7 @@ Numbered endnotes with links and access dates, grouped by type (engineering and 
 - Consistency: KPIs defined once and referenced by ID; archetype IDs and weightings consistent; no duplicated failure-mode or operating-model content; terminology disambiguation applied everywhere per 0.6.
 - Archetype calibration: the chosen archetype(s) are stated in the Executive Summary and carried through Sections 3, 5, 6, and 8.
 - Global applicability: sector/geography modifiers present; regulatory status current.
-- Style: no em-dashes; tables render; terminology consistent; glossary complete.
+- Style: no exotic dash codepoints; tables render; terminology consistent; glossary complete.
 
 ## CLOSING DELIVERABLE: Limitations and Confidence Note (required, written into Part 3 during reconciliation)
 In 150-250 words, state: which sections are most and least defensible; which crosswalks are weakest and why (the public CTO archetype taxonomies and the executive-search instruments are likely the weakest, being editorial or gated); any figures or framework versions I should independently verify before using this with my Board, CEO, CPO, or investors (in particular the current DORA report edition and framing, framework versions, and any regulatory dates); and any places you inferred or estimated, including the archetype weightings. This is mandatory.

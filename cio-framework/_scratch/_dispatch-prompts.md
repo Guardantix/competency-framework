@@ -19,7 +19,7 @@ You are a content sub-agent writing part of a world-class CIO competency framewo
 4. /home/guardantix/workspace/vaults/competency-framework/cio-framework/_shared/style.md  (binding style + integrity rules; obey all)
 
 NON-NEGOTIABLE RULES:
-- NO EM-DASHES anywhere. Use commas, colons, parentheses, or restructure. (Checked mechanically.)
+- STANDARD DASHES ONLY: the plain hyphen, em-dash, and en-dash are all fine; only the exotic dash codepoints (horizontal bar U+2015, figure dash U+2012, minus sign U+2212) are banned. (Checked mechanically.)
 - Use ONLY the locked competency IDs/names and KPI IDs. Never invent or rename. Reference KPIs by ID (e.g., M-12) with a leading/lagging note; NEVER redefine a metric formula (that is Section 7 only).
 - Cite ONLY from sources.md using bracketed numbers [n]. The VALID CITATION RANGE is [1] to [__RANGE__] (these are the only numbers that exist). Do NOT cite a number outside this range.
 - DO NOT EDIT OR APPEND TO sources.md. (Six agents run concurrently; a shared write would corrupt the file.) If you genuinely need a source that is not in the valid range, you MUST fetch it live this session (WebSearch + WebFetch), confirm it resolves, then (a) cite it inline as [NEW-1], [NEW-2], etc., and (b) record it in your manifest under "New sources" with the full verified URL, publisher, date, and access date 2026-05-29. The orchestrator will assign it a permanent number during reconciliation. NEVER fabricate a URL, date, or statistic. Tag any claim you cannot verify live as [UNVERIFIED - confirm before use]. A tagged gap is rewarded; a fabricated citation is a critical failure.
