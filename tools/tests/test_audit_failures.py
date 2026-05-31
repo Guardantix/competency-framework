@@ -177,3 +177,47 @@ def test_citation_failures_numeric_and_s_id_and_width():
     # dangling citation is reported
     assert any("not in Section 14" in f for f in
                citation_failures("numeric", r"^(\d+)\.\s", 3, "ref [9]", sec14))
+
+
+def test_slice_section_heading_formats():
+    from competency_tools.audit import slice_section
+
+    # cio/coo: "## Section 7." (H2), ### subsections inside, ends at "## Section 8."
+    cio = "## Section 7. KPIs\n**M-01** x.\n### M-01 detail\nbody\n## Section 8. Plans\nz\n"
+    s = slice_section(7, [cio])
+    assert "**M-01**" in s and "### M-01 detail" in s and "Section 8" not in s
+
+    # cto: "# 7)" (H1), ## subsections inside, ends at next H1 "# 8)"
+    cto = "# 7) KPIs\n**M-01** x.\n## 7.1 table\n**M-02** y.\n# 8) Plans\nz\n"
+    s = slice_section(7, [cto])
+    assert "**M-01**" in s and "## 7.1 table" in s and "**M-02**" in s and "8) Plans" not in s
+
+    # cpo/ciso: "## 7)" (H2), ### subsections inside, ends at "## 8)"
+    cpo = "## 7) KPIs\n**M-01** x.\n### 7.1 table\n**M-02** y.\n## 8) Plans\nz\n"
+    s = slice_section(7, [cpo])
+    assert "**M-01**" in s and "### 7.1 table" in s and "**M-02**" in s and "8) Plans" not in s
+
+    # §14 is the last section -> runs to EOF
+    doc = "## 1) Intro\nx\n## 14) References\n1. A\n2. B\n"
+    s = slice_section(14, [doc])
+    assert "1. A" in s and "2. B" in s
+
+    # number boundary: section 7 must not match "17)" or "7.1)" subsection-as-start when a
+    # real "## 7)" precedes; and "## 17)" alone is not section 7
+    assert slice_section(7, ["## 17) Seventeen\nbody\n"]) == ""
+
+
+def test_slice_section_matches_committed_role_outputs():
+    from pathlib import Path
+
+    from competency_tools.audit import slice_section
+
+    root = Path(__file__).resolve().parents[2]
+    for role in ("cto", "cpo", "ciso", "cio"):
+        parts = sorted((root / f"{role}-framework" / "output").glob(f"{role}-framework-part*.md"))
+        assert parts, f"{role}: no output parts found"
+        texts = [p.read_text(encoding="utf-8") for p in parts]
+        s7 = slice_section(7, texts)
+        assert "M-0" in s7, f"{role}: §7 slice missing metrics (heading not matched?)"
+        s14 = slice_section(14, [texts[-1]])
+        assert s14.strip(), f"{role}: §14 slice empty (heading not matched?)"

@@ -6,16 +6,6 @@ from pathlib import Path
 from .config import load_role
 from .render import _CITE_PLACEHOLDERS
 
-# Section 14 (References) is sliced out of the last part before its numbered
-# entries are counted, so numbered lists elsewhere in the part (the §8 action
-# plan, the §11 deck outline, ...) are not miscounted as reference entries. The
-# anchor is line-start ^## ; ### subsections *inside* §14 are not matched, and
-# the slice ends at the next top-level heading or end-of-text.
-_SEC14 = re.compile(r"(?ms)^#{2}\s*Section\s+14\b.*?(?=^#{2}\s|\Z)")
-# Section 7 is the single source of truth for metric definitions (CLAUDE.md):
-# a metric counts as "defined" only when bolded here, not wherever **M-NN** may
-# also appear (a toolkit reference must not mask a deleted §7 definition).
-_SEC7 = re.compile(r"(?ms)^#{2,4}\s*Section\s+7\b.*?(?=^#{2}\s|\Z)")
 # A citation key that survived rendering (any lowercase slug). Any match did not
 # resolve to a source in sources.yaml and would leak into the board document.
 # The single documented exception is the "[n]" citation-convention placeholder
@@ -24,11 +14,26 @@ _SEC7 = re.compile(r"(?ms)^#{2,4}\s*Section\s+7\b.*?(?=^#{2}\s|\Z)")
 _UNRESOLVED_CITE = re.compile(r"\[([a-z][a-z0-9-]*)\]")
 
 
-def _section(pattern: re.Pattern, texts: list[str]) -> str:
+def slice_section(num: int, texts: list[str]) -> str:
+    """Return the text of section ``num`` (e.g. 7 or 14), tolerant of role heading
+    conventions: ``## Section 7.``, ``# 7)`` (H1), ``## 7)`` (H2), ``### Section 14``.
+    The slice ends at the next heading of the SAME-OR-SHALLOWER level, so ``### 7.1``
+    subsections stay inside §7 while the next sibling (``# 8)`` / ``## 8)`` /
+    ``## Section 8.``) ends it. §14, being the last section, runs to end-of-text.
+
+    Section 14 is sliced before counting reference entries so numbered lists elsewhere
+    (the §8 action plan, the §11 deck outline, ...) are not miscounted; Section 7 is
+    sliced so a metric counts as 'defined' only when bolded in §7 itself.
+    """
+    head = re.compile(rf"(?m)^(#{{1,4}})[ \t]*(?:Section[ \t]+)?0*{num}\b[.):]?")
     for txt in texts:
-        m = pattern.search(txt)
-        if m:
-            return m.group(0)
+        m = head.search(txt)
+        if not m:
+            continue
+        level = len(m.group(1))
+        rest = txt[m.end():]
+        nxt = re.compile(rf"(?m)^#{{1,{level}}}[ \t]").search(rest)
+        return txt[m.start():] if nxt is None else txt[m.start():m.end() + nxt.start()]
     return ""
 
 
@@ -122,7 +127,7 @@ def audit_role(role_yaml: Path) -> list[str]:
 
     # 3. every metric defined as bold in Section 7; 4. refs in range
     last = rc.kpi_last
-    sec7 = _section(_SEC7, [t for _, t in parts])
+    sec7 = slice_section(7, [t for _, t in parts])
     defined = {int(x) for x in re.findall(r"\*\*M-0*(\d+)", sec7)}
     for i in range(rc.kpi_first, last + 1):
         if i not in defined:
@@ -149,7 +154,7 @@ def audit_role(role_yaml: Path) -> list[str]:
     entry_id_regex = rc.references.get("entry_id_regex", r"^(\d+)\.\s")
     fail += citation_failures(
         rc.citation_style, entry_id_regex, rc.source_count,
-        whole, _section(_SEC14, [parts[-1][1]]),
+        whole, slice_section(14, [parts[-1][1]]),
     )
 
     # 7. CAP-* containment (spec §3.8 guard 1): capability IDs must not leak into board docs
