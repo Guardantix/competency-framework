@@ -122,3 +122,61 @@ def load_competencies(path: Path) -> Competencies:
         domains=[Domain(**d) for d in raw["domains"]],
         competencies=[Competency(**c) for c in raw["competencies"]],
     )
+
+
+@dataclass
+class CrosswalkCell:
+    competency: str
+    target: str = ""        # the mapped construct; empty when not mapped
+    note: str = ""          # one-line note (Tables A/B/C); unused by note-less Table D
+    confidence: str = ""    # High | Medium | Low; empty when not mapped (renders "n/a")
+    basis: str = "none"     # public-documented | inferred | none ("no public basis")
+    basis_note: str = ""    # trailing tag rationale (inferred cells)
+    source_key: str = ""    # source ref carried inside the tag (B/C public-documented)
+
+    @property
+    def mapped(self) -> bool:
+        return self.basis != "none"
+
+
+@dataclass
+class CrosswalkTable:
+    id: str
+    title: str
+    target_header: str
+    preamble: str
+    load_bearing: str
+    cells: list[CrosswalkCell]
+    note_column: bool = True
+
+
+@dataclass
+class Crosswalks:
+    intro: str
+    integrity_protocol: str
+    closing: str
+    tables: list[CrosswalkTable]
+
+
+def load_crosswalks(path: Path) -> Crosswalks:
+    raw = _load(path)
+    tables = [
+        CrosswalkTable(
+            id=t["id"],
+            title=t["title"],
+            target_header=t["target_header"],
+            preamble=t["preamble"],
+            load_bearing=t["load_bearing"],
+            note_column=t.get("note_column", True),
+            # Drop explicit YAML nulls so they fall back to the typed default ("")
+            # instead of a None overriding it and crashing render/validate.
+            cells=[CrosswalkCell(**{k: v for k, v in c.items() if v is not None}) for c in t["cells"]],
+        )
+        for t in raw["tables"]
+    ]
+    return Crosswalks(
+        intro=raw["intro"],
+        integrity_protocol=raw["integrity_protocol"],
+        closing=raw["closing"],
+        tables=tables,
+    )

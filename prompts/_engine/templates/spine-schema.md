@@ -67,6 +67,45 @@ groups:
       - { key: itil-4, title: ITIL 4, publisher: ..., url: ..., ref_note: ..., confidence: High }
 ```
 
+## `spine/crosswalks.yaml` (Section 4, rendered)
+
+Section 4 is rendered from this file via the `§4:crosswalks` part token (sibling to
+`§14:generated`), not from a prose slice. Structured cells carry the mapping; the
+intro / integrity-protocol / closing / per-table preamble + load-bearing blocks are
+author-voice chrome held next to the rows. Competency NAMES are not stored here —
+render looks them up from `competencies.yaml`, so a row cannot drift from the spine.
+Citation keys map to numbers at render time (like prose). `basis: none` is the honest
+"no public basis" cell (Crosswalk Integrity Protocol); render emits its target,
+confidence, and tag as the `no public basis` / `n/a` trio. `Medium` renders as `Med`.
+
+```yaml
+intro: |
+  <Section 4 lead paragraph>
+integrity_protocol: |
+  <the gated-family protocol paragraph>
+closing: |
+  <the "how to read these crosswalks" paragraph>
+tables:
+  - id: korn-ferry
+    title: "Table A: Competency to ..."     # rendered as "### {title}"
+    target_header: Korn Ferry factor (public) # the second column header
+    note_column: true                         # false for the open-standards table (no Note column)
+    preamble: |
+      <author paragraph; may cite [source-key]>
+    load_bearing: |
+      *Load-bearing citations:* [source-key] <publisher, year, access date>; ...
+    cells:
+      - { competency: C-01, target: "...", note: "...", confidence: High|Medium|Low,
+          basis: public-documented|inferred, source_key: <key, optional>, basis_note: "<tag tail>" }
+      - { competency: C-05, note: "<why it is a gap>", basis: none }   # "no public basis"
+```
+
+Tag rendering: `none` -> `no public basis`; `public-documented` -> `[Public-documented]`
+(+ ` [source_key]` if set); `inferred` -> `[Inferred] {basis_note}`. Validate with
+`competency validate <role>` (cells resolve to competencies, mapped cells carry
+confidence + basis, source_keys/inline citations resolve, each table covers all
+competencies once); the empty `output/` diff after `render` is the hard oracle.
+
 ## Prose (`prose/*.md`)
 
 Manifest-free, citation-keyed (`[itil-4]`, mapped to numbers at render time), free

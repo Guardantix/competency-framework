@@ -1,0 +1,197 @@
+import textwrap
+from pathlib import Path
+
+from competency_tools.cli import _validate_crosswalks
+from competency_tools.models import (
+    CrosswalkCell,
+    Crosswalks,
+    CrosswalkTable,
+    load_competencies,
+    load_crosswalks,
+    load_sources,
+)
+from competency_tools.render import apply_citations, render_crosswalks
+
+CIO = Path(__file__).resolve().parents[2] / "cio-framework"
+PART1 = CIO / "output" / "cio-framework-part1-framework-and-crosswalks.md"
+
+
+def test_rendered_crosswalks_match_committed_section4():
+    """The structured spine must reproduce the committed Section 4 byte-for-byte
+    (after key->number citation transform) — the issue-#8 oracle in miniature."""
+    cw = load_crosswalks(CIO / "spine" / "crosswalks.yaml")
+    names = {c.id: c.name for c in load_competencies(CIO / "spine" / "competencies.yaml").competencies}
+    number_map = load_sources(CIO / "spine" / "sources.yaml").number_map()
+
+    rendered = apply_citations(render_crosswalks(cw, names), number_map)
+    committed = PART1.read_text(encoding="utf-8")
+    section4 = committed[committed.index("## Section 4. Crosswalk Tables"):].rstrip()
+    assert rendered == section4
+
+
+def test_render_crosswalks_tag_and_no_public_basis():
+    cw = Crosswalks(
+        intro="I", integrity_protocol="P", closing="C",
+        tables=[CrosswalkTable(
+            id="t", title="Table X: themes", target_header="Theme", note_column=True,
+            preamble="pre", load_bearing="lb",
+            cells=[
+                CrosswalkCell(competency="C-01", target="Foo", note="n1",
+                              confidence="Medium", basis="public-documented", source_key="src"),
+                CrosswalkCell(competency="C-02", target="Bar", note="n2",
+                              confidence="High", basis="inferred", basis_note="reasoned"),
+                CrosswalkCell(competency="C-03", note="honest gap", basis="none"),
+            ],
+        )],
+    )
+    out = render_crosswalks(cw, {"C-01": "Alpha", "C-02": "Beta", "C-03": "Gamma"})
+    assert out.startswith("## Section 4. Crosswalk Tables\n\nI\n\nP\n\n### Table X: themes\n\npre\n\n")
+    assert "| Competency | Theme | Note | Confidence | Tag |" in out
+    # Medium abbreviates to Med; public-documented carries the source key inside the tag
+    assert "| C-01 Alpha | Foo | n1 | Med | [Public-documented] [src] |" in out
+    assert "| C-02 Beta | Bar | n2 | High | [Inferred] reasoned |" in out
+    # no-public-basis renders the n/a / "no public basis" trio
+    assert "| C-03 Gamma | no public basis | honest gap | n/a | no public basis |" in out
+    assert out.rstrip().endswith("\n\nC")
+
+
+def test_render_crosswalks_note_less_table_keeps_inline_citations():
+    cw = Crosswalks(
+        intro="I", integrity_protocol="P", closing="C",
+        tables=[CrosswalkTable(
+            id="d", title="Table D: open", target_header="Anchor", note_column=False,
+            preamble="pre", load_bearing="lb",
+            cells=[CrosswalkCell(competency="C-01", target="X [src]",
+                                 confidence="High", basis="public-documented")],
+        )],
+    )
+    out = render_crosswalks(cw, {"C-01": "Alpha"})
+    assert "| Competency | Anchor | Confidence | Tag |" in out
+    assert "| C-01 Alpha | X [src] | High | [Public-documented] |" in out
+    # inline keys survive render and are mapped by the caller's citation pass
+    assert apply_citations(out, {"src": 7}).count("[7]") == 1
+
+
+def test_render_crosswalks_escapes_table_breaking_chars():
+    cw = Crosswalks(
+        intro="I", integrity_protocol="P", closing="C",
+        tables=[CrosswalkTable(
+            id="t", title="Table X", target_header="Theme", note_column=True,
+            preamble="pre", load_bearing="lb",
+            cells=[CrosswalkCell(competency="C-01", target="Run | Grow | Transform",
+                                 note="line one\nline two", confidence="High",
+                                 basis="inferred", basis_note="x")],
+        )],
+    )
+    out = render_crosswalks(cw, {"C-01": "Alpha"})
+    row = next(ln for ln in out.splitlines() if ln.startswith("| C-01"))
+    assert "Run \\| Grow \\| Transform" in row  # pipes escaped, not column breaks
+    assert "line one line two" in row           # embedded newline flattened
+    assert row.count(" | ") == 4                 # 5 columns -> 4 real separators intact
+
+
+def test_validate_crosswalks_real_cio_is_clean():
+    comp_ids = [c.id for c in load_competencies(CIO / "spine" / "competencies.yaml").competencies]
+    keys = set(load_sources(CIO / "spine" / "sources.yaml").by_key)
+    assert _validate_crosswalks(CIO, comp_ids, keys) == []
+
+
+def test_validate_crosswalks_flags_schema_violations(tmp_path):
+    spine = tmp_path / "spine"
+    spine.mkdir()
+    (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
+        intro: "i [ghostintro]"
+        integrity_protocol: "p"
+        closing: "c"
+        tables:
+          - id: t
+            title: "T"
+            target_header: "Theme"
+            note_column: true
+            preamble: "pre [ghostpre]"
+            load_bearing: "lb [ghostlb]"
+            cells:
+              - competency: C-01      # out-of-enum confidence + bad basis_note citation
+                target: Foo
+                confidence: Bogus
+                basis: inferred
+                basis_note: r [ghostbasis]
+              - competency: C-99      # competency id not in the spine + bad note citation
+                note: x [ghostnote]
+                basis: none
+              - competency: C-02      # unresolved inline citation + bad source_key
+                target: Bar [nope]
+                confidence: High
+                basis: public-documented
+                source_key: ghost
+    """), encoding="utf-8")
+    problems = _validate_crosswalks(tmp_path, ["C-01", "C-02"], {"real"})
+    joined = "\n".join(problems)
+    assert "confidence must be" in joined          # Bogus confidence
+    assert "unknown competency id" in joined        # C-99
+    assert "unknown source [nope]" in joined        # inline citation in target
+    assert "source_key 'ghost'" in joined           # unresolved source_key
+    # chrome citations render into Section 4, so they are validated too
+    assert "crosswalks/intro: cites unknown source [ghostintro]" in joined
+    assert "crosswalks t/preamble: cites unknown source [ghostpre]" in joined
+    assert "crosswalks t/load_bearing: cites unknown source [ghostlb]" in joined
+    # note and basis_note also render into the row, so their citations are validated too
+    assert "crosswalks t/C-99: cites unknown source [ghostnote]" in joined
+    assert "crosswalks t/C-01: cites unknown source [ghostbasis]" in joined
+
+
+def test_validate_crosswalks_catches_single_char_key_and_skips_placeholder(tmp_path):
+    """A one-char typo like [x] must be flagged (render raises on it), while the
+    documented [n] citation placeholder must not be — validate now mirrors render's
+    _CITE_KEY/_CITE_PLACEHOLDERS, not a >=2-char pattern that silently skipped [x]."""
+    spine = tmp_path / "spine"
+    spine.mkdir()
+    (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
+        intro: "cite convention: [n]"
+        integrity_protocol: "p"
+        closing: "c"
+        tables:
+          - id: t
+            title: "T"
+            target_header: "Theme"
+            note_column: true
+            preamble: "pre"
+            load_bearing: "lb"
+            cells:
+              - competency: C-01
+                target: "Foo [x]"
+                confidence: High
+                basis: public-documented
+                source_key: real
+    """), encoding="utf-8")
+    problems = _validate_crosswalks(tmp_path, ["C-01"], {"real"})
+    joined = "\n".join(problems)
+    assert "crosswalks t/C-01: cites unknown source [x]" in joined  # single-char typo caught
+    assert "[n]" not in joined                                       # placeholder not flagged
+
+
+def test_load_crosswalks_drops_explicit_null_fields(tmp_path):
+    """An explicit YAML null must fall back to the typed default, not propagate as None."""
+    from competency_tools.models import load_crosswalks
+
+    spine = tmp_path / "spine"
+    spine.mkdir()
+    (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
+        intro: "i"
+        integrity_protocol: "p"
+        closing: "c"
+        tables:
+          - id: t
+            title: "T"
+            target_header: "Theme"
+            note_column: true
+            preamble: "pre"
+            load_bearing: "lb"
+            cells:
+              - competency: C-01
+                target: null
+                note: null
+                basis: none
+    """), encoding="utf-8")
+    cell = load_crosswalks(spine / "crosswalks.yaml").tables[0].cells[0]
+    assert cell.target == "" and cell.note == ""  # not None, not "None"
