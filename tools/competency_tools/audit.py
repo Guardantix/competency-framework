@@ -78,8 +78,9 @@ _INLINE_CITE = {
 def citation_failures(style: str, entry_id_regex: str, source_count: int,
                       whole: str, sec14_text: str) -> list[str]:
     """Style-aware, width-safe citation resolution (spec §3.3). Replaces the
-    \\d{1,2}-capped numeric-only checks so cto (109 sources) / cpo (103) and the
-    [S-NN]/[S#] styles resolve correctly."""
+    numeric-only \\d{1,2}-capped checks so the [S-NN]/[S#] styles (cto/ciso)
+    resolve, and ids that are wide or sparse (cto's labels run to S-54 over 52
+    §14 entries) are handled. cpo/cio/coo are dense numeric and unchanged."""
     fails: list[str] = []
     inline_re = _INLINE_CITE.get(style, _INLINE_CITE["numeric"])
     cites = {int(x) for x in re.findall(inline_re, whole)}
@@ -89,7 +90,14 @@ def citation_failures(style: str, entry_id_regex: str, source_count: int,
         fails.append(f"citations not in Section 14: {dangling}")
     if len(refs14) != source_count:
         fails.append(f"Section 14 has {len(refs14)} entries, expected {source_count}")
-    oor = sorted(n for n in cites if n < 1 or n > source_count)
+    # The valid id range is the set actually DEFINED in §14 (refs14), not 1..count:
+    # S-id labels can be SPARSE — cto's §14 has 52 entries but labels run to S-54
+    # (gaps at 40/42), so an upper bound of source_count would false-fail [S-54].
+    # `dangling` already catches any unresolved id; the range arm keeps a distinct
+    # message for an id below 1 or above the highest §14 label. For a dense numeric
+    # role max(refs14) == source_count, so cio is unchanged.
+    max_id = max(refs14) if refs14 else source_count
+    oor = sorted(n for n in cites if n < 1 or n > max_id)
     if oor:
         fails.append(f"citations out of range: {oor}")
     return fails

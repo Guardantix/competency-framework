@@ -203,6 +203,20 @@ def test_citation_failures_numeric_and_s_id_and_width():
                citation_failures("numeric", r"^(\d+)\.\s", 3, "ref [9]", sec14))
 
 
+def test_citation_failures_allows_sparse_s_ids():
+    from competency_tools.audit import citation_failures
+
+    # cto shape: 3 §14 entries but S-id labels are SPARSE (1, 2, 54 — gap, and the id
+    # is decoupled from list position). entry_id_regex reads the S-id, not the numeral.
+    sec14 = "1. (S-01) A\n2. (S-02) B\n3. (S-54) C\n"
+    eid = r"^\d+\.\s*\(S-(\d+)\)"
+    # source_count is the entry COUNT (3), not the max id; a cite to the high sparse id passes
+    assert citation_failures("s-id-padded", eid, 3, "see [S-02] and [S-54]", sec14) == []
+    # an id above the highest defined §14 label is still caught (dangling + out-of-range)
+    fails = citation_failures("s-id-padded", eid, 3, "see [S-99]", sec14)
+    assert any("not in Section 14" in f for f in fails)
+
+
 def test_slice_section_heading_formats():
     from competency_tools.audit import slice_section
 
