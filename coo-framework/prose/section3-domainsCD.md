@@ -1,10 +1,10 @@
-### Domain C - Risk, Resilience and Continuity, and Domain D - Organization, Transformation and People
+### Domain C: Risk, Resilience and Continuity
 
 Domain C is where the COO protects the operating engine: the operational risk appetite and control system (C-09), the continuity of important business services through disruption (C-10), and the safety record plus the operational execution of decarbonization and product-safety obligations (C-11). The regulation catalogue behind all three lives in Section 10; this section maps the behaviors, not the rule text. Domain D is where the COO shapes the engine itself: the operating model and shared-services design (C-12), the transformation portfolio that moves the organization between states (C-13), and the operational workforce and culture that run it day to day (C-14).
 
-## C-09 Operational Risk Management and Internal Control
+#### C-09 Operational Risk Management and Internal Control
 
-**Definition.** Owns operational risk appetite, control design, and risk quantification across the operation: the COSO Enterprise Risk Management framework [19], ISO 31000 [5], and the three-lines model, with compliance fluency threaded through. (The regulation catalogue lives in Section 10.)
+**Definition.** Owns operational risk appetite, control design, and risk quantification across the operation: the COSO Enterprise Risk Management framework [coso-erm], ISO 31000 [iso-31000], and the three-lines model, with compliance fluency threaded through. (The regulation catalogue lives in Section 10.)
 
 **Archetype emphasis and operations context.** Steady across all seven archetypes and a baseline for the Executor (A-01); it rises sharply in regulated-sector and critical-infrastructure contexts, where control evidence and audit closure become board-visible.
 
@@ -18,7 +18,7 @@ Domain C is where the COO protects the operating engine: the operational risk ap
 **Evidence signals.** Risk register and appetite statements, control-testing results, internal-audit and regulator outcomes, loss-event and near-miss logs, and the operational-risk section of the board or risk-committee pack.
 
 **KPIs/OKRs.** M-20 Operational Risk / Loss-Event Rate (lagging), M-21 Control Effectiveness / Audit-Finding Closure (leading), M-22 Impact-Tolerance Attainment (leading), M-29 Regretted Operational Attrition (lagging, read as a control-environment and key-person risk signal). Read M-20 against M-21: a falling loss rate with weak control coverage is luck, not control. Definitions live in Section 7.
-Load-bearing citations: [19], [5], [20].
+Load-bearing citations: [coso-erm], [iso-31000], [coso-ic].
 
 **Anti-patterns.** Treating the risk register as a compliance artifact that no operating decision ever consults; closing audit findings cosmetically while the underlying control gap persists; concentrating a critical process in one supplier, site, or person with no quantified exposure.
 
@@ -26,9 +26,9 @@ Load-bearing citations: [19], [5], [20].
 
 **Try this next week.** Pick your single largest concentration risk (supplier, site, or person) and write the one sentence that says what breaks if it fails and who owns the mitigation.
 
-## C-10 Business Continuity and Operational Resilience
+#### C-10 Business Continuity and Operational Resilience
 
-**Definition.** Keeps important business services running through disruption: ISO 22301 [4] business continuity management, crisis management and disaster recovery, and the operational resilience regulatory regime (impact tolerances for important business services under EU DORA [22] and UK PS21/3 [23]) where it applies. Here "operational resilience" names that specific regime, not resilience used loosely.
+**Definition.** Keeps important business services running through disruption: ISO 22301 [iso-22301] business continuity management, crisis management and disaster recovery, and the operational resilience regulatory regime (impact tolerances for important business services under EU DORA [eu-dora] and UK PS21/3 [uk-ps21-3]) where it applies. Here "operational resilience" names that specific regime, not resilience used loosely.
 
 **Archetype emphasis and operations context.** Highest for the Executor (A-01); it rises sharply in regulated financial-services and critical-infrastructure contexts, where impact tolerances and recovery evidence are supervised. In service and digital operations the binding constraint is usually a critical-service or third-party outage; in physical and industrial operations it is a site, supply, or asset disruption.
 
@@ -42,7 +42,7 @@ Load-bearing citations: [19], [5], [20].
 **Evidence signals.** Important-business-service register and impact-tolerance statements, scenario-test and tabletop results, post-incident reviews, recovery metrics from real events, and the operational-resilience attestation in the board or risk-committee pack.
 
 **KPIs/OKRs.** M-22 Impact-Tolerance Attainment (leading), M-23 Recovery Performance, RTO/RPO (lagging), M-24 Business-Continuity Test Coverage and Pass Rate (leading), M-20 Operational Risk / Loss-Event Rate (lagging). Treat M-24 as the leading proof that M-23 will hold when a real event arrives. Definitions live in Section 7.
-Load-bearing citations: [4], [22], [23].
+Load-bearing citations: [iso-22301], [eu-dora], [uk-ps21-3].
 
 **Anti-patterns.** Writing continuity plans that pass an audit but were never exercised against a real tolerance; equating disaster recovery with operational resilience and ignoring people, premises, and third-party dependencies; testing only benign scenarios so the severe-but-plausible case never gets rehearsed.
 
@@ -50,9 +50,9 @@ Load-bearing citations: [4], [22], [23].
 
 **Try this next week.** Name your top three important business services and state, for each, the longest outage the business can absorb before the harm becomes intolerable.
 
-## C-11 Health, Safety, Environment and Sustainability Operations
+#### C-11 Health, Safety, Environment and Sustainability Operations
 
-**Definition.** Owns the safety record and the operational execution of decarbonization and ESG obligations: ISO 45001 [6] occupational health and safety, ISO 14001 [7] environmental management, EHS performance, and supply-chain due-diligence and sustainability operations. The COO owns operational execution and the underlying operational data; the CFO and Chief Sustainability Officer own the external sustainability and financial reporting (for example under CSRD [30] and ISSB IFRS S1/S2 [32]).
+**Definition.** Owns the safety record and the operational execution of decarbonization and ESG obligations: ISO 45001 [iso-45001] occupational health and safety, ISO 14001 [iso-14001] environmental management, EHS performance, and supply-chain due-diligence and sustainability operations. The COO owns operational execution and the underlying operational data; the CFO and Chief Sustainability Officer own the external sustainability and financial reporting (for example under CSRD [eu-csrd] and ISSB IFRS S1/S2 [issb-ifrs]).
 
 **Archetype emphasis and operations context.** Highest for the Executor (A-01) and, for safety culture, the Mentor (A-03); it weights heavily in industrial, energy, and regulated-manufacturing contexts where injury rates, emissions, and product-safety findings are material and supervised.
 
@@ -66,7 +66,7 @@ Load-bearing citations: [4], [22], [23].
 **Evidence signals.** Incident and near-miss records, EHS audit and inspection outcomes, the operational emissions and energy dataset feeding the external report, product-safety and due-diligence findings logs, and the safety-and-sustainability section of the operating review.
 
 **KPIs/OKRs.** M-25 Total Recordable Incident Rate, TRIR (lagging), M-26 GHG Emissions Intensity / Decarbonization Progress (lagging), M-27 EHS / Product-Safety Compliance and Findings (leading), M-30 Employee Engagement / Safety-Culture Index (leading). Read the leading pair (M-27, M-30) as the early signal behind the lagging safety and emissions outcomes. Definitions live in Section 7.
-Load-bearing citations: [6], [7], [32].
+Load-bearing citations: [iso-45001], [iso-14001], [issb-ifrs].
 
 **Anti-patterns.** Treating safety and quality as a compliance checkbox rather than a line-owned culture; chasing the injury number through under-reporting instead of fewer incidents; claiming decarbonization through accounting and offsets while operational emissions hold flat.
 
@@ -74,7 +74,9 @@ Load-bearing citations: [6], [7], [32].
 
 **Try this next week.** Walk one operating site or critical workflow, ask the frontline what unsafe condition they have stopped reporting, and fix one thing they name.
 
-## C-12 Operating Model, Shared Services and Organization Design
+### Domain D: Organization, Transformation and People
+
+#### C-12 Operating Model, Shared Services and Organization Design
 
 **Definition.** Designs how operations are structured and delivered: the centralized, decentralized, federated, shared-services-and-GBS, or embedded choice, spans and layers, RACI, process-owner structures, and the design and run of shared services and Global Business Services. (Section 9 owns the operating-model patterns and benchmarks; cross-reference there.)
 
@@ -90,7 +92,7 @@ Load-bearing citations: [6], [7], [32].
 **Evidence signals.** Operating-model and organization-design decision memos, RACI and process-ownership maps, shared-services and Global Business Services scorecards, span-and-layer analyses, and the design rationale tying structure to strategy.
 
 **KPIs/OKRs.** M-02 Operating Cost or SG&A as % of Revenue (lagging), M-03 Cost-to-Serve (lagging), M-15 Service-Level, SLA/XLA, Attainment (lagging), M-19 Automation / Straight-Through-Processing Rate (leading). Read M-19 as the leading driver of the lagging cost and service outcomes; never trade M-02 down at the cost of M-15. Definitions live in Section 7; benchmarks live in Section 9.
-Load-bearing citations: [45], [40], [2].
+Load-bearing citations: [deloitte-gbs-2025], [mit-cisr], [apqc-pcf].
 
 **Anti-patterns.** Reorganizing the boxes while leaving decision rights and process ownership unchanged; centralizing for cost until service and responsiveness collapse, then re-decentralizing; standing up shared services without service-level governance, so cost falls and the internal customer revolts.
 
@@ -98,7 +100,7 @@ Load-bearing citations: [45], [40], [2].
 
 **Try this next week.** Find one decision that routinely escalates to you because no one owns it, and assign the decision right to the role closest to the work.
 
-## C-13 Transformation, Program and Portfolio Leadership
+#### C-13 Transformation, Program and Portfolio Leadership
 
 **Definition.** Leads large-scale operational transformation and the program and portfolio that delivers it: program-management-office and portfolio governance, mergers-and-acquisitions integration (post-merger integration), benefits realization, and change management.
 
@@ -114,7 +116,7 @@ Load-bearing citations: [45], [40], [2].
 **Evidence signals.** Portfolio dashboards and stage-gate decisions, benefits-realization tracking against the business case, post-merger-integration plans and synergy capture, change-adoption metrics, and the transformation narrative in the board pack.
 
 **KPIs/OKRs.** M-28 Transformation / Portfolio Health (both leading and lagging), M-06 Benefits Realization Rate (lagging), M-07 Operating-Plan, AOP, Attainment (lagging), M-12 Productivity / Continuous-Improvement Savings Rate (lagging). Treat M-28 as the leading health read that should predict the lagging M-06; a green portfolio with weak benefits is reporting theater. Definitions live in Section 7.
-Load-bearing citations: [18], [40], [42].
+Load-bearing citations: [pmi-standards], [mit-cisr], [apqc-osb].
 
 **Anti-patterns.** Declaring victory at go-live while the promised benefits never reach the P&L; running so many concurrent initiatives that none finish and the organization fatigues; serial reorganization that resets the baseline before any change compounds.
 
@@ -122,7 +124,7 @@ Load-bearing citations: [18], [40], [42].
 
 **Try this next week.** Take your largest in-flight program and write the single number in the operating P&L that will move if it succeeds, and the date it should start moving.
 
-## C-14 Talent, Culture and Frontline Leadership
+#### C-14 Talent, Culture and Frontline Leadership
 
 **Definition.** Builds the operational workforce and culture: workforce planning, frontline and field leadership, safety and continuous-improvement culture, succession, engagement, and span management. The COO owns frontline and operational workforce execution and safety culture; the CHRO owns enterprise HR strategy, policy, and the talent system.
 
@@ -138,19 +140,10 @@ Load-bearing citations: [18], [40], [42].
 **Evidence signals.** Workforce and capacity plans, succession and bench-strength reviews for operational roles, engagement and safety-culture survey trends, regretted-attrition analysis, span-of-control data, and frontline development and certification records.
 
 **KPIs/OKRs.** M-29 Regretted Operational Attrition (lagging), M-30 Employee Engagement / Safety-Culture Index (leading), M-25 Total Recordable Incident Rate, TRIR (lagging, as the hard outcome of safety culture), M-12 Productivity / Continuous-Improvement Savings Rate (lagging, as the output of an engaged improvement culture). Read M-30 as the leading signal behind the lagging M-29 and M-25. Definitions live in Section 7.
-Load-bearing citations: [41], [6], [42].
+Load-bearing citations: [wef-future-jobs], [iso-45001], [apqc-osb].
 
 **Anti-patterns.** Cutting frontline supervision and training to hit a cost target, then absorbing the attrition, quality, and safety cost later; treating engagement scores as a survey to administer rather than a condition to change; running spans so wide that first-line leaders manage by exception and never coach.
 
 **Practice drills.** For 60 days, spend scheduled time on the frontline each week, name the next two successors for every critical operating role, and close one capability gap surfaced on the floor.
 
 **Try this next week.** Identify the one frontline role whose turnover hurts most, talk to the people doing it, and act on the single retention driver they name.
-
-=== MANIFEST ===
-File: /home/guardantix/workspace/vaults/competency-framework/coo-framework/_scratch/section3-domainsCD.md
-Sections covered: Section 3 competency tables for Domain C (C-09, C-10, C-11) and Domain D (C-12, C-13, C-14)
-Competency IDs used: C-09, C-10, C-11, C-12, C-13, C-14
-KPI IDs referenced: M-02, M-03, M-06, M-07, M-12, M-15, M-19, M-20, M-21, M-22, M-23, M-24, M-25, M-26, M-27, M-28, M-29, M-30
-New sources (cited inline as [NEW-n]; full entry Title | Publisher | URL | date | access 2026-05-30, or "none"): none
-[UNVERIFIED] items: none
-Approx word count: 2740

@@ -1,0 +1,143 @@
+domains:
+  - id: A
+    name: Business Leadership and Operating Strategy
+    blurb: "The leadership core of the COO seat: turning strategy into a deliverable operating plan, the role clarity and complementarity that make a second-in-command effective, command of the operating numbers, and the executive communication that carries the operating story to every stakeholder."
+
+  - id: B
+    name: Operational Excellence and the Value Chain
+    blurb: "Where the COO builds and runs the machine: the improvement engine and end-to-end process system, the quality and service engine, the physical value chain, and the automation and AI that increasingly run all three."
+
+  - id: C
+    name: Risk, Resilience and Continuity
+    blurb: "Where the COO protects the operating engine: the operational risk appetite and control system, the continuity of important business services through disruption, and the safety record plus the operational execution of decarbonization and product-safety obligations."
+
+  - id: D
+    name: Organization, Transformation and People
+    blurb: "Where the COO shapes the engine itself: the operating model and shared-services design, the transformation portfolio that moves the organization between states, and the operational workforce and culture that run it day to day."
+
+competencies:
+  - id: C-01
+    name: Operating Strategy and Execution
+    domain: A
+    definition: "Translates corporate strategy into the operating plan and delivers it: strategy deployment (Hoshin Kanri), annual-operating-plan ownership, and the operating cadence that closes the say-do gap."
+    primary_kpi_refs: [M-07, M-06, M-01, M-28]
+    weighting: "Highest for Executor (A-01) and Change Agent (A-02); steady across all."
+    provenance: ""
+    maps_to: [CAP-strategy-roadmapping, CAP-roadmap-prioritization]
+
+  - id: C-02
+    name: CEO Partnership and Second-in-Command Effectiveness
+    domain: A
+    definition: "The COO-distinctive competency: role clarity and complementarity with the CEO, the cross-functional integrator and silo-buster mandate, and managing succession dynamics. (Role-ambiguity failure mode: Section 12.)"
+    primary_kpi_refs: [M-31, M-07, M-28]
+    weighting: "Defines the Other Half (A-04), Partner (A-05) and Heir Apparent (A-07); lighter for a pure Executor (A-01)."
+    provenance: ""
+    maps_to: [CAP-stakeholder-influence]
+
+  - id: C-03
+    name: Operating Performance and Financial Acumen
+    domain: A
+    definition: "Owns operating-P&L execution and the numbers that run the business: margin, operating expense, cost-to-serve, working-capital operations, and the operating-/business-review cadence. Partners with the CFO; does not own treasury or capital structure."
+    primary_kpi_refs: [M-01, M-02, M-03, M-04, M-05]
+    weighting: "Highest for Executor (A-01); high for all (the price of entry)."
+    provenance: "Merges candidate Operating Performance Metrics (#2) with Financial and Commercial Acumen (#3); KPI definitions live in Section 7."
+    maps_to: [CAP-financial-value]
+
+  - id: C-04
+    name: Stakeholder Influence and Executive Communication
+    domain: A
+    definition: "Carries the operating narrative to the Board, CEO, CFO, business-unit leaders, customers, regulators and the frontline, and manages demand and expectations across them."
+    primary_kpi_refs: [M-31, M-06, M-14]
+    weighting: "Highest for Other Half (A-04), Partner (A-05) and Heir Apparent (A-07); rising for Change Agent (A-02)."
+    provenance: ""
+    maps_to: [CAP-stakeholder-influence]
+
+  - id: C-05
+    name: Operational Excellence and Process Architecture
+    domain: B
+    definition: "Builds the improvement engine and the end-to-end process system: Lean, Six Sigma, the Toyota Production System, Theory of Constraints, standard work, plus APQC PCF process ownership, process mining, standardization and simplification."
+    primary_kpi_refs: [M-08, M-09, M-10, M-11, M-12]
+    weighting: "Highest for Change Agent (A-02) and Mentor (A-03); high for Executor (A-01)."
+    provenance: "Merges candidate Operational Excellence (#5) with Process Architecture / BPM (Business Process Management) (#6)."
+    maps_to: [CAP-operational-excellence]
+
+  - id: C-06
+    name: Quality, Service Management and Customer Experience
+    domain: B
+    definition: "Runs the quality system and the service engine: ISO 9001, voice of the customer, service operations and service-level (SLA/XLA) governance, and the customer-experience outcomes operations owns."
+    primary_kpi_refs: [M-09, M-13, M-14, M-15, M-16]
+    weighting: "Steady across all; rises in service and digital operations contexts."
+    provenance: ""
+    maps_to: [CAP-quality-reliability, CAP-customer-market-insight, CAP-experience-design, CAP-service-management]
+
+  - id: C-07
+    name: Supply Chain, Procurement and Logistics
+    domain: B
+    definition: "Plans and runs the physical value chain: ASCM SCOR DS processes, S&OP/IBP, sourcing, inventory, fulfillment and network design. Weights heavily for product and physical operations."
+    primary_kpi_refs: [M-13, M-17, M-18, M-05, M-04]
+    weighting: "Highest for Executor (A-01); heavy in physical and industrial operations."
+    provenance: ""
+    maps_to: [CAP-sourcing-vendor]
+
+  - id: C-08
+    name: Digital Operations, Automation and AI
+    domain: B
+    definition: "Deploys intelligent and agentic automation and AI-enabled operations and governs them operationally. Partners with the CIO/CDO/CAIO; references but does not own the technology platform or IT strategy."
+    primary_kpi_refs: [M-19, M-10, M-15, M-03]
+    weighting: "Highest for Change Agent (A-02); rising for all as automation scales."
+    provenance: "Service and shared-services design lives in C-12; service-level governance and customer quality in C-06; this competency owns the digital-operations and automation portion of candidate #9."
+    maps_to: [CAP-digital-operations-automation]
+
+  - id: C-09
+    name: Operational Risk Management and Internal Control
+    domain: C
+    definition: "Owns operational risk appetite, control design and risk quantification: COSO ERM, ISO 31000, the three-lines model. Threads compliance fluency; the regulation catalogue lives in Section 10."
+    primary_kpi_refs: [M-20, M-21, M-22, M-29]
+    weighting: "Steady across all; rises in regulated-sector contexts."
+    provenance: "Threads candidate Regulatory and Compliance Fluency (#14) on the control-and-compliance side; Section 10 owns the full regulation catalogue."
+    maps_to: [CAP-risk-internal-control]
+
+  - id: C-10
+    name: Business Continuity and Operational Resilience
+    domain: C
+    definition: "Keeps important business services running through disruption: ISO 22301, the operational-resilience regimes (EU DORA, UK PS21/3) where they apply, crisis management and BCM/DR. (Disambiguate the operational-resilience regime from loose \"resilience\".)"
+    primary_kpi_refs: [M-22, M-23, M-24, M-20]
+    weighting: "Highest for Executor (A-01); rises sharply in regulated and critical-infrastructure contexts."
+    provenance: ""
+    maps_to: [CAP-incident-resilience]
+
+  - id: C-11
+    name: Health, Safety, Environment and Sustainability Operations
+    domain: C
+    definition: "Owns the safety record and the operational execution of decarbonization and ESG: ISO 45001, ISO 14001, EHS, and supply-chain due-diligence and sustainability operations. Partners with the CFO/CSO on reporting; owns the underlying operational data. Weights heavily for industrial and regulated sectors."
+    primary_kpi_refs: [M-25, M-26, M-27, M-30]
+    weighting: "Highest for Executor (A-01) and Mentor (A-03, safety culture); heavy in industrial sectors."
+    provenance: "Threads candidate Regulatory and Compliance Fluency (#14) on the EHS, product-safety and sustainability-regulation side; Section 10 owns the full regulation catalogue."
+    maps_to: [CAP-governance-compliance]
+
+  - id: C-12
+    name: Operating Model, Shared Services and Organization Design
+    domain: D
+    definition: "Designs how operations are structured and delivered: centralized/decentralized/federated/shared-services-and-GBS/embedded choices, spans and layers, RACI, process-owner structures, and the design and run of shared services and Global Business Services. (Section 9 owns the patterns and benchmarks; cross-ref.)"
+    primary_kpi_refs: [M-02, M-03, M-15, M-19]
+    weighting: "Highest for Change Agent (A-02); the model choice re-weights by scale."
+    provenance: "Merges candidate Operating Model and Organization Design (#15) with the org-design portion of Talent/Culture (#17), and the structural-design-and-run portion of Service/Shared-Services/GBS (#9). Section 9 owns operating-model patterns and benchmarks."
+    maps_to: [CAP-operating-model-org]
+
+  - id: C-13
+    name: Transformation, Program and Portfolio Leadership
+    domain: D
+    definition: "Leads large-scale operational transformation and the program/portfolio that delivers it: PMO and portfolio governance, M&A integration (post-merger integration), benefits realization and change management."
+    primary_kpi_refs: [M-28, M-06, M-07, M-12]
+    weighting: "Defines the Change Agent (A-02); high for Heir Apparent (A-07)."
+    provenance: ""
+    maps_to: [CAP-portfolio-lifecycle, CAP-transformation-change]
+
+  - id: C-14
+    name: Talent, Culture and Frontline Leadership
+    domain: D
+    definition: "Builds the operational workforce and culture: workforce planning, frontline and field leadership, safety and continuous-improvement culture, succession, engagement and span management. Owns frontline and operational workforce execution; partners with the CHRO on enterprise HR."
+    primary_kpi_refs: [M-29, M-30, M-25, M-12]
+    weighting: "Defines the Mentor (A-03); high for Other Half (A-04) and Heir Apparent (A-07)."
+    provenance: "Absorbs the people portion of candidate Talent/Culture (#17); the org-design portion lives in C-12."
+    maps_to: [CAP-talent-workforce]

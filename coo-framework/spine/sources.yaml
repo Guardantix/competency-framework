@@ -1,0 +1,392 @@
+# Section 14 renders as `{sid}. {title} {url}` (+ " {ref_note}" when present), grouped
+# under `### {group}`, via role.yaml `references`. coo citation numbers are decoupled from
+# list position: source 53 (the reconciliation-added EU AI Act framework) sits in Group B
+# after entry 29 but is numbered 53, so every source carries an explicit `sid` and §14
+# uses `{sid}`. The title carries its own trailing punctuation; the _shared view uses
+# title/publisher/url.
+access_date: '2026-05-30'
+intro: All URLs accessed 2026-05-30. Entries marked "corroborated" had their official page confirmed via the official URL plus independent reputable sources on that date, because the official page blocks automated retrieval. At least half of the list is primary or official (standards bodies, regulators, official journals, peer-recognized research).
+groups:
+- name: Standards and frameworks (operations, quality, process, performance)
+  sources:
+  - key: scor-ds
+    sid: 1
+    title: ASCM, SCOR Digital Standard (SCOR DS), version 14.0 (2025).
+    publisher: ASCM (Association for Supply Chain Management)
+    url: https://www.ascm.org/corporate-solutions/standards-tools/scor-ds/
+    ref_note: ''
+    confidence: High
+  - key: apqc-pcf
+    sid: 2
+    title: APQC, Process Classification Framework (PCF), Cross-Industry version 7.4 (August 2024).
+    publisher: APQC
+    url: https://www.apqc.org/process-frameworks
+    ref_note: ''
+    confidence: High
+  - key: iso-9001
+    sid: 3
+    title: ISO, ISO 9001:2015 Quality management systems (current); ISO/FDIS 9001 at Final Draft stage, publication expected September 2026, three-year transition.
+    publisher: ISO
+    url: https://www.iso.org/standard/62085.html and https://www.iso.org/standard/88464.html
+    ref_note: (corroborated)
+    confidence: High
+  - key: iso-22301
+    sid: 4
+    title: ISO, ISO 22301:2019 Security and resilience, Business continuity management systems.
+    publisher: ISO
+    url: https://www.iso.org/standard/75106.html
+    ref_note: (corroborated)
+    confidence: High
+  - key: iso-31000
+    sid: 5
+    title: ISO, ISO 31000:2018 Risk management, Guidelines.
+    publisher: ISO
+    url: https://www.iso.org/standard/65694.html
+    ref_note: (corroborated)
+    confidence: High
+  - key: iso-45001
+    sid: 6
+    title: ISO, ISO 45001:2018 Occupational health and safety management systems.
+    publisher: ISO
+    url: https://www.iso.org/standard/63787.html
+    ref_note: (corroborated)
+    confidence: High
+  - key: iso-14001
+    sid: 7
+    title: ISO, ISO 14001:2026 Environmental management systems (4th edition, published 15 April 2026; three-year transition).
+    publisher: ISO
+    url: https://www.iso.org/standard/14001 ; https://www.iso.org/news/2026/04/iso-14001-2026-published
+    ref_note: (corroborated)
+    confidence: High
+  - key: iso-13053
+    sid: 8
+    title: ISO, ISO 13053:2011 Quantitative methods in process improvement, Six Sigma (Parts 1 and 2).
+    publisher: ISO
+    url: https://www.iso.org/standard/52901.html
+    ref_note: (corroborated)
+    confidence: High
+  - key: iso-18404
+    sid: 9
+    title: ISO, ISO 18404:2015 Quantitative methods in process improvement, Six Sigma and Lean, competencies.
+    publisher: ISO
+    url: https://www.iso.org/standard/62405.html
+    ref_note: (corroborated)
+    confidence: High
+  - key: iso-42001
+    sid: 10
+    title: ISO/IEC, ISO/IEC 42001:2023 Information technology, Artificial intelligence, Management system.
+    publisher: ISO/IEC
+    url: https://www.iso.org/standard/81230.html
+    ref_note: (corroborated)
+    confidence: High
+  - key: lean-lei
+    sid: 11
+    title: Lean Enterprise Institute, "What Is Lean" (Lean and the Toyota Production System).
+    publisher: Lean Enterprise Institute
+    url: https://www.lean.org/explore-lean/what-is-lean/
+    ref_note: ''
+    confidence: Medium
+  - key: asq-six-sigma
+    sid: 12
+    title: ASQ (American Society for Quality), "What Is Six Sigma? / Lean Six Sigma."
+    publisher: ASQ (American Society for Quality)
+    url: https://asq.org/quality-resources/six-sigma
+    ref_note: ''
+    confidence: Medium
+  - key: toc-goldratt
+    sid: 13
+    title: Theory of Constraints (E. Goldratt, "The Goal," 1984); TOCICO.
+    publisher: TOCICO
+    url: https://www.tocico.org/
+    ref_note: ''
+    confidence: Medium
+  - key: oliver-wight-ibp
+    sid: 14
+    title: Oliver Wight, Integrated Business Planning and advanced Sales and Operations Planning.
+    publisher: Oliver Wight
+    url: https://www.oliverwight-americas.com/services/integrated-business-planning-advanced-sales-operations-planning/
+    ref_note: ''
+    confidence: Medium
+  - key: balanced-scorecard
+    sid: 15
+    title: 'R. Kaplan and D. Norton, "The Balanced Scorecard: Measures That Drive Performance," Harvard Business Review, January-February 1992.'
+    publisher: Harvard Business Review
+    url: https://hbr.org/1992/01/the-balanced-scorecard-measures-that-drive-performance-2
+    ref_note: ''
+    confidence: High
+  - key: baldrige
+    sid: 16
+    title: 'NIST Baldrige Performance Excellence Program, Baldrige Excellence Framework (2025-2026 edition; Maturity Pathways: Establishing, Developing, Maturing).'
+    publisher: NIST Baldrige Performance Excellence Program
+    url: https://www.nist.gov/baldrige and https://baldrigefoundation.org/what-we-do/baldrige-excellence-framework/about-baldrige-framework.html
+    ref_note: ''
+    confidence: High
+  - key: efqm
+    sid: 17
+    title: EFQM, The EFQM Model 2025 (Direction, Execution, Results; seven criteria).
+    publisher: EFQM
+    url: https://efqm.org/the-efqm-model/
+    ref_note: ''
+    confidence: High
+  - key: pmi-standards
+    sid: 18
+    title: Project Management Institute, The Standard for Program Management and The Standard for Portfolio Management (4th editions, 2017).
+    publisher: Project Management Institute
+    url: https://www.pmi.org/standards
+    ref_note: ''
+    confidence: High
+- name: Risk, resilience, continuity and regulators
+  sources:
+  - key: coso-erm
+    sid: 19
+    title: COSO, Enterprise Risk Management, Integrating with Strategy and Performance (2017).
+    publisher: COSO
+    url: https://www.coso.org/guidance-erm
+    ref_note: ''
+    confidence: High
+  - key: coso-ic
+    sid: 20
+    title: COSO, Internal Control, Integrated Framework (2013).
+    publisher: COSO
+    url: https://www.coso.org/guidance-on-ic
+    ref_note: ''
+    confidence: High
+  - key: bis-op-resilience
+    sid: 21
+    title: Basel Committee on Banking Supervision (BIS), Principles for Operational Resilience (March 2021).
+    publisher: Basel Committee on Banking Supervision (BIS)
+    url: https://www.bis.org/bcbs/publ/d516.htm
+    ref_note: ''
+    confidence: High
+  - key: eu-dora
+    sid: 22
+    title: EU, Digital Operational Resilience Act (EU DORA), Regulation (EU) 2022/2554; applies from 17 January 2025. ESMA.
+    publisher: EU / ESMA
+    url: https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora
+    ref_note: ''
+    confidence: High
+  - key: uk-ps21-3
+    sid: 23
+    title: FCA, PS21/3 "Building operational resilience" (2021) and PRA SS1/21; important business services within impact tolerances by 31 March 2025.
+    publisher: FCA / PRA
+    url: https://www.fca.org.uk/publications/policy-statements/ps21-3-building-operational-resilience
+    ref_note: ''
+    confidence: High
+  - key: uk-ctp
+    sid: 24
+    title: 'Bank of England / PRA / FCA, Critical Third Parties oversight regime: PRA PS16/24 and FCA PS24/16, SS6/24 (final rules 12 November 2024; effective 1 January 2025).'
+    publisher: Bank of England / PRA / FCA
+    url: https://www.bankofengland.co.uk/prudential-regulation/publication/2024/november/operational-resilience-critical-third-parties-to-the-uk-financial-sector-policy-statement
+    ref_note: ''
+    confidence: High
+  - key: uk-incident-reporting
+    sid: 25
+    title: 'Bank of England / PRA / FCA, Operational incident and third-party reporting: PRA PS7/26 and FCA PS26/2 (published 18 March 2026; in force 18 March 2027).'
+    publisher: Bank of England / PRA / FCA
+    url: https://www.bankofengland.co.uk/prudential-regulation/publication/2026/march/operational-incident-and-third-party-reporting-policy-statement
+    ref_note: ''
+    confidence: High
+  - key: fsb-fire
+    sid: 26
+    title: Financial Stability Board, Format for Incident Reporting Exchange (FIRE), final report (15 April 2025).
+    publisher: Financial Stability Board
+    url: https://www.fsb.org/2025/04/format-for-incident-reporting-exchange-fire-final-report/
+    ref_note: ''
+    confidence: High
+  - key: nist-ai-rmf
+    sid: 27
+    title: NIST, AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1, January 2023).
+    publisher: NIST
+    url: https://www.nist.gov/itl/ai-risk-management-framework
+    ref_note: ''
+    confidence: High
+  - key: nist-ai-genai
+    sid: 28
+    title: NIST, AI RMF Generative AI Profile (NIST AI 600-1, July 2024).
+    publisher: NIST
+    url: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
+    ref_note: ''
+    confidence: High
+  - key: eu-ai-act-omnibus
+    sid: 29
+    title: EU, Artificial Intelligence Act, Regulation (EU) 2024/1689; Digital Omnibus political agreement of 7 May 2026 (high-risk Annex III deferred to 2 December 2027; embedded Annex I to 2 August 2028; watermarking to 2 December 2026; pending formal adoption). Council of the EU.
+    publisher: Council of the EU
+    url: https://www.consilium.europa.eu/en/press/press-releases/2026/05/07/artificial-intelligence-council-and-parliament-agree-to-simplify-and-streamline-rules/
+    ref_note: (corroborated)
+    confidence: High
+  - key: eu-ai-act-framework
+    sid: 53
+    title: European Commission, EU AI Act regulatory framework and phased application timeline (original and revised dates; AI Omnibus adopted 19 November 2025, political agreement 7 May 2026).
+    publisher: European Commission, Shaping Europe's Digital Future
+    url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+    ref_note: ''
+    confidence: High
+- name: Sustainability and EHS operations
+  sources:
+  - key: eu-csrd
+    sid: 30
+    title: EU, Corporate Sustainability Reporting Directive (CSRD) as amended by Omnibus I (Council adopted 24 February 2026; Official Journal 26 February 2026; revised ESRS targeted for FY2027 application). European Parliament Legislative Train.
+    publisher: European Parliament / EU
+    url: https://www.europarl.europa.eu/legislative-train/package-simplification-business/file-first-omnibus-package-on-sustainability-proposal-amending-csrd-and-csddd
+    ref_note: (corroborated)
+    confidence: High
+  - key: eu-csddd
+    sid: 31
+    title: EU, Corporate Sustainability Due Diligence Directive (CSDDD / CS3D) as amended by Omnibus I. European Commission.
+    publisher: European Commission / EU
+    url: https://commission.europa.eu/business-economy-euro/doing-business-eu/sustainability-due-diligence-responsible-business/corporate-sustainability-due-diligence_en
+    ref_note: (corroborated)
+    confidence: High
+  - key: issb-ifrs
+    sid: 32
+    title: IFRS Foundation / ISSB, IFRS S1 and IFRS S2 (issued 26 June 2023; effective annual reporting periods beginning on or after 1 January 2024).
+    publisher: IFRS Foundation / ISSB
+    url: https://www.ifrs.org/news-and-events/news/2023/06/issb-issues-ifrs-s1-ifrs-s2/
+    ref_note: ''
+    confidence: High
+  - key: uk-srs
+    sid: 33
+    title: UK Department for Business and Trade, UK Sustainability Reporting Standards (UK SRS S1 and S2), final versions published 25 February 2026 for voluntary use.
+    publisher: UK Department for Business and Trade
+    url: https://www.gov.uk/government/publications/uk-sustainability-reporting-standards-uk-srs-s1-and-uk-srs-s2
+    ref_note: ''
+    confidence: High
+  - key: ghg-protocol
+    sid: 34
+    title: GHG Protocol (WRI / WBCSD), Corporate Accounting and Reporting Standard (revision in progress).
+    publisher: GHG Protocol (WRI / WBCSD)
+    url: https://ghgprotocol.org/corporate-standard
+    ref_note: ''
+    confidence: High
+  - key: osha-recordkeeping
+    sid: 35
+    title: US OSHA / Department of Labor, recordkeeping and incidence-rate computation (TRIR = recordable cases x 200,000 / hours worked).
+    publisher: US OSHA / Department of Labor
+    url: https://www.osha.gov/recordkeeping
+    ref_note: ''
+    confidence: High
+  - key: eu-osha-directive
+    sid: 36
+    title: EU-OSHA, OSH Framework Directive 89/391/EEC.
+    publisher: EU-OSHA
+    url: https://osha.europa.eu/en/legislation/directives/the-osh-framework-directive/the-osh-framework-directive-introduction
+    ref_note: ''
+    confidence: High
+  - key: eu-gpsr
+    sid: 37
+    title: EU, General Product Safety Regulation (GPSR), Regulation (EU) 2023/988; applicable from 13 December 2024. EUR-Lex.
+    publisher: EU / EUR-Lex
+    url: https://eur-lex.europa.eu/eli/reg/2023/988/oj
+    ref_note: ''
+    confidence: High
+  - key: de-lksg
+    sid: 38
+    title: BAFA, German Supply Chain Due Diligence Act (LkSG); in force since 1 January 2023.
+    publisher: BAFA
+    url: https://www.bafa.de/EN/Supply_Chain_Act/supply_chain_act_node.html
+    ref_note: ''
+    confidence: High
+- name: Governance, board and research
+  sources:
+  - key: nacd-risk
+    sid: 39
+    title: 'NACD (National Association of Corporate Directors), board risk-oversight guidance ("A Call to Action: Elevate Board Risk Oversight," 2024).'
+    publisher: National Association of Corporate Directors
+    url: https://www.nacdonline.org/
+    ref_note: ''
+    confidence: Medium
+  - key: mit-cisr
+    sid: 40
+    title: MIT CISR, "Ten Capabilities to Accelerate Your Digital Transformation" / Future Ready research (Woerner, Sebastian, Weill, 2022).
+    publisher: MIT Center for Information Systems Research
+    url: https://cisr.mit.edu/publication/2022_0901_TenCapabilities_WoernerSebastianWeill
+    ref_note: ''
+    confidence: High
+  - key: wef-future-jobs
+    sid: 41
+    title: World Economic Forum, Future of Jobs Report 2025 (January 2025).
+    publisher: World Economic Forum
+    url: https://www.weforum.org/publications/the-future-of-jobs-report-2025/
+    ref_note: (corroborated)
+    confidence: Medium
+- name: Research, analyst and benchmark (industry surveys)
+  sources:
+  - key: apqc-osb
+    sid: 42
+    title: APQC, Open Standards Benchmarking.
+    publisher: APQC
+    url: https://www.apqc.org/resources/benchmarking/open-standards-benchmarking
+    ref_note: ''
+    confidence: High
+  - key: hackett-group
+    sid: 43
+    title: The Hackett Group, process benchmarking and world-class performance (top-quartile efficiency and effectiveness).
+    publisher: The Hackett Group
+    url: https://www.thehackettgroup.com/process-benchmarking-hackett/
+    ref_note: ''
+    confidence: Medium
+  - key: gartner-sct25
+    sid: 44
+    title: Gartner, Supply Chain Top 25 (2025; announced 18 June 2025).
+    publisher: Gartner
+    url: https://www.gartner.com/en/supply-chain/research/supply-chain-top-25
+    ref_note: (corroborated)
+    confidence: Medium
+  - key: deloitte-gbs-2025
+    sid: 45
+    title: Deloitte, 2025 Global Business Services (GBS) Survey (14th edition; about 55% of organizations with a global GBS leader achieved over 20% average savings; about 58% on a GenAI journey).
+    publisher: Deloitte
+    url: https://www.deloitte.com/us/en/services/consulting/services/shared-services-survey.html
+    ref_note: ''
+    confidence: Medium
+  - key: bain-operating-model
+    sid: 46
+    title: Bain & Company, operating-model and operations research ("Winning Operating Models," 2014; "Procurement, Redesigned for Uncertainty," July 2025).
+    publisher: Bain & Company
+    url: https://www.bain.com/insights/
+    ref_note: ''
+    confidence: Medium
+  - key: bcg-operating-model
+    sid: 47
+    title: BCG (Boston Consulting Group), "If You're a Global Business, You Need a New Operating Model" (October 2025).
+    publisher: Boston Consulting Group
+    url: https://www.bcg.com/publications/2025/global-businesses-need-new-operating-model
+    ref_note: (corroborated)
+    confidence: Medium
+- name: Executive-search and leadership (public)
+  sources:
+  - key: bennett-miles-hbr
+    sid: 48
+    title: 'N. Bennett and S. A. Miles, "Second in Command: The Misunderstood Role of the Chief Operating Officer," Harvard Business Review, May 2006.'
+    publisher: Harvard Business Review
+    url: https://hbr.org/2006/05/second-in-command-the-misunderstood-role-of-the-chief-operating-officer
+    ref_note: ''
+    confidence: High
+  - key: riding-shotgun
+    sid: 49
+    title: 'N. Bennett and S. A. Miles, "Riding Shotgun: The Role of the COO," Stanford University Press (2006; later editions).'
+    publisher: Stanford University Press
+    url: https://www.sup.org/books/business/riding-shotgun-0
+    ref_note: ''
+    confidence: High
+  - key: korn-ferry
+    sid: 50
+    title: 'Korn Ferry, Leadership Architect public structure (four factors: Thought, Results, People, Self; twelve clusters; thirty-eight competencies; stallers and derailers).'
+    publisher: Korn Ferry
+    url: https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
+    ref_note: ''
+    confidence: Medium
+  - key: spencer-stuart
+    sid: 51
+    title: Spencer Stuart, "2024 CEO Transitions" (February 2025; COOs/presidents = 40% of S&P 1500 CEO appointments) and "Fortune 500 C-Suite Snapshot 2024."
+    publisher: Spencer Stuart
+    url: https://www.spencerstuart.com/research-and-insight/2024-ceo-transitions
+    ref_note: ''
+    confidence: Medium
+  - key: heidrick-struggles
+    sid: 52
+    title: 'Heidrick & Struggles, "Route to the Top 2025" (April 2025) and "Fintech COOs: Redefining the role for a new industry."'
+    publisher: Heidrick & Struggles
+    url: https://www.heidrick.com/en/insights/chief-executive-officer/route-to-the-top-2025-interactive-dashboard
+    ref_note: ''
+    confidence: Medium

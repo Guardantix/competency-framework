@@ -1,5 +1,7 @@
 # Orchestrator notes (not a deliverable)
 
+> **Phase 2 migration (2026-05-31).** The committed `output/` was migrated into the canonical `spine/{sources,kpi-registry,competencies,archetypes}.yaml` + `prose/*.md` + `role.yaml` shape and now renders byte-exact via `tools/competency_tools`. These notes are retained as the historical authoring record; `_assemble.py` and the section drafts below are superseded by the spine.
+
 Run date 2026-05-30. Calibration: general / global defaults confirmed by the user (industry-agnostic, scale-agnostic, full operating-model spread, weight across all seven Bennett and Miles archetypes). See style.md Section 1.
 
 ## Orchestrator-verified version strings (my own WebSearch/WebFetch, 2026-05-30) -- HIGH confidence

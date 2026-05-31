@@ -10,7 +10,7 @@ This rubric scores every competency (C-01 through C-14) on a single 0 to 4 behav
 | 1 | Reactive | Acts only when a problem surfaces. Metrics exist but are tracked inconsistently; firefighting dominates; outcomes are anecdotal and not reproducible across the operation. |
 | 2 | Practitioner | Runs a standard, documented approach with a defined cadence. Targets are set and mostly met for the core of the operation; performance is stable but not yet systematically improving. |
 | 3 | Advanced | Drives sustained improvement against a counterbalanced metric set (for example cost against quality, safety, and service). Owns a closed-loop operating rhythm; results hold across sites, services, or business units, not just pilots. |
-| 4 | World-Class | Sets the benchmark others calibrate to: top-quartile, durable outcomes verified by external benchmarking [43], anticipates rather than reacts, and the capability survives a leadership change because it is embedded in the system and the people. Evidence is independently auditable. |
+| 4 | World-Class | Sets the benchmark others calibrate to: top-quartile, durable outcomes verified by external benchmarking [hackett-group], anticipates rather than reacts, and the capability survives a leadership change because it is embedded in the system and the people. Evidence is independently auditable. |
 
 A useful tie-break between 2 and 3 is reproducibility: a Practitioner gets a good result; an Advanced operator gets it again, predictably, somewhere else. Between 3 and 4 the tie-break is durability under stress and absence of key-person dependency.
 
@@ -57,11 +57,11 @@ Pair each action with the metric it should move, by ID (for example a C-07 actio
 Score on documents and outcomes, not interviews alone. Request and review:
 
 - the annual operating plan, and the operating-review, monthly-business-review (MBR), and quarterly-business-review (QBR) packs (cadence, owner, action closure)
-- process maps and the end-to-end process architecture (APQC PCF alignment [2]), plus any process-mining output
-- Sales and Operations Planning and Integrated Business Planning (S&OP/IBP) records: forecast accuracy, the executive S&OP decision log [14]
-- quality and safety reports: nonconformance and complaint logs, audit results, the incident and recordable-injury record [35]
+- process maps and the end-to-end process architecture (APQC PCF alignment [apqc-pcf]), plus any process-mining output
+- Sales and Operations Planning and Integrated Business Planning (S&OP/IBP) records: forecast accuracy, the executive S&OP decision log [oliver-wight-ibp]
+- quality and safety reports: nonconformance and complaint logs, audit results, the incident and recordable-injury record [osha-recordkeeping]
 - supply-chain and service scorecards: supplier performance, On-Time-In-Full, service-level (SLA/XLA) attainment
-- business-continuity and operational-resilience documentation: important business services map, impact tolerances, test and exercise results [4][23]
+- business-continuity and operational-resilience documentation: important business services map, impact tolerances, test and exercise results [iso-22301][uk-ps21-3]
 - transformation and program-portfolio decks: benefits-realization tracking, stage-gate and RAG history
 - Board and CEO/CFO decks and minutes (how operations are narrated and challenged)
 - talent and workforce plans: span-of-control data, succession bench, attrition and engagement results
@@ -141,7 +141,7 @@ For each competency (C-01 through C-14) below: 5 to 7 questions tagged (B) behav
 5. (S) Your Lean program is producing certificates and events but flat results. What do you change?
 6. (B) Describe establishing process ownership (Business Process Management, the process discipline) across functional boundaries.
 
-**What a great answer includes:** a real improvement engine (standard work, the Toyota Production System, the system constraint addressed first), end-to-end ownership via the APQC PCF [2], and durable gains across M-08, M-09, M-10, M-11, and M-12 (all lagging).
+**What a great answer includes:** a real improvement engine (standard work, the Toyota Production System, the system constraint addressed first), end-to-end ownership via the APQC PCF [apqc-pcf], and durable gains across M-08, M-09, M-10, M-11, and M-12 (all lagging).
 
 **Red-flag answers:** Lean as events and belts with no validated savings (certification theater); local optimization that worsens the whole; tools cited with no constraint logic; improvements that evaporate when attention moves.
 
@@ -149,7 +149,7 @@ For each competency (C-01 through C-14) below: 5 to 7 questions tagged (B) behav
 
 ### C-06 Quality, Service Management and Customer Experience
 
-1. (B) Walk me through the quality management system you ran (for example ISO 9001 [3]). What did it actually prevent?
+1. (B) Walk me through the quality management system you ran (for example ISO 9001 [iso-9001]). What did it actually prevent?
 2. (C) Escaped defects to customers are rising while internal yield looks fine. Diagnose the gap.
 3. (S) A high-revenue customer is missing its service-level targets. How do you respond this week and structurally?
 4. (B) Tell me about building or fixing a voice-of-the-customer loop that changed operations.
@@ -171,7 +171,7 @@ For each competency (C-01 through C-14) below: 5 to 7 questions tagged (B) behav
 5. (S) Forecast accuracy is poor and everyone blames sales. How do you improve it across the chain?
 6. (B) Describe building supplier performance management that changed supplier behavior.
 
-**What a great answer includes:** command of the plan-source-make-deliver chain (ASCM SCOR DS [1]), a genuine cross-functional S&OP/IBP [14], and the service-versus-working-capital trade-off managed explicitly through M-13 (Lag), M-17 (leading), M-18 (Lag), M-05 (Lag), and M-04 (Lag).
+**What a great answer includes:** command of the plan-source-make-deliver chain (ASCM SCOR DS [scor-ds]), a genuine cross-functional S&OP/IBP [oliver-wight-ibp], and the service-versus-working-capital trade-off managed explicitly through M-13 (Lag), M-17 (leading), M-18 (Lag), M-05 (Lag), and M-04 (Lag).
 
 **Red-flag answers:** inventory cut with no service or risk view; S&OP as a forecast meeting with no decisions; single-sourcing with no resilience plan; blaming one function for chain-wide forecast error.
 
@@ -184,7 +184,7 @@ For each competency (C-01 through C-14) below: 5 to 7 questions tagged (B) behav
 3. (S) A deployed model degrades and starts producing bad operational decisions. How do you detect, contain, and recover?
 4. (B) Tell me about an automation that failed or was abandoned. Why, and what did you learn?
 5. (S) The CIO owns the platform; you own the operational outcome. How do you partner without blurring accountability?
-6. (B) Describe governing automation risk operationally (for example via NIST AI RMF [27] or ISO/IEC 42001 [10]).
+6. (B) Describe governing automation risk operationally (for example via NIST AI RMF [nist-ai-rmf] or ISO/IEC 42001 [iso-42001]).
 
 **What a great answer includes:** automation tied to operational outcomes, a clear CIO/CDO/CAIO partnership (operational deployment and governance, not the platform or IT strategy), and value plus control evidenced by M-19 (leading), M-10 (Lag), M-15 (Lag), and M-03 (Lag), with explicit human-in-the-loop and model-risk guardrails.
 
@@ -199,7 +199,7 @@ For each competency (C-01 through C-14) below: 5 to 7 questions tagged (B) behav
 3. (S) The business wants to ship faster; a key control slows it. How do you resolve the tension?
 4. (B) Tell me about running the three-lines model so the second line added value, not just friction.
 5. (S) An audit finding has lingered past its due date twice. How do you fix the closure system?
-6. (B) Describe quantifying an operational risk to make a real investment trade-off (COSO ERM [19], ISO 31000 [5]).
+6. (B) Describe quantifying an operational risk to make a real investment trade-off (COSO ERM [coso-erm], ISO 31000 [iso-31000]).
 
 **What a great answer includes:** risk appetite that actually constrains choices, control design integrated with operations, the three-lines model used well, and outcomes via M-20 (Lag), M-21 (leading), M-22 (leading), and the people-risk read M-29 (Lag). The regulation catalogue lives in Section 10.
 
@@ -213,10 +213,10 @@ For each competency (C-01 through C-14) below: 5 to 7 questions tagged (B) behav
 2. (C) A critical site or service goes down with no warning. Run the first 24 hours and the post-incident hardening.
 3. (S) A severe-but-plausible scenario shows a service cannot stay within tolerance. How do you close the gap and what do you tell the Board?
 4. (B) Tell me about a continuity exercise that exposed a real weakness. What changed?
-5. (S) A critical third party (or under EU DORA [22], an ICT provider) is your single point of failure. How do you manage it?
-6. (B) Describe maturing continuity from a binder (ISO 22301 [4]) into tested operational resilience.
+5. (S) A critical third party (or under EU DORA [eu-dora], an ICT provider) is your single point of failure. How do you manage it?
+6. (B) Describe maturing continuity from a binder (ISO 22301 [iso-22301]) into tested operational resilience.
 
-**What a great answer includes:** the operational-resilience regime handled precisely (important business services, impact tolerances, EU DORA [22], UK PS21/3 [23] where they apply), real scenario testing, and outcomes via M-22 (leading), M-23 (Lag), M-24 (leading), and M-20 (Lag). Distinguish the regime from loose "resilience".
+**What a great answer includes:** the operational-resilience regime handled precisely (important business services, impact tolerances, EU DORA [eu-dora], UK PS21/3 [uk-ps21-3] where they apply), real scenario testing, and outcomes via M-22 (leading), M-23 (Lag), M-24 (leading), and M-20 (Lag). Distinguish the regime from loose "resilience".
 
 **Red-flag answers:** a continuity plan never exercised; "resilience" used loosely with no important-business-service or impact-tolerance concept; recovery targets asserted but never proven; under-investing until a crisis forces it.
 
@@ -227,11 +227,11 @@ For each competency (C-01 through C-14) below: 5 to 7 questions tagged (B) behav
 1. (B) Walk me through how you improved a safety record. What changed in the culture, not just the rules?
 2. (C) A serious safety incident occurs at a site. Lead the response, the investigation, and the systemic prevention.
 3. (S) A production target and a safety concern collide on the floor. How do you decide and what does it signal?
-4. (B) Tell me about delivering an operational decarbonization or environmental improvement (ISO 14001 [7]).
-5. (S) Supply-chain due-diligence obligations (for example CSDDD [31], LkSG [38]) flag a supplier risk. How do you operationalize the response?
+4. (B) Tell me about delivering an operational decarbonization or environmental improvement (ISO 14001 [iso-14001]).
+5. (S) Supply-chain due-diligence obligations (for example CSDDD [eu-csddd], LkSG [de-lksg]) flag a supplier risk. How do you operationalize the response?
 6. (B) Describe building safety leading indicators that actually predicted and prevented harm.
 
-**What a great answer includes:** safety as culture and leadership (ISO 45001 [6]), operational execution of decarbonization and due diligence, and the CFO/CSO reporting boundary (operations owns the data and execution, not the external report), evidenced by M-25 (Lag), M-26 (Lag), M-27 (leading), and the leading culture read M-30.
+**What a great answer includes:** safety as culture and leadership (ISO 45001 [iso-45001]), operational execution of decarbonization and due diligence, and the CFO/CSO reporting boundary (operations owns the data and execution, not the external report), evidenced by M-25 (Lag), M-26 (Lag), M-27 (leading), and the leading culture read M-30.
 
 **Red-flag answers:** safety as a compliance checkbox or a poster campaign; production consistently chosen over safety; sustainability claimed but no operational data or change; lagging injury counts only, with no leading indicators.
 
@@ -281,12 +281,3 @@ For each competency (C-01 through C-14) below: 5 to 7 questions tagged (B) behav
 **Red-flag answers:** talent treated as solely the CHRO's job; no succession bench; engagement scores with no action; a culture of compliance and fear rather than ownership and continuous improvement.
 
 **Evidence to request:** workforce and succession plans, regretted-attrition and engagement trends, frontline-leadership development records, examples of frontline-led improvements.
-
-=== MANIFEST ===
-File: /home/guardantix/workspace/vaults/competency-framework/coo-framework/_scratch/sections5-6.md
-Sections covered: Section 5 (Assessment Rubric and Self-Diagnostics); Section 6 (Interview and Reflection Question Bank, all 14 competencies)
-Competency IDs used: C-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08, C-09, C-10, C-11, C-12, C-13, C-14
-KPI IDs referenced: M-01, M-02, M-03, M-04, M-05, M-06, M-07, M-08, M-09, M-10, M-11, M-12, M-13, M-14, M-15, M-16, M-17, M-18, M-19, M-20, M-21, M-22, M-23, M-24, M-25, M-26, M-27, M-28, M-29, M-30, M-31
-New sources (cited inline as [NEW-n]; full entry Title | Publisher | URL | date | access 2026-05-30, or "none"): none
-[UNVERIFIED] items: none
-Approx word count: ~4045 total. Section 5 ~1075 (prose ~640; the rest is the required 0-4 scale, heatmap, gap-to-goal, and artifacts tables, which inflate the raw count). Section 6 ~2970 across 14 competency blocks (~210 words each: 6 tagged questions plus the three required sub-sections). Per-question prose is economical; the total reflects the 14 mandatory blocks rather than verbosity. Note: Section 6 exceeds the ~1,200-2,000 target because each of the 14 competencies carries the full required structure (6 questions + great-answer + red-flags + evidence); the orchestrator may trim questions to 5 per competency to compress if a tighter Part 2 is needed.

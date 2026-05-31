@@ -75,7 +75,15 @@ def render_sources_view(sources: Sources, chrome: dict[str, str]) -> str:
         lines = [f"## Group {i} — {g.name}", ""]
         for s in g.sources:
             n += 1
-            entry = [f"{n}. **{s.title}** — {s.publisher}. {s.url}"]
+            # Number by the source's explicit citation id (sid) when set, so the LOCKED
+            # shared list agrees with §14 and the inline tokens (both sid-keyed via
+            # render.render_references / Sources.citation_map). A decoupled sid (coo's
+            # eu-ai-act-framework: sid 53 at list position 30) would otherwise publish
+            # here as 30 and shift every later id, so an agent resolving a citation
+            # against this list would land on the wrong source. Position-keyed roles
+            # (cio) have sid=None -> falls back to n -> byte-identical.
+            num = s.sid if s.sid is not None else n
+            entry = [f"{num}. **{s.title}** — {s.publisher}. {s.url}"]
             if s.ref_note:
                 entry.append(f"— {s.ref_note}")
             if s.confidence:

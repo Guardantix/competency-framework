@@ -1,0 +1,255 @@
+# COO KPI/OKR registry (M-01..M-31). Section 7 expands each row into the full
+# definition/formula. `binding_phrase` is authored only where a metric has a
+# distinctive phrase the audit can bind to its own M-id; non-distinctive metrics
+# leave it empty (skipped). `dora_note` is empty: coo has no DORA (DevOps) metrics.
+dora_note: ""
+metrics:
+  - id: M-01
+    name: Operating Margin (EBIT margin)
+    definition: Operating profit as a share of revenue; the headline operating-P&L outcome the COO co-owns.
+    unit: "%"
+    lead_lag: Lag
+    primary_competency: C-03
+    binding_phrase: 'operating margin'
+
+  - id: M-02
+    name: Operating Cost or SG&A as % of Revenue
+    definition: Run-rate operating expense (operating expense, OpEx) or SG&A over revenue; the cost line a COO is often asked to reduce.
+    unit: "%"
+    lead_lag: Lag
+    primary_competency: C-03
+    binding_phrase: 'operating cost or sg&a|sg&a as'
+
+  - id: M-03
+    name: Cost-to-Serve
+    definition: Fully loaded cost to serve a unit, order, customer, or transaction.
+    unit: currency/unit
+    lead_lag: Lag
+    primary_competency: C-03
+    binding_phrase: 'cost.to.serve'
+
+  - id: M-04
+    name: Cash Conversion Cycle (CCC)
+    definition: Days Inventory Outstanding + Days Sales Outstanding - Days Payables Outstanding; working-capital efficiency.
+    unit: days
+    lead_lag: Lag
+    primary_competency: C-03
+    binding_phrase: 'cash conversion cycle'
+
+  - id: M-05
+    name: Inventory Turns / Days Inventory Outstanding
+    definition: Cost of goods sold / average inventory (turns), or its days equivalent.
+    unit: turns or days
+    lead_lag: Lag
+    primary_competency: C-07
+    binding_phrase: 'inventory turns'
+
+  - id: M-06
+    name: Benefits Realization Rate
+    definition: Benefits actually realized versus benefits approved in the business case.
+    unit: "%"
+    lead_lag: Lag
+    primary_competency: C-13
+    binding_phrase: 'benefits realization'
+
+  - id: M-07
+    name: Operating-Plan (AOP) Attainment
+    definition: Actual operating performance versus the approved annual operating plan.
+    unit: "%"
+    lead_lag: Lag
+    primary_competency: C-01
+    binding_phrase: 'operating-plan \(aop\) attainment|aop attainment'
+
+  - id: M-08
+    name: Overall Equipment Effectiveness (OEE)
+    definition: Availability x Performance x Quality for an asset, line, or cell.
+    unit: "%"
+    lead_lag: Lag
+    primary_competency: C-05
+    binding_phrase: 'overall equipment effectiveness'
+
+  - id: M-09
+    name: First-Pass Yield / Rolled Throughput Yield
+    definition: Share of units passing without rework (first-pass), compounded across steps (rolled throughput).
+    unit: "%"
+    lead_lag: Lag
+    primary_competency: C-05
+    binding_phrase: 'first-pass.{0,2}yield|rolled throughput yield'
+
+  - id: M-10
+    name: Process Cycle Time / Throughput Time
+    definition: Elapsed time for an end-to-end process or order to complete.
+    unit: time
+    lead_lag: Lag
+    primary_competency: C-05
+    binding_phrase: 'process cycle time'
+
+  - id: M-11
+    name: Cost of Poor Quality (COPQ)
+    definition: Cost of internal and external failure, appraisal, and prevention, as a share of revenue.
+    unit: "%"
+    lead_lag: Lag
+    primary_competency: C-05
+    binding_phrase: 'cost of poor quality'
+
+  - id: M-12
+    name: Productivity / Continuous-Improvement Savings Rate
+    definition: Validated annual productivity or CI savings as a share of cost base.
+    unit: "%"
+    lead_lag: Lag
+    primary_competency: C-05
+    binding_phrase: 'continuous.improvement savings rate|productivity / continuous'
+
+  - id: M-13
+    name: On-Time-In-Full (OTIF) / Perfect Order Rate
+    definition: Share of orders delivered on time, in full, and (perfect order) damage-free and accurately documented.
+    unit: "%"
+    lead_lag: Lag
+    primary_competency: C-06
+    binding_phrase: 'on-time-in-full'
+
+  - id: M-14
+    name: Net Promoter Score (NPS) / CSAT
+    definition: Customer advocacy (NPS) or satisfaction (CSAT) for the operation's outputs.
+    unit: index or %
+    lead_lag: Lag
+    primary_competency: C-06
+    binding_phrase: 'net promoter score'
+
+  - id: M-15
+    name: Service-Level (SLA/XLA) Attainment
+    definition: Share of service-level (or experience-level) targets met across services.
+    unit: "%"
+    lead_lag: Lag
+    primary_competency: C-06
+    binding_phrase: 'service-level \(sla/xla\) attainment|sla/xla, attainment'
+
+  - id: M-16
+    name: Complaint / Escaped-Defect Rate
+    definition: Customer complaints or defects reaching the customer per unit of volume.
+    unit: rate
+    lead_lag: Lag
+    primary_competency: C-06
+    binding_phrase: 'complaint / escaped-defect rate|escaped-defect/complaint rate'
+
+  - id: M-17
+    name: Forecast Accuracy and Schedule Adherence
+    definition: S&OP/IBP forecast accuracy (or its inverse, bias/MAPE) and adherence to the production or service schedule.
+    unit: "%"
+    lead_lag: L
+    primary_competency: C-07
+    binding_phrase: 'forecast accuracy and schedule adherence'
+
+  - id: M-18
+    name: Supplier On-Time Delivery / Performance
+    definition: Supplier delivery reliability and overall supplier performance score.
+    unit: "%"
+    lead_lag: Lag
+    primary_competency: C-07
+    binding_phrase: 'supplier on-time delivery'
+
+  - id: M-19
+    name: Automation / Straight-Through-Processing Rate
+    definition: Share of transactions processed without manual touch (includes intelligent and agentic automation and AI-enabled adoption).
+    unit: "%"
+    lead_lag: L
+    primary_competency: C-08
+    binding_phrase: 'straight-through-processing rate|automation / straight'
+
+  - id: M-20
+    name: Operational Risk / Loss-Event Rate
+    definition: Frequency and severity of operational risk events and losses.
+    unit: count and currency
+    lead_lag: Lag
+    primary_competency: C-09
+    binding_phrase: 'loss-event rate|operational risk / loss'
+
+  - id: M-21
+    name: Control Effectiveness / Audit-Finding Closure
+    definition: Share of controls operating effectively; on-time closure of audit and regulatory findings.
+    unit: "%"
+    lead_lag: L
+    primary_competency: C-09
+    binding_phrase: 'control effectiveness'
+
+  - id: M-22
+    name: Impact-Tolerance Attainment
+    definition: Share of important business services able to stay within defined impact tolerances under severe-but-plausible scenarios.
+    unit: "%"
+    lead_lag: L
+    primary_competency: C-10
+    binding_phrase: 'impact-tolerance attainment'
+
+  - id: M-23
+    name: Recovery Performance (RTO / RPO)
+    definition: Achieved recovery time and recovery point against targets after disruption.
+    unit: time
+    lead_lag: Lag
+    primary_competency: C-10
+    binding_phrase: 'recovery performance'
+
+  - id: M-24
+    name: Business-Continuity Test Coverage and Pass Rate
+    definition: Share of critical services exercised and the share of exercises passing objectives.
+    unit: "%"
+    lead_lag: L
+    primary_competency: C-10
+    binding_phrase: 'business-continuity test coverage'
+
+  - id: M-25
+    name: Total Recordable Incident Rate (TRIR)
+    definition: Recordable injuries and illnesses normalized to 200,000 hours worked.
+    unit: rate
+    lead_lag: Lag
+    primary_competency: C-11
+    binding_phrase: 'total recordable incident rate'
+
+  - id: M-26
+    name: GHG Emissions Intensity / Decarbonization Progress
+    definition: Operational greenhouse-gas emissions (Scope 1 and 2) per unit of output, and progress to target.
+    unit: tCO2e/unit
+    lead_lag: Lag
+    primary_competency: C-11
+    binding_phrase: 'ghg emissions intensity'
+
+  - id: M-27
+    name: EHS / Product-Safety Compliance and Findings
+    definition: Compliance rate and open findings across EHS, product-safety, and due-diligence obligations.
+    unit: "% and count"
+    lead_lag: L
+    primary_competency: C-11
+    binding_phrase: 'product-safety compliance and findings'
+
+  - id: M-28
+    name: Transformation / Portfolio Health
+    definition: Composite of on-time, on-budget, and benefits delivery across the transformation portfolio.
+    unit: "% or RAG"
+    lead_lag: L & Lag
+    primary_competency: C-13
+    binding_phrase: 'transformation / portfolio health|portfolio health'
+
+  - id: M-29
+    name: Regretted Operational Attrition
+    definition: Annualized voluntary loss of operational and frontline talent the organization wanted to keep.
+    unit: "%/yr"
+    lead_lag: Lag
+    primary_competency: C-14
+    binding_phrase: 'regretted operational attrition'
+
+  - id: M-30
+    name: Employee Engagement / Safety-Culture Index
+    definition: Survey-based engagement and safety-culture (leading-indicator) score for the operational workforce.
+    unit: index
+    lead_lag: L
+    primary_competency: C-14
+    binding_phrase: 'employee engagement / safety-culture|engagement/safety-culture index'
+
+  - id: M-31
+    name: Executive / Board Operating Confidence Index
+    definition: Structured Board, CEO, and CFO pulse on operating delivery and trust in the COO.
+    unit: index 0-100
+    lead_lag: L
+    primary_competency: C-02
+    binding_phrase: 'operating confidence index|board operating confidence'
+
+worked_example_suggestions: [M-08, M-04, M-13, M-09, M-03, M-25, M-06, M-02, M-17, M-22]
