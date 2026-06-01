@@ -174,6 +174,96 @@ def test_scan_excludes_table_cell_stats(tmp_path):
     assert qa._in_table_row("hit 30% today", len("hit ")) is False
 
 
+def test_scan_finds_cited_dated_numbered_claims(tmp_path):
+    # Issue #31: dated/numbered claims restated in prose with no `%`-glyph and no tag —
+    # SEC "four business days", IBM "241 days", the spelled-out IANS "N percent" — must
+    # become verifiable `kind: claim` prose claims. Each shares the stat insertion path
+    # (insert_at set), so qa-fix splices the tag at the claim's clause end.
+    from competency_tools.config import load_role
+    prose = (
+        "Filers must report within four business days of the determination [pci-dss].\n\n"
+        "The mean breach lifecycle was 241 days last year [pci-dss].\n\n"
+        "Budgets fell to 10.9 percent of IT spend, down from 11.9 percent [pci-dss].\n"
+    )
+    rc = load_role(write_fixture_role(tmp_path, prose=prose))
+    claims = [c for c in qa.scan_prose_claims(rc) if c.kind == "claim"]
+    # the anchor is the feature's full clause span (number -> terminating citation),
+    # exactly as a `stat` anchor is (e.g. "30% of breaches in 2025"), not the bare number
+    excerpts = sorted(c.anchor for c in claims)
+    assert excerpts == [
+        "10.9 percent of IT spend, down from 11.9 percent",
+        "11.9 percent",
+        "241 days last year",
+        "four business days of the determination",
+    ]
+    for c in claims:
+        assert c.insert_at is not None  # shares the stat insertion path
+        text = (tmp_path / c.file).read_text(encoding="utf-8")
+        assert text.count(c.anchor) == 1  # exact, unique anchor
+
+
+def test_scan_excludes_uncited_and_internal_numbered(tmp_path):
+    # Codex PR #31 review (Risk 1): do NOT run volatility patterns unfiltered over prose —
+    # internal methodology cadences ("60/90-day plan") and worked-example day-counts have no
+    # source citation in their clause, so they must NOT become claims. The citation-adjacency
+    # gate is the external-attribution signal.
+    from competency_tools.config import load_role
+    prose = (
+        "The 90-day onboarding plan sets a 60-day checkpoint and a 30-day baseline.\n\n"
+        "Worked example: detection averaged 1.5 days for the quarter.\n\n"
+        "Validate that coverage is at or near 100 percent; close the gaps first. See data [pci-dss].\n"
+    )
+    rc = load_role(write_fixture_role(tmp_path, prose=prose))
+    assert [c for c in qa.scan_prose_claims(rc) if c.kind == "claim"] == []
+
+
+def test_scan_claim_requires_citation_in_clause(tmp_path):
+    # Regression guard for the sections5-7 worked-example line: an internal day-count whose
+    # clause ends on a sentence boundary ("1.5 days ...; ... (see M-17).") is excluded, while
+    # the externally-attributed figure in the next sentence ("241-day ... [src]") fires —
+    # even though both share the line. The discriminator is the terminating citation, not
+    # mere proximity.
+    from competency_tools.config import load_role
+    prose = (
+        "Interpretation: detection averages 1.5 days for the quarter. "
+        "Context: IBM reports a 241-day mean breach lifecycle on monitored surfaces [pci-dss].\n"
+    )
+    rc = load_role(write_fixture_role(tmp_path, prose=prose))
+    claims = [c for c in qa.scan_prose_claims(rc) if c.kind == "claim"]
+    assert [c.anchor for c in claims] == ["241-day mean breach lifecycle on monitored surfaces"]
+
+
+def test_apply_fix_inserts_claim_tag_at_clause_end(tmp_path, monkeypatch):
+    # The new `claim` kind shares the `stat` insertion path: qa-fix splices the freshness
+    # tag at the claim's clause end (before the terminating citation), never as a tag
+    # replacement.
+    prose = "Filers must report within four business days of the determination [pci-dss].\n"
+    role_yaml = write_fixture_role(tmp_path, prose=prose)
+    wl = qa.build_worklist(role_yaml)
+    qa.write_worklist(wl, tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    assert [p.kind for p in wl.prose_claims] == ["claim"]
+    pc = wl.prose_claims[0]
+    assert pc.insert_at is not None
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+        ],
+        prose_claims=[
+            {"id": pc.id, "status": "changed", "observed": "window changed", "evidence": _ev(),
+             "proposed_tag": "[Volatile - verified June 2026, reverify before use]", "anchor": pc.anchor},
+        ],
+    )
+    ok, result = qa.apply_fix(role_yaml)
+    assert ok, result
+    text = (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8")
+    assert ("four business days of the determination "
+            "[Volatile - verified June 2026, reverify before use] [pci-dss].") in text
+    assert pc.id in result["applied"]
+
+
 def test_build_worklist_tiers_and_is_deterministic(tmp_path):
     role_yaml = write_fixture_role(
         tmp_path, qa_block={"volatility_patterns": [{"class": "pci", "match": "PCI DSS"}]})

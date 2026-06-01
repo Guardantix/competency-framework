@@ -1,7 +1,7 @@
 role: ciso
 access_date: '2026-05-29'
 inputs:
-  qa_prep_version: 2
+  qa_prep_version: 3
   scope: tiered
   files:
     role.yaml: sha256:4d04347d3ddf55f75546e9f8500bb3fc57086e94ea2feb3559f712eb702a1621
@@ -405,6 +405,14 @@ prose_claims:
   tier: deep
   insert_at: null
 - id: PC-017
+  kind: claim
+  file: prose/sections5-7.md
+  excerpt: fy plus contain) of 241 days, the identify portion being the larger share
+    [ibm-breach-cost].
+  anchor: 241 days, the identify portion being the larger share
+  tier: deep
+  insert_at: 53
+- id: PC-018
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'perational target: `[UNVERIFIED - confirm before use]`. **M-02 Mean Time'
@@ -414,7 +422,17 @@ prose_claims:
     **M-02'
   tier: deep
   insert_at: null
-- id: PC-018
+- id: PC-019
+  kind: claim
+  file: prose/sections5-7.md
+  excerpt: '/target: Within the 241-day breach lifecycle reported for 2025, the contain
+    portion is the smaller share and is the component most improved by automation
+    [ibm-breach-cost].'
+  anchor: 241-day breach lifecycle reported for 2025, the contain portion is the smaller
+    share and is the component most improved by automation
+  tier: deep
+  insert_at: 133
+- id: PC-020
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'perational target: `[UNVERIFIED - confirm before use]`. **M-03 Mean Time'
@@ -424,7 +442,7 @@ prose_claims:
     **M-03'
   tier: deep
   insert_at: null
-- id: PC-019
+- id: PC-021
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'perational target: `[UNVERIFIED - confirm before use]`. **M-04 Critical/'
@@ -434,7 +452,7 @@ prose_claims:
     **M-04'
   tier: deep
   insert_at: null
-- id: PC-020
+- id: PC-022
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'et and SLA window: `[UNVERIFIED - confirm before use]`. **M-05 Mean Time'
@@ -444,7 +462,7 @@ prose_claims:
     '
   tier: deep
   insert_at: null
-- id: PC-021
+- id: PC-023
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-06 Patch/Upd'
@@ -454,7 +472,7 @@ prose_claims:
     **M-06'
   tier: deep
   insert_at: null
-- id: PC-022
+- id: PC-024
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: '. Specific target: `[UNVERIFIED - confirm before use]`. **M-07 Control
@@ -465,7 +483,7 @@ prose_claims:
     **M-07'
   tier: deep
   insert_at: null
-- id: PC-023
+- id: PC-025
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-08 MFA / Phi'
@@ -475,7 +493,7 @@ prose_claims:
     **M-08'
   tier: deep
   insert_at: null
-- id: PC-024
+- id: PC-026
   kind: stat
   file: prose/sections5-7.md
   excerpt: cess vector (around 22% of breaches), which makes near-total privileged
@@ -483,14 +501,14 @@ prose_claims:
   anchor: 22% of breaches), which makes near-total privileged coverage the goal
   tier: deep
   insert_at: 69
-- id: PC-025
+- id: PC-027
   kind: stat
   file: prose/sections5-7.md
   excerpt: rizon-dbir]; target 100% for privileged accounts. Workforce-wide tar
   anchor: 100% for privileged accounts
   tier: deep
   insert_at: 28
-- id: PC-026
+- id: PC-028
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'force-wide target: `[UNVERIFIED - confirm before use]`. **M-09 Privilege'
@@ -500,14 +518,14 @@ prose_claims:
     **M-09'
   tier: deep
   insert_at: null
-- id: PC-027
+- id: PC-029
   kind: stat
   file: prose/sections5-7.md
   excerpt: 'et: Programs target 100% on-cycle completion. Org-specific cycle'
   anchor: 100% on-cycle completion
   tier: deep
   insert_at: 24
-- id: PC-028
+- id: PC-030
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'cycle and target: `[UNVERIFIED - confirm before use]`. **M-10 Phishing'
@@ -517,7 +535,7 @@ prose_claims:
     **M-10'
   tier: deep
   insert_at: null
-- id: PC-029
+- id: PC-031
   kind: stat
   file: prose/sections5-7.md
   excerpt: te of approximately 1.5%, described as having plateaued, while trained
@@ -526,14 +544,14 @@ prose_claims:
     21%
   tier: deep
   insert_at: 78
-- id: PC-030
+- id: PC-032
   kind: stat
   file: prose/sections5-7.md
   excerpt: s report at roughly 21% [verizon-dbir]. Low
   anchor: 21%
   tier: deep
   insert_at: 3
-- id: PC-031
+- id: PC-033
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: '. Specific target: `[UNVERIFIED - confirm before use]`. **M-12 Critical'
@@ -543,7 +561,7 @@ prose_claims:
     **M-12'
   tier: deep
   insert_at: null
-- id: PC-032
+- id: PC-034
   kind: stat
   file: prose/sections5-7.md
   excerpt: olvement in roughly 30% of breaches (about double the prior year), which
@@ -552,14 +570,14 @@ prose_claims:
     of critical vendors the goal
   tier: deep
   insert_at: 107
-- id: PC-033
+- id: PC-035
   kind: stat
   file: prose/sections5-7.md
   excerpt: rizon-dbir]; target 100% of critical vendors. Org-specific targe
   anchor: 100% of critical vendors
   tier: deep
   insert_at: 24
-- id: PC-034
+- id: PC-036
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-13 Third-Par'
@@ -569,7 +587,7 @@ prose_claims:
     **M-13'
   tier: deep
   insert_at: null
-- id: PC-035
+- id: PC-037
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-14 SBOM Cove'
@@ -579,7 +597,7 @@ prose_claims:
     **M-14'
   tier: deep
   insert_at: null
-- id: PC-036
+- id: PC-038
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-15 Cloud Cri'
@@ -589,7 +607,7 @@ prose_claims:
     **M-15'
   tier: deep
   insert_at: null
-- id: PC-037
+- id: PC-039
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-16 IaC Polic'
@@ -599,7 +617,7 @@ prose_claims:
     **M-16'
   tier: deep
   insert_at: null
-- id: PC-038
+- id: PC-040
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-17 Detection'
@@ -609,7 +627,7 @@ prose_claims:
     **M-17'
   tier: deep
   insert_at: null
-- id: PC-039
+- id: PC-041
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-18 Exercise'
@@ -619,7 +637,7 @@ prose_claims:
     **M-18'
   tier: deep
   insert_at: null
-- id: PC-040
+- id: PC-042
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'adence and target: `[UNVERIFIED - confirm before use]`. **M-19 Recovery'
@@ -629,7 +647,7 @@ prose_claims:
     **M-19'
   tier: deep
   insert_at: null
-- id: PC-041
+- id: PC-043
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'TO/RPO and target: `[UNVERIFIED - confirm before use]`. **M-20 Data Clas'
@@ -639,7 +657,7 @@ prose_claims:
     **M-20'
   tier: deep
   insert_at: null
-- id: PC-042
+- id: PC-044
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-21 DLP / Sen'
@@ -649,7 +667,7 @@ prose_claims:
     **M-21'
   tier: deep
   insert_at: null
-- id: PC-043
+- id: PC-045
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'pecific threshold: `[UNVERIFIED - confirm before use]`. **M-22 Sanctione'
@@ -659,7 +677,7 @@ prose_claims:
     '
   tier: deep
   insert_at: null
-- id: PC-044
+- id: PC-046
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-23 AI Risk/I'
@@ -669,7 +687,7 @@ prose_claims:
     **M-23'
   tier: deep
   insert_at: null
-- id: PC-045
+- id: PC-047
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-24 Security'
@@ -679,7 +697,7 @@ prose_claims:
     **M-24'
   tier: deep
   insert_at: null
-- id: PC-046
+- id: PC-048
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'cific target tier: `[UNVERIFIED - confirm before use]`. **M-25 KRIs With'
@@ -689,7 +707,7 @@ prose_claims:
     '
   tier: deep
   insert_at: null
-- id: PC-047
+- id: PC-049
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-26 Audit/Reg'
@@ -699,7 +717,7 @@ prose_claims:
     **M-26'
   tier: deep
   insert_at: null
-- id: PC-048
+- id: PC-050
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-27 Security'
@@ -709,7 +727,7 @@ prose_claims:
     **M-27'
   tier: deep
   insert_at: null
-- id: PC-049
+- id: PC-051
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'pecific benchmark: `[UNVERIFIED - confirm before use]`. **M-28 Quantifie'
@@ -719,7 +737,7 @@ prose_claims:
     '
   tier: deep
   insert_at: null
-- id: PC-050
+- id: PC-052
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-29 Security'
@@ -729,7 +747,7 @@ prose_claims:
     **M-29'
   tier: deep
   insert_at: null
-- id: PC-051
+- id: PC-053
   kind: stat
   file: prose/sections5-7.md
   excerpt: udy reports roughly 59% of organizations citing critical or significant
@@ -739,7 +757,7 @@ prose_claims:
     pressures both vacancy and time-to-fill
   tier: deep
   insert_at: 111
-- id: PC-052
+- id: PC-054
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. Load-bearing cit'
@@ -749,7 +767,16 @@ prose_claims:
     L'
   tier: deep
   insert_at: null
-- id: PC-053
+- id: PC-055
+  kind: claim
+  file: prose/sections5-7.md
+  excerpt: IBM 2025 reports a 241-day mean breach lifecycle, so a 36-hour MTTD on
+    monitored surfaces is strong, but only for telemetry actually in scope [ibm-breach-cost].
+  anchor: 241-day mean breach lifecycle, so a 36-hour MTTD on monitored surfaces is
+    strong, but only for telemetry actually in scope
+  tier: deep
+  insert_at: 122
+- id: PC-056
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'o compare against: `[UNVERIFIED - confirm before use]`. **Example 4: Thi'
@@ -759,7 +786,7 @@ prose_claims:
     *'
   tier: deep
   insert_at: null
-- id: PC-054
+- id: PC-057
   kind: stat
   file: prose/sections5-7.md
   excerpt: olvement in roughly 30% of breaches per the 2025 DBIR, an 80% closure rate
@@ -769,7 +796,7 @@ prose_claims:
     exposure; the 12 overdue findings need vendor escalation
   tier: deep
   insert_at: 136
-- id: PC-055
+- id: PC-058
   kind: stat
   file: prose/sections5-7.md
   excerpt: r the 2025 DBIR, an 80% closure rate leaves material residual exposure;
@@ -778,7 +805,7 @@ prose_claims:
     need vendor escalation
   tier: deep
   insert_at: 98
-- id: PC-056
+- id: PC-059
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: 'gainst vendor SLAs `[UNVERIFIED - confirm before use]`. **Example 5: Con'
@@ -787,7 +814,7 @@ prose_claims:
     '
   tier: deep
   insert_at: null
-- id: PC-057
+- id: PC-060
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: ier is set locally `[UNVERIFIED - confirm before use]`. **Example 6 (opt
@@ -796,7 +823,7 @@ prose_claims:
     '
   tier: deep
   insert_at: null
-- id: PC-058
+- id: PC-061
   kind: unverified-tag
   file: prose/sections5-7.md
   excerpt: s are illustrative `[UNVERIFIED - confirm before use]`. Load-bearing cit
@@ -805,28 +832,68 @@ prose_claims:
     '
   tier: deep
   insert_at: null
-- id: PC-059
+- id: PC-062
   kind: unverified-tag
   file: prose/sections8-13.md
   excerpt: benchmarked figures [UNVERIFIED - confirm before use]. The governing prin
   anchor: 's [UNVERIFIED - confirm before use]. '
   tier: deep
   insert_at: null
-- id: PC-060
+- id: PC-063
+  kind: claim
+  file: prose/sections8-13.md
+  excerpt: ty spend of roughly 11 percent of the IT budget, specifically 10.9 percent,
+    down about one percentage point from 11.9 percent in 2024, the first such decline
+    after several years in which security claimed a steadily larger share [ians-budget-benchm
+  anchor: 11 percent of the IT budget, specifically 10.9 percent, down about one percentage
+    point from 11.9 percent in 2024, the first such decline after several years in
+    which security claimed a steadily larger share
+  tier: deep
+  insert_at: 207
+- id: PC-064
+  kind: claim
+  file: prose/sections8-13.md
+  excerpt: udget, specifically 10.9 percent, down about one percentage point from
+    11.9 percent in 2024, the first such decline after several years in which security
+    claimed a steadily larger share [ians-budget-benchm
+  anchor: 10.9 percent, down about one percentage point from 11.9 percent in 2024,
+    the first such decline after several years in which security claimed a steadily
+    larger share
+  tier: deep
+  insert_at: 165
+- id: PC-065
+  kind: claim
+  file: prose/sections8-13.md
+  excerpt: rcentage point from 11.9 percent in 2024, the first such decline after
+    several years in which security claimed a steadily larger share [ians-budget-benchm
+  anchor: 11.9 percent in 2024, the first such decline after several years in which
+    security claimed a steadily larger share
+  tier: deep
+  insert_at: 114
+- id: PC-066
   kind: unverified-tag
   file: prose/sections8-13.md
   excerpt: efore publishing it [UNVERIFIED - confirm before use]. Anchor this to Sec
   anchor: 't [UNVERIFIED - confirm before use]. '
   tier: deep
   insert_at: null
-- id: PC-061
+- id: PC-067
   kind: unverified-tag
   file: prose/sections8-13.md
   excerpt: fic organization is [UNVERIFIED - confirm before use] and should be deriv
   anchor: '[UNVERIFIED - confirm before use] '
   tier: deep
   insert_at: null
-- id: PC-062
+- id: PC-068
+  kind: claim
+  file: prose/sections8-13.md
+  excerpt: t, generally within four business days of the materiality determination,
+    and describe risk management and governance under Regulation S-K Item 106 [sec-cyber-disclosu
+  anchor: four business days of the materiality determination, and describe risk management
+    and governance under Regulation S-K Item 106
+  tier: deep
+  insert_at: 126
+- id: PC-069
   kind: unverified-tag
   file: prose/sections8-13.md
   excerpt: 'e regional standard [UNVERIFIED - confirm before use]. ## 11) Board and'
@@ -835,3 +902,10 @@ prose_claims:
     '
   tier: deep
   insert_at: null
+- id: PC-070
+  kind: claim
+  file: prose/sections8-13.md
+  excerpt: iring filing within four business days of that determination [sec-cyber-disclosu
+  anchor: four business days of that determination
+  tier: deep
+  insert_at: 40

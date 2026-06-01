@@ -15,11 +15,14 @@ from .config import RoleConfig, load_role
 from .models import load_sources
 from .render import format_citation, render_role
 
+# 3: scan_prose_claims also emits `kind: claim` for citation-attributed dated/numbered
+#    assertions the `%`-glyph stat scanner misses — day-counts/regulatory windows ("241
+#    days", "four business days") and spelled-out percentages ("10.9 percent") (issue #31).
 # 2: scan_prose_claims excludes inline-arithmetic % (worked examples / KPI formula calcs)
 #    and gives stats a separate insert offset (PR #30 review). A version change invalidates
 #    pre-existing work-lists, forcing a re-prep so committed findings cannot drift from the
 #    current scanner.
-QA_PREP_VERSION = 2
+QA_PREP_VERSION = 3
 DEFAULT_RUN_WINDOW_HOURS = 48
 
 WORKLIST_NAME = "_qa-worklist.yaml"
@@ -49,13 +52,13 @@ class WorkSource:
 @dataclass
 class WorkProseClaim:
     id: str
-    kind: str  # "stat" | "volatile-tag" | "unverified-tag"
+    kind: str  # "stat" | "claim" | "volatile-tag" | "unverified-tag"
     file: str  # role-dir-relative, e.g. "prose/sections1-4.md"
     excerpt: str
     anchor: str  # exact, unique substring of `file` — qa-fix's locate target
     tier: str  # always "deep"
-    # For a `stat`, the offset WITHIN `anchor` where qa-fix splices the freshness tag
-    # (the stat's clause end). The anchor may grow rightward past the clause for
+    # For a `stat`/`claim`, the offset WITHIN `anchor` where qa-fix splices the freshness
+    # tag (the claim's clause end). The anchor may grow rightward past the clause for
     # uniqueness, so the locate target and the write point are not the same position —
     # splicing at `insert_at` keeps the tag at the claim and never mid-word in the
     # disambiguation context. None for tag kinds (those re-stamp in place) and for
@@ -204,6 +207,19 @@ def load_qa_config(role_yaml: Path) -> dict:
 
 
 _STAT_RE = re.compile(r"\d+(?:\.\d+)?\s?%")
+# A dated/numbered claim the glyph-`%` stat scanner misses (issue #31): a spelled-out
+# percentage ("10.9 percent"), or a day-count / regulatory window ("241 days", "241-day",
+# "four business days"). Hours/weeks/months are deliberately out — in this corpus those
+# are exclusively internal worked-example results (MTTD/MTTR) and methodology cadences,
+# not externally-attributed benchmarks. These forms are ambiguous with internal usage
+# ("60-day plan", "100 percent target"), so scan_prose_claims gates them on an adjacent
+# source citation (the external-attribution signal) — see there.
+_CLAIM_RE = re.compile(
+    r"\b\d+(?:\.\d+)?\s+percent\b"
+    r"|\b(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)"
+    r"[\s-]+(?:business[\s-]+)?days?\b",
+    re.I,
+)
 _TAG_RE = re.compile(r"\[(?:Volatile|UNVERIFIED)\b[^\]]*\]")
 # An arithmetic right-hand side: only numbers, operators, and grouping — no letters.
 # Used to spot a % that is the *result of a calculation* on its line.
@@ -283,19 +299,48 @@ def _stat_clause_end(text: str, end: int) -> int:
     return i
 
 
+def _emit_clause_claim(text: str, m: re.Match, kind: str, rel: str,
+                       feats: list[tuple[str, int, int, str, str]]) -> None:
+    """Append a clause-terminated feature (a `stat` glyph-% or a `claim` dated/numbered
+    assertion). Both splice their tag at the clause end, so both go through the same
+    extraction: drop computed/table-cell internals, find the clause end, and trim trailing
+    space. The kind-specific gate (which terminator counts as "external") is applied by the
+    caller before calling in."""
+    end = _stat_clause_end(text, m.end())
+    # A freshness tag immediately after the feature (the clause terminates on a
+    # [Volatile]/[UNVERIFIED]) means that tag claim already owns re-stamping for this
+    # number. Emitting a separate feature too would let qa-fix append a second, redundant
+    # tag in front of the existing one on a repeat cycle, so skip it.
+    if end < len(text) and _TAG_RE.match(text, end):
+        return
+    while end > m.end() and text[end - 1].isspace():  # no trailing space in the anchor
+        end -= 1
+    feats.append((rel, m.start(), end, kind, text))
+
+
 def scan_prose_claims(rc: RoleConfig) -> list[WorkProseClaim]:
-    # Scope: external %-glyph stats + pre-existing [Volatile]/[UNVERIFIED] tags. Three
-    # exclusions keep qa-fix from corrupting canonical prose: (1) a % that is an inline
-    # arithmetic result (a worked example / KPI formula calc) is internal, not a web claim
-    # (see _is_computed_stat); (2) a % inside a markdown table cell is an internal
-    # framework value — a domain weight or crosswalk scoring cell (_in_table_row); (3) a
-    # stat already carrying a freshness tag is subsumed by that tag (below). Still out of
-    # scope and deferred to follow-on issues: internal "targets" stated in running prose
-    # with no syntactic signal (e.g. "target 100% for privileged accounts"), which need a
-    # methodology-level non-web-claim convention to separate from external figures (issue
-    # #32); and dated/numbered claims restated in prose with no %/tag (SEC "four business
-    # days", a spelled-out "N percent", "241 days"), caught at the source level but not
-    # here (prose-level volatility scanning, issue #31). Any change here bumps
+    # Scope: external %-glyph stats; citation-attributed dated/numbered `claim`s (issue #31);
+    # and pre-existing [Volatile]/[UNVERIFIED] tags. Exclusions keep qa-fix from corrupting
+    # canonical prose: (1) a % that is an inline arithmetic result (a worked example / KPI
+    # formula calc) is internal, not a web claim (_is_computed_stat); (2) a % or claim inside
+    # a markdown table cell is an internal framework value — a domain weight or crosswalk
+    # scoring cell (_in_table_row); (3) a feature already carrying a freshness tag is subsumed
+    # by that tag.
+    #
+    # The `claim` kind (day-counts/regulatory windows + spelled-out percentages, _CLAIM_RE)
+    # is gated on an ADJACENT SOURCE CITATION: a numbered/dated assertion becomes a verifiable
+    # external claim only when its clause terminates on a `[source-key]` citation. That is the
+    # external-attribution signal (the framework's own "cite external facts" rule) and is what
+    # keeps the worklist from exploding with internal usages that share the same shape —
+    # methodology cadences ("60-day plan", "30-day baseline"), worked-example results ("36
+    # hours", "1.5 days"), and stated internal targets ("at or near 100 percent;"), none of
+    # which carry a terminating citation. Glyph `%` stats are NOT citation-gated (the glyph is
+    # itself a strong statistic signal); the spelled-out "N percent" form is weaker, so it
+    # rides the citation-gated claim path rather than broadening _STAT_RE.
+    #
+    # One internal class remains deferred: stated internal "targets" written WITH a glyph %
+    # (e.g. "target 100% for privileged accounts") still match _STAT_RE and lack a non-web-claim
+    # convention to separate them from external figures (issue #32). Any change here bumps
     # QA_PREP_VERSION.
     feats: list[tuple[str, int, int, str, str]] = []  # (relpath, start, end, kind, text)
     for md in sorted((rc.role_dir / "prose").glob("*.md")):
@@ -307,16 +352,18 @@ def scan_prose_claims(rc: RoleConfig) -> list[WorkProseClaim]:
         for m in _STAT_RE.finditer(text):
             if _is_computed_stat(text, m.start()) or _in_table_row(text, m.start()):
                 continue  # internal: formula/worked-example arithmetic or table-cell value
-            end = _stat_clause_end(text, m.end())
-            # A freshness tag immediately after the stat (the clause terminates on a
-            # [Volatile]/[UNVERIFIED]) means that tag claim already owns re-stamping for this
-            # number. Emitting a separate `stat` claim too would let qa-fix append a second,
-            # redundant tag in front of the existing one on a repeat cycle, so skip it.
-            if end < len(text) and _TAG_RE.match(text, end):
+            _emit_clause_claim(text, m, "stat", rel, feats)  # glyph % — no citation gate
+        for m in _CLAIM_RE.finditer(text):
+            if _is_computed_stat(text, m.start()) or _in_table_row(text, m.start()):
                 continue
-            while end > m.end() and text[end - 1].isspace():  # no trailing space in the anchor
-                end -= 1
-            feats.append((rel, m.start(), end, "stat", text))
+            # External-attribution gate: only emit when the clause terminates on a source
+            # citation '['. A non-citation terminator ('. '/'\n'/EOF) means an internal
+            # cadence/worked-example/target, which is correctly skipped. (A '[' that is a
+            # freshness tag is handled as the subsumed case inside _emit_clause_claim.)
+            end = _stat_clause_end(text, m.end())
+            if end >= len(text) or text[end] != "[":
+                continue
+            _emit_clause_claim(text, m, "claim", rel, feats)
     feats.sort(key=lambda f: (f[0], f[1]))
     claims: list[WorkProseClaim] = []
     for i, (rel, s, e, kind, text) in enumerate(feats, start=1):
@@ -325,9 +372,9 @@ def scan_prose_claims(rc: RoleConfig) -> list[WorkProseClaim]:
             id=f"PC-{i:03d}", kind=kind, file=rel,
             excerpt=_oneline(text[max(0, s - 20):e + 20]),
             anchor=anchor, tier="deep",
-            # The clause end e maps to offset (e - lo) inside the grown anchor; that, not
-            # the anchor end, is where qa-fix splices the tag for a stat.
-            insert_at=(e - lo) if kind == "stat" else None,
+            # The clause end e maps to offset (e - lo) inside the grown anchor; that, not the
+            # anchor end, is where qa-fix splices the tag for a stat/claim.
+            insert_at=(e - lo) if kind in ("stat", "claim") else None,
         ))
     return claims
 
@@ -628,11 +675,13 @@ def _apply_one(text: str, wp: WorkProseClaim, tag: str) -> tuple[str, bool]:
     unique anchor; non-unique/absent -> no write. Idempotent."""
     if text.count(wp.anchor) != 1:
         return text, False
-    if wp.kind == "stat":
-        # Splice the tag at the stat's clause end inside the anchor, not at the anchor
+    if wp.kind in ("stat", "claim"):
+        # Splice the tag at the claim's clause end inside the anchor, not at the anchor
         # end — the anchor may have grown rightward past the claim for uniqueness, and
-        # appending there would land mid-word in the disambiguation context. Legacy
-        # work-lists (insert_at is None) fall back to appending at the anchor end.
+        # appending there would land mid-word in the disambiguation context. A `claim`
+        # (dated/numbered assertion) shares this insertion path with `stat`, never the
+        # tag-replacement path below. Legacy work-lists (insert_at is None) fall back to
+        # appending at the anchor end.
         off = wp.insert_at if wp.insert_at is not None else len(wp.anchor)
         tagged = f"{wp.anchor[:off]} {tag}{wp.anchor[off:]}"
         if tagged in text:  # already tagged
