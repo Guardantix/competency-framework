@@ -284,6 +284,135 @@ def test_render_crosswalks_literal_tag_overrides_builder():
     assert out.rstrip().endswith("lb")  # load_bearing is the last block (closing was empty -> skipped)
 
 
+def test_validate_crosswalks_checks_title_and_postamble_citations(tmp_path):
+    """Codex finding: cited table titles render into §4, so a stale title key must fail
+    validate (cio omitted this; coo/cto put citations in titles). Same for postamble."""
+    import textwrap
+    spine = tmp_path / "spine"; spine.mkdir()
+    (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
+        intro: "i"
+        integrity_protocol: "p"
+        closing: "c"
+        tables:
+          - id: t
+            title: "Table A [ghosttitle]"
+            target_header: "Theme"
+            note_column: false
+            preamble: "pre"
+            postamble: "see [ghostpost]"
+            load_bearing: "lb"
+            cells:
+              - competency: C-01
+                target: Foo
+                confidence: High
+                basis: public-documented
+    """), encoding="utf-8")
+    problems = _validate_crosswalks(tmp_path, ["C-01"], {"real"})
+    joined = "\n".join(problems)
+    assert "crosswalks t/title: cites unknown source [ghosttitle]" in joined
+    assert "crosswalks t/postamble: cites unknown source [ghostpost]" in joined
+
+
+def test_validate_crosswalks_literal_tag_must_match_basis(tmp_path):
+    import textwrap
+    spine = tmp_path / "spine"; spine.mkdir()
+    (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
+        intro: "i"
+        integrity_protocol: "p"
+        closing: "c"
+        tables:
+          - id: t
+            title: "Table A"
+            target_header: "Theme"
+            note_column: false
+            preamble: "pre"
+            load_bearing: "lb"
+            cells:
+              - competency: C-01
+                target: Foo
+                confidence: High
+                basis: inferred
+                tag: "[Public-documented] wrong label"
+    """), encoding="utf-8")
+    problems = _validate_crosswalks(tmp_path, ["C-01"], {"real"})
+    assert any("literal tag must contain its basis label [Inferred]" in p for p in problems)
+
+
+def test_validate_crosswalks_full_coverage_false_allows_subset(tmp_path):
+    """full_coverage:false allows a subset (cpo Table C); a duplicate still fails;
+    a full_coverage:true table still requires every competency."""
+    import textwrap
+
+    def run(table_yaml: str, comp_ids: list[str]) -> list[str]:
+        spine = tmp_path / "spine"
+        spine.mkdir(exist_ok=True)
+        (spine / "crosswalks.yaml").write_text(
+            textwrap.dedent("""\
+                intro: "i"
+                integrity_protocol: "p"
+                closing: "c"
+                tables:
+            """) + table_yaml,
+            encoding="utf-8",
+        )
+        return _validate_crosswalks(tmp_path, comp_ids, {"real"})
+
+    # (a) subset is CLEAN when full_coverage is false
+    subset = textwrap.indent(textwrap.dedent("""\
+        - id: partial
+          title: "Table C"
+          target_header: "Theme"
+          note_column: false
+          full_coverage: false
+          preamble: "pre"
+          load_bearing: "lb"
+          cells:
+            - competency: C-02
+              target: Foo
+              confidence: High
+              basis: inferred
+    """), "  ")
+    assert run(subset, ["C-01", "C-02"]) == []  # C-01 missing is allowed
+
+    # (b) a DUPLICATE still fails even when full_coverage is false
+    dup = textwrap.indent(textwrap.dedent("""\
+        - id: partial
+          title: "Table C"
+          target_header: "Theme"
+          note_column: false
+          full_coverage: false
+          preamble: "pre"
+          load_bearing: "lb"
+          cells:
+            - competency: C-02
+              target: Foo
+              confidence: High
+              basis: inferred
+            - competency: C-02
+              target: Bar
+              confidence: Low
+              basis: inferred
+    """), "  ")
+    assert any("duplicate competencies" in p for p in run(dup, ["C-01", "C-02"]))
+
+    # (c) a full_coverage:true table still requires EVERY competency
+    full = textwrap.indent(textwrap.dedent("""\
+        - id: whole
+          title: "Table A"
+          target_header: "Theme"
+          note_column: false
+          full_coverage: true
+          preamble: "pre"
+          load_bearing: "lb"
+          cells:
+            - competency: C-02
+              target: Foo
+              confidence: High
+              basis: inferred
+    """), "  ")
+    assert any("missing competencies" in p for p in run(full, ["C-01", "C-02"]))
+
+
 def test_render_crosswalks_config_knobs():
     cfg = {"section_heading": "# 4) Crosswalk Tables", "table_heading_prefix": "##",
            "competency_header": "ID", "tag_header": "Provenance", "competency_cell": "{id}",
