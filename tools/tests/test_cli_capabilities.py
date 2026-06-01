@@ -15,10 +15,39 @@ def _run(*args):
 @pytest.mark.skipif(not LIB.exists(), reason="capability library not built yet (Task 11)")
 def test_capabilities_validate_cio_runs_and_lists_tier_b():
     r = _run("capabilities", "validate", "cio")
-    # Exit code may be 0 (clean) or 1 (Tier-A gaps during authoring); either way it must
-    # name the deferred Tier-B invariants and never crash.
+    # Exit code may be 0 (clean) or 1 (Tier-A/B failures); either way it must name the
+    # Tier-B invariants — deferred on a provisional library, enforced on a stable one —
+    # and never crash.
     assert r.returncode in (0, 1), r.stderr
     assert "Tier B" in (r.stdout + r.stderr)
+
+
+def test_capabilities_mode_selection():
+    # The (engine_mode, display_label) decision table for `capabilities validate`.
+    # A provisional library defers Tier B by default and only gates it under --promote;
+    # a *stable* library enforces Tier B on every run (continuous enforcement), so a later
+    # regression fails the default run instead of surviving until someone passes --promote.
+    from competency_tools.cli import _capabilities_mode
+
+    assert _capabilities_mode(False, "provisional") == ("provisional", "provisional")
+    assert _capabilities_mode(True, "provisional") == ("promote", "promote")
+    assert _capabilities_mode(False, "stable") == ("promote", "stable")
+    assert _capabilities_mode(True, "stable") == ("promote", "promote")
+
+
+@pytest.mark.skipif(not LIB.exists(), reason="capability library not built yet (Task 11)")
+def test_stable_library_default_run_enforces_tier_b():
+    # On a stable library, the default (no --promote) run must ENFORCE Tier B, not defer it.
+    import yaml
+
+    status = yaml.safe_load(LIB.read_text(encoding="utf-8"))["status"]
+    if status != "stable":
+        pytest.skip("library not stable; continuous-enforcement path not exercised")
+    r = _run("capabilities", "validate", "cio")
+    out = r.stdout + r.stderr
+    assert r.returncode == 0, out
+    assert "PASS (stable); Tier B enforced" in out
+    assert "DEFERRED" not in out
 
 
 def test_capabilities_validate_rejects_unmigrated_role(tmp_path, monkeypatch):

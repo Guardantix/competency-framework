@@ -145,7 +145,25 @@ def _validate_prose_citations(rc, source_keys: set[str]) -> list[str]:
     return problems
 
 
-def _print_capabilities_result(res, mode: str) -> int:
+def _capabilities_mode(promote: bool, library_status: str) -> tuple[str, str]:
+    """(engine_mode, display_label) for ``capabilities validate``.
+
+    A provisional library defers Tier B and only enforces it under ``--promote`` (the
+    provisional→stable gate). A *stable* library enforces Tier B on every run, so a later
+    regression — a role's ``maps_to`` dropping a capability below the B2 two-role floor, or
+    an anchor slipping to ``unverified`` — fails the default run instead of surviving silently
+    until someone happens to pass ``--promote``."""
+    if promote:
+        return "promote", "promote"
+    if library_status == "stable":
+        return "promote", "stable"
+    return "provisional", "provisional"
+
+
+def _print_capabilities_result(res, label: str) -> int:
+    # Tier B was enforced iff the engine did not defer it (deferred_tier_b is populated only
+    # in provisional mode); tier_b_failures is likewise empty unless Tier B actually ran.
+    enforced = not res.deferred_tier_b
     extra_lines = []
     if res.unverified:
         extra_lines.append("UNVERIFIED anchors (surfaced; block promotion):\n  - "
@@ -154,7 +172,7 @@ def _print_capabilities_result(res, mode: str) -> int:
         extra_lines.append("COVERAGE EXCLUSIONS (surfaced):\n  - " + "\n  - ".join(res.exclusions))
     if res.tier_a_failures:
         print("TIER-A FAIL:\n  - " + "\n  - ".join(res.tier_a_failures))
-    if mode == "promote" and res.tier_b_failures:
+    if res.tier_b_failures:
         print("TIER-B FAIL:\n  - " + "\n  - ".join(res.tier_b_failures))
     if res.deferred_tier_b:
         print("Tier B DEFERRED (not enforced in provisional mode):\n  - "
@@ -162,8 +180,8 @@ def _print_capabilities_result(res, mode: str) -> int:
     for block in extra_lines:
         print(block)
     if res.ok:
-        print(f"CAPABILITIES VALIDATE: PASS ({mode}); Tier B "
-              + ("enforced" if mode == "promote" else "deferred"))
+        print(f"CAPABILITIES VALIDATE: PASS ({label}); Tier B "
+              + ("enforced" if enforced else "deferred"))
         return 0
     return 1
 
@@ -203,12 +221,13 @@ def _capabilities(args) -> int:
         attestation = load_attestation(CAPS / "anchors-attestation.yaml")
         onet = load_onet_registry(CAPS / "anchors-onet.yaml")
         onet_prov = verify_manifest(CAPS) + regenerate_matches(CAPS)
+        mode, label = _capabilities_mode(args.promote, library.status)
         res = validate_capabilities(
-            library, mode="promote" if args.promote else "provisional",
+            library, mode=mode,
             sources=CompetencySources(REPO), attestation=attestation, onet=onet,
             onet_provenance=onet_prov, role_maps=role_maps,
         )
-        return _print_capabilities_result(res, "promote" if args.promote else "provisional")
+        return _print_capabilities_result(res, label)
     return 2
 
 
