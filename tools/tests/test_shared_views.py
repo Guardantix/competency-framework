@@ -62,12 +62,16 @@ def test_sources_view_numbers_every_source_and_keeps_orchestrator_notes():
     assert "CAP-" not in txt
 
 
-def test_sources_view_renders_sid_and_marker_and_keeps_publisher_branch():
-    # Pin both entry branches independently of the cto/cio byte-oracles:
-    #  - cto-shaped: explicit sid (decoupled from list position) + a [P]/[S] marker
-    #    and no publisher -> "{sid}. **{title}** {url} {marker}" (no "— publisher." segment).
-    #  - cio/coo-shaped: a publisher and no marker -> "{n}. **{title}** — {publisher}. {url}"
-    #    numbered by position (sid absent), with nothing appended.
+def test_sources_view_renders_sid_and_marker_as_bold_label_bullets_when_decoupled():
+    # When a group carries a sid decoupled from its list position (cto's 54 at position 1),
+    # the WHOLE list renders as bold-label bullets ("- **{num}.** **{title}** ...") so the
+    # literal sid shows in reading view instead of a renumbered ordered-list marker
+    # (issue #21). Both entry branches are pinned independently of the cto/cio byte-oracles:
+    #  - cto-shaped: explicit decoupled sid + a [P]/[S] marker and no publisher ->
+    #    "- **{sid}.** **{title}** {url} {marker}" (no "— publisher." segment).
+    #  - cio/coo-shaped: a publisher and no marker -> numbered by position (sid absent),
+    #    "- **{n}.** **{title}** — {publisher}. {url}" (still a bullet — the whole list
+    #    switches together so a decoupled entry can't fold into a numbered neighbor).
     from competency_tools.models import Source, SourceGroup, Sources
     from competency_tools.shared_views import render_sources_view
 
@@ -77,8 +81,25 @@ def test_sources_view_renders_sid_and_marker_and_keeps_publisher_branch():
         Sources("2026-05-29", "intro", [SourceGroup("G", [cto_src, cio_src])]),
         {"preamble": "p", "notes": "n"},
     )
-    assert "54\\. **DX Bench** https://ex.com/dx [P]" in out
-    assert "2. **ITIL 4** — PeopleCert. https://ex.com/itil" in out
+    assert "- **54.** **DX Bench** https://ex.com/dx [P]" in out
+    assert "- **2.** **ITIL 4** — PeopleCert. https://ex.com/itil" in out
+
+
+def test_sources_view_keeps_numbered_form_when_no_sid_is_decoupled():
+    # A fully-coupled role (every sid == its list position, or sid absent) must keep the
+    # plain numbered head and NOT switch to bullets, so cio/cpo render byte-identically.
+    from competency_tools.models import Source, SourceGroup, Sources
+    from competency_tools.shared_views import render_sources_view
+
+    s1 = Source(key="a", title="Alpha", publisher="Pub", url="https://ex.com/a", sid=1)
+    s2 = Source(key="b", title="Beta", publisher="Pub", url="https://ex.com/b", sid=2)
+    out = render_sources_view(
+        Sources("2026-05-29", "intro", [SourceGroup("G", [s1, s2])]),
+        {"preamble": "p", "notes": "n"},
+    )
+    assert "1. **Alpha** — Pub. https://ex.com/a" in out
+    assert "2. **Beta** — Pub. https://ex.com/b" in out
+    assert "- **" not in out  # no bullet markers when nothing is decoupled
 
 
 def test_shared_views_are_idempotent():

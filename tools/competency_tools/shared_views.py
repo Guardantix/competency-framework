@@ -69,6 +69,17 @@ def render_kpi_view(kr: KpiRegistry, chrome: dict[str, str]) -> str:
 
 
 def render_sources_view(sources: Sources, chrome: dict[str, str]) -> str:
+    # A leading-numeral ordered list renumbers by list POSITION in CommonMark / GitHub /
+    # Obsidian reading view (only the first item's value is honored), so a source whose sid
+    # is decoupled from its global position would display the WRONG number — issue #21. When
+    # ANY sid is decoupled (coo's 53 at position 30; cto's sparse S-ids; ciso's permuted last
+    # five) the whole list switches to bold-label BULLETS ("- **53.** ..."): a bullet is its
+    # own block and carries no auto-numbered marker, so the literal sid always shows and no
+    # entry folds into a numbered neighbor. The switch is all-or-nothing per role so a
+    # decoupled entry can never sit next to an auto-numbered one. Fully-coupled roles
+    # (cio/cpo: sid=None, or every sid == its position) keep the numbered head -> byte-identical.
+    flat = [s for grp in sources.groups for s in grp.sources]
+    use_bullets = any(s.sid is not None and s.sid != pos for pos, s in enumerate(flat, 1))
     n = 0
     group_blocks: list[str] = []
     for i, g in enumerate(sources.groups, start=1):
@@ -77,22 +88,17 @@ def render_sources_view(sources: Sources, chrome: dict[str, str]) -> str:
             n += 1
             # Number by the source's explicit citation id (sid) when set, so the LOCKED
             # shared list agrees with §14 and the inline tokens (both sid-keyed via
-            # render.render_references / Sources.citation_map). A decoupled sid (coo's
-            # eu-ai-act-framework: sid 53 at list position 30) would otherwise publish
-            # here as 30 and shift every later id, so an agent resolving a citation
-            # against this list would land on the wrong source. Position-keyed roles
-            # (cio) have sid=None -> falls back to n -> byte-identical.
+            # render.render_references / Sources.citation_map). Position-keyed roles
+            # (cio) have sid=None -> falls back to n.
             num = s.sid if s.sid is not None else n
-            # Publisher and marker are both optional and role-shaped: publisher-keyed
-            # roles (cio/coo) carry a publisher and render "— {publisher}.", while a
-            # sid-keyed role like cto carries no publisher but an explicit [P]/[S]
-            # {marker} (the same datum §14 renders). Emit each only when present, so
-            # cto shows its type marker (and no empty "— ." artifact) and the
-            # publisher-keyed roles render byte-identically to before.
-            if s.sid is not None and s.sid != n:
-                head = f"{num}\\. **{s.title}**"
-            else:
-                head = f"{num}. **{s.title}**"
+            # The number is the bold bullet LABEL when bulletized (so "53." is literal text,
+            # never parsed as a nested ordered-list marker); otherwise the plain ordered-list
+            # numeral. Publisher and marker are both optional and role-shaped: publisher-keyed
+            # roles (cio/coo) carry a publisher and render "— {publisher}.", while a sid-keyed
+            # role like cto carries no publisher but an explicit [P]/[S] {marker} (the same
+            # datum §14 renders). Emit each only when present, so cto shows its type marker
+            # (and no empty "— ." artifact).
+            head = f"- **{num}.** **{s.title}**" if use_bullets else f"{num}. **{s.title}**"
             if s.publisher:
                 head += f" — {s.publisher}."
             head += f" {s.url}"
