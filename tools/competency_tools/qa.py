@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import hashlib
 import re
+from collections import Counter
 from dataclasses import asdict, dataclass, field
+from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
@@ -274,3 +276,93 @@ def write_worklist(wl: WorkList, path: Path) -> None:
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text(
         yaml.safe_dump(asdict(wl), sort_keys=False, allow_unicode=True), encoding="utf-8")
+
+
+def _now() -> datetime:  # indirection so tests can freeze the clock
+    return datetime.now(timezone.utc)  # noqa: UP017 — keep timezone importable as qa.timezone
+
+
+_CHECKS = []  # registry of post-freshness checks: (rc, wl, fnd, now) -> list[str]
+
+
+def _check(fn):
+    _CHECKS.append(fn)
+    return fn
+
+
+def _all_findings(fnd: Findings):
+    yield from fnd.sources
+    yield from fnd.prose_claims
+
+
+def _fid(f) -> str | None:
+    return getattr(f, "key", None) or getattr(f, "id", None)
+
+
+def check_input_freshness(rc: RoleConfig, wl: WorkList, fnd: Findings, now: datetime) -> list[str]:
+    current = build_manifest(rc)
+    fails: list[str] = []
+    if wl.inputs.get("qa_prep_version") != current["qa_prep_version"]:
+        fails.append(
+            f"qa_prep_version changed ({wl.inputs.get('qa_prep_version')} -> "
+            f"{current['qa_prep_version']}); re-run qa-prep")
+    old, new = wl.inputs.get("files", {}), current["files"]
+    for path in sorted(set(old) | set(new)):
+        if path not in old:
+            fails.append(f"{path} added since qa-prep; re-run qa-prep")
+        elif path not in new:
+            fails.append(f"{path} removed since qa-prep; re-run qa-prep")
+        elif old[path] != new[path]:
+            fails.append(f"{path} changed since qa-prep; re-run qa-prep")
+    return fails
+
+
+def _exactly_once(label: str, want: list[str], got: list[str]) -> list[str]:
+    gc = Counter(got)
+    fails = [f"{label} {k} missing from findings" for k in want if gc[k] == 0]
+    dups = sorted(k for k, n in gc.items() if n > 1)
+    if dups:
+        fails.append(f"{label} duplicated in findings: {dups}")
+    return fails
+
+
+@_check
+def check_completeness(rc, wl, fnd, now) -> list[str]:
+    fails = _exactly_once("source", [s.key for s in wl.sources], [f.key for f in fnd.sources])
+    fails += _exactly_once("prose-claim", [p.id for p in wl.prose_claims],
+                           [f.id for f in fnd.prose_claims])
+    return fails
+
+
+@_check
+def check_no_fabrication(rc, wl, fnd, now) -> list[str]:
+    want_src = {s.key for s in wl.sources}
+    want_pc = {p.id for p in wl.prose_claims}
+    fails = [f"findings has unknown source key {f.key!r} (not in work-list)"
+             for f in fnd.sources if f.key not in want_src]
+    fails += [f"findings has unknown prose-claim id {f.id!r} (not in work-list)"
+              for f in fnd.prose_claims if f.id not in want_pc]
+    return fails
+
+
+def validate_run(role_yaml: Path) -> list[str]:
+    rc = load_role(role_yaml)
+    scratch = rc.role_dir / "_scratch"
+    wl_path, fnd_path = scratch / WORKLIST_NAME, scratch / FINDINGS_NAME
+    if not wl_path.exists():
+        return [f"no work-list at {wl_path}; run `qa-prep {rc.id}`"]
+    if not fnd_path.exists():
+        return [f"no findings at {fnd_path}; run the verification agent first"]
+    wl, fnd = load_worklist(wl_path), load_findings(fnd_path)
+    if wl.role != rc.id:
+        return [f"work-list role {wl.role!r} != {rc.id!r}"]
+    if fnd.role != rc.id:
+        return [f"findings role {fnd.role!r} != {rc.id!r}"]
+    now = _now()
+    fresh = check_input_freshness(rc, wl, fnd, now)
+    if fresh:  # precondition: a stale work-list invalidates every other check
+        return fresh
+    out: list[str] = []
+    for fn in _CHECKS:
+        out += fn(rc, wl, fnd, now)
+    return out

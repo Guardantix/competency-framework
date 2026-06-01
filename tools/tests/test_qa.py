@@ -152,3 +152,78 @@ def test_build_worklist_scopes(tmp_path):
     assert srcs.prose_claims == []  # prose scanning skipped
     all_ = qa.build_worklist(role_yaml, scope="all")
     assert all(s.tier == "deep" for s in all_.sources)  # everything forced deep
+
+
+def _write_findings(role_dir, sources, prose_claims, verified_at="2026-06-01T15:10:00Z"):
+    fnd = {"role": "t", "verified_at": verified_at,
+           "sources": sources, "prose_claims": prose_claims}
+    (role_dir / "_scratch" / "_qa-findings.yaml").write_text(
+        yaml.safe_dump(fnd, sort_keys=False), encoding="utf-8")
+
+
+def _ev(at="2026-06-01T14:00:00Z"):
+    return [{"url": "https://example.org/x", "quote": "q", "fetched_at": at}]
+
+
+def _clean_findings(role_dir):
+    """Findings that pass the whole suite for the default fixture role."""
+    _write_findings(
+        role_dir,
+        sources=[
+            {"key": "pci-dss", "status": "changed", "observed": "v4.x now effective",
+             "evidence": _ev(), "proposed_tag": "[Volatile - verified June 2026, reverify before use]"},
+            {"key": "nist-csf", "status": "ok", "observed": "current",
+             "evidence": _ev(), "proposed_tag": None},
+        ],
+        prose_claims=[
+            # PC-001 (the 30% stat) drifted -> gets a Volatile tag INSERTED after the stat
+            # (distinct text from PC-002's UNVERIFIED, so the two never collide); this is the
+            # real edit the apply_fix tests exercise.
+            {"id": "PC-001", "status": "changed", "observed": "stat drifted", "evidence": _ev(),
+             "proposed_tag": "[Volatile - verified June 2026, reverify before use]",
+             "anchor": "30% of firms in 2025"},
+            {"id": "PC-002", "status": "unverifiable", "observed": "cannot confirm", "evidence": _ev(),
+             "proposed_tag": "[UNVERIFIED - confirm before use]",
+             "anchor": "[UNVERIFIED - confirm before use]"},
+        ],
+    )
+
+
+def test_validate_run_passes_clean(tmp_path, monkeypatch):
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    _clean_findings(tmp_path)
+    # freeze "now" so the future-check is stable
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    assert qa.validate_run(role_yaml) == []
+
+
+def test_validate_run_input_freshness_catches_prose_edit(tmp_path, monkeypatch):
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    _clean_findings(tmp_path)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    (tmp_path / "prose" / "sec.md").write_text("totally different\n", encoding="utf-8")
+    problems = qa.validate_run(role_yaml)
+    assert any("prose/sec.md changed" in p for p in problems)
+
+
+def test_validate_run_completeness_and_fabrication(tmp_path, monkeypatch):
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    # drop nist-csf (incomplete), duplicate pci-dss, add a fabricated key
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "evidence": _ev(), "proposed_tag": None, "observed": ""},
+            {"key": "pci-dss", "status": "ok", "evidence": _ev(), "proposed_tag": None, "observed": ""},
+            {"key": "ghost", "status": "ok", "evidence": _ev(), "proposed_tag": None, "observed": ""},
+        ],
+        prose_claims=[],
+    )
+    problems = qa.validate_run(role_yaml)
+    assert any("nist-csf missing" in p for p in problems)
+    assert any("pci-dss" in p and "duplicated" in p for p in problems)
+    assert any("ghost" in p and "unknown source" in p for p in problems)
+    assert any("PC-001 missing" in p for p in problems)
