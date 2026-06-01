@@ -345,6 +345,35 @@ def check_no_fabrication(rc, wl, fnd, now) -> list[str]:
     return fails
 
 
+@_check
+def check_tags_wellformed(rc, wl, fnd, now) -> list[str]:
+    fails = []
+    for f in _all_findings(fnd):
+        t = f.proposed_tag
+        if t is not None and not (_UNVERIFIED_RE.match(t) or _VOLATILE_RE.match(t)):
+            fails.append(f"{_fid(f)}: malformed proposed_tag {t!r}")
+    return fails
+
+
+@_check
+def check_evidence(rc, wl, fnd, now) -> list[str]:
+    tier = {s.key: s.tier for s in wl.sources}
+    tier.update({p.id: p.tier for p in wl.prose_claims})
+    fails = []
+    for f in _all_findings(fnd):
+        fid = _fid(f)
+        t = tier.get(fid)
+        if not f.evidence:
+            fails.append(f"{fid}: no evidence ({t}-tier, status {f.status})")
+            continue
+        for i, e in enumerate(f.evidence):
+            if not e.url or not e.fetched_at:
+                fails.append(f"{fid}: evidence[{i}] missing url/fetched_at")
+            if t == "deep" and not e.quote:
+                fails.append(f"{fid}: deep evidence[{i}] missing quote")
+    return fails
+
+
 def validate_run(role_yaml: Path) -> list[str]:
     rc = load_role(role_yaml)
     scratch = rc.role_dir / "_scratch"

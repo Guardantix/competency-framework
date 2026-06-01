@@ -227,3 +227,28 @@ def test_validate_run_completeness_and_fabrication(tmp_path, monkeypatch):
     assert any("pci-dss" in p and "duplicated" in p for p in problems)
     assert any("ghost" in p and "unknown source" in p for p in problems)
     assert any("PC-001 missing" in p for p in problems)
+
+
+def test_check_evidence_and_tag_shape(tmp_path, monkeypatch):
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    # pci-dss is deep+ok but has NO evidence; nist-csf has a malformed tag
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "observed": "", "evidence": [], "proposed_tag": None},
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": "[Volatile - June 2026]"},
+        ],
+        prose_claims=[
+            {"id": "PC-001", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": None, "anchor": "30% of firms in 2025"},
+            {"id": "PC-002", "status": "unverifiable", "observed": "", "evidence": _ev(),
+             "proposed_tag": "[UNVERIFIED - confirm before use]",
+             "anchor": "[UNVERIFIED - confirm before use]"},
+        ],
+    )
+    problems = qa.validate_run(role_yaml)
+    assert any("pci-dss" in p and "no evidence" in p for p in problems)       # deep ok needs evidence
+    assert any("nist-csf" in p and "malformed proposed_tag" in p for p in problems)
