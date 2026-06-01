@@ -118,7 +118,7 @@ def load_worklist(path: str | Path) -> WorkList:
     raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     return WorkList(
         role=raw["role"],
-        access_date=_ts(raw.get("access_date")),
+        access_date=_ts(raw["access_date"]),
         inputs=raw["inputs"],
         sources=[WorkSource(**s) for s in (raw.get("sources") or [])],
         prose_claims=[WorkProseClaim(**p) for p in (raw.get("prose_claims") or [])],
@@ -136,7 +136,7 @@ def load_findings(path: str | Path) -> Findings:
     raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     return Findings(
         role=raw["role"],
-        verified_at=_ts(raw.get("verified_at")),
+        verified_at=_ts(raw["verified_at"]),
         sources=[SourceFinding(key=s["key"], status=s["status"], observed=s.get("observed") or "",
                                evidence=_evidence(s.get("evidence")),
                                proposed_tag=s.get("proposed_tag")) for s in (raw.get("sources") or [])],
