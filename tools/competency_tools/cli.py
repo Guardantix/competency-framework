@@ -80,7 +80,9 @@ def _validate_crosswalks(rc_dir: Path, comp_ids: list[str], source_keys: set[str
     check_cites(cw.integrity_protocol, "crosswalks/integrity_protocol")
     check_cites(cw.closing, "crosswalks/closing")
     for table in cw.tables:
+        check_cites(table.title, f"crosswalks {table.id}/title")
         check_cites(table.preamble, f"crosswalks {table.id}/preamble")
+        check_cites(table.postamble, f"crosswalks {table.id}/postamble")
         check_cites(table.load_bearing, f"crosswalks {table.id}/load_bearing")
         seen: list[str] = []
         for cell in table.cells:
@@ -97,15 +99,30 @@ def _validate_crosswalks(rc_dir: Path, comp_ids: list[str], source_keys: set[str
                     problems.append(f"{loc}: mapped cell needs a target")
                 if cell.source_key and cell.source_key not in source_keys:
                     problems.append(f"{loc}: source_key {cell.source_key!r} not in sources.yaml")
-            elif cell.confidence or cell.source_key or cell.target:
-                problems.append(f"{loc}: no-public-basis cell must not carry target/confidence/source_key")
-            # target, note, and basis_note all render into the Section 4 row, so any
-            # inline citation in them must resolve (render now fails fast on a bad key).
-            for field_text in (cell.target, cell.note, cell.basis_note):
+            elif cell.confidence or cell.source_key or cell.target or cell.tag:
+                # `tag` is included: _crosswalk_tag returns a literal tag BEFORE the unmapped
+                # "no public basis" branch, so a tag on a no-basis cell would render a
+                # provenance claim contradicting the empty target/confidence columns.
+                problems.append(f"{loc}: no-public-basis cell must not carry target/confidence/source_key/tag")
+            # target, note, and basis_note AND a literal tag all render into the Section 4 row,
+            # so any inline citation in them must resolve (render fails fast on a bad key).
+            for field_text in (cell.target, cell.note, cell.basis_note, cell.tag):
                 check_cites(field_text, loc)
-        missing = [c for c in comp_ids if c not in seen]
-        if missing:
-            problems.append(f"crosswalks {table.id}: missing competencies {missing}")
+            # A literal tag (coo/cpo) replaces the generated label, so it must still assert
+            # the same basis the enum claims — else tag and basis could silently disagree.
+            # Require the basis label as the LEADING clause (not merely present): a coo tag
+            # legitimately carries BOTH labels (e.g. "[Public-documented] factors …; alignment
+            # [Inferred]"), so a substring check would pass even if `basis` were mis-set to the
+            # other label; the dominant (leading) label is the one the basis enum must match.
+            # `cell.mapped` guard: a basis:none cell has no public-documented/inferred label to assert.
+            if cell.tag and cell.mapped:
+                label = "[Public-documented]" if cell.basis == "public-documented" else "[Inferred]"
+                if not cell.tag.strip().startswith(label):
+                    problems.append(f"{loc}: literal tag must lead with its basis label {label}")
+        if table.full_coverage:
+            missing = [c for c in comp_ids if c not in seen]
+            if missing:
+                problems.append(f"crosswalks {table.id}: missing competencies {missing}")
         dupes = sorted({c for c in seen if seen.count(c) > 1})
         if dupes:
             problems.append(f"crosswalks {table.id}: duplicate competencies {dupes}")

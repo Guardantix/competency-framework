@@ -179,6 +179,7 @@ class CrosswalkCell:
     basis: str = "none"     # public-documented | inferred | none ("no public basis")
     basis_note: str = ""    # trailing tag rationale (inferred cells)
     source_key: str = ""    # source ref carried inside the tag (B/C public-documented)
+    tag: str = ""           # literal author-written tag (coo/cpo); overrides the generated builder
 
     @property
     def mapped(self) -> bool:
@@ -194,6 +195,9 @@ class CrosswalkTable:
     load_bearing: str
     cells: list[CrosswalkCell]
     note_column: bool = True
+    note_header: str = "Note"    # column header for the note column (default "Note"; coo uses "Alignment note" etc.)
+    full_coverage: bool = True   # False -> table maps a subset (cpo Table C); validate skips the all-14 check
+    postamble: str = ""          # chrome between the table and load_bearing (cpo notes)
 
 
 @dataclass
@@ -214,6 +218,9 @@ def load_crosswalks(path: Path) -> Crosswalks:
             preamble=t["preamble"],
             load_bearing=t["load_bearing"],
             note_column=t.get("note_column", True),
+            note_header=t.get("note_header", "Note"),
+            full_coverage=t.get("full_coverage", True),
+            postamble=t.get("postamble", ""),
             # Drop explicit YAML nulls so they fall back to the typed default ("")
             # instead of a None overriding it and crashing render/validate.
             cells=[CrosswalkCell(**{k: v for k, v in c.items() if v is not None}) for c in t["cells"]],

@@ -448,19 +448,19 @@ Korn Ferry Leadership Architect publicly describes 38 competencies organized int
 | Competency | Korn Ferry public factor alignment | Confidence | Tag |
 |---|---|---|---|
 | C-01 Technology Vision, Strategy and Bets | Thought factor (strategic, conceptual judgment) | High | [Inferred] |
-| C-02 R&D, Innovation and Emerging-Tech | Thought factor (creating and dealing with ambiguity) | High | [Inferred] |
+| C-02 R&D, Innovation and Emerging-Technology Management | Thought factor (creating and dealing with ambiguity) | High | [Inferred] |
 | C-03 Technology Economics and Build-vs-Buy | Results factor (business and financial acumen) | Medium | [Inferred] |
 | C-04 Enterprise and Software Architecture | Thought factor (technical/functional depth, decision quality) | Medium | [Inferred] |
 | C-05 Product Engineering Leadership | Results factor (execution and accountability) | High | [Inferred] |
-| C-06 Software Delivery Performance | Results factor (process and execution) | High | [Inferred] |
+| C-06 Software Delivery Performance and Engineering Excellence | Results factor (process and execution) | High | [Inferred] |
 | C-07 Data, AI/ML Engineering and Productization | Thought plus Results factors (innovation applied to execution) | Medium | [Inferred] |
 | C-08 Platform and Infrastructure Engineering | Results factor (operational execution) | Medium | [Inferred] |
-| C-09 Technical Quality, Reliability, Security-by-Design | Results plus Self factors (accountability and trust) | Medium | [Inferred] |
+| C-09 Technical Quality, Reliability and Security-by-Design | Results plus Self factors (accountability and trust) | Medium | [Inferred] |
 | C-10 Sourcing, Vendor, Open Source and Ecosystem | People plus Results factors (relationships and resourcefulness) | Medium | [Inferred] |
-| C-11 Engineering Org Design and Operating Model | People factor (organizational and team leadership) | High | [Inferred] |
-| C-12 Engineering Talent, Culture and Bench | People factor (developing talent and teams) | High | [Inferred] |
+| C-11 Engineering Organization Design and Operating Model | People factor (organizational and team leadership) | High | [Inferred] |
+| C-12 Engineering Talent, Culture and Leadership Bench | People factor (developing talent and teams) | High | [Inferred] |
 | C-13 Technology Governance, Risk and Responsible AI | Self plus Thought factors (courage, trust, managing complexity) | Medium | [Inferred] |
-| C-14 Stakeholder Influence and Exec Communication | People factor (influence and communication) | High | [Inferred] |
+| C-14 Stakeholder Influence and Executive Communication | People factor (influence and communication) | High | [Inferred] |
 
 Most load-bearing S-IDs: [S-44].
 
@@ -471,19 +471,19 @@ Spencer Stuart's public CTO framing is explicit that there is **no one-size-fits
 | Competency | Spencer Stuart / Heidrick public construct alignment | Confidence | Tag |
 |---|---|---|---|
 | C-01 Technology Vision, Strategy and Bets | Technology-officer strategic mandate; role varies by archetype (no-one-size-fits-all) [S-45] | High | [Public-documented] |
-| C-02 R&D, Innovation and Emerging-Tech | AI/emerging-tech officer scope in the technology-and-AI practice [S-47] | Medium | [Inferred] |
+| C-02 R&D, Innovation and Emerging-Technology Management | AI/emerging-tech officer scope in the technology-and-AI practice [S-47] | Medium | [Inferred] |
 | C-03 Technology Economics and Build-vs-Buy | Business-aligned technology leadership; not separately codified publicly | Low | [Inferred] |
 | C-04 Enterprise and Software Architecture | Technical depth expectation within the technology-officer role [S-45] | Medium | [Inferred] |
 | C-05 Product Engineering Leadership | Product-and-engineering technology-officer profile (A-01 analog) [S-45] | Medium | [Inferred] |
-| C-06 Software Delivery Performance | Execution dimension of the engineering-leadership role [S-45] | Low | [Inferred] |
+| C-06 Software Delivery Performance and Engineering Excellence | Execution dimension of the engineering-leadership role [S-45] | Low | [Inferred] |
 | C-07 Data, AI/ML Engineering and Productization | AI-officer dimension of the technology-and-AI practice [S-47] | Medium | [Inferred] |
 | C-08 Platform and Infrastructure Engineering | Infrastructure/operations technology-officer profile (A-03 analog) [S-45] | Medium | [Inferred] |
-| C-09 Technical Quality, Reliability, Security-by-Design | Risk and resilience expectation; not separately codified publicly | Low | [Inferred] |
+| C-09 Technical Quality, Reliability and Security-by-Design | Risk and resilience expectation; not separately codified publicly | Low | [Inferred] |
 | C-10 Sourcing, Vendor, Open Source and Ecosystem | Ecosystem/partnership scope; not separately codified publicly | Low | [Inferred] |
-| C-11 Engineering Org Design and Operating Model | Organizational leadership expectation within the role [S-45] | Medium | [Inferred] |
-| C-12 Engineering Talent, Culture and Bench | Talent and succession focus central to executive-search practice [S-45][S-47] | Medium | [Inferred] |
+| C-11 Engineering Organization Design and Operating Model | Organizational leadership expectation within the role [S-45] | Medium | [Inferred] |
+| C-12 Engineering Talent, Culture and Leadership Bench | Talent and succession focus central to executive-search practice [S-45][S-47] | Medium | [Inferred] |
 | C-13 Technology Governance, Risk and Responsible AI | Board-level technology and AI oversight [S-46][S-47] | High | [Public-documented] |
-| C-14 Stakeholder Influence and Exec Communication | Board and C-suite engagement; board-index governance framing [S-46] | High | [Public-documented] |
+| C-14 Stakeholder Influence and Executive Communication | Board and C-suite engagement; board-index governance framing [S-46] | High | [Public-documented] |
 
 Most load-bearing S-IDs: [S-45], [S-46], [S-47].
 
@@ -494,19 +494,19 @@ Gartner publishes CTO and software-engineering-leadership research at a public l
 | Competency | Gartner / archetype-taxonomy alignment | Confidence | Tag |
 |---|---|---|---|
 | C-01 Technology Vision, Strategy and Bets | McKinsey Challenger/Influencer (external, strategy); Visionary grouping; anchors A-02 [S-48][S-50] | Medium | [Inferred] |
-| C-02 R&D, Innovation and Emerging-Tech | McKinsey Challenger (R&D scrutiny); Big-Thinker grouping; anchors A-04 [S-48][S-50] | Medium | [Inferred] |
+| C-02 R&D, Innovation and Emerging-Technology Management | McKinsey Challenger (R&D scrutiny); Big-Thinker grouping; anchors A-04 [S-48][S-50] | Medium | [Inferred] |
 | C-03 Technology Economics and Build-vs-Buy | McKinsey Owner (centralized R&D, resource control) [S-48] | Medium | [Inferred] |
 | C-04 Enterprise and Software Architecture | Owner/Enabler (centralized technical control vs enabling) [S-48] | Medium | [Inferred] |
 | C-05 Product Engineering Leadership | McKinsey Owner (single product, centralized R&D); Product grouping; anchors A-01 [S-48][S-50] | Medium | [Inferred] |
-| C-06 Software Delivery Performance | Enabler/Owner (delivery and execution environment) [S-48] | Medium | [Inferred] |
+| C-06 Software Delivery Performance and Engineering Excellence | Enabler/Owner (delivery and execution environment) [S-48] | Medium | [Inferred] |
 | C-07 Data, AI/ML Engineering and Productization | Gartner AI-in-engineering research themes; Challenger (emerging-tech) [S-49][S-48] | Medium | [Inferred] |
 | C-08 Platform and Infrastructure Engineering | McKinsey Enabler (internal, enabling); Infrastructure-Operational grouping; anchors A-03 [S-48][S-50] | Medium | [Inferred] |
-| C-09 Technical Quality, Reliability, Security-by-Design | Enabler (operational reliability) [S-48] | Medium | [Inferred] |
+| C-09 Technical Quality, Reliability and Security-by-Design | Enabler (operational reliability) [S-48] | Medium | [Inferred] |
 | C-10 Sourcing, Vendor, Open Source and Ecosystem | Influencer (external ecosystem) [S-48] | Medium | [Inferred] |
-| C-11 Engineering Org Design and Operating Model | Owner/Enabler (organizational control vs enablement) [S-48] | Medium | [Inferred] |
-| C-12 Engineering Talent, Culture and Bench | Gartner engineering-leadership talent research themes [S-49] | Low | [Inferred] |
+| C-11 Engineering Organization Design and Operating Model | Owner/Enabler (organizational control vs enablement) [S-48] | Medium | [Inferred] |
+| C-12 Engineering Talent, Culture and Leadership Bench | Gartner engineering-leadership talent research themes [S-49] | Low | [Inferred] |
 | C-13 Technology Governance, Risk and Responsible AI | Gartner AI-governance research themes; Challenger (scrutiny) [S-49][S-48] | Medium | [Inferred] |
-| C-14 Stakeholder Influence and Exec Communication | McKinsey Influencer (external-facing, persuasion); Visionary grouping; anchors A-02 [S-48][S-50] | Medium | [Inferred] |
+| C-14 Stakeholder Influence and Executive Communication | McKinsey Influencer (external-facing, persuasion); Visionary grouping; anchors A-02 [S-48][S-50] | Medium | [Inferred] |
 
 Most load-bearing S-IDs: [S-48], [S-50], [S-49].
 
@@ -517,18 +517,18 @@ Each competency maps to the most relevant publicly documented standard or body o
 | Competency | Standard / BoK alignment | Confidence | Tag |
 |---|---|---|---|
 | C-01 Technology Vision, Strategy and Bets | TOGAF 10 ADM strategy/vision phases [S-11]; SFIA 9 strategy skills [S-36] | High | [Public-documented] |
-| C-02 R&D, Innovation and Emerging-Tech | INCOSE / ISO-IEC-IEEE 15288 life-cycle and readiness [S-08][S-09]; NIST AI RMF for emerging AI [S-26] | High | [Public-documented] |
+| C-02 R&D, Innovation and Emerging-Technology Management | INCOSE / ISO-IEC-IEEE 15288 life-cycle and readiness [S-08][S-09]; NIST AI RMF for emerging AI [S-26] | High | [Public-documented] |
 | C-03 Technology Economics and Build-vs-Buy | SFIA 9 financial/sourcing skills [S-36]; TOGAF 10 build-vs-buy in ADM [S-11] | Medium | [Inferred] |
 | C-04 Enterprise and Software Architecture | TOGAF 10 ADM and modular structure [S-11]; SWEBOK v4 Software Architecture KA [S-07] | High | [Public-documented] |
 | C-05 Product Engineering Leadership | SWEBOK v4 (engineering KAs) [S-07]; DX Core 4 impact dimension [S-06] | High | [Public-documented] |
-| C-06 Software Delivery Performance | DORA five delivery metrics [S-02]; DX Core 4 speed/quality/effectiveness [S-06] | High | [Public-documented] |
+| C-06 Software Delivery Performance and Engineering Excellence | DORA five delivery metrics [S-02]; DX Core 4 speed/quality/effectiveness [S-06] | High | [Public-documented] |
 | C-07 Data, AI/ML Engineering and Productization | NIST AI RMF four functions (Govern/Map/Measure/Manage) [S-26]; SWEBOK v4 operations KA [S-07] | High | [Public-documented] |
 | C-08 Platform and Infrastructure Engineering | CNCF Platform Engineering Maturity Model (five aspects, four levels) [S-43]; Team Topologies platform team type [S-15] | High | [Public-documented] |
-| C-09 Technical Quality, Reliability, Security-by-Design | NIST SSDF (PO/PS/PW/RV practice groups) [S-18]; SWEBOK v4 Software Security KA [S-07] | High | [Public-documented] |
+| C-09 Technical Quality, Reliability and Security-by-Design | NIST SSDF (PO/PS/PW/RV practice groups) [S-18]; SWEBOK v4 Software Security KA [S-07] | High | [Public-documented] |
 | C-10 Sourcing, Vendor, Open Source and Ecosystem | SFIA 9 sourcing/supplier skills [S-36]; NIST SSDF supply-chain practices [S-18] | Medium | [Public-documented] |
-| C-11 Engineering Org Design and Operating Model | Team Topologies (four team types, three interaction modes) [S-15]; SFIA 9 responsibility levels [S-36] | High | [Public-documented] |
-| C-12 Engineering Talent, Culture and Bench | SFIA 9 (147 skills, 7 responsibility levels) [S-36]; DX Core 4 developer-experience leading signal [S-06] | High | [Public-documented] |
+| C-11 Engineering Organization Design and Operating Model | Team Topologies (four team types, three interaction modes) [S-15]; SFIA 9 responsibility levels [S-36] | High | [Public-documented] |
+| C-12 Engineering Talent, Culture and Leadership Bench | SFIA 9 (147 skills, 7 responsibility levels) [S-36]; DX Core 4 developer-experience leading signal [S-06] | High | [Public-documented] |
 | C-13 Technology Governance, Risk and Responsible AI | NIST AI RMF (Govern function) [S-26]; NIST SSDF governance practices [S-18] | High | [Public-documented] |
-| C-14 Stakeholder Influence and Exec Communication | SFIA 9 behavioural factors and senior responsibility levels [S-36] | Medium | [Inferred] |
+| C-14 Stakeholder Influence and Executive Communication | SFIA 9 behavioural factors and senior responsibility levels [S-36] | Medium | [Inferred] |
 
 Most load-bearing S-IDs: [S-36], [S-02], [S-06], [S-11], [S-15].

@@ -11,7 +11,7 @@ This run produced the World-Class Chief Product Officer (CPO) Competency Framewo
 
 Run `python3 -m competency_tools.cli render cpo` (from `tools/`) to regenerate; `audit cpo` and `validate cpo` check integrity, and `capabilities validate cpo` checks the capability layer. The superseded `_scratch/` section drafts were retired in the migration (cpo never carried committed assembly scripts), so regeneration is render-based only.
 
-The crosswalk tables (Section 4) remain prose for cpo (no `crosswalks.yaml`); structuring them is a deferred follow-on, as it was for cio and coo. cpo has no archetype model.
+The crosswalk tables (Section 4) render from `spine/crosswalks.yaml` for cpo (`## 4)` heading, `note_column: false`, a partial Table C via `full_coverage: false`, per-table postambles, colon-rationale literal tags, and `separator_style: padded`). cpo has no archetype model.
 
 ## Output files
 - `cpo-framework-part1-framework-and-crosswalks.md` — Sections 1-4.

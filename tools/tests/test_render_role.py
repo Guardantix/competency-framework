@@ -83,3 +83,25 @@ def test_rendered_parts_have_no_unconverted_citation_keys():
     for p in written:
         leaked = _CITE_SHAPE.findall(p.read_text(encoding="utf-8"))
         assert leaked == [], f"{p.name} leaked unconverted citation keys: {leaked}"
+
+
+def test_load_role_reads_crosswalks_block(tmp_path):
+    """The optional crosswalks: format block loads as a dict; absent -> {}."""
+    import yaml
+    from competency_tools.config import load_role
+    base = {
+        "id": "r", "title": "R", "version": "v1", "date": "2026-05-29",
+        "citation_style": "numeric", "anchor": "sfia-9",
+        "kpi_range": {"prefix": "M", "first": 1, "last": 1},
+        "competency_range": {"prefix": "C", "first": 1, "last": 1},
+        "source_count": 0, "forbidden_dashes": ["—"],
+        "parts": [{"file": "p.md", "banner_id": "bn", "prose": ["a"], "normalize": []}],
+        "banners": {"bn": "# R"},
+    }
+    rd = tmp_path / "r-framework"; rd.mkdir()
+    (rd / "role.yaml").write_text(yaml.safe_dump(base), encoding="utf-8")
+    assert load_role(rd / "role.yaml").crosswalks == {}
+
+    base["crosswalks"] = {"section_heading": "## 4) Crosswalk Tables", "competency_cell": "{id}"}
+    (rd / "role.yaml").write_text(yaml.safe_dump(base), encoding="utf-8")
+    assert load_role(rd / "role.yaml").crosswalks["competency_cell"] == "{id}"

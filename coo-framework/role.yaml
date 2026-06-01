@@ -40,7 +40,7 @@ archetypes:
 parts:
   - file: coo-framework-part1-framework-and-crosswalks.md
     banner_id: part1
-    prose: [sections1-2, section3-domainsAB, section3-domainsCD, section4-crosswalks]
+    prose: [sections1-2, section3-domainsAB, section3-domainsCD, "§4:crosswalks"]
     normalize: []
     piece_blanks: 1
     post_banner_blanks: 2

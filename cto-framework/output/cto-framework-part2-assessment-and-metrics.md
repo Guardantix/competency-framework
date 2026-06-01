@@ -42,17 +42,17 @@ Fill one row per competency. Weight comes from 5.2; Gap is Target minus Score.
 | Competency | Score (0-4) | Weight | Weighted (Score x Weight) | Target | Gap |
 |---|---|---|---|---|---|
 | C-01 Technology Vision, Strategy and Bets | | | | | |
-| C-02 R&D, Innovation and Emerging Tech | | | | | |
+| C-02 R&D, Innovation and Emerging-Technology Management | | | | | |
 | C-03 Technology Economics and Build-vs-Buy | | | | | |
 | C-04 Enterprise and Software Architecture | | | | | |
 | C-05 Product Engineering Leadership | | | | | |
-| C-06 Software Delivery Performance | | | | | |
+| C-06 Software Delivery Performance and Engineering Excellence | | | | | |
 | C-07 Data, AI/ML Engineering and Productization | | | | | |
 | C-08 Platform and Infrastructure Engineering | | | | | |
-| C-09 Technical Quality, Reliability, Security-by-Design | | | | | |
+| C-09 Technical Quality, Reliability and Security-by-Design | | | | | |
 | C-10 Sourcing, Vendor, Open Source and Ecosystem | | | | | |
-| C-11 Engineering Org Design and Operating Model | | | | | |
-| C-12 Engineering Talent, Culture and Bench | | | | | |
+| C-11 Engineering Organization Design and Operating Model | | | | | |
+| C-12 Engineering Talent, Culture and Leadership Bench | | | | | |
 | C-13 Technology Governance, Risk and Responsible AI | | | | | |
 | C-14 Stakeholder Influence and Executive Communication | | | | | |
 | **Weighted average** | | | | | |

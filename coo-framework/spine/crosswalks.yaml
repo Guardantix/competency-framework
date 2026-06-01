@@ -1,0 +1,393 @@
+# Section 4 crosswalks, structured (issue #8 / B1 migration).
+#
+# Each table maps the 14 COO competencies to one external reference family. A cell is
+# {competency, target, note, confidence, basis, tag}; every coo cell uses a literal `tag:`
+# because coo's Tag column is always a compound string (multiple [key] citations and/or
+# extra text) that the generated builder cannot reproduce. Competency NAMES are not stored
+# here: render looks them up from spine/competencies.yaml. Citation keys ([korn-ferry], ...)
+# map to numbers at render time. The intro / integrity_protocol / closing / per-table
+# preamble + load-bearing blocks are author voice held as chrome next to the rows.
+
+intro: |
+  These tables map the 14 COO competencies (C-01..C-14) to four external reference systems. They exist to let you reconcile this framework with instruments your Board, search partners, and operating standards already use. Integrity governs this section: we map only to publicly documented structure, paraphrase public summaries within fair use, reproduce no proprietary definitions, and prefer a stated "no public basis" over an invented cell. Every mapped cell carries a one-line alignment note, a Confidence rating (High/Med/Low), and either [Public-documented] with the source number or [Inferred] with a rationale.
+
+integrity_protocol: |
+  An integrity note specific to Korn Ferry: the four factors (Thought, Results, People, Self) and the 4-factor / 12-cluster / 38-competency plus career stallers-and-stoppers (derailers) architecture are publicly documented [korn-ferry], but the twelve cluster names and the 38-competency definitions sit behind the gated technical manual and certification. Table A therefore maps to the public factor level only; finer cluster-level fit is marked [Inferred], and we do not name clusters we cannot source.
+
+closing: ""
+
+tables:
+  - id: korn-ferry
+    title: "Table A. COO competencies to Korn Ferry Leadership Architect public structure [korn-ferry]"
+    target_header: KF factor (public)
+    note_column: true
+    note_header: Alignment note
+    preamble: |
+      Korn Ferry publishes no COO-competency-to-factor mapping, so the factor names are public [korn-ferry] but the alignment in every cell below is our own reasoned judgment. Each cell therefore tags the public structure and marks the alignment [Inferred]; Confidence tracks how cleanly the competency sits in the factor(s), not how public the factor name is.
+    load_bearing: "Load-bearing citations: [korn-ferry]."
+    cells:
+      - competency: C-01
+        target: "Thought, Results"
+        note: "Strategic framing translated into delivered outcomes straddles two factors."
+        confidence: Low
+        basis: public-documented
+        tag: "[Public-documented] factors [korn-ferry]; alignment [Inferred]"
+      - competency: C-02
+        target: "People, Self"
+        note: "Complementarity and managing up are interpersonal and self-aware behaviors."
+        confidence: Medium
+        basis: public-documented
+        tag: "[Public-documented] factors [korn-ferry]; alignment [Inferred]"
+      - competency: C-03
+        target: "Results"
+        note: "Drive-for-outcomes and business acumen sit cleanly in one factor."
+        confidence: High
+        basis: public-documented
+        tag: "[Public-documented] factor [korn-ferry]; alignment [Inferred]"
+      - competency: C-04
+        target: "People"
+        note: "Communication and influence are core People-factor behaviors."
+        confidence: High
+        basis: public-documented
+        tag: "[Public-documented] factor [korn-ferry]; alignment [Inferred]"
+      - competency: C-05
+        target: "Thought, Results"
+        note: "Systems thinking applied to optimize delivery; spans understanding and execution."
+        confidence: Low
+        basis: public-documented
+        tag: "[Public-documented] factors [korn-ferry]; alignment [Inferred]"
+      - competency: C-06
+        target: "Results"
+        note: "Customer-focused outcome delivery aligns cleanly to one factor."
+        confidence: High
+        basis: public-documented
+        tag: "[Public-documented] factor [korn-ferry]; alignment [Inferred]"
+      - competency: C-07
+        target: "Results"
+        note: "Value-chain execution is outcome-oriented and sits in one factor."
+        confidence: High
+        basis: public-documented
+        tag: "[Public-documented] factor [korn-ferry]; alignment [Inferred]"
+      - competency: C-08
+        target: "Thought, Results"
+        note: "Understanding automation plus executing its outcomes straddles two factors."
+        confidence: Low
+        basis: public-documented
+        tag: "[Public-documented] factors [korn-ferry]; alignment [Inferred]"
+      - competency: C-09
+        target: "Thought, Self"
+        note: "Risk decisioning and disciplined judgment under ambiguity straddle two factors."
+        confidence: Low
+        basis: public-documented
+        tag: "[Public-documented] factors [korn-ferry]; alignment [Inferred]"
+      - competency: C-10
+        target: "Self, Results"
+        note: "Composure and adaptability that still deliver recovery outcomes."
+        confidence: Low
+        basis: public-documented
+        tag: "[Public-documented] factors [korn-ferry]; alignment [Inferred]"
+      - competency: C-11
+        target: "Results, People"
+        note: "Drives safety and ESG outcomes through people and culture."
+        confidence: Medium
+        basis: public-documented
+        tag: "[Public-documented] factors [korn-ferry]; alignment [Inferred]"
+      - competency: C-12
+        target: "Thought, People"
+        note: "Organizational judgment plus structural design straddle two factors."
+        confidence: Low
+        basis: public-documented
+        tag: "[Public-documented] factors [korn-ferry]; alignment [Inferred]"
+      - competency: C-13
+        target: "Results, People"
+        note: "Managing change to delivered benefits, through and with others."
+        confidence: Medium
+        basis: public-documented
+        tag: "[Public-documented] factors [korn-ferry]; alignment [Inferred]"
+      - competency: C-14
+        target: "People"
+        note: "Developing and leading the operational workforce sits cleanly in one factor."
+        confidence: High
+        basis: public-documented
+        tag: "[Public-documented] factor [korn-ferry]; alignment [Inferred]"
+
+  - id: spencer-heidrick
+    title: "Table B. COO competencies to Spencer Stuart [spencer-stuart] and Heidrick and Struggles [heidrick-struggles] public COO and route-to-CEO write-ups"
+    target_header: Public theme
+    note_column: true
+    note_header: Alignment note
+    preamble: ""
+    load_bearing: "Load-bearing citations: [spencer-stuart], [heidrick-struggles]."
+    cells:
+      - competency: C-01
+        target: "Run-the-company delivery mandate"
+        note: "Public COO write-ups define the seat by execution against plan."
+        confidence: Medium
+        basis: inferred
+        tag: "[Inferred] from public role definitions [spencer-stuart][heidrick-struggles]"
+      - competency: C-02
+        target: "Second-in-command and route-to-CEO"
+        note: "The COO-to-CEO pipeline is documented: COOs/presidents were the largest (declining) share of S&P 1500 CEO appointments [spencer-stuart]."
+        confidence: High
+        basis: public-documented
+        tag: "[Public-documented] [spencer-stuart][heidrick-struggles]"
+      - competency: C-03
+        target: "Operating and commercial credibility"
+        note: "Board-readiness write-ups stress P&L and operating fluency."
+        confidence: Medium
+        basis: inferred
+        tag: "[Inferred] from route-to-top traits [heidrick-struggles]"
+      - competency: C-04
+        target: "Board-readiness and external presence"
+        note: "Route-to-CEO traits emphasize stakeholder and board communication."
+        confidence: Medium
+        basis: inferred
+        tag: "[Inferred] from public traits [heidrick-struggles]"
+      - competency: C-05
+        target: "Operational rigor"
+        note: "Public profiles cite process discipline as a COO hallmark."
+        confidence: Low
+        basis: inferred
+        tag: "[Inferred] thematic, not named"
+      - competency: C-06
+        target: "Customer and service outcomes"
+        note: "Service-industry COO write-ups (for example fintech) foreground experience."
+        confidence: Medium
+        basis: inferred
+        tag: "[Inferred] from sector write-up [heidrick-struggles]"
+      - competency: C-07
+        target: "Value-chain ownership"
+        note: "Industrial COO profiles center supply-chain accountability."
+        confidence: Low
+        basis: inferred
+        tag: "[Inferred] thematic"
+      - competency: C-08
+        target: "Role redefinition for digital"
+        note: "Heidrick fintech-COO work frames the role redefined for a digital industry [heidrick-struggles]; the competency fit is thematic."
+        confidence: Medium
+        basis: inferred
+        tag: "[Inferred] from public role-redefinition theme [heidrick-struggles]"
+      - competency: C-09
+        target: "Operating-risk stewardship"
+        note: "Board-readiness implies risk command; not separately codified."
+        confidence: Low
+        basis: inferred
+        tag: "[Inferred] thematic"
+      - competency: C-10
+        target: "Continuity accountability"
+        note: "Implied in operating mandate; no distinct public COO codification."
+        confidence: Low
+        basis: inferred
+        tag: "[Inferred] thematic"
+      - competency: C-11
+        target: "Safety and ESG stewardship"
+        note: "Industrial-COO expectation; no distinct public codification."
+        confidence: Low
+        basis: inferred
+        tag: "[Inferred] thematic"
+      - competency: C-12
+        target: "Operating-model architect"
+        note: "Public profiles credit COOs with operating-model design."
+        confidence: Medium
+        basis: inferred
+        tag: "[Inferred] from role definitions [spencer-stuart]"
+      - competency: C-13
+        target: "Transformation leadership"
+        note: "A common COO mandate in transition-era write-ups."
+        confidence: Medium
+        basis: inferred
+        tag: "[Inferred] from public profiles [spencer-stuart][heidrick-struggles]"
+      - competency: C-14
+        target: "Organization and people leadership"
+        note: "Route-to-top stresses team-building and culture."
+        confidence: Medium
+        basis: inferred
+        tag: "[Inferred] from public traits [heidrick-struggles]"
+
+  - id: bennett-miles
+    title: "Table C. COO competencies to Bennett and Miles archetypes (A-01..A-07) [bennett-miles-hbr][riding-shotgun]"
+    target_header: "Archetype(s) most served"
+    note_column: true
+    note_header: How it re-weights
+    preamble: |
+      The seven archetype names are published [bennett-miles-hbr][riding-shotgun], so existence is [Public-documented]; the per-competency weighting is reasoned and inherently softer (archetypes blend), so weighting is [Inferred]. There is no widely published COO "agenda," so this table replaces a Gartner-style agenda mapping. A-06 (the MVP) is a why-appointed archetype (a high performer promoted partly for retention) rather than a competency-weighting driver, so it anchors no single competency here; an MVP COO inherits the weighting of whichever operating mandate they are given.
+    load_bearing: "Load-bearing citations: [bennett-miles-hbr], [riding-shotgun]."
+    cells:
+      - competency: C-01
+        target: "A-01 Executor, A-02 Change Agent"
+        note: "Highest for the run-the-company Executor; rises for a Change Agent (A-02) resetting the plan."
+        confidence: Medium
+        basis: public-documented
+        tag: "[Public-documented] names [bennett-miles-hbr]; weighting [Inferred]"
+      - competency: C-02
+        target: "A-04 Other Half, A-05 Partner, A-07 Heir Apparent"
+        note: "The published definitions of the complementary, two-in-a-box, and successor archetypes are themselves about this competency; lighter for a pure Executor (A-01)."
+        confidence: High
+        basis: public-documented
+        tag: "[Public-documented] definitional link [bennett-miles-hbr][riding-shotgun]; marginal weighting [Inferred]"
+      - competency: C-03
+        target: "A-01 Executor"
+        note: "Price of entry for all; weights highest where the mandate is delivery (A-01)."
+        confidence: Medium
+        basis: inferred
+        tag: "[Inferred] weighting"
+      - competency: C-04
+        target: "A-04 Other Half, A-05 Partner, A-07 Heir Apparent"
+        note: "Rises where the COO is externally paired or being tested for succession; also for Change Agent (A-02) selling change."
+        confidence: Medium
+        basis: inferred
+        tag: "[Inferred] weighting"
+      - competency: C-05
+        target: "A-02 Change Agent, A-03 Mentor"
+        note: "Central to a transformation mandate; a Mentor (A-03) institutionalizes the discipline."
+        confidence: Medium
+        basis: inferred
+        tag: "[Inferred] weighting"
+      - competency: C-06
+        target: "A-01 Executor"
+        note: "Steady across archetypes; anchors to the day-to-day Executor and rises in service operations."
+        confidence: Low
+        basis: inferred
+        tag: "[Inferred] weighting; soft"
+      - competency: C-07
+        target: "A-01 Executor"
+        note: "Heaviest for the Executor in physical and industrial operations."
+        confidence: Medium
+        basis: inferred
+        tag: "[Inferred] weighting"
+      - competency: C-08
+        target: "A-02 Change Agent"
+        note: "A transformation-and-automation mandate; rises for all as automation scales."
+        confidence: Medium
+        basis: inferred
+        tag: "[Inferred] weighting"
+      - competency: C-09
+        target: "A-01 Executor"
+        note: "Steady; weights up in regulated-sector Executor mandates."
+        confidence: Low
+        basis: inferred
+        tag: "[Inferred] weighting; soft"
+      - competency: C-10
+        target: "A-01 Executor"
+        note: "Highest for the Executor; rises sharply in critical-infrastructure contexts."
+        confidence: Medium
+        basis: inferred
+        tag: "[Inferred] weighting"
+      - competency: C-11
+        target: "A-01 Executor, A-03 Mentor"
+        note: "Executor owns the record; the Mentor (A-03) drives safety culture; heavy in industrial sectors."
+        confidence: Medium
+        basis: inferred
+        tag: "[Inferred] weighting"
+      - competency: C-12
+        target: "A-02 Change Agent"
+        note: "A redesign mandate; the model choice re-weights by scale (see Section 9)."
+        confidence: Medium
+        basis: inferred
+        tag: "[Inferred] weighting"
+      - competency: C-13
+        target: "A-02 Change Agent, A-07 Heir Apparent"
+        note: "The published Change-Agent definition is itself about leading transformation; high for an Heir Apparent (A-07) proving range."
+        confidence: High
+        basis: public-documented
+        tag: "[Public-documented] definitional link [bennett-miles-hbr]; marginal weighting [Inferred]"
+      - competency: C-14
+        target: "A-03 Mentor, A-04 Other Half, A-07 Heir Apparent"
+        note: "Defines the Mentor; high where the COO complements or succeeds the CEO."
+        confidence: Medium
+        basis: inferred
+        tag: "[Inferred] weighting"
+
+  - id: open-standards
+    title: "Table D. COO competencies to open operations, quality, risk and process standards"
+    target_header: Primary standard mapping
+    note_column: true
+    note_header: Alignment note
+    preamble: |
+      These are open or standards-body frameworks, so mappings are [Public-documented] at High confidence unless noted. Abbreviations: SCOR DS = ASCM SCOR Digital Standard [scor-ds]; PCF = APQC Process Classification Framework [apqc-pcf]; COSO ERM = COSO Enterprise Risk Management [coso-erm].
+    load_bearing: "Load-bearing citations: [scor-ds], [apqc-pcf], [coso-erm], [iso-18404], [mit-cisr]."
+    cells:
+      - competency: C-01
+        target: "SCOR DS Orchestrate and Plan [scor-ds]; PCF \"Develop Vision and Strategy\" [apqc-pcf]; EFQM Direction [efqm]"
+        note: "Strategy deployment and the operating plan map to orchestration, planning, and the Direction area."
+        confidence: High
+        basis: public-documented
+        tag: "[Public-documented] [scor-ds][apqc-pcf][efqm]"
+      - competency: C-02
+        target: "EFQM Direction and leadership [efqm]; Baldrige Leadership theme [baldrige]"
+        note: "Executive leadership and governance themes; role complementarity itself has no standard."
+        confidence: Medium
+        basis: inferred
+        tag: "[Inferred] leadership-theme fit [baldrige][efqm]"
+      - competency: C-03
+        target: "SCOR DS Cost and Asset Management attributes [scor-ds]; PCF \"Manage Financial Resources\" [apqc-pcf]"
+        note: "Cost-to-serve and working-capital operations map to cost and asset-efficiency attributes."
+        confidence: High
+        basis: public-documented
+        tag: "[Public-documented] [scor-ds][apqc-pcf]"
+      - competency: C-04
+        target: "Baldrige Leadership and customer themes [baldrige]; EFQM Direction [efqm]"
+        note: "Stakeholder engagement sits in leadership and stakeholder criteria."
+        confidence: Medium
+        basis: inferred
+        tag: "[Inferred] theme-level fit [baldrige][efqm]"
+      - competency: C-05
+        target: "Lean and Toyota Production System [lean-lei]; ASQ Six Sigma [asq-six-sigma]; ISO 13053 quantitative methods [iso-13053] and ISO 18404 competence [iso-18404]; PCF taxonomy [apqc-pcf]"
+        note: "The improvement engine and end-to-end process system map directly to Lean, Six Sigma methods and competence, and PCF process ownership."
+        confidence: High
+        basis: public-documented
+        tag: "[Public-documented] [iso-13053][iso-18404][lean-lei][asq-six-sigma][apqc-pcf]"
+      - competency: C-06
+        target: "ISO 9001 [iso-9001]; PCF \"Manage Customer Service\" and \"Deliver Services\" [apqc-pcf]"
+        note: "The quality system and service operations map to ISO 9001 and PCF service categories."
+        confidence: High
+        basis: public-documented
+        tag: "[Public-documented] [iso-9001][apqc-pcf]"
+      - competency: C-07
+        target: "SCOR DS Source, Transform, Fulfill, Return [scor-ds]; PCF \"Manage Supply Chain\" [apqc-pcf]"
+        note: "The physical value chain maps one-to-one to SCOR DS execution processes."
+        confidence: High
+        basis: public-documented
+        tag: "[Public-documented] [scor-ds][apqc-pcf]"
+      - competency: C-08
+        target: "MIT CISR Future-Ready capabilities [mit-cisr]; PCF \"Manage Information Technology\" [apqc-pcf]"
+        note: "Operational automation and AI deployment map to digital-operating capabilities and the IT-management category."
+        confidence: High
+        basis: public-documented
+        tag: "[Public-documented] [mit-cisr][apqc-pcf]"
+      - competency: C-09
+        target: "COSO ERM components [coso-erm]; ISO 31000 [iso-31000]"
+        note: "Risk appetite, control design, and quantification map to COSO ERM and ISO 31000."
+        confidence: High
+        basis: public-documented
+        tag: "[Public-documented] [coso-erm][iso-31000]"
+      - competency: C-10
+        target: "ISO 22301 [iso-22301]; SCOR DS Agility and Responsiveness attributes [scor-ds]"
+        note: "Continuity management maps to ISO 22301; responsiveness and agility attributes reinforce recovery."
+        confidence: High
+        basis: public-documented
+        tag: "[Public-documented] [iso-22301][scor-ds]"
+      - competency: C-11
+        target: "ISO 45001 [iso-45001]; SCOR DS Sustainability/Environmental attribute [scor-ds]"
+        note: "EHS management maps to ISO 45001; the SCOR DS environmental attribute covers operational sustainability."
+        confidence: High
+        basis: public-documented
+        tag: "[Public-documented] [iso-45001][scor-ds]"
+      - competency: C-12
+        target: "MIT CISR operating-model archetypes [mit-cisr]; PCF taxonomy as process-owner structure [apqc-pcf]"
+        note: "Operating-model and shared-services design map to CISR archetypes and PCF-based process ownership (benchmarks: Section 9)."
+        confidence: High
+        basis: public-documented
+        tag: "[Public-documented] [mit-cisr][apqc-pcf]"
+      - competency: C-13
+        target: "PMI program and portfolio standards [pmi-standards]; EFQM Execution [efqm]"
+        note: "Program and portfolio governance and benefits realization map to PMI standards and the Execution area."
+        confidence: High
+        basis: public-documented
+        tag: "[Public-documented] [pmi-standards][efqm]"
+      - competency: C-14
+        target: "PCF \"Develop and Manage Human Capital\" [apqc-pcf]; Baldrige Workforce theme [baldrige]; ISO 45001 culture clauses [iso-45001]"
+        note: "Workforce planning and safety culture map to the human-capital category, the workforce theme, and ISO 45001 participation requirements."
+        confidence: High
+        basis: public-documented
+        tag: "[Public-documented] [apqc-pcf][baldrige][iso-45001]"
