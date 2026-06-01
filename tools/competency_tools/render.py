@@ -155,7 +155,13 @@ def _cell(text: str) -> str:
 
 def _crosswalk_row(cell: CrosswalkCell, comp_names: dict[str, str], note_column: bool, cfg: dict) -> str:
     """Render one crosswalk table row. cfg keys used: competency_cell, confidence_display."""
-    competency = cfg["competency_cell"].format(id=cell.competency, name=comp_names.get(cell.competency, ""))
+    # Labels are looked up from the competency spine so they cannot drift; an id that
+    # is NOT in the spine is a fail-fast (a silent "" name would ship a blank-named row
+    # when `render` runs without `validate`, which is a separate command). render_role
+    # wraps this in ValueError -> "crosswalks.yaml: ..." context.
+    if cell.competency not in comp_names:
+        raise ValueError(f"crosswalk cell references unknown competency {cell.competency!r}")
+    competency = cfg["competency_cell"].format(id=cell.competency, name=comp_names[cell.competency])
     target = cell.target if cell.mapped else "no public basis"
     confidence = cfg["confidence_display"].get(cell.confidence, cell.confidence) if cell.mapped else "n/a"
     tag = _crosswalk_tag(cell)
@@ -173,10 +179,14 @@ def render_crosswalks(cw: Crosswalks, comp_names: dict[str, str], cfg: dict | No
     are dropped so they add no blank lines; the literal `tag` (coo/cpo) overrides the
     generated builder. Citation keys are mapped to numbers by the caller (apply_citations).
     """
-    # Shallow merge: a role that overrides `confidence_display` must supply the FULL map
-    # (all of High/Medium/Low); a partial dict replaces the whole default, so an omitted
-    # key falls back to the raw enum string rather than the default abbreviation.
+    # Top-level keys are a shallow merge over the cio defaults (drop YAML nulls so an
+    # explicit `key: null` falls back to the default rather than overriding it with None).
     cfg = {**_DEFAULT_CROSSWALKS, **{k: v for k, v in (cfg or {}).items() if v is not None}}
+    # confidence_display is merged PER KEY over the default, so a role overriding just one
+    # confidence label (or none) keeps the others' display rather than dropping omitted
+    # keys to the raw enum. The full-map roles (cto/cpo/ciso) are unaffected — they supply
+    # all three keys, which win identically.
+    cfg["confidence_display"] = {**_DEFAULT_CROSSWALKS["confidence_display"], **cfg["confidence_display"]}
     blocks: list[str] = [cfg["section_heading"], cw.intro, cw.integrity_protocol]
     for table in cw.tables:
         # Note and Confidence column headers are fixed by default; note_header is per-table configurable.

@@ -292,6 +292,31 @@ def test_render_crosswalks_literal_tag_overrides_builder():
     assert out.rstrip().endswith("lb")  # load_bearing is the last block (closing was empty -> skipped)
 
 
+def test_render_crosswalks_unknown_competency_raises():
+    """A cell id absent from the competency spine is a fail-fast (no silent blank-named
+    row when `render` runs without `validate`)."""
+    cw = Crosswalks(intro="I", integrity_protocol="", closing="",
+        tables=[CrosswalkTable(id="a", title="Table A", target_header="KF", note_column=False,
+            preamble="pre", load_bearing="lb",
+            cells=[CrosswalkCell(competency="C-99", target="Thought",
+                       confidence="High", basis="public-documented")])])
+    with pytest.raises(ValueError, match="unknown competency 'C-99'"):
+        render_crosswalks(cw, {"C-01": "Alpha"})
+
+
+def test_render_crosswalks_partial_confidence_display_merges_over_default():
+    """A role overriding only one confidence label keeps the default display for the
+    others (per-key merge), instead of dropping omitted keys to the raw enum."""
+    cw = Crosswalks(intro="I", integrity_protocol="", closing="",
+        tables=[CrosswalkTable(id="a", title="Table A", target_header="KF", note_column=False,
+            preamble="pre", load_bearing="lb",
+            cells=[CrosswalkCell(competency="C-01", target="t1", confidence="High", basis="public-documented"),
+                   CrosswalkCell(competency="C-02", target="t2", confidence="Medium", basis="public-documented")])])
+    out = render_crosswalks(cw, {"C-01": "Alpha", "C-02": "Beta"}, {"confidence_display": {"Low": "Lo"}})
+    assert "| C-01 Alpha | t1 | High |" in out   # High kept from default
+    assert "| C-02 Beta | t2 | Med |" in out     # Medium->Med kept from default, not raw "Medium"
+
+
 def test_validate_crosswalks_checks_title_and_postamble_citations(tmp_path):
     """Codex finding: cited table titles render into §4, so a stale title key must fail
     validate (cio omitted this; coo/cto put citations in titles). Same for postamble."""
@@ -343,7 +368,61 @@ def test_validate_crosswalks_literal_tag_must_match_basis(tmp_path):
                 tag: "[Public-documented] wrong label"
     """), encoding="utf-8")
     problems = _validate_crosswalks(tmp_path, ["C-01"], {"real"})
-    assert any("literal tag must contain its basis label [Inferred]" in p for p in problems)
+    assert any("literal tag must lead with its basis label [Inferred]" in p for p in problems)
+
+
+def test_validate_crosswalks_literal_tag_leading_label_catches_dual_label(tmp_path):
+    """A coo-shaped tag carries BOTH labels; the basis must match the LEADING one. A tag
+    that leads with [Public-documented] but whose basis is inferred is flagged even though
+    [Inferred] appears later in the tag (a substring check would have passed it)."""
+    import textwrap
+    spine = tmp_path / "spine"; spine.mkdir()
+    (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
+        intro: "i"
+        integrity_protocol: "p"
+        closing: "c"
+        tables:
+          - id: t
+            title: "Table A"
+            target_header: "Theme"
+            note_column: false
+            preamble: "pre"
+            load_bearing: "lb"
+            cells:
+              - competency: C-01
+                target: Foo
+                confidence: High
+                basis: inferred
+                tag: "[Public-documented] factors; alignment [Inferred]"
+    """), encoding="utf-8")
+    problems = _validate_crosswalks(tmp_path, ["C-01"], {"real"})
+    assert any("literal tag must lead with its basis label [Inferred]" in p for p in problems)
+
+
+def test_validate_crosswalks_no_basis_cell_rejects_literal_tag(tmp_path):
+    """A basis:none cell with a literal tag would render a provenance claim contradicting
+    'no public basis' (render returns the tag before the unmapped branch), so validate
+    rejects it."""
+    import textwrap
+    spine = tmp_path / "spine"; spine.mkdir()
+    (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
+        intro: "i"
+        integrity_protocol: "p"
+        closing: "c"
+        tables:
+          - id: t
+            title: "Table A"
+            target_header: "Theme"
+            note_column: false
+            preamble: "pre"
+            load_bearing: "lb"
+            cells:
+              - competency: C-01
+                basis: none
+                tag: "[Public-documented] stray"
+    """), encoding="utf-8")
+    problems = _validate_crosswalks(tmp_path, ["C-01"], {"real"})
+    assert any("no-public-basis cell must not carry target/confidence/source_key/tag" in p for p in problems)
 
 
 def test_validate_crosswalks_full_coverage_false_allows_subset(tmp_path):
