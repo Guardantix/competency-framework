@@ -141,6 +141,8 @@ prose_claims:
 
 **A source-level `proposed_tag` is advisory/report-only** — it tells the human "a claim depending on this source should be re-tagged," but `qa-fix` does not auto-apply it, because a source's claim has no single prose location (it may be asserted in several prose spots, or none). Only **prose-anchored** claims (§3.1 `prose_claims`, each carrying an exact `anchor`) are `qa-fix`-appliable. See §5.2.
 
+**Evidence is mandatory for every deep-tier finding, including `ok`.** A deep `ok` is itself a *confirmation* ("I checked the live source and the version/date/figure still holds") — so it must carry the evidence that backs it (a `url` + `quote` + `fetched_at`), exactly like a `changed`/`dead` finding. An un-evidenced `ok` is precisely how a stale claim survives undetected, so `qa-report` rejects it (§5.1.4). Cheap-tier findings (liveness only) carry lighter evidence — a `url` + `fetched_at`, `quote` optional.
+
 **The agent's prime directive (binding, from the brief integrity rule):** never fabricate a confirmation. Unverifiable → `status: unverifiable` + `[UNVERIFIED - confirm before use]`. Confirmed-but-volatile → `[Volatile - verified <Month YYYY>, reverify before use]`. An honest "could not verify" is the rewarded outcome; an invented confirmation is a critical failure.
 
 ## 4. Tiering & volatility classification
@@ -169,10 +171,10 @@ A role extends the default via an optional `qa: { volatility_patterns: [ { class
 
 Loads the work-list + findings and **mechanically validates the run** (not the world):
 
-1. **Completeness** — every work-list source `key` and every `prose_claim` `id` appears in findings. A missing one ⇒ FAIL listing it (the agent silently skipped an item).
+1. **Completeness, exactly once** — every work-list source `key` and every `prose_claim` `id` appears in findings **exactly once**. A missing one ⇒ FAIL listing it (the agent silently skipped an item); a *duplicate* one ⇒ FAIL listing all duplicates. The duplicate check matters because the skill may batch verification into several subagents and concatenate their findings fragments (§6): two fragments emitting the same `key` with conflicting statuses would otherwise pass a naive completeness/no-fabrication check while one result silently overwrites or obscures the other — a clean-looking report hiding a dropped disagreement. This runs before any rendering or `qa-fix`.
 2. **No fabrication** — no findings `key`/`id` absent from the work-list.
 3. **Well-formed tags** — every non-null `proposed_tag` matches the canonical shapes: `[Volatile - verified <Month YYYY>, reverify before use]` or `[UNVERIFIED - confirm before use]` (the forms in `style.md`).
-4. **Evidence present** — any non-`ok` deep-tier status (`changed`/`dead`/`redirected`/`unverifiable`) carries at least one evidence entry (can't assert drift with no evidence).
+4. **Evidence present & well-formed (incl. `ok`)** — every **deep-tier** finding, *regardless of status* (`ok` included), carries ≥1 evidence entry, and each entry has a `url`, a `quote`, and a `fetched_at`. A deep `ok` with no support ⇒ FAIL: an unsupported confirmation is exactly the fabricated-confirmation failure mode this gate exists to stop (the agent could otherwise stamp a volatile regulation/version/stat `ok` with nothing behind it and pass). **Cheap-tier** findings carry ≥1 evidence entry with a `url` + `fetched_at` (`quote` optional — a liveness check); a `dead`/`redirected` cheap finding still records the attempted `url` + `fetched_at`. A malformed evidence entry (a missing required field) ⇒ FAIL.
 5. **Anchor uniqueness** — each `prose_claim.anchor` still matches exactly once in its prose file (precondition for safe `qa-fix`).
 
 Then it renders `_scratch/_qa-research-report.md`: counts by status, a per-source table (key · label · status · observed · proposed tag), the flagged-claims list with evidence, and "the single most important thing to reverify before use" — mirroring the role prompts' one-screen summary ethos.
@@ -211,7 +213,7 @@ Then it renders `_scratch/_qa-research-report.md`: counts by status, a per-sourc
 All deterministic; the live-web agent step is never exercised in tests (a canned findings fixture stands in):
 
 - `qa-prep` **determinism** — running twice on a fixture role yields byte-identical work-lists; tier classification matches expected (a volatile source → `deep`, a plain one → `cheap`); a prose stat/tag is captured with a correct exact `anchor`.
-- `qa-report` **validation** catches each failure mode: a skipped source (incompleteness), a fabricated key, a malformed `proposed_tag`, a non-`ok` deep status with no evidence, a non-unique anchor. A clean fixture run renders the report and exits `0`.
+- `qa-report` **validation** catches each failure mode: a skipped source (incompleteness), a **duplicate** source key / prose-claim id, a fabricated key, a malformed `proposed_tag`, a **deep `ok` finding with no evidence**, any deep finding whose evidence entry is missing a `url`/`quote`/`fetched_at`, a non-`ok` deep status with no evidence, and a non-unique anchor. A clean fixture run renders the report and exits `0`.
 - `qa-fix` — `stat` claim: **inserts** the tag after a unique anchor; `volatile-tag` claim: **replaces/re-stamps** the existing tag in place; **idempotent** on re-run; **skips + reports** a non-unique/absent anchor; ignores source-level findings; never writes to `output/` directly (re-render updates it); never touches `spine/sources.yaml`.
 
 ## 9. Acceptance criteria (from issue #28)
