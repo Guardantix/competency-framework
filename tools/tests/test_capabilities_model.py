@@ -5,6 +5,16 @@ from competency_tools.capabilities import load_library
 FIX = Path(__file__).parent / "fixtures"
 
 
+def test_load_library_null_status_defaults_provisional(tmp_path):
+    # An explicit YAML null status (`status:`) parses to Python None; load_library must coerce
+    # it to the "provisional" default so the str-typed .status never leaks None — matching the
+    # loader's own `... or <default>` idiom for sfia9/note/superseded_by. (A *missing* key is
+    # already covered by the .get default; this is the explicit-null case the .get default misses.)
+    p = tmp_path / "lib.yaml"
+    p.write_text("status:\ncapabilities: []\n", encoding="utf-8")
+    assert load_library(p).status == "provisional"
+
+
 def test_load_library_shapes():
     lib = load_library(FIX / "mini_library.yaml")
     assert lib.status == "provisional"

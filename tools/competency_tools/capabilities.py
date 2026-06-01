@@ -102,7 +102,10 @@ def load_library(path: Path) -> CapabilityLibrary:
     exclusions = [CoverageExclusion(role=e["role"], competency=e["competency"], reason=e["reason"])
                   for e in raw.get("coverage_exclusions", [])]
     return CapabilityLibrary(
-        status=raw.get("status", "provisional"),
+        # `or` (not a .get default) so an explicit YAML null `status:` coerces to the default
+        # too, keeping the str-typed .status from ever leaking None — same idiom as the
+        # `... or []`/`... or ""` null-coercions above.
+        status=raw.get("status") or "provisional",
         capabilities=caps, migrations=migrations, coverage_exclusions=exclusions,
     )
 
