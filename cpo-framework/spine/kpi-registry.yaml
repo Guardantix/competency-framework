@@ -165,7 +165,7 @@ metrics:
     unit: "%"
     lead_lag: Lg
     primary_competency: C-10
-    binding_phrase: 'retention rate / retention curve|retention rate/ retention curve'
+    binding_phrase: 'retention rate / curve'
 
   - id: M-21
     name: DAU/MAU stickiness
