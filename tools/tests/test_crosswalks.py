@@ -268,3 +268,33 @@ def test_load_crosswalks_new_fields(tmp_path):
     # defaults when omitted
     assert t2.full_coverage is True and t2.postamble == ""
     assert t2.cells[0].tag == ""
+
+
+def test_render_crosswalks_literal_tag_overrides_builder():
+    cw = Crosswalks(intro="I", integrity_protocol="", closing="",
+        tables=[CrosswalkTable(id="a", title="Table A", target_header="KF", note_column=True,
+            preamble="pre", load_bearing="lb",
+            cells=[CrosswalkCell(competency="C-01", target="Thought", note="n",
+                       confidence="Medium", basis="public-documented",
+                       tag="[Public-documented] factors [korn-ferry]; alignment [Inferred]")])])
+    out = render_crosswalks(cw, {"C-01": "Alpha"})
+    assert "| C-01 Alpha | Thought | n | Med | [Public-documented] factors [korn-ferry]; alignment [Inferred] |" in out
+    # empty integrity_protocol/closing are skipped, not rendered as blank blocks
+    assert "## Section 4. Crosswalk Tables\n\nI\n\n### Table A\n\n" in out
+    assert out.rstrip().endswith("lb")  # load_bearing is the last block (closing was empty -> skipped)
+
+
+def test_render_crosswalks_config_knobs():
+    cfg = {"section_heading": "# 4) Crosswalk Tables", "table_heading_prefix": "##",
+           "competency_header": "ID", "tag_header": "Provenance", "competency_cell": "{id}",
+           "confidence_display": {"High": "High", "Medium": "Medium", "Low": "Low"}}
+    cw = Crosswalks(intro="I", integrity_protocol="", closing="",
+        tables=[CrosswalkTable(id="a", title="Table A", target_header="KF", note_column=False,
+            preamble="pre", postamble="post", load_bearing="lb",
+            cells=[CrosswalkCell(competency="C-01", target="Thought", confidence="Medium",
+                       basis="inferred")])])
+    out = render_crosswalks(cw, {"C-01": "Alpha"}, cfg)
+    assert out.startswith("# 4) Crosswalk Tables\n\nI\n\n## Table A\n\npre\n\n")
+    assert "| ID | KF | Confidence | Provenance |" in out
+    assert "| C-01 | Thought | Medium | [Inferred] |" in out          # {id}-only cell, Medium not abbreviated
+    assert "\n\npost\n\nlb" in out                                     # postamble between table and load_bearing

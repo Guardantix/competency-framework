@@ -5,9 +5,17 @@ from pathlib import Path
 
 from .models import CrosswalkCell, Crosswalks, Sources
 
-# The protocol abbreviates Medium to "Med" in the rendered Confidence column; the
-# spine stores the canonical enum value.
-_CONF_DISPLAY = {"High": "High", "Medium": "Med", "Low": "Low"}
+# cio's crosswalk format, used as the per-role default so cio renders byte-identical
+# and a new role that sets no `crosswalks:` block inherits the canonical shape.
+_DEFAULT_CROSSWALKS = {
+    "section_heading": "## Section 4. Crosswalk Tables",
+    "table_heading_prefix": "###",
+    "competency_header": "Competency",
+    "tag_header": "Tag",
+    "competency_cell": "{id} {name}",
+    # Medium abbreviates to Med in the rendered Confidence column; the spine stores the enum.
+    "confidence_display": {"High": "High", "Medium": "Med", "Low": "Low"},
+}
 
 _MANIFEST = re.compile(r"^\s*===\s*MANIFEST\s*===\s*$", re.M)
 _SEC4_HDR = re.compile(r"^\s*#{2,4}\s*(Section\s+)?4[.:]?\s*Crosswalk Tables\s*$")
@@ -122,6 +130,8 @@ def normalize_section4(text: str) -> str:
 
 
 def _crosswalk_tag(cell: CrosswalkCell) -> str:
+    if cell.tag:                       # literal author-written tag (coo/cpo) wins
+        return cell.tag
     if not cell.mapped:
         return "no public basis"
     label = "Public-documented" if cell.basis == "public-documented" else "Inferred"
@@ -140,10 +150,11 @@ def _cell(text: str) -> str:
     return text.replace("\n", " ").replace("|", "\\|")
 
 
-def _crosswalk_row(cell: CrosswalkCell, comp_name: str, note_column: bool) -> str:
-    competency = f"{cell.competency} {comp_name}"
+def _crosswalk_row(cell: CrosswalkCell, comp_names: dict[str, str], note_column: bool, cfg: dict) -> str:
+    """Render one crosswalk table row. cfg keys used: competency_cell, confidence_display."""
+    competency = cfg["competency_cell"].format(id=cell.competency, name=comp_names.get(cell.competency, ""))
     target = cell.target if cell.mapped else "no public basis"
-    confidence = _CONF_DISPLAY.get(cell.confidence, cell.confidence) if cell.mapped else "n/a"
+    confidence = cfg["confidence_display"].get(cell.confidence, cell.confidence) if cell.mapped else "n/a"
     tag = _crosswalk_tag(cell)
     cols = [competency, target, cell.note, confidence, tag] if note_column else [
         competency, target, confidence, tag
@@ -151,31 +162,35 @@ def _crosswalk_row(cell: CrosswalkCell, comp_name: str, note_column: bool) -> st
     return "| " + " | ".join(_cell(c) for c in cols) + " |"
 
 
-def render_crosswalks(cw: Crosswalks, comp_names: dict[str, str]) -> str:
+def render_crosswalks(cw: Crosswalks, comp_names: dict[str, str], cfg: dict | None = None) -> str:
     """Render Section 4 from the structured crosswalk spine (keys, not numbers).
 
-    Competency labels are looked up from the competency spine so they cannot drift
-    from it. Citation keys are mapped to numbers by the caller (apply_citations),
-    exactly as for prose. The "## Section 4." heading is emitted normalized, so no
-    separate heading-normalization pass is needed.
+    Competency labels are looked up from the competency spine so they cannot drift.
+    `cfg` is the role's `crosswalks:` block; absent -> cio defaults. Empty chrome blocks
+    are dropped so they add no blank lines; the literal `tag` (coo/cpo) overrides the
+    generated builder. Citation keys are mapped to numbers by the caller (apply_citations).
     """
-    blocks = [
-        "## Section 4. Crosswalk Tables",
-        cw.intro.strip(),
-        cw.integrity_protocol.strip(),
-    ]
+    # Shallow merge: a role that overrides `confidence_display` must supply the FULL map
+    # (all of High/Medium/Low); a partial dict replaces the whole default, so an omitted
+    # key falls back to the raw enum string rather than the default abbreviation.
+    cfg = {**_DEFAULT_CROSSWALKS, **{k: v for k, v in (cfg or {}).items() if v is not None}}
+    blocks: list[str] = [cfg["section_heading"], cw.intro, cw.integrity_protocol]
     for table in cw.tables:
+        # Note and Confidence column headers are fixed; only competency_header/tag_header are configurable.
         if table.note_column:
-            header = f"| Competency | {table.target_header} | Note | Confidence | Tag |"
+            header = f"| {cfg['competency_header']} | {table.target_header} | Note | Confidence | {cfg['tag_header']} |"
             sep = "|---|---|---|---|---|"
         else:
-            header = f"| Competency | {table.target_header} | Confidence | Tag |"
+            header = f"| {cfg['competency_header']} | {table.target_header} | Confidence | {cfg['tag_header']} |"
             sep = "|---|---|---|---|"
-        rows = [_crosswalk_row(c, comp_names[c.competency], table.note_column) for c in table.cells]
+        rows = [_crosswalk_row(c, comp_names, table.note_column, cfg) for c in table.cells]
         table_md = "\n".join([header, sep, *rows])
-        blocks += [f"### {table.title}", table.preamble.strip(), table_md, table.load_bearing.strip()]
-    blocks.append(cw.closing.strip())
-    return "\n\n".join(blocks)
+        blocks += [f"{cfg['table_heading_prefix']} {table.title}", table.preamble, table_md,
+                   table.postamble, table.load_bearing]
+    blocks.append(cw.closing)
+    # Drop empty chrome (integrity_protocol/closing/postamble a role omits) so the join
+    # never emits a stray blank block; table rows and headings are always non-empty.
+    return "\n\n".join(b.strip() for b in blocks if b and b.strip())
 
 
 def read_prose(path: Path) -> str:
@@ -199,7 +214,7 @@ def render_role(role_yaml: Path) -> list[Path]:
         cw = load_crosswalks(rc.spine_path("crosswalks.yaml"))
         names = {c.id: c.name for c in load_competencies(rc.spine_path("competencies.yaml")).competencies}
         try:
-            return apply_citations(render_crosswalks(cw, names), number_map, rc.citation_style)
+            return apply_citations(render_crosswalks(cw, names, rc.crosswalks), number_map, rc.citation_style)
         except ValueError as e:  # hardened apply_citations (issue #10); add source context
             raise ValueError(f"crosswalks.yaml: {e}") from e
 
