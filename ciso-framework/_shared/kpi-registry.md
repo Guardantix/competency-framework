@@ -1,16 +1,11 @@
-# kpi-registry.md — Locked KPI/OKR Registry Skeleton (READ-ONLY to sub-agents)
+# _shared/kpi-registry.md — Locked KPI/OKR Registry (skeleton)
 
-29 metrics. IDs are FINAL. Section 7 (Agent E) is the SINGLE source of truth: it expands each row
-below into a full entry (definition, formula with numerator/denominator, unit, data source,
-leading/lagging, typical range with citation, and worked examples for at least 5). Every other
-section references metrics by ID only (e.g., `M-12`) and must NOT redefine them.
+29 metrics. IDs are FINAL. Section 7 (Agent E) is the SINGLE source of truth: it expands each row below into a full entry (definition, formula with numerator/denominator, unit, data source, leading/lagging, typical range with citation, and worked examples for at least 5). Every other section references metrics by ID only (e.g., `M-12`) and must NOT redefine them.
 
-"Primary competencies" tells Section 3 authors which IDs are valid to cite for each competency.
-Every competency C-01..C-14 has at least 3 metrics available. Do not invent new M-IDs; if a
-genuinely missing metric is needed, propose it in your `_scratch` manifest for the orchestrator.
+"Primary competency" tells Section 3 authors which IDs are valid to cite for each competency. Every competency C-01..C-14 has at least 3 metrics available. Do not invent new M-IDs; if a genuinely missing metric is needed, propose it in your `_scratch` manifest for the orchestrator.
 
-| ID | Name | One-line definition | Unit | Lead/Lag | Primary competencies |
-|----|------|---------------------|------|----------|----------------------|
+| ID | Metric | One-line definition | Unit | Lead/Lag | Primary competency |
+|----|--------|---------------------|------|----------|--------------------|
 | M-01 | Mean Time to Detect (MTTD) | Avg time from compromise/initial activity to detection | hours | Lagging | C-10, C-11 |
 | M-02 | Mean Time to Contain (MTTC) | Avg time from detection to containment | hours | Lagging | C-11, C-10 |
 | M-03 | Mean Time to Recover (MTTRec) | Avg time from containment to restored normal operations | hours | Lagging | C-11 |
@@ -42,6 +37,4 @@ genuinely missing metric is needed, propose it in your `_scratch` manifest for t
 | M-29 | Security Role Vacancy / Time-to-Hire | Vacancy rate and mean time to fill security roles | % / days | Lagging | C-04 |
 
 ## Worked examples Section 7 must include (at least 5, with units and stated assumptions)
-MTTD (M-01), MTTR-style (M-02 or M-05), vulnerability SLA compliance % (M-04), third-party
-finding closure rate (M-13), and control-coverage % (M-07). Add others as space allows (e.g.,
-M-28 ALE via FAIR-style loss-event-frequency x loss-magnitude).
+MTTD (M-01), MTTR-style (M-02 or M-05), vulnerability SLA compliance % (M-04), third-party finding closure rate (M-13), and control-coverage % (M-07). Add others as space allows (e.g., M-28 ALE via FAIR-style loss-event-frequency x loss-magnitude).
