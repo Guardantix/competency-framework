@@ -1,11 +1,14 @@
 # tools/competency_tools/qa.py
 from __future__ import annotations
 
+import hashlib
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
+
+from .config import RoleConfig
 
 QA_PREP_VERSION = 1
 DEFAULT_RUN_WINDOW_HOURS = 48
@@ -118,3 +121,24 @@ def load_findings(path: str | Path) -> Findings:
                                    proposed_tag=p.get("proposed_tag"), anchor=p["anchor"])
                       for p in raw.get("prose_claims", [])],
     )
+
+
+def _sha256(path: Path) -> str:
+    return "sha256:" + hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def manifest_files(rc: RoleConfig) -> dict[str, str]:
+    """sha256 of every file qa-prep consumes, by role-dir-relative path. The prose
+    dir is globbed in sorted order so an ADDED prose file shows up as a new key
+    (detected by validate_run's input-freshness check)."""
+    out = {
+        "role.yaml": _sha256(rc.role_dir / "role.yaml"),
+        "spine/sources.yaml": _sha256(rc.spine_path("sources.yaml")),
+    }
+    for md in sorted((rc.role_dir / "prose").glob("*.md")):
+        out[f"prose/{md.name}"] = _sha256(md)
+    return out
+
+
+def build_manifest(rc: RoleConfig) -> dict:
+    return {"qa_prep_version": QA_PREP_VERSION, "files": manifest_files(rc)}

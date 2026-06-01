@@ -62,3 +62,18 @@ def test_findings_loader_roundtrip(tmp_path):
     assert fnd.role == "t"
     assert fnd.sources[0].evidence[0].quote == "q"
     assert fnd.sources[0].proposed_tag is None
+
+
+def test_build_manifest_hashes_all_inputs(tmp_path):
+    role_yaml = write_fixture_role(tmp_path)
+    from competency_tools.config import load_role
+    rc = load_role(role_yaml)
+    m = qa.build_manifest(rc)
+    assert m["qa_prep_version"] == qa.QA_PREP_VERSION
+    assert set(m["files"]) == {"role.yaml", "spine/sources.yaml", "prose/sec.md"}
+    assert all(v.startswith("sha256:") for v in m["files"].values())
+    # editing prose changes its hash
+    before = m["files"]["prose/sec.md"]
+    (tmp_path / "prose" / "sec.md").write_text("changed\n", encoding="utf-8")
+    after = qa.build_manifest(rc)["files"]["prose/sec.md"]
+    assert before != after
