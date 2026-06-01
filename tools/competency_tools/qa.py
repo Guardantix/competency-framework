@@ -580,11 +580,16 @@ def check_status_tag_binding(rc, wl, fnd, now) -> list[str]:
 
 
 def _top_reverify(fnd: Findings) -> str:
+    # "ok" is the only status with no human follow-up; every other status in _STATUSES
+    # (changed/dead/redirected/unverifiable) requires a proposed tag per
+    # check_status_tag_binding, so any of them belongs in this one-screen summary. Match
+    # render_report's `flagged` filter (status != "ok") rather than an enumerated subset,
+    # which silently dropped `redirected`.
     for f in fnd.sources:
-        if f.status in ("dead", "changed", "unverifiable"):
+        if f.status != "ok":
             return f"`{f.key}` is **{f.status}** — {_oneline(f.observed)}"
     for f in fnd.prose_claims:
-        if f.status in ("changed", "unverifiable"):
+        if f.status != "ok":
             return f"`{f.id}` is **{f.status}** — {_oneline(f.observed)}"
     return "_nothing flagged; every source resolved and every claim held._"
 

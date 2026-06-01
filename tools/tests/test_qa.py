@@ -494,6 +494,20 @@ def test_render_report_summarizes(tmp_path):
     assert "Most important to reverify" in report
 
 
+def test_top_reverify_surfaces_redirected_source():
+    # Codex PR #30 review: `redirected` is a non-ok source status that check_status_tag_binding
+    # requires a tag for, so the one-screen "Most important to reverify" summary must surface
+    # it rather than fall through to "nothing flagged".
+    fnd = qa.Findings(
+        role="t", verified_at="2026-06-01T15:10:00Z",
+        sources=[qa.SourceFinding(key="nist-csf", status="redirected",
+                                  observed="301 to a new path", evidence=[],
+                                  proposed_tag=qa.UNVERIFIED_TAG)],
+        prose_claims=[])
+    line = qa._top_reverify(fnd)
+    assert "nist-csf" in line and "redirected" in line and "nothing flagged" not in line
+
+
 def _prep_clean_for_fix(tmp_path, monkeypatch):
     role_yaml = write_fixture_role(tmp_path)
     qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
