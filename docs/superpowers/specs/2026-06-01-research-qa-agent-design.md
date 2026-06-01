@@ -79,6 +79,14 @@ The **project skill** `/research-qa <role>` is the ergonomic front door (runs al
 ```yaml
 role: ciso
 access_date: 2026-05-29          # from sources.yaml — what the framework last verified against
+inputs:                          # provenance manifest — proves this work-list matches current inputs
+  qa_prep_version: 1             # bumped when qa-prep's extraction/classification recipe changes
+  files:                         # sha256 of every file qa-prep read, by repo-relative path
+    role.yaml: "sha256:9f2c…"
+    spine/sources.yaml: "sha256:4a1e…"
+    prose/sections1-4.md: "sha256:b7d0…"
+    prose/sections5-7.md: "sha256:1c88…"
+    prose/sections8-13.md: "sha256:e35a…"
 sources:
   - key: pci-dss
     citation_label: "[S25]"      # via sources.number_map() + role.yaml citation_style
@@ -107,6 +115,8 @@ prose_claims:
 **Per-source dates/versions are embedded in the title prose, not structured fields** — that is how the spine actually stores them (e.g. `"NIST SP 800-37 Rev. 2 … 2018"`). So `claim` is the source title string verbatim and the agent judges drift against it; we do **not** brittle-parse dates into columns. `citation_label` is derived from `Sources.number_map()` and the role's `citation_style` so the report can name a source the way the framework does (`[S25]`, `[7]`, `[S-07]`).
 
 The work-list is **deterministic**: identical `role.yaml` + `spine/sources.yaml` + `prose/*.md` always produce an identical file (stable ordering, no timestamps). This is the reproducibility floor and is committed.
+
+**The `inputs` manifest is what makes a reused work-list safe.** It records the `sha256` of every file `qa-prep` consumed — `role.yaml`, `spine/sources.yaml`, and every scanned `prose/*.md` (the full set, so an *added* prose file is detectable too) — plus a `qa_prep_version` that bumps whenever the extraction/classification recipe in `qa.py` changes (a code-level volatility-pattern change that no input-file hash would catch; per-role patterns in `role.yaml` are already covered by its hash). This mirrors the capability layer's existing provenance-by-hash pattern (`anchors-manifest.yaml` / `verify_manifest`). `qa-report` recomputes these hashes against the current files and refuses to certify a run whose work-list no longer matches the inputs (§5.1.0) — so editing `sources.yaml`/`prose` after `qa-prep` (a newly added source, a new statistic, a changed title/URL, a removed volatility cue) can no longer slip past as a "complete" run against a stale work-list.
 
 ### 3.2 `_qa-findings.yaml` (emitted by the agent, validated by `qa-report`)
 
@@ -143,7 +153,7 @@ prose_claims:
 
 **Evidence is mandatory for every deep-tier finding, including `ok`.** A deep `ok` is itself a *confirmation* ("I checked the live source and the version/date/figure still holds") — so it must carry the evidence that backs it (a `url` + `quote` + `fetched_at`), exactly like a `changed`/`dead` finding. An un-evidenced `ok` is precisely how a stale claim survives undetected, so `qa-report` rejects it (§5.1.4). Cheap-tier findings (liveness only) carry lighter evidence — a `url` + `fetched_at`, `quote` optional.
 
-**The agent's prime directive (binding, from the brief integrity rule):** never fabricate a confirmation. Unverifiable → `status: unverifiable` + `[UNVERIFIED - confirm before use]`. Confirmed-but-volatile → `[Volatile - verified <Month YYYY>, reverify before use]`. An honest "could not verify" is the rewarded outcome; an invented confirmation is a critical failure.
+**The agent's prime directive (binding, from the brief integrity rule):** never fabricate a confirmation. Unverifiable → `status: unverifiable` + `[UNVERIFIED - confirm before use]`. Confirmed-but-volatile → `[Volatile - verified <Month YYYY>, reverify before use]`. An honest "could not verify" is the rewarded outcome; an invented confirmation is a critical failure. The `<Month YYYY>` in a Volatile tag must equal the run's `verified_at` month/year, and every evidence `fetched_at` must fall within the run window — `qa-report` enforces this (§5.1.6) so the freshness stamp written into prose by `qa-fix` reflects the run that actually produced it, not an aspirational date.
 
 ## 4. Tiering & volatility classification
 
@@ -161,7 +171,7 @@ Classification is **pattern-driven**. A shared default list lives in `qa.py` cov
 - credential bodies of knowledge and prerequisites
 - any prevalence/adoption statistic (a `%`/"X% of"/"surveyed"/sample-and-date figure)
 
-A role extends the default via an optional `qa: { volatility_patterns: [ { class, match } ... ] }` block in `role.yaml`. For ciso that adds PCI DSS effective-dates and NIST/ISO version bumps. Patterns match against the source `title`/`url` and against prose excerpts.
+A role extends the default via an optional `qa:` block in `role.yaml`: `volatility_patterns: [ { class, match } … ]` (extends the shared list — for ciso, PCI DSS effective-dates and NIST/ISO version bumps; patterns match the source `title`/`url` and prose excerpts) and `run_window_hours` (the date-consistency window used by §5.1.6, default 48). The block is optional; absent, the shared defaults apply.
 
 `--scope all|volatile|sources` overrides default tiering for a run: `all` forces every item deep; `volatile` checks only volatility-matched items + prose tags (skips cheap liveness on stable sources); `sources` skips prose-claim scanning. Default (no flag) is the tiered behavior above and still gives **every source a live status** (the acceptance criterion).
 
@@ -171,11 +181,13 @@ A role extends the default via an optional `qa: { volatility_patterns: [ { class
 
 Loads the work-list + findings and **mechanically validates the run** (not the world):
 
+0. **Input freshness (precondition)** — recompute the `sha256` of the current `role.yaml`, `spine/sources.yaml`, and the current set of `prose/*.md`, and compare against the work-list's `inputs` manifest (§3.1); also compare `qa_prep_version` against the running `qa.py`. Any differing hash, any added/removed file path, or a version mismatch ⇒ FAIL with the specific drift ("`spine/sources.yaml` changed since qa-prep; re-run `qa-prep`"). This runs first: a complete, well-evidenced findings file built against a *stale* work-list is still a stale run, and without this gate `qa-report` would exit `0` while sources/stats added after `qa-prep` were never verified. It also defines "fresh" mechanically for the skill's reuse decision (§6) — reuse a work-list iff its manifest still matches.
 1. **Completeness, exactly once** — every work-list source `key` and every `prose_claim` `id` appears in findings **exactly once**. A missing one ⇒ FAIL listing it (the agent silently skipped an item); a *duplicate* one ⇒ FAIL listing all duplicates. The duplicate check matters because the skill may batch verification into several subagents and concatenate their findings fragments (§6): two fragments emitting the same `key` with conflicting statuses would otherwise pass a naive completeness/no-fabrication check while one result silently overwrites or obscures the other — a clean-looking report hiding a dropped disagreement. This runs before any rendering or `qa-fix`.
 2. **No fabrication** — no findings `key`/`id` absent from the work-list.
 3. **Well-formed tags** — every non-null `proposed_tag` matches the canonical shapes: `[Volatile - verified <Month YYYY>, reverify before use]` or `[UNVERIFIED - confirm before use]` (the forms in `style.md`).
 4. **Evidence present & well-formed (incl. `ok`)** — every **deep-tier** finding, *regardless of status* (`ok` included), carries ≥1 evidence entry, and each entry has a `url`, a `quote`, and a `fetched_at`. A deep `ok` with no support ⇒ FAIL: an unsupported confirmation is exactly the fabricated-confirmation failure mode this gate exists to stop (the agent could otherwise stamp a volatile regulation/version/stat `ok` with nothing behind it and pass). **Cheap-tier** findings carry ≥1 evidence entry with a `url` + `fetched_at` (`quote` optional — a liveness check); a `dead`/`redirected` cheap finding still records the attempted `url` + `fetched_at`. A malformed evidence entry (a missing required field) ⇒ FAIL.
 5. **Anchor uniqueness** — each `prose_claim.anchor` still matches exactly once in its prose file (precondition for safe `qa-fix`).
+6. **Date consistency** — the freshness signal must be tied to the actual run, not just shape-checked. Parse the finding's `verified_at`, every evidence `fetched_at`, and the `<Month YYYY>` inside any `[Volatile - verified <Month YYYY>, …]` `proposed_tag`. FAIL when: a Volatile tag's month/year ≠ `verified_at`'s month/year; any `fetched_at` is *after* `verified_at` or outside the run window (default: within 48h before `verified_at`); or `verified_at` is in the future relative to the report run. This stops a sloppy agent from stamping `[Volatile - verified June 2026, …]` onto a claim it actually checked months earlier — which, after `qa-fix`, would write a false freshness signal into canonical prose. The run window is configurable in the `qa:` block; `verified_at` is the single source of truth for the tag date.
 
 Then it renders `_scratch/_qa-research-report.md`: counts by status, a per-source table (key · label · status · observed · proposed tag), the flagged-claims list with evidence, and "the single most important thing to reverify before use" — mirroring the role prompts' one-screen summary ethos.
 
@@ -194,13 +206,13 @@ Then it renders `_scratch/_qa-research-report.md`: counts by status, a per-sourc
 
 ## 6. The skill & verification prompt
 
-`.claude/skills/research-qa/SKILL.md` orchestrates: (1) run `qa-prep <role>` (or reuse a fresh work-list); (2) spawn a web-enabled Task subagent (opus) that follows `prompts/_qa/research-qa.md` with the work-list, writing `_qa-findings.yaml`; (3) run `qa-report <role>`; (4) surface the report and the `qa-fix` option. For a large work-list the skill may batch the verification into a few subagents by source `group` (each writing a findings fragment the skill concatenates); v1's single-subagent pass is sufficient for ciso's 36 sources.
+`.claude/skills/research-qa/SKILL.md` orchestrates: (1) run `qa-prep <role>` (reuse an existing work-list **only if its `inputs` manifest still matches** the current files — §5.1.0 — else regenerate); (2) spawn a web-enabled Task subagent (opus) that follows `prompts/_qa/research-qa.md` with the work-list, writing `_qa-findings.yaml`; (3) run `qa-report <role>`; (4) surface the report and the `qa-fix` option. For a large work-list the skill may batch the verification into a few subagents by source `group` (each writing a findings fragment the skill concatenates); v1's single-subagent pass is sufficient for ciso's 36 sources.
 
 `prompts/_qa/research-qa.md` is role-generic and carries: the tiered per-item verification procedure, the volatility categories, the never-fabricate prime directive, and the exact `_qa-findings.yaml` output schema (§3.2).
 
 ## 7. Files to create / change
 
-- `tools/competency_tools/qa.py` — work-list builder; work-list/findings dataclasses + loaders; report renderer; fix-writer; the default volatility patterns.
+- `tools/competency_tools/qa.py` — work-list builder (incl. the `inputs` manifest hasher); the input-freshness + date-consistency checks; work-list/findings dataclasses + loaders; report renderer; fix-writer; the default volatility patterns; the `qa_prep_version` constant.
 - `tools/competency_tools/cli.py` — wire `qa-prep` / `qa-report` / `qa-fix <role>` into the flat subcommand dispatch.
 - `Makefile` — `qa-prep` / `qa-report` / `qa-fix` targets.
 - `prompts/_qa/research-qa.md` — the role-generic verification methodology + structured-output contract.
@@ -212,8 +224,9 @@ Then it renders `_scratch/_qa-research-report.md`: counts by status, a per-sourc
 
 All deterministic; the live-web agent step is never exercised in tests (a canned findings fixture stands in):
 
-- `qa-prep` **determinism** — running twice on a fixture role yields byte-identical work-lists; tier classification matches expected (a volatile source → `deep`, a plain one → `cheap`); a prose stat/tag is captured with a correct exact `anchor`.
-- `qa-report` **validation** catches each failure mode: a skipped source (incompleteness), a **duplicate** source key / prose-claim id, a fabricated key, a malformed `proposed_tag`, a **deep `ok` finding with no evidence**, any deep finding whose evidence entry is missing a `url`/`quote`/`fetched_at`, a non-`ok` deep status with no evidence, and a non-unique anchor. A clean fixture run renders the report and exits `0`.
+- `qa-prep` **determinism** — running twice on a fixture role yields byte-identical work-lists; tier classification matches expected (a volatile source → `deep`, a plain one → `cheap`); a prose stat/tag is captured with a correct exact `anchor`; the `inputs` manifest hashes every consumed file.
+- `qa-report` **input-freshness gate** — editing any input after `qa-prep` is caught: a changed `spine/sources.yaml` (incl. a **newly added source**), a changed `prose/*.md` (incl. a **newly added statistic** or a **newly added prose file**), and a `qa_prep_version` bump each ⇒ FAIL with the specific drift; an unchanged fixture passes the gate.
+- `qa-report` **validation** catches each failure mode: a skipped source (incompleteness), a **duplicate** source key / prose-claim id, a fabricated key, a malformed `proposed_tag`, a **deep `ok` finding with no evidence**, any deep finding whose evidence entry is missing a `url`/`quote`/`fetched_at`, a non-`ok` deep status with no evidence, a non-unique anchor, and a **date inconsistency** (a Volatile tag month ≠ `verified_at`; a `fetched_at` after `verified_at` or outside the run window). A clean fixture run renders the report and exits `0`.
 - `qa-fix` — `stat` claim: **inserts** the tag after a unique anchor; `volatile-tag` claim: **replaces/re-stamps** the existing tag in place; **idempotent** on re-run; **skips + reports** a non-unique/absent anchor; ignores source-level findings; never writes to `output/` directly (re-render updates it); never touches `spine/sources.yaml`.
 
 ## 9. Acceptance criteria (from issue #28)
