@@ -1,0 +1,287 @@
+# Section 4 crosswalks, structured (Task B3; mirrors cio's spine/crosswalks.yaml shape).
+#
+# Each table maps the 14 competencies to one external reference family. A cell is
+# {competency, target, note, confidence, basis, source_key, tag}; cto tables are
+# note_column: false (no Note column) and use NO literal `tag:` — every tag is the
+# generated bare [Public-documented] / [Inferred]. Competency NAMES are not stored
+# here: render looks them up from spine/competencies.yaml so the crosswalk labels
+# can never drift from the competency spine (this corrects the 6 stale abbreviated
+# §4 names automatically). Citation keys ([sfia-9], ...) map to [S-NN] at render
+# time, exactly like the prose. The intro / per-table preamble + load-bearing
+# blocks are author voice held as chrome next to the rows.
+
+intro: |
+  Each table maps the 14 competencies (C-01..C-14) to an external framework. Per the Crosswalk Integrity Protocol, mappings cite only publicly documented structure, paraphrase within fair use, reproduce no proprietary definitions or rubrics, and carry a confidence rating plus `[Public-documented]` or `[Inferred]`. Where structure is not publicly verifiable, the row says so and skips.
+
+integrity_protocol: ""
+
+closing: ""
+
+tables:
+  - id: korn-ferry
+    title: "Table A: Competency -> Korn Ferry Leadership Architect public structure [korn-ferry-leadership-architect]"
+    target_header: Korn Ferry public factor alignment
+    note_column: false
+    full_coverage: true
+    preamble: |
+      Korn Ferry Leadership Architect publicly describes 38 competencies organized into 12 clusters and 4 factors (Thought, Results, People, Self), plus career stallers and stoppers [korn-ferry-leadership-architect]. The 38 competency definitions and the cluster content are proprietary and gated, so mappings below align to the **public four-factor structure only** and reproduce no proprietary competency or cluster names. Alignment to a factor is reasoned, not stated in a public document, so rows are tagged [Inferred]; the factor structure itself is [Public-documented].
+    load_bearing: |
+      Most load-bearing S-IDs: [korn-ferry-leadership-architect].
+    cells:
+      - competency: C-01
+        target: "Thought factor (strategic, conceptual judgment)"
+        confidence: High
+        basis: inferred
+      - competency: C-02
+        target: "Thought factor (creating and dealing with ambiguity)"
+        confidence: High
+        basis: inferred
+      - competency: C-03
+        target: "Results factor (business and financial acumen)"
+        confidence: Medium
+        basis: inferred
+      - competency: C-04
+        target: "Thought factor (technical/functional depth, decision quality)"
+        confidence: Medium
+        basis: inferred
+      - competency: C-05
+        target: "Results factor (execution and accountability)"
+        confidence: High
+        basis: inferred
+      - competency: C-06
+        target: "Results factor (process and execution)"
+        confidence: High
+        basis: inferred
+      - competency: C-07
+        target: "Thought plus Results factors (innovation applied to execution)"
+        confidence: Medium
+        basis: inferred
+      - competency: C-08
+        target: "Results factor (operational execution)"
+        confidence: Medium
+        basis: inferred
+      - competency: C-09
+        target: "Results plus Self factors (accountability and trust)"
+        confidence: Medium
+        basis: inferred
+      - competency: C-10
+        target: "People plus Results factors (relationships and resourcefulness)"
+        confidence: Medium
+        basis: inferred
+      - competency: C-11
+        target: "People factor (organizational and team leadership)"
+        confidence: High
+        basis: inferred
+      - competency: C-12
+        target: "People factor (developing talent and teams)"
+        confidence: High
+        basis: inferred
+      - competency: C-13
+        target: "Self plus Thought factors (courage, trust, managing complexity)"
+        confidence: Medium
+        basis: inferred
+      - competency: C-14
+        target: "People factor (influence and communication)"
+        confidence: High
+        basis: inferred
+
+  - id: spencer-heidrick
+    title: "Table B: Competency -> Spencer Stuart / Heidrick public CTO/technology-officer constructs [spencer-stuart-cto][spencer-stuart-tech-board-index][heidrick-tech-ai-officers]"
+    target_header: Spencer Stuart / Heidrick public construct alignment
+    note_column: false
+    full_coverage: true
+    preamble: |
+      Spencer Stuart's public CTO framing is explicit that there is **no one-size-fits-all** for engineering and technology leadership as functional lines blur [spencer-stuart-cto]; its annual U.S. Technology Board Index treats technology and board composition at a governance level [spencer-stuart-tech-board-index]; Heidrick & Struggles publicly frames a combined technology and AI officer practice [heidrick-tech-ai-officers]. Because these houses publish role framing rather than a codified competency model, mappings are construct-level and many are `[Inferred]`. The no-one-size-fits-all framing is the reason each row is read through the archetype model rather than against a fixed profile.
+    load_bearing: |
+      Most load-bearing S-IDs: [spencer-stuart-cto], [spencer-stuart-tech-board-index], [heidrick-tech-ai-officers].
+    cells:
+      - competency: C-01
+        target: "Technology-officer strategic mandate; role varies by archetype (no-one-size-fits-all) [spencer-stuart-cto]"
+        confidence: High
+        basis: public-documented
+      - competency: C-02
+        target: "AI/emerging-tech officer scope in the technology-and-AI practice [heidrick-tech-ai-officers]"
+        confidence: Medium
+        basis: inferred
+      - competency: C-03
+        target: "Business-aligned technology leadership; not separately codified publicly"
+        confidence: Low
+        basis: inferred
+      - competency: C-04
+        target: "Technical depth expectation within the technology-officer role [spencer-stuart-cto]"
+        confidence: Medium
+        basis: inferred
+      - competency: C-05
+        target: "Product-and-engineering technology-officer profile (A-01 analog) [spencer-stuart-cto]"
+        confidence: Medium
+        basis: inferred
+      - competency: C-06
+        target: "Execution dimension of the engineering-leadership role [spencer-stuart-cto]"
+        confidence: Low
+        basis: inferred
+      - competency: C-07
+        target: "AI-officer dimension of the technology-and-AI practice [heidrick-tech-ai-officers]"
+        confidence: Medium
+        basis: inferred
+      - competency: C-08
+        target: "Infrastructure/operations technology-officer profile (A-03 analog) [spencer-stuart-cto]"
+        confidence: Medium
+        basis: inferred
+      - competency: C-09
+        target: "Risk and resilience expectation; not separately codified publicly"
+        confidence: Low
+        basis: inferred
+      - competency: C-10
+        target: "Ecosystem/partnership scope; not separately codified publicly"
+        confidence: Low
+        basis: inferred
+      - competency: C-11
+        target: "Organizational leadership expectation within the role [spencer-stuart-cto]"
+        confidence: Medium
+        basis: inferred
+      - competency: C-12
+        target: "Talent and succession focus central to executive-search practice [spencer-stuart-cto][heidrick-tech-ai-officers]"
+        confidence: Medium
+        basis: inferred
+      - competency: C-13
+        target: "Board-level technology and AI oversight [spencer-stuart-tech-board-index][heidrick-tech-ai-officers]"
+        confidence: High
+        basis: public-documented
+      - competency: C-14
+        target: "Board and C-suite engagement; board-index governance framing [spencer-stuart-tech-board-index]"
+        confidence: High
+        basis: public-documented
+
+  - id: gartner-archetypes
+    title: "Table C: Competency -> Gartner [gartner-cto-research] and public CTO archetype taxonomies [mckinsey-cto][editorial-cto-archetypes]"
+    target_header: Gartner / archetype-taxonomy alignment
+    note_column: false
+    full_coverage: true
+    preamble: |
+      Gartner publishes CTO and software-engineering-leadership research at a public level [gartner-cto-research]; specific figures are not reproduced here and would need WebFetch verification before citing per the source-registry note. Archetype taxonomies are the McKinsey Challenger/Owner/Influencer/Enabler model tied to control and resource environment [mckinsey-cto] and the editorial Visionary/Product/Infrastructure-Operational/Big-Thinker groupings [editorial-cto-archetypes]. The McKinsey set [mckinsey-cto] is publicly documented; the editorial groupings [editorial-cto-archetypes] are editorial and not authoritative, so any row that relies on [editorial-cto-archetypes] is tagged `[Inferred]` per the source registry. Archetype anchors below use the framework's A-IDs.
+    load_bearing: |
+      Most load-bearing S-IDs: [mckinsey-cto], [editorial-cto-archetypes], [gartner-cto-research].
+    cells:
+      - competency: C-01
+        target: "McKinsey Challenger/Influencer (external, strategy); Visionary grouping; anchors A-02 [mckinsey-cto][editorial-cto-archetypes]"
+        confidence: Medium
+        basis: inferred
+      - competency: C-02
+        target: "McKinsey Challenger (R&D scrutiny); Big-Thinker grouping; anchors A-04 [mckinsey-cto][editorial-cto-archetypes]"
+        confidence: Medium
+        basis: inferred
+      - competency: C-03
+        target: "McKinsey Owner (centralized R&D, resource control) [mckinsey-cto]"
+        confidence: Medium
+        basis: inferred
+      - competency: C-04
+        target: "Owner/Enabler (centralized technical control vs enabling) [mckinsey-cto]"
+        confidence: Medium
+        basis: inferred
+      - competency: C-05
+        target: "McKinsey Owner (single product, centralized R&D); Product grouping; anchors A-01 [mckinsey-cto][editorial-cto-archetypes]"
+        confidence: Medium
+        basis: inferred
+      - competency: C-06
+        target: "Enabler/Owner (delivery and execution environment) [mckinsey-cto]"
+        confidence: Medium
+        basis: inferred
+      - competency: C-07
+        target: "Gartner AI-in-engineering research themes; Challenger (emerging-tech) [gartner-cto-research][mckinsey-cto]"
+        confidence: Medium
+        basis: inferred
+      - competency: C-08
+        target: "McKinsey Enabler (internal, enabling); Infrastructure-Operational grouping; anchors A-03 [mckinsey-cto][editorial-cto-archetypes]"
+        confidence: Medium
+        basis: inferred
+      - competency: C-09
+        target: "Enabler (operational reliability) [mckinsey-cto]"
+        confidence: Medium
+        basis: inferred
+      - competency: C-10
+        target: "Influencer (external ecosystem) [mckinsey-cto]"
+        confidence: Medium
+        basis: inferred
+      - competency: C-11
+        target: "Owner/Enabler (organizational control vs enablement) [mckinsey-cto]"
+        confidence: Medium
+        basis: inferred
+      - competency: C-12
+        target: "Gartner engineering-leadership talent research themes [gartner-cto-research]"
+        confidence: Low
+        basis: inferred
+      - competency: C-13
+        target: "Gartner AI-governance research themes; Challenger (scrutiny) [gartner-cto-research][mckinsey-cto]"
+        confidence: Medium
+        basis: inferred
+      - competency: C-14
+        target: "McKinsey Influencer (external-facing, persuasion); Visionary grouping; anchors A-02 [mckinsey-cto][editorial-cto-archetypes]"
+        confidence: Medium
+        basis: inferred
+
+  - id: standards
+    title: "Table D: Competency -> standards and bodies of knowledge"
+    target_header: Standard / BoK alignment
+    note_column: false
+    full_coverage: true
+    preamble: |
+      Each competency maps to the most relevant publicly documented standard or body of knowledge: SFIA 9 [sfia-9], SWEBOK v4 [swebok-v4], TOGAF 10 [togaf-10th], Team Topologies [team-topologies], DORA (DevOps, Four Keys) [dora-dev] and DX Core 4 [dx-core-4], CNCF Platform Engineering Maturity Model [cncf-platform-maturity], INCOSE / ISO-IEC-IEEE 15288 [incose-handbook][iso-15288], NIST SSDF [nist-ssdf] and NIST AI RMF [nist-ai-rmf]. All are publicly documented structures.
+    load_bearing: |
+      Most load-bearing S-IDs: [sfia-9], [dora-dev], [dx-core-4], [togaf-10th], [team-topologies].
+    cells:
+      - competency: C-01
+        target: "TOGAF 10 ADM strategy/vision phases [togaf-10th]; SFIA 9 strategy skills [sfia-9]"
+        confidence: High
+        basis: public-documented
+      - competency: C-02
+        target: "INCOSE / ISO-IEC-IEEE 15288 life-cycle and readiness [incose-handbook][iso-15288]; NIST AI RMF for emerging AI [nist-ai-rmf]"
+        confidence: High
+        basis: public-documented
+      - competency: C-03
+        target: "SFIA 9 financial/sourcing skills [sfia-9]; TOGAF 10 build-vs-buy in ADM [togaf-10th]"
+        confidence: Medium
+        basis: inferred
+      - competency: C-04
+        target: "TOGAF 10 ADM and modular structure [togaf-10th]; SWEBOK v4 Software Architecture KA [swebok-v4]"
+        confidence: High
+        basis: public-documented
+      - competency: C-05
+        target: "SWEBOK v4 (engineering KAs) [swebok-v4]; DX Core 4 impact dimension [dx-core-4]"
+        confidence: High
+        basis: public-documented
+      - competency: C-06
+        target: "DORA five delivery metrics [dora-dev]; DX Core 4 speed/quality/effectiveness [dx-core-4]"
+        confidence: High
+        basis: public-documented
+      - competency: C-07
+        target: "NIST AI RMF four functions (Govern/Map/Measure/Manage) [nist-ai-rmf]; SWEBOK v4 operations KA [swebok-v4]"
+        confidence: High
+        basis: public-documented
+      - competency: C-08
+        target: "CNCF Platform Engineering Maturity Model (five aspects, four levels) [cncf-platform-maturity]; Team Topologies platform team type [team-topologies]"
+        confidence: High
+        basis: public-documented
+      - competency: C-09
+        target: "NIST SSDF (PO/PS/PW/RV practice groups) [nist-ssdf]; SWEBOK v4 Software Security KA [swebok-v4]"
+        confidence: High
+        basis: public-documented
+      - competency: C-10
+        target: "SFIA 9 sourcing/supplier skills [sfia-9]; NIST SSDF supply-chain practices [nist-ssdf]"
+        confidence: Medium
+        basis: public-documented
+      - competency: C-11
+        target: "Team Topologies (four team types, three interaction modes) [team-topologies]; SFIA 9 responsibility levels [sfia-9]"
+        confidence: High
+        basis: public-documented
+      - competency: C-12
+        target: "SFIA 9 (147 skills, 7 responsibility levels) [sfia-9]; DX Core 4 developer-experience leading signal [dx-core-4]"
+        confidence: High
+        basis: public-documented
+      - competency: C-13
+        target: "NIST AI RMF (Govern function) [nist-ai-rmf]; NIST SSDF governance practices [nist-ssdf]"
+        confidence: High
+        basis: public-documented
+      - competency: C-14
+        target: "SFIA 9 behavioural factors and senior responsibility levels [sfia-9]"
+        confidence: Medium
+        basis: inferred
