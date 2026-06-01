@@ -1,0 +1,64 @@
+# tools/tests/test_qa.py
+from pathlib import Path
+
+import yaml
+
+from competency_tools import qa
+
+
+def write_fixture_role(root: Path, *, prose: str | None = None,
+                       qa_block: dict | None = None) -> Path:
+    """Write a minimal but complete role tree under `root`; return its role.yaml path."""
+    (root / "spine").mkdir(parents=True, exist_ok=True)
+    (root / "prose").mkdir(parents=True, exist_ok=True)
+    (root / "_scratch").mkdir(parents=True, exist_ok=True)
+    sources = {
+        "access_date": "2026-05-29",
+        "intro": "Sources.",
+        "groups": [{
+            "name": "Standards",
+            "sources": [
+                {"key": "pci-dss", "publisher": "", "url": "https://example.org/pci",
+                 "title": "PCI DSS v4.0.1, 2024; future-dated v4.x effective 31 Mar 2025."},
+                {"key": "nist-csf", "publisher": "", "url": "https://example.org/csf",
+                 "title": "NIST CSF 2.0, 2024."},
+            ],
+        }],
+    }
+    (root / "spine" / "sources.yaml").write_text(
+        yaml.safe_dump(sources, sort_keys=False), encoding="utf-8")
+    default_prose = (
+        "Adoption reached 30% of firms in 2025 [pci-dss].\n\n"
+        "A prior gap remains here [UNVERIFIED - confirm before use].\n"
+    )
+    (root / "prose" / "sec.md").write_text(
+        default_prose if prose is None else prose, encoding="utf-8")
+    role = {
+        "id": "t", "title": "T", "version": "v1", "date": "2026-05-29",
+        "citation_style": "s-id-bare", "anchor": "sfia-9",
+        "kpi_range": {"prefix": "M", "first": 1, "last": 1},
+        "competency_range": {"prefix": "C", "first": 1, "last": 1},
+        "source_count": 2, "forbidden_dashes": ["―"], "term_rules": [],
+        "parts": [{"file": "p.md", "banner_id": "b", "prose": ["sec"], "normalize": []}],
+        "banners": {"b": "# T\n"},
+    }
+    if qa_block is not None:
+        role["qa"] = qa_block
+    (root / "role.yaml").write_text(yaml.safe_dump(role, sort_keys=False), encoding="utf-8")
+    return root / "role.yaml"
+
+
+def test_findings_loader_roundtrip(tmp_path):
+    fnd_yaml = {
+        "role": "t", "verified_at": "2026-06-01T15:10:00Z",
+        "sources": [{"key": "nist-csf", "status": "ok", "observed": "current",
+                     "evidence": [{"url": "u", "quote": "q", "fetched_at": "2026-06-01T14:00:00Z"}],
+                     "proposed_tag": None}],
+        "prose_claims": [],
+    }
+    p = tmp_path / "_qa-findings.yaml"
+    p.write_text(yaml.safe_dump(fnd_yaml, sort_keys=False), encoding="utf-8")
+    fnd = qa.load_findings(p)
+    assert fnd.role == "t"
+    assert fnd.sources[0].evidence[0].quote == "q"
+    assert fnd.sources[0].proposed_tag is None

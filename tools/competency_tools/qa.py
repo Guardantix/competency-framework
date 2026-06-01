@@ -1,0 +1,120 @@
+# tools/competency_tools/qa.py
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import yaml
+
+QA_PREP_VERSION = 1
+DEFAULT_RUN_WINDOW_HOURS = 48
+
+WORKLIST_NAME = "_qa-worklist.yaml"
+FINDINGS_NAME = "_qa-findings.yaml"
+REPORT_NAME = "_qa-research-report.md"
+
+UNVERIFIED_TAG = "[UNVERIFIED - confirm before use]"
+# Canonical proposed-tag shapes (style.md). qa-prep/agent must emit exactly these.
+# _UNVERIFIED_RE is derived from UNVERIFIED_TAG so the two cannot drift.
+_UNVERIFIED_RE = re.compile(r"^" + re.escape(UNVERIFIED_TAG) + r"$")
+_VOLATILE_RE = re.compile(r"^\[Volatile - verified ([A-Z][a-z]+) (\d{4}), reverify before use\]$")
+
+_STATUSES = {"ok", "changed", "dead", "redirected", "unverifiable"}
+
+
+@dataclass
+class WorkSource:
+    key: str
+    citation_label: str
+    url: str
+    group: str
+    claim: str
+    volatility_class: str | None
+    tier: str  # "deep" | "cheap"
+
+
+@dataclass
+class WorkProseClaim:
+    id: str
+    kind: str  # "stat" | "volatile-tag" | "unverified-tag"
+    file: str  # role-dir-relative, e.g. "prose/sections1-4.md"
+    excerpt: str
+    anchor: str  # exact, unique substring of `file` — qa-fix's write target
+    tier: str  # always "deep"
+
+
+@dataclass
+class WorkList:
+    role: str
+    access_date: str
+    inputs: dict  # {"qa_prep_version": int, "files": {rel_path: "sha256:..."}}
+    sources: list[WorkSource]
+    prose_claims: list[WorkProseClaim]
+
+
+@dataclass
+class Evidence:
+    url: str
+    quote: str
+    fetched_at: str  # ISO 8601 with timezone
+
+
+@dataclass
+class SourceFinding:
+    key: str
+    status: str
+    observed: str
+    evidence: list[Evidence]
+    proposed_tag: str | None
+
+
+@dataclass
+class ProseFinding:
+    id: str
+    status: str
+    observed: str
+    evidence: list[Evidence]
+    proposed_tag: str | None
+    anchor: str
+
+
+@dataclass
+class Findings:
+    role: str
+    verified_at: str
+    sources: list[SourceFinding] = field(default_factory=list)
+    prose_claims: list[ProseFinding] = field(default_factory=list)
+
+
+def load_worklist(path: str | Path) -> WorkList:
+    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    return WorkList(
+        role=raw["role"],
+        access_date=str(raw["access_date"]),
+        inputs=raw["inputs"],
+        sources=[WorkSource(**s) for s in raw.get("sources", [])],
+        prose_claims=[WorkProseClaim(**p) for p in raw.get("prose_claims", [])],
+    )
+
+
+def _evidence(items: list[dict] | None) -> list[Evidence]:
+    # str() on fetched_at parallels access_date/verified_at: PyYAML parses an unquoted
+    # ISO timestamp as a datetime, so coerce it back to a string for the str-typed field.
+    return [Evidence(url=e.get("url", ""), quote=e.get("quote", ""),
+                     fetched_at=str(e.get("fetched_at", ""))) for e in (items or [])]
+
+
+def load_findings(path: str | Path) -> Findings:
+    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    return Findings(
+        role=raw["role"],
+        verified_at=str(raw["verified_at"]),
+        sources=[SourceFinding(key=s["key"], status=s["status"], observed=s.get("observed", ""),
+                               evidence=_evidence(s.get("evidence")),
+                               proposed_tag=s.get("proposed_tag")) for s in raw.get("sources", [])],
+        prose_claims=[ProseFinding(id=p["id"], status=p["status"], observed=p.get("observed", ""),
+                                   evidence=_evidence(p.get("evidence")),
+                                   proposed_tag=p.get("proposed_tag"), anchor=p["anchor"])
+                      for p in raw.get("prose_claims", [])],
+    )
