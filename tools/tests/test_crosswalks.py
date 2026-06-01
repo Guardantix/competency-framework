@@ -226,3 +226,45 @@ def test_load_crosswalks_drops_explicit_null_fields(tmp_path):
     """), encoding="utf-8")
     cell = load_crosswalks(spine / "crosswalks.yaml").tables[0].cells[0]
     assert cell.target == "" and cell.note == ""  # not None, not "None"
+
+
+def test_load_crosswalks_new_fields(tmp_path):
+    """Cell `tag`, table `full_coverage`/`postamble` load with correct defaults."""
+    import textwrap
+    from competency_tools.models import load_crosswalks
+    spine = tmp_path / "spine"; spine.mkdir()
+    (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
+        intro: "i"
+        integrity_protocol: "p"
+        closing: "c"
+        tables:
+          - id: t
+            title: "T"
+            target_header: "Theme"
+            note_column: false
+            full_coverage: false
+            preamble: "pre"
+            postamble: "post"
+            load_bearing: "lb"
+            cells:
+              - competency: C-08
+                target: Foo
+                confidence: High
+                basis: public-documented
+                tag: "[Public-documented] literal"
+          - id: t2
+            title: "T2"
+            target_header: "Theme"
+            preamble: "pre"
+            load_bearing: "lb"
+            cells:
+              - competency: C-01
+                basis: none
+    """), encoding="utf-8")
+    cw = load_crosswalks(spine / "crosswalks.yaml")
+    t, t2 = cw.tables
+    assert t.full_coverage is False and t.postamble == "post"
+    assert t.cells[0].tag == "[Public-documented] literal"
+    # defaults when omitted
+    assert t2.full_coverage is True and t2.postamble == ""
+    assert t2.cells[0].tag == ""
