@@ -237,6 +237,13 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("render", "audit", "validate", "assemble", "prompt"):
         sp = sub.add_parser(name)
         sp.add_argument("role")
+    qp = sub.add_parser("qa-prep")
+    qp.add_argument("role")
+    qp.add_argument("--scope", default="tiered",
+                    choices=["tiered", "all", "volatile", "sources"])
+    for name in ("qa-report", "qa-fix"):
+        sp = sub.add_parser(name)
+        sp.add_argument("role")
     cap = sub.add_parser("capabilities")
     cap.add_argument("action", choices=["validate", "build-anchors", "verify-anchors"])
     cap.add_argument("role", nargs="?", default="cio")
@@ -308,6 +315,48 @@ def main(argv: list[str] | None = None) -> int:
             f"validate {args.role}: {len(kr.metrics)} metrics, "
             f"{len(comp.competencies)} competencies{cw_note} OK"
         )
+        return 0
+    if args.cmd == "qa-prep":
+        from .qa import WORKLIST_NAME, build_worklist, write_worklist
+
+        wl = build_worklist(role_yaml, scope=args.scope)
+        out = role_yaml.parent / "_scratch" / WORKLIST_NAME
+        write_worklist(wl, out)
+        deep = sum(1 for s in wl.sources if s.tier == "deep")
+        print(f"qa-prep {args.role}: {len(wl.sources)} sources ({deep} deep), "
+              f"{len(wl.prose_claims)} prose claims -> {out.relative_to(REPO)}")
+        return 0
+    if args.cmd == "qa-report":
+        from .qa import (
+            FINDINGS_NAME,
+            REPORT_NAME,
+            WORKLIST_NAME,
+            load_findings,
+            load_worklist,
+            render_report,
+            validate_run,
+        )
+
+        problems = validate_run(role_yaml)
+        if problems:
+            print("QA-REPORT FAIL:\n  - " + "\n  - ".join(problems))
+            return 1
+        scratch = role_yaml.parent / "_scratch"
+        report = render_report(load_worklist(scratch / WORKLIST_NAME),
+                               load_findings(scratch / FINDINGS_NAME))
+        out = scratch / REPORT_NAME
+        out.write_text(report, encoding="utf-8")
+        print(f"qa-report {args.role}: PASS -> {out.relative_to(REPO)}")
+        return 0
+    if args.cmd == "qa-fix":
+        from .qa import apply_fix
+
+        ok, result = apply_fix(role_yaml)
+        if not ok:
+            print("QA-FIX BLOCKED:\n  - " + "\n  - ".join(result))
+            return 1
+        print(f"qa-fix {args.role}: applied {len(result['applied'])}, "
+              f"skipped {len(result['skipped'])}")
         return 0
     return 2
 

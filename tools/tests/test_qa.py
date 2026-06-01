@@ -412,3 +412,31 @@ def test_apply_fix_rolls_back_shared_views_on_render_failure(tmp_path, monkeypat
     # the mutated _shared view is restored byte-for-byte, not left half-written
     assert (shared / "competencies.md").read_text(encoding="utf-8") == "ORIGINAL VIEW\n"
     assert (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8") == before_prose
+
+
+def test_cli_qa_prep_then_report(tmp_path, monkeypatch):
+    # Build a role tree the CLI can resolve as REPO/<id>-framework/role.yaml by
+    # pointing REPO at tmp_path via the package's module global.
+    import competency_tools.cli as cli
+    role_dir = tmp_path / "t-framework"
+    write_fixture_role(role_dir)
+    monkeypatch.setattr(cli, "REPO", tmp_path)
+    assert cli.main(["qa-prep", "t"]) == 0
+    assert (role_dir / "_scratch" / "_qa-worklist.yaml").exists()
+    # craft passing findings, freeze clock, run qa-report
+    _clean_findings(role_dir)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    assert cli.main(["qa-report", "t"]) == 0
+    assert (role_dir / "_scratch" / "_qa-research-report.md").exists()
+
+
+def test_cli_qa_report_fails_on_stale(tmp_path, monkeypatch):
+    import competency_tools.cli as cli
+    role_dir = tmp_path / "t-framework"
+    write_fixture_role(role_dir)
+    monkeypatch.setattr(cli, "REPO", tmp_path)
+    cli.main(["qa-prep", "t"])
+    _clean_findings(role_dir)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    (role_dir / "prose" / "sec.md").write_text("changed\n", encoding="utf-8")
+    assert cli.main(["qa-report", "t"]) == 1

@@ -1,5 +1,5 @@
 ROLE ?= cio
-.PHONY: render prompt audit check capabilities
+.PHONY: render prompt audit check capabilities qa-prep qa-report qa-fix
 render:
 	cd tools && python3 -m competency_tools.cli render $(ROLE)
 prompt:
@@ -10,3 +10,9 @@ check:
 	cd tools && python3 -m pytest -q && ruff check . && python3 -m competency_tools.cli audit $(ROLE)
 capabilities:
 	cd tools && python3 -m competency_tools.cli capabilities validate $(ROLE)
+qa-prep:
+	cd tools && python3 -m competency_tools.cli qa-prep $(ROLE)
+qa-report:
+	cd tools && python3 -m competency_tools.cli qa-report $(ROLE)
+qa-fix:
+	cd tools && python3 -m competency_tools.cli qa-fix $(ROLE)
