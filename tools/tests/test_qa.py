@@ -303,3 +303,17 @@ def test_check_status_tag_binding_rejects_null_on_failed_verification(tmp_path, 
     )
     problems = qa.validate_run(role_yaml)
     assert any("PC-002" in p and "status changed requires" in p for p in problems)
+
+
+def test_render_report_summarizes(tmp_path):
+    role_yaml = write_fixture_role(tmp_path)
+    wl = qa.build_worklist(role_yaml)
+    qa.write_worklist(wl, tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    _clean_findings(tmp_path)
+    fnd = qa.load_findings(tmp_path / "_scratch" / qa.FINDINGS_NAME)
+    report = qa.render_report(wl, fnd)
+    assert "# QA research report: t" in report
+    assert "pci-dss" in report and "[S1]" in report          # source row with label
+    assert "changed" in report                                # status surfaced
+    assert "PC-002" in report                                 # flagged prose claim listed
+    assert "Most important to reverify" in report

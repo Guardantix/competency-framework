@@ -471,3 +471,42 @@ def check_status_tag_binding(rc, wl, fnd, now) -> list[str]:
             if not (tag and _VOLATILE_RE.match(tag)):
                 fails.append(f"{fid}: ok re-stamp of a volatile-tag requires a Volatile tag, got {tag!r}")
     return fails
+
+
+def _top_reverify(fnd: Findings) -> str:
+    for f in fnd.sources:
+        if f.status in ("dead", "changed", "unverifiable"):
+            return f"`{f.key}` is **{f.status}** — {_oneline(f.observed)}"
+    for f in fnd.prose_claims:
+        if f.status in ("changed", "unverifiable"):
+            return f"`{f.id}` is **{f.status}** — {_oneline(f.observed)}"
+    return "_nothing flagged; every source resolved and every claim held._"
+
+
+def render_report(wl: WorkList, fnd: Findings) -> str:
+    counts = Counter(f.status for f in _all_findings(fnd))
+    label = {s.key: s.citation_label for s in wl.sources}
+    lines = [
+        f"# QA research report: {wl.role}", "",
+        f"- verified_at: {fnd.verified_at}",
+        f"- framework access_date: {wl.access_date}",
+        f"- sources: {len(fnd.sources)} | prose claims: {len(fnd.prose_claims)}",
+        "- status counts: " + ", ".join(f"{k}={counts[k]}" for k in sorted(counts)),
+        "", "## Sources", "",
+        "| key | label | status | proposed tag | observed |",
+        "|---|---|---|---|---|",
+    ]
+    for f in fnd.sources:
+        lines.append(
+            f"| {f.key} | {label.get(f.key, '')} | {f.status} | "
+            f"{f.proposed_tag or ''} | {_oneline(f.observed)} |")
+    lines += ["", "## Flagged prose claims", ""]
+    flagged = [f for f in fnd.prose_claims if f.status != "ok" or f.proposed_tag]
+    if not flagged:
+        lines.append("_none_")
+    for f in flagged:
+        lines.append(f"- **{f.id}** [{f.status}] {f.proposed_tag or ''} — {_oneline(f.observed)}")
+        for e in f.evidence:
+            lines.append(f"  - evidence: {e.url} ({e.fetched_at})")
+    lines += ["", "## Most important to reverify", "", _top_reverify(fnd)]
+    return "\n".join(lines).rstrip() + "\n"
