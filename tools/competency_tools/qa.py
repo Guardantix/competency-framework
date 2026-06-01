@@ -7,12 +7,13 @@ from collections import Counter
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from typing import Any
 
 import yaml
 
 from .config import RoleConfig, load_role
 from .models import load_sources
-from .render import format_citation
+from .render import format_citation, render_role
 
 QA_PREP_VERSION = 1
 DEFAULT_RUN_WINDOW_HOURS = 48
@@ -510,3 +511,74 @@ def render_report(wl: WorkList, fnd: Findings) -> str:
             lines.append(f"  - evidence: {e.url} ({e.fetched_at})")
     lines += ["", "## Most important to reverify", "", _top_reverify(fnd)]
     return "\n".join(lines).rstrip() + "\n"
+
+
+def _apply_one(text: str, wp: WorkProseClaim, tag: str) -> tuple[str, bool]:
+    """Apply one tag to `text`; return (new_text, did_write). Acts only on an exact,
+    unique anchor; non-unique/absent -> no write. Idempotent."""
+    if text.count(wp.anchor) != 1:
+        return text, False
+    if wp.kind == "stat":
+        if f"{wp.anchor} {tag}" in text:  # already tagged
+            return text, False
+        return text.replace(wp.anchor, f"{wp.anchor} {tag}", 1), True
+    # volatile-tag / unverified-tag: replace the embedded [..] tag inside the anchor
+    new_anchor = _TAG_RE.sub(lambda _m: tag, wp.anchor, count=1)
+    if new_anchor == wp.anchor:  # same tag already present
+        return text, False
+    return text.replace(wp.anchor, new_anchor, 1), True
+
+
+def apply_fix(role_yaml: Path) -> tuple[bool, Any]:
+    """Fail-closed, transactional. Returns (True, {"applied":[...], "skipped":[...]})
+    on success, or (False, [problems]) when validate_run rejects the run or a write/
+    render fails (in which case prose, output, AND the _shared views are restored
+    byte-for-byte)."""
+    rc = load_role(role_yaml)
+    problems = validate_run(role_yaml)
+    if problems:
+        return False, problems
+
+    scratch = rc.role_dir / "_scratch"
+    wl = load_worklist(scratch / WORKLIST_NAME)
+    fnd = load_findings(scratch / FINDINGS_NAME)
+    wl_by_id = {p.id: p for p in wl.prose_claims}
+
+    edits_by_file: dict[Path, list[tuple[WorkProseClaim, str]]] = {}
+    for f in fnd.prose_claims:
+        wp = wl_by_id.get(f.id)
+        if wp is None or not f.proposed_tag:
+            continue
+        edits_by_file.setdefault(rc.role_dir / wp.file, []).append((wp, f.proposed_tag))
+
+    prose_backup = {p: p.read_text(encoding="utf-8") for p in edits_by_file}
+    # render_role writes the output parts AND re-renders the _shared/*.md contract views
+    # (for roles with contract_views), so snapshot both — a render failure must restore the
+    # shared views alongside the output. The glob covers every role with a committed
+    # _shared/ (the only roles qa-fix runs against) and is empty for a contract_views-free
+    # fixture, so it is a no-op there.
+    out_files = [rc.output_path(part.file) for part in rc.parts]
+    out_files += sorted((rc.role_dir / "_shared").glob("*.md"))
+    out_backup = {p: (p.read_text(encoding="utf-8") if p.exists() else None) for p in out_files}
+
+    applied: list[str] = []
+    skipped: list[str] = []
+    try:
+        for path, edits in edits_by_file.items():
+            text = path.read_text(encoding="utf-8")
+            for wp, tag in edits:
+                text, did = _apply_one(text, wp, tag)
+                (applied if did else skipped).append(wp.id)
+            path.write_text(text, encoding="utf-8")
+        render_role(role_yaml)
+    except Exception as e:  # broad on purpose: any write/render error triggers full rollback
+        for p, t in prose_backup.items():
+            p.write_text(t, encoding="utf-8")
+        for p, t in out_backup.items():
+            if t is None:
+                if p.exists():
+                    p.unlink()
+            else:
+                p.write_text(t, encoding="utf-8")
+        return False, [f"qa-fix failed, rolled back (no files changed): {e}"]
+    return True, {"applied": applied, "skipped": skipped}

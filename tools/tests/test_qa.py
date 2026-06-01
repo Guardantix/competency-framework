@@ -317,3 +317,98 @@ def test_render_report_summarizes(tmp_path):
     assert "changed" in report                                # status surfaced
     assert "PC-002" in report                                 # flagged prose claim listed
     assert "Most important to reverify" in report
+
+
+def _prep_clean_for_fix(tmp_path, monkeypatch):
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    _clean_findings(tmp_path)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    return role_yaml
+
+
+def test_apply_fix_inserts_stat_tag_and_rerenders(tmp_path, monkeypatch):
+    role_yaml = _prep_clean_for_fix(tmp_path, monkeypatch)
+    ok, result = qa.apply_fix(role_yaml)
+    assert ok, result
+    text = (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8")
+    # PC-001 (changed stat) -> Volatile tag inserted right after the stat anchor
+    assert "30% of firms in 2025 [Volatile - verified June 2026, reverify before use]" in text
+    assert "PC-001" in result["applied"]
+    # PC-002 proposes the same UNVERIFIED tag it already has -> no-op skip
+    assert "PC-002" in result["skipped"]
+    # output was re-rendered from the mutated prose
+    assert (tmp_path / "output" / "p.md").exists()
+
+
+def test_apply_fix_restamps_volatile_tag(tmp_path, monkeypatch):
+    prose = "AI Act timeline [Volatile - verified March 2026, reverify before use].\n"
+    role_yaml = write_fixture_role(tmp_path, prose=prose)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+        ],
+        prose_claims=[
+            {"id": "PC-001", "status": "ok", "observed": "still holds", "evidence": _ev(),
+             "proposed_tag": "[Volatile - verified June 2026, reverify before use]",
+             "anchor": "[Volatile - verified March 2026, reverify before use]"},
+        ],
+    )
+    ok, result = qa.apply_fix(role_yaml)
+    assert ok, result
+    text = (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8")
+    assert "verified June 2026" in text and "March 2026" not in text  # re-stamped in place
+    assert "PC-001" in result["applied"]
+
+
+def test_apply_fix_fails_closed_on_stale_inputs(tmp_path, monkeypatch):
+    role_yaml = _prep_clean_for_fix(tmp_path, monkeypatch)
+    (tmp_path / "prose" / "sec.md").write_text(
+        "Adoption reached 30% of firms in 2025 [pci-dss]. extra\n", encoding="utf-8")
+    ok, problems = qa.apply_fix(role_yaml)
+    assert ok is False
+    assert any("changed since qa-prep" in p for p in problems)
+    # nothing was written
+    assert not (tmp_path / "output" / "p.md").exists()
+
+
+def test_apply_fix_rolls_back_on_render_failure(tmp_path, monkeypatch):
+    role_yaml = _prep_clean_for_fix(tmp_path, monkeypatch)
+    before_prose = (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8")
+
+    def boom(_role_yaml):
+        raise RuntimeError("render exploded")
+
+    monkeypatch.setattr(qa, "render_role", boom)
+    ok, problems = qa.apply_fix(role_yaml)
+    assert ok is False
+    assert any("rolled back" in p for p in problems)
+    # prose restored byte-for-byte; no output left behind
+    assert (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8") == before_prose
+    assert not (tmp_path / "output" / "p.md").exists()
+
+
+def test_apply_fix_rolls_back_shared_views_on_render_failure(tmp_path, monkeypatch):
+    # render_role also re-renders _shared/*.md (for roles with contract_views). A render
+    # that mutates a shared view and THEN fails must have that view restored by rollback.
+    role_yaml = _prep_clean_for_fix(tmp_path, monkeypatch)
+    shared = tmp_path / "_shared"
+    shared.mkdir(exist_ok=True)
+    (shared / "competencies.md").write_text("ORIGINAL VIEW\n", encoding="utf-8")
+    before_prose = (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8")
+
+    def boom_after_shared(_role_yaml):
+        (shared / "competencies.md").write_text("MUTATED BY RENDER\n", encoding="utf-8")
+        raise RuntimeError("render exploded after writing a shared view")
+
+    monkeypatch.setattr(qa, "render_role", boom_after_shared)
+    ok, problems = qa.apply_fix(role_yaml)
+    assert ok is False
+    assert any("rolled back" in p for p in problems)
+    # the mutated _shared view is restored byte-for-byte, not left half-written
+    assert (shared / "competencies.md").read_text(encoding="utf-8") == "ORIGINAL VIEW\n"
+    assert (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8") == before_prose
