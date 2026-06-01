@@ -95,36 +95,44 @@ class Findings:
     prose_claims: list[ProseFinding] = field(default_factory=list)
 
 
+def _ts(v: Any) -> str:
+    """Coerce a YAML date/timestamp field to a string. PyYAML parses an unquoted ISO
+    date/timestamp as a date/datetime, so str() brings it back; an explicit YAML null
+    maps to "" (not the truthy literal "None"), so downstream falsiness checks still
+    treat it as missing rather than letting "None" slip past."""
+    return "" if v is None else str(v)
+
+
 def load_worklist(path: str | Path) -> WorkList:
     raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     return WorkList(
         role=raw["role"],
-        access_date=str(raw["access_date"]),
+        access_date=_ts(raw.get("access_date")),
         inputs=raw["inputs"],
-        sources=[WorkSource(**s) for s in raw.get("sources", [])],
-        prose_claims=[WorkProseClaim(**p) for p in raw.get("prose_claims", [])],
+        sources=[WorkSource(**s) for s in (raw.get("sources") or [])],
+        prose_claims=[WorkProseClaim(**p) for p in (raw.get("prose_claims") or [])],
     )
 
 
 def _evidence(items: list[dict] | None) -> list[Evidence]:
-    # str() on fetched_at parallels access_date/verified_at: PyYAML parses an unquoted
-    # ISO timestamp as a datetime, so coerce it back to a string for the str-typed field.
-    return [Evidence(url=e.get("url", ""), quote=e.get("quote", ""),
-                     fetched_at=str(e.get("fetched_at", ""))) for e in (items or [])]
+    # _ts coerces fetched_at back to a string and maps a YAML null to "" so check_evidence
+    # flags it as missing; url/quote `or ""` keeps the str type hint honest on explicit nulls.
+    return [Evidence(url=e.get("url") or "", quote=e.get("quote") or "",
+                     fetched_at=_ts(e.get("fetched_at"))) for e in (items or [])]
 
 
 def load_findings(path: str | Path) -> Findings:
     raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     return Findings(
         role=raw["role"],
-        verified_at=str(raw["verified_at"]),
-        sources=[SourceFinding(key=s["key"], status=s["status"], observed=s.get("observed", ""),
+        verified_at=_ts(raw.get("verified_at")),
+        sources=[SourceFinding(key=s["key"], status=s["status"], observed=s.get("observed") or "",
                                evidence=_evidence(s.get("evidence")),
-                               proposed_tag=s.get("proposed_tag")) for s in raw.get("sources", [])],
-        prose_claims=[ProseFinding(id=p["id"], status=p["status"], observed=p.get("observed", ""),
+                               proposed_tag=s.get("proposed_tag")) for s in (raw.get("sources") or [])],
+        prose_claims=[ProseFinding(id=p["id"], status=p["status"], observed=p.get("observed") or "",
                                    evidence=_evidence(p.get("evidence")),
                                    proposed_tag=p.get("proposed_tag"), anchor=p["anchor"])
-                      for p in raw.get("prose_claims", [])],
+                      for p in (raw.get("prose_claims") or [])],
     )
 
 
@@ -171,9 +179,10 @@ def classify_volatility(text: str, extra: list[dict] | None = None) -> str | Non
 def load_qa_config(role_yaml: Path) -> dict:
     raw = yaml.safe_load(Path(role_yaml).read_text(encoding="utf-8")) or {}
     qa_block = raw.get("qa") or {}
+    window = qa_block.get("run_window_hours")  # explicit null -> default (else timedelta TypeErrors)
     return {
         "volatility_patterns": qa_block.get("volatility_patterns") or [],
-        "run_window_hours": qa_block.get("run_window_hours", DEFAULT_RUN_WINDOW_HOURS),
+        "run_window_hours": DEFAULT_RUN_WINDOW_HOURS if window is None else window,
     }
 
 
@@ -307,7 +316,7 @@ def check_input_freshness(rc: RoleConfig, wl: WorkList, fnd: Findings, now: date
         fails.append(
             f"qa_prep_version changed ({wl.inputs.get('qa_prep_version')} -> "
             f"{current['qa_prep_version']}); re-run qa-prep")
-    old, new = wl.inputs.get("files", {}), current["files"]
+    old, new = wl.inputs.get("files") or {}, current["files"]  # null files -> {} (else set() TypeErrors)
     for path in sorted(set(old) | set(new)):
         if path not in old:
             fails.append(f"{path} added since qa-prep; re-run qa-prep")
@@ -399,7 +408,13 @@ def validate_run(role_yaml: Path) -> list[str]:
 
 
 def _parse_ts(s: str) -> datetime:
-    return datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    dt = datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    # The QA prompt requires a timezone on verified_at/fetched_at. A naive datetime would
+    # raise TypeError (not ValueError) when compared to the tz-aware now/verified_at, crashing
+    # qa-report; rejecting it here routes the failure through the callers' ValueError handlers.
+    if dt.tzinfo is None:
+        raise ValueError("timestamp is missing a timezone")
+    return dt
 
 
 @_check
@@ -428,7 +443,7 @@ def check_date_consistency(rc, wl, fnd, now) -> list[str]:
     try:
         vat = _parse_ts(fnd.verified_at)
     except ValueError:
-        return [f"verified_at not an ISO 8601 timestamp: {fnd.verified_at!r}"]
+        return [f"verified_at not a timezone-aware ISO 8601 timestamp: {fnd.verified_at!r}"]
     if vat > now:
         fails.append(f"verified_at {fnd.verified_at} is in the future")
     window = timedelta(hours=load_qa_config(rc.role_dir / "role.yaml")["run_window_hours"])
@@ -439,7 +454,9 @@ def check_date_consistency(rc, wl, fnd, now) -> list[str]:
             try:
                 ft = _parse_ts(e.fetched_at)
             except ValueError:
-                fails.append(f"{fid}: evidence[{i}].fetched_at not ISO 8601: {e.fetched_at!r}")
+                fails.append(
+                    f"{fid}: evidence[{i}].fetched_at not a timezone-aware ISO 8601 timestamp: "
+                    f"{e.fetched_at!r}")
                 continue
             if ft > vat:
                 fails.append(f"{fid}: evidence[{i}] fetched_at after verified_at")
@@ -468,9 +485,14 @@ def check_status_tag_binding(rc, wl, fnd, now) -> list[str]:
         elif st in ("changed", "redirected"):
             if not (tag and (_UNVERIFIED_RE.match(tag) or _VOLATILE_RE.match(tag))):
                 fails.append(f"{fid}: status {st} requires a canonical Volatile/UNVERIFIED tag, got {tag!r}")
-        elif st == "ok" and kind.get(fid) == "volatile-tag":
-            if not (tag and _VOLATILE_RE.match(tag)):
-                fails.append(f"{fid}: ok re-stamp of a volatile-tag requires a Volatile tag, got {tag!r}")
+        elif st == "ok":
+            if kind.get(fid) == "volatile-tag":
+                if not (tag and _VOLATILE_RE.match(tag)):
+                    fails.append(f"{fid}: ok re-stamp of a volatile-tag requires a Volatile tag, got {tag!r}")
+            elif tag is not None:
+                # a verified-ok stat/source/unverified-tag must carry no tag; otherwise qa-fix
+                # would stamp a false [UNVERIFIED]/[Volatile] onto a claim that actually holds.
+                fails.append(f"{fid}: status ok requires no proposed_tag, got {tag!r}")
     return fails
 
 

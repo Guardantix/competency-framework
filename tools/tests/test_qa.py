@@ -305,6 +305,104 @@ def test_check_status_tag_binding_rejects_null_on_failed_verification(tmp_path, 
     assert any("PC-002" in p and "status changed requires" in p for p in problems)
 
 
+def test_check_date_consistency_rejects_naive_timestamps(tmp_path, monkeypatch):
+    # A timestamp without a timezone parses to a naive datetime; comparing it to the
+    # tz-aware `now`/verified_at would raise TypeError (not ValueError) and crash qa-report.
+    # validate_run must instead fail closed with a clean schema problem.
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    # naive verified_at (no trailing Z) -> caught early, no crash
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+        ],
+        prose_claims=[
+            {"id": "PC-001", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": None, "anchor": "30% of firms in 2025"},
+            {"id": "PC-002", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": None, "anchor": "[UNVERIFIED - confirm before use]"},
+        ],
+        verified_at="2026-06-01T15:10:00",  # <- no timezone
+    )
+    problems = qa.validate_run(role_yaml)
+    assert any("verified_at" in p and "timezone-aware" in p for p in problems)
+    # a naive evidence fetched_at is likewise a clean problem, not a crash
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "observed": "",
+             "evidence": [{"url": "https://example.org/x", "quote": "q",
+                           "fetched_at": "2026-06-01T14:00:00"}],  # <- no timezone
+             "proposed_tag": None},
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+        ],
+        prose_claims=[
+            {"id": "PC-001", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": None, "anchor": "30% of firms in 2025"},
+            {"id": "PC-002", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": None, "anchor": "[UNVERIFIED - confirm before use]"},
+        ],
+    )
+    problems = qa.validate_run(role_yaml)
+    assert any("pci-dss" in p and "fetched_at" in p and "timezone-aware" in p for p in problems)
+
+
+def test_check_status_tag_binding_rejects_tag_on_verified_ok(tmp_path, monkeypatch):
+    # A claim the agent confirmed as ok must carry no proposed_tag (the only exception is a
+    # volatile-tag re-stamp). Otherwise qa-fix would stamp a false warning onto a held claim.
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+            # an ok source wrongly carrying a tag
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": "[UNVERIFIED - confirm before use]"},
+        ],
+        prose_claims=[
+            # an ok stat wrongly carrying a tag
+            {"id": "PC-001", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": "[UNVERIFIED - confirm before use]", "anchor": "30% of firms in 2025"},
+            {"id": "PC-002", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": None, "anchor": "[UNVERIFIED - confirm before use]"},
+        ],
+    )
+    problems = qa.validate_run(role_yaml)
+    assert any("nist-csf" in p and "requires no proposed_tag" in p for p in problems)
+    assert any("PC-001" in p and "requires no proposed_tag" in p for p in problems)
+
+
+def test_loaders_tolerate_explicit_yaml_nulls(tmp_path, monkeypatch):
+    # The findings file is agent-authored: explicit nulls (proposed_tag, evidence, observed,
+    # fetched_at) must load without a TypeError and surface as clean validation problems.
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    fnd = {
+        "role": "t", "verified_at": "2026-06-01T15:10:00Z",
+        "sources": [
+            # evidence explicitly null -> [] -> "no evidence", not a crash
+            {"key": "pci-dss", "status": "ok", "observed": None, "evidence": None, "proposed_tag": None},
+            # a null fetched_at -> "" -> "missing url/fetched_at", not the truthy literal "None"
+            {"key": "nist-csf", "status": "ok", "observed": None,
+             "evidence": [{"url": "https://example.org/x", "quote": "q", "fetched_at": None}],
+             "proposed_tag": None},
+        ],
+        "prose_claims": None,  # explicit null list -> [] -> completeness flags both PC ids missing
+    }
+    (tmp_path / "_scratch" / qa.FINDINGS_NAME).write_text(
+        yaml.safe_dump(fnd, sort_keys=False), encoding="utf-8")
+    problems = qa.validate_run(role_yaml)  # must not raise
+    assert any("pci-dss" in p and "no evidence" in p for p in problems)
+    assert any("nist-csf" in p and "missing url/fetched_at" in p for p in problems)
+    assert any("PC-001 missing" in p for p in problems)
+
+
 def test_render_report_summarizes(tmp_path):
     role_yaml = write_fixture_role(tmp_path)
     wl = qa.build_worklist(role_yaml)
