@@ -421,7 +421,7 @@ Korn Ferry publishes no COO-competency-to-factor mapping, so the factor names ar
 | Competency | KF factor (public) | Alignment note | Confidence | Tag |
 |---|---|---|---|---|
 | C-01 Operating Strategy and Execution | Thought, Results | Strategic framing translated into delivered outcomes straddles two factors. | Low | [Public-documented] factors [50]; alignment [Inferred] |
-| C-02 CEO Partnership and Second-in-Command | People, Self | Complementarity and managing up are interpersonal and self-aware behaviors. | Med | [Public-documented] factors [50]; alignment [Inferred] |
+| C-02 CEO Partnership and Second-in-Command Effectiveness | People, Self | Complementarity and managing up are interpersonal and self-aware behaviors. | Med | [Public-documented] factors [50]; alignment [Inferred] |
 | C-03 Operating Performance and Financial Acumen | Results | Drive-for-outcomes and business acumen sit cleanly in one factor. | High | [Public-documented] factor [50]; alignment [Inferred] |
 | C-04 Stakeholder Influence and Executive Communication | People | Communication and influence are core People-factor behaviors. | High | [Public-documented] factor [50]; alignment [Inferred] |
 | C-05 Operational Excellence and Process Architecture | Thought, Results | Systems thinking applied to optimize delivery; spans understanding and execution. | Low | [Public-documented] factors [50]; alignment [Inferred] |
@@ -442,7 +442,7 @@ Load-bearing citations: [50].
 | Competency | Public theme | Alignment note | Confidence | Tag |
 |---|---|---|---|---|
 | C-01 Operating Strategy and Execution | Run-the-company delivery mandate | Public COO write-ups define the seat by execution against plan. | Med | [Inferred] from public role definitions [51][52] |
-| C-02 CEO Partnership and Second-in-Command | Second-in-command and route-to-CEO | The COO-to-CEO pipeline is documented: COOs/presidents were the largest (declining) share of S&P 1500 CEO appointments [51]. | High | [Public-documented] [51][52] |
+| C-02 CEO Partnership and Second-in-Command Effectiveness | Second-in-command and route-to-CEO | The COO-to-CEO pipeline is documented: COOs/presidents were the largest (declining) share of S&P 1500 CEO appointments [51]. | High | [Public-documented] [51][52] |
 | C-03 Operating Performance and Financial Acumen | Operating and commercial credibility | Board-readiness write-ups stress P&L and operating fluency. | Med | [Inferred] from route-to-top traits [52] |
 | C-04 Stakeholder Influence and Executive Communication | Board-readiness and external presence | Route-to-CEO traits emphasize stakeholder and board communication. | Med | [Inferred] from public traits [52] |
 | C-05 Operational Excellence and Process Architecture | Operational rigor | Public profiles cite process discipline as a COO hallmark. | Low | [Inferred] thematic, not named |
@@ -465,7 +465,7 @@ The seven archetype names are published [48][49], so existence is [Public-docume
 | Competency | Archetype(s) most served | How it re-weights | Confidence | Tag |
 |---|---|---|---|---|
 | C-01 Operating Strategy and Execution | A-01 Executor, A-02 Change Agent | Highest for the run-the-company Executor; rises for a Change Agent (A-02) resetting the plan. | Med | [Public-documented] names [48]; weighting [Inferred] |
-| C-02 CEO Partnership and Second-in-Command | A-04 Other Half, A-05 Partner, A-07 Heir Apparent | The published definitions of the complementary, two-in-a-box, and successor archetypes are themselves about this competency; lighter for a pure Executor (A-01). | High | [Public-documented] definitional link [48][49]; marginal weighting [Inferred] |
+| C-02 CEO Partnership and Second-in-Command Effectiveness | A-04 Other Half, A-05 Partner, A-07 Heir Apparent | The published definitions of the complementary, two-in-a-box, and successor archetypes are themselves about this competency; lighter for a pure Executor (A-01). | High | [Public-documented] definitional link [48][49]; marginal weighting [Inferred] |
 | C-03 Operating Performance and Financial Acumen | A-01 Executor | Price of entry for all; weights highest where the mandate is delivery (A-01). | Med | [Inferred] weighting |
 | C-04 Stakeholder Influence and Executive Communication | A-04 Other Half, A-05 Partner, A-07 Heir Apparent | Rises where the COO is externally paired or being tested for succession; also for Change Agent (A-02) selling change. | Med | [Inferred] weighting |
 | C-05 Operational Excellence and Process Architecture | A-02 Change Agent, A-03 Mentor | Central to a transformation mandate; a Mentor (A-03) institutionalizes the discipline. | Med | [Inferred] weighting |
@@ -488,7 +488,7 @@ These are open or standards-body frameworks, so mappings are [Public-documented]
 | Competency | Primary standard mapping | Alignment note | Confidence | Tag |
 |---|---|---|---|---|
 | C-01 Operating Strategy and Execution | SCOR DS Orchestrate and Plan [1]; PCF "Develop Vision and Strategy" [2]; EFQM Direction [17] | Strategy deployment and the operating plan map to orchestration, planning, and the Direction area. | High | [Public-documented] [1][2][17] |
-| C-02 CEO Partnership and Second-in-Command | EFQM Direction and leadership [17]; Baldrige Leadership theme [16] | Executive leadership and governance themes; role complementarity itself has no standard. | Med | [Inferred] leadership-theme fit [16][17] |
+| C-02 CEO Partnership and Second-in-Command Effectiveness | EFQM Direction and leadership [17]; Baldrige Leadership theme [16] | Executive leadership and governance themes; role complementarity itself has no standard. | Med | [Inferred] leadership-theme fit [16][17] |
 | C-03 Operating Performance and Financial Acumen | SCOR DS Cost and Asset Management attributes [1]; PCF "Manage Financial Resources" [2] | Cost-to-serve and working-capital operations map to cost and asset-efficiency attributes. | High | [Public-documented] [1][2] |
 | C-04 Stakeholder Influence and Executive Communication | Baldrige Leadership and customer themes [16]; EFQM Direction [17] | Stakeholder engagement sits in leadership and stakeholder criteria. | Med | [Inferred] theme-level fit [16][17] |
 | C-05 Operational Excellence and Process Architecture | Lean and Toyota Production System [11]; ASQ Six Sigma [12]; ISO 13053 quantitative methods [8] and ISO 18404 competence [9]; PCF taxonomy [2] | The improvement engine and end-to-end process system map directly to Lean, Six Sigma methods and competence, and PCF process ownership. | High | [Public-documented] [8][9][11][12][2] |

@@ -176,9 +176,9 @@ def render_crosswalks(cw: Crosswalks, comp_names: dict[str, str], cfg: dict | No
     cfg = {**_DEFAULT_CROSSWALKS, **{k: v for k, v in (cfg or {}).items() if v is not None}}
     blocks: list[str] = [cfg["section_heading"], cw.intro, cw.integrity_protocol]
     for table in cw.tables:
-        # Note and Confidence column headers are fixed; only competency_header/tag_header are configurable.
+        # Note and Confidence column headers are fixed by default; note_header is per-table configurable.
         if table.note_column:
-            header = f"| {cfg['competency_header']} | {table.target_header} | Note | Confidence | {cfg['tag_header']} |"
+            header = f"| {cfg['competency_header']} | {table.target_header} | {table.note_header} | Confidence | {cfg['tag_header']} |"
             sep = "|---|---|---|---|---|"
         else:
             header = f"| {cfg['competency_header']} | {table.target_header} | Confidence | {cfg['tag_header']} |"

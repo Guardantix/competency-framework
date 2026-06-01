@@ -435,3 +435,58 @@ def test_render_crosswalks_config_knobs():
     assert "| ID | KF | Confidence | Provenance |" in out
     assert "| C-01 | Thought | Medium | [Inferred] |" in out          # {id}-only cell, Medium not abbreviated
     assert "\n\npost\n\nlb" in out                                     # postamble between table and load_bearing
+
+
+def test_render_crosswalks_note_header_default_and_custom():
+    """note_header defaults to 'Note' when omitted; a custom value is emitted instead."""
+    cell = CrosswalkCell(competency="C-01", target="Foo", note="n1",
+                         confidence="High", basis="public-documented")
+    # --- default: no note_header set → header reads "Note" ---
+    cw_default = Crosswalks(intro="I", integrity_protocol="", closing="",
+        tables=[CrosswalkTable(id="a", title="Table A", target_header="Theme",
+            note_column=True, preamble="pre", load_bearing="lb", cells=[cell])])
+    out_default = render_crosswalks(cw_default, {"C-01": "Alpha"})
+    assert "| Competency | Theme | Note | Confidence | Tag |" in out_default
+
+    # --- custom: note_header = "Alignment note" → header reads "Alignment note" ---
+    cw_custom = Crosswalks(intro="I", integrity_protocol="", closing="",
+        tables=[CrosswalkTable(id="b", title="Table B", target_header="Theme",
+            note_column=True, note_header="Alignment note",
+            preamble="pre", load_bearing="lb", cells=[cell])])
+    out_custom = render_crosswalks(cw_custom, {"C-01": "Alpha"})
+    assert "| Competency | Theme | Alignment note | Confidence | Tag |" in out_custom
+    assert "| Competency | Theme | Note | Confidence | Tag |" not in out_custom
+
+
+def test_load_crosswalks_note_header_default_and_override(tmp_path):
+    """load_crosswalks gives 'Note' when note_header is absent; reads an explicit value."""
+    spine = tmp_path / "spine"; spine.mkdir()
+    (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
+        intro: "i"
+        integrity_protocol: "p"
+        closing: "c"
+        tables:
+          - id: t1
+            title: "T1"
+            target_header: "Theme"
+            note_column: true
+            preamble: "pre"
+            load_bearing: "lb"
+            cells:
+              - competency: C-01
+                basis: none
+          - id: t2
+            title: "T2"
+            target_header: "Theme"
+            note_column: true
+            note_header: "How it re-weights"
+            preamble: "pre"
+            load_bearing: "lb"
+            cells:
+              - competency: C-01
+                basis: none
+    """), encoding="utf-8")
+    cw = load_crosswalks(spine / "crosswalks.yaml")
+    t1, t2 = cw.tables
+    assert t1.note_header == "Note"                    # default when absent
+    assert t2.note_header == "How it re-weights"       # explicit value loaded

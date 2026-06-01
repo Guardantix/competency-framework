@@ -29,7 +29,7 @@ Enter a 0 to 4 score and one evidence note per competency; color or shade for th
 | Domain | Competency | Score (0-4) | Target | Gap | Evidence note |
 |---|---|---|---|---|---|
 | A | C-01 Operating Strategy and Execution | | | | |
-| A | C-02 CEO Partnership and Second-in-Command | | | | |
+| A | C-02 CEO Partnership and Second-in-Command Effectiveness | | | | |
 | A | C-03 Operating Performance and Financial Acumen | | | | |
 | A | C-04 Stakeholder Influence and Executive Communication | | | | |
 | B | C-05 Operational Excellence and Process Architecture | | | | |
