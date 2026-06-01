@@ -3,12 +3,14 @@ from __future__ import annotations
 
 import hashlib
 import re
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import yaml
 
-from .config import RoleConfig
+from .config import RoleConfig, load_role
+from .models import load_sources
+from .render import format_citation
 
 QA_PREP_VERSION = 1
 DEFAULT_RUN_WINDOW_HOURS = 48
@@ -236,3 +238,39 @@ def scan_prose_claims(rc: RoleConfig) -> list[WorkProseClaim]:
             anchor=unique_anchor(text, s, e), tier="deep",
         ))
     return claims
+
+
+def build_worklist(role_yaml: Path, scope: str = "tiered") -> WorkList:
+    """Deterministically derive the verification work-list from the spine + prose.
+    scope: 'tiered' (default — deep iff volatile, else cheap; prose included),
+    'all' (every source deep), 'volatile' (only volatility-matched sources),
+    'sources' (skip prose scanning)."""
+    rc = load_role(role_yaml)
+    sources = load_sources(rc.spine_path("sources.yaml"))
+    nmap = sources.number_map()
+    group_of = {s.key: g.name for g in sources.groups for s in g.sources}
+    extra = load_qa_config(rc.role_dir / "role.yaml")["volatility_patterns"]
+
+    work_sources: list[WorkSource] = []
+    for src in sources.iter_sources():
+        vclass = classify_volatility(f"{src.title} {src.url}", extra)
+        if scope == "volatile" and vclass is None:
+            continue
+        tier = "deep" if (scope == "all" or vclass is not None) else "cheap"
+        work_sources.append(WorkSource(
+            key=src.key, citation_label=format_citation(rc.citation_style, nmap[src.key]),
+            url=src.url, group=group_of[src.key], claim=src.title,
+            volatility_class=vclass, tier=tier,
+        ))
+
+    prose_claims = [] if scope == "sources" else scan_prose_claims(rc)
+    return WorkList(
+        role=rc.id, access_date=sources.access_date, inputs=build_manifest(rc),
+        sources=work_sources, prose_claims=prose_claims,
+    )
+
+
+def write_worklist(wl: WorkList, path: Path) -> None:
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(
+        yaml.safe_dump(asdict(wl), sort_keys=False, allow_unicode=True), encoding="utf-8")

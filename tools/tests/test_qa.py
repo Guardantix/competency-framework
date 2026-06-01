@@ -121,3 +121,34 @@ def test_scan_prose_claims_finds_stat_and_tag_with_unique_anchors(tmp_path):
     # ids are stable and ordered by position in file
     assert [c.id for c in claims] == ["PC-001", "PC-002"]
     assert claims[0].kind == "stat"  # the 30% stat appears first in the file
+
+
+def test_build_worklist_tiers_and_is_deterministic(tmp_path):
+    role_yaml = write_fixture_role(
+        tmp_path, qa_block={"volatility_patterns": [{"class": "pci", "match": "PCI DSS"}]})
+    wl1 = qa.build_worklist(role_yaml)
+    by_key = {s.key: s for s in wl1.sources}
+    # pci-dss matches the role's extra pattern -> deep; nist-csf matches a default
+    # (a "2024" date alone does not, but the title has no volatile cue) -> cheap
+    assert by_key["pci-dss"].tier == "deep"
+    assert by_key["pci-dss"].volatility_class == "pci"
+    assert by_key["nist-csf"].tier == "cheap"
+    assert by_key["pci-dss"].citation_label == "[S1]"  # s-id-bare, position 1
+    assert wl1.inputs["qa_prep_version"] == qa.QA_PREP_VERSION
+    assert len(wl1.prose_claims) == 2
+    # determinism: serialize twice -> byte-identical
+    a, b = tmp_path / "a.yaml", tmp_path / "b.yaml"
+    qa.write_worklist(wl1, a)
+    qa.write_worklist(qa.build_worklist(role_yaml), b)
+    assert a.read_text() == b.read_text()
+
+
+def test_build_worklist_scopes(tmp_path):
+    role_yaml = write_fixture_role(
+        tmp_path, qa_block={"volatility_patterns": [{"class": "pci", "match": "PCI DSS"}]})
+    vol = qa.build_worklist(role_yaml, scope="volatile")
+    assert {s.key for s in vol.sources} == {"pci-dss"}  # stable source dropped
+    srcs = qa.build_worklist(role_yaml, scope="sources")
+    assert srcs.prose_claims == []  # prose scanning skipped
+    all_ = qa.build_worklist(role_yaml, scope="all")
+    assert all(s.tier == "deep" for s in all_.sources)  # everything forced deep
