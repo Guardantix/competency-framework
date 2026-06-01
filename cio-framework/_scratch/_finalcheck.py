@@ -10,6 +10,7 @@ def p(*a): log.append(" ".join(str(x) for x in a))
 # run assembler
 import importlib.util
 spec = importlib.util.spec_from_file_location("asm", str(ROOT/"_scratch"/"_assemble.py"))
+assert spec is not None and spec.loader is not None
 m = importlib.util.module_from_spec(spec)
 try:
     spec.loader.exec_module(m)
