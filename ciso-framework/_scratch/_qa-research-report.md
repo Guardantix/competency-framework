@@ -2,8 +2,8 @@
 
 - verified_at: 2026-06-01T07:16:41Z
 - framework access_date: 2026-05-29
-- sources: 36 | prose claims: 73
-- status counts: changed=3, dead=1, ok=49, unverifiable=56
+- sources: 36 | prose claims: 62
+- status counts: changed=3, dead=1, ok=49, unverifiable=45
 
 ## Sources
 
@@ -50,116 +50,94 @@
 
 - **PC-001** [unverifiable] [UNVERIFIED - confirm before use] — The tag 'Every KPI typical range marked [UNVERIFIED] is a local target to set, not a benchmark' is an intentional org-specific placeholder in limitations.md; no external basis to verify.
   - evidence: https://www.verizon.com/business/resources/reports/dbir/ (2026-06-01T06:16:41Z)
-- **PC-013** [unverifiable] [UNVERIFIED - confirm before use] — The '69%' appears inside a crosswalk table cell (\| 69%) \| Medium \| [Inferred] \|) as an internal scoring value referencing the Gartner 69% stat. The table cell itself is an inferred framework alignment, not a directly verifiable external claim.
+- **PC-013** [unverifiable] [UNVERIFIED - confirm before use] — The excerpt is crosswalk table metadata noting '69% reserve development time; ~3x non-IT stakeholder engagement' as the Gartner basis for a crosswalk cell annotation, plus '2026 access (sole public source for this crosswalk)'. The underlying Gartner statistics are individually confirmed, but this combined annotation as a crosswalk cell basis label cannot be externally verified.
   - evidence: https://www.gartner.com/en/newsroom/press-releases/2023-08-28-gartner-survey-finds-69-percent-of-top-performing-cisos-dedicate-time-for-personal-professional-development (2026-06-01T06:16:41Z)
-- **PC-014** [unverifiable] [UNVERIFIED - confirm before use] — The excerpt is crosswalk table metadata noting '69% reserve development time; ~3x non-IT stakeholder engagement' as the Gartner basis for a crosswalk cell annotation, plus '2026 access (sole public source for this crosswalk)'. The underlying Gartner statistics are individually confirmed, but this combined annotation as a crosswalk cell basis label cannot be externally verified.
-  - evidence: https://www.gartner.com/en/newsroom/press-releases/2023-08-28-gartner-survey-finds-69-percent-of-top-performing-cisos-dedicate-time-for-personal-professional-development (2026-06-01T06:16:41Z)
-- **PC-070** [unverifiable] [UNVERIFIED - confirm before use] — Tag in §9 of sections8-13.md explicitly labels spans-and-layers guidance as 'practitioner rules of thumb, not benchmarked figures'. This is an intentional org-context placeholder with no external source.
+- **PC-014** [unverifiable] [UNVERIFIED - confirm before use] — Illustrative worked-example arithmetic result (2.50/4 x 100 = 62.5%, displayed as 63%); not an external benchmark, purely internal calculation.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-015** [unverifiable] [UNVERIFIED - confirm before use] — Interview case question scenario (Board cuts proposed budget by 20%); purely illustrative framing, not an external statistic or benchmark.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-016** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder explanation; the passage acknowledges that no universal public target exists for CISO metrics and uses [UNVERIFIED] to flag org-set values.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-017** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-01 (MTTD); no universal public value exists — each org sets its own MTTD target based on risk appetite.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-018** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-02 (MTTC); no universal public value exists — each org sets its own MTTC target.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-019** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-03 (MTTRec); no universal public value exists — each org sets targets bound to declared RTO per service tier.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-020** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-04 (Critical/High Vulnerability SLA Compliance); SLA windows and targets are set per organization, not universal.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-021** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-05 (MTTR-vuln); no universal public value — target is driven by organization's own SLA window.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-022** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-06 (Patch/Update Coverage within SLA); no universal public target — each program sets its own SLA window and coverage target.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-023** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-07 (Control Coverage vs Target Framework); target is set by the program against the chosen framework baseline.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-025** [unverifiable] [UNVERIFIED - confirm before use] — Internal best-practice target recommendation (100% MFA coverage for privileged accounts); this is a program goal stated in the framework, not an externally published universal benchmark.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-026** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-08 (MFA/Phishing-Resistant Auth Coverage, workforce-wide); no universal public value — workforce-wide target is set per org.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-027** [unverifiable] [UNVERIFIED - confirm before use] — Internal best-practice target (100% privileged access review on-cycle completion); a program goal stated in the framework, not an externally published universal benchmark.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-028** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-09 (Privileged Access Review Completion); cycle and target are set per organization.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-031** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-11 (Security Training Completion); no universal public target — programs set their own completion targets.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-033** [unverifiable] [UNVERIFIED - confirm before use] — Internal best-practice target recommendation (100% assessment coverage of critical vendors); a program goal stated in the framework, not an externally published universal benchmark.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-034** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-13 (Third-Party Finding Closure); target is set against vendor remediation SLAs, not universally published.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-035** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-14 (SBOM Coverage for Critical Apps); programs set their own phased rollout targets, no universal published benchmark.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-036** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-15 (Cloud Critical Misconfiguration Rate); trend toward zero is the direction but no universal numeric target exists.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-037** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-16 IaC Policy-as-Code Pass Rate; no universal public benchmark exists.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-038** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-17 Detection Coverage vs MITRE ATT&CK; coverage is measured against a prioritized technique set, no universal public target.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-039** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-18 Exercise Cadence and Action Closure; cadence and closure target are set by each organization.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-040** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-19 Recovery Test Success; RTO/RPO values and targets are set per service tier by each organization.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-041** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-20 Data Classification Coverage; coverage target is set per organization's phased rollout plan.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-042** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI threshold placeholder for M-21 DLP/Sensitive-Data Egress Events; threshold is set based on each organization's risk tolerance.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-043** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-22 Sanctioned AI/Model Inventory Coverage; no universal public target value exists.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-044** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-23 AI Risk/Impact Assessment Completion; target completion rate is set per organization and risk tier.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-045** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-24 Security Program Maturity Score; target tier on the maturity roadmap is set by each organization.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-046** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-25 KRIs Within Risk Appetite; target share of KRIs within appetite is set per organization's risk statement.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-047** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-26 Audit/Regulatory Findings and Overdue Remediation; overdue target is set by each organization.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-048** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI benchmark placeholder for M-27 Security Spend Efficiency; benchmarks vary widely by sector and size and require a sector-matched source.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-049** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-28 Quantified Loss Exposure; ALE output is organization- and scenario-specific with no universal range.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-050** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-29 Security Role Vacancy/Time-to-Hire; vacancy rate and time-to-fill targets are set per organization.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-052** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder embedded in M-29 worked-examples context; no universal public target for security role vacancy/time-to-hire.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-053** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific target placeholder in worked Example 3 (M-04 SLA compliance); program target is set locally, not an externally fixed constant.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-055** [unverifiable] [UNVERIFIED - confirm before use] — The anchor centers on the 80% illustrative closure rate interpretation (a worked-example result, not an external benchmark). The document labels these as illustrative inputs not benchmarks. The 30% DBIR reference is confirmed separately (PC-063).
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-056** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific target placeholder in worked Example 4 (M-13 closure rate); closure-rate target is set against vendor SLAs, not a universally published constant.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-057** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific target placeholder in worked Example 5 (M-07 control coverage); roadmap target tier is set locally per each organization's maturity goals.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-058** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific/illustrative placeholder in worked Example 6 (M-28 FAIR/ALE); the document explicitly labels all input values as illustrative and not benchmarks.
+  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
+- **PC-059** [unverifiable] [UNVERIFIED - confirm before use] — Tag in §9 of sections8-13.md explicitly labels spans-and-layers guidance as 'practitioner rules of thumb, not benchmarked figures'. This is an intentional org-context placeholder with no external source.
   - evidence: https://www.verizon.com/business/resources/reports/dbir/ (2026-06-01T06:16:41Z)
-- **PC-071** [unverifiable] [UNVERIFIED - confirm before use] — Tag in §9 of sections8-13.md marks 'security spend as a share of revenue' as requiring confirmation against a sector-matched benchmark before publishing. This is an intentional sector/org-specific placeholder.
+- **PC-060** [unverifiable] [UNVERIFIED - confirm before use] — Tag in §9 of sections8-13.md marks 'security spend as a share of revenue' as requiring confirmation against a sector-matched benchmark before publishing. This is an intentional sector/org-specific placeholder.
   - evidence: https://www.prnewswire.com/news-releases/ians-research-and-artico-search-release-security-budget-benchmark-report-302521455.html (2026-06-01T06:16:41Z)
-- **PC-072** [unverifiable] [UNVERIFIED - confirm before use] — Tag in §9 marks a 'defensible team-size or analyst-per-asset ratio for a specific organization' as requiring derivation from that organization's own workload and risk profile. Explicitly org-specific; no universal public benchmark applies.
+- **PC-061** [unverifiable] [UNVERIFIED - confirm before use] — Tag in §9 marks a 'defensible team-size or analyst-per-asset ratio for a specific organization' as requiring derivation from that organization's own workload and risk profile. Explicitly org-specific; no universal public benchmark applies.
   - evidence: https://www.isc2.org/Insights/2025/12/2025-ISC2-Cybersecurity-Workforce-Study (2026-06-01T06:16:41Z)
-- **PC-073** [unverifiable] [UNVERIFIED - confirm before use] — Tag in §10 (APAC section) marks jurisdiction-specific obligations as requiring per-jurisdiction confirmation rather than assuming a single regional standard. This is an intentional legal-obligation placeholder across heterogeneous APAC jurisdictions.
+- **PC-062** [unverifiable] [UNVERIFIED - confirm before use] — Tag in §10 (APAC section) marks jurisdiction-specific obligations as requiring per-jurisdiction confirmation rather than assuming a single regional standard. This is an intentional legal-obligation placeholder across heterogeneous APAC jurisdictions.
   - evidence: https://digital-strategy.ec.europa.eu/en/policies/nis2-directive (2026-06-01T06:16:41Z)
-- **PC-015** [unverifiable] [UNVERIFIED - confirm before use] — Internal framework domain weight (30% for Domain A: Business and Leadership); no universal external benchmark for domain weighting in a CISO competency rubric.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-016** [unverifiable] [UNVERIFIED - confirm before use] — Internal framework domain weight (25% for Domain B: Architecture and Technical); no universal external benchmark for domain weighting.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-017** [unverifiable] [UNVERIFIED - confirm before use] — Internal framework domain weight (25% for Domain C: Operations and Resilience); no universal external benchmark for domain weighting.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-018** [unverifiable] [UNVERIFIED - confirm before use] — Internal framework domain weight (20% for Domain D: Governance, Risk and Regulatory); no universal external benchmark for domain weighting.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-019** [unverifiable] [UNVERIFIED - confirm before use] — Illustrative worked-example arithmetic result (2.50/4 x 100 = 62.5%, displayed as 63%); not an external benchmark, purely internal calculation.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-020** [unverifiable] [UNVERIFIED - confirm before use] — Interview case question scenario (Board cuts proposed budget by 20%); purely illustrative framing, not an external statistic or benchmark.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-021** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder explanation; the passage acknowledges that no universal public target exists for CISO metrics and uses [UNVERIFIED] to flag org-set values.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-022** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-01 (MTTD); no universal public value exists — each org sets its own MTTD target based on risk appetite.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-023** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-02 (MTTC); no universal public value exists — each org sets its own MTTC target.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-024** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-03 (MTTRec); no universal public value exists — each org sets targets bound to declared RTO per service tier.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-025** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-04 (Critical/High Vulnerability SLA Compliance); SLA windows and targets are set per organization, not universal.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-026** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-05 (MTTR-vuln); no universal public value — target is driven by organization's own SLA window.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-027** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-06 (Patch/Update Coverage within SLA); no universal public target — each program sets its own SLA window and coverage target.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-028** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-07 (Control Coverage vs Target Framework); target is set by the program against the chosen framework baseline.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-030** [unverifiable] [UNVERIFIED - confirm before use] — Internal best-practice target recommendation (100% MFA coverage for privileged accounts); this is a program goal stated in the framework, not an externally published universal benchmark.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-031** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-08 (MFA/Phishing-Resistant Auth Coverage, workforce-wide); no universal public value — workforce-wide target is set per org.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-032** [unverifiable] [UNVERIFIED - confirm before use] — Internal best-practice target (100% privileged access review on-cycle completion); a program goal stated in the framework, not an externally published universal benchmark.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-033** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-09 (Privileged Access Review Completion); cycle and target are set per organization.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-036** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-11 (Security Training Completion); no universal public target — programs set their own completion targets.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-038** [unverifiable] [UNVERIFIED - confirm before use] — Internal best-practice target recommendation (100% assessment coverage of critical vendors); a program goal stated in the framework, not an externally published universal benchmark.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-039** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-13 (Third-Party Finding Closure); target is set against vendor remediation SLAs, not universally published.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-040** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-14 (SBOM Coverage for Critical Apps); programs set their own phased rollout targets, no universal published benchmark.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-041** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-15 (Cloud Critical Misconfiguration Rate); trend toward zero is the direction but no universal numeric target exists.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-042** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-16 IaC Policy-as-Code Pass Rate; no universal public benchmark exists.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-043** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-17 Detection Coverage vs MITRE ATT&CK; coverage is measured against a prioritized technique set, no universal public target.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-044** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-18 Exercise Cadence and Action Closure; cadence and closure target are set by each organization.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-045** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-19 Recovery Test Success; RTO/RPO values and targets are set per service tier by each organization.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-046** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-20 Data Classification Coverage; coverage target is set per organization's phased rollout plan.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-047** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI threshold placeholder for M-21 DLP/Sensitive-Data Egress Events; threshold is set based on each organization's risk tolerance.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-048** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-22 Sanctioned AI/Model Inventory Coverage; no universal public target value exists.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-049** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-23 AI Risk/Impact Assessment Completion; target completion rate is set per organization and risk tier.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-050** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-24 Security Program Maturity Score; target tier on the maturity roadmap is set by each organization.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-051** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-25 KRIs Within Risk Appetite; target share of KRIs within appetite is set per organization's risk statement.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-052** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-26 Audit/Regulatory Findings and Overdue Remediation; overdue target is set by each organization.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-053** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI benchmark placeholder for M-27 Security Spend Efficiency; benchmarks vary widely by sector and size and require a sector-matched source.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-054** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-28 Quantified Loss Exposure; ALE output is organization- and scenario-specific with no universal range.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-055** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder for M-29 Security Role Vacancy/Time-to-Hire; vacancy rate and time-to-fill targets are set per organization.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-057** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific KPI target placeholder embedded in M-29 worked-examples context; no universal public target for security role vacancy/time-to-hire.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-058** [unverifiable] [UNVERIFIED - confirm before use] — Internal formula arithmetic result (230/250 × 100 = 92%) from worked Example 3; this is an illustrative calculation chosen to demonstrate the formula, not an external benchmark.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-059** [unverifiable] [UNVERIFIED - confirm before use] — Internal formula arithmetic result (92%) from worked Example 3 interpretation; the document itself states these are illustrative inputs, not benchmarks.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-060** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific target placeholder in worked Example 3 (M-04 SLA compliance); program target is set locally, not an externally fixed constant.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-061** [unverifiable] [UNVERIFIED - confirm before use] — Internal formula arithmetic result (48/60 × 100 = 80%) from worked Example 4; illustrative calculation to demonstrate M-13 formula, not an external benchmark.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-062** [unverifiable] [UNVERIFIED - confirm before use] — Internal formula arithmetic result (80%) from worked Example 4 interpretation; the document explicitly notes numbers are illustrative inputs chosen to demonstrate the formula.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-064** [unverifiable] [UNVERIFIED - confirm before use] — The anchor centers on the 80% illustrative closure rate interpretation (a worked-example result, not an external benchmark). The document labels these as illustrative inputs not benchmarks. The 30% DBIR reference is confirmed separately (PC-063).
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-065** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific target placeholder in worked Example 4 (M-13 closure rate); closure-rate target is set against vendor SLAs, not a universally published constant.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-066** [unverifiable] [UNVERIFIED - confirm before use] — Internal formula arithmetic result (88/110 × 100 = 80%) from worked Example 5; illustrative calculation to demonstrate M-07 formula against a hypothetical 110-control scope.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-067** [unverifiable] [UNVERIFIED - confirm before use] — Internal formula arithmetic result (80%) from worked Example 5; the document states these are illustrative inputs not benchmarks. The CSF 2.0 baseline itself is real but the 80% coverage figure is the hypothetical example result.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-068** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific target placeholder in worked Example 5 (M-07 control coverage); roadmap target tier is set locally per each organization's maturity goals.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
-- **PC-069** [unverifiable] [UNVERIFIED - confirm before use] — Org-specific/illustrative placeholder in worked Example 6 (M-28 FAIR/ALE); the document explicitly labels all input values as illustrative and not benchmarks.
-  - evidence: https://ciso-framework.local/internal-target-placeholder (2026-06-01T06:16:41Z)
 
 ## Most important to reverify
 

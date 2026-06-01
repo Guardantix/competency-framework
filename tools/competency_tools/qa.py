@@ -15,7 +15,11 @@ from .config import RoleConfig, load_role
 from .models import load_sources
 from .render import format_citation, render_role
 
-QA_PREP_VERSION = 1
+# 2: scan_prose_claims excludes inline-arithmetic % (worked examples / KPI formula calcs)
+#    and gives stats a separate insert offset (PR #30 review). A version change invalidates
+#    pre-existing work-lists, forcing a re-prep so committed findings cannot drift from the
+#    current scanner.
+QA_PREP_VERSION = 2
 DEFAULT_RUN_WINDOW_HOURS = 48
 
 WORKLIST_NAME = "_qa-worklist.yaml"
@@ -48,8 +52,15 @@ class WorkProseClaim:
     kind: str  # "stat" | "volatile-tag" | "unverified-tag"
     file: str  # role-dir-relative, e.g. "prose/sections1-4.md"
     excerpt: str
-    anchor: str  # exact, unique substring of `file` — qa-fix's write target
+    anchor: str  # exact, unique substring of `file` — qa-fix's locate target
     tier: str  # always "deep"
+    # For a `stat`, the offset WITHIN `anchor` where qa-fix splices the freshness tag
+    # (the stat's clause end). The anchor may grow rightward past the clause for
+    # uniqueness, so the locate target and the write point are not the same position —
+    # splicing at `insert_at` keeps the tag at the claim and never mid-word in the
+    # disambiguation context. None for tag kinds (those re-stamp in place) and for
+    # legacy work-lists (qa-fix then falls back to appending at the anchor end).
+    insert_at: int | None = None
 
 
 @dataclass
@@ -194,17 +205,55 @@ def load_qa_config(role_yaml: Path) -> dict:
 
 _STAT_RE = re.compile(r"\d+(?:\.\d+)?\s?%")
 _TAG_RE = re.compile(r"\[(?:Volatile|UNVERIFIED)\b[^\]]*\]")
+# An arithmetic right-hand side: only numbers, operators, and grouping — no letters.
+# Used to spot a % that is the *result of a calculation* on its line.
+_ARITH_RHS_RE = re.compile(r"[\d\s().,/x×*+\-]*")
+
+
+def _is_computed_stat(text: str, start: int) -> bool:
+    """True when the % at `start` is an inline-arithmetic result — the right-hand side of
+    an '=' whose left operand (on this line) is only numbers/operators. These are worked
+    examples and KPI formula calculations (e.g. '(230 / 250) x 100 = 92%', 'SLA = 92%'),
+    not external benchmarks, so the live web agent cannot verify them and qa-fix must
+    never stamp a freshness/[UNVERIFIED] tag onto canonical illustrative arithmetic. A
+    cited benchmark like '30% of breaches [verizon-dbir]' has prose (letters) between any
+    '=' and the %, so it is correctly NOT treated as computed."""
+    line_start = text.rfind("\n", 0, start) + 1
+    left = text[line_start:start]
+    if "=" not in left:
+        return False
+    after_eq = left[left.rfind("=") + 1:]
+    return _ARITH_RHS_RE.fullmatch(after_eq) is not None
+
+
+def _in_table_row(text: str, start: int) -> bool:
+    """True when the % at `start` sits in a markdown table row (a line whose first
+    non-space char is '|', with multiple column delimiters). Table-cell percentages are
+    internal framework values — competency-domain weights, crosswalk scoring/alignment
+    cells — not external web claims, so qa-fix must not stamp a tag into a table cell
+    (which would also break the row's column structure). NOTE: this excludes the
+    syntactically-clean internal class only; internal 'targets' stated in running prose
+    (e.g. 'target 100% for privileged accounts') have no such signal and are deferred
+    (see scan_prose_claims)."""
+    line_start = text.rfind("\n", 0, start) + 1
+    nl = text.find("\n", start)
+    line = text[line_start: nl if nl != -1 else len(text)]
+    return line.lstrip().startswith("|") and line.count("|") >= 2
 
 
 def _oneline(s: str) -> str:
     return " ".join((s or "").split()).replace("|", "\\|")
 
 
-def unique_anchor(text: str, start: int, end: int, cap: int = 200) -> str:
+def unique_anchor(text: str, start: int, end: int, cap: int = 200) -> tuple[str, int]:
     """Grow the [start, end) window (right, then left) until the slice occurs exactly
-    once in `text`, or `cap` chars is reached. The result is qa-fix's exact write
-    target; tags like '[UNVERIFIED - confirm before use]' repeat across a file, so a
-    bare feature span is not unique on its own — surrounding context makes it so."""
+    once in `text`, or `cap` chars is reached. Return (anchor, lo) where lo is the
+    window's left index, so a caller can map the original [start, end) feature back to
+    an offset within the grown anchor. The anchor is qa-fix's locate target; tags like
+    '[UNVERIFIED - confirm before use]' repeat across a file, so a bare feature span is
+    not unique on its own — surrounding context makes it so. Because growth can move the
+    right edge past the feature's clause end, the locate target is NOT necessarily the
+    write point (see WorkProseClaim.insert_at)."""
     lo, hi = start, end
     while text.count(text[lo:hi]) > 1 and (hi - lo) < cap:
         grew = False
@@ -216,7 +265,7 @@ def unique_anchor(text: str, start: int, end: int, cap: int = 200) -> str:
             grew = True
         if not grew:
             break
-    return text[lo:hi]
+    return text[lo:hi], lo
 
 
 def _stat_clause_end(text: str, end: int) -> int:
@@ -235,10 +284,19 @@ def _stat_clause_end(text: str, end: int) -> int:
 
 
 def scan_prose_claims(rc: RoleConfig) -> list[WorkProseClaim]:
-    # v1 scope: %-glyph stats + pre-existing [Volatile]/[UNVERIFIED] tags only. Dated/numbered
-    # claims restated in prose with no %/tag (SEC "four business days", a spelled-out "N percent",
-    # "241 days") are caught at the source level but not here; running the volatility patterns over
-    # prose is deferred to issue #31 (closing it bumps QA_PREP_VERSION).
+    # Scope: external %-glyph stats + pre-existing [Volatile]/[UNVERIFIED] tags. Three
+    # exclusions keep qa-fix from corrupting canonical prose: (1) a % that is an inline
+    # arithmetic result (a worked example / KPI formula calc) is internal, not a web claim
+    # (see _is_computed_stat); (2) a % inside a markdown table cell is an internal
+    # framework value — a domain weight or crosswalk scoring cell (_in_table_row); (3) a
+    # stat already carrying a freshness tag is subsumed by that tag (below). Still out of
+    # scope and deferred to follow-on issues: internal "targets" stated in running prose
+    # with no syntactic signal (e.g. "target 100% for privileged accounts"), which need a
+    # methodology-level non-web-claim convention to separate from external figures (issue
+    # #32); and dated/numbered claims restated in prose with no %/tag (SEC "four business
+    # days", a spelled-out "N percent", "241 days"), caught at the source level but not
+    # here (prose-level volatility scanning, issue #31). Any change here bumps
+    # QA_PREP_VERSION.
     feats: list[tuple[str, int, int, str, str]] = []  # (relpath, start, end, kind, text)
     for md in sorted((rc.role_dir / "prose").glob("*.md")):
         text = md.read_text(encoding="utf-8")
@@ -247,6 +305,8 @@ def scan_prose_claims(rc: RoleConfig) -> list[WorkProseClaim]:
             kind = "volatile-tag" if m.group(0).startswith("[Volatile") else "unverified-tag"
             feats.append((rel, m.start(), m.end(), kind, text))
         for m in _STAT_RE.finditer(text):
+            if _is_computed_stat(text, m.start()) or _in_table_row(text, m.start()):
+                continue  # internal: formula/worked-example arithmetic or table-cell value
             end = _stat_clause_end(text, m.end())
             # A freshness tag immediately after the stat (the clause terminates on a
             # [Volatile]/[UNVERIFIED]) means that tag claim already owns re-stamping for this
@@ -260,10 +320,14 @@ def scan_prose_claims(rc: RoleConfig) -> list[WorkProseClaim]:
     feats.sort(key=lambda f: (f[0], f[1]))
     claims: list[WorkProseClaim] = []
     for i, (rel, s, e, kind, text) in enumerate(feats, start=1):
+        anchor, lo = unique_anchor(text, s, e)
         claims.append(WorkProseClaim(
             id=f"PC-{i:03d}", kind=kind, file=rel,
             excerpt=_oneline(text[max(0, s - 20):e + 20]),
-            anchor=unique_anchor(text, s, e), tier="deep",
+            anchor=anchor, tier="deep",
+            # The clause end e maps to offset (e - lo) inside the grown anchor; that, not
+            # the anchor end, is where qa-fix splices the tag for a stat.
+            insert_at=(e - lo) if kind == "stat" else None,
         ))
     return claims
 
@@ -560,9 +624,15 @@ def _apply_one(text: str, wp: WorkProseClaim, tag: str) -> tuple[str, bool]:
     if text.count(wp.anchor) != 1:
         return text, False
     if wp.kind == "stat":
-        if f"{wp.anchor} {tag}" in text:  # already tagged
+        # Splice the tag at the stat's clause end inside the anchor, not at the anchor
+        # end — the anchor may have grown rightward past the claim for uniqueness, and
+        # appending there would land mid-word in the disambiguation context. Legacy
+        # work-lists (insert_at is None) fall back to appending at the anchor end.
+        off = wp.insert_at if wp.insert_at is not None else len(wp.anchor)
+        tagged = f"{wp.anchor[:off]} {tag}{wp.anchor[off:]}"
+        if tagged in text:  # already tagged
             return text, False
-        return text.replace(wp.anchor, f"{wp.anchor} {tag}", 1), True
+        return text.replace(wp.anchor, tagged, 1), True
     # volatile-tag / unverified-tag: replace the embedded [..] tag inside the anchor
     new_anchor = _TAG_RE.sub(lambda _m: tag, wp.anchor, count=1)
     if new_anchor == wp.anchor:  # same tag already present

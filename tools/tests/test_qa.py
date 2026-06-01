@@ -136,6 +136,44 @@ def test_scan_suppresses_stat_adjacent_to_tag(tmp_path):
     assert "stat" in {c.kind for c in qa.scan_prose_claims(rc2)}
 
 
+def test_scan_excludes_inline_arithmetic_stats(tmp_path):
+    # Codex PR #30 review: a % that is an inline-arithmetic result (worked example / KPI
+    # formula calc) is internal, not a live web claim — qa-fix must never stamp [UNVERIFIED]
+    # onto illustrative arithmetic. Only the externally cited benchmark % survives.
+    from competency_tools.config import load_role
+    prose = (
+        "- Calculation: Compliance % = (230 / 250) x 100 = 92%.\n"
+        "- Result: SLA compliance = 92%. Interpretation: compare against a local target.\n"
+        "Third-party involvement in roughly 30% of breaches per the 2025 DBIR [pci-dss].\n"
+    )
+    rc = load_role(write_fixture_role(tmp_path, prose=prose))
+    stats = [c for c in qa.scan_prose_claims(rc) if c.kind == "stat"]
+    # both 92% computed results are excluded; only the cited 30% benchmark becomes a claim
+    assert [c.anchor[:3] for c in stats] == ["30%"]
+    # _is_computed_stat: RHS of an '=' that is pure arithmetic is computed; a cited
+    # benchmark has prose between any '=' and the % so it is not
+    assert qa._is_computed_stat("x 100 = 92%", len("x 100 = ")) is True
+    assert qa._is_computed_stat("hit 30% of firms", len("hit ")) is False
+
+
+def test_scan_excludes_table_cell_stats(tmp_path):
+    # Codex PR #30 review (comment 12, "locally defined KPI targets"): a % inside a markdown
+    # table cell is an internal framework value (domain weight, crosswalk scoring cell), not
+    # an external web claim. Exclude it so qa-fix never tags a table cell (which also breaks
+    # the row's column structure). A % in running prose is unaffected.
+    from competency_tools.config import load_role
+    prose = (
+        "| Domain | Competencies | Weight |\n"
+        "| A. Business and Leadership | C-01 to C-04 | 30% |\n\n"
+        "Stolen credentials drove 22% of breaches in 2025 [pci-dss].\n"
+    )
+    rc = load_role(write_fixture_role(tmp_path, prose=prose))
+    stats = [c for c in qa.scan_prose_claims(rc) if c.kind == "stat"]
+    assert [c.anchor[:3] for c in stats] == ["22%"]  # only the running-prose benchmark survives
+    assert qa._in_table_row("| x | 30% |", len("| x | ")) is True
+    assert qa._in_table_row("hit 30% today", len("hit ")) is False
+
+
 def test_build_worklist_tiers_and_is_deterministic(tmp_path):
     role_yaml = write_fixture_role(
         tmp_path, qa_block={"volatility_patterns": [{"class": "pci", "match": "PCI DSS"}]})
@@ -529,6 +567,43 @@ def test_apply_no_double_tag_on_changed_stat(tmp_path, monkeypatch):
     text = (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8")
     assert text.count("[Volatile") == 1  # one freshness tag, never two adjacent ones
     assert "verified June 2026" in text and "March 2026" not in text
+
+
+def test_apply_fix_stat_tag_lands_at_clause_end_not_in_grown_anchor(tmp_path, monkeypatch):
+    # Codex PR #30 review: when a repeated stat forces unique_anchor to grow rightward past
+    # the claim, the tag must still splice at the stat's clause end (insert_at), never at
+    # the grown anchor end — otherwise qa-fix lands mid-word in the disambiguation context.
+    prose = (
+        "Closure rate hit 80%.\n\n    - Result: Alpha follows here.\n"
+        "Closure rate hit 80%.\n\n    - Result: Beta follows here.\n"
+    )
+    role_yaml = write_fixture_role(tmp_path, prose=prose)
+    wl = qa.build_worklist(role_yaml)
+    qa.write_worklist(wl, tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    first, second = wl.prose_claims  # two stat claims, one per repeated 80%
+    assert first.kind == "stat" and first.insert_at is not None
+    assert first.insert_at < len(first.anchor)  # anchor grew right past the clause
+    tag = "[Volatile - verified June 2026, reverify before use]"
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+        ],
+        prose_claims=[
+            {"id": first.id, "status": "changed", "observed": "drifted", "evidence": _ev(),
+             "proposed_tag": tag, "anchor": first.anchor},
+            {"id": second.id, "status": "ok", "observed": "holds", "evidence": _ev(),
+             "proposed_tag": None, "anchor": second.anchor},
+        ],
+    )
+    ok, result = qa.apply_fix(role_yaml)
+    assert ok, result
+    text = (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8")
+    assert first.id in result["applied"]
+    assert f"Closure rate hit 80%. {tag}\n\n    - Result: Alpha follows here." in text  # at clause end
+    assert "Result: A [Volatile" not in text  # the bug: tag appended after the grown 'A'
 
 
 def test_apply_fix_fails_closed_on_stale_inputs(tmp_path, monkeypatch):

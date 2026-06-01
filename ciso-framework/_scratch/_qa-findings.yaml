@@ -597,20 +597,6 @@ prose_claims:
     the most-cited needed skill
 - id: PC-013
   status: unverifiable
-  observed: The '69%' appears inside a crosswalk table cell (| 69%) | Medium | [Inferred]
-    |) as an internal scoring value referencing the Gartner 69% stat. The table cell
-    itself is an inferred framework alignment, not a directly verifiable external
-    claim.
-  evidence:
-  - url: https://www.gartner.com/en/newsroom/press-releases/2023-08-28-gartner-survey-finds-69-percent-of-top-performing-cisos-dedicate-time-for-personal-professional-development
-    quote: This is a crosswalk table cell value — no public external source publishes
-      a CISO competency mapping to Korn Ferry with a '69%' scoring; the cell is an
-      [Inferred] alignment authored in the framework.
-    fetched_at: '2026-06-01T06:16:41Z'
-  proposed_tag: '[UNVERIFIED - confirm before use]'
-  anchor: 69%) | Medium |
-- id: PC-014
-  status: unverifiable
   observed: The excerpt is crosswalk table metadata noting '69% reserve development
     time; ~3x non-IT stakeholder engagement' as the Gartner basis for a crosswalk
     cell annotation, plus '2026 access (sole public source for this crosswalk)'. The
@@ -626,107 +612,7 @@ prose_claims:
   proposed_tag: '[UNVERIFIED - confirm before use]'
   anchor: 69% reserve development time; ~3x non-IT stakeholder engagement), 2026 access
     (sole public source for this crosswalk).
-- id: PC-070
-  status: unverifiable
-  observed: Tag in §9 of sections8-13.md explicitly labels spans-and-layers guidance
-    as 'practitioner rules of thumb, not benchmarked figures'. This is an intentional
-    org-context placeholder with no external source.
-  evidence:
-  - url: https://www.verizon.com/business/resources/reports/dbir/
-    quote: 'These are practitioner rules of thumb, not benchmarked figures [UNVERIFIED
-      - confirm before use]. The governing principle is verifiable: minimize layers
-      between the CISO and the engineers closest to risk.'
-    fetched_at: '2026-06-01T06:16:41Z'
-  proposed_tag: '[UNVERIFIED - confirm before use]'
-  anchor: 's [UNVERIFIED - confirm before use]. '
-- id: PC-071
-  status: unverifiable
-  observed: Tag in §9 of sections8-13.md marks 'security spend as a share of revenue'
-    as requiring confirmation against a sector-matched benchmark before publishing.
-    This is an intentional sector/org-specific placeholder.
-  evidence:
-  - url: https://www.prnewswire.com/news-releases/ians-research-and-artico-search-release-security-budget-benchmark-report-302521455.html
-    quote: Reported security spend as a share of revenue sits in the low single digits
-      and varies materially by sector and size, so confirm any revenue ratio against
-      a sector-matched benchmark before publishing it [UNVERIFIED - confirm before
-      use].
-    fetched_at: '2026-06-01T06:16:41Z'
-  proposed_tag: '[UNVERIFIED - confirm before use]'
-  anchor: 't [UNVERIFIED - confirm before use]. '
-- id: PC-072
-  status: unverifiable
-  observed: Tag in §9 marks a 'defensible team-size or analyst-per-asset ratio for
-    a specific organization' as requiring derivation from that organization's own
-    workload and risk profile. Explicitly org-specific; no universal public benchmark
-    applies.
-  evidence:
-  - url: https://www.isc2.org/Insights/2025/12/2025-ISC2-Cybersecurity-Workforce-Study
-    quote: A defensible team-size or analyst-per-asset ratio for a specific organization
-      is [UNVERIFIED - confirm before use] and should be derived from that organization's
-      own workload and risk profile, tracked via M-29.
-    fetched_at: '2026-06-01T06:16:41Z'
-  proposed_tag: '[UNVERIFIED - confirm before use]'
-  anchor: '[UNVERIFIED - confirm before use] '
-- id: PC-073
-  status: unverifiable
-  observed: Tag in §10 (APAC section) marks jurisdiction-specific obligations as requiring
-    per-jurisdiction confirmation rather than assuming a single regional standard.
-    This is an intentional legal-obligation placeholder across heterogeneous APAC
-    jurisdictions.
-  evidence:
-  - url: https://digital-strategy.ec.europa.eu/en/policies/nis2-directive
-    quote: confirm specific obligations per jurisdiction rather than assuming a single
-      regional standard [UNVERIFIED - confirm before use].
-    fetched_at: '2026-06-01T06:16:41Z'
-  proposed_tag: '[UNVERIFIED - confirm before use]'
-  anchor: ' [UNVERIFIED - confirm before use].
-
-    '
-- id: PC-015
-  status: unverifiable
-  observed: 'Internal framework domain weight (30% for Domain A: Business and Leadership);
-    no universal external benchmark for domain weighting in a CISO competency rubric.'
-  evidence:
-  - quote: A. Business and Leadership | C-01 to C-04 | 30%
-    fetched_at: '2026-06-01T06:16:41Z'
-    url: https://ciso-framework.local/internal-target-placeholder
-  proposed_tag: '[UNVERIFIED - confirm before use]'
-  anchor: 30% |
-- id: PC-016
-  status: unverifiable
-  observed: 'Internal framework domain weight (25% for Domain B: Architecture and
-    Technical); no universal external benchmark for domain weighting.'
-  evidence:
-  - quote: B. Architecture and Technical | C-05 to C-09 | 25%
-    fetched_at: '2026-06-01T06:16:41Z'
-    url: https://ciso-framework.local/internal-target-placeholder
-  proposed_tag: '[UNVERIFIED - confirm before use]'
-  anchor: ' | 25% |
-
-    | C'
-- id: PC-017
-  status: unverifiable
-  observed: 'Internal framework domain weight (25% for Domain C: Operations and Resilience);
-    no universal external benchmark for domain weighting.'
-  evidence:
-  - quote: C. Operations and Resilience | C-10 to C-12 | 25%
-    fetched_at: '2026-06-01T06:16:41Z'
-    url: https://ciso-framework.local/internal-target-placeholder
-  proposed_tag: '[UNVERIFIED - confirm before use]'
-  anchor: ' | 25% |
-
-    | D'
-- id: PC-018
-  status: unverifiable
-  observed: 'Internal framework domain weight (20% for Domain D: Governance, Risk
-    and Regulatory); no universal external benchmark for domain weighting.'
-  evidence:
-  - quote: D. Governance, Risk and Regulatory | C-13 to C-14 | 20%
-    fetched_at: '2026-06-01T06:16:41Z'
-    url: https://ciso-framework.local/internal-target-placeholder
-  proposed_tag: '[UNVERIFIED - confirm before use]'
-  anchor: 20% |
-- id: PC-019
+- id: PC-014
   status: unverifiable
   observed: Illustrative worked-example arithmetic result (2.50/4 x 100 = 62.5%, displayed
     as 63%); not an external benchmark, purely internal calculation.
@@ -737,7 +623,7 @@ prose_claims:
     url: https://ciso-framework.local/internal-target-placeholder
   proposed_tag: '[UNVERIFIED - confirm before use]'
   anchor: 63%
-- id: PC-020
+- id: PC-015
   status: unverifiable
   observed: Interview case question scenario (Board cuts proposed budget by 20%);
     purely illustrative framing, not an external statistic or benchmark.
@@ -748,7 +634,7 @@ prose_claims:
     url: https://ciso-framework.local/internal-target-placeholder
   proposed_tag: '[UNVERIFIED - confirm before use]'
   anchor: 20%.
-- id: PC-021
+- id: PC-016
   status: unverifiable
   observed: Org-specific KPI target placeholder explanation; the passage acknowledges
     that no universal public target exists for CISO metrics and uses [UNVERIFIED]
@@ -761,7 +647,7 @@ prose_claims:
     url: https://ciso-framework.local/internal-target-placeholder
   proposed_tag: '[UNVERIFIED - confirm before use]'
   anchor: '`[UNVERIFIED - confirm before use]`,'
-- id: PC-022
+- id: PC-017
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-01 (MTTD); no universal public
     value exists — each org sets its own MTTD target based on risk appetite.
@@ -774,7 +660,7 @@ prose_claims:
 
 
     **M-02'
-- id: PC-023
+- id: PC-018
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-02 (MTTC); no universal public
     value exists — each org sets its own MTTC target.
@@ -787,7 +673,7 @@ prose_claims:
 
 
     **M-03'
-- id: PC-024
+- id: PC-019
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-03 (MTTRec); no universal public
     value exists — each org sets targets bound to declared RTO per service tier.
@@ -800,7 +686,7 @@ prose_claims:
 
 
     **M-04'
-- id: PC-025
+- id: PC-020
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-04 (Critical/High Vulnerability
     SLA Compliance); SLA windows and targets are set per organization, not universal.
@@ -813,7 +699,7 @@ prose_claims:
 
 
     '
-- id: PC-026
+- id: PC-021
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-05 (MTTR-vuln); no universal
     public value — target is driven by organization's own SLA window.
@@ -826,7 +712,7 @@ prose_claims:
 
 
     **M-06'
-- id: PC-027
+- id: PC-022
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-06 (Patch/Update Coverage within
     SLA); no universal public target — each program sets its own SLA window and coverage
@@ -840,7 +726,7 @@ prose_claims:
 
 
     **M-07'
-- id: PC-028
+- id: PC-023
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-07 (Control Coverage vs Target
     Framework); target is set by the program against the chosen framework baseline.
@@ -853,7 +739,7 @@ prose_claims:
 
 
     **M-08'
-- id: PC-029
+- id: PC-024
   status: ok
   observed: 'Verified: Verizon 2025 DBIR reports stolen credentials as initial access
     vector in 22% of breaches, consistent with framework claim.'
@@ -864,7 +750,7 @@ prose_claims:
     url: https://www.verizon.com/about/news/2025-data-breach-investigations-report
   proposed_tag: null
   anchor: 22% of breaches), which makes near-total privileged coverage the goal
-- id: PC-030
+- id: PC-025
   status: unverifiable
   observed: Internal best-practice target recommendation (100% MFA coverage for privileged
     accounts); this is a program goal stated in the framework, not an externally published
@@ -875,7 +761,7 @@ prose_claims:
     url: https://ciso-framework.local/internal-target-placeholder
   proposed_tag: '[UNVERIFIED - confirm before use]'
   anchor: 100% for privileged accounts
-- id: PC-031
+- id: PC-026
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-08 (MFA/Phishing-Resistant Auth
     Coverage, workforce-wide); no universal public value — workforce-wide target is
@@ -889,7 +775,7 @@ prose_claims:
 
 
     **M-09'
-- id: PC-032
+- id: PC-027
   status: unverifiable
   observed: Internal best-practice target (100% privileged access review on-cycle
     completion); a program goal stated in the framework, not an externally published
@@ -900,7 +786,7 @@ prose_claims:
     url: https://ciso-framework.local/internal-target-placeholder
   proposed_tag: '[UNVERIFIED - confirm before use]'
   anchor: 100% on-cycle completion
-- id: PC-033
+- id: PC-028
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-09 (Privileged Access Review
     Completion); cycle and target are set per organization.
@@ -913,7 +799,7 @@ prose_claims:
 
 
     **M-10'
-- id: PC-034
+- id: PC-029
   status: ok
   observed: 'Verified: Verizon 2025 DBIR reports median phishing simulation click-through
     rate of approximately 1.5%, described as having plateaued. Trained users report
@@ -926,7 +812,7 @@ prose_claims:
   proposed_tag: null
   anchor: 1.5%, described as having plateaued, while trained users report at roughly
     21%
-- id: PC-035
+- id: PC-030
   status: ok
   observed: 'Verified: Verizon 2025 DBIR reports trained users at roughly 21% (reporting
     rate); consistent with framework claim.'
@@ -936,7 +822,7 @@ prose_claims:
     url: https://keepnetlabs.com/blog/2025-verizon-data-breach-investigations-report
   proposed_tag: null
   anchor: 21%
-- id: PC-036
+- id: PC-031
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-11 (Security Training Completion);
     no universal public target — programs set their own completion targets.
@@ -949,7 +835,7 @@ prose_claims:
 
 
     **M-12'
-- id: PC-037
+- id: PC-032
   status: ok
   observed: 'Verified: Verizon 2025 DBIR reports third-party involvement in 30% of
     breaches, up from 15% in 2024 (about double the prior year). Consistent with framework
@@ -962,7 +848,7 @@ prose_claims:
   proposed_tag: null
   anchor: 30% of breaches (about double the prior year), which makes near-total coverage
     of critical vendors the goal
-- id: PC-038
+- id: PC-033
   status: unverifiable
   observed: Internal best-practice target recommendation (100% assessment coverage
     of critical vendors); a program goal stated in the framework, not an externally
@@ -973,7 +859,7 @@ prose_claims:
     url: https://ciso-framework.local/internal-target-placeholder
   proposed_tag: '[UNVERIFIED - confirm before use]'
   anchor: 100% of critical vendors
-- id: PC-039
+- id: PC-034
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-13 (Third-Party Finding Closure);
     target is set against vendor remediation SLAs, not universally published.
@@ -986,7 +872,7 @@ prose_claims:
 
 
     **M-13'
-- id: PC-040
+- id: PC-035
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-14 (SBOM Coverage for Critical
     Apps); programs set their own phased rollout targets, no universal published benchmark.
@@ -999,7 +885,7 @@ prose_claims:
 
 
     **M-14'
-- id: PC-041
+- id: PC-036
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-15 (Cloud Critical Misconfiguration
     Rate); trend toward zero is the direction but no universal numeric target exists.
@@ -1012,7 +898,7 @@ prose_claims:
 
 
     **M-15'
-- id: PC-042
+- id: PC-037
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-16 IaC Policy-as-Code Pass Rate;
     no universal public benchmark exists.
@@ -1025,7 +911,7 @@ prose_claims:
 
 
     **M-16'
-- id: PC-043
+- id: PC-038
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-17 Detection Coverage vs MITRE
     ATT&CK; coverage is measured against a prioritized technique set, no universal
@@ -1039,7 +925,7 @@ prose_claims:
 
 
     **M-17'
-- id: PC-044
+- id: PC-039
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-18 Exercise Cadence and Action
     Closure; cadence and closure target are set by each organization.
@@ -1052,7 +938,7 @@ prose_claims:
 
 
     **M-18'
-- id: PC-045
+- id: PC-040
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-19 Recovery Test Success; RTO/RPO
     values and targets are set per service tier by each organization.
@@ -1065,7 +951,7 @@ prose_claims:
 
 
     **M-19'
-- id: PC-046
+- id: PC-041
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-20 Data Classification Coverage;
     coverage target is set per organization's phased rollout plan.
@@ -1078,7 +964,7 @@ prose_claims:
 
 
     **M-20'
-- id: PC-047
+- id: PC-042
   status: unverifiable
   observed: Org-specific KPI threshold placeholder for M-21 DLP/Sensitive-Data Egress
     Events; threshold is set based on each organization's risk tolerance.
@@ -1091,7 +977,7 @@ prose_claims:
 
 
     **M-21'
-- id: PC-048
+- id: PC-043
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-22 Sanctioned AI/Model Inventory
     Coverage; no universal public target value exists.
@@ -1104,7 +990,7 @@ prose_claims:
 
 
     '
-- id: PC-049
+- id: PC-044
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-23 AI Risk/Impact Assessment
     Completion; target completion rate is set per organization and risk tier.
@@ -1117,7 +1003,7 @@ prose_claims:
 
 
     **M-23'
-- id: PC-050
+- id: PC-045
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-24 Security Program Maturity
     Score; target tier on the maturity roadmap is set by each organization.
@@ -1130,7 +1016,7 @@ prose_claims:
 
 
     **M-24'
-- id: PC-051
+- id: PC-046
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-25 KRIs Within Risk Appetite;
     target share of KRIs within appetite is set per organization's risk statement.
@@ -1143,7 +1029,7 @@ prose_claims:
 
 
     '
-- id: PC-052
+- id: PC-047
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-26 Audit/Regulatory Findings
     and Overdue Remediation; overdue target is set by each organization.
@@ -1156,7 +1042,7 @@ prose_claims:
 
 
     **M-26'
-- id: PC-053
+- id: PC-048
   status: unverifiable
   observed: Org-specific KPI benchmark placeholder for M-27 Security Spend Efficiency;
     benchmarks vary widely by sector and size and require a sector-matched source.
@@ -1169,7 +1055,7 @@ prose_claims:
 
 
     **M-27'
-- id: PC-054
+- id: PC-049
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-28 Quantified Loss Exposure;
     ALE output is organization- and scenario-specific with no universal range.
@@ -1182,7 +1068,7 @@ prose_claims:
 
 
     '
-- id: PC-055
+- id: PC-050
   status: unverifiable
   observed: Org-specific KPI target placeholder for M-29 Security Role Vacancy/Time-to-Hire;
     vacancy rate and time-to-fill targets are set per organization.
@@ -1195,7 +1081,7 @@ prose_claims:
 
 
     **M-29'
-- id: PC-056
+- id: PC-051
   status: ok
   observed: 'Confirmed: ISC2 2025 Cybersecurity Workforce Study reports 59% of organizations
     cite critical or significant skills needs (a 15% increase from 2024), with AI
@@ -1207,7 +1093,7 @@ prose_claims:
   proposed_tag: null
   anchor: 59% of organizations citing critical or significant skills needs, which
     pressures both vacancy and time-to-fill
-- id: PC-057
+- id: PC-052
   status: unverifiable
   observed: Org-specific KPI target placeholder embedded in M-29 worked-examples context;
     no universal public target for security role vacancy/time-to-hire.
@@ -1220,31 +1106,7 @@ prose_claims:
 
 
     L'
-- id: PC-058
-  status: unverifiable
-  observed: Internal formula arithmetic result (230/250 × 100 = 92%) from worked Example
-    3; this is an illustrative calculation chosen to demonstrate the formula, not
-    an external benchmark.
-  evidence:
-  - quote: (230 / 250) x 100 = 92%
-    fetched_at: '2026-06-01T06:16:41Z'
-    url: https://ciso-framework.local/internal-target-placeholder
-  proposed_tag: '[UNVERIFIED - confirm before use]'
-  anchor: '92%.
-
-    '
-- id: PC-059
-  status: unverifiable
-  observed: Internal formula arithmetic result (92%) from worked Example 3 interpretation;
-    the document itself states these are illustrative inputs, not benchmarks.
-  evidence:
-  - quote: 'SLA compliance = 92%. Interpretation: compare this computed value against
-      the program''s own target (set locally, not an externally fixed constant)'
-    fetched_at: '2026-06-01T06:16:41Z'
-    url: https://ciso-framework.local/internal-target-placeholder
-  proposed_tag: '[UNVERIFIED - confirm before use]'
-  anchor: ' 92%. '
-- id: PC-060
+- id: PC-053
   status: unverifiable
   observed: Org-specific target placeholder in worked Example 3 (M-04 SLA compliance);
     program target is set locally, not an externally fixed constant.
@@ -1257,31 +1119,7 @@ prose_claims:
 
 
     *'
-- id: PC-061
-  status: unverifiable
-  observed: Internal formula arithmetic result (48/60 × 100 = 80%) from worked Example
-    4; illustrative calculation to demonstrate M-13 formula, not an external benchmark.
-  evidence:
-  - quote: (48 / 60) x 100 = 80%
-    fetched_at: '2026-06-01T06:16:41Z'
-    url: https://ciso-framework.local/internal-target-placeholder
-  proposed_tag: '[UNVERIFIED - confirm before use]'
-  anchor: '60) x 100 = 80%.
-
-    - Result: C'
-- id: PC-062
-  status: unverifiable
-  observed: Internal formula arithmetic result (80%) from worked Example 4 interpretation;
-    the document explicitly notes numbers are illustrative inputs chosen to demonstrate
-    the formula.
-  evidence:
-  - quote: 'Closure rate = 80%. Interpretation: with third-party involvement in roughly
-      30% of breaches per the 2025 DBIR'
-    fetched_at: '2026-06-01T06:16:41Z'
-    url: https://ciso-framework.local/internal-target-placeholder
-  proposed_tag: '[UNVERIFIED - confirm before use]'
-  anchor: ' 80%. '
-- id: PC-063
+- id: PC-054
   status: ok
   observed: The 30% DBIR third-party involvement figure is confirmed by Verizon 2025
     DBIR (third-party involvement doubled year-over-year from 15% to 30%). The 80%
@@ -1295,7 +1133,7 @@ prose_claims:
   proposed_tag: null
   anchor: 30% of breaches per the 2025 DBIR, an 80% closure rate leaves material residual
     exposure; the 12 overdue findings need vendor escalation
-- id: PC-064
+- id: PC-055
   status: unverifiable
   observed: The anchor centers on the 80% illustrative closure rate interpretation
     (a worked-example result, not an external benchmark). The document labels these
@@ -1309,7 +1147,7 @@ prose_claims:
   proposed_tag: '[UNVERIFIED - confirm before use]'
   anchor: 80% closure rate leaves material residual exposure; the 12 overdue findings
     need vendor escalation
-- id: PC-065
+- id: PC-056
   status: unverifiable
   observed: Org-specific target placeholder in worked Example 4 (M-13 closure rate);
     closure-rate target is set against vendor SLAs, not a universally published constant.
@@ -1322,32 +1160,7 @@ prose_claims:
   anchor: 's `[UNVERIFIED - confirm before use]`.
 
     '
-- id: PC-066
-  status: unverifiable
-  observed: Internal formula arithmetic result (88/110 × 100 = 80%) from worked Example
-    5; illustrative calculation to demonstrate M-07 formula against a hypothetical
-    110-control scope.
-  evidence:
-  - quote: (88 / 110) x 100 = 80%
-    fetched_at: '2026-06-01T06:16:41Z'
-    url: https://ciso-framework.local/internal-target-placeholder
-  proposed_tag: '[UNVERIFIED - confirm before use]'
-  anchor: '10) x 100 = 80%.
-
-    - Result: C'
-- id: PC-067
-  status: unverifiable
-  observed: Internal formula arithmetic result (80%) from worked Example 5; the document
-    states these are illustrative inputs not benchmarks. The CSF 2.0 baseline itself
-    is real but the 80% coverage figure is the hypothetical example result.
-  evidence:
-  - quote: 'Control coverage = 80% against the CSF 2.0 baseline. Interpretation: report
-      the 22 gaps by CSF function'
-    fetched_at: '2026-06-01T06:16:41Z'
-    url: https://ciso-framework.local/internal-target-placeholder
-  proposed_tag: '[UNVERIFIED - confirm before use]'
-  anchor: 80% against the CSF 2.0 baseline
-- id: PC-068
+- id: PC-057
   status: unverifiable
   observed: Org-specific target placeholder in worked Example 5 (M-07 control coverage);
     roadmap target tier is set locally per each organization's maturity goals.
@@ -1359,7 +1172,7 @@ prose_claims:
   anchor: 'y `[UNVERIFIED - confirm before use]`.
 
     '
-- id: PC-069
+- id: PC-058
   status: unverifiable
   observed: Org-specific/illustrative placeholder in worked Example 6 (M-28 FAIR/ALE);
     the document explicitly labels all input values as illustrative and not benchmarks.
@@ -1369,5 +1182,61 @@ prose_claims:
     url: https://ciso-framework.local/internal-target-placeholder
   proposed_tag: '[UNVERIFIED - confirm before use]'
   anchor: 'e `[UNVERIFIED - confirm before use]`.
+
+    '
+- id: PC-059
+  status: unverifiable
+  observed: Tag in §9 of sections8-13.md explicitly labels spans-and-layers guidance
+    as 'practitioner rules of thumb, not benchmarked figures'. This is an intentional
+    org-context placeholder with no external source.
+  evidence:
+  - url: https://www.verizon.com/business/resources/reports/dbir/
+    quote: 'These are practitioner rules of thumb, not benchmarked figures [UNVERIFIED
+      - confirm before use]. The governing principle is verifiable: minimize layers
+      between the CISO and the engineers closest to risk.'
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 's [UNVERIFIED - confirm before use]. '
+- id: PC-060
+  status: unverifiable
+  observed: Tag in §9 of sections8-13.md marks 'security spend as a share of revenue'
+    as requiring confirmation against a sector-matched benchmark before publishing.
+    This is an intentional sector/org-specific placeholder.
+  evidence:
+  - url: https://www.prnewswire.com/news-releases/ians-research-and-artico-search-release-security-budget-benchmark-report-302521455.html
+    quote: Reported security spend as a share of revenue sits in the low single digits
+      and varies materially by sector and size, so confirm any revenue ratio against
+      a sector-matched benchmark before publishing it [UNVERIFIED - confirm before
+      use].
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 't [UNVERIFIED - confirm before use]. '
+- id: PC-061
+  status: unverifiable
+  observed: Tag in §9 marks a 'defensible team-size or analyst-per-asset ratio for
+    a specific organization' as requiring derivation from that organization's own
+    workload and risk profile. Explicitly org-specific; no universal public benchmark
+    applies.
+  evidence:
+  - url: https://www.isc2.org/Insights/2025/12/2025-ISC2-Cybersecurity-Workforce-Study
+    quote: A defensible team-size or analyst-per-asset ratio for a specific organization
+      is [UNVERIFIED - confirm before use] and should be derived from that organization's
+      own workload and risk profile, tracked via M-29.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: '[UNVERIFIED - confirm before use] '
+- id: PC-062
+  status: unverifiable
+  observed: Tag in §10 (APAC section) marks jurisdiction-specific obligations as requiring
+    per-jurisdiction confirmation rather than assuming a single regional standard.
+    This is an intentional legal-obligation placeholder across heterogeneous APAC
+    jurisdictions.
+  evidence:
+  - url: https://digital-strategy.ec.europa.eu/en/policies/nis2-directive
+    quote: confirm specific obligations per jurisdiction rather than assuming a single
+      regional standard [UNVERIFIED - confirm before use].
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: ' [UNVERIFIED - confirm before use].
 
     '
