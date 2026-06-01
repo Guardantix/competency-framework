@@ -1,7 +1,10 @@
 import textwrap
 from pathlib import Path
 
+import pytest
+
 from competency_tools.cli import _validate_crosswalks
+from competency_tools.config import load_role
 from competency_tools.models import (
     CrosswalkCell,
     Crosswalks,
@@ -12,20 +15,25 @@ from competency_tools.models import (
 )
 from competency_tools.render import apply_citations, render_crosswalks
 
-CIO = Path(__file__).resolve().parents[2] / "cio-framework"
-PART1 = CIO / "output" / "cio-framework-part1-framework-and-crosswalks.md"
+ROOT = Path(__file__).resolve().parents[2]
+CIO = ROOT / "cio-framework"
 
 
-def test_rendered_crosswalks_match_committed_section4():
-    """The structured spine must reproduce the committed Section 4 byte-for-byte
-    (after key->number citation transform) — the issue-#8 oracle in miniature."""
-    cw = load_crosswalks(CIO / "spine" / "crosswalks.yaml")
-    names = {c.id: c.name for c in load_competencies(CIO / "spine" / "competencies.yaml").competencies}
-    number_map = load_sources(CIO / "spine" / "sources.yaml").number_map()
-
-    rendered = apply_citations(render_crosswalks(cw, names), number_map)
-    committed = PART1.read_text(encoding="utf-8")
-    section4 = committed[committed.index("## Section 4. Crosswalk Tables"):].rstrip()
+@pytest.mark.parametrize("role", ["cio", "coo", "cto", "cpo", "ciso"])
+def test_rendered_crosswalks_match_committed_section4(role):
+    """Each role's structured spine reproduces its committed Section 4 byte-for-byte
+    (after key->styled-token transform). Skips roles not yet structured."""
+    rc = load_role(ROOT / f"{role}-framework" / "role.yaml")
+    cw_path = rc.spine_path("crosswalks.yaml")
+    if not cw_path.exists():
+        pytest.skip(f"{role} has no crosswalks.yaml yet")
+    cw = load_crosswalks(cw_path)
+    names = {c.id: c.name for c in load_competencies(rc.spine_path("competencies.yaml")).competencies}
+    number_map = load_sources(rc.spine_path("sources.yaml")).number_map()
+    rendered = apply_citations(render_crosswalks(cw, names, rc.crosswalks), number_map, rc.citation_style)
+    heading = rc.crosswalks.get("section_heading", "## Section 4. Crosswalk Tables")
+    part1 = rc.output_path(f"{role}-framework-part1-framework-and-crosswalks.md").read_text(encoding="utf-8")
+    section4 = part1[part1.index(heading):].rstrip()
     assert rendered == section4
 
 
