@@ -9,9 +9,12 @@ You do **not** edit the framework; you only report.
 - `<role>-framework/_scratch/_qa-worklist.yaml` — produced by `qa-prep`. It lists, for
   each source: `key`, `citation_label`, `url`, `group`, `claim` (the source title, which
   carries the version/date you must check), `volatility_class`, and `tier` (`cheap` or
-  `deep`). It also lists `prose_claims`: inline statistics and existing
-  `[Volatile]`/`[UNVERIFIED]` tags, each with `id`, `kind`, `file`, `excerpt`, `anchor`,
-  `tier: deep`.
+  `deep`). It also lists `prose_claims`, each with `id`,
+  `kind`, `file`, `excerpt`, `anchor`, `tier: deep`. The `kind` is one of: `stat` (an
+  inline `%`-glyph statistic), `claim` (a citation-attributed dated/numbered assertion —
+  a day-count or regulatory window like "241 days" / "four business days", or a
+  spelled-out percentage like "10.9 percent"), or `volatile-tag` / `unverified-tag` (an
+  existing `[Volatile]`/`[UNVERIFIED]` tag).
 
 ## Procedure (per work-list item)
 
@@ -22,7 +25,8 @@ You do **not** edit the framework; you only report.
   version/date/figure in `claim` against the live page. Record `status`, an `observed`
   sentence, and at least one evidence entry with `url` + `quote` (the exact supporting
   text) + `fetched_at`. **A deep `ok` still requires evidence.**
-- **prose_claim:** re-verify the statistic or existing tag. Record `status` + evidence.
+- **prose_claim:** re-verify the statistic, dated/numbered `claim`, or existing tag
+  against the live primary source. Record `status` + evidence.
 
 ## Status and tag rules (these are mechanically enforced — get them right)
 

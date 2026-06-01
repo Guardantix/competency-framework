@@ -110,6 +110,7 @@ groups:
         publisher: ""
         url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
       - key: sec-cyber-disclosure
+        claim_anchor: true   # "four business days" is a verifiable regulatory window
         sid: 20
         title: "US SEC Cybersecurity Disclosure Rules, 2023 (Form 8-K Item 1.05; Reg S-K Item 106)."
         publisher: ""
@@ -174,11 +175,13 @@ groups:
         publisher: ""
         url: https://www.isc2.org/Insights/2025/12/2025-ISC2-Cybersecurity-Workforce-Study
       - key: ibm-breach-cost
+        claim_anchor: true   # publishes the 241-day breach-lifecycle figure
         sid: 35
         title: "IBM Cost of a Data Breach Report 2025 (global average US$4.44M; ~241-day lifecycle)."
         publisher: ""
         url: https://www.ibm.com/reports/data-breach
       - key: ians-budget-benchmark
+        claim_anchor: true   # publishes the 10.9%/11.9% security-budget figures
         sid: 36
         title: "IANS Research and Artico Search, 2025 Security Budget Benchmark (security at 10.9% of IT budget)."
         publisher: ""
