@@ -77,3 +77,29 @@ def test_build_manifest_hashes_all_inputs(tmp_path):
     (tmp_path / "prose" / "sec.md").write_text("changed\n", encoding="utf-8")
     after = qa.build_manifest(rc)["files"]["prose/sec.md"]
     assert before != after
+
+
+def test_classify_volatility_defaults_and_extra():
+    # adoption % is a default volatile category
+    assert qa.classify_volatility("Adoption reached 30% of firms") == "adoption-stat"
+    # EU AI Act is a default category
+    assert qa.classify_volatility("Under the EU AI Act high-risk rules") == "eu-ai-act"
+    # a plain stable standard matches nothing by default
+    assert qa.classify_volatility("ISO 9000 quality basics") is None
+    # a role can extend with its own pattern, which takes precedence (first match)
+    extra = [{"class": "pci", "match": r"PCI DSS"}]
+    assert qa.classify_volatility("PCI DSS v4.0.1 effective date", extra) == "pci"
+
+
+def test_load_qa_config_defaults_and_override(tmp_path):
+    base = write_fixture_role(tmp_path)
+    cfg = qa.load_qa_config(base)
+    assert cfg["run_window_hours"] == qa.DEFAULT_RUN_WINDOW_HOURS
+    assert cfg["volatility_patterns"] == []
+    over = write_fixture_role(
+        tmp_path / "r2",
+        qa_block={"run_window_hours": 12, "volatility_patterns": [{"class": "pci", "match": "PCI DSS"}]},
+    )
+    cfg2 = qa.load_qa_config(over)
+    assert cfg2["run_window_hours"] == 12
+    assert cfg2["volatility_patterns"][0]["class"] == "pci"

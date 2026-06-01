@@ -142,3 +142,31 @@ def manifest_files(rc: RoleConfig) -> dict[str, str]:
 
 def build_manifest(rc: RoleConfig) -> dict:
     return {"qa_prep_version": QA_PREP_VERSION, "files": manifest_files(rc)}
+
+
+# Universal volatile categories from prompts/caio-framework.md:59 (spec §4). A role
+# extends this via role.yaml `qa.volatility_patterns`; role patterns are tried first.
+DEFAULT_VOLATILITY_PATTERNS = [
+    {"class": "eu-ai-act", "match": r"EU AI Act|Digital Omnibus|Regulation \(EU\) 2024/1689|AI Office"},
+    {"class": "us-federal-ai", "match": r"\bOMB\b|Executive Order|\bEO \d|federal CAIO|White House"},
+    {"class": "us-state-ai", "match": r"Colorado AI Act|state AI law|\bSB ?\d|California.*\bAI\b"},
+    {"class": "atlas-owasp", "match": r"MITRE ATLAS|OWASP"},
+    {"class": "credential-bok", "match": r"body of knowledge|\bCBK\b|prerequisite|credential"},
+    {"class": "adoption-stat", "match": r"\d{1,3}\s?%|adoption|prevalence|surveyed"},
+]
+
+
+def classify_volatility(text: str, extra: list[dict] | None = None) -> str | None:
+    for rule in (extra or []) + DEFAULT_VOLATILITY_PATTERNS:
+        if re.search(rule["match"], text, re.I):
+            return rule["class"]
+    return None
+
+
+def load_qa_config(role_yaml: Path) -> dict:
+    raw = yaml.safe_load(Path(role_yaml).read_text(encoding="utf-8")) or {}
+    qa_block = raw.get("qa") or {}
+    return {
+        "volatility_patterns": qa_block.get("volatility_patterns") or [],
+        "run_window_hours": qa_block.get("run_window_hours", DEFAULT_RUN_WINDOW_HOURS),
+    }
