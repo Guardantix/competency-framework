@@ -15,6 +15,9 @@ _DEFAULT_CROSSWALKS = {
     "competency_cell": "{id} {name}",
     # Medium abbreviates to Med in the rendered Confidence column; the spine stores the enum.
     "confidence_display": {"High": "High", "Medium": "Med", "Low": "Low"},
+    # separator_style: "compact" (default, cio/coo/cto) → |---|---|---|---|
+    #                  "padded" → dash run per column = len(header) + 2, for cpo/ciso legacy outputs.
+    "separator_style": "compact",
 }
 
 _MANIFEST = re.compile(r"^\s*===\s*MANIFEST\s*===\s*$", re.M)
@@ -178,11 +181,16 @@ def render_crosswalks(cw: Crosswalks, comp_names: dict[str, str], cfg: dict | No
     for table in cw.tables:
         # Note and Confidence column headers are fixed by default; note_header is per-table configurable.
         if table.note_column:
-            header = f"| {cfg['competency_header']} | {table.target_header} | {table.note_header} | Confidence | {cfg['tag_header']} |"
-            sep = "|---|---|---|---|---|"
+            header_cells = [cfg["competency_header"], table.target_header,
+                            table.note_header, "Confidence", cfg["tag_header"]]
         else:
-            header = f"| {cfg['competency_header']} | {table.target_header} | Confidence | {cfg['tag_header']} |"
-            sep = "|---|---|---|---|"
+            header_cells = [cfg["competency_header"], table.target_header,
+                            "Confidence", cfg["tag_header"]]
+        header = "| " + " | ".join(header_cells) + " |"
+        if cfg["separator_style"] == "padded":
+            sep = "|" + "|".join("-" * (len(h) + 2) for h in header_cells) + "|"  # +2: one space padding each side of header text
+        else:
+            sep = "|" + "|".join("---" for _ in header_cells) + "|"
         rows = [_crosswalk_row(c, comp_names, table.note_column, cfg) for c in table.cells]
         table_md = "\n".join([header, sep, *rows])
         blocks += [f"{cfg['table_heading_prefix']} {table.title}", table.preamble, table_md,

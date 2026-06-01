@@ -458,6 +458,25 @@ def test_render_crosswalks_note_header_default_and_custom():
     assert "| Competency | Theme | Note | Confidence | Tag |" not in out_custom
 
 
+def test_render_crosswalks_separator_style_padded():
+    """separator_style: padded sets each column's dash run to the header cell inner width
+    (len(header)+2); compact (default) stays |---|. cio/coo/cto use compact."""
+    cw = Crosswalks(intro="I", integrity_protocol="", closing="",
+        tables=[CrosswalkTable(id="a", title="Table A", target_header="KF factor (public)",
+            note_column=False, preamble="pre", load_bearing="lb",
+            cells=[CrosswalkCell(competency="C-01", target="Thought", confidence="High",
+                       basis="public-documented")])])
+    cfg = {"separator_style": "padded",
+           "confidence_display": {"High": "High", "Medium": "Medium", "Low": "Low"}}
+    out = render_crosswalks(cw, {"C-01": "Alpha"}, cfg)
+    assert "| Competency | KF factor (public) | Confidence | Tag |" in out
+    assert "|------------|--------------------|------------|-----|" in out   # 12,20,12,5
+    # default is still compact
+    out_compact = render_crosswalks(cw, {"C-01": "Alpha"},
+        {"confidence_display": {"High": "High", "Medium": "Medium", "Low": "Low"}})
+    assert "|---|---|---|---|" in out_compact
+
+
 def test_load_crosswalks_note_header_default_and_override(tmp_path):
     """load_crosswalks gives 'Note' when note_header is absent; reads an explicit value."""
     spine = tmp_path / "spine"; spine.mkdir()
