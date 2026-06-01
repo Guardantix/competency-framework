@@ -38,7 +38,9 @@ You do **not** edit the framework; you only report.
   - `ok` otherwise -> `proposed_tag: null`.
 - `<Month YYYY>` MUST equal the UTC month/year of your `verified_at`. Every evidence
   `fetched_at` and `verified_at` are ISO 8601 timestamps **with timezone** (e.g.
-  `2026-06-01T15:10:00Z`); no `fetched_at` may be after `verified_at`.
+  `2026-06-01T15:10:00Z`); no `fetched_at` may be after `verified_at`. Do the whole
+  verification in **one session** so every `fetched_at` is recent: the report rejects
+  evidence older than the role's run window before `verified_at` (default 48h).
 - Echo each `prose_claim`'s `anchor` back **verbatim** from the work-list.
 
 ## Specifically re-verify these volatile categories (spec §4)

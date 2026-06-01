@@ -34,7 +34,8 @@ mutate the framework.
 
 4. **Offer to apply.** Show the report's flagged claims. Offer the optional, opt-in
    writer: `python3 -m competency_tools.cli qa-fix <role>`. It is fail-closed (re-runs
-   the full suite first) and transactional (prose + output are restored on any failure).
+   the full suite first) and transactional (prose, output, and the rendered `_shared/*.md`
+   views are restored on any failure).
    It applies proposed tags only to prose-anchored claims; dead/changed sources remain
    human action items.
 
