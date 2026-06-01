@@ -1,0 +1,230 @@
+# Follow-up-Research QA Agent — Design Spec
+
+- **Date:** 2026-06-01
+- **Status:** Approved design (brainstorming complete). Ready for implementation planning (writing-plans).
+- **Scope:** Build the **follow-up-research QA agent** — the live/semantic second half of the role authoring/QA pipeline (brief §E). It re-verifies a role framework's external claims against the live web (sources resolve, regulation/standard versions and benchmark figures still current), tags drift `[Volatile - verified <Month YYYY>, reverify before use]` and unverifiable claims `[UNVERIFIED - confirm before use]`, and **proves end-to-end against `ciso`**. Out of scope: native caio authoring and its `maps_to` (stays with #9), adversarial/multi-agent QA, auto-fixing dead/superseded sources, and any wiring into `validate`/`audit` or CI.
+- **Source of truth this builds on:**
+  - `docs/architecture/2026-05-30-data-model-and-prompt-engine-brief.md` §E — "QA as independent prompts/agents: the config-driven integrity audit, plus a follow-up-research agent that re-verifies sources / regulations / benchmarks live and flags `[UNVERIFIED]`." Line 90 names optional adversarial QA agents (deferred here).
+  - `docs/superpowers/specs/2026-05-31-phase2-foundation-and-migration-design.md` — names this agent as the deferred "Spec 2" deliverable.
+  - `prompts/caio-framework.md:11` (citation integrity 0.1) and `:59` (the Volatility rule) — the volatility categories and the never-fabricate integrity contract this enforces.
+  - `tools/competency_tools/` — the existing config-driven `render`/`audit`/`validate` package this extends (the static/mechanical QA half).
+  - `CLAUDE.md` + each role's `_shared/style.md` — integrity rules (binding): never fabricate a citation/date/stat; a tagged gap is the rewarded outcome; output never lags its canonical inputs.
+  - GitHub issue #28 (scope + acceptance) and its parent #9.
+
+---
+
+## 1. Problem & framing
+
+QA of a role framework has two complementary halves:
+
+| | Config-driven integrity audit (**built**) | Follow-up-research agent (**this spec**) |
+|---|---|---|
+| Nature | Static / mechanical | Live / semantic |
+| Checks | Internal referential integrity (dashes, citation→§14 resolution, KPI phrase→`M-id` binding, competency headings, banned bare terms) | External reality (does each URL still resolve, is the cited date/version/figure still accurate, is the claim still supported) |
+| Tech | Pure Python, deterministic (`tools/competency_tools audit`) | Web-enabled agent (WebSearch/WebFetch), non-deterministic |
+| Web | None | Required |
+
+The audit cannot catch a dead link, a superseded regulation date, or a stale adoption statistic; the research agent must not re-do the audit's mechanical checks. They are siblings.
+
+The design challenge is that the live half is **non-deterministic and token-heavy**, yet must be **reviewable**. The repo's answer everywhere else is *deterministic Python wrapped around a non-deterministic core*. This spec applies that pattern: Python builds a reproducible work-list and mechanically checks the agent's completeness; the agent does only what Python can't (read the live web, judge drift).
+
+## 2. Architecture — a three-stage, standalone, role-generic pipeline
+
+Standalone: **not** wired into `audit`/`validate` (those stay pure/offline/CI-safe). Run by hand, per role.
+
+```
+┌─ competency qa-prep <role>   (Python, deterministic) ──────────────────┐
+│  reads  role.yaml + spine/sources.yaml + prose/*.md                    │
+│  writes <role>-framework/_scratch/_qa-worklist.yaml                    │
+│         (every source + every inline stat / [Volatile] / [UNVERIFIED]  │
+│          tag, each classified cheap|deep; same inputs → same file)     │
+└────────────────────────────────────────────────────────────────────────┘
+            │
+            ▼
+┌─ /research-qa <role>   (project skill → spawns a web-enabled Task       │
+│   subagent that follows prompts/_qa/research-qa.md) ────────────────────│
+│  reads  _qa-worklist.yaml                                               │
+│  does   live WebFetch/WebSearch per item (tiered); never fabricates     │
+│  writes <role>-framework/_scratch/_qa-findings.yaml                     │
+└────────────────────────────────────────────────────────────────────────┘
+            │
+            ▼
+┌─ competency qa-report <role>   (Python, deterministic) ────────────────┐
+│  reads  _qa-worklist.yaml + _qa-findings.yaml                          │
+│  VALIDATES findings (completeness, no fabricated keys, well-formed      │
+│            tags, evidence present, anchors unique) — fails on a broken  │
+│            run, NOT on finding stale sources                            │
+│  writes <role>-framework/_scratch/_qa-research-report.md  (human)       │
+└────────────────────────────────────────────────────────────────────────┘
+            │  (optional, opt-in)
+            ▼
+   competency qa-fix <role>  → inserts proposed tags into prose/*.md
+                               (exact-unique anchor match), then re-renders
+```
+
+The **project skill** `/research-qa <role>` is the ergonomic front door (runs all three stages and dispatches the web subagent). The three `competency qa-*` subcommands are also callable individually. The load-bearing methodology lives in the committed, diff-reviewable `prompts/_qa/research-qa.md`.
+
+**Why the deterministic wrapper earns its place.** A live-web run is non-deterministic and token-heavy, so the Python halves give review the two things it needs: a *reproducible work-list* (what should be checked, derived mechanically from the spine — the reproducibility floor) and a *mechanical completeness check* (did the agent account for every item, or silently skip sources / invent keys). The agent does only the irreducibly-live part.
+
+### 2.1 Placement & invocation (all repo-local)
+
+- `competency qa-prep <role>`, `competency qa-report <role>`, `competency qa-fix <role>` — new flat subcommands beside `render`/`audit`/`validate`; plus `Makefile` targets.
+- `.claude/skills/research-qa/SKILL.md` — a **project skill**, committed to this repo, available only when working in this vault. Nothing is installed to global `~/.claude/`.
+- `prompts/_qa/research-qa.md` — the role-generic verification prompt + structured-output contract, committed under `prompts/`.
+
+## 3. Component contracts
+
+### 3.1 `_qa-worklist.yaml` (emitted by `qa-prep`)
+
+```yaml
+role: ciso
+access_date: 2026-05-29          # from sources.yaml — what the framework last verified against
+sources:
+  - key: pci-dss
+    citation_label: "[S25]"      # via sources.number_map() + role.yaml citation_style
+    url: https://www.pcisecuritystandards.org/...
+    group: "Standards and frameworks"
+    claim: "PCI DSS v4.0.1, 2024; future-dated v4.x requirements effective 31 Mar 2025."
+    volatility_class: standard-version-date   # matched by pattern; null ⇒ no class
+    tier: deep
+  - key: nist-csf
+    citation_label: "[S1]"
+    url: https://www.nist.gov/cyberframework
+    group: "Standards and frameworks"
+    claim: "NIST Cybersecurity Framework (CSF) 2.0, 2024 ..."
+    volatility_class: nist-version
+    tier: deep
+  # a stable source with no volatility match → tier: cheap
+prose_claims:
+  - id: PC-001
+    kind: stat                   # stat | volatile-tag | unverified-tag
+    file: prose/sections1-4.md
+    excerpt: "... 73% of breaches involved a human element ..."
+    anchor: "73% of breaches involved a human element"   # exact substring, for qa-fix
+    tier: deep
+```
+
+**Per-source dates/versions are embedded in the title prose, not structured fields** — that is how the spine actually stores them (e.g. `"NIST SP 800-37 Rev. 2 … 2018"`). So `claim` is the source title string verbatim and the agent judges drift against it; we do **not** brittle-parse dates into columns. `citation_label` is derived from `Sources.number_map()` and the role's `citation_style` so the report can name a source the way the framework does (`[S25]`, `[7]`, `[S-07]`).
+
+The work-list is **deterministic**: identical `role.yaml` + `spine/sources.yaml` + `prose/*.md` always produce an identical file (stable ordering, no timestamps). This is the reproducibility floor and is committed.
+
+### 3.2 `_qa-findings.yaml` (emitted by the agent, validated by `qa-report`)
+
+```yaml
+role: ciso
+verified_at: 2026-06-01          # the run date the agent records
+sources:
+  - key: pci-dss
+    status: changed              # ok | changed | dead | redirected | unverifiable
+    observed: "v4.0.1 current; the future-dated v4.x requirements are now in effect (post 31 Mar 2025)."
+    evidence:
+      - url: https://www.pcisecuritystandards.org/...
+        quote: "These requirements are best practices until 31 March 2025, after which they are required."
+        fetched_at: 2026-06-01T14:22:00Z
+    proposed_tag: "[Volatile - verified June 2026, reverify before use]"
+  - key: nist-csf
+    status: ok
+    observed: "CSF 2.0 (Feb 2024) still current; page resolves."
+    evidence:
+      - { url: https://www.nist.gov/cyberframework, quote: "Version 2.0 ... February 2024", fetched_at: 2026-06-01T14:25:00Z }
+    proposed_tag: null
+prose_claims:
+  - id: PC-001
+    status: unverifiable
+    observed: "Could not locate the cited figure at that value on a live primary source."
+    evidence: [...]
+    proposed_tag: "[UNVERIFIED - confirm before use]"
+    anchor: "73% of breaches involved a human element"   # echoed from the work-list for qa-fix
+```
+
+**Status enum:** `ok` (resolves and claim still holds), `changed` (resolves but version/date/figure drifted), `dead` (does not resolve), `redirected` (resolves elsewhere — confirm it's still the right document), `unverifiable` (could not confirm either way).
+
+**A source-level `proposed_tag` is advisory/report-only** — it tells the human "a claim depending on this source should be re-tagged," but `qa-fix` does not auto-apply it, because a source's claim has no single prose location (it may be asserted in several prose spots, or none). Only **prose-anchored** claims (§3.1 `prose_claims`, each carrying an exact `anchor`) are `qa-fix`-appliable. See §5.2.
+
+**The agent's prime directive (binding, from the brief integrity rule):** never fabricate a confirmation. Unverifiable → `status: unverifiable` + `[UNVERIFIED - confirm before use]`. Confirmed-but-volatile → `[Volatile - verified <Month YYYY>, reverify before use]`. An honest "could not verify" is the rewarded outcome; an invented confirmation is a critical failure.
+
+## 4. Tiering & volatility classification
+
+`qa-prep` assigns each work-item a tier:
+
+- **`cheap`** (a source with no volatility match): the agent confirms the URL resolves and the title still plausibly names the same document. One fetch, no semantic claim-matching.
+- **`deep`** (any volatility match, and every `prose_claim`): full re-verification — fetch + targeted search, confirm the version/date/figure, capture an evidence quote + timestamp.
+
+Classification is **pattern-driven**. A shared default list lives in `qa.py` covering the universal categories from `caio-framework.md:59`:
+
+- EU AI Act high-risk application dates + Digital Omnibus amendment status
+- US federal AI policy (OMB memoranda, executive orders, the federal CAIO requirement)
+- US state AI laws + effective dates (e.g. Colorado AI Act)
+- MITRE ATLAS / OWASP Top-10 version numbers and counts
+- credential bodies of knowledge and prerequisites
+- any prevalence/adoption statistic (a `%`/"X% of"/"surveyed"/sample-and-date figure)
+
+A role extends the default via an optional `qa: { volatility_patterns: [ { class, match } ... ] }` block in `role.yaml`. For ciso that adds PCI DSS effective-dates and NIST/ISO version bumps. Patterns match against the source `title`/`url` and against prose excerpts.
+
+`--scope all|volatile|sources` overrides default tiering for a run: `all` forces every item deep; `volatile` checks only volatility-matched items + prose tags (skips cheap liveness on stable sources); `sources` skips prose-claim scanning. Default (no flag) is the tiered behavior above and still gives **every source a live status** (the acceptance criterion).
+
+## 5. `qa-report` validation & the `qa-fix` writer
+
+### 5.1 `qa-report` (deterministic, the wrapper's value-add)
+
+Loads the work-list + findings and **mechanically validates the run** (not the world):
+
+1. **Completeness** — every work-list source `key` and every `prose_claim` `id` appears in findings. A missing one ⇒ FAIL listing it (the agent silently skipped an item).
+2. **No fabrication** — no findings `key`/`id` absent from the work-list.
+3. **Well-formed tags** — every non-null `proposed_tag` matches the canonical shapes: `[Volatile - verified <Month YYYY>, reverify before use]` or `[UNVERIFIED - confirm before use]` (the forms in `style.md`).
+4. **Evidence present** — any non-`ok` deep-tier status (`changed`/`dead`/`redirected`/`unverifiable`) carries at least one evidence entry (can't assert drift with no evidence).
+5. **Anchor uniqueness** — each `prose_claim.anchor` still matches exactly once in its prose file (precondition for safe `qa-fix`).
+
+Then it renders `_scratch/_qa-research-report.md`: counts by status, a per-source table (key · label · status · observed · proposed tag), the flagged-claims list with evidence, and "the single most important thing to reverify before use" — mirroring the role prompts' one-screen summary ethos.
+
+**Exit code:** `0` when the run is well-formed *even if it found stale sources* (finding drift is success); non-zero only when the findings file is malformed/incomplete (a broken run).
+
+### 5.2 `qa-fix` (opt-in, conservative)
+
+- Applies **only prose-anchored claims** (work-list `prose_claims` with a non-null `proposed_tag`). Source-level findings are report-only action items (§3.2) — `qa-fix` ignores them.
+- Behavior depends on the claim `kind`:
+  - `stat` — **insert** the proposed tag immediately after the `anchor` span.
+  - `volatile-tag` / `unverified-tag` — **replace** the existing tag at the `anchor` (the prep scanner captured the tag region as the anchor) with the agent's `proposed_tag`, e.g. re-stamp `[Volatile - verified March 2026, …]` → `[Volatile - verified June 2026, …]`. This is the primary `--fix` use case: re-dating still-valid volatile tags after confirmation.
+- Writes tags **into `prose/*.md`** (the canonical input), never into `output/`, then runs `render <role>` so `output/` reflects the change (honors "output never lags its inputs").
+- Acts by **exact, unique anchor match**. A non-unique/absent anchor is **skipped and reported**, never force-placed. **Idempotent**: a `stat` already bearing the proposed tag is left alone; re-running a `volatile-tag` re-stamp to the same date is a no-op.
+- **Never edits `spine/sources.yaml`** URLs/titles. A `dead`/`changed`/superseded source is a research + authoring decision (find the new URL, restate the claim); `qa-fix` leaves those for the human and the report lists them as action items.
+- `qa-report`'s anchor-uniqueness check (5.1.5) is the guard: a stale work-list cannot cause a mis-placed edit because `qa-fix` re-checks uniqueness immediately before writing.
+
+## 6. The skill & verification prompt
+
+`.claude/skills/research-qa/SKILL.md` orchestrates: (1) run `qa-prep <role>` (or reuse a fresh work-list); (2) spawn a web-enabled Task subagent (opus) that follows `prompts/_qa/research-qa.md` with the work-list, writing `_qa-findings.yaml`; (3) run `qa-report <role>`; (4) surface the report and the `qa-fix` option. For a large work-list the skill may batch the verification into a few subagents by source `group` (each writing a findings fragment the skill concatenates); v1's single-subagent pass is sufficient for ciso's 36 sources.
+
+`prompts/_qa/research-qa.md` is role-generic and carries: the tiered per-item verification procedure, the volatility categories, the never-fabricate prime directive, and the exact `_qa-findings.yaml` output schema (§3.2).
+
+## 7. Files to create / change
+
+- `tools/competency_tools/qa.py` — work-list builder; work-list/findings dataclasses + loaders; report renderer; fix-writer; the default volatility patterns.
+- `tools/competency_tools/cli.py` — wire `qa-prep` / `qa-report` / `qa-fix <role>` into the flat subcommand dispatch.
+- `Makefile` — `qa-prep` / `qa-report` / `qa-fix` targets.
+- `prompts/_qa/research-qa.md` — the role-generic verification methodology + structured-output contract.
+- `.claude/skills/research-qa/SKILL.md` — the project skill.
+- `tools/tests/test_qa.py` — deterministic tests, **no live web** (the agent step is stubbed with a canned `_qa-findings.yaml` fixture).
+- `tools/README.md` + `CLAUDE.md` — document the QA agent as the second QA component beside `audit` ("the two real commands" / QA section), per the staleness rule, in the same branch.
+
+## 8. Testing
+
+All deterministic; the live-web agent step is never exercised in tests (a canned findings fixture stands in):
+
+- `qa-prep` **determinism** — running twice on a fixture role yields byte-identical work-lists; tier classification matches expected (a volatile source → `deep`, a plain one → `cheap`); a prose stat/tag is captured with a correct exact `anchor`.
+- `qa-report` **validation** catches each failure mode: a skipped source (incompleteness), a fabricated key, a malformed `proposed_tag`, a non-`ok` deep status with no evidence, a non-unique anchor. A clean fixture run renders the report and exits `0`.
+- `qa-fix` — `stat` claim: **inserts** the tag after a unique anchor; `volatile-tag` claim: **replaces/re-stamps** the existing tag in place; **idempotent** on re-run; **skips + reports** a non-unique/absent anchor; ignores source-level findings; never writes to `output/` directly (re-render updates it); never touches `spine/sources.yaml`.
+
+## 9. Acceptance criteria (from issue #28)
+
+- Runs role-generically against any migrated role; given `spine/sources.yaml` + prose, emits a report with per-source live status + a flagged-claims list.
+- Re-verifies the volatile categories (§4) and tags `[Volatile - verified <Month YYYY>, reverify before use]`; tags unverifiable claims `[UNVERIFIED - confirm before use]`.
+- Does not fabricate confirmations; surfaces honest gaps.
+- **Proven end-to-end against `ciso`** (it carries live-regulation citations — PCI DSS effective dates, NIST/ISO versions). Commit the deterministic `_qa-worklist.yaml`; commit the proving-run `_qa-research-report.md` as a clearly-dated snapshot evidence artifact (`_scratch/` is tracked). Later runs overwrite findings/report.
+- Documented in `tools/README.md` + `CLAUDE.md` as the second QA component alongside `audit`.
+
+## 10. Out of scope (named, deferred)
+
+- **Adversarial / multi-agent QA** (brief §E line 90 / ultracode): single verification agent for v1; the work-list is chunkable so a future version can fan out per source-group, but no adversarial cross-checking now.
+- **Auto-fixing dead/superseded sources** (URL/title edits): always human (§5.2).
+- **Wiring into `validate`/`audit` or CI:** stays standalone — web + non-deterministic + slow.
+- **caio authoring:** this issue builds and *proves* the QA agent on ciso; native caio consumes it later (stays with #9).
