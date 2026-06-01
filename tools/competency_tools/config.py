@@ -103,5 +103,7 @@ def load_role(role_yaml: Path) -> RoleConfig:
         contract_views=raw.get("contract_views", {}),
         references=raw.get("references", {}),
         archetypes=raw.get("archetypes"),
-        crosswalks=raw.get("crosswalks", {}),
+        # `... or {}`: an explicit `crosswalks:` (null) in role.yaml parses to None, which
+        # would violate the non-nullable `crosswalks: dict` hint; map it to {} at the loader.
+        crosswalks=raw.get("crosswalks") or {},
     )

@@ -198,7 +198,9 @@ def render_crosswalks(cw: Crosswalks, comp_names: dict[str, str], cfg: dict | No
                             "Confidence", cfg["tag_header"]]
         header = "| " + " | ".join(header_cells) + " |"
         if cfg["separator_style"] == "padded":
-            sep = "|" + "|".join("-" * (len(h) + 2) for h in header_cells) + "|"  # +2: one space padding each side of header text
+            # +2: one space padding each side of header text; max(3, …) keeps a short/empty
+            # header from producing fewer than the 3 dashes GFM requires for a valid table.
+            sep = "|" + "|".join("-" * max(3, len(h) + 2) for h in header_cells) + "|"
         else:
             sep = "|" + "|".join("---" for _ in header_cells) + "|"
         rows = [_crosswalk_row(c, comp_names, table.note_column, cfg) for c in table.cells]
