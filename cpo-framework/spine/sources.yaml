@@ -1,0 +1,253 @@
+# CPO source spine. Section 14 renders as `{n}. {title} {url}` via role.yaml `references`
+# (the title carries its own trailing punctuation; the URL is appended after a space).
+# cpo citation numbers are dense and positional: the §14 list runs 1..45 with no gaps and
+# the inline [n] token is the 1-based render position, so no source carries an explicit
+# `sid`. The legacy sources.md held wider S-ids (e.g. S-54 EU DORA, S-25 DORA dev) that the
+# orchestrator renumbered to their §14 position at reconciliation; that mapping is baked in
+# here as render order. The _shared/sources.md view uses title/publisher/url + confidence.
+access_date: '2026-05-29'
+intro: 'Numbered endnotes, grouped by type. All URLs accessed 2026-05-29. Volatile regulatory and version facts were verified live against the official source on that date; foundational author works are cited to the author''s own book or site. Of the 45 sources, more than half are primary or official (regulators, standards bodies, and the originating authors'' own works).'
+groups:
+- name: Product authorities and frameworks
+  sources:
+  - key: svpg
+    title: 'Silicon Valley Product Group (Marty Cagan and partners). INSPIRED (2nd ed., 2017), EMPOWERED (2020), TRANSFORMED: Moving to the Product Operating Model (2024).'
+    publisher: Silicon Valley Product Group
+    url: https://www.svpg.com/books/
+    confidence: High
+  - key: build-trap
+    title: Melissa Perri. Escaping the Build Trap. O'Reilly, 2018.
+    publisher: O'Reilly
+    url: https://melissaperri.com/book
+    confidence: High
+  - key: pragmatic
+    title: Pragmatic Institute. The Pragmatic Framework (37 boxes across 7 categories).
+    publisher: Pragmatic Institute
+    url: https://www.pragmaticinstitute.com/product/framework/
+    confidence: High
+  - key: team-topologies
+    title: Matthew Skelton and Manuel Pais. Team Topologies. IT Revolution, 2019.
+    publisher: IT Revolution
+    url: https://teamtopologies.com/key-concepts
+    confidence: High
+  - key: plg
+    title: Wes Bush. Product-Led Growth. ProductLed, 2019.
+    publisher: ProductLed
+    url: https://productled.com/
+    confidence: High
+- name: Discovery and design
+  sources:
+  - key: continuous-discovery
+    title: Teresa Torres. Continuous Discovery Habits. Product Talk Press, 2021 (Opportunity Solution Trees).
+    publisher: Product Talk Press
+    url: https://www.producttalk.org/opportunity-solution-trees/
+    confidence: High
+  - key: jtbd-hbr
+    title: Clayton Christensen, Taddy Hall, Karen Dillon, David Duncan. "Know Your Customers' Jobs to Be Done." Harvard Business Review, September 2016.
+    publisher: Harvard Business Review
+    url: https://hbr.org/2016/09/know-your-customers-jobs-to-be-done
+    confidence: High
+  - key: odi
+    title: Tony Ulwick. Outcome-Driven Innovation. Strategyn.
+    publisher: Strategyn
+    url: https://strategyn.com/outcome-driven-innovation-process/
+    confidence: High
+  - key: lean-startup
+    title: Eric Ries. The Lean Startup. Crown Business, 2011.
+    publisher: Crown Business
+    url: https://theleanstartup.com/
+    confidence: High
+  - key: nng
+    title: Nielsen Norman Group. Usability and UX research.
+    publisher: Nielsen Norman Group
+    url: https://www.nngroup.com/
+    confidence: Medium
+  - key: moesta
+    title: Bob Moesta. Demand-Side Sales and Jobs-to-be-Done interviewing, Re-Wired Group.
+    publisher: Re-Wired Group
+    url: https://www.therewiredgroup.com/
+    confidence: Medium
+- name: Metrics and growth
+  sources:
+  - key: north-star
+    title: Amplitude. The North Star Playbook.
+    publisher: Amplitude
+    url: https://amplitude.com/resources/north-star-playbook
+    confidence: High
+  - key: aarrr
+    title: Dave McClure. "Startup Metrics for Pirates" (AARRR), 500 Global, 2007.
+    publisher: 500 Global
+    url: https://500.co/
+    confidence: Medium
+  - key: heart
+    title: Kerry Rodden, Hilary Hutchinson, Xin Fu. "Measuring the User Experience on a Large Scale" (HEART with Goals-Signals-Metrics), Google, CHI 2010.
+    publisher: Google
+    url: https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/
+    confidence: High
+  - key: okrs
+    title: John Doerr. Measure What Matters (OKRs). Portfolio, 2018.
+    publisher: Portfolio
+    url: https://www.whatmatters.com/
+    confidence: High
+  - key: lean-analytics
+    title: Alistair Croll and Benjamin Yoskovitz. Lean Analytics. O'Reilly, 2013.
+    publisher: O'Reilly
+    url: https://leananalyticsbook.com/
+    confidence: Medium
+  - key: rice
+    title: Intercom. RICE prioritization (Reach, Impact, Confidence, Effort).
+    publisher: Intercom
+    url: https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/
+    confidence: High
+  - key: van-westendorp
+    title: Van Westendorp Price Sensitivity Meter and value-based pricing.
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Van_Westendorp%27s_Price_Sensitivity_Meter
+    confidence: Medium
+  - key: paddle
+    title: Paddle / ProfitWell. Monetization and pricing research.
+    publisher: Paddle
+    url: https://www.paddle.com/
+    confidence: Medium
+- name: Engineering and delivery partnership
+  sources:
+  - key: dora-dev
+    title: DORA (DevOps Research and Assessment). Four Keys; State of DevOps Report 2024.
+    publisher: DORA (DevOps Research and Assessment)
+    url: https://dora.dev/guides/dora-metrics/
+    confidence: High
+  - key: accelerate
+    title: 'Nicole Forsgren, Jez Humble, Gene Kim. Accelerate: The Science of Lean Software and DevOps. IT Revolution, 2018.'
+    publisher: IT Revolution
+    url: https://itrevolution.com/
+    confidence: High
+- name: AI and data governance
+  sources:
+  - key: nist-ai-rmf
+    title: NIST. AI Risk Management Framework 1.0 (NIST AI 100-1), January 2023.
+    publisher: NIST
+    url: https://www.nist.gov/itl/ai-risk-management-framework
+    confidence: High
+  - key: nist-genai
+    title: NIST. Generative AI Profile (NIST AI 600-1), July 2024.
+    publisher: NIST
+    url: https://www.nist.gov/itl/ai-risk-management-framework
+    confidence: High
+  - key: iso-42001
+    title: ISO/IEC 42001:2023, Artificial intelligence management system.
+    publisher: ISO/IEC
+    url: https://www.iso.org/standard/81230.html
+    confidence: High
+  - key: eu-ai-act
+    title: EU AI Act, Regulation (EU) 2024/1689; implementation timeline.
+    publisher: EU
+    url: https://artificialintelligenceact.eu/implementation-timeline/
+    confidence: High
+- name: 'Regulators: consumer protection, privacy, accessibility, children'
+  sources:
+  - key: gdpr
+    title: GDPR, Regulation (EU) 2016/679, Article 25 (data protection by design and by default).
+    publisher: EU / EUR-Lex
+    url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+    confidence: High
+  - key: edpb-dark-patterns
+    title: EDPB. Guidelines 03/2022 on deceptive design patterns, v2.0 (adopted 14 February 2023).
+    publisher: EDPB
+    url: https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-032022-deceptive-design-patterns-social-media_en
+    confidence: High
+  - key: eu-dsa
+    title: EU Digital Services Act (DSA), Regulation (EU) 2022/2065, Article 25(1) (applicable since 17 February 2024).
+    publisher: EU
+    url: https://digital-strategy.ec.europa.eu/en/policies/digital-services-act
+    confidence: High
+  - key: eu-dma
+    title: EU Digital Markets Act (DMA), Regulation (EU) 2022/1925, Article 5(2), Article 13.
+    publisher: EU
+    url: https://digital-markets-act.ec.europa.eu/index_en
+    confidence: High
+  - key: eu-dfa
+    title: EU Digital Fairness Act (DFA), planned Commission consumer-protection initiative (not yet tabled as of 2026).
+    publisher: European Commission
+    url: https://commission.europa.eu/law/law-topic/consumer-protection-law_en
+    confidence: Medium
+  - key: eaa
+    title: European Accessibility Act (EAA), Directive (EU) 2019/882 (applies since 28 June 2025).
+    publisher: European Commission
+    url: https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-accessibility-act-eaa_en
+    confidence: High
+  - key: wcag
+    title: 'W3C. Web Content Accessibility Guidelines: WCAG 2.1 (2018) and WCAG 2.2 (5 October 2023).'
+    publisher: W3C
+    url: https://www.w3.org/TR/WCAG22/
+    confidence: High
+  - key: ftc-negative-option
+    title: FTC. Negative Option / "click-to-cancel" Rule (vacated by the 8th Circuit, July 2025; rulemaking reopened).
+    publisher: FTC
+    url: https://www.ftc.gov/legal-library/browse/rules/negative-option-rule
+    confidence: High
+  - key: coppa
+    title: FTC. COPPA, 16 CFR Part 312; 2025 Final Rule amendments.
+    publisher: FTC
+    url: https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-finalizes-changes-childrens-privacy-rule-limiting-companies-ability-monetize-kids-data
+    confidence: High
+  - key: uk-osa
+    title: UK Online Safety Act 2023 (enforced by Ofcom).
+    publisher: UK Government / Ofcom
+    url: https://www.gov.uk/government/publications/online-safety-act-explainer
+    confidence: High
+  - key: uk-childrens-code
+    title: UK ICO. Age Appropriate Design Code (Children's Code).
+    publisher: UK ICO
+    url: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/
+    confidence: High
+  - key: ca-aadc
+    title: California Age-Appropriate Design Code Act (AB 2273); NetChoice v. Bonta (enforcement enjoined, March 2025).
+    publisher: State of California / NetChoice
+    url: https://netchoice.org/netchoice-v-bonta/
+    confidence: Medium
+  - key: eu-dora
+    title: EU DORA (Digital Operational Resilience Act), Regulation (EU) 2022/2554 (applies since 17 January 2025).
+    publisher: EU / EIOPA
+    url: https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en
+    confidence: High
+- name: Governance and board
+  sources:
+  - key: nacd
+    title: National Association of Corporate Directors (NACD). Board oversight of innovation and technology.
+    publisher: National Association of Corporate Directors
+    url: https://www.nacdonline.org/
+    confidence: Medium
+- name: Executive-search insights (public)
+  sources:
+  - key: korn-ferry
+    title: 'Korn Ferry. Leadership Architect public structure (38 competencies in 12 clusters across 4 factors: Thought, Results, People, Self).'
+    publisher: Korn Ferry
+    url: https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
+    confidence: Medium
+  - key: spencer-stuart
+    title: 'Spencer Stuart. "Product Leadership: How to Select the Right Product Leader for Your Organization" (April 2024) and "Anatomy of a Product Leader" (May 2021).'
+    publisher: Spencer Stuart
+    url: https://www.spencerstuart.com/research-and-insight/product-leadership-how-to-select-the-right-product-leader-for-your-organization
+    confidence: Medium
+  - key: gartner
+    title: Gartner. Public product-management and product-leadership research (largely client-gated).
+    publisher: Gartner
+    url: https://www.gartner.com/en/topics/product-management
+    confidence: Medium
+  - key: russell-reynolds
+    title: Russell Reynolds Associates and Heidrick & Struggles. Public product-officer insights.
+    publisher: Russell Reynolds Associates
+    url: https://www.russellreynolds.com/
+    confidence: Medium
+- name: Industry surveys and benchmarks
+  sources:
+  - key: bessemer
+    title: Bessemer Venture Partners. State of the Cloud / Cloud 100 Benchmarks (2025).
+    publisher: Bessemer Venture Partners
+    url: https://www.bvp.com/atlas/the-cloud-100-benchmarks-report
+    confidence: High
+  - key: openview
+    title: OpenView. SaaS and Product Benchmarks (historical, through 2023; the firm wound down new investment in December 2023, so post-2023 successor benchmarks are published by other parties).
+    publisher: OpenView
+    url: https://openviewpartners.com/blog/category/metrics-benchmarks/
+    confidence: Medium

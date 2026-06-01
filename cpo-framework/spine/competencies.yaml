@@ -1,0 +1,149 @@
+# CPO competency spine (C-01..C-14, 4 domains). The _shared/competencies.md contract view
+# renders from these rows + role.yaml contract_views chrome; Section 3 in output is prose
+# (prose/section3-domains*.md), not rendered from this spine. `maps_to` is the inverse of the
+# capability library's `seeded_by` (every CAP-* whose seeded_by lists {role: cpo, competency: C-NN});
+# it is spine-only metadata, never rendered into output/ or _shared/. Each `name` matches the
+# library's seeded_by name exactly so capabilities-validate A7 re-verification cannot drift.
+domains:
+  - id: A
+    name: Product Strategy and Business Leadership
+    blurb: "Where the Chief Product Officer leads as a business executive: a customer-grounded vision and where-to-play / how-to-win strategy, the market and customer insight that grounds it, the product economics and monetization that fund it, and the portfolio and lifecycle governance that allocates investment across it."
+
+  - id: B
+    name: Discovery, Design and Customer Insight
+    blurb: "Where the product is de-risked and crafted: continuous discovery and validation that kills weak bets before build, the UX, design and product craft that set the quality bar, and the AI and data product strategy that increasingly shapes both."
+
+  - id: C
+    name: Delivery, Growth and Operating Model
+    blurb: "Where competence scales beyond the individual: outcome-based roadmapping and prioritization, the analytics and experimentation muscle, the growth and lifecycle engine, and the empowered-team operating model and engineering partnership that run them."
+
+  - id: D
+    name: Governance, Trust and People
+    blurb: "Where the product organization earns durable trust: the product org, talent and coaching that build the bench, the stakeholder influence and executive communication that secure investment, and the governance, trust and regulatory fluency that make the product accessible, safe and honest by construction."
+
+competencies:
+  - id: C-01
+    name: Product Vision and Strategy
+    domain: A
+    definition: "Sets a customer-centric, insight-driven product vision and a coherent where-to-play / how-to-win strategy, including portfolio bets and a defensible path to product-market fit."
+    primary_kpi_refs: [M-07, M-01, M-15, M-10]
+    weighting: "Heaviest in zero-to-one and turnaround mandates and at earlier stages; the price of entry for all."
+    provenance: ""
+    maps_to: [CAP-strategy-roadmapping]
+
+  - id: C-02
+    name: Market, Customer and Competitive Insight
+    domain: A
+    definition: "Senses market shifts and reads customers through Jobs-to-be-Done, segmentation, voice-of-customer, and competitive and category analysis to ground strategy in evidence."
+    primary_kpi_refs: [M-10, M-25, M-08, M-15]
+    weighting: "Heaviest in zero-to-one mandates and at earlier stages; foundational across all."
+    provenance: ""
+    maps_to: [CAP-customer-market-insight]
+
+  - id: C-03
+    name: Product Economics, Pricing and Monetization
+    domain: A
+    definition: "Owns the product business case: pricing and packaging design, unit economics, P&L and margin awareness, and monetization-model choice. Growth execution is C-10."
+    primary_kpi_refs: [M-03, M-04, M-05, M-06, M-08]
+    weighting: "Heaviest in scale-and-optimize mandates and later/regulated contexts; rising with stage."
+    provenance: "Pricing, packaging, unit economics and monetization-model design live once here; lifecycle growth execution lives in C-10 (the two cross-reference, monetization is not redefined in C-10)."
+    maps_to: [CAP-commercial-monetization, CAP-financial-value]
+
+  - id: C-04
+    name: Portfolio and Lifecycle Governance
+    domain: A
+    definition: "Allocates investment across the portfolio, governs build / buy / partner choices, and makes disciplined end-of-life and sunset decisions."
+    primary_kpi_refs: [M-07, M-28, M-06, M-13]
+    weighting: "Heaviest in turnaround (portfolio surgery) and public-company contexts; lighter in zero-to-one."
+    provenance: "Build/buy/partner mechanics referenced by C-11 and Section 9 cross-reference this competency rather than redefining it; operating-model patterns and benchmarks live in Section 9."
+    maps_to: [CAP-portfolio-lifecycle]
+
+  - id: C-05
+    name: Product Discovery and Validation
+    domain: B
+    definition: "Runs continuous discovery (opportunity solution trees, assumption and risk testing, experimentation) and dual-track discovery alongside delivery to de-risk bets before build."
+    primary_kpi_refs: [M-09, M-12, M-10, M-11]
+    weighting: "Heaviest in zero-to-one mandates and at earlier stages; still vital, relatively lighter, in scale-and-optimize."
+    provenance: ""
+    maps_to: [CAP-customer-market-insight, CAP-discovery-validation]
+
+  - id: C-06
+    name: UX, Design and Product Craft
+    domain: B
+    definition: "Partners with design and research to set the bar for quality, usability, accessibility, and design systems, and defines what 'good' means for the product."
+    primary_kpi_refs: [M-30, M-18, M-25, M-23]
+    weighting: "Steady across all; rises in consumer and healthtech contexts and where accessibility is binding."
+    provenance: ""
+    maps_to: [CAP-experience-design]
+
+  - id: C-07
+    name: AI and Data Product Strategy
+    domain: B
+    definition: "Shapes AI-enabled products and data/model strategy, and governs responsible-AI and AI-product risk, partnering with CTO / CAIO / CDO. Regulatory detail cross-references C-14 and Section 10."
+    primary_kpi_refs: [M-16, M-23, M-10, M-30]
+    weighting: "Rising for all as AI scales; lighter in turnaround mandates."
+    provenance: "The full regulatory map for AI lives in C-14 and Section 10; this competency owns AI-product strategy and responsible-AI governance."
+    maps_to: [CAP-ai-ml-productization]
+
+  - id: C-08
+    name: Outcome-Based Roadmapping and Prioritization
+    domain: C
+    definition: "Frames roadmaps as outcome intent rather than feature promises, and prioritizes with explicit methods (RICE, Kano, OKRs) including sequencing and tradeoffs."
+    primary_kpi_refs: [M-13, M-14, M-26, M-10]
+    weighting: "Heaviest in scale-and-optimize mandates; foundational across all."
+    provenance: ""
+    maps_to: [CAP-portfolio-lifecycle, CAP-roadmap-prioritization]
+
+  - id: C-09
+    name: Product Analytics, Metrics and Experimentation
+    domain: C
+    definition: "Builds North Star and input-metric trees, instrumentation, and rigorous A/B testing; brings data literacy and judgment to product decisions."
+    primary_kpi_refs: [M-15, M-16, M-17, M-11]
+    weighting: "Heaviest in zero-to-one and scale-and-optimize mandates; rises with traffic and scale."
+    provenance: ""
+    maps_to: [CAP-analytics-experimentation]
+
+  - id: C-10
+    name: Growth, Lifecycle and Commercial Alignment
+    domain: C
+    definition: "Manages the acquisition / activation / retention / referral / expansion lifecycle and aligns product-led versus sales-led motions with product marketing, launch, and sales enablement. Pricing strategy is C-03."
+    primary_kpi_refs: [M-18, M-19, M-20, M-22, M-24]
+    weighting: "Heaviest in scale-and-optimize mandates and growth-stage; lighter in turnaround."
+    provenance: "Lifecycle growth execution (AARRR, activation, retention, churn, PLG versus sales-led) and commercial alignment live here; pricing and monetization design live in C-03."
+    maps_to: [CAP-commercial-monetization]
+
+  - id: C-11
+    name: Product Delivery, Operating Model and Technology Partnership
+    domain: C
+    definition: "Stands up empowered product teams and product trios, dual-track delivery, and product operations; partners with engineering on platform, build/buy, and technical-debt and reliability tradeoffs. Operating-model patterns and benchmarks live in Section 9."
+    primary_kpi_refs: [M-26, M-27, M-29, M-13]
+    weighting: "Heaviest in scale-and-optimize and turnaround mandates; the multiplier that lets competence scale."
+    provenance: "Merges candidate Product Delivery and Operating Model with candidate Technology and Architecture Fluency; operating-model patterns, topologies, RACI and benchmarks are owned by Section 9 and cross-referenced here."
+    maps_to: [CAP-software-delivery]
+
+  - id: C-12
+    name: Product Organization, Talent and Coaching
+    domain: D
+    definition: "Designs the product org and team topology, hires and levels, coaches Product Managers, plans succession, and builds product culture. Benchmarks and topology patterns live in Section 9."
+    primary_kpi_refs: [M-29, M-28, M-13, M-10]
+    weighting: "Heaviest in scale-and-optimize mandates; the people work that compounds over time."
+    provenance: "Stays distinct from C-11 as the people-and-coaching competency (not delivery mechanics); ratios and topology benchmarks live in Section 9."
+    maps_to: [CAP-talent-workforce]
+
+  - id: C-13
+    name: Stakeholder Influence and Executive Communication
+    domain: D
+    definition: "Earns trust with CEO / Board / CFO / CRO / CTO / customers through narrative, storytelling, and disciplined demand and expectation management."
+    primary_kpi_refs: [M-13, M-07, M-01, M-25]
+    weighting: "Heaviest in turnaround and public-company contexts; defines whether bets convert to investment."
+    provenance: ""
+    maps_to: [CAP-stakeholder-influence]
+
+  - id: C-14
+    name: Product Governance, Trust and Regulatory Fluency
+    domain: D
+    definition: "Builds privacy-by-design, safety, accessibility, and avoidance of dark patterns and addictive design into the product, and maintains fluency in the regulatory map (EU AI Act, GDPR, EU DSA/DMA, EAA, children's-safety codes, consumer-protection and dark-pattern rules, data residency). Sector/geography modifiers live in Section 10; failure modes in Section 12."
+    primary_kpi_refs: [M-30, M-25, M-08]
+    weighting: "Heaviest in fintech, healthtech and turnaround contexts and at public-company stage; rising as regulation tightens."
+    provenance: "Merges candidate Product Governance, Trust and Responsible Design with candidate Global Regulatory and Compliance Fluency; sector and geography modifiers are owned by Section 10 and full failure-mode treatment by Section 12."
+    maps_to: [CAP-data-security-privacy, CAP-governance-compliance, CAP-responsible-ai-ethics]

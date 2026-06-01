@@ -1,0 +1,250 @@
+# CPO KPI/OKR registry (M-01..M-30). Section 7 (in prose/section7.md) expands each row into
+# the full definition/formula/worked example; this spine feeds the _shared/kpi-registry.md
+# view, the audit's M-id range check, and the tight `binding_phrase`->M-id binding check.
+# `binding_phrase` is authored only where a metric has a distinctive phrase the audit can
+# bind to its own M-id (forms "M-NN <phrase>" and "<phrase> (M-NN)"); non-distinctive
+# metrics leave it empty (skipped). `dora_note` records the CPO DORA disambiguation: the
+# DORA (DevOps, Four Keys) delivery metric is M-27.
+dora_note: "M-27 is DORA (DevOps, Four Keys): never write the bare term 'DORA'."
+metrics:
+  - id: M-01
+    name: Net Revenue Retention (NRR)
+    definition: Revenue retained and expanded from an existing cohort over a period, including upgrades, downgrades, churn.
+    unit: "%"
+    lead_lag: Lg
+    primary_competency: C-01
+    binding_phrase: 'net revenue retention'
+
+  - id: M-02
+    name: Gross Revenue Retention (GRR)
+    definition: Revenue retained from an existing cohort excluding expansion (caps at 100%).
+    unit: "%"
+    lead_lag: Lg
+    primary_competency: C-03
+    binding_phrase: 'gross revenue retention'
+
+  - id: M-03
+    name: LTV:CAC ratio
+    definition: Lifetime gross-margin value of a customer divided by fully loaded acquisition cost.
+    unit: ratio
+    lead_lag: Lg
+    primary_competency: C-03
+    binding_phrase: 'ltv:cac ratio'
+
+  - id: M-04
+    name: CAC Payback Period
+    definition: Months of gross margin needed to recover customer acquisition cost.
+    unit: months
+    lead_lag: Lg
+    primary_competency: C-03
+    binding_phrase: 'cac payback period'
+
+  - id: M-05
+    name: ARPA / ARPU
+    definition: Average recurring revenue per account or per user in a period.
+    unit: currency
+    lead_lag: Lg
+    primary_competency: C-03
+    binding_phrase: 'arpa/arpu'
+
+  - id: M-06
+    name: Product Gross Margin
+    definition: Revenue minus cost of delivering the product, over revenue.
+    unit: "%"
+    lead_lag: Lg
+    primary_competency: C-03
+    binding_phrase: 'product gross margin'
+
+  - id: M-07
+    name: Product-led / product-driven revenue contribution
+    definition: Share of new and expansion revenue attributable to product-led motions or self-serve.
+    unit: "% of ARR"
+    lead_lag: Lg
+    primary_competency: C-01
+    binding_phrase: 'product-led revenue contribution|product-led / product-driven revenue contribution'
+
+  - id: M-08
+    name: Expansion revenue share
+    definition: Share of new ARR sourced from existing customers (upsell, cross-sell, seat expansion).
+    unit: "% of new ARR"
+    lead_lag: Lg
+    primary_competency: C-03
+    binding_phrase: 'expansion revenue share'
+
+  - id: M-09
+    name: Discovery cadence
+    definition: Customer/user touchpoints (interviews) per product team per week.
+    unit: interviews/team/week
+    lead_lag: L
+    primary_competency: C-05
+    binding_phrase: 'discovery cadence'
+
+  - id: M-10
+    name: Bet hit-rate
+    definition: Share of funded initiatives that meet their pre-stated success metric.
+    unit: "%"
+    lead_lag: Lg
+    primary_competency: C-05
+    binding_phrase: 'bet hit-rate'
+
+  - id: M-11
+    name: Experiment velocity
+    definition: Experiments designed and shipped per product team per quarter.
+    unit: experiments/team/qtr
+    lead_lag: L
+    primary_competency: C-09
+    binding_phrase: 'experiment velocity'
+
+  - id: M-12
+    name: Risky-assumption test coverage
+    definition: Share of an initiative's highest-risk assumptions validated before build.
+    unit: "%"
+    lead_lag: L
+    primary_competency: C-05
+    binding_phrase: 'risky-assumption test coverage'
+
+  - id: M-13
+    name: Roadmap outcome attainment
+    definition: Share of committed product outcomes / OKR key results achieved in a period.
+    unit: "%"
+    lead_lag: Lg
+    primary_competency: C-08
+    binding_phrase: 'roadmap outcome attainment'
+
+  - id: M-14
+    name: Outcome-framing ratio
+    definition: Share of roadmap items expressed as measurable outcomes rather than features.
+    unit: "%"
+    lead_lag: L
+    primary_competency: C-08
+    binding_phrase: 'outcome-framing ratio'
+
+  - id: M-15
+    name: North Star Metric and inputs
+    definition: The single value-capturing metric plus its 3-5 input metrics (a metric tree).
+    unit: composite
+    lead_lag: B
+    primary_competency: C-09
+    binding_phrase: 'north star and inputs|north star metric and inputs'
+
+  - id: M-16
+    name: A/B test MDE and observed lift
+    definition: Minimum detectable effect, required sample, and observed lift at a stated significance.
+    unit: "% (and n)"
+    lead_lag: L
+    primary_competency: C-09
+    binding_phrase: 'a/b test mde and observed lift'
+
+  - id: M-17
+    name: Experiment win rate
+    definition: Share of experiments producing a positive, statistically significant result.
+    unit: "%"
+    lead_lag: Lg
+    primary_competency: C-09
+    binding_phrase: 'experiment win rate'
+
+  - id: M-18
+    name: Activation rate
+    definition: Share of new users/accounts reaching the defined activation (first-value) event.
+    unit: "%"
+    lead_lag: L
+    primary_competency: C-10
+    binding_phrase: 'activation rate'
+
+  - id: M-19
+    name: Time-to-Value (TTV)
+    definition: Elapsed time from signup/onboarding to first realized value (aha moment).
+    unit: time
+    lead_lag: L
+    primary_competency: C-10
+    binding_phrase: 'time-to-value'
+
+  - id: M-20
+    name: Retention rate / retention curve
+    definition: Share of a cohort still active at N days/months; the shape of the curve.
+    unit: "%"
+    lead_lag: Lg
+    primary_competency: C-10
+    binding_phrase: 'retention rate / curve'
+
+  - id: M-21
+    name: DAU/MAU stickiness
+    definition: Daily active over monthly active users, a frequency/habit proxy.
+    unit: "% (ratio)"
+    lead_lag: L
+    primary_competency: C-10
+    binding_phrase: 'dau/mau stickiness'
+
+  - id: M-22
+    name: Churn rate
+    definition: Customer logo churn and revenue churn over a period.
+    unit: "%"
+    lead_lag: Lg
+    primary_competency: C-10
+    binding_phrase: 'churn rate'
+
+  - id: M-23
+    name: Feature adoption rate
+    definition: Share of target users adopting a specific feature within a window.
+    unit: "%"
+    lead_lag: L
+    primary_competency: C-06
+    binding_phrase: 'feature adoption rate'
+
+  - id: M-24
+    name: Product-Qualified Lead (PQL) conversion
+    definition: Share of product-qualified leads converting to paid (or to sales-accepted).
+    unit: "%"
+    lead_lag: L
+    primary_competency: C-10
+    binding_phrase: 'pql conversion|product-qualified lead \(pql\) conversion'
+
+  - id: M-25
+    name: Net Promoter Score (NPS)
+    definition: Promoters minus detractors from the likelihood-to-recommend question (CSAT noted as companion; both have stated limitations).
+    unit: index (-100 to 100)
+    lead_lag: Lg
+    primary_competency: C-02
+    binding_phrase: 'net promoter score'
+
+  - id: M-26
+    name: Cycle time / time-to-market
+    definition: Time from idea committed to value in users' hands (product view of flow).
+    unit: days
+    lead_lag: L
+    primary_competency: C-11
+    binding_phrase: 'cycle time / time-to-market'
+
+  - id: M-27
+    name: DORA (DevOps, Four Keys)
+    definition: Deployment frequency, lead time for changes, change failure rate, failed-deployment recovery time; the delivery-partnership view (cross-ref C-11).
+    unit: composite
+    lead_lag: B
+    primary_competency: C-11
+    binding_phrase: ''
+
+  - id: M-28
+    name: Product/R&D spend as % of revenue
+    definition: Product and R&D investment as a share of revenue (investment-intensity benchmark).
+    unit: "%"
+    lead_lag: S
+    primary_competency: C-04
+    binding_phrase: 'product/r&d spend as % of revenue'
+
+  - id: M-29
+    name: Product team ratios
+    definition: Product-Manager-to-engineer, designer-to-Product-Manager, researcher-to-Product-Manager ratios (org-design benchmark).
+    unit: ratio
+    lead_lag: S
+    primary_competency: C-11
+    binding_phrase: 'product team ratios'
+
+  - id: M-30
+    name: Accessibility conformance and trust/quality incident rate
+    definition: WCAG 2.1 AA success-criteria conformance, plus escaped critical-defect or trust-incident rate (a product-trust signal).
+    unit: "% / count"
+    lead_lag: Lg
+    primary_competency: C-06
+    binding_phrase: 'accessibility conformance and trust/quality incident rate'
+
+worked_example_suggestions: [M-01, M-02, M-03, M-04, M-18, M-19, M-20, M-21, M-16, M-25, M-23, M-24, M-13, M-26, M-27]

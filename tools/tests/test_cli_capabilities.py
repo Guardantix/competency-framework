@@ -22,8 +22,8 @@ def test_capabilities_validate_cio_runs_and_lists_tier_b():
 
 
 def test_capabilities_validate_rejects_unmigrated_role():
-    # A role with no authored maps_to spine yet (cpo here) must be refused, not silently
-    # validated against the wrong maps.
-    r = _run("capabilities", "validate", "cpo")
+    # A role with no authored maps_to spine yet (ciso here; cpo is now migrated) must be
+    # refused, not silently validated against the wrong maps.
+    r = _run("capabilities", "validate", "ciso")
     assert r.returncode == 2
     assert "no authored maps_to" in (r.stdout + r.stderr)

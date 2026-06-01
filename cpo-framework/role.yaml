@@ -1,0 +1,102 @@
+id: cpo
+title: World-Class Chief Product Officer (CPO) Competency Framework
+version: v1.0
+date: 2026-05-29
+citation_style: numeric
+anchor: sfia-9
+kpi_range: { prefix: M, first: 1, last: 30 }
+competency_range: { prefix: C, first: 1, last: 14 }
+source_count: 45
+# Exotic dash codepoints only; the em-dash and en-dash are allowed (see style.md). The
+# committed output predates this policy and is pure-hyphen, so the oracle still holds.
+forbidden_dashes: ["―", "‒", "−"]
+# CPO product-role disambiguation (style.md §3), generalized into banned-bare-term rules.
+# Containment semantics: a bare match contained within an allowed disambiguated form is
+# excused. "PM" is word-boundary-anchored so it does not over-match inside PMM/CPM/etc.
+term_rules:
+  # DORA collides: the DevOps Four Keys (M-27) vs EU DORA the regulation. Allowed forms
+  # reproduce exactly what the committed (arbiter) output contains: the disambiguated
+  # metric label, the EU regulation, the originating org "DORA (DevOps Research and
+  # Assessment)", and "DORA report" (the org's State of DevOps report). Any OTHER bare
+  # "DORA" still fails.
+  - { label: DORA, banned: "DORA", allow_when: ["DORA (DevOps, Four Keys)", "EU DORA (Digital Operational Resilience Act)", "EU DORA", "DORA (DevOps Research and Assessment)", "DORA report"] }
+  # "PM" must be spelled out (Product Manager / Project Manager / Product Marketing Manager).
+  # banned is a RAW REGEX, word-boundary anchored so it does NOT match inside PMM/CPM/PMF.
+  - { label: PM, banned: "\\bPM\\b", allow_when: [] }
+# Section 14: dense, positional numbering (1..45, no gaps), so the entry template uses {n};
+# group labels are bold and entries butt directly against them (group_heading_blanks: 0).
+references:
+  grouped: true
+  entry_template: "{n}. {title} {url}"
+  section_heading: "## 14) References"
+  group_heading: "**{name}**"
+  group_heading_blanks: 0
+parts:
+  - file: cpo-framework-part1-framework-and-crosswalks.md
+    banner_id: part1
+    prose: [sections1-2, section3-domainsAB, section3-domainsCD, section4-crosswalks]
+    normalize: []
+    piece_blanks: 1
+  - file: cpo-framework-part2-assessment-and-metrics.md
+    banner_id: part2
+    prose: [sections5-6, section7]
+    normalize: []
+    piece_blanks: 1
+  - file: cpo-framework-part3-plans-toolkits-references.md
+    banner_id: part3
+    prose: [sections8-13, "§14:generated", limitations]
+    normalize: []
+    piece_blanks: 1
+banners:
+  part1: |
+    > One report in three parts. **Part 1 of 3** (Sections 1-4). KPI IDs (M-NN) cited here resolve to full definitions in Part 2, Section 7. Competency IDs (C-NN) are defined in Section 3. Citations [n] resolve to Section 14 (References) in Part 3.
+  part2: |
+    > One report in three parts. **Part 2 of 3** (Sections 5-7). This part is the assessment and metrics core: Section 7 is the single source of truth for every KPI referenced by ID (M-NN) elsewhere. Citations [n] resolve to Section 14 (References) in Part 3.
+  part3: |
+    > One report in three parts. **Part 3 of 3** (Sections 8-14, plus the closing Limitations and Confidence note). Citations [n] resolve to Section 14 (References) below.
+# Non-spine chrome for the rendered _shared/*.md contract views. The spine supplies the
+# rows (competencies, metrics, numbered sources); these blocks supply the preambles and the
+# orchestration metadata the spine does not hold.
+contract_views:
+  competencies:
+    preamble: |
+      The final competency set: **14 competencies in 4 domains.** These IDs and names are fixed. Every sub-agent uses them exactly, including Section 3 (tables), Section 4 (crosswalks), Section 5 (rubric), and Section 6 (question bank). Do not rename, renumber, merge, or add competencies. "CPO" always means Chief Product Officer.
+
+      The "Primary KPI refs" line for each competency lists the registry IDs (`_shared/kpi-registry.md`) that Section 3 should reference (3 to 5 per competency, by ID only, never redefined). Section 3 may add a relevant ID if it already exists in the registry; it must not invent metric IDs.
+    orchestration: |
+      ## Domain-to-agent assignment for Section 3 (clean split, zero shared competencies)
+      - **Agent A:** Domain A (C-01..C-04) + Domain B (C-05..C-07). Seven competency tables.
+      - **Agent B:** Domain C (C-08..C-11) + Domain D (C-12..C-14). Seven competency tables.
+
+      ## Overlap resolutions (already merged; downstream agents must NOT re-create)
+      - Candidate Product Delivery and Operating Model + candidate Technology and Architecture Fluency merge into **C-11**; Product Organization, Talent and Coaching stays distinct as **C-12** (people and coaching, not mechanics). Operating-model patterns, topologies, RACI and benchmarks are owned by **Section 9**.
+      - Pricing, packaging, unit economics and monetization-model design live once in **C-03**; lifecycle growth execution and commercial alignment live in **C-10**. The two cross-reference; monetization is not redefined in C-10.
+      - Candidate Product Governance, Trust and Responsible Design + candidate Global Regulatory and Compliance Fluency merge into **C-14**. Sector and geography regulatory modifiers are owned by **Section 10**; full failure-mode treatment by **Section 12**.
+      - Candidate Portfolio and Lifecycle Governance stays as **C-04** (investment governance, build/buy/partner, sunset). Build/buy/partner mechanics referenced by C-11 and Section 9 cross-reference C-04 rather than redefining.
+  kpi_registry:
+    preamble: |
+      The single source of truth for metric identity. **30 metrics, IDs M-01 to M-30, contiguous, no gaps.** Section 3 competency tables reference these by ID only and never redefine a formula. **Section 7 (Agent E) expands each row** into full formula (numerator/denominator), unit, data source, leading-vs-lagging tag, and typical range with citation, plus at least 5 worked examples. Do not redefine formulas outside Section 7; do not invent or renumber M-IDs.
+
+      Tags: L = leading, Lg = lagging, B = bridge/composite, S = structural benchmark.
+
+      DORA disambiguation: M-27 is **DORA (DevOps, Four Keys)** (the delivery metric set), not EU DORA the regulation. Never write the bare term "DORA".
+    notes: |
+      ## Suggested per-competency KPI references (Section 3 agents pick 3-5; adjust if research warrants)
+      C-01: M-07, M-01, M-15, M-10 | C-02: M-10, M-25, M-08, M-15 | C-03: M-03, M-04, M-05, M-06, M-08 | C-04: M-07, M-28, M-06, M-13 | C-05: M-09, M-12, M-10, M-11 | C-06: M-30, M-18, M-25, M-23 | C-07: M-16, M-23, M-10, M-30 | C-08: M-13, M-14, M-26, M-10 | C-09: M-15, M-16, M-17, M-11 | C-10: M-18, M-19, M-20, M-22, M-24 | C-11: M-26, M-27, M-29, M-13 | C-12: M-29, M-28, M-13, M-10 | C-13: M-13, M-07, M-01, M-25 | C-14: M-30, M-25, M-08.
+
+      ## Worked-example targets for Section 7 (need at least 5)
+      NRR and GRR (M-01/M-02); LTV:CAC and CAC payback (M-03/M-04); activation rate and time-to-value (M-18/M-19); retention curve and DAU/MAU stickiness (M-20/M-21); A/B test MDE, sample size, observed lift with significance (M-16); NPS with limitations (M-25); feature adoption (M-23); PQL conversion (M-24); roadmap outcome attainment (M-13); cycle time and time-to-market cross-referencing DORA (DevOps, Four Keys) (M-26/M-27).
+  sources:
+    preamble: |
+      The single source of truth for every citation. Every numbered citation `[n]` used anywhere in the report MUST resolve to an entry below. Cite ONLY from this list, by bracketed number (for example `[12]`). The valid range is **[1] to [45]**. Access date for every entry: **2026-05-29**; volatile regulatory and version facts were verified live against the official source on that date.
+
+      Integrity rules for content agents:
+      - Do NOT edit or append to this file (concurrent agents would corrupt it). If you need a source outside [1]-[45], verify it live, cite inline as `[NEW-1]`, `[NEW-2]`, and record the full entry in your manifest. The orchestrator assigns permanent numbers in reconciliation.
+      - Never fabricate a URL, date, or statistic; tag anything that cannot be verified live as `[UNVERIFIED - confirm before use]`.
+
+      DORA disambiguation: the DORA (DevOps, Four Keys) delivery source and the EU DORA (Digital Operational Resilience Act) regulation are distinct entries; never write the bare term "DORA".
+    notes: |
+      ## NOTES (orchestrator; carry these into the Limitations note)
+      - Proprietary instruments (Korn Ferry, Spencer Stuart, Gartner): map to PUBLIC structure only, tagged [Public-documented] or [Inferred]. Spencer Stuart and Gartner product-leadership structure is publicly thin; lean on [Inferred] with stated rationale and flag the weakness.
+      - Volatile regulatory items (EU AI Act high-risk timing under the 2026 Digital Omnibus, FTC "click-to-cancel" vacated July 2025, California AADC enjoined, EU Digital Fairness Act not yet tabled) carry caveats; the Limitations note tells the reader to confirm before reliance.
+      - Benchmark figures (Bessemer NRR band, OpenView historical) are directional; confirm against the current named edition before Board use.

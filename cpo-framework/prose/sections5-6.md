@@ -56,9 +56,9 @@ Adjust by stage: earlier-stage tilts toward discovery and strategy (C-01, C-02, 
 ### Artifacts-to-review checklist
 
 - Product strategy and vision narrative (one page; where-to-play / how-to-win)
-- Opportunity solution trees and discovery records [S-09]
-- The roadmap and prioritization model [S-22]
-- The North Star / metrics dashboard [S-16]
+- Opportunity solution trees and discovery records [continuous-discovery]
+- The roadmap and prioritization model [rice]
+- The North Star / metrics dashboard [north-star]
 - The experiment backlog and results
 - Pricing and packaging documents
 - Go-to-market and launch plans
@@ -122,7 +122,7 @@ Use these as self-reflection prompts and as interview questions for hiring produ
 6. How do you tell real discovery from discovery theater where decisions never change?
 - **What a great answer includes:** a sustained weekly interview cadence, written riskiest-assumptions lists, evidence-based kills before build.
 - **Red-flag answers:** interviews held but decisions unchanged; validating only the chosen solution.
-- **Evidence to request:** opportunity solution trees [S-09], an assumption-test/kill log, M-09, M-12, M-10, M-11.
+- **Evidence to request:** opportunity solution trees [continuous-discovery], an assumption-test/kill log, M-09, M-12, M-10, M-11.
 
 ### C-06 UX, Design and Product Craft
 1. What is your published definition of "good" for this product?
@@ -210,7 +210,7 @@ Use these as self-reflection prompts and as interview questions for hiring produ
 6. Tell me about a moment the CEO or Board sought you out on strategy, not status.
 - **What a great answer includes:** an outcome-and-value-led narrative, audience-tailored framing, disciplined expectation management.
 - **Red-flag answers:** drowning the Board in feature detail; saying yes to every ask; surfacing risk too late.
-- **Evidence to request:** a board deck linking product to value [S-45], a one-page narrative, documented tradeoffs, M-13, M-07, M-01.
+- **Evidence to request:** a board deck linking product to value [nacd], a one-page narrative, documented tradeoffs, M-13, M-07, M-01.
 
 ### C-14 Product Governance, Trust and Regulatory Fluency
 1. How are privacy-by-design and WCAG 2.1 AA embedded in your definition of done?
