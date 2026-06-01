@@ -31,10 +31,14 @@ references:
   section_heading: "## 14) References"
   group_heading: "**{name}**"
   group_heading_blanks: 0
+crosswalks:
+  section_heading: "## 4) Crosswalk Tables"
+  separator_style: padded
+  confidence_display: { High: High, Medium: Medium, Low: Low }
 parts:
   - file: cpo-framework-part1-framework-and-crosswalks.md
     banner_id: part1
-    prose: [sections1-2, section3-domainsAB, section3-domainsCD, section4-crosswalks]
+    prose: [sections1-2, section3-domainsAB, section3-domainsCD, "§4:crosswalks"]
     normalize: []
     piece_blanks: 1
   - file: cpo-framework-part2-assessment-and-metrics.md
