@@ -511,24 +511,18 @@ prose_claims:
     skill
 - id: PC-013
   status: ok
+  claim_class: internal
   observed: The 63% is an internal arithmetic result of the worked example (overall index 2.50 divided
     by 4 = 62.5%, rounded to 63%); it is a framework calculation, not an external claim.
-  evidence:
-  - url: https://www.nist.gov/cyberframework
-    quote: The 0-4 maturity-index logic referenced (CSF tiers) is the source-independent basis for the
-      worked-example arithmetic; the 63% is the computed result, not a published constant.
-    fetched_at: 2026-06-01 10:26:00+00:00
+  evidence: []
   proposed_tag: null
   anchor: 63%
 - id: PC-014
   status: ok
+  claim_class: internal
   observed: The 20% is a hypothetical figure inside an interview case prompt ('the Board cuts your proposed
     budget by 20%'); it is an illustrative scenario input, not an external statistic.
-  evidence:
-  - url: https://www.gartner.com/en/cybersecurity/products/gartner-for-cisos
-    quote: Budget-cut scenarios are standard CISO board-interaction prompts; the 20% here is a hypothetical
-      case input, not a sourced benchmark.
-    fetched_at: 2026-06-01 10:28:00+00:00
+  evidence: []
   proposed_tag: null
   anchor: 20%.
 - id: PC-015
@@ -682,14 +676,11 @@ prose_claims:
   anchor: 22% of breaches), which makes near-total privileged coverage the goal
 - id: PC-026
   status: ok
+  claim_class: internal
   observed: The 'target 100% for privileged accounts' is an internal framework target the document sets
     for M-08, not an external statistic; it is a stated goal consistent with the 22% credential-abuse
     finding.
-  evidence:
-  - url: https://www.verizon.com/about/news/2025-data-breach-investigations-report
-    quote: credential abuse at 22% as one of the leading initial attack vectors (supports a 100% privileged-MFA
-      internal goal).
-    fetched_at: 2026-06-01 10:52:00+00:00
+  evidence: []
   proposed_tag: null
   anchor: 100% for privileged accounts
 - id: PC-027
@@ -708,13 +699,10 @@ prose_claims:
     **M-09'
 - id: PC-028
   status: ok
+  claim_class: internal
   observed: The 'target 100% on-cycle completion' for privileged access review (M-09) is an internal framework
     target the document sets, not an external statistic.
-  evidence:
-  - url: https://www.cisecurity.org/controls/v8-1
-    quote: On-cycle recertification of privileged accounts is the goal; 100% on-cycle completion is an
-      internal program target, not a published benchmark.
-    fetched_at: 2026-06-01 10:56:00+00:00
+  evidence: []
   proposed_tag: null
   anchor: 100% on-cycle completion
 - id: PC-029
@@ -780,13 +768,10 @@ prose_claims:
     the goal
 - id: PC-034
   status: ok
+  claim_class: internal
   observed: The 'target 100% of critical vendors' is an internal framework target the document sets for
     M-12 assessment coverage, not an external statistic.
-  evidence:
-  - url: https://www.verizon.com/about/news/2025-data-breach-investigations-report
-    quote: Third-party involvement at 30% supports a near-total critical-vendor coverage goal; 100% of
-      critical vendors is an internal program target.
-    fetched_at: 2026-06-01 11:08:00+00:00
+  evidence: []
   proposed_tag: null
   anchor: 100% of critical vendors
 - id: PC-035
@@ -1094,13 +1079,11 @@ prose_claims:
     12 overdue findings need vendor escalation
 - id: PC-057
   status: ok
+  claim_class: internal
   observed: The 80% closure rate and 12 overdue findings are illustrative worked-example figures (internal-by-construction,
-    not externally sourced); the surrounding 2025 DBIR third-party 30% attribution is confirmed by Verizon.
-  evidence:
-  - url: https://www.verizon.com/about/news/2025-data-breach-investigations-report
-    quote: Third-party involvement in breaches doubled to 30% in 2025; the 80%/12-finding figures are
-      an illustrative example, not DBIR data.
-    fetched_at: '2026-06-01T10:26:00Z'
+    not externally sourced); the surrounding 2025 DBIR third-party 30% attribution is confirmed by Verizon
+    in the separate PC-056 finding.
+  evidence: []
   proposed_tag: null
   anchor: 80% closure rate leaves material residual exposure; the 12 overdue findings need vendor escalation
 - id: PC-058

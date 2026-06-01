@@ -106,6 +106,17 @@ class ProseFinding:
     evidence: list[Evidence]
     proposed_tag: str | None
     anchor: str
+    # The agent's classification of a `stat`/`claim` prose item: "external" (a web-verifiable
+    # benchmark — the default when absent, the historical behavior) or "internal" (a non-web
+    # framework value: a target the framework sets, a worked-example result, or an
+    # illustrative/hypothetical figure). The scanner cannot separate the two syntactically —
+    # an external 22% and an internal 100% can share one sentence — so the agent declares it
+    # and check_claim_class makes the declaration safe: an "internal" value has no live source,
+    # so it must carry status ok, proposed_tag null, and NO evidence, which is exactly what
+    # keeps qa-fix from stamping a freshness/[UNVERIFIED] tag into canonical prose and stops
+    # the agent improvising a quote (issue #32). Null on tag kinds (a re-stamp has no such
+    # external/internal distinction).
+    claim_class: str | None = None
 
 
 @dataclass
@@ -152,7 +163,8 @@ def load_findings(path: str | Path) -> Findings:
                                proposed_tag=s.get("proposed_tag")) for s in (raw.get("sources") or [])],
         prose_claims=[ProseFinding(id=p["id"], status=p["status"], observed=p.get("observed") or "",
                                    evidence=_evidence(p.get("evidence")),
-                                   proposed_tag=p.get("proposed_tag"), anchor=p["anchor"])
+                                   proposed_tag=p.get("proposed_tag"), anchor=p["anchor"],
+                                   claim_class=p.get("claim_class"))
                       for p in (raw.get("prose_claims") or [])],
     )
 
@@ -570,6 +582,11 @@ def check_evidence(ctx: _RunCtx) -> list[str]:
     tier.update({p.id: p.tier for p in wl.prose_claims})
     fails = []
     for f in _all_findings(fnd):
+        # An internal, non-web framework value (issue #32) has no live source to evidence;
+        # check_claim_class requires it to carry NO evidence and an explanatory `observed`
+        # instead, so the deep-tier evidence requirement must not also fire on it.
+        if getattr(f, "claim_class", None) == "internal":
+            continue
         fid = _fid(f)
         t = tier.get(fid)
         if not f.evidence:
@@ -695,6 +712,56 @@ def check_status_tag_binding(ctx: _RunCtx) -> list[str]:
                 # a verified-ok stat/source/unverified-tag must carry no tag; otherwise qa-fix
                 # would stamp a false [UNVERIFIED]/[Volatile] onto a claim that actually holds.
                 fails.append(f"{fid}: status ok requires no proposed_tag, got {tag!r}")
+    return fails
+
+
+_PROSE_CLAIM_CLASSES = {"external", "internal"}  # the agent's class for a stat/claim finding
+
+
+@_check
+def check_claim_class(ctx: _RunCtx) -> list[str]:
+    """Guard the external/internal classification the agent puts on each `stat`/`claim`
+    prose finding (issue #32). An "internal" value is a non-web framework figure — a target
+    the framework sets ("target 100% for privileged accounts"), a worked-example result
+    ("63%"), or an illustrative/hypothetical number ("the Board cuts the budget by 20%") —
+    that the scanner cannot tell apart from an external benchmark syntactically (an external
+    22% and an internal 100% can share one sentence), so the live agent declares it. This
+    makes the declaration safe and consistent: an internal value has no live source, so it
+    MUST be status ok, proposed_tag null, carry NO web evidence, and explain itself in
+    `observed`. The null tag is what guarantees qa-fix never splices a freshness/[UNVERIFIED]
+    tag into canonical prose; forbidding evidence stops the agent improvising a quote.
+    claim_class applies only to stat/claim kinds (absent -> external, the unchanged default);
+    on a tag-kind (re-stamp) finding the distinction is meaningless and is rejected."""
+    wl, fnd = ctx.wl, ctx.fnd
+    kind = {p.id: p.kind for p in wl.prose_claims}
+    fails = []
+    for f in fnd.prose_claims:
+        k = kind.get(f.id)
+        if k is None:  # a fabricated id -> check_no_fabrication owns it
+            continue
+        cc = f.claim_class
+        if k in ("volatile-tag", "unverified-tag"):
+            if cc is not None:
+                fails.append(f"{f.id}: claim_class {cc!r} not allowed on a {k} (re-stamp) finding")
+            continue
+        if cc is None:  # default: an external, web-verifiable claim (unchanged behavior)
+            continue
+        if cc not in _PROSE_CLAIM_CLASSES:
+            fails.append(f"{f.id}: unknown claim_class {cc!r} (expected external or internal)")
+            continue
+        if cc == "internal":
+            if f.status != "ok":
+                fails.append(f"{f.id}: claim_class internal requires status ok, got {f.status!r}")
+            if f.proposed_tag is not None:
+                fails.append(
+                    f"{f.id}: claim_class internal requires proposed_tag null, got {f.proposed_tag!r}")
+            if f.evidence:
+                fails.append(
+                    f"{f.id}: claim_class internal must carry no evidence "
+                    f"(a non-web framework value has no live source)")
+            if not f.observed.strip():
+                fails.append(
+                    f"{f.id}: claim_class internal requires an observed note naming the internal value")
     return fails
 
 

@@ -15,6 +15,10 @@ You do **not** edit the framework; you only report.
   a day-count or regulatory window like "241 days" / "four business days", or a
   spelled-out percentage like "10.9 percent"), or `volatile-tag` / `unverified-tag` (an
   existing `[Volatile]`/`[UNVERIFIED]` tag).
+- A `stat`/`claim` item is **not always an external claim**: the scanner cannot tell an
+  external benchmark from the framework's own internal figure (the two can share one
+  sentence). For each `stat`/`claim` you classify it and emit `claim_class` — see "Internal
+  vs external prose figures" below.
 
 ## Procedure (per work-list item)
 
@@ -47,6 +51,40 @@ You do **not** edit the framework; you only report.
   evidence older than the role's run window before `verified_at` (default 48h).
 - Echo each `prose_claim`'s `anchor` back **verbatim** from the work-list.
 
+## Internal vs external prose figures (the `claim_class` field)
+
+Every `stat`/`claim` prose item is one of two classes. Emit `claim_class` on each (it is
+ignored on `volatile-tag`/`unverified-tag` re-stamp items — leave it off there).
+
+- `claim_class: external` (the default if omitted) — a figure the framework **attributes to
+  an outside source**: a benchmark, report, regulation, or study (IBM, Verizon DBIR,
+  Gartner, ISC2, WEF, SEC, the EU AI Act, …), usually with a `[source-key]` citation right
+  after it. **Verify it live** under the normal procedure: status + evidence (`url` + `quote`
+  + `fetched_at`) + the status-driven `proposed_tag`. `claim` items are external by
+  construction (the scanner only emits one when the cited source is an external benchmark).
+- `claim_class: internal` — a **non-web framework value the document itself sets**: a target
+  ("target 100% for privileged accounts", "100% on-cycle completion"), a worked-example
+  result ("…divide by 4: 63%", "Closure rate = 80%"), or an illustrative/hypothetical figure
+  ("Case: the Board cuts your proposed budget by 20%"). There is **nothing to verify on the
+  live web** — it is the framework's own number. For an internal value:
+  - `status: ok`
+  - `proposed_tag: null` — **never** `[UNVERIFIED]`/`[Volatile]`; an internal target is not
+    a drifting external fact, and tagging it would corrupt canonical prose.
+  - `evidence: []` — **do not attach a web quote.** An internal value has no live source;
+    inventing a supporting quote is a fabrication.
+  - `observed:` one sentence stating it is an internal/locally-defined value and what it
+    belongs to (e.g. "internal target the framework sets for M-08", "worked-example result").
+
+How to tell them apart: an **external** figure is attributed to a named outside source
+(cited or named); an **internal** figure is a goal the document prescribes ("target",
+"goal", "aim for", "near-total … is the goal") or a number produced by the framework's own
+worked example or hypothetical case, often followed by an `[UNVERIFIED]` placeholder for the
+org-specific value. When ONE sentence carries BOTH — e.g. "…around 22% of breaches
+[verizon-dbir]; target 100% for privileged accounts" — the external benchmark (22%) and the
+internal target (100%) are **separate work-list items**; classify each on its own. The
+counter-example to keep external: "about 69% of top performers do so … [gartner-odm]" is a
+Gartner figure — `claim_class: external`, verify it.
+
 ## Specifically re-verify these volatile categories (spec §4)
 
 EU AI Act high-risk dates + Digital Omnibus status; US federal AI policy (OMB memos,
@@ -72,13 +110,23 @@ sources:
         fetched_at: 2026-06-01T14:22:00Z
     proposed_tag: null | "[Volatile - verified June 2026, reverify before use]" | "[UNVERIFIED - confirm before use]"
 prose_claims:
+  # an EXTERNAL benchmark (the default) — verify live, evidence required
   - id: PC-001
     status: ok | changed | unverifiable
+    claim_class: external
     observed: "..."
     evidence:
       - { url: https://..., quote: "...", fetched_at: 2026-06-01T14:30:00Z }
     proposed_tag: null | "[...]"
     anchor: "<echoed verbatim from the work-list>"
+  # an INTERNAL framework value — nothing to verify on the web
+  - id: PC-026
+    status: ok
+    claim_class: internal
+    observed: "Internal target the framework sets for M-08, not an external statistic."
+    evidence: []
+    proposed_tag: null
+    anchor: "100% for privileged accounts"
 ```
 
 After writing the file, your final message is just a one-line summary (counts by status).
