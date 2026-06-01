@@ -229,6 +229,10 @@ def _stat_clause_end(text: str, end: int) -> int:
 
 
 def scan_prose_claims(rc: RoleConfig) -> list[WorkProseClaim]:
+    # v1 scope: %-glyph stats + pre-existing [Volatile]/[UNVERIFIED] tags only. Dated/numbered
+    # claims restated in prose with no %/tag (SEC "four business days", a spelled-out "N percent",
+    # "241 days") are caught at the source level but not here; running the volatility patterns over
+    # prose is deferred to issue #31 (closing it bumps QA_PREP_VERSION).
     feats: list[tuple[str, int, int, str, str]] = []  # (relpath, start, end, kind, text)
     for md in sorted((rc.role_dir / "prose").glob("*.md")):
         text = md.read_text(encoding="utf-8")

@@ -172,7 +172,9 @@ Classification is **pattern-driven**. A shared default list lives in `qa.py` cov
 - credential bodies of knowledge and prerequisites
 - any prevalence/adoption statistic (a `%`/"X% of"/"surveyed"/sample-and-date figure)
 
-A role extends the default via an optional `qa:` block in `role.yaml`: `volatility_patterns: [ { class, match } … ]` (extends the shared list — for ciso, PCI DSS effective-dates and NIST/ISO version bumps; patterns match the source `title`/`url` and prose excerpts) and `run_window_hours` (the date-consistency window used by §5.1.6, default 48). The block is optional; absent, the shared defaults apply.
+A role extends the default via an optional `qa:` block in `role.yaml`: `volatility_patterns: [ { class, match } … ]` (extends the shared list — for ciso, PCI DSS effective-dates and NIST/ISO version bumps; patterns match the source `title`/`url`) and `run_window_hours` (the date-consistency window used by §5.1.6, default 48). The block is optional; absent, the shared defaults apply.
+
+**Known limitation (v1):** the volatility patterns run over each source's `title`/`url` only — **not** over prose sentences. The prose scanner (§3.1) emits a `prose_claim` only for `%`-glyph statistics and pre-existing `[Volatile]`/`[UNVERIFIED]` tags, so a dated/numbered claim *restated in prose* with no `%` and no tag (e.g. SEC "four business days", a benchmark spelled out as "10.9 percent", "241 days") is verified at the **source** level but never becomes a taggable `prose_claim`. Extending the patterns over prose excerpts (and broadening the stat regex to the spelled-out "N percent" form) is deferred to **issue #31**; closing it bumps `qa_prep_version`.
 
 `--scope all|volatile|sources` overrides default tiering for a run: `all` forces every item deep; `volatile` checks only volatility-matched items + prose tags (skips cheap liveness on stable sources); `sources` skips prose-claim scanning. Default (no flag) is the tiered behavior above and still gives **every source a live status** (the acceptance criterion).
 
