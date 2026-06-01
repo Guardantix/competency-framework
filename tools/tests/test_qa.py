@@ -150,8 +150,12 @@ def test_build_worklist_scopes(tmp_path):
     assert {s.key for s in vol.sources} == {"pci-dss"}  # stable source dropped
     srcs = qa.build_worklist(role_yaml, scope="sources")
     assert srcs.prose_claims == []  # prose scanning skipped
+    assert srcs.inputs["scope"] == "sources"
+    assert "prose/sec.md" not in srcs.inputs["files"]  # source-only manifest omits prose
     all_ = qa.build_worklist(role_yaml, scope="all")
     assert all(s.tier == "deep" for s in all_.sources)  # everything forced deep
+    assert all_.inputs["scope"] == "all"
+    assert "prose/sec.md" in all_.inputs["files"]  # prose-inclusive scope still tracks prose
 
 
 def _write_findings(role_dir, sources, prose_claims, verified_at="2026-06-01T15:10:00Z"):
@@ -206,6 +210,28 @@ def test_validate_run_input_freshness_catches_prose_edit(tmp_path, monkeypatch):
     (tmp_path / "prose" / "sec.md").write_text("totally different\n", encoding="utf-8")
     problems = qa.validate_run(role_yaml)
     assert any("prose/sec.md changed" in p for p in problems)
+
+
+def test_validate_run_source_scope_ignores_prose_edit(tmp_path, monkeypatch):
+    # A --scope sources run never scans prose, so its manifest omits prose; editing
+    # unrelated prose between qa-prep and qa-report must NOT reject the run (the inverse
+    # of the tiered-scope freshness check above).
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml, scope="sources"),
+                      tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "changed", "observed": "v4.x now effective",
+             "evidence": _ev(), "proposed_tag": "[Volatile - verified June 2026, reverify before use]"},
+            {"key": "nist-csf", "status": "ok", "observed": "current",
+             "evidence": _ev(), "proposed_tag": None},
+        ],
+        prose_claims=[],  # source-only worklist has no prose claims
+    )
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    (tmp_path / "prose" / "sec.md").write_text("totally different\n", encoding="utf-8")
+    assert qa.validate_run(role_yaml) == []
 
 
 def test_validate_run_completeness_and_fabrication(tmp_path, monkeypatch):

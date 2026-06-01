@@ -56,7 +56,7 @@ class WorkProseClaim:
 class WorkList:
     role: str
     access_date: str
-    inputs: dict  # {"qa_prep_version": int, "files": {rel_path: "sha256:..."}}
+    inputs: dict  # {"qa_prep_version": int, "scope": str, "files": {rel_path: "sha256:..."}}
     sources: list[WorkSource]
     prose_claims: list[WorkProseClaim]
 
@@ -140,21 +140,27 @@ def _sha256(path: Path) -> str:
     return "sha256:" + hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def manifest_files(rc: RoleConfig) -> dict[str, str]:
-    """sha256 of every file qa-prep consumes, by role-dir-relative path. The prose
-    dir is globbed in sorted order so an ADDED prose file shows up as a new key
-    (detected by validate_run's input-freshness check)."""
+def manifest_files(rc: RoleConfig, scope: str = "tiered") -> dict[str, str]:
+    """sha256 of every file qa-prep consumes for `scope`, by role-dir-relative path.
+    A source-only run (scope == "sources") never scans prose, so its manifest omits the
+    prose glob — otherwise an unrelated prose edit between qa-prep and qa-report would
+    falsely reject the run. For prose-inclusive scopes the prose dir is globbed in
+    sorted order so an ADDED prose file shows up as a new key (detected by
+    validate_run's input-freshness check)."""
     out = {
         "role.yaml": _sha256(rc.role_dir / "role.yaml"),
         "spine/sources.yaml": _sha256(rc.spine_path("sources.yaml")),
     }
-    for md in sorted((rc.role_dir / "prose").glob("*.md")):
-        out[f"prose/{md.name}"] = _sha256(md)
+    if scope != "sources":
+        for md in sorted((rc.role_dir / "prose").glob("*.md")):
+            out[f"prose/{md.name}"] = _sha256(md)
     return out
 
 
-def build_manifest(rc: RoleConfig) -> dict:
-    return {"qa_prep_version": QA_PREP_VERSION, "files": manifest_files(rc)}
+def build_manifest(rc: RoleConfig, scope: str = "tiered") -> dict:
+    # `scope` is persisted so check_input_freshness rebuilds the SAME file set at report
+    # time (a source-only manifest must stay prose-free, or report would see prose as added).
+    return {"qa_prep_version": QA_PREP_VERSION, "scope": scope, "files": manifest_files(rc, scope)}
 
 
 # Universal volatile categories from prompts/caio-framework.md:59 (spec §4). A role
@@ -281,7 +287,7 @@ def build_worklist(role_yaml: Path, scope: str = "tiered") -> WorkList:
 
     prose_claims = [] if scope == "sources" else scan_prose_claims(rc)
     return WorkList(
-        role=rc.id, access_date=sources.access_date, inputs=build_manifest(rc),
+        role=rc.id, access_date=sources.access_date, inputs=build_manifest(rc, scope),
         sources=work_sources, prose_claims=prose_claims,
     )
 
@@ -314,7 +320,10 @@ def _fid(f) -> str | None:
 
 
 def check_input_freshness(rc: RoleConfig, wl: WorkList, fnd: Findings, now: datetime) -> list[str]:
-    current = build_manifest(rc)
+    # Rebuild the manifest for the work-list's own scope so a source-only run (prose-free
+    # manifest) is not rejected by an unrelated prose edit; pre-scope work-lists default to
+    # "tiered" (the full file set), so they validate exactly as before.
+    current = build_manifest(rc, wl.inputs.get("scope", "tiered"))
     fails: list[str] = []
     if wl.inputs.get("qa_prep_version") != current["qa_prep_version"]:
         fails.append(
