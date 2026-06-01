@@ -209,3 +209,17 @@ Can ship as one cohesive PR (the task is a single scoped unit) or split into gen
 - Restyling/unifying the five roles to one §4 format (a separate post-migration effort, like citation unification).
 - Structuring anything beyond Section 4.
 - Prompt deltas for the four roles (authored only when a role is regenerated).
+
+## 11. Implementation notes (deviations from this spec)
+
+Two engine additions surfaced during the data migrations and were folded in as further legacy-override knobs (each defaulting to cio so the regression gate held):
+
+- **Per-table `note_header`** (spine field on `CrosswalkTable`, default `"Note"`). coo's note columns are `Alignment note` (Tables A/B/D) and `How it re-weights` (Table C) — two different headers within one role — so the header had to be per-table in the spine (alongside `target_header`), not a role-level `crosswalks:` knob. cio/cto/cpo/ciso omit it.
+- **`separator_style` knob** (`crosswalks:` block, `compact` default / `padded`). cpo and ciso's committed §4 outputs use hand-formatted separators whose dash run matches each header cell's inner width (`len(header)+2`); `compact` (cio/coo/cto) emits `|---|`. The renderer derives the separator from the shared header-cell list, so the knob is the only addition needed.
+
+Two **competency-name reconciliations** amended the byte-exact premise for the name-rendering roles (the spine is canonical — its names match the §1-3 headings — and the old §4 prose carried stale copies; rendering §4 from the spine corrects them, which is the "labels can't drift" integrity working as intended):
+
+- **coo**: one name (C-02 → `…Second-in-Command Effectiveness`), corrected in §4 and the lone stale part-2 matrix row. User-approved.
+- **cto**: six abbreviated names (C-02, C-06, C-09, C-11, C-12, C-14) reconciled to the spine canonical forms across §4 (24 cells) and the part-2 coverage matrix (5 rows). User-approved "full reconcile."
+
+cpo and ciso migrated fully byte-identical (cpo's prose names already matched the spine; ciso renders bare `{id}` cells, so no name can drift).
