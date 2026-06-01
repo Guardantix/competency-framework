@@ -1,4 +1,4 @@
-status: provisional
+status: stable
 capabilities:
   - id: CAP-strategy-roadmapping
     state: active

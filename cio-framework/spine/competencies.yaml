@@ -86,7 +86,7 @@ competencies:
     primary_kpi_refs: [M-13, M-14, M-08, M-07]
     weighting: "strongly TtB; governance component is balanced."
     provenance: "Absorbs candidate #7. AI regulatory obligations are cross-referenced to C-13 and Section 10."
-    maps_to: [CAP-data-management, CAP-ai-ml-productization]
+    maps_to: [CAP-data-management, CAP-analytics-experimentation, CAP-ai-ml-productization]
 
   - id: C-09
     name: Delivery Operating Model and Engineering Culture
