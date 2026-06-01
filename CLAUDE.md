@@ -45,6 +45,8 @@ There is no build/lint/test toolchain. Two operations matter:
 
    **Other roles:** no role remains in the legacy `_shared/_scratch/output` shape — all five have migrated to the spine/prose render. coo's legacy `_assemble.py` is retained under `coo-framework/_scratch/` as a historical record, now superseded by the spine render.
 
+3. **Follow-up-research QA (live; all roles):** the second QA half beside the static `audit`. `qa-prep <role>` builds a deterministic, hashed work-list from `spine/sources.yaml` + `prose/*.md`; the `/research-qa` skill (repo-local, in `.claude/skills/`) dispatches a web subagent (per `prompts/_qa/research-qa.md`) that re-verifies sources/regulations/benchmarks live and writes `_qa-findings.yaml`; `qa-report <role>` runs the shared `validate_run` suite (input-freshness via a hashed input manifest, completeness/exactly-once, evidence incl. deep `ok`, anchor uniqueness, date-consistency, status↔tag binding) and renders `_scratch/_qa-research-report.md`. `qa-fix <role>` is opt-in, fail-closed, and transactional: it tags prose-anchored claims and re-renders, restoring prose + output (and the rendered `_shared/*.md` views) on any failure. Standalone (not wired into `audit`/`validate`/CI); proven against `ciso`. Spec: `docs/superpowers/specs/2026-06-01-research-qa-agent-design.md`.
+
 ## Architecture: the parts are one report
 
 The single most important thing to understand spans multiple files: **the three output parts form one document held together by cross-file referential integrity.** This is *why* the audit scripts exist.
