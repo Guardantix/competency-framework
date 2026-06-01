@@ -53,6 +53,10 @@ class RoleConfig:
     # {view: separate} -> standalone _shared/archetypes.md (cto); {view: embedded} ->
     # the roster folds into the competencies view (coo).
     archetypes: dict | None = None
+    # Per-role Section 4 crosswalk format chrome (spec §3.2). Empty -> cio defaults
+    # (section heading, ### tables, Competency/Tag headers, "{id} {name}" cells,
+    # Medium->Med). Legacy override only; new roles leave this empty.
+    crosswalks: dict = field(default_factory=dict)
 
     def spine_path(self, name: str) -> Path:
         return self.role_dir / "spine" / name
@@ -99,4 +103,5 @@ def load_role(role_yaml: Path) -> RoleConfig:
         contract_views=raw.get("contract_views", {}),
         references=raw.get("references", {}),
         archetypes=raw.get("archetypes"),
+        crosswalks=raw.get("crosswalks", {}),
     )
