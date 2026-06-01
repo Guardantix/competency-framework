@@ -89,7 +89,10 @@ def render_sources_view(sources: Sources, chrome: dict[str, str]) -> str:
             # {marker} (the same datum §14 renders). Emit each only when present, so
             # cto shows its type marker (and no empty "— ." artifact) and the
             # publisher-keyed roles render byte-identically to before.
-            head = f"{num}. **{s.title}**"
+            if s.sid is not None and s.sid != n:
+                head = f"{num}\\. **{s.title}**"
+            else:
+                head = f"{num}. **{s.title}**"
             if s.publisher:
                 head += f" — {s.publisher}."
             head += f" {s.url}"

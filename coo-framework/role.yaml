@@ -25,11 +25,11 @@ term_rules:
 # so the entry template uses {sid}; the §14 list numeral and inline tokens both read the sid.
 references:
   grouped: true
-  entry_template: "{sid}. {title} {url}"
+  entry_template: "{sid}\\. {title} {url}"
   section_heading: "## Section 14. References"
   group_heading: "### {name}"
   group_heading_blanks: 0
-  entry_id_regex: "^(\\d+)\\.\\s"
+  entry_id_regex: "^(\\d+)\\\\[.]\\s"
 # coo embeds the Bennett and Miles archetype roster (A-01..A-07) inside the competencies view.
 archetypes:
   model: "Bennett and Miles (Second in Command)"

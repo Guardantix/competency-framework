@@ -77,7 +77,7 @@ def test_sources_view_renders_sid_and_marker_and_keeps_publisher_branch():
         Sources("2026-05-29", "intro", [SourceGroup("G", [cto_src, cio_src])]),
         {"preamble": "p", "notes": "n"},
     )
-    assert "54. **DX Bench** https://ex.com/dx [P]" in out
+    assert "54\\. **DX Bench** https://ex.com/dx [P]" in out
     assert "2. **ITIL 4** — PeopleCert. https://ex.com/itil" in out
 
 

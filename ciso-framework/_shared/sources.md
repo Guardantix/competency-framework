@@ -52,14 +52,14 @@ Type tags: STD = standard/framework; REG = regulator/authority; GOV = governance
 
 30. **Verizon 2025 Data Breach Investigations Report (DBIR), 18th annual edition.** https://www.verizon.com/business/resources/reports/dbir/
 31. **ISC2 Cybersecurity Workforce Study 2025, Dec 2025 (skills-gap focus).** https://www.isc2.org/Insights/2025/12/2025-ISC2-Cybersecurity-Workforce-Study
-35. **IBM Cost of a Data Breach Report 2025 (global average US$4.44M; ~241-day lifecycle).** https://www.ibm.com/reports/data-breach
-36. **IANS Research and Artico Search, 2025 Security Budget Benchmark (security at 10.9% of IT budget).** https://www.prnewswire.com/news-releases/ians-research-and-artico-search-release-security-budget-benchmark-report-302521455.html
+35\. **IBM Cost of a Data Breach Report 2025 (global average US$4.44M; ~241-day lifecycle).** https://www.ibm.com/reports/data-breach
+36\. **IANS Research and Artico Search, 2025 Security Budget Benchmark (security at 10.9% of IT budget).** https://www.prnewswire.com/news-releases/ians-research-and-artico-search-release-security-budget-benchmark-report-302521455.html
 
 ## Group 5 — Executive-search and leadership (public structure only, per the Crosswalk Integrity Protocol)
 
-32. **Korn Ferry Leadership Architect public structure (4 Factors, 12 Clusters, 38 Competencies).** https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
-33. **Spencer Stuart, public CISO-role and board-readiness articles.** https://www.spencerstuart.com/what-we-do/functional-roles/technology-officer/chief-information-security-officer
-34. **Gartner, Outcome-Driven Metrics (ODM), Protection-Level Agreements (PLAs), and CISO-effectiveness research (public).** https://www.gartner.com/en/information-technology/glossary/outcome-driven-metrics
+32\. **Korn Ferry Leadership Architect public structure (4 Factors, 12 Clusters, 38 Competencies).** https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
+33\. **Spencer Stuart, public CISO-role and board-readiness articles.** https://www.spencerstuart.com/what-we-do/functional-roles/technology-officer/chief-information-security-officer
+34\. **Gartner, Outcome-Driven Metrics (ODM), Protection-Level Agreements (PLAs), and CISO-effectiveness research (public).** https://www.gartner.com/en/information-technology/glossary/outcome-driven-metrics
 
 ---
 
