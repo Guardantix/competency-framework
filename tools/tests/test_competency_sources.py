@@ -15,11 +15,17 @@ def test_each_role_has_14_competencies():
 
 def test_known_names_parse_per_format():
     cs = CompetencySources(REPO)
-    assert cs.competency("cio", "C-01").name == "Enterprise Technology Strategy and Roadmapping"
-    assert cs.competency("cto", "C-01").name == "Technology Vision, Strategy and Bets"
-    assert cs.competency("cpo", "C-01").name == "Product Vision and Strategy"
-    assert cs.competency("coo", "C-01").name == "Operating Strategy and Execution"
-    assert cs.competency("ciso", "C-01").name == "Enterprise Security Strategy and Roadmapping"
+
+    def name(role: str, c_id: str) -> str:
+        comp = cs.competency(role, c_id)
+        assert comp is not None, f"{role} {c_id} not found"
+        return comp.name
+
+    assert name("cio", "C-01") == "Enterprise Technology Strategy and Roadmapping"
+    assert name("cto", "C-01") == "Technology Vision, Strategy and Bets"
+    assert name("cpo", "C-01") == "Product Vision and Strategy"
+    assert name("coo", "C-01") == "Operating Strategy and Execution"
+    assert name("ciso", "C-01") == "Enterprise Security Strategy and Roadmapping"
 
 
 def test_unknown_role_raises():

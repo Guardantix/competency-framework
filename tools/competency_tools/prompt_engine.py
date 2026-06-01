@@ -26,7 +26,7 @@ def parse_delta_blocks(text: str) -> dict[str, str]:
 def render_prompt(core: str, blocks: dict[str, str], cfg: dict[str, str]) -> str:
     tables = {"cfg": cfg, "delta": blocks}
 
-    def repl(m: re.Match) -> str:
+    def repl(m: re.Match[str]) -> str:
         return tables[m.group(1)].get(m.group(2), m.group(0))
 
     result = _TOKEN.sub(repl, core)
