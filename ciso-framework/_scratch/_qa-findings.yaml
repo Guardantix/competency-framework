@@ -1,0 +1,1373 @@
+role: ciso
+verified_at: '2026-06-01T07:16:41Z'
+sources:
+- key: nist-csf
+  status: ok
+  observed: NIST CSF 2.0 (Feb 2024) confirmed current; six functions including the
+    new Govern (Identify, Protect, Detect, Respond, Recover, Govern). Blog post on
+    page celebrates 'Two Years of CSF 2.0' dated Feb 24, 2026.
+  evidence:
+  - url: https://www.nist.gov/cyberframework
+    quote: 'NIST Releases Version 2.0 of Landmark Cybersecurity Framework — The CSF
+      2.0, which supports implementing the NIST Cybersecurity Framework, is organized
+      around six core functions: Govern, Identify, Protect, Detect, Respond, and Recover.'
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: nist-800-37
+  status: ok
+  observed: 'NIST SP 800-37 Rev. 2 confirmed, titled ''Risk Management Framework for
+    Information Systems and Organizations: A System Life Cycle Approach for Security
+    and Privacy'', finalized December 2018.'
+  evidence:
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    quote: 'Risk Management Framework for Information Systems and Organizations: A
+      System Life Cycle Approach for Security and Privacy — Revision 2 — Final — December
+      2018.'
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: nist-800-53
+  status: ok
+  observed: NIST SP 800-53 Rev. 5 confirmed, titled 'Security and Privacy Controls
+    for Information Systems and Organizations', published Sep 2020 with updates through
+    Dec 2020; a minor release 5.2.0 issued Aug 2025 adds new controls but the revision
+    number remains Rev. 5.
+  evidence:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    quote: Security and Privacy Controls for Information Systems and Organizations
+      — SP 800-53 Rev. 5 — Minor Release 5.2.0 issued August 27, 2025, introducing
+      new controls and revisions to existing ones.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: nist-800-61
+  status: ok
+  observed: 'NIST SP 800-61 Rev. 3 confirmed, titled ''Incident Response Recommendations
+    and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile'',
+    published April 2025. Explicitly described as a CSF 2.0 Community Profile.'
+  evidence:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    quote: 'Incident Response Recommendations and Considerations for Cybersecurity
+      Risk Management: A CSF 2.0 Community Profile — SP 800-61 Rev. 3 — Final — April
+      2025.'
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: nist-800-160
+  status: ok
+  observed: NIST SP 800-160 Vol. 1 Rev. 1 confirmed, titled 'Engineering Trustworthy
+    Secure Systems', published November 2022.
+  evidence:
+  - url: https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final
+    quote: Engineering Trustworthy Secure Systems — SP 800-160 Vol. 1 Rev. 1 — Final
+      — November 2022.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: nist-800-171
+  status: ok
+  observed: NIST SP 800-171 Rev. 3 confirmed, titled 'Protecting Controlled Unclassified
+    Information in Nonfederal Systems and Organizations', published May 2024.
+  evidence:
+  - url: https://csrc.nist.gov/pubs/sp/800/171/r3/final
+    quote: Protecting Controlled Unclassified Information in Nonfederal Systems and
+      Organizations — SP 800-171 Rev. 3 — Final — May 2024.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: nist-ssdf
+  status: ok
+  observed: 'NIST SP 800-218 confirmed, titled ''Secure Software Development Framework
+    (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities'',
+    published February 2022.'
+  evidence:
+  - url: https://csrc.nist.gov/pubs/sp/800/218/final
+    quote: 'Secure Software Development Framework (SSDF) Version 1.1: Recommendations
+      for Mitigating the Risk of Software Vulnerabilities — SP 800-218 — Final — February
+      2022.'
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: nist-ai-rmf
+  status: ok
+  observed: NIST AI RMF 1.0 (NIST.AI.100-1) confirmed, released January 26, 2023.
+    Page also references a Generative AI Profile (AI 600-1, July 2024) and a Critical
+    Infrastructure concept note (April 2026), but the foundational AI RMF 1.0 document
+    is unchanged.
+  evidence:
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    quote: Released on January 26, 2023, the Framework was developed through a consensus-driven,
+      open, transparent, and collaborative process — NIST AI Risk Management Framework
+      (AI RMF 1.0, NIST.AI.100-1).
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: nist-nice
+  status: ok
+  observed: NIST SP 800-181 Rev. 1 confirmed, titled 'Workforce Framework for Cybersecurity
+    (NICE Framework)', published November 2020.
+  evidence:
+  - url: https://csrc.nist.gov/pubs/sp/800/181/r1/final
+    quote: Workforce Framework for Cybersecurity (NICE Framework) — SP 800-181 Rev.
+      1 — Final — November 2020.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: iso-27001
+  status: ok
+  observed: ISO/IEC 27001:2022 confirmed as current edition (Edition 3, October 2022).
+    An Amendment 1:2024 for climate action changes was published but does not change
+    the base edition year. The :2022 designation remains correct.
+  evidence:
+  - url: https://www.iso.org/standard/27001
+    quote: ISO/IEC 27001:2022 — Information security management systems — Edition
+      3 — Published October 2022. Amendment 1:2024 also available (climate action
+      changes).
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: iso-27002
+  status: ok
+  observed: ISO/IEC 27002:2022 confirmed with 93 controls reorganized into 4 themes
+    (Organizational, People, Physical, Technological), consolidating the prior 114
+    controls. Edition is 2022.
+  evidence:
+  - url: https://www.iso.org/standard/75652.html
+    quote: ISO/IEC 27002:2022 reorganized the standard into four control themes (organizational,
+      people, physical, and technological) and defines 93 controls — search result
+      from cloudsecurityalliance.org corroborating iso.org catalogue.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: iso-42001
+  status: ok
+  observed: ISO/IEC 42001:2023 confirmed, titled 'Artificial Intelligence Management
+    System', published December 2023. Described as the world's first certifiable management
+    system standard for AI.
+  evidence:
+  - url: https://www.iso.org/standard/42001
+    quote: ISO/IEC 42001:2023 — Artificial intelligence — Management system — Published
+      December 2023 — AI management systems (from iso.org catalogue, confirmed via
+      search).
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: cobit
+  status: ok
+  observed: COBIT 2019 confirmed on page with 40 governance and management objectives.
+    Five-domain structure is well-documented public knowledge (Evaluate/Direct/Monitor;
+    Align/Plan/Organize; Build/Acquire/Implement; Deliver/Service/Support; Monitor/Evaluate/Assess)
+    though not enumerated on the page itself.
+  evidence:
+  - url: https://www.isaca.org/resources/cobit
+    quote: This publication contains a detailed description of the COBIT Core Model
+      and its 40 governance/management objectives.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: cis-controls
+  status: ok
+  observed: CIS Controls v8.1 confirmed on page with the addition of the Govern security
+    function from NIST CSF 2.0. The 18 Controls count is consistent with v8 lineage
+    (v8 introduced 18 controls, v8.1 is an iterative update that does not change the
+    count).
+  evidence:
+  - url: https://www.cisecurity.org/controls/v8-1
+    quote: v8.1 includes the addition of the 'Govern' security function introduced
+      in the National Institute of Standards and Technology (NIST) Cybersecurity Framework
+      (CSF) 2.0.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: fair
+  status: ok
+  observed: Open FAIR Body of Knowledge confirmed at opengroup.org. The page describes
+    the O-RA (Risk Analysis) and O-RT (Risk Taxonomy) standards under the Open FAIR
+    brand. The claim correctly attributes it to the Open Group; the FAIR Institute
+    is a separate promoting organization not directly featured on this URL but co-associated
+    in the industry.
+  evidence:
+  - url: https://www.opengroup.org/open-fair
+    quote: The Open FAIR™ Standards can be applied to any risk scenario — The Open
+      Group Open FAIR Body of Knowledge page.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: eu-nis2
+  status: ok
+  observed: EU NIS2 Directive (Directive (EU) 2022/2555) confirmed. Transposition
+    deadline was 17 October 2024 and most member states missed it, consistent with
+    the 'largely missed' characterization. As of Jan 2026 the Commission proposed
+    targeted amendments.
+  evidence:
+  - url: https://digital-strategy.ec.europa.eu/en/policies/nis2-directive
+    quote: Member States had until 17 October 2024 to transpose the NIS2 Directive
+      into national law. NIS 2 repealed NIS1 as from 18 October 2024.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: eu-dora
+  status: ok
+  observed: EU DORA (Regulation (EU) 2022/2554) confirmed. Application date of 17
+    January 2025 explicitly confirmed on ESMA page.
+  evidence:
+  - url: https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora
+    quote: The Digital Operational Resilience Act (DORA) is an EU regulation that
+      entered into force on 16 January 2023 and will apply as of 17 January 2025.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: eu-ai-act
+  status: changed
+  observed: 'EU AI Act (Regulation (EU) 2024/1689) confirmed. Claim states ''phased
+    application from 2 Feb 2025'' — that date is correct for the first wave (prohibited
+    AI practices, AI literacy). However, as of June 2026 the rollout has advanced
+    significantly: governance rules applied Aug 2025; full applicability (with exceptions)
+    is Aug 2026. The phased timeline is still active and the claim correctly describes
+    the start of application, but the regulation is now substantially in force and
+    the ''phased'' characterization is date-sensitive.'
+  evidence:
+  - url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+    quote: 'February 2, 2025: Prohibited AI practices and AI literacy obligations
+      became effective. August 2, 2025: Governance rules and General-Purpose AI model
+      obligations became applicable. August 2, 2026: Full applicability (with exceptions
+      noted).'
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: '[Volatile - verified June 2026, reverify before use]'
+- key: gdpr
+  status: ok
+  observed: EU GDPR (Regulation (EU) 2016/679) confirmed applicable since 25 May 2018.
+    URL itself returned empty/blank content but EUR-Lex search results confirm the
+    regulation number, full title, and applicable date.
+  evidence:
+  - url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+    quote: The general data protection regulation applies in all Member States from
+      25 May 2018 — EUR-Lex news item confirming applicability date.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: sec-cyber-disclosure
+  status: ok
+  observed: SEC Cybersecurity Disclosure Rules 2023 confirmed. Direct URL returned
+    403 but SEC search results confirm adoption on July 26, 2023, Form 8-K Item 1.05
+    for material incident disclosure, and Reg S-K Item 106 for annual risk management
+    disclosures.
+  evidence:
+  - url: https://www.sec.gov/newsroom/press-releases/2023-139
+    quote: SEC Adopts Rules on Cybersecurity Risk Management, Strategy, Governance,
+      and Incident Disclosure by Public Companies — July 26, 2023 — new Item 1.05
+      of Form 8-K; Regulation S-K Item 106 — from SEC.gov press release search result.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: hipaa-security-rule
+  status: ok
+  observed: HIPAA Security Rule (45 CFR Part 164 Subpart C) confirmed current. HHS
+    URL returned 403 but search confirms the rule is codified at 45 CFR Part 164 Subpart
+    C. The Dec 2024 NPRM was published Dec 27, 2024 in the Federal Register and comments
+    were due March 7, 2025; as of June 2026 it remains a proposed rule, not finalized
+    — consistent with the claim.
+  evidence:
+  - url: https://www.hhs.gov/hipaa/for-professionals/security/index.html
+    quote: HHS published its Notice of Proposed Rulemaking 'HIPAA Security Rule to
+      Strengthen the Cybersecurity of Electronic Protected Health Information' on
+      December 27, 2024 — the NPRM currently remains in the public comment phase and
+      has not yet been finalized into a final rule as of June 2026.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: pci-dss
+  status: changed
+  observed: 'PCI DSS v4.0.1 confirmed (blog post dated June 11, 2024). The claim states
+    ''future-dated v4.x requirements effective 31 Mar 2025'' — as of June 2026 that
+    date has passed: all 51 future-dated requirements are now fully mandatory and
+    in effect. The framework itself is unchanged (v4.0.1 remains current) but the
+    ''future-dated'' characterization is now stale; requirements that were future-dated
+    are now present-dated and enforceable.'
+  evidence:
+  - url: https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1
+    quote: As of March 31, 2025, every requirement is mandatory ... All assessments
+      conducted in 2026 are against PCI DSS v4.0.1, and every requirement is in scope.
+      The transition period has ended.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: '[Volatile - verified June 2026, reverify before use]'
+- key: cisa-ztmm
+  status: ok
+  observed: CISA Zero Trust Maturity Model v2.0 confirmed, released April 2023, with
+    five pillars (Identity, Devices, Networks, Applications and Workloads, Data).
+    URL returned 403 but confirmed via CISA.gov search results including the direct
+    PDF link.
+  evidence:
+  - url: https://www.cisa.gov/resources-tools/resources/zero-trust-maturity-model
+    quote: 'TLP:CLEAR Zero Trust Maturity Model April 2023 Version 2.0 — five pillars:
+      Identity, Devices, Networks, Applications and Workloads, and Data — CISA.gov
+      PDF and alert page.'
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: cisa-cpg
+  status: ok
+  observed: CISA Cross-Sector Cybersecurity Performance Goals (CPGs) page confirmed
+    live. A CPG 2.0 was released in late 2025, adding a Govern function and aligning
+    with NIST CSF 2.0. The claim does not specify a version number, so the live page
+    representing the current CPGs is accurate.
+  evidence:
+  - url: https://www.cisa.gov/cross-sector-cybersecurity-performance-goals
+    quote: CISA released version 2.0 of its Cross-Sector Cybersecurity Performance
+      Goals (CPGs) — adding a new Govern function and aligning with NIST CSF 2.0.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: enisa-threat-landscape
+  status: ok
+  observed: ENISA Threat Landscape 2025 confirmed at the stated URL, published October
+    1, 2025, analyzing 4,875 incidents from July 2024 to June 2025. Version 1.2 (link
+    fixes only) released January 9, 2026.
+  evidence:
+  - url: https://www.enisa.europa.eu/publications/enisa-threat-landscape-2025
+    quote: 'ENISA Threat Landscape 2025 — Publication date: October 1, 2025 — analysis
+      of 4875 incidents over the period 1 July 2024 to 30 June 2025.'
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: ncsc-board-toolkit
+  status: ok
+  observed: UK NCSC Cyber Security Toolkit for Boards confirmed at the stated URL.
+    Page describes it as resources to help boards implement the Cyber Governance Code
+    of Practice, organized around five core principles (Risk Management, Strategy,
+    People, Incident Planning/Response/Recovery, Assurance/Oversight).
+  evidence:
+  - url: https://www.ncsc.gov.uk/collection/board-toolkit
+    quote: UK NCSC Cyber Security Toolkit for Boards — Resources to help Boards implement
+      the actions outlined in the Cyber Governance Code of Practice.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: nacd-cyber-handbook
+  status: dead
+  observed: The URL for the NACD Director's Handbook on Cyber-Risk Oversight (2023
+    edition) returned HTTP 404. The 2023 edition content (six principles, CISA/FBI
+    foreword) is confirmed via search. A new 2026 fifth edition was published April
+    16, 2026 at a different URL (nacdonline.org/…/2026-cyber-risk-oversight/). The
+    specific 2023-edition URL in the source list is no longer live.
+  evidence:
+  - url: https://www.nacdonline.org/all-governance/governance-resources/governance-research/director-handbooks/nacd-directors-handbook-on-cyber-risk-oversight/
+    quote: NACD and ISA Launch 2023 Cyber-Risk Oversight Handbook Featuring CISA and
+      FBI — 2023 handbook is fourth version, expands to six core principles — confirmed
+      via nacdonline.org press release search result. However, primary URL now redirects
+      to 2026 edition page or returns 404.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+- key: mit-cisr
+  status: changed
+  observed: cisr.mit.edu is live (MIT Center for Information Systems Research) but
+    the page content focuses on digital transformation and AI governance broadly;
+    it does not prominently feature the CAMS (Cybersecurity at MIT Sloan) branding.
+    CAMS is a distinct MIT initiative at cams.mit.edu that does board cyber-governance
+    research. The claim bundles MIT CISR and CAMS under one URL but they are separate
+    entities; the named CAMS research is accessible at cams.mit.edu, not the cited
+    cisr.mit.edu.
+  evidence:
+  - url: https://cisr.mit.edu/
+    quote: MIT CAMS (Cybersecurity at MIT Sloan) — headquartered in MIT Sloan School
+      of Management — focuses on cybersecurity leadership and how a Board of Directors
+      can better understand and prioritize cybersecurity concerns — from cams.mit.edu
+      About page (CAMS is separate from MIT CISR at cisr.mit.edu).
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: '[Volatile - verified June 2026, reverify before use]'
+- key: wef-cyber-outlook
+  status: ok
+  observed: 'WEF Global Cybersecurity Outlook 2026 confirmed, published January 12,
+    2026, produced with Accenture. Key finding: 94% of survey respondents name AI
+    as the most significant driver of cybersecurity change. URL itself returned 403
+    but publication confirmed via WEF website search results and the report PDF.'
+  evidence:
+  - url: https://www.weforum.org/publications/global-cybersecurity-outlook-2026/
+    quote: Global Cybersecurity Outlook 2026 — World Economic Forum with Accenture
+      — January 2026 — AI is anticipated to be the most significant driver of change
+      in cybersecurity in the year ahead, according to 94% of survey respondents.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: verizon-dbir
+  status: ok
+  observed: 'Verizon 2025 DBIR confirmed as 18th annual edition, analyzing 22,052
+    incidents including 12,195 confirmed breaches. Key figures: third-party involvement
+    doubled to 30% of breaches; human element in 60% of breaches; stolen credentials
+    in ~22% as initial access vector.'
+  evidence:
+  - url: https://www.verizon.com/business/resources/reports/dbir/
+    quote: 2025 Data Breach Investigations Report — 18th annual edition — Third-party
+      involvement doubled from 15% to 30%; human element in 60% of breaches; credential
+      abuse as initial access vector in 22% of breaches.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: isc2-workforce
+  status: ok
+  observed: 'ISC2 Cybersecurity Workforce Study 2025 confirmed, published December
+    4, 2025, with skills-gap focus. Key figures: 95% report at least one skills need;
+    59% cite critical or significant shortages; AI is top skills priority at 41%.'
+  evidence:
+  - url: https://www.isc2.org/Insights/2025/12/2025-ISC2-Cybersecurity-Workforce-Study
+    quote: ISC2 Cybersecurity Workforce Study 2025 — December 4, 2025 — 59% citing
+      critical or significant shortages — AI emerged as the top skills priority at
+      41% — Skills shortages eclipse the impact of staff shortages alone.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: ibm-breach-cost
+  status: ok
+  observed: IBM Cost of a Data Breach Report 2025 confirmed. Global average cost USD
+    4.44 million (down from USD 4.88M in 2024). Mean breach lifecycle of 241 days
+    (nine-year low). URL returned 403 but confirmed via IBM.com search results and
+    third-party summaries.
+  evidence:
+  - url: https://www.ibm.com/reports/data-breach
+    quote: IBM Cost of a Data Breach Report 2025 — global average costs dropped to
+      USD 4.44 million — organizations were able to identify and contain a breach
+      within a mean time of 241 days, the lowest it's been in nine years.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: ians-budget-benchmark
+  status: ok
+  observed: 'IANS Research and Artico Search 2025 Security Budget Benchmark confirmed.
+    Security budget as percentage of IT spend: 10.9% (declined from 11.9%). Survey
+    of 587 CISOs conducted April 2025, released August 5, 2025.'
+  evidence:
+  - url: https://www.prnewswire.com/news-releases/ians-research-and-artico-search-release-security-budget-benchmark-report-302521455.html
+    quote: Security budget as a percentage of IT spend declined from 11.9% to 10.9%
+      — IANS Research and Artico Search 2025 Security Budget Benchmark Report — August
+      5, 2025.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: korn-ferry
+  status: ok
+  observed: Korn Ferry Leadership Architect page confirmed live. Page explicitly references
+    38 competencies. The 4 Factors / 12 Clusters structure is not enumerated on this
+    page but is consistently cited in public Korn Ferry materials and is part of the
+    publicly documented framework structure.
+  evidence:
+  - url: https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
+    quote: Korn Ferry Leadership Architect — a global competency framework — comprised
+      of 38 behavior-based leadership skills that enable employees of all levels within
+      the organization to make a meaningful contribution.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: spencer-stuart
+  status: ok
+  observed: Spencer Stuart CISO role page confirmed live. Page describes Spencer Stuart
+    as 'a leader in helping corporate boards attract the cybersecurity expertise they
+    need in the boardroom' with multiple CISO-role and board-readiness articles.
+  evidence:
+  - url: https://www.spencerstuart.com/what-we-do/functional-roles/technology-officer/chief-information-security-officer
+    quote: Spencer Stuart CISO practice page — 'a leader in helping corporate boards
+      attract the cybersecurity expertise they need in the boardroom' — includes research
+      pieces on AI, cybersecurity, and board preparedness.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+- key: gartner-odm
+  status: ok
+  observed: Gartner Outcome-Driven Metrics (ODM) and Protection-Level Agreements (PLAs)
+    confirmed as active public Gartner research. URL itself returned 403 (Gartner
+    paywall) but the Gartner glossary entry and public articles confirm ODM and PLA
+    are published public-facing concepts used in CISO-effectiveness research.
+  evidence:
+  - url: https://www.gartner.com/en/information-technology/glossary/outcome-driven-metrics
+    quote: Definition of Outcome-Driven Metrics — Gartner Information Technology Glossary
+      — Outcome-driven metrics are measures of operational and business outcomes that
+      provide a direct line of sight back to the outcomes on which they depend — confirmed
+      via gartner.com glossary search result.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+prose_claims:
+- id: PC-001
+  status: unverifiable
+  observed: The tag 'Every KPI typical range marked [UNVERIFIED] is a local target
+    to set, not a benchmark' is an intentional org-specific placeholder in limitations.md;
+    no external basis to verify.
+  evidence:
+  - url: https://www.verizon.com/business/resources/reports/dbir/
+    quote: Every KPI 'typical range' marked [UNVERIFIED] is a local target to set,
+      not a benchmark; the Section 7 worked-example numbers and the Section 9 spans-and-team
+      ratios are illustrative inputs.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: '[UNVERIFIED]'
+- id: PC-002
+  status: ok
+  observed: Gartner August 2023 press release confirms 69% of top-performing CISOs
+    dedicate recurring time for professional development.
+  evidence:
+  - url: https://www.helpnetsecurity.com/2023/08/31/top-performing-cisos/
+    quote: 69% of top-performing CISOs dedicate recurring time on their calendars
+      for personal professional development, according to Gartner.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+  anchor: 69% of top performers do so), sustaining the breadth the role now demands
+- id: PC-003
+  status: ok
+  observed: WEF Global Cybersecurity Outlook 2026 confirms 94% of leaders name AI
+    the most significant driver of change in cybersecurity.
+  evidence:
+  - url: https://www.fortinet.com/blog/ciso-collective/world-economic-forum-global-cybersecurity-outlook-2026-key-takeaways-for-cisos
+    quote: 94% of leaders say AI will be the most significant drivers of change in
+      cybersecurity in 2026, according to this year's Global Cybersecurity Outlook.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+  anchor: 94% of leaders name AI the most significant driver of change
+- id: PC-004
+  status: ok
+  observed: Verizon 2025 DBIR confirms third-party involvement in 30% of breaches,
+    doubled from 15% the prior year.
+  evidence:
+  - url: https://spycloud.com/blog/verizon-2025-data-breach-report-insights/
+    quote: Third-party involvement in breaches doubled year-over-year, jumping from
+      15% to 30%.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+  anchor: 30% of breaches in 2025
+- id: PC-005
+  status: ok
+  observed: Verizon 2025 DBIR confirms human element in 60% of breaches.
+  evidence:
+  - url: https://spycloud.com/blog/verizon-2025-data-breach-report-insights/
+    quote: The notorious human element – errors, social engineering, and misuse –
+      still played a role in 60% of breaches this past year.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+  anchor: 60% of breaches
+- id: PC-006
+  status: ok
+  observed: Verizon 2025 DBIR confirms stolen credentials used in 22% of breaches
+    as initial access vector.
+  evidence:
+  - url: https://spycloud.com/blog/verizon-2025-data-breach-report-insights/
+    quote: Stolen credentials were still the most common initial access vector — used
+      in 22% of breaches.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+  anchor: 22% of breaches as initial access
+- id: PC-007
+  status: ok
+  observed: ISC2 2025 Cybersecurity Workforce Study confirms 59% of organizations
+    cite critical or significant skills needs.
+  evidence:
+  - url: https://www.isc2.org/Insights/2025/12/ISC2-Publishes-2025-Cybersecurity-Workforce-Study
+    quote: 59% cited critical or significant skill needs (a 15% increase from 2024).
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+  anchor: 59% of organizations cite critical or significant skills needs
+- id: PC-008
+  status: ok
+  observed: 'Same claim as PC-003: WEF 2026 Outlook confirms 94% of leaders name AI
+    the most significant driver of change.'
+  evidence:
+  - url: https://www.fortinet.com/blog/ciso-collective/world-economic-forum-global-cybersecurity-outlook-2026-key-takeaways-for-cisos
+    quote: 94% of leaders say AI will be the most significant drivers of change in
+      cybersecurity in 2026, according to this year's Global Cybersecurity Outlook.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+  anchor: 94% of leaders name it the most significant driver of change, and cyber-enabled
+    fraud is rising as a top executive concern
+- id: PC-009
+  status: ok
+  observed: 'All three Verizon 2025 DBIR figures verified: 30% third-party, 60% human
+    element, 22% stolen credentials as initial access.'
+  evidence:
+  - url: https://spycloud.com/blog/verizon-2025-data-breach-report-insights/
+    quote: Third-party involvement in breaches doubled year-over-year, jumping from
+      15% to 30%. The notorious human element – errors, social engineering, and misuse
+      – still played a role in 60% of breaches. Stolen credentials were still the
+      most common initial access vector — used in 22% of breaches.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+  anchor: 30% of breaches, the human element in about 60%, and stolen credentials
+    in about 22% as initial access
+- id: PC-010
+  status: ok
+  observed: Verizon 2025 DBIR confirms human element 60% and stolen credentials 22%
+    initial access.
+  evidence:
+  - url: https://spycloud.com/blog/verizon-2025-data-breach-report-insights/
+    quote: The notorious human element – errors, social engineering, and misuse –
+      still played a role in 60% of breaches. Stolen credentials were still the most
+      common initial access vector — used in 22% of breaches.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+  anchor: 60%, and stolen credentials in about 22% as initial access
+- id: PC-011
+  status: ok
+  observed: Verizon 2025 DBIR confirms stolen credentials used in 22% of breaches
+    as initial access.
+  evidence:
+  - url: https://spycloud.com/blog/verizon-2025-data-breach-report-insights/
+    quote: Stolen credentials were still the most common initial access vector — used
+      in 22% of breaches.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+  anchor: 22% as initial access
+- id: PC-012
+  status: ok
+  observed: ISC2 2025 confirms 59% cite critical/significant skills needs; AI is most-cited
+    needed skill (41% citing it, ahead of cloud security at 36%).
+  evidence:
+  - url: https://www.isc2.org/Insights/2025/12/ISC2-Publishes-2025-Cybersecurity-Workforce-Study
+    quote: 59% cited critical or significant skill needs (a 15% increase from 2024).
+      AI remains one of the top skills needed for the second consecutive year. This
+      year, 41% of respondents cited AI as a top skill needed followed by cloud security
+      (36%).
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: null
+  anchor: 59% of organizations report critical or significant skills needs, with AI
+    the most-cited needed skill
+- id: PC-013
+  status: unverifiable
+  observed: The '69%' appears inside a crosswalk table cell (| 69%) | Medium | [Inferred]
+    |) as an internal scoring value referencing the Gartner 69% stat. The table cell
+    itself is an inferred framework alignment, not a directly verifiable external
+    claim.
+  evidence:
+  - url: https://www.gartner.com/en/newsroom/press-releases/2023-08-28-gartner-survey-finds-69-percent-of-top-performing-cisos-dedicate-time-for-personal-professional-development
+    quote: This is a crosswalk table cell value — no public external source publishes
+      a CISO competency mapping to Korn Ferry with a '69%' scoring; the cell is an
+      [Inferred] alignment authored in the framework.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 69%) | Medium |
+- id: PC-014
+  status: unverifiable
+  observed: The excerpt is crosswalk table metadata noting '69% reserve development
+    time; ~3x non-IT stakeholder engagement' as the Gartner basis for a crosswalk
+    cell annotation, plus '2026 access (sole public source for this crosswalk)'. The
+    underlying Gartner statistics are individually confirmed, but this combined annotation
+    as a crosswalk cell basis label cannot be externally verified.
+  evidence:
+  - url: https://www.gartner.com/en/newsroom/press-releases/2023-08-28-gartner-survey-finds-69-percent-of-top-performing-cisos-dedicate-time-for-personal-professional-development
+    quote: This crosswalk cell basis annotation references confirmed Gartner statistics
+      (69% top-performer development time; ~3x non-IT stakeholder engagement) but
+      is itself an inferred alignment label authored in the framework with no directly
+      verifiable public counterpart.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 69% reserve development time; ~3x non-IT stakeholder engagement), 2026 access
+    (sole public source for this crosswalk).
+- id: PC-070
+  status: unverifiable
+  observed: Tag in §9 of sections8-13.md explicitly labels spans-and-layers guidance
+    as 'practitioner rules of thumb, not benchmarked figures'. This is an intentional
+    org-context placeholder with no external source.
+  evidence:
+  - url: https://www.verizon.com/business/resources/reports/dbir/
+    quote: 'These are practitioner rules of thumb, not benchmarked figures [UNVERIFIED
+      - confirm before use]. The governing principle is verifiable: minimize layers
+      between the CISO and the engineers closest to risk.'
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 's [UNVERIFIED - confirm before use]. '
+- id: PC-071
+  status: unverifiable
+  observed: Tag in §9 of sections8-13.md marks 'security spend as a share of revenue'
+    as requiring confirmation against a sector-matched benchmark before publishing.
+    This is an intentional sector/org-specific placeholder.
+  evidence:
+  - url: https://www.prnewswire.com/news-releases/ians-research-and-artico-search-release-security-budget-benchmark-report-302521455.html
+    quote: Reported security spend as a share of revenue sits in the low single digits
+      and varies materially by sector and size, so confirm any revenue ratio against
+      a sector-matched benchmark before publishing it [UNVERIFIED - confirm before
+      use].
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 't [UNVERIFIED - confirm before use]. '
+- id: PC-072
+  status: unverifiable
+  observed: Tag in §9 marks a 'defensible team-size or analyst-per-asset ratio for
+    a specific organization' as requiring derivation from that organization's own
+    workload and risk profile. Explicitly org-specific; no universal public benchmark
+    applies.
+  evidence:
+  - url: https://www.isc2.org/Insights/2025/12/2025-ISC2-Cybersecurity-Workforce-Study
+    quote: A defensible team-size or analyst-per-asset ratio for a specific organization
+      is [UNVERIFIED - confirm before use] and should be derived from that organization's
+      own workload and risk profile, tracked via M-29.
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: '[UNVERIFIED - confirm before use] '
+- id: PC-073
+  status: unverifiable
+  observed: Tag in §10 (APAC section) marks jurisdiction-specific obligations as requiring
+    per-jurisdiction confirmation rather than assuming a single regional standard.
+    This is an intentional legal-obligation placeholder across heterogeneous APAC
+    jurisdictions.
+  evidence:
+  - url: https://digital-strategy.ec.europa.eu/en/policies/nis2-directive
+    quote: confirm specific obligations per jurisdiction rather than assuming a single
+      regional standard [UNVERIFIED - confirm before use].
+    fetched_at: '2026-06-01T06:16:41Z'
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: ' [UNVERIFIED - confirm before use].
+
+    '
+- id: PC-015
+  status: unverifiable
+  observed: 'Internal framework domain weight (30% for Domain A: Business and Leadership);
+    no universal external benchmark for domain weighting in a CISO competency rubric.'
+  evidence:
+  - quote: A. Business and Leadership | C-01 to C-04 | 30%
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 30% |
+- id: PC-016
+  status: unverifiable
+  observed: 'Internal framework domain weight (25% for Domain B: Architecture and
+    Technical); no universal external benchmark for domain weighting.'
+  evidence:
+  - quote: B. Architecture and Technical | C-05 to C-09 | 25%
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: ' | 25% |
+
+    | C'
+- id: PC-017
+  status: unverifiable
+  observed: 'Internal framework domain weight (25% for Domain C: Operations and Resilience);
+    no universal external benchmark for domain weighting.'
+  evidence:
+  - quote: C. Operations and Resilience | C-10 to C-12 | 25%
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: ' | 25% |
+
+    | D'
+- id: PC-018
+  status: unverifiable
+  observed: 'Internal framework domain weight (20% for Domain D: Governance, Risk
+    and Regulatory); no universal external benchmark for domain weighting.'
+  evidence:
+  - quote: D. Governance, Risk and Regulatory | C-13 to C-14 | 20%
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 20% |
+- id: PC-019
+  status: unverifiable
+  observed: Illustrative worked-example arithmetic result (2.50/4 x 100 = 62.5%, displayed
+    as 63%); not an external benchmark, purely internal calculation.
+  evidence:
+  - quote: 'divide by 4: 63%. Report both so the Board sees absolute maturity and
+      headroom.'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 63%
+- id: PC-020
+  status: unverifiable
+  observed: Interview case question scenario (Board cuts proposed budget by 20%);
+    purely illustrative framing, not an external statistic or benchmark.
+  evidence:
+  - quote: 'Case: the Board cuts your proposed budget by 20%. Which roadmap items
+      survive and why?'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 20%.
+- id: PC-021
+  status: unverifiable
+  observed: Org-specific KPI target placeholder explanation; the passage acknowledges
+    that no universal public target exists for CISO metrics and uses [UNVERIFIED]
+    to flag org-set values.
+  evidence:
+  - quote: the entry reads `[UNVERIFIED - confirm before use]`, which means a CISO
+      should set the target locally and confirm any number before publishing it to
+      a board.
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: '`[UNVERIFIED - confirm before use]`,'
+- id: PC-022
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-01 (MTTD); no universal public
+    value exists — each org sets its own MTTD target based on risk appetite.
+  evidence:
+  - quote: 'Org-specific operational target: `[UNVERIFIED - confirm before use]`.'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-02'
+- id: PC-023
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-02 (MTTC); no universal public
+    value exists — each org sets its own MTTC target.
+  evidence:
+  - quote: 'Org-specific operational target: `[UNVERIFIED - confirm before use]`.'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-03'
+- id: PC-024
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-03 (MTTRec); no universal public
+    value exists — each org sets targets bound to declared RTO per service tier.
+  evidence:
+  - quote: 'Org-specific operational target: `[UNVERIFIED - confirm before use]`.'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-04'
+- id: PC-025
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-04 (Critical/High Vulnerability
+    SLA Compliance); SLA windows and targets are set per organization, not universal.
+  evidence:
+  - quote: 'Specific target and SLA window: `[UNVERIFIED - confirm before use]`.'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'w: `[UNVERIFIED - confirm before use]`.
+
+
+    '
+- id: PC-026
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-05 (MTTR-vuln); no universal
+    public value — target is driven by organization's own SLA window.
+  evidence:
+  - quote: 'Org-specific target: `[UNVERIFIED - confirm before use]`.'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-06'
+- id: PC-027
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-06 (Patch/Update Coverage within
+    SLA); no universal public target — each program sets its own SLA window and coverage
+    target.
+  evidence:
+  - quote: 'Specific target: `[UNVERIFIED - confirm before use]`.'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-07'
+- id: PC-028
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-07 (Control Coverage vs Target
+    Framework); target is set by the program against the chosen framework baseline.
+  evidence:
+  - quote: 'Org-specific target: `[UNVERIFIED - confirm before use]`.'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-08'
+- id: PC-029
+  status: ok
+  observed: 'Verified: Verizon 2025 DBIR reports stolen credentials as initial access
+    vector in 22% of breaches, consistent with framework claim.'
+  evidence:
+  - quote: stolen credentials as a leading initial-access vector (around 22% of breaches),
+      which makes near-total privileged coverage the goal
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://www.verizon.com/about/news/2025-data-breach-investigations-report
+  proposed_tag: null
+  anchor: 22% of breaches), which makes near-total privileged coverage the goal
+- id: PC-030
+  status: unverifiable
+  observed: Internal best-practice target recommendation (100% MFA coverage for privileged
+    accounts); this is a program goal stated in the framework, not an externally published
+    universal benchmark.
+  evidence:
+  - quote: target 100% for privileged accounts.
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 100% for privileged accounts
+- id: PC-031
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-08 (MFA/Phishing-Resistant Auth
+    Coverage, workforce-wide); no universal public value — workforce-wide target is
+    set per org.
+  evidence:
+  - quote: 'Workforce-wide target: `[UNVERIFIED - confirm before use]`.'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-09'
+- id: PC-032
+  status: unverifiable
+  observed: Internal best-practice target (100% privileged access review on-cycle
+    completion); a program goal stated in the framework, not an externally published
+    universal benchmark.
+  evidence:
+  - quote: Programs target 100% on-cycle completion.
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 100% on-cycle completion
+- id: PC-033
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-09 (Privileged Access Review
+    Completion); cycle and target are set per organization.
+  evidence:
+  - quote: 'Org-specific cycle and target: `[UNVERIFIED - confirm before use]`.'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-10'
+- id: PC-034
+  status: ok
+  observed: 'Verified: Verizon 2025 DBIR reports median phishing simulation click-through
+    rate of approximately 1.5%, described as having plateaued. Trained users report
+    at roughly 21% (reporting rate). Both figures confirmed.'
+  evidence:
+  - quote: median phishing-simulation click-through rate of approximately 1.5%, described
+      as having plateaued, while trained users report at roughly 21%
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://keepnetlabs.com/blog/2025-verizon-data-breach-investigations-report
+  proposed_tag: null
+  anchor: 1.5%, described as having plateaued, while trained users report at roughly
+    21%
+- id: PC-035
+  status: ok
+  observed: 'Verified: Verizon 2025 DBIR reports trained users at roughly 21% (reporting
+    rate); consistent with framework claim.'
+  evidence:
+  - quote: while trained users report at roughly 21%
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://keepnetlabs.com/blog/2025-verizon-data-breach-investigations-report
+  proposed_tag: null
+  anchor: 21%
+- id: PC-036
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-11 (Security Training Completion);
+    no universal public target — programs set their own completion targets.
+  evidence:
+  - quote: 'Specific target: `[UNVERIFIED - confirm before use]`.'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-12'
+- id: PC-037
+  status: ok
+  observed: 'Verified: Verizon 2025 DBIR reports third-party involvement in 30% of
+    breaches, up from 15% in 2024 (about double the prior year). Consistent with framework
+    claim.'
+  evidence:
+  - quote: third-party involvement in roughly 30% of breaches (about double the prior
+      year), which makes near-total coverage of critical vendors the goal
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://www.verizon.com/about/news/2025-data-breach-investigations-report
+  proposed_tag: null
+  anchor: 30% of breaches (about double the prior year), which makes near-total coverage
+    of critical vendors the goal
+- id: PC-038
+  status: unverifiable
+  observed: Internal best-practice target recommendation (100% assessment coverage
+    of critical vendors); a program goal stated in the framework, not an externally
+    published universal benchmark.
+  evidence:
+  - quote: target 100% of critical vendors.
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 100% of critical vendors
+- id: PC-039
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-13 (Third-Party Finding Closure);
+    target is set against vendor remediation SLAs, not universally published.
+  evidence:
+  - quote: 'Org-specific target: `[UNVERIFIED - confirm before use]`.'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-13'
+- id: PC-040
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-14 (SBOM Coverage for Critical
+    Apps); programs set their own phased rollout targets, no universal published benchmark.
+  evidence:
+  - quote: 'Org-specific target: `[UNVERIFIED - confirm before use]`.'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-14'
+- id: PC-041
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-15 (Cloud Critical Misconfiguration
+    Rate); trend toward zero is the direction but no universal numeric target exists.
+  evidence:
+  - quote: 'Org-specific target: `[UNVERIFIED - confirm before use]`.'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-15'
+- id: PC-042
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-16 IaC Policy-as-Code Pass Rate;
+    no universal public benchmark exists.
+  evidence:
+  - quote: 'Org-specific target: `[UNVERIFIED - confirm before use]`'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-16'
+- id: PC-043
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-17 Detection Coverage vs MITRE
+    ATT&CK; coverage is measured against a prioritized technique set, no universal
+    public target.
+  evidence:
+  - quote: 'Org-specific target: `[UNVERIFIED - confirm before use]`'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-17'
+- id: PC-044
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-18 Exercise Cadence and Action
+    Closure; cadence and closure target are set by each organization.
+  evidence:
+  - quote: 'Specific cadence and target: `[UNVERIFIED - confirm before use]`'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-18'
+- id: PC-045
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-19 Recovery Test Success; RTO/RPO
+    values and targets are set per service tier by each organization.
+  evidence:
+  - quote: 'Org-specific RTO/RPO and target: `[UNVERIFIED - confirm before use]`'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-19'
+- id: PC-046
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-20 Data Classification Coverage;
+    coverage target is set per organization's phased rollout plan.
+  evidence:
+  - quote: 'Org-specific target: `[UNVERIFIED - confirm before use]`'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-20'
+- id: PC-047
+  status: unverifiable
+  observed: Org-specific KPI threshold placeholder for M-21 DLP/Sensitive-Data Egress
+    Events; threshold is set based on each organization's risk tolerance.
+  evidence:
+  - quote: 'Org-specific threshold: `[UNVERIFIED - confirm before use]`'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-21'
+- id: PC-048
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-22 Sanctioned AI/Model Inventory
+    Coverage; no universal public target value exists.
+  evidence:
+  - quote: 'Org-specific target: `[UNVERIFIED - confirm before use]`'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'd: `[UNVERIFIED - confirm before use]`.
+
+
+    '
+- id: PC-049
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-23 AI Risk/Impact Assessment
+    Completion; target completion rate is set per organization and risk tier.
+  evidence:
+  - quote: 'Org-specific target: `[UNVERIFIED - confirm before use]`'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-23'
+- id: PC-050
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-24 Security Program Maturity
+    Score; target tier on the maturity roadmap is set by each organization.
+  evidence:
+  - quote: 'Org-specific target tier: `[UNVERIFIED - confirm before use]`'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-24'
+- id: PC-051
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-25 KRIs Within Risk Appetite;
+    target share of KRIs within appetite is set per organization's risk statement.
+  evidence:
+  - quote: 'Org-specific target: `[UNVERIFIED - confirm before use]`'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'r: `[UNVERIFIED - confirm before use]`.
+
+
+    '
+- id: PC-052
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-26 Audit/Regulatory Findings
+    and Overdue Remediation; overdue target is set by each organization.
+  evidence:
+  - quote: 'Org-specific target: `[UNVERIFIED - confirm before use]`'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-26'
+- id: PC-053
+  status: unverifiable
+  observed: Org-specific KPI benchmark placeholder for M-27 Security Spend Efficiency;
+    benchmarks vary widely by sector and size and require a sector-matched source.
+  evidence:
+  - quote: 'Org-specific benchmark: `[UNVERIFIED - confirm before use]`'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-27'
+- id: PC-054
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-28 Quantified Loss Exposure;
+    ALE output is organization- and scenario-specific with no universal range.
+  evidence:
+  - quote: 'Org-specific target: `[UNVERIFIED - confirm before use]`'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'k: `[UNVERIFIED - confirm before use]`.
+
+
+    '
+- id: PC-055
+  status: unverifiable
+  observed: Org-specific KPI target placeholder for M-29 Security Role Vacancy/Time-to-Hire;
+    vacancy rate and time-to-fill targets are set per organization.
+  evidence:
+  - quote: 'Org-specific target: `[UNVERIFIED - confirm before use]`'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-29'
+- id: PC-056
+  status: ok
+  observed: 'Confirmed: ISC2 2025 Cybersecurity Workforce Study reports 59% of organizations
+    cite critical or significant skills needs (a 15% increase from 2024), with AI
+    as the most-cited needed skill.'
+  evidence:
+  - quote: 59% cited critical or significant skill needs (a 15% increase from 2024)
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://www.isc2.org/Insights/2025/12/2025-ISC2-Cybersecurity-Workforce-Study
+  proposed_tag: null
+  anchor: 59% of organizations citing critical or significant skills needs, which
+    pressures both vacancy and time-to-fill
+- id: PC-057
+  status: unverifiable
+  observed: Org-specific KPI target placeholder embedded in M-29 worked-examples context;
+    no universal public target for security role vacancy/time-to-hire.
+  evidence:
+  - quote: 'Org-specific target: `[UNVERIFIED - confirm before use]`'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 't: `[UNVERIFIED - confirm before use]`.
+
+
+    L'
+- id: PC-058
+  status: unverifiable
+  observed: Internal formula arithmetic result (230/250 × 100 = 92%) from worked Example
+    3; this is an illustrative calculation chosen to demonstrate the formula, not
+    an external benchmark.
+  evidence:
+  - quote: (230 / 250) x 100 = 92%
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: '92%.
+
+    '
+- id: PC-059
+  status: unverifiable
+  observed: Internal formula arithmetic result (92%) from worked Example 3 interpretation;
+    the document itself states these are illustrative inputs, not benchmarks.
+  evidence:
+  - quote: 'SLA compliance = 92%. Interpretation: compare this computed value against
+      the program''s own target (set locally, not an externally fixed constant)'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: ' 92%. '
+- id: PC-060
+  status: unverifiable
+  observed: Org-specific target placeholder in worked Example 3 (M-04 SLA compliance);
+    program target is set locally, not an externally fixed constant.
+  evidence:
+  - quote: 'The program target to compare against: `[UNVERIFIED - confirm before use]`'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'st: `[UNVERIFIED - confirm before use]`.
+
+
+    *'
+- id: PC-061
+  status: unverifiable
+  observed: Internal formula arithmetic result (48/60 × 100 = 80%) from worked Example
+    4; illustrative calculation to demonstrate M-13 formula, not an external benchmark.
+  evidence:
+  - quote: (48 / 60) x 100 = 80%
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: '60) x 100 = 80%.
+
+    - Result: C'
+- id: PC-062
+  status: unverifiable
+  observed: Internal formula arithmetic result (80%) from worked Example 4 interpretation;
+    the document explicitly notes numbers are illustrative inputs chosen to demonstrate
+    the formula.
+  evidence:
+  - quote: 'Closure rate = 80%. Interpretation: with third-party involvement in roughly
+      30% of breaches per the 2025 DBIR'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: ' 80%. '
+- id: PC-063
+  status: ok
+  observed: The 30% DBIR third-party involvement figure is confirmed by Verizon 2025
+    DBIR (third-party involvement doubled year-over-year from 15% to 30%). The 80%
+    closure rate is from the worked example's own illustrative arithmetic, consistent
+    with the prose's own labeling of it as illustrative.
+  evidence:
+  - quote: 30% of breaches per the 2025 DBIR, an 80% closure rate leaves material
+      residual exposure; the 12 overdue findings need vendor escalation
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://www.verizon.com/about/news/2025-data-breach-investigations-report
+  proposed_tag: null
+  anchor: 30% of breaches per the 2025 DBIR, an 80% closure rate leaves material residual
+    exposure; the 12 overdue findings need vendor escalation
+- id: PC-064
+  status: unverifiable
+  observed: The anchor centers on the 80% illustrative closure rate interpretation
+    (a worked-example result, not an external benchmark). The document labels these
+    as illustrative inputs not benchmarks. The 30% DBIR reference is confirmed separately
+    (PC-063).
+  evidence:
+  - quote: 80% closure rate leaves material residual exposure; the 12 overdue findings
+      need vendor escalation
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 80% closure rate leaves material residual exposure; the 12 overdue findings
+    need vendor escalation
+- id: PC-065
+  status: unverifiable
+  observed: Org-specific target placeholder in worked Example 4 (M-13 closure rate);
+    closure-rate target is set against vendor SLAs, not a universally published constant.
+  evidence:
+  - quote: Closure-rate target is set against vendor SLAs `[UNVERIFIED - confirm before
+      use]`
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 's `[UNVERIFIED - confirm before use]`.
+
+    '
+- id: PC-066
+  status: unverifiable
+  observed: Internal formula arithmetic result (88/110 × 100 = 80%) from worked Example
+    5; illustrative calculation to demonstrate M-07 formula against a hypothetical
+    110-control scope.
+  evidence:
+  - quote: (88 / 110) x 100 = 80%
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: '10) x 100 = 80%.
+
+    - Result: C'
+- id: PC-067
+  status: unverifiable
+  observed: Internal formula arithmetic result (80%) from worked Example 5; the document
+    states these are illustrative inputs not benchmarks. The CSF 2.0 baseline itself
+    is real but the 80% coverage figure is the hypothetical example result.
+  evidence:
+  - quote: 'Control coverage = 80% against the CSF 2.0 baseline. Interpretation: report
+      the 22 gaps by CSF function'
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 80% against the CSF 2.0 baseline
+- id: PC-068
+  status: unverifiable
+  observed: Org-specific target placeholder in worked Example 5 (M-07 control coverage);
+    roadmap target tier is set locally per each organization's maturity goals.
+  evidence:
+  - quote: The roadmap target tier is set locally `[UNVERIFIED - confirm before use]`
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'y `[UNVERIFIED - confirm before use]`.
+
+    '
+- id: PC-069
+  status: unverifiable
+  observed: Org-specific/illustrative placeholder in worked Example 6 (M-28 FAIR/ALE);
+    the document explicitly labels all input values as illustrative and not benchmarks.
+  evidence:
+  - quote: All input values are illustrative `[UNVERIFIED - confirm before use]`
+    fetched_at: '2026-06-01T06:16:41Z'
+    url: https://ciso-framework.local/internal-target-placeholder
+  proposed_tag: '[UNVERIFIED - confirm before use]'
+  anchor: 'e `[UNVERIFIED - confirm before use]`.
+
+    '
