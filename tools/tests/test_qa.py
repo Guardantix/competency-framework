@@ -7,23 +7,29 @@ from competency_tools import qa
 
 
 def write_fixture_role(root: Path, *, prose: str | None = None,
-                       qa_block: dict | None = None) -> Path:
-    """Write a minimal but complete role tree under `root`; return its role.yaml path."""
+                       qa_block: dict | None = None,
+                       claim_anchors: set[str] | None = None) -> Path:
+    """Write a minimal but complete role tree under `root`; return its role.yaml path.
+    `claim_anchors` is the set of source keys tagged `claim_anchor: true` (the QA `claim`
+    gate fires only on these); defaults to {"pci-dss"} so the prose fixtures that cite
+    [pci-dss] exercise the claim path. Pass an empty set to leave every source untagged."""
     (root / "spine").mkdir(parents=True, exist_ok=True)
     (root / "prose").mkdir(parents=True, exist_ok=True)
     (root / "_scratch").mkdir(parents=True, exist_ok=True)
+    anchors = {"pci-dss"} if claim_anchors is None else claim_anchors
+    src_list: list[dict[str, object]] = [
+        {"key": "pci-dss", "publisher": "", "url": "https://example.org/pci",
+         "title": "PCI DSS v4.0.1, 2024; future-dated v4.x effective 31 Mar 2025."},
+        {"key": "nist-csf", "publisher": "", "url": "https://example.org/csf",
+         "title": "NIST CSF 2.0, 2024."},
+    ]
+    for s in src_list:
+        if s["key"] in anchors:
+            s["claim_anchor"] = True
     sources = {
         "access_date": "2026-05-29",
         "intro": "Sources.",
-        "groups": [{
-            "name": "Standards",
-            "sources": [
-                {"key": "pci-dss", "publisher": "", "url": "https://example.org/pci",
-                 "title": "PCI DSS v4.0.1, 2024; future-dated v4.x effective 31 Mar 2025."},
-                {"key": "nist-csf", "publisher": "", "url": "https://example.org/csf",
-                 "title": "NIST CSF 2.0, 2024."},
-            ],
-        }],
+        "groups": [{"name": "Standards", "sources": src_list}],
     }
     (root / "spine" / "sources.yaml").write_text(
         yaml.safe_dump(sources, sort_keys=False), encoding="utf-8")
@@ -231,6 +237,52 @@ def test_scan_claim_requires_citation_in_clause(tmp_path):
     rc = load_role(write_fixture_role(tmp_path, prose=prose))
     claims = [c for c in qa.scan_prose_claims(rc) if c.kind == "claim"]
     assert [c.anchor for c in claims] == ["241-day mean breach lifecycle on monitored surfaces"]
+
+
+def test_scan_claim_gated_on_claim_anchor_source(tmp_path):
+    # PR #33 review: bare citation-adjacency over-fired on internal cadences whose clause ends
+    # on a framework/standard citation ("Practice drill (30-60 days) [wcag]"). The fix also
+    # requires the cited source to be a claim_anchor benchmark. Same prose, two source taggings:
+    # the day-count cadence citing the UNtagged nist-csf is suppressed; flip nist-csf to a
+    # claim_anchor and it fires — proving the discriminator is the source, not the number shape.
+    from competency_tools.config import load_role
+    prose = (
+        "Practice drill (30 to 60 days): map the controls to the framework [nist-csf].\n\n"
+        "The mean breach lifecycle was 241 days last year [pci-dss].\n"
+    )
+    rc = load_role(write_fixture_role(tmp_path / "default", prose=prose))  # only pci-dss anchored
+    assert [c.anchor for c in qa.scan_prose_claims(rc) if c.kind == "claim"] == ["241 days last year"]
+
+    rc2 = load_role(write_fixture_role(
+        tmp_path / "both", prose=prose, claim_anchors={"pci-dss", "nist-csf"}))
+    assert sorted(c.anchor for c in qa.scan_prose_claims(rc2) if c.kind == "claim") == [
+        "241 days last year",
+        "60 days): map the controls to the framework",  # _CLAIM_RE matches "60 days" in the range
+    ]
+
+
+def test_scan_claim_hyphenated_spelled_number_not_suffix_matched(tmp_path):
+    # gemini PR #33 review: a spelled-out day-count must not match as the suffix of a larger
+    # hyphenated number — "twenty-four days" must NOT fire as "four days". The (?<![\w-])
+    # lookbehind enforces this even though the cited source is an anchored benchmark.
+    from competency_tools.config import load_role
+    prose = "The outage lasted twenty-four days last quarter [pci-dss].\n"
+    rc = load_role(write_fixture_role(tmp_path, prose=prose))  # pci-dss anchored
+    assert [c for c in qa.scan_prose_claims(rc) if c.kind == "claim"] == []
+
+
+def test_claim_anchor_notice_flags_untagged_candidate(tmp_path):
+    # validate's fail-closed safety net: a claim-shaped figure citing a source with NO
+    # claim_anchor setting is surfaced as a possible missed external claim, so a benchmark left
+    # untagged does not drift silently. The same figure citing an anchored source is silent.
+    from competency_tools.config import load_role
+    prose = "Spend fell to 10.9 percent of the IT budget [nist-csf].\n"
+    rc = load_role(write_fixture_role(tmp_path / "untagged", prose=prose, claim_anchors=set()))
+    notices = qa.claim_anchor_notices(rc)
+    assert len(notices) == 1 and "[nist-csf]" in notices[0]
+    rc2 = load_role(write_fixture_role(
+        tmp_path / "tagged", prose=prose, claim_anchors={"nist-csf"}))
+    assert qa.claim_anchor_notices(rc2) == []
 
 
 def test_apply_fix_inserts_claim_tag_at_clause_end(tmp_path, monkeypatch):
@@ -725,7 +777,7 @@ def test_apply_fix_rolls_back_on_render_failure(tmp_path, monkeypatch):
     role_yaml = _prep_clean_for_fix(tmp_path, monkeypatch)
     before_prose = (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8")
 
-    def boom(_role_yaml):
+    def boom(*_):
         raise RuntimeError("render exploded")
 
     monkeypatch.setattr(qa, "render_role", boom)
@@ -746,7 +798,7 @@ def test_apply_fix_rolls_back_shared_views_on_render_failure(tmp_path, monkeypat
     (shared / "competencies.md").write_text("ORIGINAL VIEW\n", encoding="utf-8")
     before_prose = (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8")
 
-    def boom_after_shared(_role_yaml):
+    def boom_after_shared(*_):
         (shared / "competencies.md").write_text("MUTATED BY RENDER\n", encoding="utf-8")
         raise RuntimeError("render exploded after writing a shared view")
 

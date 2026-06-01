@@ -35,6 +35,17 @@ class Source:
     # ~16) — a per-source datum, not a fixed template literal. Default empty + a
     # template that omits ``{marker}`` (cio/coo) renders byte-identically to before.
     marker: str = ""
+    # QA claim gate (issue #31/#33): does a dated/numbered figure whose clause cites this
+    # source count as an EXTERNAL claim to re-verify? Three states, read only by qa.py:
+    #   True  -> a benchmark/report/regulation that publishes verifiable figures or windows
+    #            (IBM breach-cost days, IANS budget %, SEC's "four business days") — fires.
+    #   False -> a framework/standard/method cited for its structure, where an adjacent
+    #            number is the role's own internal cadence ("Practice drill (30-60 days)
+    #            [wcag]") — never fires; the explicit False also silences validate's notice.
+    #   None (absent) -> unreviewed; never fires (fail-closed, so qa-fix cannot stamp a tag
+    #            onto canonical prose), but validate surfaces it as a "possible missed claim"
+    #            so a new benchmark left untagged does not drift silently. Never rendered.
+    claim_anchor: bool | None = None
 
 
 @dataclass

@@ -11,6 +11,7 @@ groups:
 - name: Product authorities and frameworks
   sources:
   - key: svpg
+    claim_anchor: false  # a product-operating-model method; adjacent "90 to 180 days" is a plan cadence
     title: 'Silicon Valley Product Group (Marty Cagan and partners). INSPIRED (2nd ed., 2017), EMPOWERED (2020), TRANSFORMED: Moving to the Product Operating Model (2024).'
     publisher: Silicon Valley Product Group
     url: https://www.svpg.com/books/
@@ -124,6 +125,7 @@ groups:
 - name: AI and data governance
   sources:
   - key: nist-ai-rmf
+    claim_anchor: false  # an AI-risk framework; adjacent "30-60 days" is a drill cadence
     title: NIST. AI Risk Management Framework 1.0 (NIST AI 100-1), January 2023.
     publisher: NIST
     url: https://www.nist.gov/itl/ai-risk-management-framework
@@ -176,6 +178,7 @@ groups:
     url: https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-accessibility-act-eaa_en
     confidence: High
   - key: wcag
+    claim_anchor: false  # an accessibility standard; adjacent "30-60 days" is a drill cadence
     title: 'W3C. Web Content Accessibility Guidelines: WCAG 2.1 (2018) and WCAG 2.2 (5 October 2023).'
     publisher: W3C
     url: https://www.w3.org/TR/WCAG22/

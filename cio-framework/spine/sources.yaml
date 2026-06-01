@@ -38,6 +38,7 @@ groups:
         ref_note: Released April 2022; enterprise architecture and the ADM.
         confidence: High
       - key: sfia-9
+        claim_anchor: false  # a skills framework; adjacent "30 to 60 days" is a drill cadence
         title: SFIA 9
         publisher: SFIA Foundation
         url: https://sfia-online.org/en/sfia-9/sfia-9
@@ -56,6 +57,7 @@ groups:
         ref_note: Extends FinOps to broader technology spend.
         confidence: High
       - key: dora-devops
+        claim_anchor: true   # publishes elite-tier benchmarks (lead time, ~19% elite share)
         title: Accelerate State of DevOps Report 2024
         publisher: "DORA (DevOps, Four Keys) / Google Cloud"
         url: https://dora.dev/research/2024/dora-report/
@@ -232,6 +234,7 @@ groups:
   - name: Research and analyst
     sources:
       - key: gartner-cio-agenda
+        claim_anchor: true   # publishes the ~48% digital-initiative success benchmark
         title: Gartner 2026 CIO Agenda ("A.R.T.")
         publisher: Gartner
         url: https://www.gartner.com/en/articles/cio-agenda

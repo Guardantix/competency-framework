@@ -305,6 +305,12 @@ def main(argv: list[str] | None = None) -> int:
         if problems:
             print("VALIDATE FAIL:\n  - " + "\n  - ".join(problems))
             return 1
+        from .qa import claim_anchor_notices
+
+        notices = claim_anchor_notices(rc)
+        if notices:
+            print(f"validate {args.role}: NOTICE — possible missed external claim(s):\n  - "
+                  + "\n  - ".join(notices))
         cw_path = rc_dir / "spine" / "crosswalks.yaml"
         cw_note = ""
         if cw_path.exists():

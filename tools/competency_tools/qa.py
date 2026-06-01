@@ -15,6 +15,13 @@ from .config import RoleConfig, load_role
 from .models import load_sources
 from .render import format_citation, render_role
 
+# 4: the `kind: claim` citation gate now also requires the cited source to be a
+#    `claim_anchor: true` benchmark (PR #33 review). Bare citation-adjacency over-fired on
+#    internal cadences whose clause happens to end on a framework/standard citation
+#    ("Practice drill (30-60 days) [wcag]", "Over 90 to 180 days ... [svpg]"): real in cpo
+#    (×3) and cio (×1), not just the ciso the PR validated. Keying on the source's type
+#    (fail-closed: untagged never fires) suppresses those without losing single-value
+#    benchmarks (241 days [ibm], four business days [sec], 48 percent [gartner]).
 # 3: scan_prose_claims also emits `kind: claim` for citation-attributed dated/numbered
 #    assertions the `%`-glyph stat scanner misses — day-counts/regulatory windows ("241
 #    days", "four business days") and spelled-out percentages ("10.9 percent") (issue #31).
@@ -22,7 +29,7 @@ from .render import format_citation, render_role
 #    and gives stats a separate insert offset (PR #30 review). A version change invalidates
 #    pre-existing work-lists, forcing a re-prep so committed findings cannot drift from the
 #    current scanner.
-QA_PREP_VERSION = 3
+QA_PREP_VERSION = 4
 DEFAULT_RUN_WINDOW_HOURS = 48
 
 WORKLIST_NAME = "_qa-worklist.yaml"
@@ -212,11 +219,13 @@ _STAT_RE = re.compile(r"\d+(?:\.\d+)?\s?%")
 # "four business days"). Hours/weeks/months are deliberately out — in this corpus those
 # are exclusively internal worked-example results (MTTD/MTTR) and methodology cadences,
 # not externally-attributed benchmarks. These forms are ambiguous with internal usage
-# ("60-day plan", "100 percent target"), so scan_prose_claims gates them on an adjacent
-# source citation (the external-attribution signal) — see there.
+# ("60-day plan", "100 percent target"), so scan_prose_claims gates them on a citation to
+# a `claim_anchor` benchmark source (the external-attribution signal) — see there.
+# The (?<![\w-]) on the day-count branch stops a spelled-out number from matching as the
+# suffix of a larger hyphenated one ("four days" inside "twenty-four days") (PR #33 review).
 _CLAIM_RE = re.compile(
     r"\b\d+(?:\.\d+)?\s+percent\b"
-    r"|\b(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)"
+    r"|(?<![\w-])\b(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)"
     r"[\s-]+(?:business[\s-]+)?days?\b",
     re.I,
 )
@@ -300,13 +309,16 @@ def _stat_clause_end(text: str, end: int) -> int:
 
 
 def _emit_clause_claim(text: str, m: re.Match, kind: str, rel: str,
-                       feats: list[tuple[str, int, int, str, str]]) -> None:
+                       feats: list[tuple[str, int, int, str, str]],
+                       end: int | None = None) -> None:
     """Append a clause-terminated feature (a `stat` glyph-% or a `claim` dated/numbered
     assertion). Both splice their tag at the clause end, so both go through the same
     extraction: drop computed/table-cell internals, find the clause end, and trim trailing
     space. The kind-specific gate (which terminator counts as "external") is applied by the
-    caller before calling in."""
-    end = _stat_clause_end(text, m.end())
+    caller before calling in. The caller may pass a pre-computed `end` (the claim path
+    already locates the clause end for its citation gate) to avoid re-scanning."""
+    if end is None:
+        end = _stat_clause_end(text, m.end())
     # A freshness tag immediately after the feature (the clause terminates on a
     # [Volatile]/[UNVERIFIED]) means that tag claim already owns re-stamping for this
     # number. Emitting a separate feature too would let qa-fix append a second, redundant
@@ -316,6 +328,26 @@ def _emit_clause_claim(text: str, m: re.Match, kind: str, rel: str,
     while end > m.end() and text[end - 1].isspace():  # no trailing space in the anchor
         end -= 1
     feats.append((rel, m.start(), end, kind, text))
+
+
+def _iter_claim_candidates(text: str):
+    """Yield (m, end, source_key) for every _CLAIM_RE match whose clause is citation-
+    terminated — i.e. it is not a computed/table-cell internal, and its clause end (the
+    next '['/'\\n'/'. ') lands on a real source citation '[key]', not a freshness tag and
+    not a sentence/EOF boundary. `source_key` is the key inside that bracket; the caller
+    applies the claim_anchor gate (scan_prose_claims emits, claim_anchor_notices reports).
+    A non-citation terminator means an internal cadence/worked-example/target and is not
+    yielded at all."""
+    for m in _CLAIM_RE.finditer(text):
+        if _is_computed_stat(text, m.start()) or _in_table_row(text, m.start()):
+            continue
+        end = _stat_clause_end(text, m.end())
+        if end >= len(text) or text[end] != "[" or _TAG_RE.match(text, end):
+            continue  # internal cadence/example/target, or subsumed by an existing tag
+        close = text.find("]", end)
+        if close == -1:
+            continue
+        yield m, end, text[end + 1:close]
 
 
 def scan_prose_claims(rc: RoleConfig) -> list[WorkProseClaim]:
@@ -328,20 +360,28 @@ def scan_prose_claims(rc: RoleConfig) -> list[WorkProseClaim]:
     # by that tag.
     #
     # The `claim` kind (day-counts/regulatory windows + spelled-out percentages, _CLAIM_RE)
-    # is gated on an ADJACENT SOURCE CITATION: a numbered/dated assertion becomes a verifiable
-    # external claim only when its clause terminates on a `[source-key]` citation. That is the
-    # external-attribution signal (the framework's own "cite external facts" rule) and is what
-    # keeps the worklist from exploding with internal usages that share the same shape —
-    # methodology cadences ("60-day plan", "30-day baseline"), worked-example results ("36
-    # hours", "1.5 days"), and stated internal targets ("at or near 100 percent;"), none of
-    # which carry a terminating citation. Glyph `%` stats are NOT citation-gated (the glyph is
-    # itself a strong statistic signal); the spelled-out "N percent" form is weaker, so it
-    # rides the citation-gated claim path rather than broadening _STAT_RE.
+    # is gated TWICE: its clause must terminate on a `[source-key]` citation (_iter_claim_
+    # candidates) AND that source must be a `claim_anchor: true` benchmark. Bare citation-
+    # adjacency alone over-fired (PR #33 review): an internal cadence whose clause happens to
+    # end on a framework/standard citation — "Practice drill (30-60 days) [wcag]", "Over 90 to
+    # 180 days, transition teams ... [svpg]", "Practice drill (30 to 60 days): ... [sfia-9]" —
+    # looks identical to an external benchmark. Real in cpo (×3) and cio (×1), not just the
+    # ciso the PR first validated. The cited source's TYPE is the discriminator: a benchmark/
+    # report/regulation that publishes the figure (ibm-breach-cost, ians-budget-benchmark,
+    # sec-cyber-disclosure, gartner-cio-agenda, dora-devops) fires; a framework/standard cited
+    # for its method (wcag, sfia-9, svpg, nist-ai-rmf), where the adjacent number is the role's
+    # own cadence, does not. The gate is FAIL-CLOSED: an untagged source never fires, so qa-fix
+    # can never stamp a tag onto canonical prose by accident; validate surfaces untagged-but-
+    # claim-adjacent sources as "possible missed claim" (claim_anchor_notices) so a new
+    # benchmark left untagged does not drift silently. Glyph `%` stats are NOT gated at all (the
+    # glyph is itself a strong statistic signal); the spelled-out "N percent" form is weaker, so
+    # it rides this gated claim path rather than broadening _STAT_RE.
     #
     # One internal class remains deferred: stated internal "targets" written WITH a glyph %
     # (e.g. "target 100% for privileged accounts") still match _STAT_RE and lack a non-web-claim
     # convention to separate them from external figures (issue #32). Any change here bumps
     # QA_PREP_VERSION.
+    anchor = {s.key: s.claim_anchor for s in load_sources(rc.spine_path("sources.yaml")).iter_sources()}
     feats: list[tuple[str, int, int, str, str]] = []  # (relpath, start, end, kind, text)
     for md in sorted((rc.role_dir / "prose").glob("*.md")):
         text = md.read_text(encoding="utf-8")
@@ -353,17 +393,9 @@ def scan_prose_claims(rc: RoleConfig) -> list[WorkProseClaim]:
             if _is_computed_stat(text, m.start()) or _in_table_row(text, m.start()):
                 continue  # internal: formula/worked-example arithmetic or table-cell value
             _emit_clause_claim(text, m, "stat", rel, feats)  # glyph % — no citation gate
-        for m in _CLAIM_RE.finditer(text):
-            if _is_computed_stat(text, m.start()) or _in_table_row(text, m.start()):
-                continue
-            # External-attribution gate: only emit when the clause terminates on a source
-            # citation '['. A non-citation terminator ('. '/'\n'/EOF) means an internal
-            # cadence/worked-example/target, which is correctly skipped. (A '[' that is a
-            # freshness tag is handled as the subsumed case inside _emit_clause_claim.)
-            end = _stat_clause_end(text, m.end())
-            if end >= len(text) or text[end] != "[":
-                continue
-            _emit_clause_claim(text, m, "claim", rel, feats)
+        for m, end, key in _iter_claim_candidates(text):
+            if anchor.get(key) is True:  # fail-closed: only an explicit benchmark fires
+                _emit_clause_claim(text, m, "claim", rel, feats, end)
     feats.sort(key=lambda f: (f[0], f[1]))
     claims: list[WorkProseClaim] = []
     for i, (rel, s, e, kind, text) in enumerate(feats, start=1):
@@ -377,6 +409,26 @@ def scan_prose_claims(rc: RoleConfig) -> list[WorkProseClaim]:
             insert_at=(e - lo) if kind in ("stat", "claim") else None,
         ))
     return claims
+
+
+def claim_anchor_notices(rc: RoleConfig) -> list[str]:
+    """Non-fatal diagnostic for `validate`: a dated/numbered figure whose clause cites a
+    source with NO `claim_anchor` setting (state None). Such a figure neither fires (fail-
+    closed) nor is confirmed internal, so it may be a real external claim left undiscovered.
+    Surfacing it means a newly-added benchmark that someone forgot to tag shows up as a
+    "possible missed claim" instead of drifting silently. An explicit `claim_anchor: false`
+    (a reviewed internal cadence/standard) is silent here, so once every claim-adjacent
+    source is classified this list is empty."""
+    anchor = {s.key: s.claim_anchor for s in load_sources(rc.spine_path("sources.yaml")).iter_sources()}
+    out: list[str] = []
+    for md in sorted((rc.role_dir / "prose").glob("*.md")):
+        text = md.read_text(encoding="utf-8")
+        for m, _, key in _iter_claim_candidates(text):
+            if anchor.get(key) is None:
+                out.append(
+                    f"prose/{md.name}: {m.group(0)!r} cites untagged source [{key}] — set "
+                    f"claim_anchor: true (external benchmark) or false (internal) in sources.yaml")
+    return out
 
 
 def build_worklist(role_yaml: Path, scope: str = "tiered") -> WorkList:
@@ -419,7 +471,18 @@ def _now() -> datetime:  # indirection so tests can freeze the clock
     return datetime.now(timezone.utc)  # noqa: UP017 — keep timezone importable as qa.timezone
 
 
-_CHECKS = []  # registry of post-freshness checks: (rc, wl, fnd, now) -> list[str]
+@dataclass
+class _RunCtx:
+    """The inputs every qa-report check shares. Bundled into one object so each check reads
+    only the fields it needs (ctx.wl, ctx.fnd, ...) instead of carrying a uniform four-arg
+    signature with unused parameters."""
+    rc: RoleConfig
+    wl: WorkList
+    fnd: Findings
+    now: datetime
+
+
+_CHECKS = []  # registry of post-freshness checks: (ctx: _RunCtx) -> list[str]
 
 
 def _check(fn):
@@ -432,15 +495,18 @@ def _all_findings(fnd: Findings):
     yield from fnd.prose_claims
 
 
-def _fid(f) -> str | None:
-    return getattr(f, "key", None) or getattr(f, "id", None)
+def _fid(f) -> str:
+    # SourceFinding always has a (non-empty) `key`, ProseFinding an `id`; the `or ""` only
+    # narrows the type away from None for the dict-key/format-string uses below.
+    return getattr(f, "key", None) or getattr(f, "id", None) or ""
 
 
-def check_input_freshness(rc: RoleConfig, wl: WorkList, fnd: Findings, now: datetime) -> list[str]:
+def check_input_freshness(ctx: _RunCtx) -> list[str]:
     # Rebuild the manifest for the work-list's own scope so a source-only run (prose-free
     # manifest) is not rejected by an unrelated prose edit; pre-scope work-lists default to
     # "tiered" (the full file set), so they validate exactly as before.
-    current = build_manifest(rc, wl.inputs.get("scope", "tiered"))
+    wl = ctx.wl
+    current = build_manifest(ctx.rc, wl.inputs.get("scope", "tiered"))
     fails: list[str] = []
     if wl.inputs.get("qa_prep_version") != current["qa_prep_version"]:
         fails.append(
@@ -467,7 +533,8 @@ def _exactly_once(label: str, want: list[str], got: list[str]) -> list[str]:
 
 
 @_check
-def check_completeness(rc, wl, fnd, now) -> list[str]:
+def check_completeness(ctx: _RunCtx) -> list[str]:
+    wl, fnd = ctx.wl, ctx.fnd
     fails = _exactly_once("source", [s.key for s in wl.sources], [f.key for f in fnd.sources])
     fails += _exactly_once("prose-claim", [p.id for p in wl.prose_claims],
                            [f.id for f in fnd.prose_claims])
@@ -475,7 +542,8 @@ def check_completeness(rc, wl, fnd, now) -> list[str]:
 
 
 @_check
-def check_no_fabrication(rc, wl, fnd, now) -> list[str]:
+def check_no_fabrication(ctx: _RunCtx) -> list[str]:
+    wl, fnd = ctx.wl, ctx.fnd
     want_src = {s.key for s in wl.sources}
     want_pc = {p.id for p in wl.prose_claims}
     fails = [f"findings has unknown source key {f.key!r} (not in work-list)"
@@ -486,9 +554,9 @@ def check_no_fabrication(rc, wl, fnd, now) -> list[str]:
 
 
 @_check
-def check_tags_wellformed(rc, wl, fnd, now) -> list[str]:
+def check_tags_wellformed(ctx: _RunCtx) -> list[str]:
     fails = []
-    for f in _all_findings(fnd):
+    for f in _all_findings(ctx.fnd):
         t = f.proposed_tag
         if t is not None and not (_UNVERIFIED_RE.match(t) or _VOLATILE_RE.match(t)):
             fails.append(f"{_fid(f)}: malformed proposed_tag {t!r}")
@@ -496,7 +564,8 @@ def check_tags_wellformed(rc, wl, fnd, now) -> list[str]:
 
 
 @_check
-def check_evidence(rc, wl, fnd, now) -> list[str]:
+def check_evidence(ctx: _RunCtx) -> list[str]:
+    wl, fnd = ctx.wl, ctx.fnd
     tier = {s.key: s.tier for s in wl.sources}
     tier.update({p.id: p.tier for p in wl.prose_claims})
     fails = []
@@ -527,13 +596,13 @@ def validate_run(role_yaml: Path) -> list[str]:
         return [f"work-list role {wl.role!r} != {rc.id!r}"]
     if fnd.role != rc.id:
         return [f"findings role {fnd.role!r} != {rc.id!r}"]
-    now = _now()
-    fresh = check_input_freshness(rc, wl, fnd, now)
+    ctx = _RunCtx(rc=rc, wl=wl, fnd=fnd, now=_now())
+    fresh = check_input_freshness(ctx)
     if fresh:  # precondition: a stale work-list invalidates every other check
         return fresh
     out: list[str] = []
     for fn in _CHECKS:
-        out += fn(rc, wl, fnd, now)
+        out += fn(ctx)
     return out
 
 
@@ -548,7 +617,8 @@ def _parse_ts(s: str) -> datetime:
 
 
 @_check
-def check_anchor_uniqueness(rc, wl, fnd, now) -> list[str]:
+def check_anchor_uniqueness(ctx: _RunCtx) -> list[str]:
+    rc, wl, fnd = ctx.rc, ctx.wl, ctx.fnd
     wl_by_id = {p.id: p for p in wl.prose_claims}
     cache: dict[Path, str] = {}
     fails = []
@@ -568,7 +638,8 @@ def check_anchor_uniqueness(rc, wl, fnd, now) -> list[str]:
 
 
 @_check
-def check_date_consistency(rc, wl, fnd, now) -> list[str]:
+def check_date_consistency(ctx: _RunCtx) -> list[str]:
+    rc, fnd, now = ctx.rc, ctx.fnd, ctx.now
     fails = []
     try:
         vat = _parse_ts(fnd.verified_at)
@@ -601,7 +672,8 @@ def check_date_consistency(rc, wl, fnd, now) -> list[str]:
 
 
 @_check
-def check_status_tag_binding(rc, wl, fnd, now) -> list[str]:
+def check_status_tag_binding(ctx: _RunCtx) -> list[str]:
+    wl, fnd = ctx.wl, ctx.fnd
     kind = {p.id: p.kind for p in wl.prose_claims}
     fails = []
     for f in _all_findings(fnd):
@@ -688,7 +760,7 @@ def _apply_one(text: str, wp: WorkProseClaim, tag: str) -> tuple[str, bool]:
             return text, False
         return text.replace(wp.anchor, tagged, 1), True
     # volatile-tag / unverified-tag: replace the embedded [..] tag inside the anchor
-    new_anchor = _TAG_RE.sub(lambda _m: tag, wp.anchor, count=1)
+    new_anchor = _TAG_RE.sub(lambda _: tag, wp.anchor, count=1)
     if new_anchor == wp.anchor:  # same tag already present
         return text, False
     return text.replace(wp.anchor, new_anchor, 1), True
