@@ -5,7 +5,7 @@ import hashlib
 import re
 from collections import Counter
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
@@ -395,3 +395,79 @@ def validate_run(role_yaml: Path) -> list[str]:
     for fn in _CHECKS:
         out += fn(rc, wl, fnd, now)
     return out
+
+
+def _parse_ts(s: str) -> datetime:
+    return datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+
+
+@_check
+def check_anchor_uniqueness(rc, wl, fnd, now) -> list[str]:
+    wl_by_id = {p.id: p for p in wl.prose_claims}
+    cache: dict[Path, str] = {}
+    fails = []
+    for f in fnd.prose_claims:
+        wp = wl_by_id.get(f.id)
+        if wp is None:  # fabrication handled by check_no_fabrication
+            continue
+        if f.anchor != wp.anchor:
+            fails.append(f"{f.id}: findings anchor does not match work-list anchor")
+            continue
+        path = rc.role_dir / wp.file
+        text = cache.setdefault(path, path.read_text(encoding="utf-8"))
+        n = text.count(f.anchor)
+        if n != 1:
+            fails.append(f"{f.id}: anchor matches {n}x in {wp.file} (need exactly 1)")
+    return fails
+
+
+@_check
+def check_date_consistency(rc, wl, fnd, now) -> list[str]:
+    fails = []
+    try:
+        vat = _parse_ts(fnd.verified_at)
+    except ValueError:
+        return [f"verified_at not an ISO 8601 timestamp: {fnd.verified_at!r}"]
+    if vat > now:
+        fails.append(f"verified_at {fnd.verified_at} is in the future")
+    window = timedelta(hours=load_qa_config(rc.role_dir / "role.yaml")["run_window_hours"])
+    vmonth = vat.astimezone(timezone.utc).strftime("%B %Y")  # noqa: UP017
+    for f in _all_findings(fnd):
+        fid = _fid(f)
+        for i, e in enumerate(f.evidence):
+            try:
+                ft = _parse_ts(e.fetched_at)
+            except ValueError:
+                fails.append(f"{fid}: evidence[{i}].fetched_at not ISO 8601: {e.fetched_at!r}")
+                continue
+            if ft > vat:
+                fails.append(f"{fid}: evidence[{i}] fetched_at after verified_at")
+            elif ft < vat - window:
+                fails.append(f"{fid}: evidence[{i}] fetched_at outside run window")
+        if f.proposed_tag:
+            m = _VOLATILE_RE.match(f.proposed_tag)
+            if m and f"{m.group(1)} {m.group(2)}" != vmonth:
+                fails.append(
+                    f"{fid}: Volatile tag month {m.group(1)} {m.group(2)} != verified_at month {vmonth}")
+    return fails
+
+
+@_check
+def check_status_tag_binding(rc, wl, fnd, now) -> list[str]:
+    kind = {p.id: p.kind for p in wl.prose_claims}
+    fails = []
+    for f in _all_findings(fnd):
+        fid, st, tag = _fid(f), f.status, f.proposed_tag
+        if st not in _STATUSES:
+            fails.append(f"{fid}: unknown status {st!r}")
+            continue
+        if st in ("dead", "unverifiable"):
+            if not (tag and _UNVERIFIED_RE.match(tag)):
+                fails.append(f"{fid}: status {st} requires {UNVERIFIED_TAG}, got {tag!r}")
+        elif st in ("changed", "redirected"):
+            if not (tag and (_UNVERIFIED_RE.match(tag) or _VOLATILE_RE.match(tag))):
+                fails.append(f"{fid}: status {st} requires a canonical Volatile/UNVERIFIED tag, got {tag!r}")
+        elif st == "ok" and kind.get(fid) == "volatile-tag":
+            if not (tag and _VOLATILE_RE.match(tag)):
+                fails.append(f"{fid}: ok re-stamp of a volatile-tag requires a Volatile tag, got {tag!r}")
+    return fails

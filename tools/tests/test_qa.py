@@ -252,3 +252,54 @@ def test_check_evidence_and_tag_shape(tmp_path, monkeypatch):
     problems = qa.validate_run(role_yaml)
     assert any("pci-dss" in p and "no evidence" in p for p in problems)       # deep ok needs evidence
     assert any("nist-csf" in p and "malformed proposed_tag" in p for p in problems)
+
+
+def test_check_date_consistency(tmp_path, monkeypatch):
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    # tag says June 2026 but verified_at is May 2026 -> month mismatch;
+    # also an evidence fetched_at AFTER verified_at
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "changed", "observed": "", "evidence": _ev("2026-05-10T10:00:00Z"),
+             "proposed_tag": "[Volatile - verified June 2026, reverify before use]"},
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev("2026-05-10T23:00:00Z"),
+             "proposed_tag": None},
+        ],
+        prose_claims=[
+            {"id": "PC-001", "status": "ok", "observed": "", "evidence": _ev("2026-05-10T10:00:00Z"),
+             "proposed_tag": None, "anchor": "30% of firms in 2025"},
+            {"id": "PC-002", "status": "unverifiable", "observed": "",
+             "evidence": _ev("2026-05-10T10:00:00Z"),
+             "proposed_tag": "[UNVERIFIED - confirm before use]",
+             "anchor": "[UNVERIFIED - confirm before use]"},
+        ],
+        verified_at="2026-05-10T12:00:00Z",
+    )
+    problems = qa.validate_run(role_yaml)
+    assert any("Volatile tag month" in p and "pci-dss" in p for p in problems)
+    assert any("after verified_at" in p and "nist-csf" in p for p in problems)
+
+
+def test_check_status_tag_binding_rejects_null_on_failed_verification(tmp_path, monkeypatch):
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+        ],
+        prose_claims=[
+            {"id": "PC-001", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": None, "anchor": "30% of firms in 2025"},
+            # PC-002 is an existing UNVERIFIED tag the agent now finds 'changed' but proposes no tag
+            {"id": "PC-002", "status": "changed", "observed": "drifted", "evidence": _ev(),
+             "proposed_tag": None, "anchor": "[UNVERIFIED - confirm before use]"},
+        ],
+    )
+    problems = qa.validate_run(role_yaml)
+    assert any("PC-002" in p and "status changed requires" in p for p in problems)
