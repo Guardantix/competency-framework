@@ -7,6 +7,18 @@ anchor: sfia-9
 kpi_range: { prefix: M, first: 1, last: 29 }
 competency_range: { prefix: C, first: 1, last: 14 }
 source_count: 36
+# Follow-up-research QA (issue #28): ciso's high-value deep re-verification surface —
+# the versioned standards whose version/edition is the thing that drifts (PCI DSS
+# effective dates, every NIST CSF/SP-800/RMF/SSDF/NICE document, the ISO/IEC 270xx +
+# 42001 series). Role patterns are tried before the engine defaults, so these decide the
+# deep tier; the regulations and the annual benchmark/threat reports get a cheap liveness
+# check at the source level (their headline figures are still deep-verified through the
+# §5-7 prose statistics that cite them).
+qa:
+  volatility_patterns:
+    - { class: pci-dss-date, match: "PCI DSS" }
+    - { class: nist-version, match: "NIST" }
+    - { class: iso-version, match: "ISO/IEC" }
 # Exotic dash codepoints only; the em-dash and en-dash are allowed (see style.md, #20).
 forbidden_dashes: ["―", "‒", "−"]
 # term_rules (spec section 3.3): a banned bare term is a failure unless its span is

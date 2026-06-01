@@ -9,6 +9,10 @@ prose in `<role>-framework/prose/*.md`; rendered board docs in `<role>-framework
 - `python3 -m competency_tools.cli audit <role>` — integrity audit (dashes, DORA, KPI/competency IDs, citations, CAP containment in `output/` and `_shared/*.md`).
 - `python3 -m competency_tools.cli validate <role>` — spine loads + counts.
 - `make render ROLE=cio` / `make prompt ROLE=cio` / `make audit ROLE=cio` / `make check ROLE=cio`.
+- `python3 -m competency_tools.cli qa-prep <role>` — build the deterministic live-verification work-list (`<role>-framework/_scratch/_qa-worklist.yaml`) from `spine/sources.yaml` + `prose/*.md`. `--scope tiered|all|volatile|sources` (default `tiered`).
+- `python3 -m competency_tools.cli qa-report <role>` — validate the agent's `_qa-findings.yaml` (input-freshness, completeness, evidence, dates, status↔tag) and render `_qa-research-report.md`. The second QA component beside `audit` — **live/semantic**, not static. Run the `/research-qa` skill to drive prep → web verification → report.
+- `python3 -m competency_tools.cli qa-fix <role>` — opt-in, fail-closed, transactional: apply proposed `[Volatile]`/`[UNVERIFIED]` tags into `prose/*.md` and re-render.
+- `make qa-prep ROLE=ciso` / `make qa-report ROLE=ciso` / `make qa-fix ROLE=ciso`.
 
 ## Prompt engine (Plan 1c)
 

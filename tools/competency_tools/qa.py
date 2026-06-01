@@ -1,0 +1,700 @@
+# tools/competency_tools/qa.py
+from __future__ import annotations
+
+import hashlib
+import re
+from collections import Counter
+from dataclasses import asdict, dataclass, field
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from .config import RoleConfig, load_role
+from .models import load_sources
+from .render import format_citation, render_role
+
+# 2: scan_prose_claims excludes inline-arithmetic % (worked examples / KPI formula calcs)
+#    and gives stats a separate insert offset (PR #30 review). A version change invalidates
+#    pre-existing work-lists, forcing a re-prep so committed findings cannot drift from the
+#    current scanner.
+QA_PREP_VERSION = 2
+DEFAULT_RUN_WINDOW_HOURS = 48
+
+WORKLIST_NAME = "_qa-worklist.yaml"
+FINDINGS_NAME = "_qa-findings.yaml"
+REPORT_NAME = "_qa-research-report.md"
+
+UNVERIFIED_TAG = "[UNVERIFIED - confirm before use]"
+# Canonical proposed-tag shapes (style.md). qa-prep/agent must emit exactly these.
+# _UNVERIFIED_RE is derived from UNVERIFIED_TAG so the two cannot drift.
+_UNVERIFIED_RE = re.compile(r"^" + re.escape(UNVERIFIED_TAG) + r"$")
+_VOLATILE_RE = re.compile(r"^\[Volatile - verified ([A-Z][a-z]+) (\d{4}), reverify before use\]$")
+
+_STATUSES = {"ok", "changed", "dead", "redirected", "unverifiable"}
+
+
+@dataclass
+class WorkSource:
+    key: str
+    citation_label: str
+    url: str
+    group: str
+    claim: str
+    volatility_class: str | None
+    tier: str  # "deep" | "cheap"
+
+
+@dataclass
+class WorkProseClaim:
+    id: str
+    kind: str  # "stat" | "volatile-tag" | "unverified-tag"
+    file: str  # role-dir-relative, e.g. "prose/sections1-4.md"
+    excerpt: str
+    anchor: str  # exact, unique substring of `file` — qa-fix's locate target
+    tier: str  # always "deep"
+    # For a `stat`, the offset WITHIN `anchor` where qa-fix splices the freshness tag
+    # (the stat's clause end). The anchor may grow rightward past the clause for
+    # uniqueness, so the locate target and the write point are not the same position —
+    # splicing at `insert_at` keeps the tag at the claim and never mid-word in the
+    # disambiguation context. None for tag kinds (those re-stamp in place) and for
+    # legacy work-lists (qa-fix then falls back to appending at the anchor end).
+    insert_at: int | None = None
+
+
+@dataclass
+class WorkList:
+    role: str
+    access_date: str
+    inputs: dict  # {"qa_prep_version": int, "scope": str, "files": {rel_path: "sha256:..."}}
+    sources: list[WorkSource]
+    prose_claims: list[WorkProseClaim]
+
+
+@dataclass
+class Evidence:
+    url: str
+    quote: str
+    fetched_at: str  # ISO 8601 with timezone
+
+
+@dataclass
+class SourceFinding:
+    key: str
+    status: str
+    observed: str
+    evidence: list[Evidence]
+    proposed_tag: str | None
+
+
+@dataclass
+class ProseFinding:
+    id: str
+    status: str
+    observed: str
+    evidence: list[Evidence]
+    proposed_tag: str | None
+    anchor: str
+
+
+@dataclass
+class Findings:
+    role: str
+    verified_at: str
+    sources: list[SourceFinding] = field(default_factory=list)
+    prose_claims: list[ProseFinding] = field(default_factory=list)
+
+
+def _ts(v: Any) -> str:
+    """Coerce a YAML date/timestamp field to a string. PyYAML parses an unquoted ISO
+    date/timestamp as a date/datetime, so str() brings it back; an explicit YAML null
+    maps to "" (not the truthy literal "None"), so downstream falsiness checks still
+    treat it as missing rather than letting "None" slip past."""
+    return "" if v is None else str(v)
+
+
+def load_worklist(path: str | Path) -> WorkList:
+    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    return WorkList(
+        role=raw["role"],
+        access_date=_ts(raw["access_date"]),
+        inputs=raw["inputs"],
+        sources=[WorkSource(**s) for s in (raw.get("sources") or [])],
+        prose_claims=[WorkProseClaim(**p) for p in (raw.get("prose_claims") or [])],
+    )
+
+
+def _evidence(items: list[dict] | None) -> list[Evidence]:
+    # _ts coerces fetched_at back to a string and maps a YAML null to "" so check_evidence
+    # flags it as missing; url/quote `or ""` keeps the str type hint honest on explicit nulls.
+    return [Evidence(url=e.get("url") or "", quote=e.get("quote") or "",
+                     fetched_at=_ts(e.get("fetched_at"))) for e in (items or [])]
+
+
+def load_findings(path: str | Path) -> Findings:
+    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    return Findings(
+        role=raw["role"],
+        verified_at=_ts(raw["verified_at"]),
+        sources=[SourceFinding(key=s["key"], status=s["status"], observed=s.get("observed") or "",
+                               evidence=_evidence(s.get("evidence")),
+                               proposed_tag=s.get("proposed_tag")) for s in (raw.get("sources") or [])],
+        prose_claims=[ProseFinding(id=p["id"], status=p["status"], observed=p.get("observed") or "",
+                                   evidence=_evidence(p.get("evidence")),
+                                   proposed_tag=p.get("proposed_tag"), anchor=p["anchor"])
+                      for p in (raw.get("prose_claims") or [])],
+    )
+
+
+def _sha256(path: Path) -> str:
+    return "sha256:" + hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def manifest_files(rc: RoleConfig, scope: str = "tiered") -> dict[str, str]:
+    """sha256 of every file qa-prep consumes for `scope`, by role-dir-relative path.
+    A source-only run (scope == "sources") never scans prose, so its manifest omits the
+    prose glob — otherwise an unrelated prose edit between qa-prep and qa-report would
+    falsely reject the run. For prose-inclusive scopes the prose dir is globbed in
+    sorted order so an ADDED prose file shows up as a new key (detected by
+    validate_run's input-freshness check)."""
+    out = {
+        "role.yaml": _sha256(rc.role_dir / "role.yaml"),
+        "spine/sources.yaml": _sha256(rc.spine_path("sources.yaml")),
+    }
+    if scope != "sources":
+        for md in sorted((rc.role_dir / "prose").glob("*.md")):
+            out[f"prose/{md.name}"] = _sha256(md)
+    return out
+
+
+def build_manifest(rc: RoleConfig, scope: str = "tiered") -> dict:
+    # `scope` is persisted so check_input_freshness rebuilds the SAME file set at report
+    # time (a source-only manifest must stay prose-free, or report would see prose as added).
+    return {"qa_prep_version": QA_PREP_VERSION, "scope": scope, "files": manifest_files(rc, scope)}
+
+
+# Universal volatile categories from prompts/caio-framework.md:59 (spec §4). A role
+# extends this via role.yaml `qa.volatility_patterns`; role patterns are tried first.
+DEFAULT_VOLATILITY_PATTERNS = [
+    {"class": "eu-ai-act", "match": r"EU AI Act|Digital Omnibus|Regulation \(EU\) 2024/1689|AI Office"},
+    {"class": "us-federal-ai", "match": r"\bOMB\b|Executive Order|\bEO \d|federal CAIO|White House"},
+    {"class": "us-state-ai", "match": r"Colorado AI Act|state AI law|\bSB ?\d|California.*\bAI\b"},
+    {"class": "atlas-owasp", "match": r"MITRE ATLAS|OWASP"},
+    {"class": "credential-bok", "match": r"body of knowledge|\bCBK\b|prerequisite|credential"},
+    {"class": "adoption-stat", "match": r"\d{1,3}\s?%|adoption|prevalence|surveyed"},
+]
+
+
+def classify_volatility(text: str, extra: list[dict] | None = None) -> str | None:
+    for rule in (extra or []) + DEFAULT_VOLATILITY_PATTERNS:
+        if re.search(rule["match"], text, re.I):
+            return rule["class"]
+    return None
+
+
+def load_qa_config(role_yaml: Path) -> dict:
+    raw = yaml.safe_load(Path(role_yaml).read_text(encoding="utf-8")) or {}
+    qa_block = raw.get("qa") or {}
+    window = qa_block.get("run_window_hours")  # explicit null -> default (else timedelta TypeErrors)
+    return {
+        "volatility_patterns": qa_block.get("volatility_patterns") or [],
+        "run_window_hours": DEFAULT_RUN_WINDOW_HOURS if window is None else window,
+    }
+
+
+_STAT_RE = re.compile(r"\d+(?:\.\d+)?\s?%")
+_TAG_RE = re.compile(r"\[(?:Volatile|UNVERIFIED)\b[^\]]*\]")
+# An arithmetic right-hand side: only numbers, operators, and grouping — no letters.
+# Used to spot a % that is the *result of a calculation* on its line.
+_ARITH_RHS_RE = re.compile(r"[\d\s().,/x×*+\-]*")
+
+
+def _is_computed_stat(text: str, start: int) -> bool:
+    """True when the % at `start` is an inline-arithmetic result — the right-hand side of
+    an '=' whose left operand (on this line) is only numbers/operators. These are worked
+    examples and KPI formula calculations (e.g. '(230 / 250) x 100 = 92%', 'SLA = 92%'),
+    not external benchmarks, so the live web agent cannot verify them and qa-fix must
+    never stamp a freshness/[UNVERIFIED] tag onto canonical illustrative arithmetic. A
+    cited benchmark like '30% of breaches [verizon-dbir]' has prose (letters) between any
+    '=' and the %, so it is correctly NOT treated as computed."""
+    line_start = text.rfind("\n", 0, start) + 1
+    left = text[line_start:start]
+    if "=" not in left:
+        return False
+    after_eq = left[left.rfind("=") + 1:]
+    return _ARITH_RHS_RE.fullmatch(after_eq) is not None
+
+
+def _in_table_row(text: str, start: int) -> bool:
+    """True when the % at `start` sits in a markdown table row (a line whose first
+    non-space char is '|', with multiple column delimiters). Table-cell percentages are
+    internal framework values — competency-domain weights, crosswalk scoring/alignment
+    cells — not external web claims, so qa-fix must not stamp a tag into a table cell
+    (which would also break the row's column structure). NOTE: this excludes the
+    syntactically-clean internal class only; internal 'targets' stated in running prose
+    (e.g. 'target 100% for privileged accounts') have no such signal and are deferred
+    (see scan_prose_claims)."""
+    line_start = text.rfind("\n", 0, start) + 1
+    nl = text.find("\n", start)
+    line = text[line_start: nl if nl != -1 else len(text)]
+    return line.lstrip().startswith("|") and line.count("|") >= 2
+
+
+def _oneline(s: str) -> str:
+    return " ".join((s or "").split()).replace("|", "\\|")
+
+
+def unique_anchor(text: str, start: int, end: int, cap: int = 200) -> tuple[str, int]:
+    """Grow the [start, end) window (right, then left) until the slice occurs exactly
+    once in `text`, or `cap` chars is reached. Return (anchor, lo) where lo is the
+    window's left index, so a caller can map the original [start, end) feature back to
+    an offset within the grown anchor. The anchor is qa-fix's locate target; tags like
+    '[UNVERIFIED - confirm before use]' repeat across a file, so a bare feature span is
+    not unique on its own — surrounding context makes it so. Because growth can move the
+    right edge past the feature's clause end, the locate target is NOT necessarily the
+    write point (see WorkProseClaim.insert_at)."""
+    lo, hi = start, end
+    while text.count(text[lo:hi]) > 1 and (hi - lo) < cap:
+        grew = False
+        if hi < len(text):
+            hi += 1
+            grew = True
+        if text.count(text[lo:hi]) > 1 and lo > 0:
+            lo -= 1
+            grew = True
+        if not grew:
+            break
+    return text[lo:hi], lo
+
+
+def _stat_clause_end(text: str, end: int) -> int:
+    """Extend a stat span right to a natural clause boundary: the next '[' (a
+    citation), a newline, or a sentence-ending '. ' — so a tag inserted after the
+    anchor lands at the end of the claim, not mid-word."""
+    i = end
+    while i < len(text):
+        ch = text[i]
+        if ch in "[\n":
+            break
+        if ch == "." and i + 1 < len(text) and text[i + 1] == " ":
+            break
+        i += 1
+    return i
+
+
+def scan_prose_claims(rc: RoleConfig) -> list[WorkProseClaim]:
+    # Scope: external %-glyph stats + pre-existing [Volatile]/[UNVERIFIED] tags. Three
+    # exclusions keep qa-fix from corrupting canonical prose: (1) a % that is an inline
+    # arithmetic result (a worked example / KPI formula calc) is internal, not a web claim
+    # (see _is_computed_stat); (2) a % inside a markdown table cell is an internal
+    # framework value — a domain weight or crosswalk scoring cell (_in_table_row); (3) a
+    # stat already carrying a freshness tag is subsumed by that tag (below). Still out of
+    # scope and deferred to follow-on issues: internal "targets" stated in running prose
+    # with no syntactic signal (e.g. "target 100% for privileged accounts"), which need a
+    # methodology-level non-web-claim convention to separate from external figures (issue
+    # #32); and dated/numbered claims restated in prose with no %/tag (SEC "four business
+    # days", a spelled-out "N percent", "241 days"), caught at the source level but not
+    # here (prose-level volatility scanning, issue #31). Any change here bumps
+    # QA_PREP_VERSION.
+    feats: list[tuple[str, int, int, str, str]] = []  # (relpath, start, end, kind, text)
+    for md in sorted((rc.role_dir / "prose").glob("*.md")):
+        text = md.read_text(encoding="utf-8")
+        rel = f"prose/{md.name}"
+        for m in _TAG_RE.finditer(text):
+            kind = "volatile-tag" if m.group(0).startswith("[Volatile") else "unverified-tag"
+            feats.append((rel, m.start(), m.end(), kind, text))
+        for m in _STAT_RE.finditer(text):
+            if _is_computed_stat(text, m.start()) or _in_table_row(text, m.start()):
+                continue  # internal: formula/worked-example arithmetic or table-cell value
+            end = _stat_clause_end(text, m.end())
+            # A freshness tag immediately after the stat (the clause terminates on a
+            # [Volatile]/[UNVERIFIED]) means that tag claim already owns re-stamping for this
+            # number. Emitting a separate `stat` claim too would let qa-fix append a second,
+            # redundant tag in front of the existing one on a repeat cycle, so skip it.
+            if end < len(text) and _TAG_RE.match(text, end):
+                continue
+            while end > m.end() and text[end - 1].isspace():  # no trailing space in the anchor
+                end -= 1
+            feats.append((rel, m.start(), end, "stat", text))
+    feats.sort(key=lambda f: (f[0], f[1]))
+    claims: list[WorkProseClaim] = []
+    for i, (rel, s, e, kind, text) in enumerate(feats, start=1):
+        anchor, lo = unique_anchor(text, s, e)
+        claims.append(WorkProseClaim(
+            id=f"PC-{i:03d}", kind=kind, file=rel,
+            excerpt=_oneline(text[max(0, s - 20):e + 20]),
+            anchor=anchor, tier="deep",
+            # The clause end e maps to offset (e - lo) inside the grown anchor; that, not
+            # the anchor end, is where qa-fix splices the tag for a stat.
+            insert_at=(e - lo) if kind == "stat" else None,
+        ))
+    return claims
+
+
+def build_worklist(role_yaml: Path, scope: str = "tiered") -> WorkList:
+    """Deterministically derive the verification work-list from the spine + prose.
+    scope: 'tiered' (default — deep iff volatile, else cheap; prose included),
+    'all' (every source deep), 'volatile' (only volatility-matched sources),
+    'sources' (skip prose scanning)."""
+    rc = load_role(role_yaml)
+    sources = load_sources(rc.spine_path("sources.yaml"))
+    nmap = sources.number_map()
+    group_of = {s.key: g.name for g in sources.groups for s in g.sources}
+    extra = load_qa_config(rc.role_dir / "role.yaml")["volatility_patterns"]
+
+    work_sources: list[WorkSource] = []
+    for src in sources.iter_sources():
+        vclass = classify_volatility(f"{src.title} {src.url}", extra)
+        if scope == "volatile" and vclass is None:
+            continue
+        tier = "deep" if (scope == "all" or vclass is not None) else "cheap"
+        work_sources.append(WorkSource(
+            key=src.key, citation_label=format_citation(rc.citation_style, nmap[src.key]),
+            url=src.url, group=group_of[src.key], claim=src.title,
+            volatility_class=vclass, tier=tier,
+        ))
+
+    prose_claims = [] if scope == "sources" else scan_prose_claims(rc)
+    return WorkList(
+        role=rc.id, access_date=sources.access_date, inputs=build_manifest(rc, scope),
+        sources=work_sources, prose_claims=prose_claims,
+    )
+
+
+def write_worklist(wl: WorkList, path: Path) -> None:
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(
+        yaml.safe_dump(asdict(wl), sort_keys=False, allow_unicode=True), encoding="utf-8")
+
+
+def _now() -> datetime:  # indirection so tests can freeze the clock
+    return datetime.now(timezone.utc)  # noqa: UP017 — keep timezone importable as qa.timezone
+
+
+_CHECKS = []  # registry of post-freshness checks: (rc, wl, fnd, now) -> list[str]
+
+
+def _check(fn):
+    _CHECKS.append(fn)
+    return fn
+
+
+def _all_findings(fnd: Findings):
+    yield from fnd.sources
+    yield from fnd.prose_claims
+
+
+def _fid(f) -> str | None:
+    return getattr(f, "key", None) or getattr(f, "id", None)
+
+
+def check_input_freshness(rc: RoleConfig, wl: WorkList, fnd: Findings, now: datetime) -> list[str]:
+    # Rebuild the manifest for the work-list's own scope so a source-only run (prose-free
+    # manifest) is not rejected by an unrelated prose edit; pre-scope work-lists default to
+    # "tiered" (the full file set), so they validate exactly as before.
+    current = build_manifest(rc, wl.inputs.get("scope", "tiered"))
+    fails: list[str] = []
+    if wl.inputs.get("qa_prep_version") != current["qa_prep_version"]:
+        fails.append(
+            f"qa_prep_version changed ({wl.inputs.get('qa_prep_version')} -> "
+            f"{current['qa_prep_version']}); re-run qa-prep")
+    old, new = wl.inputs.get("files") or {}, current["files"]  # null files -> {} (else set() TypeErrors)
+    for path in sorted(set(old) | set(new)):
+        if path not in old:
+            fails.append(f"{path} added since qa-prep; re-run qa-prep")
+        elif path not in new:
+            fails.append(f"{path} removed since qa-prep; re-run qa-prep")
+        elif old[path] != new[path]:
+            fails.append(f"{path} changed since qa-prep; re-run qa-prep")
+    return fails
+
+
+def _exactly_once(label: str, want: list[str], got: list[str]) -> list[str]:
+    gc = Counter(got)
+    fails = [f"{label} {k} missing from findings" for k in want if gc[k] == 0]
+    dups = sorted(k for k, n in gc.items() if n > 1)
+    if dups:
+        fails.append(f"{label} duplicated in findings: {dups}")
+    return fails
+
+
+@_check
+def check_completeness(rc, wl, fnd, now) -> list[str]:
+    fails = _exactly_once("source", [s.key for s in wl.sources], [f.key for f in fnd.sources])
+    fails += _exactly_once("prose-claim", [p.id for p in wl.prose_claims],
+                           [f.id for f in fnd.prose_claims])
+    return fails
+
+
+@_check
+def check_no_fabrication(rc, wl, fnd, now) -> list[str]:
+    want_src = {s.key for s in wl.sources}
+    want_pc = {p.id for p in wl.prose_claims}
+    fails = [f"findings has unknown source key {f.key!r} (not in work-list)"
+             for f in fnd.sources if f.key not in want_src]
+    fails += [f"findings has unknown prose-claim id {f.id!r} (not in work-list)"
+              for f in fnd.prose_claims if f.id not in want_pc]
+    return fails
+
+
+@_check
+def check_tags_wellformed(rc, wl, fnd, now) -> list[str]:
+    fails = []
+    for f in _all_findings(fnd):
+        t = f.proposed_tag
+        if t is not None and not (_UNVERIFIED_RE.match(t) or _VOLATILE_RE.match(t)):
+            fails.append(f"{_fid(f)}: malformed proposed_tag {t!r}")
+    return fails
+
+
+@_check
+def check_evidence(rc, wl, fnd, now) -> list[str]:
+    tier = {s.key: s.tier for s in wl.sources}
+    tier.update({p.id: p.tier for p in wl.prose_claims})
+    fails = []
+    for f in _all_findings(fnd):
+        fid = _fid(f)
+        t = tier.get(fid)
+        if not f.evidence:
+            fails.append(f"{fid}: no evidence ({t}-tier, status {f.status})")
+            continue
+        for i, e in enumerate(f.evidence):
+            if not e.url or not e.fetched_at:
+                fails.append(f"{fid}: evidence[{i}] missing url/fetched_at")
+            if t == "deep" and not e.quote:
+                fails.append(f"{fid}: deep evidence[{i}] missing quote")
+    return fails
+
+
+def validate_run(role_yaml: Path) -> list[str]:
+    rc = load_role(role_yaml)
+    scratch = rc.role_dir / "_scratch"
+    wl_path, fnd_path = scratch / WORKLIST_NAME, scratch / FINDINGS_NAME
+    if not wl_path.exists():
+        return [f"no work-list at {wl_path}; run `qa-prep {rc.id}`"]
+    if not fnd_path.exists():
+        return [f"no findings at {fnd_path}; run the verification agent first"]
+    wl, fnd = load_worklist(wl_path), load_findings(fnd_path)
+    if wl.role != rc.id:
+        return [f"work-list role {wl.role!r} != {rc.id!r}"]
+    if fnd.role != rc.id:
+        return [f"findings role {fnd.role!r} != {rc.id!r}"]
+    now = _now()
+    fresh = check_input_freshness(rc, wl, fnd, now)
+    if fresh:  # precondition: a stale work-list invalidates every other check
+        return fresh
+    out: list[str] = []
+    for fn in _CHECKS:
+        out += fn(rc, wl, fnd, now)
+    return out
+
+
+def _parse_ts(s: str) -> datetime:
+    dt = datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    # The QA prompt requires a timezone on verified_at/fetched_at. A naive datetime would
+    # raise TypeError (not ValueError) when compared to the tz-aware now/verified_at, crashing
+    # qa-report; rejecting it here routes the failure through the callers' ValueError handlers.
+    if dt.tzinfo is None:
+        raise ValueError("timestamp is missing a timezone")
+    return dt
+
+
+@_check
+def check_anchor_uniqueness(rc, wl, fnd, now) -> list[str]:
+    wl_by_id = {p.id: p for p in wl.prose_claims}
+    cache: dict[Path, str] = {}
+    fails = []
+    for f in fnd.prose_claims:
+        wp = wl_by_id.get(f.id)
+        if wp is None:  # fabrication handled by check_no_fabrication
+            continue
+        if f.anchor != wp.anchor:
+            fails.append(f"{f.id}: findings anchor does not match work-list anchor")
+            continue
+        path = rc.role_dir / wp.file
+        text = cache.setdefault(path, path.read_text(encoding="utf-8"))
+        n = text.count(f.anchor)
+        if n != 1:
+            fails.append(f"{f.id}: anchor matches {n}x in {wp.file} (need exactly 1)")
+    return fails
+
+
+@_check
+def check_date_consistency(rc, wl, fnd, now) -> list[str]:
+    fails = []
+    try:
+        vat = _parse_ts(fnd.verified_at)
+    except ValueError:
+        return [f"verified_at not a timezone-aware ISO 8601 timestamp: {fnd.verified_at!r}"]
+    if vat > now:
+        fails.append(f"verified_at {fnd.verified_at} is in the future")
+    window = timedelta(hours=load_qa_config(rc.role_dir / "role.yaml")["run_window_hours"])
+    vmonth = vat.astimezone(timezone.utc).strftime("%B %Y")  # noqa: UP017
+    for f in _all_findings(fnd):
+        fid = _fid(f)
+        for i, e in enumerate(f.evidence):
+            try:
+                ft = _parse_ts(e.fetched_at)
+            except ValueError:
+                fails.append(
+                    f"{fid}: evidence[{i}].fetched_at not a timezone-aware ISO 8601 timestamp: "
+                    f"{e.fetched_at!r}")
+                continue
+            if ft > vat:
+                fails.append(f"{fid}: evidence[{i}] fetched_at after verified_at")
+            elif ft < vat - window:
+                fails.append(f"{fid}: evidence[{i}] fetched_at outside run window")
+        if f.proposed_tag:
+            m = _VOLATILE_RE.match(f.proposed_tag)
+            if m and f"{m.group(1)} {m.group(2)}" != vmonth:
+                fails.append(
+                    f"{fid}: Volatile tag month {m.group(1)} {m.group(2)} != verified_at month {vmonth}")
+    return fails
+
+
+@_check
+def check_status_tag_binding(rc, wl, fnd, now) -> list[str]:
+    kind = {p.id: p.kind for p in wl.prose_claims}
+    fails = []
+    for f in _all_findings(fnd):
+        fid, st, tag = _fid(f), f.status, f.proposed_tag
+        if st not in _STATUSES:
+            fails.append(f"{fid}: unknown status {st!r}")
+            continue
+        if st in ("dead", "unverifiable"):
+            if not (tag and _UNVERIFIED_RE.match(tag)):
+                fails.append(f"{fid}: status {st} requires {UNVERIFIED_TAG}, got {tag!r}")
+        elif st in ("changed", "redirected"):
+            if not (tag and (_UNVERIFIED_RE.match(tag) or _VOLATILE_RE.match(tag))):
+                fails.append(f"{fid}: status {st} requires a canonical Volatile/UNVERIFIED tag, got {tag!r}")
+        elif st == "ok":
+            if kind.get(fid) == "volatile-tag":
+                if not (tag and _VOLATILE_RE.match(tag)):
+                    fails.append(f"{fid}: ok re-stamp of a volatile-tag requires a Volatile tag, got {tag!r}")
+            elif tag is not None:
+                # a verified-ok stat/source/unverified-tag must carry no tag; otherwise qa-fix
+                # would stamp a false [UNVERIFIED]/[Volatile] onto a claim that actually holds.
+                fails.append(f"{fid}: status ok requires no proposed_tag, got {tag!r}")
+    return fails
+
+
+def _top_reverify(fnd: Findings) -> str:
+    # "ok" is the only status with no human follow-up; every other status in _STATUSES
+    # (changed/dead/redirected/unverifiable) requires a proposed tag per
+    # check_status_tag_binding, so any of them belongs in this one-screen summary. Match
+    # render_report's `flagged` filter (status != "ok") rather than an enumerated subset,
+    # which silently dropped `redirected`.
+    for f in fnd.sources:
+        if f.status != "ok":
+            return f"`{f.key}` is **{f.status}** — {_oneline(f.observed)}"
+    for f in fnd.prose_claims:
+        if f.status != "ok":
+            return f"`{f.id}` is **{f.status}** — {_oneline(f.observed)}"
+    return "_nothing flagged; every source resolved and every claim held._"
+
+
+def render_report(wl: WorkList, fnd: Findings) -> str:
+    counts = Counter(f.status for f in _all_findings(fnd))
+    label = {s.key: s.citation_label for s in wl.sources}
+    lines = [
+        f"# QA research report: {wl.role}", "",
+        f"- verified_at: {fnd.verified_at}",
+        f"- framework access_date: {wl.access_date}",
+        f"- sources: {len(fnd.sources)} | prose claims: {len(fnd.prose_claims)}",
+        "- status counts: " + ", ".join(f"{k}={counts[k]}" for k in sorted(counts)),
+        "", "## Sources", "",
+        "| key | label | status | proposed tag | observed |",
+        "|---|---|---|---|---|",
+    ]
+    for f in fnd.sources:
+        lines.append(
+            f"| {f.key} | {label.get(f.key, '')} | {f.status} | "
+            f"{f.proposed_tag or ''} | {_oneline(f.observed)} |")
+    lines += ["", "## Flagged prose claims", ""]
+    flagged = [f for f in fnd.prose_claims if f.status != "ok" or f.proposed_tag]
+    if not flagged:
+        lines.append("_none_")
+    for f in flagged:
+        lines.append(f"- **{f.id}** [{f.status}] {f.proposed_tag or ''} — {_oneline(f.observed)}")
+        for e in f.evidence:
+            lines.append(f"  - evidence: {e.url} ({e.fetched_at})")
+    lines += ["", "## Most important to reverify", "", _top_reverify(fnd)]
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def _apply_one(text: str, wp: WorkProseClaim, tag: str) -> tuple[str, bool]:
+    """Apply one tag to `text`; return (new_text, did_write). Acts only on an exact,
+    unique anchor; non-unique/absent -> no write. Idempotent."""
+    if text.count(wp.anchor) != 1:
+        return text, False
+    if wp.kind == "stat":
+        # Splice the tag at the stat's clause end inside the anchor, not at the anchor
+        # end — the anchor may have grown rightward past the claim for uniqueness, and
+        # appending there would land mid-word in the disambiguation context. Legacy
+        # work-lists (insert_at is None) fall back to appending at the anchor end.
+        off = wp.insert_at if wp.insert_at is not None else len(wp.anchor)
+        tagged = f"{wp.anchor[:off]} {tag}{wp.anchor[off:]}"
+        if tagged in text:  # already tagged
+            return text, False
+        return text.replace(wp.anchor, tagged, 1), True
+    # volatile-tag / unverified-tag: replace the embedded [..] tag inside the anchor
+    new_anchor = _TAG_RE.sub(lambda _m: tag, wp.anchor, count=1)
+    if new_anchor == wp.anchor:  # same tag already present
+        return text, False
+    return text.replace(wp.anchor, new_anchor, 1), True
+
+
+def apply_fix(role_yaml: Path) -> tuple[bool, Any]:
+    """Fail-closed, transactional. Returns (True, {"applied":[...], "skipped":[...]})
+    on success, or (False, [problems]) when validate_run rejects the run or a write/
+    render fails (in which case prose, output, AND the _shared views are restored
+    byte-for-byte)."""
+    rc = load_role(role_yaml)
+    problems = validate_run(role_yaml)
+    if problems:
+        return False, problems
+
+    scratch = rc.role_dir / "_scratch"
+    wl = load_worklist(scratch / WORKLIST_NAME)
+    fnd = load_findings(scratch / FINDINGS_NAME)
+    wl_by_id = {p.id: p for p in wl.prose_claims}
+
+    edits_by_file: dict[Path, list[tuple[WorkProseClaim, str]]] = {}
+    for f in fnd.prose_claims:
+        wp = wl_by_id.get(f.id)
+        if wp is None or not f.proposed_tag:
+            continue
+        edits_by_file.setdefault(rc.role_dir / wp.file, []).append((wp, f.proposed_tag))
+
+    prose_backup = {p: p.read_text(encoding="utf-8") for p in edits_by_file}
+    # render_role writes the output parts AND re-renders the _shared/*.md contract views
+    # (for roles with contract_views), so snapshot both — a render failure must restore the
+    # shared views alongside the output. The glob covers every role with a committed
+    # _shared/ (the only roles qa-fix runs against) and is empty for a contract_views-free
+    # fixture, so it is a no-op there.
+    out_files = [rc.output_path(part.file) for part in rc.parts]
+    out_files += sorted((rc.role_dir / "_shared").glob("*.md"))
+    out_backup = {p: (p.read_text(encoding="utf-8") if p.exists() else None) for p in out_files}
+
+    applied: list[str] = []
+    skipped: list[str] = []
+    try:
+        for path, edits in edits_by_file.items():
+            text = path.read_text(encoding="utf-8")
+            for wp, tag in edits:
+                text, did = _apply_one(text, wp, tag)
+                (applied if did else skipped).append(wp.id)
+            path.write_text(text, encoding="utf-8")
+        render_role(role_yaml)
+    except Exception as e:  # broad on purpose: any write/render error triggers full rollback
+        for p, t in prose_backup.items():
+            p.write_text(t, encoding="utf-8")
+        for p, t in out_backup.items():
+            if t is None:
+                if p.exists():
+                    p.unlink()
+            else:
+                p.write_text(t, encoding="utf-8")
+        return False, [f"qa-fix failed, rolled back (no files changed): {e}"]
+    return True, {"applied": applied, "skipped": skipped}

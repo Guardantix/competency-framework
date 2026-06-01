@@ -1,0 +1,697 @@
+# tools/tests/test_qa.py
+from pathlib import Path
+
+import yaml
+
+from competency_tools import qa
+
+
+def write_fixture_role(root: Path, *, prose: str | None = None,
+                       qa_block: dict | None = None) -> Path:
+    """Write a minimal but complete role tree under `root`; return its role.yaml path."""
+    (root / "spine").mkdir(parents=True, exist_ok=True)
+    (root / "prose").mkdir(parents=True, exist_ok=True)
+    (root / "_scratch").mkdir(parents=True, exist_ok=True)
+    sources = {
+        "access_date": "2026-05-29",
+        "intro": "Sources.",
+        "groups": [{
+            "name": "Standards",
+            "sources": [
+                {"key": "pci-dss", "publisher": "", "url": "https://example.org/pci",
+                 "title": "PCI DSS v4.0.1, 2024; future-dated v4.x effective 31 Mar 2025."},
+                {"key": "nist-csf", "publisher": "", "url": "https://example.org/csf",
+                 "title": "NIST CSF 2.0, 2024."},
+            ],
+        }],
+    }
+    (root / "spine" / "sources.yaml").write_text(
+        yaml.safe_dump(sources, sort_keys=False), encoding="utf-8")
+    default_prose = (
+        "Adoption reached 30% of firms in 2025 [pci-dss].\n\n"
+        "A prior gap remains here [UNVERIFIED - confirm before use].\n"
+    )
+    (root / "prose" / "sec.md").write_text(
+        default_prose if prose is None else prose, encoding="utf-8")
+    role = {
+        "id": "t", "title": "T", "version": "v1", "date": "2026-05-29",
+        "citation_style": "s-id-bare", "anchor": "sfia-9",
+        "kpi_range": {"prefix": "M", "first": 1, "last": 1},
+        "competency_range": {"prefix": "C", "first": 1, "last": 1},
+        "source_count": 2, "forbidden_dashes": ["―"], "term_rules": [],
+        "parts": [{"file": "p.md", "banner_id": "b", "prose": ["sec"], "normalize": []}],
+        "banners": {"b": "# T\n"},
+    }
+    if qa_block is not None:
+        role["qa"] = qa_block
+    (root / "role.yaml").write_text(yaml.safe_dump(role, sort_keys=False), encoding="utf-8")
+    return root / "role.yaml"
+
+
+def test_findings_loader_roundtrip(tmp_path):
+    fnd_yaml = {
+        "role": "t", "verified_at": "2026-06-01T15:10:00Z",
+        "sources": [{"key": "nist-csf", "status": "ok", "observed": "current",
+                     "evidence": [{"url": "u", "quote": "q", "fetched_at": "2026-06-01T14:00:00Z"}],
+                     "proposed_tag": None}],
+        "prose_claims": [],
+    }
+    p = tmp_path / "_qa-findings.yaml"
+    p.write_text(yaml.safe_dump(fnd_yaml, sort_keys=False), encoding="utf-8")
+    fnd = qa.load_findings(p)
+    assert fnd.role == "t"
+    assert fnd.sources[0].evidence[0].quote == "q"
+    assert fnd.sources[0].proposed_tag is None
+
+
+def test_build_manifest_hashes_all_inputs(tmp_path):
+    role_yaml = write_fixture_role(tmp_path)
+    from competency_tools.config import load_role
+    rc = load_role(role_yaml)
+    m = qa.build_manifest(rc)
+    assert m["qa_prep_version"] == qa.QA_PREP_VERSION
+    assert set(m["files"]) == {"role.yaml", "spine/sources.yaml", "prose/sec.md"}
+    assert all(v.startswith("sha256:") for v in m["files"].values())
+    # editing prose changes its hash
+    before = m["files"]["prose/sec.md"]
+    (tmp_path / "prose" / "sec.md").write_text("changed\n", encoding="utf-8")
+    after = qa.build_manifest(rc)["files"]["prose/sec.md"]
+    assert before != after
+
+
+def test_classify_volatility_defaults_and_extra():
+    # adoption % is a default volatile category
+    assert qa.classify_volatility("Adoption reached 30% of firms") == "adoption-stat"
+    # EU AI Act is a default category
+    assert qa.classify_volatility("Under the EU AI Act high-risk rules") == "eu-ai-act"
+    # a plain stable standard matches nothing by default
+    assert qa.classify_volatility("ISO 9000 quality basics") is None
+    # a role can extend with its own pattern, which takes precedence (first match)
+    extra = [{"class": "pci", "match": r"PCI DSS"}]
+    assert qa.classify_volatility("PCI DSS v4.0.1 effective date", extra) == "pci"
+
+
+def test_load_qa_config_defaults_and_override(tmp_path):
+    base = write_fixture_role(tmp_path)
+    cfg = qa.load_qa_config(base)
+    assert cfg["run_window_hours"] == qa.DEFAULT_RUN_WINDOW_HOURS
+    assert cfg["volatility_patterns"] == []
+    over = write_fixture_role(
+        tmp_path / "r2",
+        qa_block={"run_window_hours": 12, "volatility_patterns": [{"class": "pci", "match": "PCI DSS"}]},
+    )
+    cfg2 = qa.load_qa_config(over)
+    assert cfg2["run_window_hours"] == 12
+    assert cfg2["volatility_patterns"][0]["class"] == "pci"
+
+
+def test_scan_prose_claims_finds_stat_and_tag_with_unique_anchors(tmp_path):
+    from competency_tools.config import load_role
+    rc = load_role(write_fixture_role(tmp_path))
+    claims = qa.scan_prose_claims(rc)
+    kinds = {c.kind for c in claims}
+    assert kinds == {"stat", "unverified-tag"}
+    for c in claims:
+        assert c.id.startswith("PC-")
+        assert c.tier == "deep"
+        assert c.file == "prose/sec.md"
+        # every anchor is an exact, unique substring of its prose file
+        text = (tmp_path / c.file).read_text(encoding="utf-8")
+        assert text.count(c.anchor) == 1
+    # ids are stable and ordered by position in file
+    assert [c.id for c in claims] == ["PC-001", "PC-002"]
+    assert claims[0].kind == "stat"  # the 30% stat appears first in the file
+
+
+def test_scan_suppresses_stat_adjacent_to_tag(tmp_path):
+    # Repeat-cycle case (Codex PR #30 review): a stat that already carries a freshness
+    # tag must yield ONLY the tag claim, not a separate `stat` claim — otherwise qa-fix
+    # would append a second tag in front of the existing one.
+    from competency_tools.config import load_role
+    prose = "Adoption hit 30% [Volatile - verified March 2026, reverify before use] in 2025.\n"
+    rc = load_role(write_fixture_role(tmp_path, prose=prose))
+    assert [c.kind for c in qa.scan_prose_claims(rc)] == ["volatile-tag"]
+    # but a stat terminated by a *citation* (not a freshness tag) still yields a stat claim
+    rc2 = load_role(write_fixture_role(tmp_path / "r2", prose="Adoption hit 30% [pci-dss] in 2025.\n"))
+    assert "stat" in {c.kind for c in qa.scan_prose_claims(rc2)}
+
+
+def test_scan_excludes_inline_arithmetic_stats(tmp_path):
+    # Codex PR #30 review: a % that is an inline-arithmetic result (worked example / KPI
+    # formula calc) is internal, not a live web claim — qa-fix must never stamp [UNVERIFIED]
+    # onto illustrative arithmetic. Only the externally cited benchmark % survives.
+    from competency_tools.config import load_role
+    prose = (
+        "- Calculation: Compliance % = (230 / 250) x 100 = 92%.\n"
+        "- Result: SLA compliance = 92%. Interpretation: compare against a local target.\n"
+        "Third-party involvement in roughly 30% of breaches per the 2025 DBIR [pci-dss].\n"
+    )
+    rc = load_role(write_fixture_role(tmp_path, prose=prose))
+    stats = [c for c in qa.scan_prose_claims(rc) if c.kind == "stat"]
+    # both 92% computed results are excluded; only the cited 30% benchmark becomes a claim
+    assert [c.anchor[:3] for c in stats] == ["30%"]
+    # _is_computed_stat: RHS of an '=' that is pure arithmetic is computed; a cited
+    # benchmark has prose between any '=' and the % so it is not
+    assert qa._is_computed_stat("x 100 = 92%", len("x 100 = ")) is True
+    assert qa._is_computed_stat("hit 30% of firms", len("hit ")) is False
+
+
+def test_scan_excludes_table_cell_stats(tmp_path):
+    # Codex PR #30 review (comment 12, "locally defined KPI targets"): a % inside a markdown
+    # table cell is an internal framework value (domain weight, crosswalk scoring cell), not
+    # an external web claim. Exclude it so qa-fix never tags a table cell (which also breaks
+    # the row's column structure). A % in running prose is unaffected.
+    from competency_tools.config import load_role
+    prose = (
+        "| Domain | Competencies | Weight |\n"
+        "| A. Business and Leadership | C-01 to C-04 | 30% |\n\n"
+        "Stolen credentials drove 22% of breaches in 2025 [pci-dss].\n"
+    )
+    rc = load_role(write_fixture_role(tmp_path, prose=prose))
+    stats = [c for c in qa.scan_prose_claims(rc) if c.kind == "stat"]
+    assert [c.anchor[:3] for c in stats] == ["22%"]  # only the running-prose benchmark survives
+    assert qa._in_table_row("| x | 30% |", len("| x | ")) is True
+    assert qa._in_table_row("hit 30% today", len("hit ")) is False
+
+
+def test_build_worklist_tiers_and_is_deterministic(tmp_path):
+    role_yaml = write_fixture_role(
+        tmp_path, qa_block={"volatility_patterns": [{"class": "pci", "match": "PCI DSS"}]})
+    wl1 = qa.build_worklist(role_yaml)
+    by_key = {s.key: s for s in wl1.sources}
+    # pci-dss matches the role's extra pattern -> deep; nist-csf matches a default
+    # (a "2024" date alone does not, but the title has no volatile cue) -> cheap
+    assert by_key["pci-dss"].tier == "deep"
+    assert by_key["pci-dss"].volatility_class == "pci"
+    assert by_key["nist-csf"].tier == "cheap"
+    assert by_key["pci-dss"].citation_label == "[S1]"  # s-id-bare, position 1
+    assert wl1.inputs["qa_prep_version"] == qa.QA_PREP_VERSION
+    assert len(wl1.prose_claims) == 2
+    # determinism: serialize twice -> byte-identical
+    a, b = tmp_path / "a.yaml", tmp_path / "b.yaml"
+    qa.write_worklist(wl1, a)
+    qa.write_worklist(qa.build_worklist(role_yaml), b)
+    assert a.read_text() == b.read_text()
+
+
+def test_build_worklist_scopes(tmp_path):
+    role_yaml = write_fixture_role(
+        tmp_path, qa_block={"volatility_patterns": [{"class": "pci", "match": "PCI DSS"}]})
+    vol = qa.build_worklist(role_yaml, scope="volatile")
+    assert {s.key for s in vol.sources} == {"pci-dss"}  # stable source dropped
+    srcs = qa.build_worklist(role_yaml, scope="sources")
+    assert srcs.prose_claims == []  # prose scanning skipped
+    assert srcs.inputs["scope"] == "sources"
+    assert "prose/sec.md" not in srcs.inputs["files"]  # source-only manifest omits prose
+    all_ = qa.build_worklist(role_yaml, scope="all")
+    assert all(s.tier == "deep" for s in all_.sources)  # everything forced deep
+    assert all_.inputs["scope"] == "all"
+    assert "prose/sec.md" in all_.inputs["files"]  # prose-inclusive scope still tracks prose
+
+
+def _write_findings(role_dir, sources, prose_claims, verified_at="2026-06-01T15:10:00Z"):
+    fnd = {"role": "t", "verified_at": verified_at,
+           "sources": sources, "prose_claims": prose_claims}
+    (role_dir / "_scratch" / "_qa-findings.yaml").write_text(
+        yaml.safe_dump(fnd, sort_keys=False), encoding="utf-8")
+
+
+def _ev(at="2026-06-01T14:00:00Z"):
+    return [{"url": "https://example.org/x", "quote": "q", "fetched_at": at}]
+
+
+def _clean_findings(role_dir):
+    """Findings that pass the whole suite for the default fixture role."""
+    _write_findings(
+        role_dir,
+        sources=[
+            {"key": "pci-dss", "status": "changed", "observed": "v4.x now effective",
+             "evidence": _ev(), "proposed_tag": "[Volatile - verified June 2026, reverify before use]"},
+            {"key": "nist-csf", "status": "ok", "observed": "current",
+             "evidence": _ev(), "proposed_tag": None},
+        ],
+        prose_claims=[
+            # PC-001 (the 30% stat) drifted -> gets a Volatile tag INSERTED after the stat
+            # (distinct text from PC-002's UNVERIFIED, so the two never collide); this is the
+            # real edit the apply_fix tests exercise.
+            {"id": "PC-001", "status": "changed", "observed": "stat drifted", "evidence": _ev(),
+             "proposed_tag": "[Volatile - verified June 2026, reverify before use]",
+             "anchor": "30% of firms in 2025"},
+            {"id": "PC-002", "status": "unverifiable", "observed": "cannot confirm", "evidence": _ev(),
+             "proposed_tag": "[UNVERIFIED - confirm before use]",
+             "anchor": "[UNVERIFIED - confirm before use]"},
+        ],
+    )
+
+
+def test_validate_run_passes_clean(tmp_path, monkeypatch):
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    _clean_findings(tmp_path)
+    # freeze "now" so the future-check is stable
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    assert qa.validate_run(role_yaml) == []
+
+
+def test_validate_run_input_freshness_catches_prose_edit(tmp_path, monkeypatch):
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    _clean_findings(tmp_path)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    (tmp_path / "prose" / "sec.md").write_text("totally different\n", encoding="utf-8")
+    problems = qa.validate_run(role_yaml)
+    assert any("prose/sec.md changed" in p for p in problems)
+
+
+def test_validate_run_source_scope_ignores_prose_edit(tmp_path, monkeypatch):
+    # A --scope sources run never scans prose, so its manifest omits prose; editing
+    # unrelated prose between qa-prep and qa-report must NOT reject the run (the inverse
+    # of the tiered-scope freshness check above).
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml, scope="sources"),
+                      tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "changed", "observed": "v4.x now effective",
+             "evidence": _ev(), "proposed_tag": "[Volatile - verified June 2026, reverify before use]"},
+            {"key": "nist-csf", "status": "ok", "observed": "current",
+             "evidence": _ev(), "proposed_tag": None},
+        ],
+        prose_claims=[],  # source-only worklist has no prose claims
+    )
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    (tmp_path / "prose" / "sec.md").write_text("totally different\n", encoding="utf-8")
+    assert qa.validate_run(role_yaml) == []
+
+
+def test_validate_run_completeness_and_fabrication(tmp_path, monkeypatch):
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    # drop nist-csf (incomplete), duplicate pci-dss, add a fabricated key
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "evidence": _ev(), "proposed_tag": None, "observed": ""},
+            {"key": "pci-dss", "status": "ok", "evidence": _ev(), "proposed_tag": None, "observed": ""},
+            {"key": "ghost", "status": "ok", "evidence": _ev(), "proposed_tag": None, "observed": ""},
+        ],
+        prose_claims=[],
+    )
+    problems = qa.validate_run(role_yaml)
+    assert any("nist-csf missing" in p for p in problems)
+    assert any("pci-dss" in p and "duplicated" in p for p in problems)
+    assert any("ghost" in p and "unknown source" in p for p in problems)
+    assert any("PC-001 missing" in p for p in problems)
+
+
+def test_check_evidence_and_tag_shape(tmp_path, monkeypatch):
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    # pci-dss is deep+ok but has NO evidence; nist-csf has a malformed tag
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "observed": "", "evidence": [], "proposed_tag": None},
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": "[Volatile - June 2026]"},
+        ],
+        prose_claims=[
+            {"id": "PC-001", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": None, "anchor": "30% of firms in 2025"},
+            {"id": "PC-002", "status": "unverifiable", "observed": "", "evidence": _ev(),
+             "proposed_tag": "[UNVERIFIED - confirm before use]",
+             "anchor": "[UNVERIFIED - confirm before use]"},
+        ],
+    )
+    problems = qa.validate_run(role_yaml)
+    assert any("pci-dss" in p and "no evidence" in p for p in problems)       # deep ok needs evidence
+    assert any("nist-csf" in p and "malformed proposed_tag" in p for p in problems)
+
+
+def test_check_date_consistency(tmp_path, monkeypatch):
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    # tag says June 2026 but verified_at is May 2026 -> month mismatch;
+    # also an evidence fetched_at AFTER verified_at
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "changed", "observed": "", "evidence": _ev("2026-05-10T10:00:00Z"),
+             "proposed_tag": "[Volatile - verified June 2026, reverify before use]"},
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev("2026-05-10T23:00:00Z"),
+             "proposed_tag": None},
+        ],
+        prose_claims=[
+            {"id": "PC-001", "status": "ok", "observed": "", "evidence": _ev("2026-05-10T10:00:00Z"),
+             "proposed_tag": None, "anchor": "30% of firms in 2025"},
+            {"id": "PC-002", "status": "unverifiable", "observed": "",
+             "evidence": _ev("2026-05-10T10:00:00Z"),
+             "proposed_tag": "[UNVERIFIED - confirm before use]",
+             "anchor": "[UNVERIFIED - confirm before use]"},
+        ],
+        verified_at="2026-05-10T12:00:00Z",
+    )
+    problems = qa.validate_run(role_yaml)
+    assert any("Volatile tag month" in p and "pci-dss" in p for p in problems)
+    assert any("after verified_at" in p and "nist-csf" in p for p in problems)
+
+
+def test_check_status_tag_binding_rejects_null_on_failed_verification(tmp_path, monkeypatch):
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+        ],
+        prose_claims=[
+            {"id": "PC-001", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": None, "anchor": "30% of firms in 2025"},
+            # PC-002 is an existing UNVERIFIED tag the agent now finds 'changed' but proposes no tag
+            {"id": "PC-002", "status": "changed", "observed": "drifted", "evidence": _ev(),
+             "proposed_tag": None, "anchor": "[UNVERIFIED - confirm before use]"},
+        ],
+    )
+    problems = qa.validate_run(role_yaml)
+    assert any("PC-002" in p and "status changed requires" in p for p in problems)
+
+
+def test_check_date_consistency_rejects_naive_timestamps(tmp_path, monkeypatch):
+    # A timestamp without a timezone parses to a naive datetime; comparing it to the
+    # tz-aware `now`/verified_at would raise TypeError (not ValueError) and crash qa-report.
+    # validate_run must instead fail closed with a clean schema problem.
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    # naive verified_at (no trailing Z) -> caught early, no crash
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+        ],
+        prose_claims=[
+            {"id": "PC-001", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": None, "anchor": "30% of firms in 2025"},
+            {"id": "PC-002", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": None, "anchor": "[UNVERIFIED - confirm before use]"},
+        ],
+        verified_at="2026-06-01T15:10:00",  # <- no timezone
+    )
+    problems = qa.validate_run(role_yaml)
+    assert any("verified_at" in p and "timezone-aware" in p for p in problems)
+    # a naive evidence fetched_at is likewise a clean problem, not a crash
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "observed": "",
+             "evidence": [{"url": "https://example.org/x", "quote": "q",
+                           "fetched_at": "2026-06-01T14:00:00"}],  # <- no timezone
+             "proposed_tag": None},
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+        ],
+        prose_claims=[
+            {"id": "PC-001", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": None, "anchor": "30% of firms in 2025"},
+            {"id": "PC-002", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": None, "anchor": "[UNVERIFIED - confirm before use]"},
+        ],
+    )
+    problems = qa.validate_run(role_yaml)
+    assert any("pci-dss" in p and "fetched_at" in p and "timezone-aware" in p for p in problems)
+
+
+def test_check_status_tag_binding_rejects_tag_on_verified_ok(tmp_path, monkeypatch):
+    # A claim the agent confirmed as ok must carry no proposed_tag (the only exception is a
+    # volatile-tag re-stamp). Otherwise qa-fix would stamp a false warning onto a held claim.
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+            # an ok source wrongly carrying a tag
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": "[UNVERIFIED - confirm before use]"},
+        ],
+        prose_claims=[
+            # an ok stat wrongly carrying a tag
+            {"id": "PC-001", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": "[UNVERIFIED - confirm before use]", "anchor": "30% of firms in 2025"},
+            {"id": "PC-002", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": None, "anchor": "[UNVERIFIED - confirm before use]"},
+        ],
+    )
+    problems = qa.validate_run(role_yaml)
+    assert any("nist-csf" in p and "requires no proposed_tag" in p for p in problems)
+    assert any("PC-001" in p and "requires no proposed_tag" in p for p in problems)
+
+
+def test_loaders_tolerate_explicit_yaml_nulls(tmp_path, monkeypatch):
+    # The findings file is agent-authored: explicit nulls (proposed_tag, evidence, observed,
+    # fetched_at) must load without a TypeError and surface as clean validation problems.
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    fnd = {
+        "role": "t", "verified_at": "2026-06-01T15:10:00Z",
+        "sources": [
+            # evidence explicitly null -> [] -> "no evidence", not a crash
+            {"key": "pci-dss", "status": "ok", "observed": None, "evidence": None, "proposed_tag": None},
+            # a null fetched_at -> "" -> "missing url/fetched_at", not the truthy literal "None"
+            {"key": "nist-csf", "status": "ok", "observed": None,
+             "evidence": [{"url": "https://example.org/x", "quote": "q", "fetched_at": None}],
+             "proposed_tag": None},
+        ],
+        "prose_claims": None,  # explicit null list -> [] -> completeness flags both PC ids missing
+    }
+    (tmp_path / "_scratch" / qa.FINDINGS_NAME).write_text(
+        yaml.safe_dump(fnd, sort_keys=False), encoding="utf-8")
+    problems = qa.validate_run(role_yaml)  # must not raise
+    assert any("pci-dss" in p and "no evidence" in p for p in problems)
+    assert any("nist-csf" in p and "missing url/fetched_at" in p for p in problems)
+    assert any("PC-001 missing" in p for p in problems)
+
+
+def test_render_report_summarizes(tmp_path):
+    role_yaml = write_fixture_role(tmp_path)
+    wl = qa.build_worklist(role_yaml)
+    qa.write_worklist(wl, tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    _clean_findings(tmp_path)
+    fnd = qa.load_findings(tmp_path / "_scratch" / qa.FINDINGS_NAME)
+    report = qa.render_report(wl, fnd)
+    assert "# QA research report: t" in report
+    assert "pci-dss" in report and "[S1]" in report          # source row with label
+    assert "changed" in report                                # status surfaced
+    assert "PC-002" in report                                 # flagged prose claim listed
+    assert "Most important to reverify" in report
+
+
+def test_top_reverify_surfaces_redirected_source():
+    # Codex PR #30 review: `redirected` is a non-ok source status that check_status_tag_binding
+    # requires a tag for, so the one-screen "Most important to reverify" summary must surface
+    # it rather than fall through to "nothing flagged".
+    fnd = qa.Findings(
+        role="t", verified_at="2026-06-01T15:10:00Z",
+        sources=[qa.SourceFinding(key="nist-csf", status="redirected",
+                                  observed="301 to a new path", evidence=[],
+                                  proposed_tag=qa.UNVERIFIED_TAG)],
+        prose_claims=[])
+    line = qa._top_reverify(fnd)
+    assert "nist-csf" in line and "redirected" in line and "nothing flagged" not in line
+
+
+def _prep_clean_for_fix(tmp_path, monkeypatch):
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    _clean_findings(tmp_path)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    return role_yaml
+
+
+def test_apply_fix_inserts_stat_tag_and_rerenders(tmp_path, monkeypatch):
+    role_yaml = _prep_clean_for_fix(tmp_path, monkeypatch)
+    ok, result = qa.apply_fix(role_yaml)
+    assert ok, result
+    text = (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8")
+    # PC-001 (changed stat) -> Volatile tag inserted right after the stat anchor
+    assert "30% of firms in 2025 [Volatile - verified June 2026, reverify before use]" in text
+    assert "PC-001" in result["applied"]
+    # PC-002 proposes the same UNVERIFIED tag it already has -> no-op skip
+    assert "PC-002" in result["skipped"]
+    # output was re-rendered from the mutated prose
+    assert (tmp_path / "output" / "p.md").exists()
+
+
+def test_apply_fix_restamps_volatile_tag(tmp_path, monkeypatch):
+    prose = "AI Act timeline [Volatile - verified March 2026, reverify before use].\n"
+    role_yaml = write_fixture_role(tmp_path, prose=prose)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+        ],
+        prose_claims=[
+            {"id": "PC-001", "status": "ok", "observed": "still holds", "evidence": _ev(),
+             "proposed_tag": "[Volatile - verified June 2026, reverify before use]",
+             "anchor": "[Volatile - verified March 2026, reverify before use]"},
+        ],
+    )
+    ok, result = qa.apply_fix(role_yaml)
+    assert ok, result
+    text = (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8")
+    assert "verified June 2026" in text and "March 2026" not in text  # re-stamped in place
+    assert "PC-001" in result["applied"]
+
+
+def test_apply_no_double_tag_on_changed_stat(tmp_path, monkeypatch):
+    # End-to-end repeat-cycle guard (Codex PR #30 review): an already-tagged stat must end
+    # up with exactly ONE freshness tag after qa-fix, never two adjacent ones. The stat is
+    # subsumed by its adjacent tag at scan time, so the lone prose claim is the tag re-stamp.
+    prose = "Adoption hit 30% [Volatile - verified March 2026, reverify before use] in 2025.\n"
+    role_yaml = write_fixture_role(tmp_path, prose=prose)
+    wl = qa.build_worklist(role_yaml)
+    qa.write_worklist(wl, tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    assert [p.kind for p in wl.prose_claims] == ["volatile-tag"]  # the stat is subsumed
+    pc = wl.prose_claims[0]
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+        ],
+        prose_claims=[
+            {"id": pc.id, "status": "ok", "observed": "still holds", "evidence": _ev(),
+             "proposed_tag": "[Volatile - verified June 2026, reverify before use]", "anchor": pc.anchor},
+        ],
+    )
+    ok, result = qa.apply_fix(role_yaml)
+    assert ok, result
+    text = (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8")
+    assert text.count("[Volatile") == 1  # one freshness tag, never two adjacent ones
+    assert "verified June 2026" in text and "March 2026" not in text
+
+
+def test_apply_fix_stat_tag_lands_at_clause_end_not_in_grown_anchor(tmp_path, monkeypatch):
+    # Codex PR #30 review: when a repeated stat forces unique_anchor to grow rightward past
+    # the claim, the tag must still splice at the stat's clause end (insert_at), never at
+    # the grown anchor end — otherwise qa-fix lands mid-word in the disambiguation context.
+    prose = (
+        "Closure rate hit 80%.\n\n    - Result: Alpha follows here.\n"
+        "Closure rate hit 80%.\n\n    - Result: Beta follows here.\n"
+    )
+    role_yaml = write_fixture_role(tmp_path, prose=prose)
+    wl = qa.build_worklist(role_yaml)
+    qa.write_worklist(wl, tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    first, second = wl.prose_claims  # two stat claims, one per repeated 80%
+    assert first.kind == "stat" and first.insert_at is not None
+    assert first.insert_at < len(first.anchor)  # anchor grew right past the clause
+    tag = "[Volatile - verified June 2026, reverify before use]"
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+        ],
+        prose_claims=[
+            {"id": first.id, "status": "changed", "observed": "drifted", "evidence": _ev(),
+             "proposed_tag": tag, "anchor": first.anchor},
+            {"id": second.id, "status": "ok", "observed": "holds", "evidence": _ev(),
+             "proposed_tag": None, "anchor": second.anchor},
+        ],
+    )
+    ok, result = qa.apply_fix(role_yaml)
+    assert ok, result
+    text = (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8")
+    assert first.id in result["applied"]
+    assert f"Closure rate hit 80%. {tag}\n\n    - Result: Alpha follows here." in text  # at clause end
+    assert "Result: A [Volatile" not in text  # the bug: tag appended after the grown 'A'
+
+
+def test_apply_fix_fails_closed_on_stale_inputs(tmp_path, monkeypatch):
+    role_yaml = _prep_clean_for_fix(tmp_path, monkeypatch)
+    (tmp_path / "prose" / "sec.md").write_text(
+        "Adoption reached 30% of firms in 2025 [pci-dss]. extra\n", encoding="utf-8")
+    ok, problems = qa.apply_fix(role_yaml)
+    assert ok is False
+    assert any("changed since qa-prep" in p for p in problems)
+    # nothing was written
+    assert not (tmp_path / "output" / "p.md").exists()
+
+
+def test_apply_fix_rolls_back_on_render_failure(tmp_path, monkeypatch):
+    role_yaml = _prep_clean_for_fix(tmp_path, monkeypatch)
+    before_prose = (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8")
+
+    def boom(_role_yaml):
+        raise RuntimeError("render exploded")
+
+    monkeypatch.setattr(qa, "render_role", boom)
+    ok, problems = qa.apply_fix(role_yaml)
+    assert ok is False
+    assert any("rolled back" in p for p in problems)
+    # prose restored byte-for-byte; no output left behind
+    assert (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8") == before_prose
+    assert not (tmp_path / "output" / "p.md").exists()
+
+
+def test_apply_fix_rolls_back_shared_views_on_render_failure(tmp_path, monkeypatch):
+    # render_role also re-renders _shared/*.md (for roles with contract_views). A render
+    # that mutates a shared view and THEN fails must have that view restored by rollback.
+    role_yaml = _prep_clean_for_fix(tmp_path, monkeypatch)
+    shared = tmp_path / "_shared"
+    shared.mkdir(exist_ok=True)
+    (shared / "competencies.md").write_text("ORIGINAL VIEW\n", encoding="utf-8")
+    before_prose = (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8")
+
+    def boom_after_shared(_role_yaml):
+        (shared / "competencies.md").write_text("MUTATED BY RENDER\n", encoding="utf-8")
+        raise RuntimeError("render exploded after writing a shared view")
+
+    monkeypatch.setattr(qa, "render_role", boom_after_shared)
+    ok, problems = qa.apply_fix(role_yaml)
+    assert ok is False
+    assert any("rolled back" in p for p in problems)
+    # the mutated _shared view is restored byte-for-byte, not left half-written
+    assert (shared / "competencies.md").read_text(encoding="utf-8") == "ORIGINAL VIEW\n"
+    assert (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8") == before_prose
+
+
+def test_cli_qa_prep_then_report(tmp_path, monkeypatch):
+    # Build a role tree the CLI can resolve as REPO/<id>-framework/role.yaml by
+    # pointing REPO at tmp_path via the package's module global.
+    import competency_tools.cli as cli
+    role_dir = tmp_path / "t-framework"
+    write_fixture_role(role_dir)
+    monkeypatch.setattr(cli, "REPO", tmp_path)
+    assert cli.main(["qa-prep", "t"]) == 0
+    assert (role_dir / "_scratch" / "_qa-worklist.yaml").exists()
+    # craft passing findings, freeze clock, run qa-report
+    _clean_findings(role_dir)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    assert cli.main(["qa-report", "t"]) == 0
+    assert (role_dir / "_scratch" / "_qa-research-report.md").exists()
+
+
+def test_cli_qa_report_fails_on_stale(tmp_path, monkeypatch):
+    import competency_tools.cli as cli
+    role_dir = tmp_path / "t-framework"
+    write_fixture_role(role_dir)
+    monkeypatch.setattr(cli, "REPO", tmp_path)
+    cli.main(["qa-prep", "t"])
+    _clean_findings(role_dir)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    (role_dir / "prose" / "sec.md").write_text("changed\n", encoding="utf-8")
+    assert cli.main(["qa-report", "t"]) == 1

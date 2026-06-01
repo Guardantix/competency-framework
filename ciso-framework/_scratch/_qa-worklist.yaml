@@ -1,0 +1,837 @@
+role: ciso
+access_date: '2026-05-29'
+inputs:
+  qa_prep_version: 2
+  scope: tiered
+  files:
+    role.yaml: sha256:4d04347d3ddf55f75546e9f8500bb3fc57086e94ea2feb3559f712eb702a1621
+    spine/sources.yaml: sha256:086258bb55d789dbb93a0e550e65eb9feb52e25116fdd9d9691050c5cda17c92
+    prose/limitations.md: sha256:d791e40894071d18119fd801565bc5e1d4f37e1fc228d010d1a24fdc6dcb4784
+    prose/sections1-4.md: sha256:798954bdd1df22a55d0e2ef7bde56330b3784921f91e97e7374f84fb4befe9cf
+    prose/sections5-7.md: sha256:389743f347cd586d12ef2eb9e05a408eda5ddb9d4f1b828514c68a054384544b
+    prose/sections8-13.md: sha256:5b9e336169d849398f64decb5127f5694870517217835408bedcf5acf83f493a
+sources:
+- key: nist-csf
+  citation_label: '[S1]'
+  url: https://www.nist.gov/cyberframework
+  group: Standards and frameworks
+  claim: NIST Cybersecurity Framework (CSF) 2.0, 2024 (six functions including the
+    new Govern).
+  volatility_class: nist-version
+  tier: deep
+- key: nist-800-37
+  citation_label: '[S2]'
+  url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  group: Standards and frameworks
+  claim: NIST SP 800-37 Rev. 2, Risk Management Framework, 2018.
+  volatility_class: nist-version
+  tier: deep
+- key: nist-800-53
+  citation_label: '[S3]'
+  url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  group: Standards and frameworks
+  claim: NIST SP 800-53 Rev. 5, Security and Privacy Controls.
+  volatility_class: nist-version
+  tier: deep
+- key: nist-800-61
+  citation_label: '[S4]'
+  url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  group: Standards and frameworks
+  claim: NIST SP 800-61 Rev. 3, Incident Response Recommendations (a CSF 2.0 Community
+    Profile), 2025.
+  volatility_class: nist-version
+  tier: deep
+- key: nist-800-160
+  citation_label: '[S5]'
+  url: https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final
+  group: Standards and frameworks
+  claim: NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems, 2022.
+  volatility_class: nist-version
+  tier: deep
+- key: nist-800-171
+  citation_label: '[S6]'
+  url: https://csrc.nist.gov/pubs/sp/800/171/r3/final
+  group: Standards and frameworks
+  claim: NIST SP 800-171 Rev. 3, Protecting Controlled Unclassified Information, 2024.
+  volatility_class: nist-version
+  tier: deep
+- key: nist-ssdf
+  citation_label: '[S7]'
+  url: https://csrc.nist.gov/pubs/sp/800/218/final
+  group: Standards and frameworks
+  claim: NIST SP 800-218, Secure Software Development Framework (SSDF) v1.1, 2022.
+  volatility_class: nist-version
+  tier: deep
+- key: nist-ai-rmf
+  citation_label: '[S8]'
+  url: https://www.nist.gov/itl/ai-risk-management-framework
+  group: Standards and frameworks
+  claim: NIST AI Risk Management Framework (AI RMF 1.0, AI 100-1), 2023.
+  volatility_class: nist-version
+  tier: deep
+- key: nist-nice
+  citation_label: '[S9]'
+  url: https://csrc.nist.gov/pubs/sp/800/181/r1/final
+  group: Standards and frameworks
+  claim: NIST NICE Workforce Framework for Cybersecurity (SP 800-181 Rev. 1), 2020.
+  volatility_class: nist-version
+  tier: deep
+- key: iso-27001
+  citation_label: '[S10]'
+  url: https://www.iso.org/standard/27001
+  group: Standards and frameworks
+  claim: ISO/IEC 27001:2022, Information security management systems.
+  volatility_class: iso-version
+  tier: deep
+- key: iso-27002
+  citation_label: '[S11]'
+  url: https://www.iso.org/standard/75652.html
+  group: Standards and frameworks
+  claim: ISO/IEC 27002:2022, Information security controls (93 controls, 4 themes).
+  volatility_class: iso-version
+  tier: deep
+- key: iso-42001
+  citation_label: '[S12]'
+  url: https://www.iso.org/standard/42001
+  group: Standards and frameworks
+  claim: ISO/IEC 42001:2023, Artificial Intelligence Management System.
+  volatility_class: iso-version
+  tier: deep
+- key: cobit
+  citation_label: '[S13]'
+  url: https://www.isaca.org/resources/cobit
+  group: Standards and frameworks
+  claim: ISACA COBIT 2019 (40 governance and management objectives, 5 domains).
+  volatility_class: null
+  tier: cheap
+- key: cis-controls
+  citation_label: '[S14]'
+  url: https://www.cisecurity.org/controls/v8-1
+  group: Standards and frameworks
+  claim: CIS Critical Security Controls v8.1, 2024 (18 Controls; adds a Governance
+    function).
+  volatility_class: null
+  tier: cheap
+- key: fair
+  citation_label: '[S15]'
+  url: https://www.opengroup.org/open-fair
+  group: Standards and frameworks
+  claim: FAIR / Open FAIR Body of Knowledge (Open Group; FAIR Institute).
+  volatility_class: credential-bok
+  tier: deep
+- key: eu-nis2
+  citation_label: '[S16]'
+  url: https://digital-strategy.ec.europa.eu/en/policies/nis2-directive
+  group: Regulators and authorities
+  claim: EU NIS2 Directive (Directive (EU) 2022/2555); transposition deadline 17 Oct
+    2024 (largely missed).
+  volatility_class: null
+  tier: cheap
+- key: eu-dora
+  citation_label: '[S17]'
+  url: https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora
+  group: Regulators and authorities
+  claim: EU DORA (Regulation (EU) 2022/2554); applies from 17 Jan 2025.
+  volatility_class: null
+  tier: cheap
+- key: eu-ai-act
+  citation_label: '[S18]'
+  url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+  group: Regulators and authorities
+  claim: EU AI Act (Regulation (EU) 2024/1689); phased application from 2 Feb 2025.
+  volatility_class: eu-ai-act
+  tier: deep
+- key: gdpr
+  citation_label: '[S19]'
+  url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  group: Regulators and authorities
+  claim: EU GDPR (Regulation (EU) 2016/679); applicable since 25 May 2018.
+  volatility_class: null
+  tier: cheap
+- key: sec-cyber-disclosure
+  citation_label: '[S20]'
+  url: https://www.sec.gov/newsroom/press-releases/2023-139
+  group: Regulators and authorities
+  claim: US SEC Cybersecurity Disclosure Rules, 2023 (Form 8-K Item 1.05; Reg S-K
+    Item 106).
+  volatility_class: null
+  tier: cheap
+- key: hipaa-security-rule
+  citation_label: '[S21]'
+  url: https://www.hhs.gov/hipaa/for-professionals/security/index.html
+  group: Regulators and authorities
+  claim: HIPAA Security Rule (45 CFR Part 164 Subpart C), current; Dec 2024 NPRM is
+    proposed, not final.
+  volatility_class: null
+  tier: cheap
+- key: pci-dss
+  citation_label: '[S22]'
+  url: https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1
+  group: Regulators and authorities
+  claim: PCI DSS v4.0.1, 2024; future-dated v4.x requirements effective 31 Mar 2025.
+  volatility_class: pci-dss-date
+  tier: deep
+- key: cisa-ztmm
+  citation_label: '[S23]'
+  url: https://www.cisa.gov/resources-tools/resources/zero-trust-maturity-model
+  group: Regulators and authorities
+  claim: CISA Zero Trust Maturity Model v2.0, 2023 (five pillars).
+  volatility_class: null
+  tier: cheap
+- key: cisa-cpg
+  citation_label: '[S24]'
+  url: https://www.cisa.gov/cross-sector-cybersecurity-performance-goals
+  group: Regulators and authorities
+  claim: CISA Cross-Sector Cybersecurity Performance Goals (CPGs).
+  volatility_class: null
+  tier: cheap
+- key: enisa-threat-landscape
+  citation_label: '[S25]'
+  url: https://www.enisa.europa.eu/publications/enisa-threat-landscape-2025
+  group: Regulators and authorities
+  claim: ENISA Threat Landscape 2025, Oct 2025.
+  volatility_class: null
+  tier: cheap
+- key: ncsc-board-toolkit
+  citation_label: '[S26]'
+  url: https://www.ncsc.gov.uk/collection/board-toolkit
+  group: Regulators and authorities
+  claim: UK NCSC Cyber Security Toolkit for Boards.
+  volatility_class: null
+  tier: cheap
+- key: nacd-cyber-handbook
+  citation_label: '[S27]'
+  url: https://www.nacdonline.org/all-governance/governance-resources/governance-research/director-handbooks/nacd-directors-handbook-on-cyber-risk-oversight/
+  group: Governance and board
+  claim: NACD / ISA Director's Handbook on Cyber-Risk Oversight, 2023 edition (six
+    principles).
+  volatility_class: null
+  tier: cheap
+- key: mit-cisr
+  citation_label: '[S28]'
+  url: https://cisr.mit.edu/
+  group: Governance and board
+  claim: MIT CISR / Cybersecurity at MIT Sloan (CAMS), board cyber-governance research.
+  volatility_class: null
+  tier: cheap
+- key: wef-cyber-outlook
+  citation_label: '[S29]'
+  url: https://www.weforum.org/publications/global-cybersecurity-outlook-2026/
+  group: Governance and board
+  claim: WEF Global Cybersecurity Outlook 2026 (with Accenture), Jan 2026.
+  volatility_class: null
+  tier: cheap
+- key: verizon-dbir
+  citation_label: '[S30]'
+  url: https://www.verizon.com/business/resources/reports/dbir/
+  group: Benchmarks and workforce
+  claim: Verizon 2025 Data Breach Investigations Report (DBIR), 18th annual edition.
+  volatility_class: null
+  tier: cheap
+- key: isc2-workforce
+  citation_label: '[S31]'
+  url: https://www.isc2.org/Insights/2025/12/2025-ISC2-Cybersecurity-Workforce-Study
+  group: Benchmarks and workforce
+  claim: ISC2 Cybersecurity Workforce Study 2025, Dec 2025 (skills-gap focus).
+  volatility_class: null
+  tier: cheap
+- key: ibm-breach-cost
+  citation_label: '[S35]'
+  url: https://www.ibm.com/reports/data-breach
+  group: Benchmarks and workforce
+  claim: IBM Cost of a Data Breach Report 2025 (global average US$4.44M; ~241-day
+    lifecycle).
+  volatility_class: null
+  tier: cheap
+- key: ians-budget-benchmark
+  citation_label: '[S36]'
+  url: https://www.prnewswire.com/news-releases/ians-research-and-artico-search-release-security-budget-benchmark-report-302521455.html
+  group: Benchmarks and workforce
+  claim: IANS Research and Artico Search, 2025 Security Budget Benchmark (security
+    at 10.9% of IT budget).
+  volatility_class: adoption-stat
+  tier: deep
+- key: korn-ferry
+  citation_label: '[S32]'
+  url: https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
+  group: Executive-search and leadership (public structure only, per the Crosswalk
+    Integrity Protocol)
+  claim: Korn Ferry Leadership Architect public structure (4 Factors, 12 Clusters,
+    38 Competencies).
+  volatility_class: null
+  tier: cheap
+- key: spencer-stuart
+  citation_label: '[S33]'
+  url: https://www.spencerstuart.com/what-we-do/functional-roles/technology-officer/chief-information-security-officer
+  group: Executive-search and leadership (public structure only, per the Crosswalk
+    Integrity Protocol)
+  claim: Spencer Stuart, public CISO-role and board-readiness articles.
+  volatility_class: null
+  tier: cheap
+- key: gartner-odm
+  citation_label: '[S34]'
+  url: https://www.gartner.com/en/information-technology/glossary/outcome-driven-metrics
+  group: Executive-search and leadership (public structure only, per the Crosswalk
+    Integrity Protocol)
+  claim: Gartner, Outcome-Driven Metrics (ODM), Protection-Level Agreements (PLAs),
+    and CISO-effectiveness research (public).
+  volatility_class: null
+  tier: cheap
+prose_claims:
+- id: PC-001
+  kind: unverified-tag
+  file: prose/limitations.md
+  excerpt: pical range" marked [UNVERIFIED] is a local target t
+  anchor: '[UNVERIFIED]'
+  tier: deep
+  insert_at: null
+- id: PC-002
+  kind: stat
+  file: prose/sections1-4.md
+  excerpt: development (about 69% of top performers do so), sustaining the breadth
+    the role now demands [gartner-odm]. - Fr
+  anchor: 69% of top performers do so), sustaining the breadth the role now demands
+  tier: deep
+  insert_at: 73
+- id: PC-003
+  kind: stat
+  file: prose/sections1-4.md
+  excerpt: ss, reflecting that 94% of leaders name AI the most significant driver
+    of change [wef-cyber-outlook]
+  anchor: 94% of leaders name AI the most significant driver of change
+  tier: deep
+  insert_at: 60
+- id: PC-004
+  kind: stat
+  file: prose/sections1-4.md
+  excerpt: olvement in roughly 30% of breaches in 2025 [verizon-dbir]. - R
+  anchor: 30% of breaches in 2025
+  tier: deep
+  insert_at: 23
+- id: PC-005
+  kind: stat
+  file: prose/sections1-4.md
+  excerpt: factors into about 60% of breaches [verizon-dbir]. - C
+  anchor: 60% of breaches
+  tier: deep
+  insert_at: 15
+- id: PC-006
+  kind: stat
+  file: prose/sections1-4.md
+  excerpt: account for roughly 22% of breaches as initial access [verizon-dbir]. -
+    B
+  anchor: 22% of breaches as initial access
+  tier: deep
+  insert_at: 33
+- id: PC-007
+  kind: stat
+  file: prose/sections1-4.md
+  excerpt: orting that roughly 59% of organizations cite critical or significant skills
+    needs [isc2-workforce]. -
+  anchor: 59% of organizations cite critical or significant skills needs
+  tier: deep
+  insert_at: 62
+- id: PC-008
+  kind: stat
+  file: prose/sections1-4.md
+  excerpt: 'shaping the agenda: 94% of leaders name it the most significant driver
+    of change, and cyber-enabled fraud is rising as a top executive concern [wef-cyber-outlook]'
+  anchor: 94% of leaders name it the most significant driver of change, and cyber-enabled
+    fraud is rising as a top executive concern
+  tier: deep
+  insert_at: 122
+- id: PC-009
+  kind: stat
+  file: prose/sections1-4.md
+  excerpt: olvement in roughly 30% of breaches, the human element in about 60%, and
+    stolen credentials in about 22% as initial access [verizon-dbir], rei
+  anchor: 30% of breaches, the human element in about 60%, and stolen credentials
+    in about 22% as initial access
+  tier: deep
+  insert_at: 102
+- id: PC-010
+  kind: stat
+  file: prose/sections1-4.md
+  excerpt: an element in about 60%, and stolen credentials in about 22% as initial
+    access [verizon-dbir], rei
+  anchor: 60%, and stolen credentials in about 22% as initial access
+  tier: deep
+  insert_at: 58
+- id: PC-011
+  kind: stat
+  file: prose/sections1-4.md
+  excerpt: redentials in about 22% as initial access [verizon-dbir], rei
+  anchor: 22% as initial access
+  tier: deep
+  insert_at: 21
+- id: PC-012
+  kind: stat
+  file: prose/sections1-4.md
+  excerpt: 'to skills: roughly 59% of organizations report critical or significant
+    skills needs, with AI the most-cited needed skill [isc2-workforce], m'
+  anchor: 59% of organizations report critical or significant skills needs, with AI
+    the most-cited needed skill
+  tier: deep
+  insert_at: 101
+- id: PC-013
+  kind: stat
+  file: prose/sections1-4.md
+  excerpt: 'ness press release (69% reserve development time; ~3x non-IT stakeholder
+    engagement), 2026 access (sole public source for this crosswalk). ### Table D:
+    Compe'
+  anchor: 69% reserve development time; ~3x non-IT stakeholder engagement), 2026 access
+    (sole public source for this crosswalk).
+  tier: deep
+  insert_at: 118
+- id: PC-014
+  kind: stat
+  file: prose/sections5-7.md
+  excerpt: 'class, divide by 4: 63%. Report both so the'
+  anchor: 63%
+  tier: deep
+  insert_at: 3
+- id: PC-015
+  kind: stat
+  file: prose/sections5-7.md
+  excerpt: proposed budget by 20%. Which roadmap item
+  anchor: 20%.
+  tier: deep
+  insert_at: 3
+- id: PC-016
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: t, the entry reads `[UNVERIFIED - confirm before use]`, which means a CIS
+  anchor: '`[UNVERIFIED - confirm before use]`,'
+  tier: deep
+  insert_at: null
+- id: PC-017
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'perational target: `[UNVERIFIED - confirm before use]`. **M-02 Mean Time'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-02'
+  tier: deep
+  insert_at: null
+- id: PC-018
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'perational target: `[UNVERIFIED - confirm before use]`. **M-03 Mean Time'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-03'
+  tier: deep
+  insert_at: null
+- id: PC-019
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'perational target: `[UNVERIFIED - confirm before use]`. **M-04 Critical/'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-04'
+  tier: deep
+  insert_at: null
+- id: PC-020
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'et and SLA window: `[UNVERIFIED - confirm before use]`. **M-05 Mean Time'
+  anchor: 'w: `[UNVERIFIED - confirm before use]`.
+
+
+    '
+  tier: deep
+  insert_at: null
+- id: PC-021
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-06 Patch/Upd'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-06'
+  tier: deep
+  insert_at: null
+- id: PC-022
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: '. Specific target: `[UNVERIFIED - confirm before use]`. **M-07 Control
+    C'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-07'
+  tier: deep
+  insert_at: null
+- id: PC-023
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-08 MFA / Phi'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-08'
+  tier: deep
+  insert_at: null
+- id: PC-024
+  kind: stat
+  file: prose/sections5-7.md
+  excerpt: cess vector (around 22% of breaches), which makes near-total privileged
+    coverage the goal [verizon-dbir]; tar
+  anchor: 22% of breaches), which makes near-total privileged coverage the goal
+  tier: deep
+  insert_at: 69
+- id: PC-025
+  kind: stat
+  file: prose/sections5-7.md
+  excerpt: rizon-dbir]; target 100% for privileged accounts. Workforce-wide tar
+  anchor: 100% for privileged accounts
+  tier: deep
+  insert_at: 28
+- id: PC-026
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'force-wide target: `[UNVERIFIED - confirm before use]`. **M-09 Privilege'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-09'
+  tier: deep
+  insert_at: null
+- id: PC-027
+  kind: stat
+  file: prose/sections5-7.md
+  excerpt: 'et: Programs target 100% on-cycle completion. Org-specific cycle'
+  anchor: 100% on-cycle completion
+  tier: deep
+  insert_at: 24
+- id: PC-028
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'cycle and target: `[UNVERIFIED - confirm before use]`. **M-10 Phishing'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-10'
+  tier: deep
+  insert_at: null
+- id: PC-029
+  kind: stat
+  file: prose/sections5-7.md
+  excerpt: te of approximately 1.5%, described as having plateaued, while trained
+    users report at roughly 21% [verizon-dbir]. Low
+  anchor: 1.5%, described as having plateaued, while trained users report at roughly
+    21%
+  tier: deep
+  insert_at: 78
+- id: PC-030
+  kind: stat
+  file: prose/sections5-7.md
+  excerpt: s report at roughly 21% [verizon-dbir]. Low
+  anchor: 21%
+  tier: deep
+  insert_at: 3
+- id: PC-031
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: '. Specific target: `[UNVERIFIED - confirm before use]`. **M-12 Critical'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-12'
+  tier: deep
+  insert_at: null
+- id: PC-032
+  kind: stat
+  file: prose/sections5-7.md
+  excerpt: olvement in roughly 30% of breaches (about double the prior year), which
+    makes near-total coverage of critical vendors the goal [verizon-dbir]; tar
+  anchor: 30% of breaches (about double the prior year), which makes near-total coverage
+    of critical vendors the goal
+  tier: deep
+  insert_at: 107
+- id: PC-033
+  kind: stat
+  file: prose/sections5-7.md
+  excerpt: rizon-dbir]; target 100% of critical vendors. Org-specific targe
+  anchor: 100% of critical vendors
+  tier: deep
+  insert_at: 24
+- id: PC-034
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-13 Third-Par'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-13'
+  tier: deep
+  insert_at: null
+- id: PC-035
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-14 SBOM Cove'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-14'
+  tier: deep
+  insert_at: null
+- id: PC-036
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-15 Cloud Cri'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-15'
+  tier: deep
+  insert_at: null
+- id: PC-037
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-16 IaC Polic'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-16'
+  tier: deep
+  insert_at: null
+- id: PC-038
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-17 Detection'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-17'
+  tier: deep
+  insert_at: null
+- id: PC-039
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-18 Exercise'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-18'
+  tier: deep
+  insert_at: null
+- id: PC-040
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'adence and target: `[UNVERIFIED - confirm before use]`. **M-19 Recovery'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-19'
+  tier: deep
+  insert_at: null
+- id: PC-041
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'TO/RPO and target: `[UNVERIFIED - confirm before use]`. **M-20 Data Clas'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-20'
+  tier: deep
+  insert_at: null
+- id: PC-042
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-21 DLP / Sen'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-21'
+  tier: deep
+  insert_at: null
+- id: PC-043
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'pecific threshold: `[UNVERIFIED - confirm before use]`. **M-22 Sanctione'
+  anchor: 'd: `[UNVERIFIED - confirm before use]`.
+
+
+    '
+  tier: deep
+  insert_at: null
+- id: PC-044
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-23 AI Risk/I'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-23'
+  tier: deep
+  insert_at: null
+- id: PC-045
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-24 Security'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-24'
+  tier: deep
+  insert_at: null
+- id: PC-046
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'cific target tier: `[UNVERIFIED - confirm before use]`. **M-25 KRIs With'
+  anchor: 'r: `[UNVERIFIED - confirm before use]`.
+
+
+    '
+  tier: deep
+  insert_at: null
+- id: PC-047
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-26 Audit/Reg'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-26'
+  tier: deep
+  insert_at: null
+- id: PC-048
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-27 Security'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-27'
+  tier: deep
+  insert_at: null
+- id: PC-049
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'pecific benchmark: `[UNVERIFIED - confirm before use]`. **M-28 Quantifie'
+  anchor: 'k: `[UNVERIFIED - confirm before use]`.
+
+
+    '
+  tier: deep
+  insert_at: null
+- id: PC-050
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. **M-29 Security'
+  anchor: 'target: `[UNVERIFIED - confirm before use]`.
+
+
+    **M-29'
+  tier: deep
+  insert_at: null
+- id: PC-051
+  kind: stat
+  file: prose/sections5-7.md
+  excerpt: udy reports roughly 59% of organizations citing critical or significant
+    skills needs, which pressures both vacancy and time-to-fill [isc2-workforce].
+    O
+  anchor: 59% of organizations citing critical or significant skills needs, which
+    pressures both vacancy and time-to-fill
+  tier: deep
+  insert_at: 111
+- id: PC-052
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'g-specific target: `[UNVERIFIED - confirm before use]`. Load-bearing cit'
+  anchor: 't: `[UNVERIFIED - confirm before use]`.
+
+
+    L'
+  tier: deep
+  insert_at: null
+- id: PC-053
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'o compare against: `[UNVERIFIED - confirm before use]`. **Example 4: Thi'
+  anchor: 'st: `[UNVERIFIED - confirm before use]`.
+
+
+    *'
+  tier: deep
+  insert_at: null
+- id: PC-054
+  kind: stat
+  file: prose/sections5-7.md
+  excerpt: olvement in roughly 30% of breaches per the 2025 DBIR, an 80% closure rate
+    leaves material residual exposure; the 12 overdue findings need vendor escalation
+    [verizon-dbir]. Clo
+  anchor: 30% of breaches per the 2025 DBIR, an 80% closure rate leaves material residual
+    exposure; the 12 overdue findings need vendor escalation
+  tier: deep
+  insert_at: 136
+- id: PC-055
+  kind: stat
+  file: prose/sections5-7.md
+  excerpt: r the 2025 DBIR, an 80% closure rate leaves material residual exposure;
+    the 12 overdue findings need vendor escalation [verizon-dbir]. Clo
+  anchor: 80% closure rate leaves material residual exposure; the 12 overdue findings
+    need vendor escalation
+  tier: deep
+  insert_at: 98
+- id: PC-056
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: 'gainst vendor SLAs `[UNVERIFIED - confirm before use]`. **Example 5: Con'
+  anchor: 's `[UNVERIFIED - confirm before use]`.
+
+    '
+  tier: deep
+  insert_at: null
+- id: PC-057
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: ier is set locally `[UNVERIFIED - confirm before use]`. **Example 6 (opt
+  anchor: 'y `[UNVERIFIED - confirm before use]`.
+
+    '
+  tier: deep
+  insert_at: null
+- id: PC-058
+  kind: unverified-tag
+  file: prose/sections5-7.md
+  excerpt: s are illustrative `[UNVERIFIED - confirm before use]`. Load-bearing cit
+  anchor: 'e `[UNVERIFIED - confirm before use]`.
+
+    '
+  tier: deep
+  insert_at: null
+- id: PC-059
+  kind: unverified-tag
+  file: prose/sections8-13.md
+  excerpt: benchmarked figures [UNVERIFIED - confirm before use]. The governing prin
+  anchor: 's [UNVERIFIED - confirm before use]. '
+  tier: deep
+  insert_at: null
+- id: PC-060
+  kind: unverified-tag
+  file: prose/sections8-13.md
+  excerpt: efore publishing it [UNVERIFIED - confirm before use]. Anchor this to Sec
+  anchor: 't [UNVERIFIED - confirm before use]. '
+  tier: deep
+  insert_at: null
+- id: PC-061
+  kind: unverified-tag
+  file: prose/sections8-13.md
+  excerpt: fic organization is [UNVERIFIED - confirm before use] and should be deriv
+  anchor: '[UNVERIFIED - confirm before use] '
+  tier: deep
+  insert_at: null
+- id: PC-062
+  kind: unverified-tag
+  file: prose/sections8-13.md
+  excerpt: 'e regional standard [UNVERIFIED - confirm before use]. ## 11) Board and'
+  anchor: ' [UNVERIFIED - confirm before use].
+
+    '
+  tier: deep
+  insert_at: null

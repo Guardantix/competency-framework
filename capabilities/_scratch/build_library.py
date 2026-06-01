@@ -12,7 +12,12 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "tools"))
 
-from competency_tools.competency_sources import ROLES, CompetencySources  # noqa: E402
+# competency_tools resolves only via the sys.path.insert above, which static analysis can't
+# see; the import is real and is also type-checked in tools/tests/test_competency_sources.py.
+from competency_tools.competency_sources import (  # noqa: E402  # pyright: ignore[reportMissingImports]
+    ROLES,
+    CompetencySources,
+)
 
 # Each capability: (id, name, definition, sfia[list], onet[list|None], status, note, seeds[(role,cid)])
 # Seeds reference (role, C-id); names are filled from the live sources (A7-safe).
