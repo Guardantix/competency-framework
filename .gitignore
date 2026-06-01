@@ -12,8 +12,11 @@ __pycache__/
 # Lives here as the stable local source for `capabilities verify-anchors`; never committed.
 capabilities/_sfia-licensed/
 
-# Claude Code / Codex working directories
-.claude/
+# Claude Code / Codex working directories. Ignore everything under .claude/
+# (worktrees, local settings, caches) EXCEPT committed project skills, which are
+# version-controlled with the repo so everyone who clones gets them.
+.claude/*
+!.claude/skills/
 .codex
 .worktrees/
 .superpowers/
