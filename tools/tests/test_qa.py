@@ -103,3 +103,21 @@ def test_load_qa_config_defaults_and_override(tmp_path):
     cfg2 = qa.load_qa_config(over)
     assert cfg2["run_window_hours"] == 12
     assert cfg2["volatility_patterns"][0]["class"] == "pci"
+
+
+def test_scan_prose_claims_finds_stat_and_tag_with_unique_anchors(tmp_path):
+    from competency_tools.config import load_role
+    rc = load_role(write_fixture_role(tmp_path))
+    claims = qa.scan_prose_claims(rc)
+    kinds = {c.kind for c in claims}
+    assert kinds == {"stat", "unverified-tag"}
+    for c in claims:
+        assert c.id.startswith("PC-")
+        assert c.tier == "deep"
+        assert c.file == "prose/sec.md"
+        # every anchor is an exact, unique substring of its prose file
+        text = (tmp_path / c.file).read_text(encoding="utf-8")
+        assert text.count(c.anchor) == 1
+    # ids are stable and ordered by position in file
+    assert [c.id for c in claims] == ["PC-001", "PC-002"]
+    assert claims[0].kind == "stat"  # the 30% stat appears first in the file

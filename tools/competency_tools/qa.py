@@ -170,3 +170,69 @@ def load_qa_config(role_yaml: Path) -> dict:
         "volatility_patterns": qa_block.get("volatility_patterns") or [],
         "run_window_hours": qa_block.get("run_window_hours", DEFAULT_RUN_WINDOW_HOURS),
     }
+
+
+_STAT_RE = re.compile(r"\d+(?:\.\d+)?\s?%")
+_TAG_RE = re.compile(r"\[(?:Volatile|UNVERIFIED)\b[^\]]*\]")
+
+
+def _oneline(s: str) -> str:
+    return " ".join((s or "").split()).replace("|", "\\|")
+
+
+def unique_anchor(text: str, start: int, end: int, cap: int = 200) -> str:
+    """Grow the [start, end) window (right, then left) until the slice occurs exactly
+    once in `text`, or `cap` chars is reached. The result is qa-fix's exact write
+    target; tags like '[UNVERIFIED - confirm before use]' repeat across a file, so a
+    bare feature span is not unique on its own — surrounding context makes it so."""
+    lo, hi = start, end
+    while text.count(text[lo:hi]) > 1 and (hi - lo) < cap:
+        grew = False
+        if hi < len(text):
+            hi += 1
+            grew = True
+        if text.count(text[lo:hi]) > 1 and lo > 0:
+            lo -= 1
+            grew = True
+        if not grew:
+            break
+    return text[lo:hi]
+
+
+def _stat_clause_end(text: str, end: int) -> int:
+    """Extend a stat span right to a natural clause boundary: the next '[' (a
+    citation), a newline, or a sentence-ending '. ' — so a tag inserted after the
+    anchor lands at the end of the claim, not mid-word."""
+    i = end
+    while i < len(text):
+        ch = text[i]
+        if ch in "[\n":
+            break
+        if ch == "." and i + 1 < len(text) and text[i + 1] == " ":
+            break
+        i += 1
+    return i
+
+
+def scan_prose_claims(rc: RoleConfig) -> list[WorkProseClaim]:
+    feats: list[tuple[str, int, int, str, str]] = []  # (relpath, start, end, kind, text)
+    for md in sorted((rc.role_dir / "prose").glob("*.md")):
+        text = md.read_text(encoding="utf-8")
+        rel = f"prose/{md.name}"
+        for m in _TAG_RE.finditer(text):
+            kind = "volatile-tag" if m.group(0).startswith("[Volatile") else "unverified-tag"
+            feats.append((rel, m.start(), m.end(), kind, text))
+        for m in _STAT_RE.finditer(text):
+            end = _stat_clause_end(text, m.end())
+            while end > m.end() and text[end - 1].isspace():  # no trailing space in the anchor
+                end -= 1
+            feats.append((rel, m.start(), end, "stat", text))
+    feats.sort(key=lambda f: (f[0], f[1]))
+    claims: list[WorkProseClaim] = []
+    for i, (rel, s, e, kind, text) in enumerate(feats, start=1):
+        claims.append(WorkProseClaim(
+            id=f"PC-{i:03d}", kind=kind, file=rel,
+            excerpt=_oneline(text[max(0, s - 20):e + 20]),
+            anchor=unique_anchor(text, s, e), tier="deep",
+        ))
+    return claims
