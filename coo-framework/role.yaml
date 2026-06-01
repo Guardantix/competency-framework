@@ -22,14 +22,17 @@ term_rules:
   # BPM must be spelled out; the committed form is "BPM (Business Process Management)".
   - { label: BPM, banned: "BPM", allow_when: ["BPM (Business Process Management)", "Business Performance Management (BPM)"] }
 # Section 14: coo numbers are decoupled from list position (source 53 sits inside group B),
-# so the entry template uses {sid}; the §14 list numeral and inline tokens both read the sid.
+# so the entry template uses {sid} as the citation id. A bare "{sid}." would be an ordered-list
+# marker that CommonMark/Obsidian renumber by position (showing 53 as 30 — issue #21), so the
+# entry is a bold-label bullet ("- **53.** ..."): the literal sid always shows and entries can't
+# fold. entry_id_regex (single-quoted to avoid backslash doubling) reads the sid from that label.
 references:
   grouped: true
-  entry_template: "{sid}. {title} {url}"
+  entry_template: "- **{sid}.** {title} {url}"
   section_heading: "## Section 14. References"
   group_heading: "### {name}"
   group_heading_blanks: 0
-  entry_id_regex: "^(\\d+)\\.\\s"
+  entry_id_regex: '^- \*\*(\d+)\.\*\*\s'
 # coo embeds the Bennett and Miles archetype roster (A-01..A-07) inside the competencies view.
 archetypes:
   model: "Bennett and Miles (Second in Command)"
