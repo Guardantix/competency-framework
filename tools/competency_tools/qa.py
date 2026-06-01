@@ -248,6 +248,12 @@ def scan_prose_claims(rc: RoleConfig) -> list[WorkProseClaim]:
             feats.append((rel, m.start(), m.end(), kind, text))
         for m in _STAT_RE.finditer(text):
             end = _stat_clause_end(text, m.end())
+            # A freshness tag immediately after the stat (the clause terminates on a
+            # [Volatile]/[UNVERIFIED]) means that tag claim already owns re-stamping for this
+            # number. Emitting a separate `stat` claim too would let qa-fix append a second,
+            # redundant tag in front of the existing one on a repeat cycle, so skip it.
+            if end < len(text) and _TAG_RE.match(text, end):
+                continue
             while end > m.end() and text[end - 1].isspace():  # no trailing space in the anchor
                 end -= 1
             feats.append((rel, m.start(), end, "stat", text))

@@ -123,6 +123,19 @@ def test_scan_prose_claims_finds_stat_and_tag_with_unique_anchors(tmp_path):
     assert claims[0].kind == "stat"  # the 30% stat appears first in the file
 
 
+def test_scan_suppresses_stat_adjacent_to_tag(tmp_path):
+    # Repeat-cycle case (Codex PR #30 review): a stat that already carries a freshness
+    # tag must yield ONLY the tag claim, not a separate `stat` claim — otherwise qa-fix
+    # would append a second tag in front of the existing one.
+    from competency_tools.config import load_role
+    prose = "Adoption hit 30% [Volatile - verified March 2026, reverify before use] in 2025.\n"
+    rc = load_role(write_fixture_role(tmp_path, prose=prose))
+    assert [c.kind for c in qa.scan_prose_claims(rc)] == ["volatile-tag"]
+    # but a stat terminated by a *citation* (not a freshness tag) still yields a stat claim
+    rc2 = load_role(write_fixture_role(tmp_path / "r2", prose="Adoption hit 30% [pci-dss] in 2025.\n"))
+    assert "stat" in {c.kind for c in qa.scan_prose_claims(rc2)}
+
+
 def test_build_worklist_tiers_and_is_deterministic(tmp_path):
     role_yaml = write_fixture_role(
         tmp_path, qa_block={"volatility_patterns": [{"class": "pci", "match": "PCI DSS"}]})
@@ -487,6 +500,35 @@ def test_apply_fix_restamps_volatile_tag(tmp_path, monkeypatch):
     text = (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8")
     assert "verified June 2026" in text and "March 2026" not in text  # re-stamped in place
     assert "PC-001" in result["applied"]
+
+
+def test_apply_no_double_tag_on_changed_stat(tmp_path, monkeypatch):
+    # End-to-end repeat-cycle guard (Codex PR #30 review): an already-tagged stat must end
+    # up with exactly ONE freshness tag after qa-fix, never two adjacent ones. The stat is
+    # subsumed by its adjacent tag at scan time, so the lone prose claim is the tag re-stamp.
+    prose = "Adoption hit 30% [Volatile - verified March 2026, reverify before use] in 2025.\n"
+    role_yaml = write_fixture_role(tmp_path, prose=prose)
+    wl = qa.build_worklist(role_yaml)
+    qa.write_worklist(wl, tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    assert [p.kind for p in wl.prose_claims] == ["volatile-tag"]  # the stat is subsumed
+    pc = wl.prose_claims[0]
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+        ],
+        prose_claims=[
+            {"id": pc.id, "status": "ok", "observed": "still holds", "evidence": _ev(),
+             "proposed_tag": "[Volatile - verified June 2026, reverify before use]", "anchor": pc.anchor},
+        ],
+    )
+    ok, result = qa.apply_fix(role_yaml)
+    assert ok, result
+    text = (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8")
+    assert text.count("[Volatile") == 1  # one freshness tag, never two adjacent ones
+    assert "verified June 2026" in text and "March 2026" not in text
 
 
 def test_apply_fix_fails_closed_on_stale_inputs(tmp_path, monkeypatch):
