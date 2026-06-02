@@ -4,7 +4,7 @@
 
 Domain A covers the leadership core of the COO seat: turning strategy into a deliverable operating plan (C-01), the role clarity and complementarity that make a second-in-command effective (C-02), command of the operating numbers (C-03), and the executive communication that carries the operating story to every stakeholder (C-04). These four are the price of entry and the differentiators at once: they weight steadily across all seven Bennett and Miles archetypes (A-01 to A-07) [bennett-miles-hbr], but their emphasis shifts with how the CEO and Board choose to use the role. Reference each metric by its ID; Section 7 owns every definition and formula, and benchmark ranges live in Section 9.
 
-#### C-01: Operating Strategy and Execution
+#### C-01 Operating Strategy and Execution
 
 **Definition.** Translates corporate strategy into the annual operating plan and delivers it: strategy deployment (Hoshin Kanri), ownership of the annual operating plan, and the operating cadence that closes the say-do gap between what the company commits and what it ships.
 
@@ -27,7 +27,7 @@ Domain A covers the leadership core of the COO seat: turning strategy into a del
 
 **Try this next week.** Pick your top three operating commitments and write the one metric that proves each is done; if you cannot, the commitment is not yet real.
 
-#### C-02: CEO Partnership and Second-in-Command Effectiveness
+#### C-02 CEO Partnership and Second-in-Command Effectiveness
 
 **Definition.** The COO-distinctive competency: explicit role clarity and complementarity with the CEO, the cross-functional integrator and silo-buster mandate, and managing the succession dynamics that come with the seat. (The role-ambiguity failure mode is treated in full in Section 12.)
 
@@ -50,7 +50,7 @@ Domain A covers the leadership core of the COO seat: turning strategy into a del
 
 **Try this next week.** Ask your CEO one question: which decisions do you wish I would simply make without you? Then start making them.
 
-#### C-03: Operating Performance and Financial Acumen
+#### C-03 Operating Performance and Financial Acumen
 
 **Definition.** Owns operating-P&L execution and the numbers that run the business: margin, operating expense, cost-to-serve, working-capital operations, and the operating- and business-review cadence (a balanced set of operating measures in the Balanced Scorecard tradition [balanced-scorecard]). Partners with the CFO; does not own treasury or capital structure.
 
@@ -73,7 +73,7 @@ Domain A covers the leadership core of the COO seat: turning strategy into a del
 
 **Try this next week.** Pick your largest cost line and ask what it buys in customer or capability terms; if the answer is unclear, you have found your next analysis.
 
-#### C-04: Stakeholder Influence and Executive Communication
+#### C-04 Stakeholder Influence and Executive Communication
 
 **Definition.** Carries the operating narrative to the Board, CEO, CFO, business-unit leaders, customers, regulators, and the frontline, and manages demand and expectations across all of them.
 
@@ -100,7 +100,7 @@ Domain A covers the leadership core of the COO seat: turning strategy into a del
 
 Domain B is where the COO builds and runs the machine: the improvement engine and end-to-end process system (C-05), the quality and service engine that protects the customer (C-06), the physical value chain of plan-source-make-deliver (C-07), and the automation and AI that increasingly run all three (C-08). These competencies re-weight sharply by operations context, supply chain and throughput dominate physical and industrial settings, while service management and automation dominate service and digital settings. Each references Section 7 for metric definitions and Section 9 for benchmarks.
 
-#### C-05: Operational Excellence and Process Architecture
+#### C-05 Operational Excellence and Process Architecture
 
 **Definition.** Builds the improvement engine and the end-to-end process system: Operational Excellence through Lean [lean-lei], Six Sigma [asq-six-sigma], the Toyota Production System and Theory of Constraints [toc-goldratt], standard work, plus process ownership against the APQC Process Classification Framework [apqc-pcf], process mining, standardization, and simplification. Business Process Management (the process-discipline sense) is the operating backbone here.
 
@@ -123,7 +123,7 @@ Domain B is where the COO builds and runs the machine: the improvement engine an
 
 **Try this next week.** Map your most complained-about process end to end and mark every handoff; the waste usually lives in the handoffs, not the steps.
 
-#### C-06: Quality, Service Management and Customer Experience
+#### C-06 Quality, Service Management and Customer Experience
 
 **Definition.** Runs the quality system and the service engine: the ISO 9001 quality-management system [iso-9001], voice of the customer, service operations and service-level (SLA/XLA) governance, and the customer-experience outcomes operations owns.
 
@@ -146,7 +146,7 @@ Domain B is where the COO builds and runs the machine: the improvement engine an
 
 **Try this next week.** Pick one service level that is green and ask a customer whether their experience agrees; mind the gap between the SLA and the XLA.
 
-#### C-07: Supply Chain, Procurement and Logistics
+#### C-07 Supply Chain, Procurement and Logistics
 
 **Definition.** Plans and runs the physical value chain: the ASCM SCOR Digital Standard processes [scor-ds], Sales and Operations Planning and Integrated Business Planning (S&OP/IBP) [oliver-wight-ibp], sourcing, inventory, fulfillment, and network design. Weights heavily for product and physical operations.
 
@@ -169,7 +169,7 @@ Domain B is where the COO builds and runs the machine: the improvement engine an
 
 **Try this next week.** Compare last quarter's forecast to actuals for your top SKUs or services; the bias you find is the cheapest inventory you can recover.
 
-#### C-08: Digital Operations, Automation and AI
+#### C-08 Digital Operations, Automation and AI
 
 **Definition.** Deploys intelligent and agentic automation and AI-enabled operations and governs them operationally. Partners with the CIO, CDO, and CAIO; references but does not own the technology platform or IT strategy.
 
