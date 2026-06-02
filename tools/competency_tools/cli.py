@@ -32,7 +32,7 @@ def _role_maps() -> dict[str, dict[str, list[str]]]:
     from .models import load_competencies
 
     out: dict[str, dict[str, list[str]]] = {}
-    for role in ("cio", "cto", "cpo", "ciso", "coo"):
+    for role in ("cio", "cto", "cpo", "ciso", "coo", "caio"):
         spine = REPO / f"{role}-framework" / "spine" / "competencies.yaml"
         if not spine.exists():
             continue
