@@ -461,7 +461,7 @@ def build_worklist(role_yaml: Path, scope: str = "tiered") -> WorkList:
             continue
         tier = "deep" if (scope == "all" or vclass is not None) else "cheap"
         work_sources.append(WorkSource(
-            key=src.key, citation_label=format_citation(rc.citation_style, nmap[src.key]),
+            key=src.key, citation_label=format_citation(nmap[src.key]),
             url=src.url, group=group_of[src.key], claim=src.title,
             volatility_class=vclass, tier=tier,
         ))

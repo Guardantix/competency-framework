@@ -68,21 +68,13 @@ def term_rule_failures(rules: list[dict], parts: list[tuple[str, str]]) -> list[
     return fails
 
 
-_INLINE_CITE = {
-    "numeric": r"\[(\d+)\]",
-    "s-id-padded": r"\[S-(\d+)\]",
-    "s-id-bare": r"\[S(\d+)\]",
-}
-
-
-def citation_failures(style: str, entry_id_regex: str, source_count: int,
+def citation_failures(entry_id_regex: str, source_count: int,
                       whole: str, sec14_text: str) -> list[str]:
-    """Style-aware, width-safe citation resolution (spec §3.3). Replaces the
-    numeric-only \\d{1,2}-capped checks so the [S-NN]/[S#] styles (cto/ciso)
-    resolve, and ids that are wide or sparse (cto's labels run to S-54 over 52
-    §14 entries) are handled. cpo/cio/coo are dense numeric and unchanged."""
+    """Width-safe citation resolution (spec §3.3). All roles now use numeric [n]
+    inline tokens; entry_id_regex extracts the id from each §14 entry (supports
+    decoupled sids, e.g. coo's bold-labeled entries)."""
     fails: list[str] = []
-    inline_re = _INLINE_CITE.get(style, _INLINE_CITE["numeric"])
+    inline_re = r"\[(\d+)\]"
     cites = {int(x) for x in re.findall(inline_re, whole)}
     refs14 = {int(x) for x in re.findall(entry_id_regex, sec14_text, re.M)}
     dangling = sorted(cites - refs14)
@@ -186,7 +178,7 @@ def audit_role(role_yaml: Path) -> list[str]:
         fail.append(f"unresolved citation keys in output: {unresolved}")
     entry_id_regex = rc.references.get("entry_id_regex", r"^(\d+)\.\s")
     fail += citation_failures(
-        rc.citation_style, entry_id_regex, rc.source_count,
+        entry_id_regex, rc.source_count,
         whole, slice_section(rc.references_section, [parts[-1][1]]),
     )
 

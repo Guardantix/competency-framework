@@ -27,7 +27,6 @@ class RoleConfig:
     title: str
     version: str
     date: str
-    citation_style: str
     anchor: str
     kpi_prefix: str
     kpi_first: int
@@ -101,7 +100,6 @@ def load_role(role_yaml: Path) -> RoleConfig:
         title=raw["title"],
         version=raw["version"],
         date=str(raw["date"]),
-        citation_style=raw["citation_style"],
         anchor=raw["anchor"],
         kpi_prefix=kr["prefix"],
         kpi_first=kr["first"],

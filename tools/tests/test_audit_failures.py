@@ -231,33 +231,28 @@ def test_term_rule_flags_bare_near_a_disambiguated_form():
     assert len(fails) == 1 and "bare DORA" in fails[0]
 
 
-def test_citation_failures_numeric_and_s_id_and_width():
+def test_citation_failures_numeric_and_width():
     from competency_tools.audit import citation_failures
 
     sec14 = "1. A\n2. B\n3. C\n"
-    assert citation_failures("numeric", r"^(\d+)\.\s", 3, "see [2] and [3]", sec14) == []
-    # S-ID style resolves against an (S-N)-labelled numbered list
-    sec14b = "1. (S-1) A\n2. (S-2) B\n"
-    assert citation_failures("s-id-padded", r"^(\d+)\.\s", 2, "see [S-01] and [S-02]", sec14b) == []
+    assert citation_failures(r"^(\d+)\.\s", 3, "see [2] and [3]", sec14) == []
     # 3-digit citation must not be silently dropped (the old \d{1,2} cap)
     big = "".join(f"{i}. e\n" for i in range(1, 110))
-    assert citation_failures("numeric", r"^(\d+)\.\s", 109, "ref [109]", big) == []
+    assert citation_failures(r"^(\d+)\.\s", 109, "ref [109]", big) == []
     # dangling citation is reported
     assert any("not in Section 14" in f for f in
-               citation_failures("numeric", r"^(\d+)\.\s", 3, "ref [9]", sec14))
+               citation_failures(r"^(\d+)\.\s", 3, "ref [9]", sec14))
 
 
-def test_citation_failures_allows_sparse_s_ids():
+def test_citation_failures_resolves_decoupled_numeric_ids():
     from competency_tools.audit import citation_failures
 
-    # cto shape: 3 §14 entries but S-id labels are SPARSE (1, 2, 54 — gap, and the id
-    # is decoupled from list position). entry_id_regex reads the S-id, not the numeral.
-    sec14 = "1. (S-01) A\n2. (S-02) B\n3. (S-54) C\n"
-    eid = r"^\d+\.\s*\(S-(\d+)\)"
-    # source_count is the entry COUNT (3), not the max id; a cite to the high sparse id passes
-    assert citation_failures("s-id-padded", eid, 3, "see [S-02] and [S-54]", sec14) == []
-    # an id above the highest defined §14 label is still caught (dangling + out-of-range)
-    fails = citation_failures("s-id-padded", eid, 3, "see [S-99]", sec14)
+    # coo shape: §14 numbered by a decoupled sid via "- **{sid}.**" (53 sits between 29
+    # and 30). entry_id_regex reads the bold label; citations resolve against it.
+    sec14 = "- **29.** A\n- **53.** B\n- **30.** C\n"
+    eid = r"^- \*\*(\d+)\.\*\*\s"
+    assert citation_failures(eid, 3, "see [53] and [30]", sec14) == []
+    fails = citation_failures(eid, 3, "see [99]", sec14)
     assert any("not in Section 14" in f for f in fails)
 
 

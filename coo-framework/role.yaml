@@ -2,7 +2,6 @@ id: coo
 title: The World-Class COO Competency Framework
 version: v1.0
 date: 2026-05-30
-citation_style: numeric
 anchor: sfia-9
 kpi_range: { prefix: M, first: 1, last: 31 }
 competency_range: { prefix: C, first: 1, last: 14 }
