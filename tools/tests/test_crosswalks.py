@@ -239,6 +239,7 @@ def test_load_crosswalks_drops_explicit_null_fields(tmp_path):
 def test_load_crosswalks_new_fields(tmp_path):
     """Cell `tag`, table `full_coverage`/`postamble` load with correct defaults."""
     import textwrap
+
     from competency_tools.models import load_crosswalks
     spine = tmp_path / "spine"; spine.mkdir()
     (spine / "crosswalks.yaml").write_text(textwrap.dedent("""

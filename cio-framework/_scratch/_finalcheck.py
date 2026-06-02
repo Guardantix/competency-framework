@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # Assemble + audit, writing ALL results to a file (stdout is unreliable this session).
-import re, pathlib, subprocess, sys
+import re
+import pathlib
+import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "output"
 RES = ROOT / "_scratch" / "_verify_result.txt"

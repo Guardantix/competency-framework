@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-import re, pathlib
+import re
+import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "output"
