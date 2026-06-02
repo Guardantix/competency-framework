@@ -192,19 +192,20 @@ def write_shared_views(rc) -> list[Path]:
     # missing/misspelled chrome block would otherwise silently drop the roster
     # (and its locked A-ids) from _shared with no error or audit coverage.
     arch = None
+    view = rc.archetypes.get("view") if rc.archetypes else None
     if rc.archetypes:
         arch = load_archetypes(rc.spine_path("archetypes.yaml"))
-        view = rc.archetypes.get("view")
         if view == "embedded":
             rendered = render_archetypes_view(arch, cv.get("archetypes", {}))
             views["competencies.md"] = views["competencies.md"].rstrip() + "\n\n" + rendered
         elif view != "role_definition":   # "separate" (default) -> standalone file
             views["archetypes.md"] = render_archetypes_view(arch, cv.get("archetypes", {}))
         # view == "role_definition": roster folds into role-definition.md below
-    # Emit when the role declares the chrome OR routes archetypes here — the latter
-    # skips archetypes.md, so a missing/misspelled role_definition chrome would otherwise
-    # silently drop the roster (same silent-failure guard as the archetypes branch above).
-    if "role_definition" in cv or (rc.archetypes and rc.archetypes.get("view") == "role_definition"):
+    # Emit when archetypes route here (view: role_definition) OR the role declares the
+    # chrome directly. The former skips archetypes.md above, so a missing/misspelled
+    # role_definition chrome would otherwise silently drop the roster (same guard as the
+    # archetypes branch). `view` is computed once above so the discriminator isn't re-spelled.
+    if view == "role_definition" or "role_definition" in cv:
         views["role-definition.md"] = render_role_definition_view(arch, cv.get("role_definition", {}))
     written: list[Path] = []
     for name, text in views.items():
