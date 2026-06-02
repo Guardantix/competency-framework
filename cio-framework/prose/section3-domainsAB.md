@@ -1,4 +1,4 @@
-## Section 3. CIO Competency Framework
+## 3) CIO Competency Framework
 
 Domain A (Business Leadership and Value) covers how the CIO sets technology direction, runs IT as an investment portfolio, drives digital growth, and commands the executive room. Domain B (Technology and Architecture) covers the engineering substance behind that direction: the reference architecture, the cloud and platform foundation, the application estate, and the data and AI capability. Together they separate CIOs who can articulate intent from those who can also build the machine that delivers it.
 

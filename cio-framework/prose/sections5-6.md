@@ -1,4 +1,4 @@
-## Section 5 Assessment Rubric and Self-Diagnostics
+## 5) Assessment Rubric and Self-Diagnostics
 
 This section turns the 14 competencies into a scored self-assessment. Score each competency on a single 0 to 4 scale, weight the scores to your mandate and operating model, then convert the gap to a plan. The behavioral anchors below are deliberately generic so they apply across all competencies. When you score a specific competency (C-01 to C-14), read the anchor through that competency's outcomes and the relevant KPI IDs.
 
@@ -91,7 +91,7 @@ Use this checklist to gather evidence before scoring. A competency scoring 3 or 
 
 ---
 
-## Section 6 Interview and Reflection Question Bank
+## 6) Interview and Reflection Question Bank
 
 Use these as interview prompts for a CIO candidate or peer, or as reflection prompts for your own self-assessment. Each competency carries targeted questions (behavioral, situational, and case), markers of a strong answer, red flags, and the evidence to request. Reference the named KPI IDs when probing, and ask the respondent to show how they moved the metric, not just that they track it.
 

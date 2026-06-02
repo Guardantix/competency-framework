@@ -1,4 +1,4 @@
-## Section 8: 90/180-Day Capability Plan
+## 8) 90/180-Day Capability Plan
 
 This plan turns the competency model into a sequenced agenda for a CIO entering or resetting a mandate. It assumes the federated/hybrid reference operating model and a balanced run-the-business and transform-the-business posture. Calibrate the pace to your context: a turnaround compresses it, a stable estate lets you invest earlier in transformation.
 
@@ -49,7 +49,7 @@ Map critical roles and successor readiness (M-30) against the target operating m
 
 ---
 
-## Section 9: Operating Model Patterns and Benchmarks
+## 9) Operating Model Patterns and Benchmarks
 
 This section owns the operating-model benchmark detail that C-09 cross-references. It covers the structural patterns, the delivery-model shift, decision rights, and the budget and team benchmarks a CIO is expected to defend.
 
@@ -83,7 +83,7 @@ Load-bearing citations: MIT Sloan CISR, operating-model archetypes and Future Re
 
 ---
 
-## Section 10: Sector and Geography Modifiers
+## 10) Sector and Geography Modifiers
 
 This section owns the regulation catalogue that C-13 cross-references. The 14 competencies are stable across contexts; what changes is the weighting and the regulatory load. Below, what tightens or loosens by sector, then the regulatory modifiers with status and dates.
 
@@ -113,7 +113,7 @@ Load-bearing citations: EU AI Act implementation timeline, accessed 2026-05-29 [
 
 ---
 
-## Section 11: Board and Executive Engagement Toolkit
+## 11) Board and Executive Engagement Toolkit
 
 Use these as reusable templates. They connect the competency model and KPI registry to the language the board, CEO, and CFO use. Board engagement mechanics referenced by C-04 are detailed here.
 
@@ -148,7 +148,7 @@ Load-bearing citations: NIST CSF 2.0, NIST, accessed 2026-05-29 [nist-csf-2]; TB
 
 ---
 
-## Section 12: Failure Modes and Anti-Patterns
+## 12) Failure Modes and Anti-Patterns
 
 This section owns the full treatment of the failure modes that Section 2 only previews. Each follows symptom, consequence, corrective move.
 
@@ -166,7 +166,7 @@ This section owns the full treatment of the failure modes that Section 2 only pr
 
 ---
 
-## Section 13: Glossary and Abbreviations
+## 13) Glossary and Abbreviations
 
 - **ADM**: Architecture Development Method; the iterative process at the core of TOGAF [togaf-10th].
 - **CAIO**: Chief AI Officer; executive accountable for AI strategy, governance, and adoption.

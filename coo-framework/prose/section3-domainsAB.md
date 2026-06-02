@@ -1,4 +1,4 @@
-## Section 3. COO Competency Framework
+## 3) COO Competency Framework
 
 ### Domain A: Business Leadership and Operating Strategy
 

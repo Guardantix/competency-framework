@@ -31,7 +31,7 @@ def test_rendered_crosswalks_match_committed_section4(role):
     names = {c.id: c.name for c in load_competencies(rc.spine_path("competencies.yaml")).competencies}
     number_map = load_sources(rc.spine_path("sources.yaml")).number_map()
     rendered = apply_citations(render_crosswalks(cw, names, rc.crosswalks), number_map)
-    heading = rc.crosswalks.get("section_heading", "## Section 4. Crosswalk Tables")
+    heading = rc.crosswalks.get("section_heading", "## 4) Crosswalk Tables")
     part1 = rc.output_path(f"{role}-framework-part1-framework-and-crosswalks.md").read_text(encoding="utf-8")
     section4 = part1[part1.index(heading):].rstrip()
     assert rendered == section4
@@ -53,7 +53,7 @@ def test_render_crosswalks_tag_and_no_public_basis():
         )],
     )
     out = render_crosswalks(cw, {"C-01": "Alpha", "C-02": "Beta", "C-03": "Gamma"})
-    assert out.startswith("## Section 4. Crosswalk Tables\n\nI\n\nP\n\n### Table X: themes\n\npre\n\n")
+    assert out.startswith("## 4) Crosswalk Tables\n\nI\n\nP\n\n### Table X: themes\n\npre\n\n")
     assert "| Competency | Theme | Note | Confidence | Tag |" in out
     # Medium abbreviates to Med; public-documented carries the source key inside the tag
     assert "| C-01 Alpha | Foo | n1 | Med | [Public-documented] [src] |" in out
@@ -291,7 +291,7 @@ def test_render_crosswalks_literal_tag_overrides_builder():
     assert ("| C-01 Alpha | Thought | n | Med | "
             "[Public-documented] factors [korn-ferry]; alignment [Inferred] |") in out
     # empty integrity_protocol/closing are skipped, not rendered as blank blocks
-    assert "## Section 4. Crosswalk Tables\n\nI\n\n### Table A\n\n" in out
+    assert "## 4) Crosswalk Tables\n\nI\n\n### Table A\n\n" in out
     assert out.rstrip().endswith("lb")  # load_bearing is the last block (closing was empty -> skipped)
 
 

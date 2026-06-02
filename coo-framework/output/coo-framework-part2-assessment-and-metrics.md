@@ -3,7 +3,7 @@
 **Part 2 of 3: Assessment and Metrics (Sections 5-7).** Version 1.0, prepared 2026-05-30.
 
 
-## Section 5. Assessment Rubric and Self-Diagnostics
+## 5) Assessment Rubric and Self-Diagnostics
 
 This rubric scores every competency (C-01 through C-14) on a single 0 to 4 behavioral scale, then weights the scores to the COO's archetype, operations context, and sector. Use it for structured self-assessment, for a CEO and Board calibration, and as the input to the 90/180-day plan in Section 8. Score on observed evidence, not intent: a level is earned only when the artifacts and outcomes below exist.
 
@@ -73,7 +73,7 @@ Score on documents and outcomes, not interviews alone. Request and review:
 
 ---
 
-## Section 6. Interview and Reflection Question Bank
+## 6) Interview and Reflection Question Bank
 
 For each competency (C-01 through C-14) below: 5 to 7 questions tagged (B) behavioral, (S) situational, or (C) case; then "What a great answer includes", "Red-flag answers", and "Evidence to request". Use the same set for hiring, for 360 calibration, and as reflection prompts (read the questions in the first person). Probe for the system behind the story, not the anecdote.
 
@@ -287,7 +287,7 @@ For each competency (C-01 through C-14) below: 5 to 7 questions tagged (B) behav
 
 **Evidence to request:** workforce and succession plans, regretted-attrition and engagement trends, frontline-leadership development records, examples of frontline-led improvements.
 
-## Section 7. KPI/OKR and Formulas Library
+## 7) KPI/OKR and Formulas Library
 
 These 31 metrics (M-01 through M-31) are the single source of truth for every measure referenced by ID in Section 3; that section names a metric and tags it leading or lagging, but never redefines a formula. Read them as a counterbalanced set, not as single numbers: most operating metrics are gameable in isolation (cost against quality, safety, and service), so a world-class operating scorecard pairs a cost or speed metric with a quality, safety, or service metric and reviews them together. Benchmarks vary widely by sector and scale; where no defensible cited range exists, the metric is stated qualitatively and tagged [UNVERIFIED - confirm before use] rather than given an invented number. The worked examples use illustrative numbers with stated assumptions; they demonstrate the arithmetic, not an industry benchmark.
 

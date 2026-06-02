@@ -1,4 +1,4 @@
-## Section 4. CAIO Competency Framework
+## 4) CAIO Competency Framework
 
 This framework defines 14 competencies organized across four capability domains: (A) AI Strategy, Value and Business Alignment; (B) AI Technology, Data and Delivery; (C) AI Governance, Risk, Ethics and Assurance; and (D) Leadership, Talent, Change and Operating Model. Every competency is read through the four archetypes established in Section 2 -- A-01 Governance-and-Risk-Led, A-02 Value-and-Transformation-Led, A-03 Build-and-Technical-Led, and A-04 Chief Data and AI Officer variant -- because the weighting of each competency shifts materially with mandate. KPI IDs referenced in this section (M-01 and so on) resolve to full formulas, ranges, and worked examples in Section 8; they are cited here by ID only.
 

@@ -5,7 +5,7 @@ Version v1.0. Date 2026-06-01. Section 8 is the single source of truth for every
 
 ---
 
-## Section 6. Assessment Rubric and Self-Diagnostics
+## 6) Assessment Rubric and Self-Diagnostics
 
 ### 6.1 The 0-4 Proficiency Scale
 
@@ -92,7 +92,7 @@ When assessing yourself or a CAIO candidate, request and review the following ar
 
 ---
 
-## Section 7. Interview and Reflection Question Bank
+## 7) Interview and Reflection Question Bank
 
 The questions below are for structured interviews (hiring, peer review, or board-sponsored assessment) and for private reflection as you develop in role. Each competency's set includes behavioral prompts (what did you actually do), situational prompts (what would you do), and case-based prompts (analyze this scenario). Within each set, the guidance on what a great answer includes and what constitutes a red flag is written for an interviewer; a candidate using these for self-reflection should read the red flags as honest checks on their own instincts.
 
@@ -367,7 +367,7 @@ For evidence, request the artifacts listed in Section 6.5 and map the candidate'
 ---
 
 
-## Section 8. KPI/OKR and Formulas Library
+## 8) KPI/OKR and Formulas Library
 
 This section is the single source of truth for the framework's 24 metrics (M-01 to M-24). Every competency table in Section 4 references these metrics by ID; they are defined once, here, and nowhere else.
 

@@ -1,4 +1,4 @@
-## Section 5. Assessment Rubric and Self-Diagnostics
+## 5) Assessment Rubric and Self-Diagnostics
 
 This rubric scores every competency (C-01 through C-14) on a single 0 to 4 behavioral scale, then weights the scores to the COO's archetype, operations context, and sector. Use it for structured self-assessment, for a CEO and Board calibration, and as the input to the 90/180-day plan in Section 8. Score on observed evidence, not intent: a level is earned only when the artifacts and outcomes below exist.
 
@@ -68,7 +68,7 @@ Score on documents and outcomes, not interviews alone. Request and review:
 
 ---
 
-## Section 6. Interview and Reflection Question Bank
+## 6) Interview and Reflection Question Bank
 
 For each competency (C-01 through C-14) below: 5 to 7 questions tagged (B) behavioral, (S) situational, or (C) case; then "What a great answer includes", "Red-flag answers", and "Evidence to request". Use the same set for hiring, for 360 calibration, and as reflection prompts (read the questions in the first person). Probe for the system behind the story, not the anecdote.
 

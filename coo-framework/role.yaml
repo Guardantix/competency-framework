@@ -28,7 +28,7 @@ term_rules:
 references:
   grouped: true
   entry_template: "- **{sid}.** {title} {url}"
-  section_heading: "## Section 14. References"
+  # section_heading inherits the canonical "## 14) References" default (issue #42).
   group_heading: "### {name}"
   group_heading_blanks: 0
   entry_id_regex: '^- \*\*(\d+)\.\*\*\s'

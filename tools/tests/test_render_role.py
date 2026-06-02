@@ -20,7 +20,7 @@ def test_render_role_writes_three_parts():
     }
     p1 = (CIO / "output" / "cio-framework-part1-framework-and-crosswalks.md").read_text()
     assert p1.count("\n# ") == 0 and p1.startswith("# The World-Class CIO Competency Framework")
-    assert "## Section 4. Crosswalk Tables" in p1
+    assert "## 4) Crosswalk Tables" in p1
     assert "CAP-" not in p1
 
 

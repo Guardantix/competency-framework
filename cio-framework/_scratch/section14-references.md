@@ -1,4 +1,4 @@
-## Section 14. References
+## 14) References
 
 Numbered endnotes, grouped by type. Every citation used in this report resolves to an entry here. All URLs were fetched or resolved live on the access date shown. Where a primary catalogue page (notably iso.org) intermittently blocked automated retrieval, the edition was cross-confirmed against the standards committee listing or another authoritative source. Access date for all entries: 2026-05-29.
 
