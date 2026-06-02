@@ -1,8 +1,8 @@
-# RESEARCH PROMPT: World-Class CTO Competency Framework (v2, Claude Code edition)
+# RESEARCH PROMPT: World-Class CTO Competency Framework (Claude Code edition)
 
-> **LEGACY PROMPT — DO NOT RUN AS-IS.** Since the Phase 2 migration, the **cto** framework is produced by the **spine + prose render pipeline** (`cto-framework/{role.yaml,spine/,prose/}` → `tools/competency_tools`), not by this prompt: the `output/` parts and `_shared/*.md` views are **rendered** and audited (`render cto`, `audit cto`, `validate cto`, from `tools/`), and `cto-framework/_scratch/` has been retired. Running the orchestrator + `_scratch` fan-out below would regenerate outside that pipeline and **overwrite the rendered, byte-exact canonical artifacts.** This file is retained only as the research-methodology of record until the prompt-engine migration (engine core + delta, as done for cio) lands.
-
-> Run this in Claude Code. It is written for an orchestrator + sub-agent workflow. Read Section 0 fully, draft a plan with TodoWrite, then execute the whole pipeline autonomously without pausing for me between steps.
+> Run this in Claude Code. It is written for an orchestrator + sub-agent workflow. Read Section 0 fully, draft a plan with TodoWrite, then execute the whole pipeline autonomously without pausing between steps.
+>
+> This prompt is assembled by the `competency` CLI as `core + delta`: the shared methodology below is role-agnostic; the role-specific seeds (persona, competency candidates, regulatory landscape, benchmark sources, disambiguation rules) come from `prompts/_deltas/cto.md`; the run-config numbers come from `cto-framework/role.yaml`. Do not hand-edit this file; edit the core, the delta, or `role.yaml` and re-run `competency prompt cto`.
 
 ---
 
@@ -22,34 +22,35 @@
   - `./cto-framework/output/cto-framework-part1-framework-and-crosswalks.md` (Sections 1-4, target 6,000-8,000 words)
   - `./cto-framework/output/cto-framework-part2-assessment-and-metrics.md` (Sections 5-7, target 4,000-5,500 words)
   - `./cto-framework/output/cto-framework-part3-plans-toolkits-references.md` (Sections 8-14 plus the closing Limitations note, target 4,000-5,500 words)
-- The three files form one report. KPI IDs cited in Part 1 must resolve to definitions in Part 2.
+- The three files form one report. KPI IDs (M-01 to M-32) cited in Part 1 must resolve to their single definition in Part 2, Section 7. Competency IDs C-01 to C-14 are consistent across all three parts.
 
 **0.3 Orchestration: contract-first, then parallel Opus sub-agents.** Run the full pipeline autonomously; do not stop to ask me to continue between steps. Parallel agents diverge (different competency names, conflicting KPI IDs, ad-hoc citations) unless the shared contracts are fixed first, so the order below is mandatory.
 
-- **Step 1, lock the shared contracts (orchestrator does this directly and sequentially, BEFORE spawning any sub-agent).** Do the foundational web research here, then write each contract to `_shared/`:
-  - `archetypes.md`: the CTO archetype model (see 0.5), with a stable ID per archetype (e.g., `A-02`), a one-line definition, and a default competency-weighting profile. This is locked first because every downstream agent must weight competencies against it.
-  - `competencies.md`: the final 12-14 competencies grouped into the four domains, each with a one-line definition and a stable ID (e.g., `C-03`). Merge the known overlaps (Operating Model vs Org Design, Technology Economics vs FinOps/benchmarks, Governance vs Regulatory, IP vs External Influence) here so no downstream agent re-creates them.
-  - `kpi-registry.md`: the KPI/OKR registry as a skeleton, one row per metric: stable ID (e.g., `M-12`), name, one-line definition, unit, leading/lagging tag. (The Section 7 agent later expands each into full formula, range, and worked example; Section 3 agents only reference IDs.)
+- **Step 1, lock the shared contracts (orchestrator does this directly and sequentially, BEFORE spawning any sub-agent).** Do the foundational web research here, then write each contract to `_shared/`. This role has FIVE contracts, not four: the archetype model (`archetypes.md`) is locked FIRST because every downstream agent must weight competencies against it. (In the migrated config-driven shape `competencies.md`, `kpi-registry.md`, `sources.md`, and `archetypes.md` are rendered VIEWS of the spine via `competency render cto`; author the spine and render rather than hand-writing them.)
+  - `archetypes.md`: the CTO archetype model (see 0.5), with a stable ID per archetype (e.g., `A-02`), a one-line definition, and a default competency-weighting profile (the four archetypes A-01 Product/Engineering, A-02 Visionary/Strategy, A-03 Infrastructure/Operations, A-04 Big-Thinker/R&D/Deep-Tech). This is locked first because every downstream agent must weight competencies against it.
+  - `competencies.md`: the final 12-14 competencies grouped into the four domains, each with a one-line definition and a stable ID (e.g., `C-01`). Merge the known overlaps (Operating Model vs Org Design, Technology Economics vs FinOps/benchmarks, Governance vs Regulatory, IP vs External Influence) here so no downstream agent re-creates them.
+  - `kpi-registry.md`: the KPI/OKR registry as a skeleton, one row per metric: stable ID (e.g., `M-01`), name, one-line definition, unit, leading/lagging tag. (The Section 7 agent later expands each into full formula, range, and worked example; Section 3 agents only reference IDs.)
   - `sources.md`: the master, deduped source list with verified URLs and access dates. Every citation used anywhere must trace to this file. An agent needing a new source appends it here rather than citing ad hoc.
-  - `style.md`: the binding constraints (no exotic dashes, board-ready tone, confidence tags, fair-use and no-proprietary rules, plus the terminology disambiguation rules in 0.6) so every sub-agent inherits them.
-- **Step 2, spawn parallel sub-agents on the Opus model via the Task tool.** Give each agent the five `_shared/` contracts plus its assignment, and require it to (a) use only the locked archetype model, competency set, and KPI IDs, (b) cite only from `sources.md` (appending new verified sources as needed), (c) obey `style.md`, and (d) write its output to a named file in `_scratch/` and return a short manifest (file path, sections covered, KPI IDs referenced, new sources added). Recommended fan-out (rebalance for load if needed):
-  - Agent A: Section 3 competency tables, Domains A + B.
+  - `style.md`: the binding constraints (no exotic dashes, board-ready tone, confidence tags, fair-use and no-proprietary rules, plus the CTO archetype model (0.5) and the terminology disambiguation rules (0.6)) so every sub-agent inherits them.
+- **Step 2, spawn parallel sub-agents on the Opus model via the Task tool.** Give each agent the four `_shared/` contracts plus its assignment, and require it to (a) use only the locked competency set and KPI IDs, (b) cite only from `sources.md`, recording any genuinely new, live-verified source in its manifest as `[NEW-n]` rather than editing `sources.md` (concurrent writes corrupt it), (c) obey `style.md`, and (d) write its output to a named file in `_scratch/` and return ONLY a short `=== MANIFEST ===` block (file path, sections covered, KPI IDs referenced, new sources added). Recommended fan-out (rebalance for load if needed):
+- Agent A: Section 3 competency tables, Domains A + B.
   - Agent B: Section 3 competency tables, Domains C + D.
   - Agent C: Sections 1, 2, and 4 (Snapshot, Executive Summary, Crosswalks).
   - Agent D: Section 5 (Assessment Rubric) and Section 6 (Question Bank).
   - Agent E: Section 7 (full KPI/OKR Library, expanding the registry, including the 5+ worked examples).
   - Agent F: Sections 8-13 (90/180 Plan, Operating Model, Sector/Geo, Board Toolkit, Failure Modes, Glossary).
 - **Step 3, run the sub-agents concurrently.** All assignments depend only on the Step-1 contracts, so they parallelize cleanly. Section 14 (References) is built from `sources.md` in Step 4, not by a sub-agent.
-- **Step 4, reconciliation pass (orchestrator).** Assemble the `_scratch/` outputs into the three `output/` files, then verify: every KPI reference resolves to the registry; competency names and IDs are consistent across all sections; archetype IDs and weightings are consistent everywhere; no duplicated failure-mode or operating-model content; Section 14 is built from the deduped `sources.md` with no orphan or fabricated entries; word budgets are roughly met; the terminology disambiguation rules are applied everywhere; no exotic dash codepoints (horizontal bar, figure dash, minus sign). Fix inconsistencies directly, then write the closing Limitations and Confidence note into Part 3.
-- **Step 5, print a one-screen summary:** the three output paths, word count per file, total source count, and any `[UNVERIFIED]` items I must confirm before using this with my Board, CEO, CPO, or investors.
+- **Step 4, reconciliation pass (orchestrator).** Assemble the `_scratch/` outputs into the three `output/` files (stripping each manifest), then verify: every KPI reference resolves to the registry; competency names and IDs are consistent across all sections; no duplicated failure-mode or operating-model content; Section 14 is built from the deduped `sources.md` with no orphan or fabricated entries; word budgets are roughly met; every role-specific disambiguation rule (0.5) is applied everywhere; no exotic dash codepoints (horizontal bar, figure dash, minus sign). Fix inconsistencies directly, then write the closing Limitations and Confidence note into Part 3.
+- **Step 5, print a one-screen summary:** the three output paths, word count per file, total source count, and any `[UNVERIFIED]` items I must confirm before using this with my Board, CEO, or CFO.
 
-**0.4 Crosswalk Integrity Protocol (Korn Ferry / Spencer Stuart / Heidrick / Gartner / public archetype taxonomies).** These are proprietary or gated instruments, or third-party editorial taxonomies. For every mapping:
-- Map only to the framework's **publicly documented structure** (e.g., publicly described factors/clusters/archetypes/pillars), and cite the public source that describes that structure.
+**0.4 Crosswalk Integrity Protocol (proprietary, gated instruments).** For every mapping to a proprietary instrument:
+- Map only to the framework's **publicly documented structure** (publicly described factors/clusters/archetypes/pillars), and cite the public source that describes that structure.
 - Do NOT reproduce proprietary definitions, full competency lists, scoring rubrics, survey datasets, or verbatim model text. Paraphrase public summaries only, within fair use.
-- Tag each mapping with **Confidence: High / Medium / Low** and one of: `[Public-documented]` (the framework's structure is publicly described and you cite it) or `[Inferred]` (your reasoned alignment beyond explicit public text, with rationale stated).
+- Tag each mapping with **Confidence: High / Medium / Low** and one of: `[Public-documented]` (the structure is publicly described and you cite it) or `[Inferred]` (your reasoned alignment beyond explicit public text, with rationale stated).
 - Where a framework's structure is not publicly verifiable, say so explicitly and skip rather than guess names or codes.
 
-**0.5 CTO archetype model (critical for this role).** The CTO is the most heterogeneous of the technology C-suite roles. A product/engineering CTO at a software company, an architecture-and-emerging-tech CTO who reports to a CIO inside a non-tech enterprise, and a research/deep-tech CTO are nearly different jobs, and executive-search practice explicitly treats this as a no-one-size-fits-all role where functional lines blur. Do not write a single flat framework. Instead:
+**0.5 Role-specific integrity rules.**
+**CTO archetype model (critical for this role).** The CTO is the most heterogeneous of the technology C-suite roles. A product/engineering CTO at a software company, an architecture-and-emerging-tech CTO who reports to a CIO inside a non-tech enterprise, and a research/deep-tech CTO are nearly different jobs, and executive-search practice explicitly treats this as a no-one-size-fits-all role where functional lines blur. Do not write a single flat framework. Instead:
 - In `archetypes.md`, lock a small archetype set (aim for 4) synthesized from publicly documented taxonomies (for example the McKinsey general-tech CTO types, and the common Visionary / Product / Infrastructure-Operational / Big-Thinker groupings), handled per Protocol 0.4. A defensible default set, which you may refine after research:
   - **A-01 Product / Engineering CTO:** technology is the product; owns the engineering organization and product technology; common in software, SaaS, and product companies.
   - **A-02 Visionary / Strategy CTO:** externally and forward facing; owns technology strategy, innovation, ecosystem, and the technical narrative; often paired with a strong VP Engineering who owns execution.
@@ -58,7 +59,7 @@
 - These archetypes are not mutually exclusive, and a single CTO usually blends two. Every competency in Section 3 must note **how its weight shifts across archetypes** (one short line: which archetypes weight it heavily, which lightly). The Executive Summary must state which archetype(s) the report is calibrated to (from my answers in "IF INFO MISSING", or the default below).
 - Default if I do not answer: calibrate to a **blended A-01/A-02 scaleup CTO** (technology-is-the-product, growth stage, owns engineering and increasingly the AI product surface), and label that assumption explicitly.
 
-**0.6 Terminology disambiguation rules (critical for this role).** Several terms in a CTO framework are ambiguous. Never use the bare term. Always disambiguate. These rules live in `style.md` and are checked during reconciliation.
+**Terminology disambiguation rules (critical for this role).** Several terms in a CTO framework are ambiguous. Never use the bare term. Always disambiguate. These rules live in `style.md` and are checked during reconciliation.
 - **DORA.** "DORA (DevOps, Four Keys)" for the DevOps Research and Assessment delivery-performance metrics (deployment frequency, lead time for changes, change failure rate, failed-deployment recovery time, plus reliability). "EU DORA (Digital Operational Resilience Act)" for the EU financial-sector resilience regulation. Note that the annual DORA report has evolved: confirm the current edition and its framing before citing (the 2024 edition marked a decade of the research and centered AI adoption; the 2025 edition reframed around AI-assisted software development and team archetypes rather than the older Elite/High/Medium/Low tiers).
 - **Platform.** Qualify which sense: "platform engineering / internal developer platform" (the engineering discipline and self-service tooling), "platform business model / platform product" (the commercial model), or "cloud platform" (the IaaS/PaaS substrate).
 - **Architecture.** Qualify which sense: "enterprise architecture" (TOGAF, EA), "solution architecture", or "software/application architecture". Do not let one blur into another inside a single claim.
@@ -80,21 +81,21 @@ Build a rigorous, research-backed, world-class CTO competency framework I can us
 - Primary audience: me, a sitting CTO doing structured self-assessment and upskilling. Secondary: my CEO / Board / CPO / CFO / peer technology executives and, for some archetypes, customers and investors, for alignment.
 - Scope: global, adaptable across company type (technology-is-the-product software and deep-tech companies through technology-supports-the-business enterprises), scale (seed-stage through Fortune 500), and the archetype spread in 0.5.
 - The CTO mandate varies more than any peer technology role. Account for the full spread from invent-and-ship (product engineering, R&D, time-to-market, technical differentiation) to scale-and-run (platform, reliability, engineering operations, cost efficiency), and note where a competency weights differently across that spread and across archetypes.
-- Where adjacent roles sit:
-  - **Internal corporate IT, enterprise systems, end-user computing, and IT service management** are a **CIO partnership** area where a separate CIO exists, not the spine of the CTO role. Reference but do not re-derive. Note explicitly that in startups and scaleups the CTO often absorbs CIO scope.
-  - **Cybersecurity** is a **CISO partnership**. The CTO owns security-by-design in the product and SDLC (reference NIST SSDF (SP 800-218), SLSA, and OpenSSF rather than re-deriving a security program), and partners with the CISO on the broader program. Note that early-stage CTOs often absorb CISO scope.
-  - **Data and AI** are increasingly co-owned. Where a CDO or CAIO exists, treat data governance and enterprise AI policy as a partnership; the CTO owns the engineering productization of data and AI (data platform, MLOps, AI in the product surface).
 - Tone: board-ready, concise yet substantive, coaching-oriented, zero fluff, precise definitions, defensible citations. Reading level: senior executive. Use second person ("you") for coaching moments; otherwise neutral executive prose.
 
 ## OPERATING CONSTRAINTS
-- **Public information only.** Do not reproduce proprietary or gated content. Paraphrase and cite. Obey fair-use limits: prefer paraphrase over quotation; any quote must be short and attributed.
-- **Facts over speculation.** Timestamp key claims with year and citation (e.g., "As of 2025, ..."). When authorities conflict (e.g., what to measure for developer productivity across DORA vs SPACE vs DevEx vs DX Core 4; whether time-to-restore is a throughput or stability measure; build-vs-buy in an AI-coding era; whether the CTO or CIO owns a given surface), present both views and the practical implication for a CTO.
-- **De-duplicate by reference.** Each KPI is defined once in the locked registry (`_shared/kpi-registry.md`) and expanded in the central KPI/OKR Library (Section 7); competency tables reference KPIs by ID (e.g., `M-12`) rather than re-defining them. Failure modes get a one-line mention in the Executive Summary and full treatment only in Section 12. Where a competency overlaps a later section (notably Operating Model, Technology Economics, and Regulatory awareness), cross-reference instead of repeating.
-- **Style:** The plain hyphen, em-dash, and en-dash are all fine; only the exotic dash codepoints (horizontal bar U+2015, figure dash U+2012, minus sign U+2212) are banned. Apply the terminology disambiguation rules (0.6). Consistent terminology. Define jargon in the glossary. Markdown tables must render cleanly.
-- **Recency:** Prioritize 2022-2026 sources for leadership and market trends; include foundational older sources where appropriate (for example Accelerate, 2018). Verify the current status/version of each item before citing.
+- **Public information only.** Do not reproduce proprietary or gated content. Paraphrase and cite. Prefer paraphrase over quotation; any quote must be short and attributed.
+- **Facts over speculation.** Timestamp key claims with year and citation (e.g., "As of 2025, ..."). When authorities conflict, present both views and the practical implication for the role.
+- **De-duplicate by reference.** Each KPI is defined once in `_shared/kpi-registry.md` and expanded in the central KPI/OKR Library (Section 7); competency tables reference KPIs by ID. Failure modes get a one-line mention in the Executive Summary and full treatment only in Section 12. Where a competency overlaps a later section, cross-reference instead of repeating.
+- **Style:** The plain hyphen, em-dash, and en-dash are all fine; only the exotic dash codepoints (horizontal bar U+2015, figure dash U+2012, minus sign U+2212) are banned. Apply the role-specific disambiguation rules (0.5). Consistent terminology. Define jargon in the glossary. Markdown tables must render cleanly.
+- **Recency:** Prioritize 2022-2026 sources for leadership and market trends; include foundational older sources where appropriate. Verify the current status/version of each item before citing.
+- **Where adjacent roles sit:**
+  - **Internal corporate IT, enterprise systems, end-user computing, and IT service management** are a **CIO partnership** area where a separate CIO exists, not the spine of the CTO role. Reference but do not re-derive. Note explicitly that in startups and scaleups the CTO often absorbs CIO scope.
+  - **Cybersecurity** is a **CISO partnership**. The CTO owns security-by-design in the product and SDLC (reference NIST SSDF (SP 800-218), SLSA, and OpenSSF rather than re-deriving a security program), and partners with the CISO on the broader program. Note that early-stage CTOs often absorb CISO scope.
+  - **Data and AI** are increasingly co-owned. Where a CDO or CAIO exists, treat data governance and enterprise AI policy as a partnership; the CTO owns the engineering productization of data and AI (data platform, MLOps, AI in the product surface).
 
 ## SOURCE SEED LIST (starting set; expand as needed, verify each)
-Use this as a floor, not a ceiling. Confirm current versions and editions.
+Use this as a floor, not a ceiling. Confirm current versions.
 - **Engineering performance and developer productivity:** DORA (DevOps, Four Keys) and the annual State of DevOps research (confirm the current edition and its framing per 0.6); SPACE framework (Forsgren, Storey, and colleagues, the five dimensions); the DevEx / DX framework (2023, ACM Queue, the three dimensions of feedback loops, cognitive load, and flow state); DX Core 4 (2024, the unified speed/effectiveness/quality/impact model); foundational research in Accelerate (Forsgren, Humble, Kim, 2018).
 - **Software and systems engineering bodies of knowledge:** IEEE Computer Society / ACM SWEBOK Guide v4.0 (2024); INCOSE Systems Engineering Handbook, 5th edition (2023) aligned to ISO/IEC/IEEE 15288:2023, for deep-tech and hardware archetypes; Technology Readiness Levels (NASA and US DoD scales; ISO 16290 for space systems) for R&D and innovation maturity.
 - **Architecture:** TOGAF Standard, 10th Edition (The Open Group, confirm latest update set); ISO/IEC/IEEE 42010 (architecture description); modern architecture practice references (the C4 model, arc42, and evolutionary architecture / fitness functions per Building Evolutionary Architectures), noting which are community or practitioner references rather than standards.
@@ -113,17 +114,13 @@ Use this as a floor, not a ceiling. Confirm current versions and editions.
 ## OUTPUT SPEC (14 sections; word budgets are targets, not caps)
 
 **1) Cover and Snapshot** (~300-400w)
-Title, version, date. A 5-7 bullet definition of "world-class CTO." A list of 8-12 differentiators (what great looks like vs. median), expressed as observable outcomes (bets that paid off, delivery throughput and reliability, time-to-market, engineering cost-to-value, talent density and retention, architecture and platform health, board and customer trust), not adjectives. Name the archetype model (0.5) and state that differentiators are read through the chosen archetype.
+Title, version, date. A 5-7 bullet definition of "world-class cto." A list of 8-12 differentiators (what great looks like vs. median), expressed as observable outcomes (bets that paid off, delivery throughput and reliability, time-to-market, engineering cost-to-value, talent density and retention, architecture and platform health, board and customer trust), not adjectives. Name the archetype model (0.5) and state that differentiators are read through the chosen archetype.
 
 **2) Executive Summary** (~400-600w)
 6-10 key-finding bullets. State which archetype(s) the report is calibrated to and why. What changes across scale (seed-stage vs. Fortune 500), company type (technology-is-the-product vs. technology-supports-the-business), and archetype (A-01 through A-04). A one-line preview of the 5-7 failure modes (full detail deferred to Section 12).
 
 **3) CTO Competency Framework** (core; ~3,500-5,000w)
-Use the candidate set below, but first GROUP the competencies into four capability domains and resolve overlaps: where two competencies substantially overlap (notably Operating Model with Engineering Org Design and Section 9; Technology Economics with FinOps and the Section 9 benchmarks; Governance with Section 10 Regulatory; and Intellectual Property with External Influence for non-product archetypes), either merge them or cross-reference rather than duplicating content. Aim for 12-14 distinct, fully developed competencies.
-
-Suggested domains: (A) Technology Strategy and Vision; (B) Architecture and Engineering Excellence; (C) Delivery, Platform and Operations; (D) Organization, Governance and Influence.
-
-For EACH competency, a compact table with:
+GROUP the competencies into the four capability domains and resolve overlaps: where two competencies substantially overlap (notably Operating Model with Engineering Org Design and Section 9; Technology Economics with FinOps and the Section 9 benchmarks; Governance with Section 10 Regulatory; and Intellectual Property with External Influence for non-product archetypes), either merge them or cross-reference rather than duplicating content. Aim for 14 distinct, fully developed competencies. For EACH competency, a compact table with:
 - **Definition** (1-2 lines).
 - **Archetype weighting** (1 line): which archetypes (A-01 through A-04) weight this heavily vs. lightly.
 - **Proficiency levels:** Practitioner -> Advanced -> Expert -> World-Class, with 2-3 specific, observable behaviors per level.
@@ -153,6 +150,10 @@ Candidate competency set (customize if research warrants):
 17. Operating Model and Capability Maturity (cross-reference with #9 and Section 9; merge unless research warrants a distinct treatment)
 18. Global Regulatory and Compliance Awareness (EU AI Act, GDPR, EU DORA, EU CRA, sector software-safety regimes, export controls, accessibility, data residency; cross-reference with Section 10)
 
+Resolve the known overlaps when grouping into four domains: Operating Model with Engineering Org Design and Section 9; Technology Economics with FinOps and the Section 9 benchmarks; Governance with Section 10 Regulatory; and Intellectual Property with External Influence for non-product archetypes. Merge or cross-reference rather than duplicate, landing on 12-14 competencies.
+
+Suggested domains: (A) Technology Strategy and Vision; (B) Architecture and Engineering Excellence; (C) Delivery, Platform and Operations; (D) Organization, Governance and Influence.
+
 **4) Crosswalk Tables** (per Protocol 0.4; ~800-1,200w)
 - Table A: Competency -> Korn Ferry Leadership Architect (public structure) -> alignment note + confidence + tag.
 - Table B: Competency -> Spencer Stuart / Heidrick public CTO and technology-officer constructs (public write-ups, Technology Board Index, technology-and-AI-officer material) -> note + confidence + tag. Acknowledge the explicit no-one-size-fits-all framing.
@@ -167,7 +168,7 @@ A 0-4 scale with behavioral anchors per level across competencies. Weighted-scor
 5-7 targeted questions per competency (behavioral + situational + case prompts). For each set: what a great answer includes, red-flag answers, and the portfolio of evidence to request. Where useful, note how a strong answer differs by archetype.
 
 **7) KPI/OKR and Formulas Library** (~1,500-2,500w)
-20-30 metrics, each with a stable ID, definition, formula (numerator/denominator), unit, data source, leading-vs-lagging tag, and typical range with citation where available. Include at least 5 worked example calculations with units and stated assumptions (for example: DORA (DevOps, Four Keys) lead time for changes and change failure rate; a DX Core 4 dimension such as diffs per engineer or perceived ease of delivery; service-level-objective error-budget burn; mean time to restore or failed-deployment recovery time; escaped-defect or rework rate; cloud unit cost or cost-per-transaction (FinOps); R&D spend as a percent of revenue and the software-capitalization split; technical-debt ratio; platform adoption rate; developer onboarding time-to-first-commit; regretted engineering attrition). This is the single source of truth referenced by Section 3. Where you cite developer-productivity metrics, include the standard caution that single numbers invite gaming (Goodhart's Law) and should be read as counterbalanced sets.
+32 metrics, each with a stable ID, definition, formula (numerator/denominator), unit, data source, leading-vs-lagging tag, and typical range with citation where available. Include at least 5 worked example calculations with units and stated assumptions (for example: DORA (DevOps, Four Keys) lead time for changes and change failure rate; a DX Core 4 dimension such as diffs per engineer or perceived ease of delivery; service-level-objective error-budget burn; mean time to restore or failed-deployment recovery time; escaped-defect or rework rate; cloud unit cost or cost-per-transaction (FinOps); R&D spend as a percent of revenue and the software-capitalization split; technical-debt ratio; platform adoption rate; developer onboarding time-to-first-commit; regretted engineering attrition). This is the single source of truth referenced by Section 3. Where you cite developer-productivity metrics, include the standard caution that single numbers invite gaming (Goodhart's Law) and should be read as counterbalanced sets.
 
 **8) 90/180-Day Capability Plan** (~600-900w)
 Quick wins (first 30), foundational enablers (60), systemic changes (90/180). Stakeholder map, operating rhythm, board and CEO/CPO reporting cadence, technology-bet and portfolio calibration, architecture and platform priorities, talent actions. Present the systemic changes as a numbered action plan. Note where the plan changes by archetype.
@@ -192,24 +193,22 @@ Numbered endnotes with links and access dates, grouped by type (engineering and 
 ---
 
 ## METHOD GUIDANCE
-- Start with primary sources, then add reputable engineering-research and executive-search thought leadership, then capture current regulator status.
+- Start with primary sources, then add reputable industry and executive-search thought leadership, then capture current regulator status.
 - Use footnote-style numeric citations [1], [2]. After each table or metric block, list the 3-5 most load-bearing citations with year and access date.
 - Mark mappings beyond explicit public text as `[Inferred]` with rationale; mark documented ones `[Public-documented]` with the source.
 - For every quantitative KPI, show the explicit formula and a short sample calculation with units.
-- For every competency, state the archetype weighting in one line; do not leave a competency archetype-neutral unless research genuinely supports it.
 
 ## QUALITY CHECKLIST (orchestrator applies this during the Step-4 reconciliation pass)
-- Completeness: all assigned sections present; 12-14 competencies fully developed (levels, behaviors, evidence, referenced KPIs, anti-patterns, drills, archetype weighting).
+- Completeness: all assigned sections present; 14 competencies fully developed (levels, behaviors, evidence, referenced KPIs, anti-patterns, drills).
 - Citation integrity: no fabricated sources, URLs, or dates; unverifiable items flagged per 0.1.
 - Crosswalk integrity: every mapping tagged with confidence and `[Public-documented]`/`[Inferred]`; no proprietary content reproduced.
 - Actionability: every competency has concrete behaviors and at least three referenced KPIs.
-- Consistency: KPIs defined once and referenced by ID; archetype IDs and weightings consistent; no duplicated failure-mode or operating-model content; terminology disambiguation applied everywhere per 0.6.
-- Archetype calibration: the chosen archetype(s) are stated in the Executive Summary and carried through Sections 3, 5, 6, and 8.
+- Consistency: KPIs defined once and referenced by ID; no duplicated failure-mode or operating-model content; role-specific disambiguation (0.5) applied everywhere.
 - Global applicability: sector/geography modifiers present; regulatory status current.
 - Style: no exotic dash codepoints; tables render; terminology consistent; glossary complete.
 
 ## CLOSING DELIVERABLE: Limitations and Confidence Note (required, written into Part 3 during reconciliation)
-In 150-250 words, state: which sections are most and least defensible; which crosswalks are weakest and why (the public CTO archetype taxonomies and the executive-search instruments are likely the weakest, being editorial or gated); any figures or framework versions I should independently verify before using this with my Board, CEO, CPO, or investors (in particular the current DORA report edition and framing, framework versions, and any regulatory dates); and any places you inferred or estimated, including the archetype weightings. This is mandatory.
+In 150-250 words, state: which sections are most and least defensible; which crosswalks are weakest and why; any figures or framework versions I should independently verify before using this with my Board, CEO, or CFO; and any places you inferred or estimated. This is mandatory.
 
 ## IF INFO MISSING
-Ask up to 3 targeted follow-ups ONCE, at the very start before Step 1 (for example: which archetype(s) in 0.5 best describe my role; whether my company's technology is the product or supports the business; my company stage and size; and whether a separate CIO and CISO exist or I absorb that scope). If I do not answer promptly, proceed on the default blended A-01/A-02 scaleup-CTO calibration and the global assumptions above, label those assumptions explicitly in the Executive Summary, and do not pause again once the pipeline is running.
+Ask up to 3 targeted follow-ups ONCE, at the very start before Step 1 (e.g., my industry, company size, current operating model, and whether my mandate leans run-the-business or transform-the-business). If I do not answer promptly, proceed on the global/general-enterprise assumptions, label those assumptions explicitly in the Executive Summary, and do not pause again once the pipeline is running.

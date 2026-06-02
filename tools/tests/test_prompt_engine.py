@@ -120,3 +120,110 @@ def test_assembled_caio_prompt_cross_refs_use_caio_section_numbers():
     assert "full treatment only in Section 13" in txt
     assert "Part 2, Section 7" not in txt
     assert "Section 14 (References)" not in txt
+
+
+# --- migrated roles: cto/cpo/coo/ciso prompt-engine deltas -----------------
+# Each of these four was migrated from a frozen monolithic prompt to core + delta.
+# The engine proof is structural (equivalent in intent), not a byte oracle of the
+# old monolith; but the assembled artifact IS pinned byte-for-byte to its committed
+# copy so a stale core/delta edit (forgetting to re-run `competency prompt <role>`)
+# fails CI. cto/cpo/coo additionally override the output_spec DEFAULT region (cto
+# also overrides shared_contracts for its five-contract archetype model); ciso keeps
+# the core default. All four keep the standard 14-section layout (7/14/12).
+
+MIGRATED = ["cto", "cpo", "coo", "ciso"]
+
+
+def _role_yaml(role: str) -> Path:
+    return ROOT / f"{role}-framework" / "role.yaml"
+
+
+@pytest.mark.parametrize("role", MIGRATED)
+def test_assemble_prompt_migrated_role_has_no_unresolved_markers(role):
+    out = assemble_prompt(_role_yaml(role))
+    assert out == ROOT / "prompts" / f"{role}-framework.md"
+    txt = out.read_text(encoding="utf-8")
+    assert "{{" not in txt and "}}" not in txt  # every cfg/delta token resolved
+    assert "<!--" not in txt  # every DEFAULT region / delta BLOCK marker consumed
+
+
+@pytest.mark.parametrize("role", MIGRATED)
+def test_assemble_prompt_migrated_role_is_byte_identical_to_committed(role):
+    committed = (ROOT / "prompts" / f"{role}-framework.md").read_text(encoding="utf-8")
+    out = assemble_prompt(_role_yaml(role)).read_text(encoding="utf-8")
+    assert out == committed
+
+
+@pytest.mark.parametrize("role", MIGRATED)
+def test_assemble_prompt_migrated_role_is_idempotent(role):
+    a = assemble_prompt(_role_yaml(role)).read_text(encoding="utf-8")
+    b = assemble_prompt(_role_yaml(role)).read_text(encoding="utf-8")
+    assert a == b
+
+
+@pytest.mark.parametrize("role", MIGRATED)
+def test_assembled_migrated_prompt_has_14_section_frame_and_core_methodology(role):
+    txt = assemble_prompt(_role_yaml(role)).read_text(encoding="utf-8")
+    for n in range(1, 15):
+        assert f"**{n})" in txt, f"{role}: missing OUTPUT SPEC section {n}"
+    # role-agnostic methodology that lives in the core
+    assert "Crosswalk Integrity Protocol" in txt
+    assert "Limitations and Confidence Note" in txt
+    assert "contract-first" in txt
+    assert "executive coach" in txt  # persona delta spliced in
+    # the monolith is now the GENERATED artifact: the assembled-prompt header is
+    # present and the old frozen-legacy caveat is gone.
+    assert "Do not hand-edit this file" in txt
+    assert "LEGACY PROMPT" not in txt
+
+
+# A representative sample of each role's seeds that must survive the migration.
+_ROLE_SEEDS = {
+    "cto": [
+        "Chief Technology Officer", "Archetype weighting", "A-01 Product / Engineering CTO",
+        "Team Topologies", "DORA (DevOps, Four Keys)", "SWEBOK",
+    ],
+    "cpo": [
+        "Chief Product Officer", "Product Discovery and Validation",
+        "Silicon Valley Product Group", "Net Revenue Retention", "Product Manager",
+    ],
+    "coo": [
+        "Chief Operating Officer", "Operational Excellence", "Bennett and Miles",
+        "OpEx (operating expense)", "Overall Equipment Effectiveness",
+    ],
+    "ciso": [
+        "Chief Information Security Officer", "Security Architecture and Zero Trust",
+        "NIST CSF 2.0", "EU DORA",
+    ],
+}
+
+
+@pytest.mark.parametrize("role", MIGRATED)
+def test_assembled_migrated_prompt_carries_role_specific_seeds(role):
+    txt = assemble_prompt(_role_yaml(role)).read_text(encoding="utf-8")
+    for seed in _ROLE_SEEDS[role]:
+        assert seed in txt, f"{role}: dropped role-specific seed {seed!r}"
+
+
+@pytest.mark.parametrize("role", MIGRATED)
+def test_assembled_migrated_prompt_keeps_standard_14_section_cross_refs(role):
+    # All four keep the standard layout (KPIs §7, References §14, failure modes §12),
+    # unlike caio (8/15/13). Guards an output_spec override (cto/cpo/coo) from
+    # accidentally shifting a section number, and confirms ciso's core default is right.
+    txt = assemble_prompt(_role_yaml(role)).read_text(encoding="utf-8")
+    assert "Part 2, Section 7" in txt
+    assert "Section 14 (References) is built" in txt
+    assert "full treatment only in Section 12" in txt
+    assert "definition in Part 2, Section 8" not in txt  # caio's numbers must not leak
+    assert "Section 15 (References)" not in txt
+
+
+def test_assembled_cto_prompt_locks_five_contracts_with_archetypes_first():
+    # cto is the one migrated role with a shared_contracts override: it locks FIVE
+    # contracts (archetypes.md first) and weaves the four archetypes through Section 3.
+    txt = assemble_prompt(ROOT / "cto-framework" / "role.yaml").read_text(encoding="utf-8")
+    assert "FIVE contracts" in txt
+    assert "archetypes.md" in txt
+    for a in ("A-01", "A-02", "A-03", "A-04"):
+        assert a in txt
+    assert "Archetype weighting" in txt  # per-competency Section 3 row

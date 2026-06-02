@@ -1,6 +1,8 @@
-# RESEARCH PROMPT: World-Class CPO Competency Framework
+# RESEARCH PROMPT: World-Class Chief Product Officer (CPO) Competency Framework (Claude Code edition)
 
-> This is written for an orchestrator + sub-agent workflow. Read Section 0 fully, draft a plan with TodoWrite, then execute the whole pipeline autonomously without pausing for me between steps.
+> Run this in Claude Code. It is written for an orchestrator + sub-agent workflow. Read Section 0 fully, draft a plan with TodoWrite, then execute the whole pipeline autonomously without pausing between steps.
+>
+> This prompt is assembled by the `competency` CLI as `core + delta`: the shared methodology below is role-agnostic; the role-specific seeds (persona, competency candidates, regulatory landscape, benchmark sources, disambiguation rules) come from `prompts/_deltas/cpo.md`; the run-config numbers come from `cpo-framework/role.yaml`. Do not hand-edit this file; edit the core, the delta, or `role.yaml` and re-run `competency prompt cpo`.
 
 ---
 
@@ -20,33 +22,34 @@
   - `./cpo-framework/output/cpo-framework-part1-framework-and-crosswalks.md` (Sections 1-4, target 6,000-8,000 words)
   - `./cpo-framework/output/cpo-framework-part2-assessment-and-metrics.md` (Sections 5-7, target 4,000-5,500 words)
   - `./cpo-framework/output/cpo-framework-part3-plans-toolkits-references.md` (Sections 8-14 plus the closing Limitations note, target 4,000-5,500 words)
-- The three files form one report. KPI IDs cited in Part 1 must resolve to definitions in Part 2.
+- The three files form one report. KPI IDs (M-01 to M-30) cited in Part 1 must resolve to their single definition in Part 2, Section 7. Competency IDs C-01 to C-14 are consistent across all three parts.
 
 **0.3 Orchestration: contract-first, then parallel Opus sub-agents.** Run the full pipeline autonomously; do not stop to ask me to continue between steps. Parallel agents diverge (different competency names, conflicting KPI IDs, ad-hoc citations) unless the shared contracts are fixed first, so the order below is mandatory.
 
-- **Step 1, lock the shared contracts (orchestrator does this directly and sequentially, BEFORE spawning any sub-agent).** Do the foundational web research here, then write each contract to `_shared/`:
-  - `competencies.md`: the final 12-14 competencies grouped into the four domains, each with a one-line definition and a stable ID (e.g., `C-03`). Merge the known overlaps (Operating Model, Org and Talent, Pricing vs Economics, Governance vs Regulatory Fluency) here so no downstream agent re-creates them.
-  - `kpi-registry.md`: the KPI/OKR registry as a skeleton, one row per metric: stable ID (e.g., `M-12`), name, one-line definition, unit, leading/lagging tag. (The Section 7 agent later expands each into full formula, range, and worked example; Section 3 agents only reference IDs.)
-  - `sources.md`: the master, deduped source list with verified URLs and access dates. Every citation used anywhere must trace to this file. An agent needing a new source appends it here rather than citing ad hoc.
-  - `style.md`: the binding constraints (no exotic dashes, board-ready tone, confidence tags, fair-use and no-proprietary rules, plus the product-role disambiguation rule in 0.5) so every sub-agent inherits them.
-- **Step 2, spawn parallel sub-agents on the Opus model via the Task tool.** Give each agent the four `_shared/` contracts plus its assignment, and require it to (a) use only the locked competency set and KPI IDs, (b) cite only from `sources.md` (appending new verified sources as needed), (c) obey `style.md`, and (d) write its output to a named file in `_scratch/` and return a short manifest (file path, sections covered, KPI IDs referenced, new sources added). Recommended fan-out (rebalance for load if needed):
-  - Agent A: Section 3 competency tables, Domains A + B.
+- **Step 1, lock the shared contracts (orchestrator does this directly and sequentially, BEFORE spawning any sub-agent).** Do the foundational web research here, then write each contract to `_shared/`. (In the migrated config-driven shape these three are rendered VIEWS of the spine via `competency render cpo`; author the spine and render rather than hand-writing them.)
+  - `competencies.md`: the final 14 competencies grouped into the capability domains, each with a one-line definition and a stable ID (e.g., `C-01`). Merge known overlaps here so no downstream agent re-creates them.
+  - `kpi-registry.md`: the KPI/OKR registry as a skeleton, one row per metric: stable ID, name, one-line definition, unit, leading/lagging tag. (The Section 7 agent later expands each into formula, range, and worked example; Section 3 agents only reference IDs.)
+  - `sources.md`: the master, deduped source list with verified URLs and access dates. Every citation used anywhere must trace to this file.
+  - `style.md`: the binding constraints (no exotic dashes, board-ready tone, confidence tags, fair-use and no-proprietary rules, plus the role-specific disambiguation rules in 0.5) so every sub-agent inherits them.
+- **Step 2, spawn parallel sub-agents on the Opus model via the Task tool.** Give each agent the four `_shared/` contracts plus its assignment, and require it to (a) use only the locked competency set and KPI IDs, (b) cite only from `sources.md`, recording any genuinely new, live-verified source in its manifest as `[NEW-n]` rather than editing `sources.md` (concurrent writes corrupt it), (c) obey `style.md`, and (d) write its output to a named file in `_scratch/` and return ONLY a short `=== MANIFEST ===` block (file path, sections covered, KPI IDs referenced, new sources added). Recommended fan-out (rebalance for load if needed):
+- Agent A: Section 3 competency tables, Domains A + B.
   - Agent B: Section 3 competency tables, Domains C + D.
   - Agent C: Sections 1, 2, and 4 (Snapshot, Executive Summary, Crosswalks).
   - Agent D: Section 5 (Assessment Rubric) and Section 6 (Question Bank).
   - Agent E: Section 7 (full KPI/OKR Library, expanding the registry, including the 5+ worked examples).
   - Agent F: Sections 8-13 (90/180 Plan, Operating Model, Sector/Geo, Board Toolkit, Failure Modes, Glossary).
 - **Step 3, run the sub-agents concurrently.** All assignments depend only on the Step-1 contracts, so they parallelize cleanly. Section 14 (References) is built from `sources.md` in Step 4, not by a sub-agent.
-- **Step 4, reconciliation pass (orchestrator).** Assemble the `_scratch/` outputs into the three `output/` files, then verify: every KPI reference resolves to the registry; competency names and IDs are consistent across all sections; no duplicated failure-mode or operating-model content; Section 14 is built from the deduped `sources.md` with no orphan or fabricated entries; word budgets are roughly met; the product-role disambiguation rule is applied everywhere; no exotic dash codepoints (horizontal bar, figure dash, minus sign). Fix inconsistencies directly, then write the closing Limitations and Confidence note into Part 3.
+- **Step 4, reconciliation pass (orchestrator).** Assemble the `_scratch/` outputs into the three `output/` files (stripping each manifest), then verify: every KPI reference resolves to the registry; competency names and IDs are consistent across all sections; no duplicated failure-mode or operating-model content; Section 14 is built from the deduped `sources.md` with no orphan or fabricated entries; word budgets are roughly met; every role-specific disambiguation rule (0.5) is applied everywhere; no exotic dash codepoints (horizontal bar, figure dash, minus sign). Fix inconsistencies directly, then write the closing Limitations and Confidence note into Part 3.
 - **Step 5, print a one-screen summary:** the three output paths, word count per file, total source count, and any `[UNVERIFIED]` items I must confirm before using this with my Board, CEO, or CFO.
 
-**0.4 Crosswalk Integrity Protocol (Korn Ferry / Spencer Stuart / Gartner).** These are proprietary, gated instruments. For every mapping:
-- Map only to the framework's **publicly documented structure** (e.g., publicly described factors/clusters/archetypes/pillars), and cite the public source that describes that structure.
+**0.4 Crosswalk Integrity Protocol (proprietary, gated instruments).** For every mapping to a proprietary instrument:
+- Map only to the framework's **publicly documented structure** (publicly described factors/clusters/archetypes/pillars), and cite the public source that describes that structure.
 - Do NOT reproduce proprietary definitions, full competency lists, scoring rubrics, survey datasets, or verbatim model text. Paraphrase public summaries only, within fair use.
-- Tag each mapping with **Confidence: High / Medium / Low** and one of: `[Public-documented]` (the framework's structure is publicly described and you cite it) or `[Inferred]` (your reasoned alignment beyond explicit public text, with rationale stated).
-- Where a framework's structure is not publicly verifiable, say so explicitly and skip rather than guess names or codes. Note in particular that public, codified product-leadership constructs from Spencer Stuart and Gartner are thinner than their CIO/CISO equivalents; lean on `[Inferred]` with stated rationale and flag the weakness rather than overclaim.
+- Tag each mapping with **Confidence: High / Medium / Low** and one of: `[Public-documented]` (the structure is publicly described and you cite it) or `[Inferred]` (your reasoned alignment beyond explicit public text, with rationale stated).
+- Where a framework's structure is not publicly verifiable, say so explicitly and skip rather than guess names or codes.
 
-**0.5 Product-role disambiguation rule (critical for this role).** Two acronym families recur in a CPO framework and both create genuine confusion. Never use the bare term; always disambiguate:
+**0.5 Role-specific integrity rules.**
+**Product-role disambiguation rule (critical for this role).** Two acronym families recur in a CPO framework and both create genuine confusion. Never use the bare term; always disambiguate:
 - "CPO" in this document always means **Chief Product Officer**. When referencing peers who share the acronym, write the full title: **Chief Procurement Officer**, **Chief People Officer** (or CHRO), **Chief Privacy Officer**. Never let a bare "CPO" stand for anything but the product role here.
 - "PM" is ambiguous. Always write **Product Manager**, **Project Manager**, or **Product Marketing Manager (PMM)** in full. Likewise distinguish **product management** (the discipline this framework covers), **project management** (delivery coordination), and **product marketing** (positioning, messaging, launch, sales enablement).
 - Secondary clause: "DORA" also collides. Use "DORA (DevOps, Four Keys)" for the DevOps Research and Assessment delivery metrics (deployment frequency, lead time for changes, change failure rate, failed-deployment recovery time) when referenced in the engineering-partnership context, and "EU DORA (Digital Operational Resilience Act)" only if it surfaces in a fintech sector modifier.
@@ -68,18 +71,18 @@ Build a rigorous, research-backed, world-class CPO competency framework I can us
 - Primary audience: me, a sitting CPO doing structured self-assessment and upskilling. Secondary: my CEO / Board / CFO / CRO / CTO / Head of Design / CHRO, for alignment.
 - Scope: global, general-enterprise (including regulated sectors), adaptable across scale (seed and early-stage to public-company and Fortune 500) and business models (B2B SaaS, B2C / consumer, marketplace and platform, fintech, healthtech, hardware/IoT, public sector) and go-to-market motions (product-led growth, sales-led, hybrid).
 - The CPO mandate varies. Account for the full spread from zero-to-one (new product creation, product-market fit) to scale-and-optimize (growth, retention, monetization of an established portfolio) to turnaround / transformation (moving a feature factory to the product operating model), and note where a competency weights differently across that spread.
-- Where engineering, design, and data sit: treat technology delivery as a CPO partnership competency (with the CTO as peer, the Head of Design as peer or report, and data/analytics as a shared capability), not as the spine of the role. Reference engineering delivery performance via DORA (DevOps, Four Keys) and Team Topologies, and security via the CISO partnership, rather than re-deriving an engineering or security program.
 - Tone: board-ready, concise yet substantive, coaching-oriented, zero fluff, precise definitions, defensible citations. Reading level: senior executive. Use second person ("you") for coaching moments; otherwise neutral executive prose.
 
 ## OPERATING CONSTRAINTS
-- **Public information only.** Do not reproduce proprietary or gated content. Paraphrase and cite. Obey fair-use limits: prefer paraphrase over quotation; any quote must be short and attributed.
-- **Facts over speculation.** Timestamp key claims with year and citation (e.g., "As of 2025, ..."). When authorities conflict (e.g., empowered product teams vs feature teams, output vs outcome roadmapping, when a North Star metric helps vs misleads, PLG vs sales-led economics, what counts as product-market fit), present both views and the practical implication for a CPO.
-- **De-duplicate by reference.** Each KPI is defined once in the locked registry (`_shared/kpi-registry.md`) and expanded in the central KPI/OKR Library (Section 7); competency tables reference KPIs by ID (e.g., `M-12`) rather than re-defining them. Failure modes get a one-line mention in the Executive Summary and full treatment only in Section 12. Where a competency overlaps a later section (notably Operating Model and Regulatory Fluency), cross-reference instead of repeating.
-- **Style:** The plain hyphen, em-dash, and en-dash are all fine; only the exotic dash codepoints (horizontal bar U+2015, figure dash U+2012, minus sign U+2212) are banned. Apply the product-role disambiguation rule (0.5). Consistent terminology. Define jargon in the glossary. Markdown tables must render cleanly.
+- **Public information only.** Do not reproduce proprietary or gated content. Paraphrase and cite. Prefer paraphrase over quotation; any quote must be short and attributed.
+- **Facts over speculation.** Timestamp key claims with year and citation (e.g., "As of 2025, ..."). When authorities conflict, present both views and the practical implication for the role.
+- **De-duplicate by reference.** Each KPI is defined once in `_shared/kpi-registry.md` and expanded in the central KPI/OKR Library (Section 7); competency tables reference KPIs by ID. Failure modes get a one-line mention in the Executive Summary and full treatment only in Section 12. Where a competency overlaps a later section, cross-reference instead of repeating.
+- **Style:** The plain hyphen, em-dash, and en-dash are all fine; only the exotic dash codepoints (horizontal bar U+2015, figure dash U+2012, minus sign U+2212) are banned. Apply the role-specific disambiguation rules (0.5). Consistent terminology. Define jargon in the glossary. Markdown tables must render cleanly.
 - **Recency:** Prioritize 2022-2026 sources for leadership and market trends; include foundational older sources where appropriate. Verify the current status/version of each item before citing.
+- **Where engineering, design, and data sit (CPO-specific):** treat technology delivery as a CPO partnership competency (with the CTO as peer, the Head of Design as peer or report, and data/analytics as a shared capability), not as the spine of the role. Reference engineering delivery performance via DORA (DevOps, Four Keys) and Team Topologies, and security via the CISO partnership, rather than re-deriving an engineering or security program.
 
 ## SOURCE SEED LIST (starting set; expand as needed, verify each)
-Use this as a floor, not a ceiling. Confirm current versions and editions.
+Use this as a floor, not a ceiling. Confirm current versions.
 - **Product operating model and craft:** Silicon Valley Product Group (Marty Cagan and partners): INSPIRED, EMPOWERED, and TRANSFORMED (the product operating model and its product-first principles); Melissa Perri, Escaping the Build Trap (and the Product Thinking body of work); Teresa Torres, Continuous Discovery Habits (the opportunity solution tree, outcome-opportunity-solution structure); Pragmatic Institute Pragmatic Framework (the 37-box, market-driven product lifecycle model, confirm current structure); Mind the Product and the ProductTank community; Reforge product-strategy and growth curricula; Product School and ProductPlan reference material (use as secondary).
 - **Discovery, design, and customer insight:** Jobs-to-be-Done (Clayton Christensen; Tony Ulwick / Outcome-Driven Innovation; Bob Moesta); Lean Startup (Eric Ries: build-measure-learn, MVP); the Nielsen Norman Group on usability and UX research; design-thinking and design-systems references; the Kano model for feature satisfaction.
 - **Metrics, growth, and monetization:** Amplitude's North Star Framework (North Star metric plus input metrics); AARRR / Pirate Metrics (Dave McClure, 500 Global); Google's HEART framework with the Goals-Signals-Metrics method; OKRs (John Doerr, Measure What Matters; Christina Wodtke, Radical Focus); Lean Analytics (Croll and Yoskovitz); RICE prioritization (Intercom); product-led growth (Wes Bush / ProductLed; OpenView PLG research and benchmarks, confirm current publisher status); pricing and packaging (value-based pricing; Van Westendorp price sensitivity; ProfitWell / Paddle monetization research); SaaS economics benchmarks (Bessemer Cloud / state-of-cloud, KeyBanc / OpenView SaaS surveys, confirm latest editions).
@@ -95,17 +98,13 @@ Use this as a floor, not a ceiling. Confirm current versions and editions.
 ## OUTPUT SPEC (14 sections; word budgets are targets, not caps)
 
 **1) Cover and Snapshot** (~300-400w)
-Title, version, date. A 5-7 bullet definition of "world-class CPO." A list of 8-12 differentiators (what great looks like vs. median), expressed as observable outcomes (product-driven revenue and growth, retention and net revenue retention, activation and time-to-value, discovery rigor and bet hit-rate, product quality and customer trust, talent and operating-model maturity, stakeholder trust), not adjectives.
+Title, version, date. A 5-7 bullet definition of "world-class cpo." A list of 8-12 differentiators (what great looks like vs. median), expressed as observable outcomes (product-driven revenue and growth, retention and net revenue retention, activation and time-to-value, discovery rigor and bet hit-rate, product quality and customer trust, talent and operating-model maturity, stakeholder trust), not adjectives.
 
 **2) Executive Summary** (~400-600w)
 6-10 key-finding bullets. What changes across scale (seed/early-stage vs growth vs public-company), business model (B2B SaaS / B2C / marketplace and platform / fintech / healthtech / hardware), go-to-market motion (product-led vs sales-led vs hybrid), and mandate (zero-to-one vs scale-and-optimize vs turnaround/transformation). A one-line preview of the 5-7 failure modes (full detail deferred to Section 12).
 
 **3) CPO Competency Framework** (core; ~3,500-5,000w)
-Use the candidate set below, but first GROUP the competencies into four capability domains and resolve overlaps: where two competencies substantially overlap (notably #12 Product Delivery and Operating Model with #13 Product Org/Talent and Section 9; #5 Product Economics and Pricing with #6 Growth and Monetization and Section 11; and #15 Product Governance and Trust with #16 Regulatory Fluency and Section 10), either merge them or cross-reference rather than duplicating content. Aim for 12-14 distinct, fully developed competencies.
-
-Suggested domains: (A) Product Strategy and Business Leadership; (B) Discovery, Design and Customer Insight; (C) Delivery, Growth and Operating Model; (D) Governance, Trust and People.
-
-For EACH competency, a compact table with:
+GROUP the competencies into the capability domains and resolve overlaps: where two competencies substantially overlap, either merge them or cross-reference rather than duplicating content. Aim for 14 distinct, fully developed competencies. For EACH competency, a compact table with:
 - **Definition** (1-2 lines).
 - **Proficiency levels:** Practitioner -> Advanced -> Expert -> World-Class, with 2-3 specific, observable behaviors per level.
 - **Evidence signals:** artifacts/outcomes (board and CEO/CFO feedback, customer and market outcomes, retention and growth metrics, discovery and experiment records, launch and adoption results, product-quality and trust indicators).
@@ -133,11 +132,17 @@ Candidate competency set (customize if research warrants):
 16. Global Regulatory and Compliance Fluency (EU AI Act, GDPR, EU DSA and DMA, accessibility/EAA, children's-safety codes, consumer-protection and dark-pattern rules, data residency)
 17. Portfolio and Lifecycle Governance (portfolio management, investment governance, build/buy/partner, end-of-life and sunset decisions)
 
+Resolve the known overlaps when grouping into four domains: #12 Product Delivery and Operating Model with #13 Product Org/Talent and Section 9; #5 Product Economics and Pricing with #6 Growth and Monetization and Section 11; and #15 Product Governance and Trust with #16 Regulatory Fluency and Section 10. Merge or cross-reference rather than duplicate, landing on 12-14 competencies.
+
+Suggested domains: (A) Product Strategy and Business Leadership; (B) Discovery, Design and Customer Insight; (C) Delivery, Growth and Operating Model; (D) Governance, Trust and People.
+
 **4) Crosswalk Tables** (per Protocol 0.4; ~800-1,200w)
 - Table A: Competency -> Korn Ferry Leadership Architect (public structure) -> alignment note + confidence + tag.
 - Table B: Competency -> Spencer Stuart product-leadership / CPO archetypes and board-readiness traits (public write-ups) -> note + confidence + tag.
 - Table C: Competency -> Gartner product-management / product-leadership constructs (publicly described research and press) -> note + confidence + tag.
 - Table D: Competency -> product-craft frameworks: the SVPG product operating model dimensions (product, principles, people, process); the Pragmatic Framework boxes; Teresa Torres's outcome-opportunity-solution discovery structure; Jobs-to-be-Done; Google HEART with Goals-Signals-Metrics; OKR practice; and Team Topologies team types where useful.
+
+Note that public, codified product-leadership constructs from Spencer Stuart and Gartner are thinner than their CIO/CISO equivalents; lean on `[Inferred]` with stated rationale and flag the weakness rather than overclaim (expect the Spencer Stuart and Gartner product-leadership mappings to be the weakest crosswalks, and call that out in the Limitations note).
 After each table, list the 3-5 most load-bearing citations.
 
 **5) Assessment Rubric and Self-Diagnostics** (~500-800w)
@@ -147,7 +152,7 @@ A 0-4 scale with behavioral anchors per level across competencies. Weighted-scor
 5-7 targeted questions per competency (behavioral + situational + case prompts). For each set: what a great answer includes, red-flag answers, and the portfolio of evidence to request.
 
 **7) KPI/OKR and Formulas Library** (~1,500-2,500w)
-20-30 metrics, each with a stable ID, definition, formula (numerator/denominator), unit, data source, leading-vs-lagging tag, and typical range with citation where available. Include at least 5 worked example calculations with units and stated assumptions (for example: Net Revenue Retention (NRR) and Gross Revenue Retention (GRR); LTV:CAC ratio and CAC payback period; activation rate and time-to-value; retention curve and DAU/MAU stickiness; A/B test minimum detectable effect, sample size, and observed lift with significance; Net Promoter Score (NPS) and its limitations; feature adoption rate; product-qualified-lead (PQL) conversion; roadmap outcome attainment; cycle time and time-to-market, cross-referencing DORA (DevOps, Four Keys) for the delivery-partnership view). This is the single source of truth referenced by Section 3.
+30 metrics, each with a stable ID, definition, formula (numerator/denominator), unit, data source, leading-vs-lagging tag, and typical range with citation where available. Include at least 5 worked example calculations with units and stated assumptions (for example: Net Revenue Retention (NRR) and Gross Revenue Retention (GRR); LTV:CAC ratio and CAC payback period; activation rate and time-to-value; retention curve and DAU/MAU stickiness; A/B test minimum detectable effect, sample size, and observed lift with significance; Net Promoter Score (NPS) and its limitations; feature adoption rate; product-qualified-lead (PQL) conversion; roadmap outcome attainment; cycle time and time-to-market, cross-referencing DORA (DevOps, Four Keys) for the delivery-partnership view). This is the single source of truth referenced by Section 3.
 
 **8) 90/180-Day Capability Plan** (~600-900w)
 Quick wins (first 30), foundational enablers (60), systemic changes (90/180). Stakeholder map, operating rhythm, product-review and board reporting cadence, outcome and OKR calibration, discovery cadence, talent actions. Present the systemic changes as a numbered action plan.
@@ -172,22 +177,22 @@ Numbered endnotes with links and access dates, grouped by type (product authorit
 ---
 
 ## METHOD GUIDANCE
-- Start with primary sources (the authors' own books, articles, and sites; official regulatory texts), then add reputable industry and executive-search thought leadership, then capture current regulator status.
+- Start with primary sources, then add reputable industry and executive-search thought leadership, then capture current regulator status.
 - Use footnote-style numeric citations [1], [2]. After each table or metric block, list the 3-5 most load-bearing citations with year and access date.
 - Mark mappings beyond explicit public text as `[Inferred]` with rationale; mark documented ones `[Public-documented]` with the source.
 - For every quantitative KPI, show the explicit formula and a short sample calculation with units.
 
 ## QUALITY CHECKLIST (orchestrator applies this during the Step-4 reconciliation pass)
-- Completeness: all assigned sections present; 12-14 competencies fully developed (levels, behaviors, evidence, referenced KPIs, anti-patterns, drills).
+- Completeness: all assigned sections present; 14 competencies fully developed (levels, behaviors, evidence, referenced KPIs, anti-patterns, drills).
 - Citation integrity: no fabricated sources, URLs, or dates; unverifiable items flagged per 0.1.
-- Crosswalk integrity: every mapping tagged with confidence and `[Public-documented]`/`[Inferred]`; no proprietary content reproduced; thin public product-leadership structure flagged rather than overclaimed.
+- Crosswalk integrity: every mapping tagged with confidence and `[Public-documented]`/`[Inferred]`; no proprietary content reproduced.
 - Actionability: every competency has concrete behaviors and at least three referenced KPIs.
-- Consistency: KPIs defined once and referenced by ID; no duplicated failure-mode or operating-model content; product-role disambiguation applied everywhere per 0.5.
+- Consistency: KPIs defined once and referenced by ID; no duplicated failure-mode or operating-model content; role-specific disambiguation (0.5) applied everywhere.
 - Global applicability: sector/geography modifiers present; regulatory status current.
 - Style: no exotic dash codepoints; tables render; terminology consistent; glossary complete.
 
 ## CLOSING DELIVERABLE: Limitations and Confidence Note (required, written into Part 3 during reconciliation)
-In 150-250 words, state: which sections are most and least defensible; which crosswalks are weakest and why (expect Spencer Stuart and Gartner product-leadership mappings to be the weakest, given thin public structure); any figures or framework versions I should independently verify before using this with my Board, CEO, or CFO; and any places you inferred or estimated. This is mandatory.
+In 150-250 words, state: which sections are most and least defensible; which crosswalks are weakest and why; any figures or framework versions I should independently verify before using this with my Board, CEO, or CFO; and any places you inferred or estimated. This is mandatory.
 
 ## IF INFO MISSING
-Ask up to 3 targeted follow-ups ONCE, at the very start before Step 1 (e.g., my business model and product type, company size and stage, go-to-market motion, and whether my mandate leans zero-to-one, scale-and-optimize, or turnaround). If I do not answer promptly, proceed on the global/general-enterprise assumptions above, label those assumptions explicitly in the Executive Summary, and do not pause again once the pipeline is running.
+Ask up to 3 targeted follow-ups ONCE, at the very start before Step 1 (e.g., my industry, company size, current operating model, and whether my mandate leans run-the-business or transform-the-business). If I do not answer promptly, proceed on the global/general-enterprise assumptions, label those assumptions explicitly in the Executive Summary, and do not pause again once the pipeline is running.
