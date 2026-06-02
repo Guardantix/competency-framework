@@ -210,7 +210,10 @@ def audit_role(role_yaml: Path) -> list[str]:
                 fail.append(f"_shared/{md.name}: CAP-* token leaked into contract view")
             sids = sorted(set(_SID_RESIDUE.findall(txt)))
             if sids:
-                fail.append(f"_shared/{md.name}: legacy S-ID citation token(s) leaked into contract view: {sids}")
+                fail.append(
+                    f"_shared/{md.name}: legacy S-ID citation token(s) "
+                    f"leaked into contract view: {sids}"
+                )
 
     # 8. tight KPI phrase->M-id binding (issue #7). Spine-driven: each metric's
     #    distinctive `binding_phrase` must bind only to its own M-id. Roles whose
