@@ -14,7 +14,7 @@ This plan is calibrated to a blended A-01 / A-02 / A-03 CTO, with A-04 applied a
 
 Spend the first weeks listening and instrumenting before changing anything structural. Concrete quick wins:
 
-- Establish a delivery and reliability baseline using DORA (DevOps, Four Keys) [S-02]: deployment frequency (M-01), lead time for changes (M-02), change failure rate (M-03), failed-deployment recovery time (M-04), and SLO attainment (M-09). Read these as a counterbalanced set, never single numbers (Goodhart caution).
+- Establish a delivery and reliability baseline using DORA (DevOps, Four Keys) [2]: deployment frequency (M-01), lead time for changes (M-02), change failure rate (M-03), failed-deployment recovery time (M-04), and SLO attainment (M-09). Read these as a counterbalanced set, never single numbers (Goodhart caution).
 - Run a developer-experience pulse to seed the Developer Experience Index (M-07) and surface top friction.
 - Take an executive technology confidence reading (M-30) from the CEO, CPO, and CFO so you know where trust currently sits.
 - Fix one or two visible reliability or pipeline pain points to build credibility.
@@ -27,16 +27,16 @@ Stakeholder map to build in week one: CEO (mandate, business bets), CPO (roadmap
 - Stand up the operating rhythm: weekly delivery and reliability review, a fortnightly architecture and technology governance forum with real decision rights (not theater), and a monthly portfolio and bet review.
 - Set the reporting cadence: monthly CEO/CPO delivery-and-risk readout, quarterly board technology narrative framed as business outcomes with the technology underneath (M-30, M-31), not engineering detail.
 - Publish a draft North-star architecture and a build-vs-buy-vs-partner posture (C-01); name the one or two technology bets you will fund and the one you will kill.
-- Define team boundaries and interaction modes using Team Topologies [S-15] and align them to architecture seams (inverse Conway maneuver) [S-17]. Detailed patterns live in Section 9.
-- Begin talent actions: a calibrated leveling rubric, an SFIA-informed critical-skills gap view (M-23) [S-36], and a one-page succession map for the most critical roles (M-24).
+- Define team boundaries and interaction modes using Team Topologies [16] and align them to architecture seams (inverse Conway maneuver) [18]. Detailed patterns live in Section 9.
+- Begin talent actions: a calibrated leveling rubric, an SFIA-informed critical-skills gap view (M-23) [37], and a one-page succession map for the most critical roles (M-24).
 
 ## 90 and 180 days: systemic changes (numbered action plan)
 
 1. **Lock the technology strategy and bet portfolio.** Ratify the North-star architecture and a horizon-balanced bet portfolio with explicit kill criteria; tie each bet to a value hypothesis (M-18) and report portfolio yield (M-26).
-2. **Calibrate the operating model.** Move from plan-build-run toward a product operating model where it fits [S-16]; confirm centralized, embedded, or platform-and-enabling-team patterns per Section 9; set spans and layers.
-3. **Institutionalize delivery and reliability discipline.** Make the DORA (DevOps, Four Keys) set and SLO/error-budget practice [S-19] the standing language of the org (M-01 through M-04, M-09); set targets, not vanity numbers.
-4. **Mature platform and security-by-design.** Sequence an internal developer platform against measured friction (M-20) using the CNCF maturity aspects [S-43]; embed secure-SDLC practice (SSDF [S-18], SLSA [S-21], OpenSSF [S-22]) and supply-chain integrity (M-13) in partnership with the CISO.
-5. **Operationalize governance.** Adopt a control backbone (NIST CSF 2.0, Govern function [S-23]) and the NIST AI RMF functions [S-26] with risk-tiered AI governance (M-28, M-29); make governance accelerate delivery, not block it.
+2. **Calibrate the operating model.** Move from plan-build-run toward a product operating model where it fits [17]; confirm centralized, embedded, or platform-and-enabling-team patterns per Section 9; set spans and layers.
+3. **Institutionalize delivery and reliability discipline.** Make the DORA (DevOps, Four Keys) set and SLO/error-budget practice [20] the standing language of the org (M-01 through M-04, M-09); set targets, not vanity numbers.
+4. **Mature platform and security-by-design.** Sequence an internal developer platform against measured friction (M-20) using the CNCF maturity aspects [42]; embed secure-SDLC practice (SSDF [19], SLSA [22], OpenSSF [23]) and supply-chain integrity (M-13) in partnership with the CISO.
+5. **Operationalize governance.** Adopt a control backbone (NIST CSF 2.0, Govern function [24]) and the NIST AI RMF functions [27] with risk-tiered AI governance (M-28, M-29); make governance accelerate delivery, not block it.
 6. **Build the bench.** Stand up dual staff-plus and management tracks, close the top critical-skills gaps, and reduce key-person risk (M-22, M-24).
 7. **Set the board and CEO/CPO narrative as a habit.** Make the say-do ratio (M-31) and confidence index (M-30) recurring board metrics so technology trust compounds.
 
@@ -45,12 +45,12 @@ Stakeholder map to build in week one: CEO (mandate, business bets), CPO (roadmap
 - **A-01 (Product/Engineering):** weight items 3, 5 (delivery, talent) earliest; the engineering org and shipping cadence are the mandate.
 - **A-02 (Visionary/Strategy):** weight items 1 and 7 (strategy, narrative) first; pair with a strong VP Engineering who owns execution items 2 to 6.
 - **A-03 (Infrastructure/Operations):** weight items 3 and 4 (reliability, platform) earliest.
-- **A-04 (Deep-Tech modifier):** add Technology Readiness Level tracking [S-10] and systems-engineering rigor to item 1; portfolio yield reads as TRL progression (M-26).
+- **A-04 (Deep-Tech modifier):** add Technology Readiness Level tracking [11] and systems-engineering rigor to item 1; portfolio yield reads as TRL progression (M-26).
 - **Seed:** compress to items 1, 3, and a thin version of 5; bias to shipping and differentiation; you absorb CIO/CISO/CDO scope, so governance is lightweight but explicit.
 - **Scaleup (anchor):** run the full numbered plan; items 2, 4, and 6 are the gating constraints on scaling.
 - **Tech-supports-the-business enterprise:** lead with items 1, 2, and 5 in close CIO partnership; enabling architecture and governance outweigh product-engineering ownership.
 
-Load-bearing S-IDs: [S-15], [S-16], [S-17], [S-02], [S-43].
+Load-bearing sources: [16], [17], [18], [2], [42].
 
 # 9) Operating Model Patterns and Benchmarks
 
@@ -58,13 +58,13 @@ This section is the catalog that Section 3 competency C-11 references rather tha
 
 ## Structural patterns and trade-offs
 
-Three recurring structures, framed through Team Topologies [S-15]:
+Three recurring structures, framed through Team Topologies [16]:
 
 - **Centralized engineering.** One pool, functional leads, central prioritization. Cheap to coordinate at small scale and easy to govern; becomes a throughput bottleneck as the org grows because every decision routes through the center. Best at seed and in a small tech-supports-the-business function.
-- **Embedded / stream-aligned.** Cross-functional teams aligned to a value stream, owning outcomes end to end [S-15][S-16]. Maximizes flow and ownership; risks duplicated effort and drift without strong platform support. The default for scaleup product organizations.
-- **Platform-and-enabling-team.** Stream-aligned teams sit on an internal developer platform (platform team, X-as-a-Service) with enabling teams that coach rather than do the work [S-15]. Reduces the cognitive load on stream teams and standardizes the paved road; only justified once platform demand and team count warrant it (CNCF maturity aspects: Investment, Adoption, Interfaces, Operations, Measurement [S-43]).
+- **Embedded / stream-aligned.** Cross-functional teams aligned to a value stream, owning outcomes end to end [16][17]. Maximizes flow and ownership; risks duplicated effort and drift without strong platform support. The default for scaleup product organizations.
+- **Platform-and-enabling-team.** Stream-aligned teams sit on an internal developer platform (platform team, X-as-a-Service) with enabling teams that coach rather than do the work [16]. Reduces the cognitive load on stream teams and standardizes the paved road; only justified once platform demand and team count warrant it (CNCF maturity aspects: Investment, Adoption, Interfaces, Operations, Measurement [42]).
 
-The deeper shift is from **plan-build-run** (projects funded, handed off, then operated by a separate group) to a **product operating model** where empowered, durable teams own outcomes and run what they build [S-16]. **Conway's Law** [S-17] is the binding constraint throughout: the system architecture will mirror your team communication structure, so design team boundaries to the architecture you want, not the one you have (the inverse Conway maneuver). Use **platform engineering / internal developer platform** teams to remove undifferentiated heavy lifting, and **enabling teams** to raise capability without becoming a permanent dependency.
+The deeper shift is from **plan-build-run** (projects funded, handed off, then operated by a separate group) to a **product operating model** where empowered, durable teams own outcomes and run what they build [17]. **Conway's Law** [18] is the binding constraint throughout: the system architecture will mirror your team communication structure, so design team boundaries to the architecture you want, not the one you have (the inverse Conway maneuver). Use **platform engineering / internal developer platform** teams to remove undifferentiated heavy lifting, and **enabling teams** to raise capability without becoming a permanent dependency.
 
 ## RACI snippet (illustrative core technology decisions)
 
@@ -80,28 +80,28 @@ The deeper shift is from **plan-build-run** (projects funded, handed off, then o
 
 ## Spans, layers, and ratios
 
-Keep layers few (commonly three to four between the CTO and an individual engineer at scaleup) and managerial spans wide enough to force delegation but narrow enough to coach. The following are typical industry reference ranges; none is verified against a cited S-ID in this build, so each is tagged for confirmation:
+Keep layers few (commonly three to four between the CTO and an individual engineer at scaleup) and managerial spans wide enough to force delegation but narrow enough to coach. The following are typical industry reference ranges; none is verified against a cited source in this build, so each is tagged for confirmation:
 
 - Manager span of control: roughly 5 to 8 engineers per engineering manager [UNVERIFIED - confirm before use].
 - Engineer-to-manager ratio across the org: roughly 6:1 to 10:1 [UNVERIFIED - confirm before use].
-- Platform-and-enabling headcount as a share of engineering: often cited around 10 to 20 percent at scaleup, rising with platform maturity [UNVERIFIED - confirm before use]; read alongside platform adoption (M-20) [S-43].
+- Platform-and-enabling headcount as a share of engineering: often cited around 10 to 20 percent at scaleup, rising with platform maturity [UNVERIFIED - confirm before use]; read alongside platform adoption (M-20) [42].
 
 ## Budget and team benchmarks
 
 These economic benchmarks must each cite a verified figure or be tagged. The cited domains are canonical, but none carries a session-verified specific number, so the ranges below are tagged for confirmation:
 
-- R&D / engineering spend as percent of revenue (M-15): varies widely by stage and sector; commonly far higher at seed (can exceed revenue) and compressing as the company scales [UNVERIFIED - confirm before use] [S-39].
+- R&D / engineering spend as percent of revenue (M-15): varies widely by stage and sector; commonly far higher at seed (can exceed revenue) and compressing as the company scales [UNVERIFIED - confirm before use] [40].
 - Software capitalization ratio (M-16): the capex/opex split depends on accounting policy and stage [UNVERIFIED - confirm before use].
 - Build-vs-buy mix: bias to buy/partner for undifferentiated capability and build only the differentiating core (C-01, C-10); no single ratio is universal [UNVERIFIED - confirm before use].
-- Cloud unit cost (M-14): manage as a FinOps partnership using the framework domains (Understand, Optimize, Quantify, Continuous improvement) [S-20]; benchmark per-unit, not absolute spend.
+- Cloud unit cost (M-14): manage as a FinOps partnership using the framework domains (Understand, Optimize, Quantify, Continuous improvement) [21]; benchmark per-unit, not absolute spend.
 
 ## Sourcing mix
 
-Blend FTE (the differentiating core and anything needing institutional memory), contractors (elastic or specialist capacity), managed services (commodity operations), open source (leverage with an OSPO and supply-chain controls, M-13 [S-21][S-22]), and automation/AI-assisted development (an amplifier of throughput that also correlates with more instability and rework, so pair it with the quality metrics [S-01]). Keep the differentiating core in-house; outsource the undifferentiated.
+Blend FTE (the differentiating core and anything needing institutional memory), contractors (elastic or specialist capacity), managed services (commodity operations), open source (leverage with an OSPO and supply-chain controls, M-13 [22][23]), and automation/AI-assisted development (an amplifier of throughput that also correlates with more instability and rework, so pair it with the quality metrics [1]). Keep the differentiating core in-house; outsource the undifferentiated.
 
 By stage: seed runs lean FTE plus heavy open source and buy; scaleup builds the platform and OSPO and tightens the FTE/contractor balance; the tech-supports-the-business enterprise leans on managed services and packaged software in close CIO partnership.
 
-Load-bearing S-IDs: [S-15], [S-16], [S-17], [S-43], [S-20].
+Load-bearing sources: [16], [17], [18], [42], [21].
 
 # 10) Sector and Geography Modifiers
 
@@ -110,32 +110,32 @@ The base calibration (blended A-01 / A-02 / A-03, A-04 modifier) tightens or loo
 ## Sector modifiers (what tightens or loosens)
 
 - **Software / SaaS:** the loosest baseline. Emphasis on delivery performance, multi-tenant reliability, and accessibility; few sector-specific safety regimes. The A-01 weighting dominates.
-- **Fintech / financial services:** tightens sharply on operational resilience. EU DORA (Digital Operational Resilience Act) applies from 17 January 2025 with no grace period and covers ICT risk management, incident reporting, resilience testing, and third-party/ICT-provider oversight [S-30]. Plan for evidence on demand, not point-in-time audits.
-- **Healthtech / medtech:** medical-device software follows IEC 62304 lifecycle requirements [S-33]; the bar is design controls, traceability, and verification rigor that a SaaS team rarely carries. Weights up A-04 and governance (C-13).
-- **Deep tech / hardware / semiconductors / aerospace-defense:** track Technology Readiness Levels (TRL 1 to 9) for maturity gating [S-10] and apply systems-engineering discipline; export controls (US EAR / ITAR) constrain who can access technology and where it can ship [S-35]. This is the A-04 heartland; portfolio yield reads as TRL progression (M-26).
-- **Automotive / industrial / IoT:** functional safety under ISO 26262 and automotive cybersecurity under ISO/SAE 21434 [S-33] impose safety cases and cybersecurity management across the lifecycle. Tightens C-09 (quality, reliability, security-by-design) substantially.
-- **Consumer / marketplace:** lighter safety regime but heavier on privacy, accessibility, trust-and-safety, and platform-scale reliability; data-protection exposure (GDPR [S-32]) is the main tightening force.
-- **Public sector:** accessibility is mandatory (WCAG, Section 508/ADA [S-34]), procurement and data-residency rules are strict, and audit expectations are high. Loosens on speed, tightens on evidence and accessibility.
+- **Fintech / financial services:** tightens sharply on operational resilience. EU DORA (Digital Operational Resilience Act) applies from 17 January 2025 with no grace period and covers ICT risk management, incident reporting, resilience testing, and third-party/ICT-provider oversight [31]. Plan for evidence on demand, not point-in-time audits.
+- **Healthtech / medtech:** medical-device software follows IEC 62304 lifecycle requirements [34]; the bar is design controls, traceability, and verification rigor that a SaaS team rarely carries. Weights up A-04 and governance (C-13).
+- **Deep tech / hardware / semiconductors / aerospace-defense:** track Technology Readiness Levels (TRL 1 to 9) for maturity gating [11] and apply systems-engineering discipline; export controls (US EAR / ITAR) constrain who can access technology and where it can ship [36]. This is the A-04 heartland; portfolio yield reads as TRL progression (M-26).
+- **Automotive / industrial / IoT:** functional safety under ISO 26262 and automotive cybersecurity under ISO/SAE 21434 [34] impose safety cases and cybersecurity management across the lifecycle. Tightens C-09 (quality, reliability, security-by-design) substantially.
+- **Consumer / marketplace:** lighter safety regime but heavier on privacy, accessibility, trust-and-safety, and platform-scale reliability; data-protection exposure (GDPR [33]) is the main tightening force.
+- **Public sector:** accessibility is mandatory (WCAG, Section 508/ADA [35]), procurement and data-residency rules are strict, and audit expectations are high. Loosens on speed, tightens on evidence and accessibility.
 
 ## Regulatory modifiers (the clocks to watch as of 2025)
 
-- **EU AI Act (Regulation (EU) 2024/1689):** in force since 1 August 2024; prohibited practices and AI-literacy duties from 2 February 2025, general-purpose AI rules from 2 August 2025, high-risk (Annex III) and transparency obligations from 2 August 2026, full application (including AI in regulated products) 2 August 2027. A simplification and possible-delay discussion was ongoing in 2025, so confirm current dates at cite-time [S-29]. Track via AI governance coverage (M-28) and regulatory readiness (M-29).
-- **GDPR (Regulation (EU) 2016/679):** the cross-sector privacy baseline for any EU personal data; drives data-protection-by-design and minimization in the SDLC [S-32].
-- **EU DORA (Digital Operational Resilience Act):** financial-sector operational resilience, applicable from 17 January 2025 [S-30] (see fintech above).
-- **EU Cyber Resilience Act (Regulation (EU) 2024/2847):** for products with digital elements; vulnerability and incident reporting obligations from 11 September 2026 and main obligations from 11 December 2027, so security-by-design and SBOM (M-13) become product-market-access requirements, not optional hygiene [S-31].
-- **Accessibility:** WCAG conformance, the EU Accessibility Act, and US Section 508/ADA make accessibility a shippable requirement, heaviest in public sector and consumer [S-34].
+- **EU AI Act (Regulation (EU) 2024/1689):** in force since 1 August 2024; prohibited practices and AI-literacy duties from 2 February 2025, general-purpose AI rules from 2 August 2025, high-risk (Annex III) and transparency obligations from 2 August 2026, full application (including AI in regulated products) 2 August 2027. A simplification and possible-delay discussion was ongoing in 2025, so confirm current dates at cite-time [30]. Track via AI governance coverage (M-28) and regulatory readiness (M-29).
+- **GDPR (Regulation (EU) 2016/679):** the cross-sector privacy baseline for any EU personal data; drives data-protection-by-design and minimization in the SDLC [33].
+- **EU DORA (Digital Operational Resilience Act):** financial-sector operational resilience, applicable from 17 January 2025 [31] (see fintech above).
+- **EU Cyber Resilience Act (Regulation (EU) 2024/2847):** for products with digital elements; vulnerability and incident reporting obligations from 11 September 2026 and main obligations from 11 December 2027, so security-by-design and SBOM (M-13) become product-market-access requirements, not optional hygiene [32].
+- **Accessibility:** WCAG conformance, the EU Accessibility Act, and US Section 508/ADA make accessibility a shippable requirement, heaviest in public sector and consumer [35].
 - **Data residency / sovereignty:** where data may be stored and processed shapes architecture (region selection, data-plane isolation); a first-class constraint for fintech, healthtech, and public sector.
 
 ## Geography highlights
 
 - **EU:** the densest regime (AI Act, GDPR, DORA, CRA, EAA stacked together). Sequence readiness to the earliest binding clock for your sector.
 - **UK:** post-Brexit divergence; UK GDPR plus a more principles-based, sector-regulator-led AI approach rather than a single horizontal AI act as of 2025 [UNVERIFIED - confirm before use]. Treat UK and EU as separate compliance targets.
-- **US:** sectoral and state-level patchwork (no single federal privacy law as of 2025 [UNVERIFIED - confirm before use]); export controls bind deep tech [S-35]; accessibility via Section 508/ADA [S-34].
+- **US:** sectoral and state-level patchwork (no single federal privacy law as of 2025 [UNVERIFIED - confirm before use]); export controls bind deep tech [36]; accessibility via Section 508/ADA [35].
 - **APAC:** heterogeneous; several jurisdictions enforce data-residency and localization rules that directly shape cloud-region architecture [UNVERIFIED - confirm before use]. Confirm the specific jurisdiction's regime before committing an architecture.
 
 Net effect on the plan (Section 8): regulated sectors and EU exposure pull governance items 4 and 5 earlier and raise the readiness bar (M-29); a pure-SaaS, single-region company can run the lighter sequence.
 
-Load-bearing S-IDs: [S-30], [S-29], [S-33], [S-35], [S-31].
+Load-bearing sources: [31], [30], [34], [36], [32].
 
 ---
 
@@ -158,7 +158,7 @@ Quantify debt with the technical-debt ratio, M-17, and tie the ask to outcomes t
 A one-page decision record: the bet and its strategic thesis; build, buy, or partner options with total cost of ownership and cloud unit economics, M-14; expected technology-bet ROI, M-18; reversibility (one-way vs two-way door); kill criteria and the date you will re-decide; and named owner. Require explicit go, no-go, or defer with the evidence that would flip the call.
 
 ## AI strategy and responsible-AI posture narrative
-Anchor the posture in the NIST AI RMF functions Govern, Map, Measure, Manage [S-26], the GenAI Profile risk categories and suggested actions [S-27], and ISO/IEC 42001 management-system discipline [S-28]. Report AI governance coverage, M-28 (share of AI systems with documented risk assessment, model cards, and evals), and AI/ML model lifecycle velocity, M-27. Distinguish AI used internally for engineering productivity from AI shipped in the product surface, and name the CDO/CAIO governance partnership. State where you are out of pilot purgatory and into production with controls.
+Anchor the posture in the NIST AI RMF functions Govern, Map, Measure, Manage [27], the GenAI Profile risk categories and suggested actions [28], and ISO/IEC 42001 management-system discipline [29]. Report AI governance coverage, M-28 (share of AI systems with documented risk assessment, model cards, and evals), and AI/ML model lifecycle velocity, M-27. Distinguish AI used internally for engineering productivity from AI shipped in the product surface, and name the CDO/CAIO governance partnership. State where you are out of pilot purgatory and into production with controls.
 
 ## Technology due-diligence pack (M&A or fundraising)
 A diligence-ready bundle an acquirer or investor can review without a scramble: architecture overview (software/application and solution architecture senses, per style.md §6); delivery health (M-01 through M-04); reliability posture, M-09; software supply-chain integrity, M-13 (SBOM coverage, SLSA build level, OpenSSF Scorecard); security-by-design evidence; technical-debt ratio, M-17; key-person and bench risk; and regulatory readiness, M-29. Maintain it continuously, not only when a deal appears.
@@ -172,7 +172,7 @@ Show capacity against roadmap demand, critical-skills coverage, M-23, succession
 ## Scenario / tabletop outline
 Run three board-level tabletops: (1) **major-program go/no-go**, exercising the build-vs-buy template, kill criteria, and reversibility; (2) **scaling or reliability event**, walking error-budget burn, M-09, incident response, and the customer and revenue consequences; (3) **key-person / attrition shock**, testing bench coverage, M-24, against the sudden loss of critical-path people. Each tabletop ends with a decision, an owner, and a follow-up date.
 
-Load-bearing S-IDs: [S-26], [S-27], [S-28], [S-01].
+Load-bearing sources: [27], [28], [29], [1].
 
 # 12) Failure Modes and Anti-Patterns
 
@@ -196,17 +196,17 @@ This is the only section treating failure modes in full. Each entry names the pa
 
 **Under-investing in reliability and quality.** Treating reliability as someone else's job until incidents mount. Signals: poor SLO attainment, M-09, rising incident frequency, M-11, escaped-defect and rework rate, M-10. Adopt error budgets first.
 
-**AI pilot purgatory and ungoverned AI in the product.** Endless pilots that never reach production, or AI shipped with no governance. Watch model lifecycle velocity, M-27, and AI governance coverage, M-28. Govern with the NIST AI RMF and ISO/IEC 42001 [S-26][S-28]; productionize with controls.
+**AI pilot purgatory and ungoverned AI in the product.** Endless pilots that never reach production, or AI shipped with no governance. Watch model lifecycle velocity, M-27, and AI governance coverage, M-28. Govern with the NIST AI RMF and ISO/IEC 42001 [27][29]; productionize with controls.
 
 **Build-everything vs buy-everything.** Building commodity capability that erodes focus, or buying core differentiators and losing the moat; both distort technology-bet ROI, M-18, and cloud unit economics, M-14. Decide each case against differentiation, not habit.
 
-**An org design that fights the architecture (ignoring Conway's Law).** Team boundaries cutting across the system force constant cross-team handoffs, because organizations ship their communication structure [S-17]. Align teams to architecture seams (inverse Conway maneuver) rather than reorganizing on the chart.
+**An org design that fights the architecture (ignoring Conway's Law).** Team boundaries cutting across the system force constant cross-team handoffs, because organizations ship their communication structure [18]. Align teams to architecture seams (inverse Conway maneuver) rather than reorganizing on the chart.
 
 **CTO-CIO-CISO turf conflict.** Unclear ownership between product technology (CTO), corporate IT (CIO), and the broad security program (CISO) produces duplicated effort, gaps, and slow decisions. Name the boundaries in writing; the CTO owns security-by-design in the SDLC and partners on the rest.
 
 **Failing to scale yourself.** Staying chief engineer instead of becoming an executive: hoarding the deepest decisions, under-investing in the bench, never building the board narrative. The org caps at your bandwidth. Delegate depth, build successors, M-24, lead through others.
 
-Load-bearing S-IDs: [S-17], [S-26], [S-28].
+Load-bearing sources: [18], [27], [29].
 
 # 13) Glossary and Abbreviations
 
@@ -224,11 +224,11 @@ Load-bearing S-IDs: [S-17], [S-26], [S-28].
 
 **CI/CD.** Continuous integration and continuous delivery/deployment; automated build, test, and release pipelines.
 
-**Conway's Law.** Organizations design systems that mirror their communication structures [S-17].
+**Conway's Law.** Organizations design systems that mirror their communication structures [18].
 
 **DevEx / DXI.** Developer experience (feedback loops, cognitive load, flow state) and the Developer Experience Index, M-07, a 14-item survey score.
 
-**DORA (DevOps, Four Keys) vs EU DORA (style.md §6, never bare).** *DORA (DevOps, Four Keys)* is the delivery-performance research and its metrics (deployment frequency, lead time for changes, change failure rate, failed-deployment recovery time, plus reliability); the 2025 edition reframed around AI-assisted development, introduced seven team archetypes, and dropped the Elite/High/Medium/Low tiers [S-01]. *EU DORA* is the EU Digital Operational Resilience Act, a financial-sector regulation [S-30].
+**DORA (DevOps, Four Keys) vs EU DORA (style.md §6, never bare).** *DORA (DevOps, Four Keys)* is the delivery-performance research and its metrics (deployment frequency, lead time for changes, change failure rate, failed-deployment recovery time, plus reliability); the 2025 edition reframed around AI-assisted development, introduced seven team archetypes, and dropped the Elite/High/Medium/Low tiers [1]. *EU DORA* is the EU Digital Operational Resilience Act, a financial-sector regulation [31].
 
 **Error budget.** The allowed unreliability under an SLO; consuming it (burn) governs the trade-off between shipping and stabilizing.
 
@@ -240,7 +240,7 @@ Load-bearing S-IDs: [S-17], [S-26], [S-28].
 
 **Platform (three senses, never bare per style.md §6).** *Platform engineering / internal developer platform*: the internal product serving engineering teams (adoption tracked as M-20). *Platform business model / platform product*: a market-facing multi-sided product. *Cloud platform*: the IaaS/PaaS substrate.
 
-**Responsible AI.** Governance of AI risk and impact across the lifecycle, anchored in the NIST AI RMF [S-26], its GenAI Profile [S-27], and ISO/IEC 42001 [S-28]; coverage tracked as M-28.
+**Responsible AI.** Governance of AI risk and impact across the lifecycle, anchored in the NIST AI RMF [27], its GenAI Profile [28], and ISO/IEC 42001 [29]; coverage tracked as M-28.
 
 **SBOM.** Software bill of materials; a component inventory, part of supply-chain integrity, M-13.
 
@@ -260,96 +260,96 @@ Load-bearing S-IDs: [S-17], [S-26], [S-28].
 
 # 14) References
 
-Numbered endnotes grouped by source type. Inline citations throughout this report use the stable source ID (for example [S-07]); each endnote below is labeled with its S-ID so any inline citation traces directly here. All URLs accessed 2026-05-29. Type: P = primary/official or recognized standards body; S = secondary.
+Numbered endnotes grouped by source type. Inline citations throughout this report use the endnote number (for example [7]); each endnote below is numbered so any inline citation traces directly here. All URLs accessed 2026-05-29. Type: P = primary/official or recognized standards body; S = secondary.
 
 
 **Developer-productivity & delivery research**
 
-1. (S-01) DORA 2025 State of DevOps / State of AI-Assisted Software Development (Google Cloud / DORA). https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report [P] Accessed 2026-05-29.
-2. (S-02) DORA core program (dora.dev). https://dora.dev/ [P] Accessed 2026-05-29.
-3. (S-03) Accelerate (Forsgren, Humble, Kim, 2018, IT Revolution). https://itrevolution.com/product/accelerate/ [P] Accessed 2026-05-29.
-4. (S-04) SPACE framework (Forsgren, Storey, Maddila, Zimmermann, Houck, Butler, 2021). https://cacm.acm.org/practice/the-space-of-developer-productivity/ [P] Accessed 2026-05-29.
-5. (S-05) DevEx framework (Noda, Storey, Forsgren, Butler, 2023, ACM Queue). https://queue.acm.org/detail.cfm?id=3595878 [P] Accessed 2026-05-29.
-6. (S-06) DX Core 4 (DX; Tacho, Noda, with DORA/SPACE/DevEx authors, 2024). https://getdx.com/research/measuring-developer-productivity-with-the-dx-core-4/ [P] Accessed 2026-05-29.
-7. (S-54) DX Core 4 2024 Benchmarks (DX / getdx). https://newsletter.getdx.com/p/2024-benchmarks-for-the-dx-core-4 [P] Accessed 2026-05-29.
+1. DORA 2025 State of DevOps / State of AI-Assisted Software Development (Google Cloud / DORA). https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report [P] Accessed 2026-05-29.
+2. DORA core program (dora.dev). https://dora.dev/ [P] Accessed 2026-05-29.
+3. Accelerate (Forsgren, Humble, Kim, 2018, IT Revolution). https://itrevolution.com/product/accelerate/ [P] Accessed 2026-05-29.
+4. SPACE framework (Forsgren, Storey, Maddila, Zimmermann, Houck, Butler, 2021). https://cacm.acm.org/practice/the-space-of-developer-productivity/ [P] Accessed 2026-05-29.
+5. DevEx framework (Noda, Storey, Forsgren, Butler, 2023, ACM Queue). https://queue.acm.org/detail.cfm?id=3595878 [P] Accessed 2026-05-29.
+6. DX Core 4 (DX; Tacho, Noda, with DORA/SPACE/DevEx authors, 2024). https://getdx.com/research/measuring-developer-productivity-with-the-dx-core-4/ [P] Accessed 2026-05-29.
+7. DX Core 4 2024 Benchmarks (DX / getdx). https://newsletter.getdx.com/p/2024-benchmarks-for-the-dx-core-4 [P] Accessed 2026-05-29.
 
 **Software/systems engineering bodies of knowledge**
 
-8. (S-07) SWEBOK Guide v4.0 (IEEE Computer Society, 2024). https://www.computer.org/education/bodies-of-knowledge/software-engineering [P] Accessed 2026-05-29.
-9. (S-08) INCOSE Systems Engineering Handbook, 5th ed. (2023). https://www.incose.org/products-and-publications/se-handbook [P] Accessed 2026-05-29.
-10. (S-09) ISO/IEC/IEEE 15288:2023 (system life-cycle processes). https://www.iso.org/standard/81702.html [P] Accessed 2026-05-29.
-11. (S-10) Technology Readiness Levels (NASA / US DoD; ISO 16290 for space). https://www.nasa.gov/directorates/heo/scan/engineering/technology/technology_readiness_level [P] Accessed 2026-05-29.
+8. SWEBOK Guide v4.0 (IEEE Computer Society, 2024). https://www.computer.org/education/bodies-of-knowledge/software-engineering [P] Accessed 2026-05-29.
+9. INCOSE Systems Engineering Handbook, 5th ed. (2023). https://www.incose.org/products-and-publications/se-handbook [P] Accessed 2026-05-29.
+10. ISO/IEC/IEEE 15288:2023 (system life-cycle processes). https://www.iso.org/standard/81702.html [P] Accessed 2026-05-29.
+11. Technology Readiness Levels (NASA / US DoD; ISO 16290 for space). https://www.nasa.gov/directorates/heo/scan/engineering/technology/technology_readiness_level [P] Accessed 2026-05-29.
 
 **Architecture**
 
-12. (S-11) TOGAF Standard, 10th Edition (The Open Group, 2022; 2025 Update exists). https://pubs.opengroup.org/togaf-standard/ [P] Accessed 2026-05-29.
-13. (S-12) ISO/IEC/IEEE 42010 (architecture description). https://www.iso.org/standard/74393.html [P] Accessed 2026-05-29.
-14. (S-13) Building Evolutionary Architectures (Ford, Parsons, Kua; practitioner reference). https://www.thoughtworks.com/insights/books/building-evolutionary-architectures [S] Accessed 2026-05-29.
-15. (S-14) C4 model (Brown) & arc42 (community/practitioner references). https://c4model.com/ [S] Accessed 2026-05-29.
+12. TOGAF Standard, 10th Edition (The Open Group, 2022; 2025 Update exists). https://pubs.opengroup.org/togaf-standard/ [P] Accessed 2026-05-29.
+13. ISO/IEC/IEEE 42010 (architecture description). https://www.iso.org/standard/74393.html [P] Accessed 2026-05-29.
+14. Building Evolutionary Architectures (Ford, Parsons, Kua; practitioner reference). https://www.thoughtworks.com/insights/books/building-evolutionary-architectures [S] Accessed 2026-05-29.
+15. C4 model (Brown) & arc42 (community/practitioner references). https://c4model.com/ [S] Accessed 2026-05-29.
 
 **Engineering org & operating model**
 
-16. (S-15) Team Topologies (Skelton & Pais, 2019, IT Revolution). https://teamtopologies.com/key-concepts [P] Accessed 2026-05-29.
-17. (S-16) Product operating model (Cagan / SVPG: INSPIRED, EMPOWERED, TRANSFORMED). https://www.svpg.com/books/ [S] Accessed 2026-05-29.
-18. (S-17) Conway's Law (Conway, 1968). https://www.melconway.com/Home/Conways_Law.html [S] Accessed 2026-05-29.
+16. Team Topologies (Skelton & Pais, 2019, IT Revolution). https://teamtopologies.com/key-concepts [P] Accessed 2026-05-29.
+17. Product operating model (Cagan / SVPG: INSPIRED, EMPOWERED, TRANSFORMED). https://www.svpg.com/books/ [S] Accessed 2026-05-29.
+18. Conway's Law (Conway, 1968). https://www.melconway.com/Home/Conways_Law.html [S] Accessed 2026-05-29.
 
 **Cloud, reliability, security-by-design, supply chain**
 
-19. (S-18) NIST SSDF, SP 800-218 v1.1 (2022); SP 800-218A (2024, GenAI). https://csrc.nist.gov/pubs/sp/800/218/final [P] Accessed 2026-05-29.
-20. (S-19) Google SRE Book & SRE Workbook (O'Reilly / sre.google). https://sre.google/books/ [P] Accessed 2026-05-29.
-21. (S-20) FinOps Framework (FinOps Foundation). https://www.finops.org/framework/ [P] Accessed 2026-05-29.
-22. (S-21) SLSA - Supply-chain Levels for Software Artifacts (OpenSSF). https://slsa.dev/ [P] Accessed 2026-05-29.
-23. (S-22) OpenSSF Scorecard (OpenSSF). https://openssf.org/projects/scorecard/ [P] Accessed 2026-05-29.
-24. (S-23) NIST CSF 2.0 (2024). https://www.nist.gov/cyberframework [P] Accessed 2026-05-29.
-25. (S-24) SBOM standards: SPDX (ISO/IEC 5962:2021) & CycloneDX (OWASP). https://spdx.dev/ [P] Accessed 2026-05-29.
-26. (S-25) Cloud Well-Architected Frameworks (AWS, Azure, Google Cloud). https://aws.amazon.com/architecture/well-architected/ [P] Accessed 2026-05-29.
+19. NIST SSDF, SP 800-218 v1.1 (2022); SP 800-218A (2024, GenAI). https://csrc.nist.gov/pubs/sp/800/218/final [P] Accessed 2026-05-29.
+20. Google SRE Book & SRE Workbook (O'Reilly / sre.google). https://sre.google/books/ [P] Accessed 2026-05-29.
+21. FinOps Framework (FinOps Foundation). https://www.finops.org/framework/ [P] Accessed 2026-05-29.
+22. SLSA - Supply-chain Levels for Software Artifacts (OpenSSF). https://slsa.dev/ [P] Accessed 2026-05-29.
+23. OpenSSF Scorecard (OpenSSF). https://openssf.org/projects/scorecard/ [P] Accessed 2026-05-29.
+24. NIST CSF 2.0 (2024). https://www.nist.gov/cyberframework [P] Accessed 2026-05-29.
+25. SBOM standards: SPDX (ISO/IEC 5962:2021) & CycloneDX (OWASP). https://spdx.dev/ [P] Accessed 2026-05-29.
+26. Cloud Well-Architected Frameworks (AWS, Azure, Google Cloud). https://aws.amazon.com/architecture/well-architected/ [P] Accessed 2026-05-29.
 
 **Data, AI/ML governance**
 
-27. (S-26) NIST AI RMF (AI 100-1, Jan 2023). https://www.nist.gov/itl/ai-risk-management-framework [P] Accessed 2026-05-29.
-28. (S-27) NIST AI RMF Generative AI Profile (NIST-AI-600-1, Jul 2024). https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence [P] Accessed 2026-05-29.
-29. (S-28) ISO/IEC 42001:2023 (AI management system). https://www.iso.org/standard/42001 [P] Accessed 2026-05-29.
+27. NIST AI RMF (AI 100-1, Jan 2023). https://www.nist.gov/itl/ai-risk-management-framework [P] Accessed 2026-05-29.
+28. NIST AI RMF Generative AI Profile (NIST-AI-600-1, Jul 2024). https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence [P] Accessed 2026-05-29.
+29. ISO/IEC 42001:2023 (AI management system). https://www.iso.org/standard/42001 [P] Accessed 2026-05-29.
 
 **Regulators / authorities (CTO awareness/partnership)**
 
-30. (S-29) EU AI Act (Regulation (EU) 2024/1689). https://artificialintelligenceact.eu/implementation-timeline/ [P] Accessed 2026-05-29.
-31. (S-30) EU DORA - Digital Operational Resilience Act (Reg (EU) 2022/2554). https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora [P] Accessed 2026-05-29.
-32. (S-31) EU Cyber Resilience Act (Reg (EU) 2024/2847). https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act [P] Accessed 2026-05-29.
-33. (S-32) GDPR (Regulation (EU) 2016/679). https://gdpr.eu/ [P] Accessed 2026-05-29.
-34. (S-33) Sector software-safety regimes: IEC 62304 (medical device SW); ISO 26262 (automotive functional safety); ISO/SAE 21434 (automotive cybersecurity). https://www.iso.org/standard/68383.html [P] Accessed 2026-05-29.
-35. (S-34) Digital accessibility: WCAG (W3C); EU Accessibility Act; US Section 508/ADA. https://www.w3.org/WAI/standards-guidelines/wcag/ [P] Accessed 2026-05-29.
-36. (S-35) Export controls: US EAR / ITAR. https://www.bis.doc.gov/ [P] Accessed 2026-05-29.
+30. EU AI Act (Regulation (EU) 2024/1689). https://artificialintelligenceact.eu/implementation-timeline/ [P] Accessed 2026-05-29.
+31. EU DORA - Digital Operational Resilience Act (Reg (EU) 2022/2554). https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora [P] Accessed 2026-05-29.
+32. EU Cyber Resilience Act (Reg (EU) 2024/2847). https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act [P] Accessed 2026-05-29.
+33. GDPR (Regulation (EU) 2016/679). https://gdpr.eu/ [P] Accessed 2026-05-29.
+34. Sector software-safety regimes: IEC 62304 (medical device SW); ISO 26262 (automotive functional safety); ISO/SAE 21434 (automotive cybersecurity). https://www.iso.org/standard/68383.html [P] Accessed 2026-05-29.
+35. Digital accessibility: WCAG (W3C); EU Accessibility Act; US Section 508/ADA. https://www.w3.org/WAI/standards-guidelines/wcag/ [P] Accessed 2026-05-29.
+36. Export controls: US EAR / ITAR. https://www.bis.doc.gov/ [P] Accessed 2026-05-29.
 
 **Skills, workforce, market benchmarks**
 
-37. (S-36) SFIA 9 (SFIA Foundation, 2024). https://sfia-online.org/en/sfia-9 [P] Accessed 2026-05-29.
-38. (S-37) Stack Overflow Developer Survey. https://survey.stackoverflow.co/ [S] Accessed 2026-05-29.
-39. (S-38) GitHub Octoverse. https://octoverse.github.com/ [S] Accessed 2026-05-29.
-40. (S-39) Flexera State of the Cloud. https://www.flexera.com/about-us/press-center [S] Accessed 2026-05-29.
+37. SFIA 9 (SFIA Foundation, 2024). https://sfia-online.org/en/sfia-9 [P] Accessed 2026-05-29.
+38. Stack Overflow Developer Survey. https://survey.stackoverflow.co/ [S] Accessed 2026-05-29.
+39. GitHub Octoverse. https://octoverse.github.com/ [S] Accessed 2026-05-29.
+40. Flexera State of the Cloud. https://www.flexera.com/about-us/press-center [S] Accessed 2026-05-29.
 
 **Governance / board**
 
-41. (S-41) MIT CISR research (operating-model archetypes; digitally savvy boards/executives). https://cisr.mit.edu/ [S] Accessed 2026-05-29.
+41. MIT CISR research (operating-model archetypes; digitally savvy boards/executives). https://cisr.mit.edu/ [S] Accessed 2026-05-29.
 
 **Platform engineering maturity**
 
-42. (S-43) CNCF Platform Engineering Maturity Model (2023). https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/ [P] Accessed 2026-05-29.
+42. CNCF Platform Engineering Maturity Model (2023). https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/ [P] Accessed 2026-05-29.
 
 **Executive-search / leadership & CTO archetype taxonomies (handle per Protocol 0.4)**
 
-43. (S-44) Korn Ferry Leadership Architect (public structure). https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect [S] Accessed 2026-05-29.
-44. (S-45) Spencer Stuart - Chief Technology Officer practice (public). https://www.spencerstuart.com/what-we-do/functional-roles/technology-officer/chief-technology-officer [S] Accessed 2026-05-29.
-45. (S-46) Spencer Stuart 2025 U.S. Technology Board Index. https://www.spencerstuart.com/research-and-insight/tech-board-index [P] Accessed 2026-05-29.
-46. (S-47) Heidrick & Struggles - Technology & AI Officers practice (public). https://www.heidrick.com/en/expertise/technology-officers [S] Accessed 2026-05-29.
-47. (S-48) McKinsey - CTO archetypes & "A new dawn for the technology officer". https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/a-new-dawn-for-the-technology-officer [S] Accessed 2026-05-29.
-48. (S-49) Gartner - public CTO & engineering-leadership research/press. https://www.gartner.com/en/information-technology [S] Accessed 2026-05-29.
-49. (S-50) Common editorial CTO archetype groupings (Visionary / Product / Infrastructure-Operational / Big-Thinker). https://www.codemotion.com/magazine/dev-life/cto/different-types-cto/ [S] Accessed 2026-05-29.
+43. Korn Ferry Leadership Architect (public structure). https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect [S] Accessed 2026-05-29.
+44. Spencer Stuart - Chief Technology Officer practice (public). https://www.spencerstuart.com/what-we-do/functional-roles/technology-officer/chief-technology-officer [S] Accessed 2026-05-29.
+45. Spencer Stuart 2025 U.S. Technology Board Index. https://www.spencerstuart.com/research-and-insight/tech-board-index [P] Accessed 2026-05-29.
+46. Heidrick & Struggles - Technology & AI Officers practice (public). https://www.heidrick.com/en/expertise/technology-officers [S] Accessed 2026-05-29.
+47. McKinsey - CTO archetypes & "A new dawn for the technology officer". https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/a-new-dawn-for-the-technology-officer [S] Accessed 2026-05-29.
+48. Gartner - public CTO & engineering-leadership research/press. https://www.gartner.com/en/information-technology [S] Accessed 2026-05-29.
+49. Common editorial CTO archetype groupings (Visionary / Product / Infrastructure-Operational / Big-Thinker). https://www.codemotion.com/magazine/dev-life/cto/different-types-cto/ [S] Accessed 2026-05-29.
 
 **Engineering-leadership practitioner references**
 
-50. (S-51) Larson - An Elegant Puzzle; Staff Engineer. https://lethain.com/ [S] Accessed 2026-05-29.
-51. (S-52) Fournier - The Manager's Path. https://www.oreilly.com/library/view/the-managers-path/9781491973882/ [S] Accessed 2026-05-29.
-52. (S-53) IP strategy: USPTO & WIPO public guidance. https://www.uspto.gov/ [P] Accessed 2026-05-29.
+50. Larson - An Elegant Puzzle; Staff Engineer. https://lethain.com/ [S] Accessed 2026-05-29.
+51. Fournier - The Manager's Path. https://www.oreilly.com/library/view/the-managers-path/9781491973882/ [S] Accessed 2026-05-29.
+52. IP strategy: USPTO & WIPO public guidance. https://www.uspto.gov/ [P] Accessed 2026-05-29.
 
 ---
 

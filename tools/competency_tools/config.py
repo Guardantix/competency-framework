@@ -27,7 +27,6 @@ class RoleConfig:
     title: str
     version: str
     date: str
-    citation_style: str
     anchor: str
     kpi_prefix: str
     kpi_first: int
@@ -46,8 +45,8 @@ class RoleConfig:
     # orchestration metadata). Spine rows are generated; this is the surrounding text.
     contract_views: dict[str, dict[str, str]] = field(default_factory=dict)
     # Per-role §14 reference rendering (spec §3.2). Empty -> the default numbered,
-    # grouped format (cio/coo); migrated roles override entry_template/grouped to
-    # reproduce [S-NN]/[S#] reference shapes byte-exact.
+    # grouped format (cio/coo); roles override entry_template/grouped to reproduce
+    # their §14 chrome byte-exact (coo's bold-label ``{sid}`` list; cto's ``{marker}``).
     references: dict = field(default_factory=dict)
     # Optional archetype block (spec §3.1). None for roles without archetypes (cio/cpo/ciso).
     # {view: separate} -> standalone _shared/archetypes.md (cto); {view: embedded} ->
@@ -101,7 +100,6 @@ def load_role(role_yaml: Path) -> RoleConfig:
         title=raw["title"],
         version=raw["version"],
         date=str(raw["date"]),
-        citation_style=raw["citation_style"],
         anchor=raw["anchor"],
         kpi_prefix=kr["prefix"],
         kpi_first=kr["first"],

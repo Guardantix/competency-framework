@@ -13,6 +13,15 @@ from .render import _CITE_PLACEHOLDERS
 # — is flagged. Mirrors render.apply_citations so the two guards stay in lockstep.
 _UNRESOLVED_CITE = re.compile(r"\[([a-z][a-z0-9-]*)\]")
 
+# A legacy S-ID citation token ([S-07] s-id-padded, [S7] s-id-bare). Every role now
+# renders numeric [n]; any uppercase-S id form in a board document or contract view is
+# an un-migrated or hand-edited stale citation. _UNRESOLVED_CITE covers the lowercase
+# [s-07] form; this is the uppercase-S complement. render.apply_citations rejects the
+# same shape (_POSITIONAL_CITE) but only on re-render — not on a stale committed file
+# or a manual edit, which is exactly what the audit gate reads. The digit is required,
+# so cto's bare [P]/[S] §14 markers and valid numeric [n] are not matched.
+_SID_RESIDUE = re.compile(r"\[S-?\d+\]")
+
 
 def slice_section(num: int, texts: list[str]) -> str:
     """Return the text of section ``num`` (e.g. 7 or 14), tolerant of role heading
@@ -68,21 +77,13 @@ def term_rule_failures(rules: list[dict], parts: list[tuple[str, str]]) -> list[
     return fails
 
 
-_INLINE_CITE = {
-    "numeric": r"\[(\d+)\]",
-    "s-id-padded": r"\[S-(\d+)\]",
-    "s-id-bare": r"\[S(\d+)\]",
-}
-
-
-def citation_failures(style: str, entry_id_regex: str, source_count: int,
+def citation_failures(entry_id_regex: str, source_count: int,
                       whole: str, sec14_text: str) -> list[str]:
-    """Style-aware, width-safe citation resolution (spec §3.3). Replaces the
-    numeric-only \\d{1,2}-capped checks so the [S-NN]/[S#] styles (cto/ciso)
-    resolve, and ids that are wide or sparse (cto's labels run to S-54 over 52
-    §14 entries) are handled. cpo/cio/coo are dense numeric and unchanged."""
+    """Width-safe citation resolution (spec §3.3). All roles now use numeric [n]
+    inline tokens; entry_id_regex extracts the id from each §14 entry (supports
+    decoupled sids, e.g. coo's bold-labeled entries)."""
     fails: list[str] = []
-    inline_re = _INLINE_CITE.get(style, _INLINE_CITE["numeric"])
+    inline_re = r"\[(\d+)\]"
     cites = {int(x) for x in re.findall(inline_re, whole)}
     refs14 = {int(x) for x in re.findall(entry_id_regex, sec14_text, re.M)}
     dangling = sorted(cites - refs14)
@@ -91,11 +92,12 @@ def citation_failures(style: str, entry_id_regex: str, source_count: int,
     if len(refs14) != source_count:
         fails.append(f"Section 14 has {len(refs14)} entries, expected {source_count}")
     # The valid id range is the set actually DEFINED in §14 (refs14), not 1..count:
-    # S-id labels can be SPARSE — cto's §14 has 52 entries but labels run to S-54
-    # (gaps at 40/42), so an upper bound of source_count would false-fail [S-54].
-    # `dangling` already catches any unresolved id; the range arm keeps a distinct
-    # message for an id below 1 or above the highest §14 label. For a dense numeric
-    # role max(refs14) == source_count, so cio is unchanged.
+    # a role can number §14 by a decoupled sid — coo uses `{sid}` labels that are
+    # non-contiguous (e.g. a label of 53 while source_count is smaller), so bounding
+    # at source_count would false-fail such a label. `dangling` already catches any
+    # unresolved id; the range arm keeps a distinct message for an id below 1 or above
+    # the highest §14 label. For a dense positional role max(refs14) == source_count,
+    # so cio is unchanged.
     max_id = max(refs14) if refs14 else source_count
     oor = sorted(n for n in cites if n < 1 or n > max_id)
     if oor:
@@ -180,13 +182,18 @@ def audit_role(role_yaml: Path) -> list[str]:
         fail.append(f"missing competency headings: {miss}")
 
     # 6. citation resolution. Unresolved lowercase keys must not leak (style-independent),
-    #    then style/width-safe numeric resolution of the role's inline tokens to §14.
+    #    legacy S-ID tokens must not survive the migration, then width-safe numeric
+    #    resolution of the role's inline tokens to §14.
     unresolved = sorted(set(_UNRESOLVED_CITE.findall(whole)) - _CITE_PLACEHOLDERS)
     if unresolved:
         fail.append(f"unresolved citation keys in output: {unresolved}")
+    for fn, txt in parts:
+        sids = sorted(set(_SID_RESIDUE.findall(txt)))
+        if sids:
+            fail.append(f"{fn}: legacy S-ID citation token(s) leaked into output: {sids}")
     entry_id_regex = rc.references.get("entry_id_regex", r"^(\d+)\.\s")
     fail += citation_failures(
-        rc.citation_style, entry_id_regex, rc.source_count,
+        entry_id_regex, rc.source_count,
         whole, slice_section(rc.references_section, [parts[-1][1]]),
     )
 
@@ -198,8 +205,12 @@ def audit_role(role_yaml: Path) -> list[str]:
     shared = rc.role_dir / "_shared"
     if shared.is_dir():
         for md in sorted(shared.glob("*.md")):
-            if "CAP-" in md.read_text(encoding="utf-8"):
+            txt = md.read_text(encoding="utf-8")
+            if "CAP-" in txt:
                 fail.append(f"_shared/{md.name}: CAP-* token leaked into contract view")
+            sids = sorted(set(_SID_RESIDUE.findall(txt)))
+            if sids:
+                fail.append(f"_shared/{md.name}: legacy S-ID citation token(s) leaked into contract view: {sids}")
 
     # 8. tight KPI phrase->M-id binding (issue #7). Spine-driven: each metric's
     #    distinctive `binding_phrase` must bind only to its own M-id. Roles whose

@@ -17,7 +17,6 @@ _BASE_ROLE = {
     "title": "T",
     "version": "v1.0",
     "date": "2026-05-29",
-    "citation_style": "numeric",
     "anchor": "sfia-9",
     "kpi_range": {"prefix": "M", "first": 1, "last": 2},
     "competency_range": {"prefix": "C", "first": 1, "last": 2},
@@ -81,6 +80,29 @@ def test_out_of_range_citation_is_caught(tmp_path):  # Issue D
     body = _VALID.replace("definition.\n", "definition. See [50].\n")
     fails = audit_role(_role(tmp_path, body))
     assert any("not in Section 14" in f and "50" in f for f in fails), fails
+
+
+def test_legacy_s_id_token_is_caught(tmp_path):  # PR #43 review (codex P2)
+    # Post-migration, only numeric [n] is valid; a stale [S-07]/[S7] in an output
+    # file (a partial regen or manual edit) is invisible to the numeric [(\d+)] scan
+    # and to _UNRESOLVED_CITE (lowercase only). The residue guard must reject it.
+    body = _VALID.replace("definition.\n", "definition. See [S-07] and [S7].\n")
+    fails = audit_role(_role(tmp_path, body))
+    assert any("legacy S-ID" in f and "[S-07]" in f and "[S7]" in f for f in fails), fails
+
+
+def test_bare_p_s_markers_are_not_flagged_as_s_id_residue(tmp_path):
+    # cto keeps bare [P]/[S] §14 markers (primary/secondary), which carry no digits;
+    # the residue guard (\[S-?\d+\]) must not false-fire on them.
+    body = _VALID.replace(
+        "1. Source one, Pub. https://a (accessed 2026-05-29).\n",
+        "1. Source one, Pub. https://a [P] (accessed 2026-05-29).\n",
+    ).replace(
+        "2. Source two, Pub. https://b (accessed 2026-05-29).\n",
+        "2. Source two, Pub. https://b [S] (accessed 2026-05-29).\n",
+    )
+    fails = audit_role(_role(tmp_path, body))
+    assert not any("legacy S-ID" in f for f in fails), fails
 
 
 def test_section14_count_not_masked_by_earlier_numbered_list(tmp_path):  # Issue A
@@ -231,33 +253,28 @@ def test_term_rule_flags_bare_near_a_disambiguated_form():
     assert len(fails) == 1 and "bare DORA" in fails[0]
 
 
-def test_citation_failures_numeric_and_s_id_and_width():
+def test_citation_failures_numeric_and_width():
     from competency_tools.audit import citation_failures
 
     sec14 = "1. A\n2. B\n3. C\n"
-    assert citation_failures("numeric", r"^(\d+)\.\s", 3, "see [2] and [3]", sec14) == []
-    # S-ID style resolves against an (S-N)-labelled numbered list
-    sec14b = "1. (S-1) A\n2. (S-2) B\n"
-    assert citation_failures("s-id-padded", r"^(\d+)\.\s", 2, "see [S-01] and [S-02]", sec14b) == []
+    assert citation_failures(r"^(\d+)\.\s", 3, "see [2] and [3]", sec14) == []
     # 3-digit citation must not be silently dropped (the old \d{1,2} cap)
     big = "".join(f"{i}. e\n" for i in range(1, 110))
-    assert citation_failures("numeric", r"^(\d+)\.\s", 109, "ref [109]", big) == []
+    assert citation_failures(r"^(\d+)\.\s", 109, "ref [109]", big) == []
     # dangling citation is reported
     assert any("not in Section 14" in f for f in
-               citation_failures("numeric", r"^(\d+)\.\s", 3, "ref [9]", sec14))
+               citation_failures(r"^(\d+)\.\s", 3, "ref [9]", sec14))
 
 
-def test_citation_failures_allows_sparse_s_ids():
+def test_citation_failures_resolves_decoupled_numeric_ids():
     from competency_tools.audit import citation_failures
 
-    # cto shape: 3 §14 entries but S-id labels are SPARSE (1, 2, 54 — gap, and the id
-    # is decoupled from list position). entry_id_regex reads the S-id, not the numeral.
-    sec14 = "1. (S-01) A\n2. (S-02) B\n3. (S-54) C\n"
-    eid = r"^\d+\.\s*\(S-(\d+)\)"
-    # source_count is the entry COUNT (3), not the max id; a cite to the high sparse id passes
-    assert citation_failures("s-id-padded", eid, 3, "see [S-02] and [S-54]", sec14) == []
-    # an id above the highest defined §14 label is still caught (dangling + out-of-range)
-    fails = citation_failures("s-id-padded", eid, 3, "see [S-99]", sec14)
+    # coo shape: §14 numbered by a decoupled sid via "- **{sid}.**" (53 sits between 29
+    # and 30). entry_id_regex reads the bold label; citations resolve against it.
+    sec14 = "- **29.** A\n- **53.** B\n- **30.** C\n"
+    eid = r"^- \*\*(\d+)\.\*\*\s"
+    assert citation_failures(eid, 3, "see [53] and [30]", sec14) == []
+    fails = citation_failures(eid, 3, "see [99]", sec14)
     assert any("not in Section 14" in f for f in fails)
 
 

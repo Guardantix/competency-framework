@@ -103,7 +103,7 @@ This domain covers how the CTO sets technology direction, runs the innovation po
 
 **8. Try this next week.** Take your three largest in-flight technology bets and write the single condition under which you would kill each. If you cannot state a kill condition, you are not running a bet, you are running a hope.
 
-Load-bearing S-IDs: [dora-2025], [mckinsey-cto], [editorial-cto-archetypes], [evolutionary-architecture], [ip-strategy].
+Load-bearing sources: [dora-2025], [mckinsey-cto], [editorial-cto-archetypes], [evolutionary-architecture], [ip-strategy].
 
 ### C-02 R&D, Innovation and Emerging-Technology Management
 
@@ -127,7 +127,7 @@ Load-bearing S-IDs: [dora-2025], [mckinsey-cto], [editorial-cto-archetypes], [ev
 
 **8. Try this next week.** List every active proof of concept and mark the date each one started. Any that have run more than a quarter without a graduation decision are candidates to graduate or stop now.
 
-Load-bearing S-IDs: [trl], [iso-15288], [incose-handbook], [dora-2025], [mckinsey-cto].
+Load-bearing sources: [trl], [iso-15288], [incose-handbook], [dora-2025], [mckinsey-cto].
 
 ### C-03 Technology Economics and Build-vs-Buy
 
@@ -151,7 +151,7 @@ Load-bearing S-IDs: [trl], [iso-15288], [incose-handbook], [dora-2025], [mckinse
 
 **8. Try this next week.** Pick your largest cloud cost line and divide it by a business unit (transactions, customers, or requests). That single ratio, tracked over time, turns an opaque bill into a metric the CFO and the board can reason about.
 
-Load-bearing S-IDs: [finops-framework], [flexera-cloud], [evolutionary-architecture], [mit-cisr], [well-architected].
+Load-bearing sources: [finops-framework], [flexera-cloud], [evolutionary-architecture], [mit-cisr], [well-architected].
 
 ## Domain B: Architecture and Engineering Excellence
 
@@ -179,7 +179,7 @@ This domain covers how the CTO sets architectural direction, leads the engineeri
 
 **8. Try this next week.** Draw your product's real architecture in one C4 container diagram, then mark every place the running system already diverges from it. Each divergence is either a fitness function you are missing or a diagram you need to fix.
 
-Load-bearing S-IDs: [evolutionary-architecture], [iso-42010], [togaf-10th], [swebok-v4], [c4-arc42].
+Load-bearing sources: [evolutionary-architecture], [iso-42010], [togaf-10th], [swebok-v4], [c4-arc42].
 
 ### C-05 Product Engineering Leadership
 
@@ -203,7 +203,7 @@ Load-bearing S-IDs: [evolutionary-architecture], [iso-42010], [togaf-10th], [swe
 
 **8. Try this next week.** Take your last shipped feature and trace its full timeline from first commit to customer availability. Mark where time was spent waiting versus working. The biggest wait is your first time-to-market fix.
 
-Load-bearing S-IDs: [product-operating-model], [dx-core-4], [space-framework], [devex-framework].
+Load-bearing sources: [product-operating-model], [dx-core-4], [space-framework], [devex-framework].
 
 ### C-06 Software Delivery Performance and Engineering Excellence
 
@@ -227,7 +227,7 @@ Load-bearing S-IDs: [product-operating-model], [dx-core-4], [space-framework], [
 
 **8. Try this next week.** Put your deployment frequency next to your change failure rate on one slide. If you only have one of the two, you cannot tell speed from recklessness. Closing that gap is the week's task.
 
-Load-bearing S-IDs: [dora-2025], [dora-dev], [dx-core-4], [accelerate], [space-framework].
+Load-bearing sources: [dora-2025], [dora-dev], [dx-core-4], [accelerate], [space-framework].
 
 ### C-07 Data, AI/ML Engineering and Productization
 
@@ -251,7 +251,7 @@ Load-bearing S-IDs: [dora-2025], [dora-dev], [dx-core-4], [accelerate], [space-f
 
 **8. Try this next week.** List every model or AI feature in production. For each, note whether an evaluation gate and a per-unit cost figure exist. The blanks are where you are shipping AI blind, and they are your backlog.
 
-Load-bearing S-IDs: [nist-ai-rmf], [nist-ai-rmf-genai], [iso-42001], [nist-ssdf], [finops-framework].
+Load-bearing sources: [nist-ai-rmf], [nist-ai-rmf-genai], [iso-42001], [nist-ssdf], [finops-framework].
 
 ## Domain C: Delivery, Platform and Operations
 
@@ -353,7 +353,7 @@ This domain covers how the CTO shapes the engineering organization, governs tech
 
 **8. Try this next week.** Pick your highest-friction feature stream, draw its current team and service boundaries beside the architecture it touches, and mark every place a handoff crosses both. Those overlaps are your first redesign targets.
 
-Load-bearing S-IDs: [team-topologies], [conways-law], [product-operating-model], [mit-cisr], [cncf-platform-maturity].
+Load-bearing sources: [team-topologies], [conways-law], [product-operating-model], [mit-cisr], [cncf-platform-maturity].
 
 ### C-12 Engineering Talent, Culture and Leadership Bench
 
@@ -377,7 +377,7 @@ Load-bearing S-IDs: [team-topologies], [conways-law], [product-operating-model],
 
 **8. Try this next week.** List the three people whose sudden departure would most disrupt delivery. For each, write who would step in tomorrow. Empty answers are your bench plan's first entries.
 
-Load-bearing S-IDs: [sfia-9], [larson-staff-engineer], [fournier-managers-path], [dx-core-4], [stack-overflow-survey].
+Load-bearing sources: [sfia-9], [larson-staff-engineer], [fournier-managers-path], [dx-core-4], [stack-overflow-survey].
 
 ### C-13 Technology Governance, Risk and Responsible AI
 
@@ -401,7 +401,7 @@ Load-bearing S-IDs: [sfia-9], [larson-staff-engineer], [fournier-managers-path],
 
 **8. Try this next week.** List every AI or ML capability touching a customer or a regulated decision. For each, note whether a risk assessment and a model card exist. The blanks are your governance backlog, in priority order.
 
-Load-bearing S-IDs: [nist-ai-rmf], [nist-ai-rmf-genai], [iso-42001], [nist-csf-2], [eu-ai-act].
+Load-bearing sources: [nist-ai-rmf], [nist-ai-rmf-genai], [iso-42001], [nist-csf-2], [eu-ai-act].
 
 ### C-14 Stakeholder Influence and Executive Communication
 
@@ -425,6 +425,6 @@ Load-bearing S-IDs: [nist-ai-rmf], [nist-ai-rmf-genai], [iso-42001], [nist-csf-2
 
 **8. Try this next week.** Take your last all-hands or board technology slide and cut every metric that does not map to a business outcome a non-engineer cares about. What remains is your narrative; the rest is appendix.
 
-Load-bearing S-IDs: [spencer-stuart-tech-board-index], [github-octoverse], [ip-strategy], [product-operating-model], [mckinsey-cto].
+Load-bearing sources: [spencer-stuart-tech-board-index], [github-octoverse], [ip-strategy], [product-operating-model], [mckinsey-cto].
 
 ---

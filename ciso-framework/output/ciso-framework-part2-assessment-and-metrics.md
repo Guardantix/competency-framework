@@ -10,7 +10,7 @@ Part 2 of three. Section 7 is the single source of truth for all metric IDs (M-0
 
 ## 5) Assessment Rubric and Self-Diagnostics
 
-This rubric turns the 14 competencies into a repeatable self-assessment. Score each competency 0 to 4 using the generic anchors below, then roll the scores up by domain to a weighted overall index. The anchors align to the Section 3 ladder: level 1 is Practitioner, level 2 Advanced (defined), level 3 Expert (managed and quantified), level 4 World-Class (optimizing). This is consistent with the 0 to 4 maturity index behind the Security Program Maturity Score (M-24) and the staged logic in published models such as the CISA Zero Trust Maturity Model and NIST CSF 2.0 tiers [S23][S1].
+This rubric turns the 14 competencies into a repeatable self-assessment. Score each competency 0 to 4 using the generic anchors below, then roll the scores up by domain to a weighted overall index. The anchors align to the Section 3 ladder: level 1 is Practitioner, level 2 Advanced (defined), level 3 Expert (managed and quantified), level 4 World-Class (optimizing). This is consistent with the 0 to 4 maturity index behind the Security Program Maturity Score (M-24) and the staged logic in published models such as the CISA Zero Trust Maturity Model and NIST CSF 2.0 tiers [23][1].
 
 ### 5.1 The 0 to 4 scale (generic behavioral anchors)
 
@@ -80,12 +80,12 @@ Pull these before scoring; a level 3 or 4 claim should be backed by current, dat
 - Operations: runbooks and playbooks, on-call and escalation procedures, detection-engineering backlog.
 - Governance: Board and risk-committee decks, charter, risk appetite/tolerance statement, risk register.
 - Metrics: KRI/KPI dashboards, scorecards, and the trend history behind M-24 and M-25.
-- Assurance: internal audit and external audit reports, regulator letters and correspondence, attestations (for example ISO 27001 or SOC 2) [S10].
+- Assurance: internal audit and external audit reports, regulator letters and correspondence, attestations (for example ISO 27001 or SOC 2) [10].
 - Resilience: incident response after-action reports, tabletop exercise records and action-closure logs, BCM/DR and recovery-test results.
 - Architecture and data: current-state architecture diagrams, identity and segmentation design, data classification inventory, AI/model inventory.
 - Third party: critical-vendor register, assessment evidence, and SBOM coverage records.
 
-Load-bearing citations: NIST CSF 2.0 (2024) [S1]; CISA Zero Trust Maturity Model v2.0 (2023) [S23]; ISO/IEC 27001:2022 [S10].
+Load-bearing citations: NIST CSF 2.0 (2024) [1]; CISA Zero Trust Maturity Model v2.0 (2023) [23]; ISO/IEC 27001:2022 [10].
 
 ## 6) Interview / Reflection Question Bank
 
@@ -125,7 +125,7 @@ Use these prompts for self-reflection, for coaching a successor, or for hiring a
 
 **Great answer includes:** a risk narrative tied to appetite/tolerance with Key Risk Indicators (KRIs) in or out of bounds (M-25), and decisions requested, not just status.
 **Red-flag answers:** dense technical slides, red/green theater, or "we are fully secure."
-**Evidence to request:** Board and risk-committee decks, talking points, examples of decisions influenced. Reference [S26][S27].
+**Evidence to request:** Board and risk-committee decks, talking points, examples of decisions influenced. Reference [26][27].
 
 ### C-04 Culture, Talent and Operating Model
 
@@ -137,7 +137,7 @@ Use these prompts for self-reflection, for coaching a successor, or for hiring a
 
 **Great answer includes:** a deliberate operating model, succession depth, and culture measured by behavior change (M-10, M-11) and staffing health (M-29).
 **Red-flag answers:** training-completion as the only culture metric, or no succession bench.
-**Evidence to request:** org chart, operating-model rationale, vacancy and time-to-hire data, succession plan, engagement results. Reference [S31].
+**Evidence to request:** org chart, operating-model rationale, vacancy and time-to-hire data, succession plan, engagement results. Reference [31].
 
 ### C-05 Security Architecture and Zero Trust
 
@@ -149,7 +149,7 @@ Use these prompts for self-reflection, for coaching a successor, or for hiring a
 
 **Great answer includes:** identity-centric, segmented design on a staged zero-trust path, evidenced by multi-factor authentication (MFA) and phishing-resistant coverage (M-08), privileged-access reviews (M-09), and control coverage (M-07).
 **Red-flag answers:** zero trust described as a single product purchase.
-**Evidence to request:** target and current architecture diagrams, segmentation map, identity design, exception register. Reference [S23][S1].
+**Evidence to request:** target and current architecture diagrams, segmentation map, identity design, exception register. Reference [23][1].
 
 ### C-06 Cloud and Platform Security
 
@@ -173,7 +173,7 @@ Use these prompts for self-reflection, for coaching a successor, or for hiring a
 
 **Great answer includes:** shift-left with guardrails and enablement, evidenced by vulnerability service-level-agreement (SLA) compliance (M-04), remediation time (M-05), Software Bill of Materials (SBOM) coverage (M-14), and IaC pass rate (M-16).
 **Red-flag answers:** security as a release-gate veto with no developer partnership.
-**Evidence to request:** secure software development lifecycle (SDLC) standard, application-security tooling coverage, threat-model samples, remediation SLA data. Reference [S7].
+**Evidence to request:** secure software development lifecycle (SDLC) standard, application-security tooling coverage, threat-model samples, remediation SLA data. Reference [7].
 
 ### C-08 Data Security and Privacy Engineering
 
@@ -197,7 +197,7 @@ Use these prompts for self-reflection, for coaching a successor, or for hiring a
 
 **Great answer includes:** AI inventory coverage (M-22) and risk/impact assessment completion (M-23), plus model and data-pipeline risk controls and vulnerability SLA discipline (M-04).
 **Red-flag answers:** AI treated as ungoverned innovation or banned outright with no path to yes.
-**Evidence to request:** AI and model inventory, AI policy, assessment records, red-team results. Reference [S8][S12][S18].
+**Evidence to request:** AI and model inventory, AI policy, assessment records, red-team results. Reference [8][12][18].
 
 ### C-10 Threat Management and Detection Engineering
 
@@ -209,7 +209,7 @@ Use these prompts for self-reflection, for coaching a successor, or for hiring a
 
 **Great answer includes:** intelligence-led detections mapped to MITRE ATT&CK (Adversarial Tactics, Techniques and Common Knowledge), measured by coverage (M-17) and detection speed (M-01, M-02), with phishing-click trends informing controls (M-10).
 **Red-flag answers:** reliance on default vendor rules and alert counts as a success metric.
-**Evidence to request:** detection coverage map, hunt and purple-team reports, Mean Time to Detect (MTTD) trend, intel feeds in use. Reference [S25][S30].
+**Evidence to request:** detection coverage map, hunt and purple-team reports, Mean Time to Detect (MTTD) trend, intel feeds in use. Reference [25][30].
 
 ### C-11 Incident Response, Crisis and Cyber Resilience
 
@@ -221,7 +221,7 @@ Use these prompts for self-reflection, for coaching a successor, or for hiring a
 
 **Great answer includes:** tested incident response (IR) with strong detection-to-containment-to-recovery times (M-01, M-02, M-03), exercise cadence with action closure (M-18), and recovery tests meeting Recovery Time and Recovery Point Objectives (RTO/RPO) (M-19).
 **Red-flag answers:** a plan that has never been exercised, or recovery assumed but never tested.
-**Evidence to request:** IR plan, after-action reports, tabletop records, recovery-test results, cyber-insurance readiness. Reference [S4][S20].
+**Evidence to request:** IR plan, after-action reports, tabletop records, recovery-test results, cyber-insurance readiness. Reference [4][20].
 
 ### C-12 Third-Party and Supply Chain Security
 
@@ -233,7 +233,7 @@ Use these prompts for self-reflection, for coaching a successor, or for hiring a
 
 **Great answer includes:** risk-tiered coverage (M-12), finding-closure discipline (M-13), and SBOM coverage for critical apps (M-14), with concentration risk explicitly managed.
 **Red-flag answers:** a questionnaire-only program with no continuous monitoring or criticality tiering.
-**Evidence to request:** critical-vendor register, assessment evidence, finding-closure data, SBOM records, concentration analysis. Reference [S30][S17].
+**Evidence to request:** critical-vendor register, assessment evidence, finding-closure data, SBOM records, concentration analysis. Reference [30][17].
 
 ### C-13 Governance, Risk, Compliance and Regulatory Fluency
 
@@ -245,7 +245,7 @@ Use these prompts for self-reflection, for coaching a successor, or for hiring a
 
 **Great answer includes:** risk appetite tied to KRIs in bounds (M-25), FAIR-style quantification (M-28), control coverage (M-07), and findings under control (M-26), with accurate, current regulatory fluency.
 **Red-flag answers:** compliance equated with security, or overdue findings normalized.
-**Evidence to request:** risk appetite statement, risk register, audit and regulator letters, remediation tracker, compliance mapping. Reference [S16][S17][S19][S20][S22][S2][S15].
+**Evidence to request:** risk appetite statement, risk register, audit and regulator letters, remediation tracker, compliance mapping. Reference [16][17][19][20][22][2][15].
 
 ### C-14 Metrics, KRIs and Performance Management
 
@@ -257,7 +257,7 @@ Use these prompts for self-reflection, for coaching a successor, or for hiring a
 
 **Great answer includes:** outcome-driven metrics and protection-level thinking, anchored by maturity (M-24), KRIs within appetite (M-25), and findings management (M-26), reviewed on a disciplined cadence.
 **Red-flag answers:** vanity dashboards full of activity counts with no link to risk or decisions.
-**Evidence to request:** key-performance-indicator (KPI) and KRI catalog, scorecards, trend history, cadence calendar, examples of metric-driven decisions. Reference [S34][S1].
+**Evidence to request:** key-performance-indicator (KPI) and KRI catalog, scorecards, trend history, cadence calendar, examples of metric-driven decisions. Reference [36][1].
 
 ## 7) KPI/OKR and Formulas Library
 
@@ -275,7 +275,7 @@ Each block follows the same order: Definition | Formula | Unit | Data source | L
 - Unit: hours.
 - Data source: SIEM/XDR alerting, incident-management/ticketing system, post-incident timeline reconstruction.
 - Tag: Lagging.
-- Typical range/target: The IBM Cost of a Data Breach Report 2025 reports a global mean breach lifecycle (identify plus contain) of 241 days, the identify portion being the larger share [S35]. Mature programs target detection in hours to a few days for high-priority telemetry; set MTTD targets per detection surface. Org-specific operational target: `[UNVERIFIED - confirm before use]`.
+- Typical range/target: The IBM Cost of a Data Breach Report 2025 reports a global mean breach lifecycle (identify plus contain) of 241 days, the identify portion being the larger share [32]. Mature programs target detection in hours to a few days for high-priority telemetry; set MTTD targets per detection surface. Org-specific operational target: `[UNVERIFIED - confirm before use]`.
 
 **M-02 Mean Time to Contain (MTTC)**
 - Definition: Average elapsed time from detection to containment (threat actor activity stopped and lateral movement halted).
@@ -283,7 +283,7 @@ Each block follows the same order: Definition | Formula | Unit | Data source | L
 - Unit: hours.
 - Data source: Incident-management system, SOAR/response runbooks, IR case records.
 - Tag: Lagging.
-- Typical range/target: Within the 241-day breach lifecycle reported for 2025, the contain portion is the smaller share and is the component most improved by automation [S35]. Mature programs target containment for critical incidents in hours. Org-specific operational target: `[UNVERIFIED - confirm before use]`.
+- Typical range/target: Within the 241-day breach lifecycle reported for 2025, the contain portion is the smaller share and is the component most improved by automation [32]. Mature programs target containment for critical incidents in hours. Org-specific operational target: `[UNVERIFIED - confirm before use]`.
 
 **M-03 Mean Time to Recover (MTTRec)**
 - Definition: Average elapsed time from containment to restoration of normal operations for affected services.
@@ -307,7 +307,7 @@ Each block follows the same order: Definition | Formula | Unit | Data source | L
 - Unit: days.
 - Data source: Vulnerability-management platform, remediation tickets, configuration/patch records.
 - Tag: Lagging.
-- Typical range/target: Driven by the policy SLA window (see M-04). The Verizon 2025 DBIR underscores urgency: exploitation of known vulnerabilities remains a major initial-access vector [S30]. Org-specific target: `[UNVERIFIED - confirm before use]`.
+- Typical range/target: Driven by the policy SLA window (see M-04). The Verizon 2025 DBIR underscores urgency: exploitation of known vulnerabilities remains a major initial-access vector [30]. Org-specific target: `[UNVERIFIED - confirm before use]`.
 
 **M-06 Patch/Update Coverage within SLA**
 - Definition: Share of in-scope assets patched within the SLA window for the relevant update.
@@ -321,9 +321,9 @@ Each block follows the same order: Definition | Formula | Unit | Data source | L
 - Definition: Proportion of target framework controls implemented (e.g., NIST CSF 2.0 or CIS Controls v8.1).
 - Formula: Coverage % = (number of target controls implemented / total target controls in scope) x 100.
 - Unit: %.
-- Data source: GRC platform, control self-assessments, framework mapping (e.g., to [S1] CSF 2.0 or [S14] CIS v8.1).
+- Data source: GRC platform, control self-assessments, framework mapping (e.g., to [1] CSF 2.0 or [14] CIS v8.1).
 - Tag: Leading.
-- Typical range/target: Target is set by the program against the chosen framework baseline (e.g., CSF 2.0 [S1], CIS v8.1 [S14]); a maturing program sets a phased coverage roadmap. Org-specific target: `[UNVERIFIED - confirm before use]`.
+- Typical range/target: Target is set by the program against the chosen framework baseline (e.g., CSF 2.0 [1], CIS v8.1 [14]); a maturing program sets a phased coverage roadmap. Org-specific target: `[UNVERIFIED - confirm before use]`.
 
 **M-08 MFA / Phishing-Resistant Auth Coverage**
 - Definition: Share of accounts (especially privileged) protected by multi-factor authentication (MFA) or phishing-resistant authentication.
@@ -331,7 +331,7 @@ Each block follows the same order: Definition | Formula | Unit | Data source | L
 - Unit: %.
 - Data source: Identity provider (IdP), privileged access management (PAM), directory services.
 - Tag: Leading.
-- Typical range/target: The Verizon 2025 DBIR reports stolen credentials as a leading initial-access vector (around 22% of breaches), which makes near-total privileged coverage the goal [S30]; target 100% for privileged accounts. Workforce-wide target: `[UNVERIFIED - confirm before use]`.
+- Typical range/target: The Verizon 2025 DBIR reports stolen credentials as a leading initial-access vector (around 22% of breaches), which makes near-total privileged coverage the goal [30]; target 100% for privileged accounts. Workforce-wide target: `[UNVERIFIED - confirm before use]`.
 
 **M-09 Privileged Access Review Completion**
 - Definition: Share of privileged accounts reviewed/recertified on the defined cycle.
@@ -347,7 +347,7 @@ Each block follows the same order: Definition | Formula | Unit | Data source | L
 - Unit: %.
 - Data source: Security awareness/phishing-simulation platform.
 - Tag: Leading.
-- Typical range/target: The Verizon 2025 DBIR reports a median phishing-simulation click-through rate of approximately 1.5%, described as having plateaued, while trained users report at roughly 21% [S30]. Lower is better; track report rate alongside click rate.
+- Typical range/target: The Verizon 2025 DBIR reports a median phishing-simulation click-through rate of approximately 1.5%, described as having plateaued, while trained users report at roughly 21% [30]. Lower is better; track report rate alongside click rate.
 
 **M-11 Security Training Completion**
 - Definition: Share of the workforce completing required security training on time.
@@ -363,7 +363,7 @@ Each block follows the same order: Definition | Formula | Unit | Data source | L
 - Unit: %.
 - Data source: Third-party risk management (TPRM) platform, vendor/contract inventory.
 - Tag: Leading.
-- Typical range/target: The Verizon 2025 DBIR reports third-party involvement in roughly 30% of breaches (about double the prior year), which makes near-total coverage of critical vendors the goal [S30]; target 100% of critical vendors. Org-specific target: `[UNVERIFIED - confirm before use]`.
+- Typical range/target: The Verizon 2025 DBIR reports third-party involvement in roughly 30% of breaches (about double the prior year), which makes near-total coverage of critical vendors the goal [30]; target 100% of critical vendors. Org-specific target: `[UNVERIFIED - confirm before use]`.
 
 **M-13 Third-Party Finding Closure**
 - Definition: Closure rate (or mean time to close) for findings raised against third parties.
@@ -443,7 +443,7 @@ Each block follows the same order: Definition | Formula | Unit | Data source | L
 - Unit: %.
 - Data source: AI/model inventory, governance register, discovery scans (shadow-AI detection).
 - Tag: Leading.
-- Typical range/target: Target full inventory coverage of deployed AI; align governance to [S8] NIST AI RMF and [S12] ISO/IEC 42001. Org-specific target: `[UNVERIFIED - confirm before use]`.
+- Typical range/target: Target full inventory coverage of deployed AI; align governance to [8] NIST AI RMF and [12] ISO/IEC 42001. Org-specific target: `[UNVERIFIED - confirm before use]`.
 
 **M-23 AI Risk/Impact Assessment Completion**
 - Definition: Share of deployed AI use-cases with a completed risk/impact assessment.
@@ -451,13 +451,13 @@ Each block follows the same order: Definition | Formula | Unit | Data source | L
 - Unit: %.
 - Data source: AI governance register, risk-assessment records, model inventory.
 - Tag: Leading.
-- Typical range/target: Target completion for all deployed AI use-cases, especially high-risk per [S18] EU AI Act and [S8] NIST AI RMF. Org-specific target: `[UNVERIFIED - confirm before use]`.
+- Typical range/target: Target completion for all deployed AI use-cases, especially high-risk per [18] EU AI Act and [8] NIST AI RMF. Org-specific target: `[UNVERIFIED - confirm before use]`.
 
 **M-24 Security Program Maturity Score**
 - Definition: Composite maturity index (e.g., normalized CSF tier or equivalent).
 - Formula: Index = weighted average of domain/function maturity scores, normalized to a 0-4 scale.
 - Unit: index 0-4.
-- Data source: Maturity assessment (self or third-party), GRC platform, framework mapping (e.g., [S1] CSF 2.0).
+- Data source: Maturity assessment (self or third-party), GRC platform, framework mapping (e.g., [1] CSF 2.0).
 - Tag: Lagging.
 - Typical range/target: Set a target tier on the roadmap; report trajectory rather than a single point. Org-specific target tier: `[UNVERIFIED - confirm before use]`.
 
@@ -467,7 +467,7 @@ Each block follows the same order: Definition | Formula | Unit | Data source | L
 - Unit: %.
 - Data source: GRC platform, risk register, KRI dashboard.
 - Tag: Lagging.
-- Typical range/target: Target the large majority of KRIs within appetite, with breaches escalated; align to [S15] FAIR-informed appetite statements. Org-specific target: `[UNVERIFIED - confirm before use]`.
+- Typical range/target: Target the large majority of KRIs within appetite, with breaches escalated; align to [15] FAIR-informed appetite statements. Org-specific target: `[UNVERIFIED - confirm before use]`.
 
 **M-26 Audit/Regulatory Findings and Overdue Remediation**
 - Definition: Count of open audit/regulatory findings and the share past their remediation due date.
@@ -487,7 +487,7 @@ Each block follows the same order: Definition | Formula | Unit | Data source | L
 
 **M-28 Quantified Loss Exposure (ALE/FAIR)**
 - Definition: Annualized loss expectancy (ALE) / quantified risk exposure using a FAIR-style method.
-- Formula: ALE = Loss Event Frequency (LEF) x Loss Magnitude (LM); equivalently ALE = Single Loss Expectancy (SLE) x Annualized Rate of Occurrence (ARO), where SLE = asset value x exposure factor [S15].
+- Formula: ALE = Loss Event Frequency (LEF) x Loss Magnitude (LM); equivalently ALE = Single Loss Expectancy (SLE) x Annualized Rate of Occurrence (ARO), where SLE = asset value x exposure factor [15].
 - Unit: currency.
 - Data source: FAIR risk-quantification model/tooling, loss-event data, control and threat inputs, finance for asset/impact valuation.
 - Tag: Lagging.
@@ -499,9 +499,9 @@ Each block follows the same order: Definition | Formula | Unit | Data source | L
 - Unit: % and days.
 - Data source: HRIS/applicant tracking system (ATS), security org headcount plan.
 - Tag: Lagging.
-- Typical range/target: The ISC2 2025 Workforce Study reports roughly 59% of organizations citing critical or significant skills needs, which pressures both vacancy and time-to-fill [S31]. Org-specific target: `[UNVERIFIED - confirm before use]`.
+- Typical range/target: The ISC2 2025 Workforce Study reports roughly 59% of organizations citing critical or significant skills needs, which pressures both vacancy and time-to-fill [31]. Org-specific target: `[UNVERIFIED - confirm before use]`.
 
-Load-bearing citations for the catalog (access date 2026-05-29 for all): [S35] IBM Cost of a Data Breach Report 2025 (breach lifecycle), 2025; [S30] Verizon DBIR, 2025 (phishing click rate, third-party involvement, stolen credentials); [S31] ISC2 Workforce Study, 2025 (skills needs); [S15] FAIR/Open FAIR (ALE method); [S1] NIST CSF 2.0 and [S14] CIS Controls v8.1 (control coverage baselines).
+Load-bearing citations for the catalog (access date 2026-05-29 for all): [32] IBM Cost of a Data Breach Report 2025 (breach lifecycle), 2025; [30] Verizon DBIR, 2025 (phishing click rate, third-party involvement, stolen credentials); [31] ISC2 Workforce Study, 2025 (skills needs); [15] FAIR/Open FAIR (ALE method); [1] NIST CSF 2.0 and [14] CIS Controls v8.1 (control coverage baselines).
 
 ### 7.2 Worked example calculations
 
@@ -510,31 +510,31 @@ Each example states its assumptions, shows the arithmetic with units, and ties b
 **Example 1: MTTD (M-01)**
 - Assumptions: In the quarter there were 4 incidents. Reconstructed timelines (compromise to detection): Incident A 12 hours, Incident B 30 hours, Incident C 6 hours, Incident D 96 hours.
 - Calculation: MTTD = (12 + 30 + 6 + 96) hours / 4 incidents = 144 / 4 = 36 hours.
-- Result: MTTD = 36 hours for the quarter. Interpretation: detection averages 1.5 days; the 96-hour outlier (Incident D) should be reviewed for a detection-coverage gap (see M-17). Context: IBM 2025 reports a 241-day mean breach lifecycle, so a 36-hour MTTD on monitored surfaces is strong, but only for telemetry actually in scope [S35].
+- Result: MTTD = 36 hours for the quarter. Interpretation: detection averages 1.5 days; the 96-hour outlier (Incident D) should be reviewed for a detection-coverage gap (see M-17). Context: IBM 2025 reports a 241-day mean breach lifecycle, so a 36-hour MTTD on monitored surfaces is strong, but only for telemetry actually in scope [32].
 
 **Example 2: MTTR-style, Mean Time to Contain (M-02)**
 - Assumptions: Same 4 incidents. Detection-to-containment durations: A 4 hours, B 10 hours, C 2 hours, D 20 hours.
 - Calculation: MTTC = (4 + 10 + 2 + 20) hours / 4 incidents = 36 / 4 = 9 hours.
-- Result: MTTC = 9 hours. Interpretation: once detected, containment is fast; the gap is detection (MTTD 36 hours) not response. Within the 2025 breach lifecycle, containment is the component most reduced by automation, consistent with this profile [S35].
+- Result: MTTC = 9 hours. Interpretation: once detected, containment is fast; the gap is detection (MTTD 36 hours) not response. Within the 2025 breach lifecycle, containment is the component most reduced by automation, consistent with this profile [32].
 
 **Example 3: Critical/High Vulnerability SLA Compliance % (M-04)**
 - Assumptions: SLA window for critical/high is the organization's policy (assumed for this example only). In the period, 250 critical/high vulnerabilities were due. Of those, 230 were remediated within the SLA window and 20 were not.
 - Calculation: Compliance % = (230 / 250) x 100 = 92%.
-- Result: SLA compliance = 92%. Interpretation: compare this computed value against the program's own target (set locally, not an externally fixed constant); the 20 late items should be triaged by exploitability, given that known-vulnerability exploitation remains a major initial-access vector [S30]. The program target to compare against: `[UNVERIFIED - confirm before use]`.
+- Result: SLA compliance = 92%. Interpretation: compare this computed value against the program's own target (set locally, not an externally fixed constant); the 20 late items should be triaged by exploitability, given that known-vulnerability exploitation remains a major initial-access vector [30]. The program target to compare against: `[UNVERIFIED - confirm before use]`.
 
 **Example 4: Third-Party Finding Closure rate (M-13)**
 - Assumptions: In the period, 60 third-party findings were due for closure per vendor remediation SLAs. Of those, 48 were closed within target and 12 remained open past target.
 - Calculation: Closure rate % = (48 / 60) x 100 = 80%.
-- Result: Closure rate = 80%. Interpretation: with third-party involvement in roughly 30% of breaches per the 2025 DBIR, an 80% closure rate leaves material residual exposure; the 12 overdue findings need vendor escalation [S30]. Closure-rate target is set against vendor SLAs `[UNVERIFIED - confirm before use]`.
+- Result: Closure rate = 80%. Interpretation: with third-party involvement in roughly 30% of breaches per the 2025 DBIR, an 80% closure rate leaves material residual exposure; the 12 overdue findings need vendor escalation [30]. Closure-rate target is set against vendor SLAs `[UNVERIFIED - confirm before use]`.
 
 **Example 5: Control Coverage vs Target Framework % (M-07)**
-- Assumptions: Target framework is NIST CSF 2.0 [S1] mapped to an internal control set of 110 target controls in scope. Of those, 88 are fully implemented, 22 are partial or not yet implemented (partials counted as not implemented for this binary calculation).
+- Assumptions: Target framework is NIST CSF 2.0 [1] mapped to an internal control set of 110 target controls in scope. Of those, 88 are fully implemented, 22 are partial or not yet implemented (partials counted as not implemented for this binary calculation).
 - Calculation: Coverage % = (88 / 110) x 100 = 80%.
-- Result: Control coverage = 80% against the CSF 2.0 baseline. Interpretation: report the 22 gaps by CSF function (Govern, Identify, Protect, Detect, Respond, Recover) to prioritize the roadmap [S1]. The roadmap target tier is set locally `[UNVERIFIED - confirm before use]`.
+- Result: Control coverage = 80% against the CSF 2.0 baseline. Interpretation: report the 22 gaps by CSF function (Govern, Identify, Protect, Detect, Respond, Recover) to prioritize the roadmap [1]. The roadmap target tier is set locally `[UNVERIFIED - confirm before use]`.
 
 **Example 6 (optional): Quantified Loss Exposure / ALE via FAIR-style method (M-28)**
 - Assumptions (illustrative FAIR-style inputs, not a benchmark): For a single ransomware scenario, Loss Event Frequency (LEF) = 0.5 events per year (one event every two years). Loss Magnitude (LM) per event = $3,000,000 (combining response, downtime, and recovery costs).
-- Calculation: ALE = LEF x LM = 0.5 x $3,000,000 = $1,500,000 per year [S15].
+- Calculation: ALE = LEF x LM = 0.5 x $3,000,000 = $1,500,000 per year [15].
 - Result: Annualized loss expectancy for this scenario = $1,500,000. Interpretation: if a proposed control investment of $400,000 per year is expected to cut LEF to 0.2, the revised ALE = 0.2 x $3,000,000 = $600,000, a $900,000 reduction in expected annual loss, supporting the investment on a risk-reduction basis (link to M-27 spend efficiency). All input values are illustrative `[UNVERIFIED - confirm before use]`.
 
-Load-bearing citations for the worked examples (access date 2026-05-29 for all): [S35] IBM Cost of a Data Breach Report 2025; [S30] Verizon DBIR 2025; [S1] NIST CSF 2.0; [S15] FAIR / Open FAIR Body of Knowledge.
+Load-bearing citations for the worked examples (access date 2026-05-29 for all): [32] IBM Cost of a Data Breach Report 2025; [30] Verizon DBIR 2025; [1] NIST CSF 2.0; [15] FAIR / Open FAIR Body of Knowledge.

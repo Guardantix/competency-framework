@@ -30,7 +30,7 @@ def test_rendered_crosswalks_match_committed_section4(role):
     cw = load_crosswalks(cw_path)
     names = {c.id: c.name for c in load_competencies(rc.spine_path("competencies.yaml")).competencies}
     number_map = load_sources(rc.spine_path("sources.yaml")).number_map()
-    rendered = apply_citations(render_crosswalks(cw, names, rc.crosswalks), number_map, rc.citation_style)
+    rendered = apply_citations(render_crosswalks(cw, names, rc.crosswalks), number_map)
     heading = rc.crosswalks.get("section_heading", "## Section 4. Crosswalk Tables")
     part1 = rc.output_path(f"{role}-framework-part1-framework-and-crosswalks.md").read_text(encoding="utf-8")
     section4 = part1[part1.index(heading):].rstrip()

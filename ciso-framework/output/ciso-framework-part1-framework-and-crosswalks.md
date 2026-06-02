@@ -26,14 +26,14 @@ This framework defines what a world-class Chief Information Security Officer (CI
 - Demonstrates value with outcome-driven metrics and key risk indicators (KRIs), not activity counts.
 
 **Differentiators (what great looks like versus the median):**
-- Engages roughly three times more non-information-technology than information-technology stakeholders, a behavior associated with top-performing CISOs [S34].
-- Reserves recurring time for professional development (about 69% of top performers do so), sustaining the breadth the role now demands [S34].
-- Frames metrics as outcomes linked to business protection levels rather than tool-level activity [S34].
-- Treats artificial intelligence (AI) as a board-level driver of change and a governed risk class, reflecting that 94% of leaders name AI the most significant driver of change [S29].
-- Manages third-party and supply-chain concentration as a first-order exposure, given third-party involvement in roughly 30% of breaches in 2025 [S30].
-- Reduces the human-element attack surface through measurable culture programs, given the human element factors into about 60% of breaches [S30].
-- Closes the identity gap by driving phishing-resistant authentication, as stolen credentials account for roughly 22% of breaches as initial access [S30].
-- Builds a skills-resilient organization, prioritizing AI and other critical skills amid a workforce study reporting that roughly 59% of organizations cite critical or significant skills needs [S31].
+- Engages roughly three times more non-information-technology than information-technology stakeholders, a behavior associated with top-performing CISOs [36].
+- Reserves recurring time for professional development (about 69% of top performers do so), sustaining the breadth the role now demands [36].
+- Frames metrics as outcomes linked to business protection levels rather than tool-level activity [36].
+- Treats artificial intelligence (AI) as a board-level driver of change and a governed risk class, reflecting that 94% of leaders name AI the most significant driver of change [29].
+- Manages third-party and supply-chain concentration as a first-order exposure, given third-party involvement in roughly 30% of breaches in 2025 [30].
+- Reduces the human-element attack surface through measurable culture programs, given the human element factors into about 60% of breaches [30].
+- Closes the identity gap by driving phishing-resistant authentication, as stolen credentials account for roughly 22% of breaches as initial access [30].
+- Builds a skills-resilient organization, prioritizing AI and other critical skills amid a workforce study reporting that roughly 59% of organizations cite critical or significant skills needs [31].
 - Demonstrates measurable risk reduction and program maturity over time, not point-in-time compliance.
 - Shows recovery assurance through tested recovery objectives, not assumed resilience.
 - Quantifies loss exposure in business terms (for example annualized loss expectancy) to defend investment trade-offs.
@@ -48,12 +48,12 @@ This framework equips a sitting CISO to self-assess against a world-class bar an
 > **Assumptions (working scope):** The user did not specify industry, company size, or operating model. This framework therefore assumes a **global, general-enterprise scope**; it is **industry-agnostic**; and it is **adaptable from mid-market to Fortune 500** and **across centralized, federated, and product-aligned operating models**. Where scale or operating model changes the answer, the relevant section flags the modifier rather than assuming a single model. Sector- and geography-specific obligations are developed in Section 10; operating-model patterns in Section 9.
 
 **Key findings:**
-- The CISO role has converged toward enterprise risk leadership. The differentiators between great and median are now observable in board outcomes, risk reduction, and talent and program maturity, not in technical depth alone [S34][S29].
-- AI is the dominant force reshaping the agenda: 94% of leaders name it the most significant driver of change, and cyber-enabled fraud is rising as a top executive concern [S29]. This elevates C-09 (Emerging Technology and AI Security) and C-13 (Governance, Risk, Compliance and Regulatory Fluency).
-- The threat reality is human- and trust-centered: third-party involvement in roughly 30% of breaches, the human element in about 60%, and stolen credentials in about 22% as initial access [S30], reinforcing C-12, C-04, and C-05.
-- The workforce constraint has shifted from headcount to skills: roughly 59% of organizations report critical or significant skills needs, with AI the most-cited needed skill [S31], making C-04 (Culture, Talent and Operating Model) a strategic, not administrative, competency.
-- Phishing and social engineering remain dominant initial-access vectors and ransomware the most disruptive incident type per 2025 threat-landscape analysis [S25], keeping C-10 and C-11 central to resilience.
-- Value must be proven with outcome-driven metrics and protection-level thinking; top performers engage far more broadly across the business and protect their own development time [S34].
+- The CISO role has converged toward enterprise risk leadership. The differentiators between great and median are now observable in board outcomes, risk reduction, and talent and program maturity, not in technical depth alone [36][29].
+- AI is the dominant force reshaping the agenda: 94% of leaders name it the most significant driver of change, and cyber-enabled fraud is rising as a top executive concern [29]. This elevates C-09 (Emerging Technology and AI Security) and C-13 (Governance, Risk, Compliance and Regulatory Fluency).
+- The threat reality is human- and trust-centered: third-party involvement in roughly 30% of breaches, the human element in about 60%, and stolen credentials in about 22% as initial access [30], reinforcing C-12, C-04, and C-05.
+- The workforce constraint has shifted from headcount to skills: roughly 59% of organizations report critical or significant skills needs, with AI the most-cited needed skill [31], making C-04 (Culture, Talent and Operating Model) a strategic, not administrative, competency.
+- Phishing and social engineering remain dominant initial-access vectors and ransomware the most disruptive incident type per 2025 threat-landscape analysis [25], keeping C-10 and C-11 central to resilience.
+- Value must be proven with outcome-driven metrics and protection-level thinking; top performers engage far more broadly across the business and protect their own development time [36].
 - Regulatory pressure is structural and global (NIS2, DORA, GDPR, SEC disclosure, HIPAA, PCI), so governance fluency (C-13) and disclosure-grade metrics (C-14) are board-level requirements, not back-office tasks.
 
 **What changes across scale and operating model:**
@@ -82,10 +82,10 @@ then sequence it into a fundable, measurable roadmap that survives leadership an
 
 | Level | Observable behaviors |
 |-------|----------------------|
-| Practitioner | Maintains a control-coverage view against a named framework (for example NIST Cybersecurity Framework, CSF) [S1]; builds an annual plan, but it is mostly a project list rather than a strategy tied to business outcomes. |
+| Practitioner | Maintains a control-coverage view against a named framework (for example NIST Cybersecurity Framework, CSF) [1]; builds an annual plan, but it is mostly a project list rather than a strategy tied to business outcomes. |
 | Advanced | Links each roadmap theme to a business driver and a stated risk-appetite statement; sequences initiatives into 12-to-36-month horizons with funding asks and dependency mapping. |
 | Expert | Runs the strategy as a portfolio with explicit trade-offs (build vs buy, accept vs treat); re-baselines when business strategy shifts; defends the roadmap to the Board with scenario options, not a single plan. |
-| World-Class | Strategy is indistinguishable from enterprise strategy: security is a named enabler of new markets, products, and mergers and acquisitions (M&A); the roadmap anticipates regulatory and threat-landscape shifts [S25][S29] and is adopted by peers as a reference model. |
+| World-Class | Strategy is indistinguishable from enterprise strategy: security is a named enabler of new markets, products, and mergers and acquisitions (M&A); the roadmap anticipates regulatory and threat-landscape shifts [25][29] and is adopted by peers as a reference model. |
 
 **Evidence signals.** Board-approved multi-year strategy on a page; a roadmap traceable to risk
 appetite and business objectives; rising maturity trend; reduced gap between target and
@@ -107,8 +107,8 @@ driver and the risk it reduces; delete or park anything that cannot.
 **Try this next week.** Take your current roadmap to one business-unit leader and ask which two
 items would most help their objectives. Re-sequence based on what you hear.
 
-Most load-bearing citations: [S1] NIST CSF 2.0 (2024); [S25] ENISA Threat Landscape (2025);
-[S29] WEF Global Cybersecurity Outlook (2026).
+Most load-bearing citations: [1] NIST CSF 2.0 (2024); [25] ENISA Threat Landscape (2025);
+[29] WEF Global Cybersecurity Outlook (2026).
 
 ---
 
@@ -123,7 +123,7 @@ realization, and risk-based investment trade-offs framed in business and financi
 |-------|----------------------|
 | Practitioner | Builds and tracks a security budget; explains spend by category; reports activity (tools bought, projects done) rather than value delivered. |
 | Advanced | Ties spend to risk reduction; uses spend efficiency benchmarks and presents cost per unit of risk reduced; defends asks with return-on-control logic, not fear. |
-| Expert | Quantifies loss exposure (for example annualized loss expectancy, ALE, via Factor Analysis of Information Risk, FAIR) [S15] and uses it to prioritize investment; runs trade-off conversations in the language of the Chief Financial Officer. |
+| Expert | Quantifies loss exposure (for example annualized loss expectancy, ALE, via Factor Analysis of Information Risk, FAIR) [15] and uses it to prioritize investment; runs trade-off conversations in the language of the Chief Financial Officer. |
 | World-Class | Treats the program as a managed portfolio with explicit risk-adjusted returns; reallocates dynamically as exposure shifts; the finance and audit functions trust security numbers as decision-grade. |
 
 **Evidence signals.** A defensible budget tied to risk; spend-efficiency trend vs peers; ALE
@@ -145,8 +145,8 @@ unit of risk reduced; bring the model to your next finance review.
 **Try this next week.** Ask your CFO which one security number they would actually use in a
 capital decision, then commit to producing that number quarterly.
 
-Most load-bearing citations: [S15] FAIR / Open FAIR (Open Group; FAIR Institute);
-[S34] Gartner Outcome-Driven Metrics and CISO effectiveness (public, 2023).
+Most load-bearing citations: [15] FAIR / Open FAIR (Open Group; FAIR Institute);
+[36] Gartner Outcome-Driven Metrics and CISO effectiveness (public, 2023).
 
 ---
 
@@ -160,9 +160,9 @@ regulators, and customers through clear risk narratives and durable influence.
 | Level | Observable behaviors |
 |-------|----------------------|
 | Practitioner | Reports to the Board with status and heat-maps; communication is technical and reactive; influence depends on being asked. |
-| Advanced | Frames cyber as business risk using a consistent narrative; tailors the message to each audience; uses board-oriented guidance (for example the National Association of Corporate Directors and Internet Security Alliance, NACD/ISA, cyber-risk oversight principles, or the UK National Cyber Security Centre, NCSC, board toolkit) [S26][S27] to structure engagement. |
+| Advanced | Frames cyber as business risk using a consistent narrative; tailors the message to each audience; uses board-oriented guidance (for example the National Association of Corporate Directors and Internet Security Alliance, NACD/ISA, cyber-risk oversight principles, or the UK National Cyber Security Centre, NCSC, board toolkit) [26][27] to structure engagement. |
 | Expert | Shapes decisions ahead of the meeting through pre-wires and one-on-ones; presents options with recommendations and clear residual risk; trusted as an advisor across non-security executives. |
-| World-Class | Sets the enterprise risk conversation; the Board seeks the CISO's view on strategy and crises; influence extends to regulators, customers, and peers. Top performers engage markedly more non-IT than IT stakeholders [S34]. |
+| World-Class | Sets the enterprise risk conversation; the Board seeks the CISO's view on strategy and crises; influence extends to regulators, customers, and peers. Top performers engage markedly more non-IT than IT stakeholders [36]. |
 
 **Evidence signals.** Board feedback and self-assessment scores; decisions changed by your input;
 regulator and customer interactions that build trust; share of key risk indicators (KRIs)
@@ -185,8 +185,8 @@ and the one number that supports it; build the deck backward from that.
 **Try this next week.** Hold one pre-meeting with a director or executive peer to test your key
 message and surface objections before the room does.
 
-Most load-bearing citations: [S26] UK NCSC Cyber Security Toolkit for Boards; [S27] NACD/ISA
-Director's Handbook on Cyber-Risk Oversight (2023); [S34] Gartner CISO effectiveness (2023).
+Most load-bearing citations: [26] UK NCSC Cyber Security Toolkit for Boards; [27] NACD/ISA
+Director's Handbook on Cyber-Risk Oversight (2023); [36] Gartner CISO effectiveness (2023).
 
 ---
 
@@ -203,7 +203,7 @@ RACI, and benchmarks are treated in detail in Section 9; this entry summarizes a
 |-------|----------------------|
 | Practitioner | Runs required training and phishing simulations; tracks completion; the team structure is inherited rather than designed. |
 | Advanced | Drives measurable behavior change (training plus simulation plus reinforcement); shapes the operating model deliberately (see Section 9); has named successors for key roles. |
-| Expert | Embeds security accountability into business units via security champions; manages skills gaps against workforce evidence [S31]; talent brand attracts and retains specialists; low time-to-hire for critical roles. |
+| Expert | Embeds security accountability into business units via security champions; manages skills gaps against workforce evidence [31]; talent brand attracts and retains specialists; low time-to-hire for critical roles. |
 | World-Class | Security culture is owned by the business, not policed by the team; the operating model flexes with enterprise change; succession is deep and the function is a recognized talent exporter. |
 
 **Evidence signals.** Phishing failure-rate trend; training completion; voluntary attrition and
@@ -224,7 +224,7 @@ one a stretch assignment that builds toward it.
 **Try this next week.** Recruit one respected non-security manager as a security champion in their
 team and agree a single behavior you will improve together.
 
-Most load-bearing citations: [S31] ISC2 Cybersecurity Workforce Study (2025); [S9] NIST NICE
+Most load-bearing citations: [31] ISC2 Cybersecurity Workforce Study (2025); [9] NIST NICE
 Workforce Framework (SP 800-181 Rev. 1). Operating-model detail: see Section 9.
 
 ---
@@ -242,7 +242,7 @@ Workforce Framework (SP 800-181 Rev. 1). Operating-model detail: see Section 9.
 | Expert | Drives identity-centric redesign enterprise-wide; ties architecture decisions to risk appetite and unit cost; retires legacy trust assumptions. |
 | World-Class | Sets architecture doctrine adopted across business units and partners; shapes vendor roadmaps and external reference models; architecture becomes a market differentiator. |
 
-**Evidence signals.** Approved target-state architecture with funded sequencing; zero-trust maturity progression against CISA's five pillars [S23]; reduced lateral-movement findings in red-team reports; control-coverage gains against framework targets; board-noted resilience improvements.
+**Evidence signals.** Approved target-state architecture with funded sequencing; zero-trust maturity progression against CISA's five pillars [23]; reduced lateral-movement findings in red-team reports; control-coverage gains against framework targets; board-noted resilience improvements.
 
 **KPIs and objectives and key results (OKRs).** M-07 Control Coverage vs Target Framework (leading); M-08 MFA/Phishing-Resistant Auth Coverage (leading); M-04 Critical/High Vulnerability SLA Compliance (leading); M-09 Privileged Access Review Completion (leading); M-05 Mean Time to Remediate Critical Vulns (lagging).
 
@@ -252,7 +252,7 @@ Workforce Framework (SP 800-181 Rev. 1). Operating-model detail: see Section 9.
 
 **Try this next week.** Pull your last red-team report and circle every finding that exploited implicit trust. That list is your zero-trust backlog, ranked.
 
-*Load-bearing sources:* [S23] CISA Zero Trust Maturity Model v2.0 (2023); [S1] NIST CSF 2.0 (2024); [S14] CIS Controls v8.1 (2024); [S5] NIST SP 800-160 Vol. 1 Rev. 1, systems security engineering (2022).
+*Load-bearing sources:* [23] CISA Zero Trust Maturity Model v2.0 (2023); [1] NIST CSF 2.0 (2024); [14] CIS Controls v8.1 (2024); [5] NIST SP 800-160 Vol. 1 Rev. 1, systems security engineering (2022).
 
 ---
 
@@ -279,7 +279,7 @@ Workforce Framework (SP 800-181 Rev. 1). Operating-model detail: see Section 9.
 
 **Try this next week.** Ask your cloud team which single misconfiguration generates the most alerts, then commit to a guardrail that prevents it rather than another dashboard.
 
-*Load-bearing sources:* [S1] NIST CSF 2.0 (2024); [S14] CIS Controls v8.1 (2024); [S10] ISO/IEC 27001:2022.
+*Load-bearing sources:* [1] NIST CSF 2.0 (2024); [14] CIS Controls v8.1 (2024); [10] ISO/IEC 27001:2022.
 
 ---
 
@@ -296,7 +296,7 @@ Workforce Framework (SP 800-181 Rev. 1). Operating-model detail: see Section 9.
 | Expert | Makes secure defaults the path of least resistance; reduces mean time to remediate at source; aligns to a recognized secure-development framework. |
 | World-Class | Security is invisible enablement: developers self-serve secure-by-default components; reusable patterns lower whole-portfolio risk without slowing delivery; the function influences open-source and industry secure-SDLC practice and publishes patterns others adopt. |
 
-**Evidence signals.** Falling escaped-defect and recurrence rates; high gate pass rates without bypass; shrinking time-to-remediate for critical app vulnerabilities; developer-satisfaction with security tooling; mapping to NIST Secure Software Development Framework practices [S7].
+**Evidence signals.** Falling escaped-defect and recurrence rates; high gate pass rates without bypass; shrinking time-to-remediate for critical app vulnerabilities; developer-satisfaction with security tooling; mapping to NIST Secure Software Development Framework practices [7].
 
 **KPIs/OKRs.** M-04 Critical/High Vulnerability SLA Compliance (leading); M-16 IaC Policy-as-Code Pass Rate (leading); M-14 SBOM Coverage for Critical Apps (leading); M-05 Mean Time to Remediate Critical Vulns (lagging).
 
@@ -306,7 +306,7 @@ Workforce Framework (SP 800-181 Rev. 1). Operating-model detail: see Section 9.
 
 **Try this next week.** Check how many of last quarter's security gate alerts were dismissed or bypassed. A high bypass rate means your gates are noise, not control.
 
-*Load-bearing sources:* [S7] NIST SP 800-218 SSDF v1.1 (2022); [S1] NIST CSF 2.0 (2024); [S14] CIS Controls v8.1 (2024).
+*Load-bearing sources:* [7] NIST SP 800-218 SSDF v1.1 (2022); [1] NIST CSF 2.0 (2024); [14] CIS Controls v8.1 (2024).
 
 ---
 
@@ -333,7 +333,7 @@ Workforce Framework (SP 800-181 Rev. 1). Operating-model detail: see Section 9.
 
 **Try this next week.** Ask where your most sensitive data actually lives versus where policy assumes it lives. The gap is your real exposure.
 
-*Load-bearing sources:* [S11] ISO/IEC 27002:2022; [S3] NIST SP 800-53 Rev. 5; [S1] NIST CSF 2.0 (2024).
+*Load-bearing sources:* [11] ISO/IEC 27002:2022; [3] NIST SP 800-53 Rev. 5; [1] NIST CSF 2.0 (2024).
 
 ---
 
@@ -347,10 +347,10 @@ Workforce Framework (SP 800-181 Rev. 1). Operating-model detail: see Section 9.
 |-------|----------------------|
 | Practitioner | Maintains an inventory of AI/model use; sets baseline acceptable-use policy; reviews vendor AI claims. |
 | Advanced | Runs risk and impact assessments on AI use-cases; secures the data and model pipeline; red-teams high-impact models for misuse and leakage. |
-| Expert | Operationalizes AI governance aligned to a recognized framework [S8][S12]; gates deployment on assurance evidence; manages model drift and supply-chain provenance. |
+| Expert | Operationalizes AI governance aligned to a recognized framework [8][12]; gates deployment on assurance evidence; manages model drift and supply-chain provenance. |
 | World-Class | Enables safe AI velocity at enterprise scale with continuous assurance and monitoring; shapes external AI-security standards and red-team methods; trusted, well-governed AI becomes a board-level business advantage and a customer-trust signal. |
 
-**Evidence signals.** High sanctioned-model inventory coverage (low shadow AI); completed risk assessments for deployed use-cases; red-team findings remediated before launch; AI governance board operating with documented decisions; alignment to NIST AI RMF [S8] and ISO/IEC 42001 [S12] (see Section 10 for regulatory specifics).
+**Evidence signals.** High sanctioned-model inventory coverage (low shadow AI); completed risk assessments for deployed use-cases; red-team findings remediated before launch; AI governance board operating with documented decisions; alignment to NIST AI RMF [8] and ISO/IEC 42001 [12] (see Section 10 for regulatory specifics).
 
 **KPIs/OKRs.** M-22 Sanctioned AI/Model Inventory Coverage (leading); M-23 AI Risk/Impact Assessment Completion (leading); M-04 Critical/High Vulnerability SLA Compliance (leading); M-09 Privileged Access Review Completion (leading).
 
@@ -360,7 +360,7 @@ Workforce Framework (SP 800-181 Rev. 1). Operating-model detail: see Section 9.
 
 **Try this next week.** Survey one business unit for AI tools in actual use, then compare to your sanctioned inventory. The unsanctioned delta is your starting risk picture.
 
-*Load-bearing sources:* [S8] NIST AI RMF 1.0 (2023); [S12] ISO/IEC 42001:2023; [S29] WEF Global Cybersecurity Outlook 2026.
+*Load-bearing sources:* [8] NIST AI RMF 1.0 (2023); [12] ISO/IEC 42001:2023; [29] WEF Global Cybersecurity Outlook 2026.
 
 ---
 
@@ -375,7 +375,7 @@ and purple teaming to find and close detection gaps before adversaries exploit t
 |-------|----------------------|
 | Practitioner | Operates a Security Operations Center (SOC) on vendor rules; measures alert volume; detection coverage is unmeasured against any threat model. |
 | Advanced | Maps detections to prioritized ATT&CK techniques and tracks coverage; consumes threat intelligence to drive priorities; measures and works to reduce mean time to detect (MTTD). |
-| Expert | Runs continuous detection engineering and hunting; validates detections through purple teaming; ties priorities to the current threat landscape (for example phishing and social engineering as dominant initial access) [S25][S30]. |
+| Expert | Runs continuous detection engineering and hunting; validates detections through purple teaming; ties priorities to the current threat landscape (for example phishing and social engineering as dominant initial access) [25][30]. |
 | World-Class | Detection program is intelligence-led and self-improving; gaps are found by the team before incidents reveal them; coverage and MTTD are best-in-class and benchmarked externally. |
 
 **Evidence signals.** Detection coverage vs prioritized ATT&CK techniques; MTTD and mean time to
@@ -396,8 +396,8 @@ confirm with a purple-team test which ones you can actually detect.
 **Try this next week.** Ask your detection team to show coverage as a percentage of prioritized
 ATT&CK techniques, not as an alert count, and agree the next gap to close.
 
-Most load-bearing citations: [S25] ENISA Threat Landscape (2025); [S30] Verizon DBIR (2025);
-[S1] NIST CSF 2.0 Detect function (2024).
+Most load-bearing citations: [25] ENISA Threat Landscape (2025); [30] Verizon DBIR (2025);
+[1] NIST CSF 2.0 Detect function (2024).
 
 ---
 
@@ -412,8 +412,8 @@ enterprise withstands and recovers from disruption.
 | Level | Observable behaviors |
 |-------|----------------------|
 | Practitioner | Has an IR plan and runs occasional exercises; recovery objectives exist on paper; crisis roles are not rehearsed across the executive team. |
-| Advanced | Runs a regular exercise cadence with tracked action closure; aligns IR to recognized guidance (for example NIST SP 800-61 Rev. 3 mapped to CSF functions) [S4]; tests recovery against stated recovery time and recovery point objectives (RTO/RPO). |
-| Expert | Integrates IR, crisis, and BCM/DR into one resilience capability; exercises with the Board and external parties; meets disclosure obligations under timelines such as the US Securities and Exchange Commission (SEC) rules [S20]; validates cyber-insurance assumptions. |
+| Advanced | Runs a regular exercise cadence with tracked action closure; aligns IR to recognized guidance (for example NIST SP 800-61 Rev. 3 mapped to CSF functions) [4]; tests recovery against stated recovery time and recovery point objectives (RTO/RPO). |
+| Expert | Integrates IR, crisis, and BCM/DR into one resilience capability; exercises with the Board and external parties; meets disclosure obligations under timelines such as the US Securities and Exchange Commission (SEC) rules [20]; validates cyber-insurance assumptions. |
 | World-Class | Resilience is proven, not assumed: recovery is regularly demonstrated to target, crises are managed calmly across the enterprise, and the program adapts faster than the threat. |
 
 **Evidence signals.** Exercise cadence and action-item closure; recovery-test success vs RTO/RPO;
@@ -434,8 +434,8 @@ every action item to closure within the quarter.
 **Try this next week.** Pick one critical system and ask for evidence of the last successful
 recovery test against its RTO/RPO; if none exists, schedule it.
 
-Most load-bearing citations: [S4] NIST SP 800-61 Rev. 3 (2025); [S20] US SEC Cybersecurity
-Disclosure Rules (2023); [S24] CISA Cross-Sector Cybersecurity Performance Goals.
+Most load-bearing citations: [4] NIST SP 800-61 Rev. 3 (2025); [20] US SEC Cybersecurity
+Disclosure Rules (2023); [24] CISA Cross-Sector Cybersecurity Performance Goals.
 
 ---
 
@@ -450,8 +450,8 @@ materials (SBOM), software integrity and provenance, and concentration or critic
 |-------|----------------------|
 | Practitioner | Maintains a vendor inventory and sends questionnaires at onboarding; assessments are point-in-time and rarely refreshed; SBOM is not collected. |
 | Advanced | Tiers vendors by criticality and assesses critical vendors on a current cycle; tracks finding closure; begins ingesting SBOMs for critical applications. |
-| Expert | Manages concentration and fourth-party risk; uses SBOMs to respond fast to new component vulnerabilities; aligns to resilience obligations for critical suppliers (for example EU Digital Operational Resilience Act, DORA, expectations for financial entities) [S17]. |
-| World-Class | Supply-chain risk is continuously monitored and quantified; provenance and integrity are verified; the program demonstrably reduces exposure as third-party breach involvement rises across the market [S30]. |
+| Expert | Manages concentration and fourth-party risk; uses SBOMs to respond fast to new component vulnerabilities; aligns to resilience obligations for critical suppliers (for example EU Digital Operational Resilience Act, DORA, expectations for financial entities) [17]. |
+| World-Class | Supply-chain risk is continuously monitored and quantified; provenance and integrity are verified; the program demonstrably reduces exposure as third-party breach involvement rises across the market [30]. |
 
 **Evidence signals.** Critical third-party assessment coverage; finding closure rate and time;
 SBOM coverage for critical apps; concentration-risk register; demonstrated ability to identify
@@ -470,8 +470,8 @@ ten have a current assessment and an owner; close the gaps.
 **Try this next week.** Ask which single supplier, if breached or unavailable, would hurt the
 business most, then check when that supplier was last assessed.
 
-Most load-bearing citations: [S30] Verizon DBIR (2025); [S17] EU DORA (2023, applies 2025);
-[S14] Center for Internet Security (CIS) Critical Security Controls v8.1 (2024).
+Most load-bearing citations: [30] Verizon DBIR (2025); [17] EU DORA (2023, applies 2025);
+[14] Center for Internet Security (CIS) Critical Security Controls v8.1 (2024).
 
 ---
 
@@ -498,7 +498,7 @@ Most load-bearing citations: [S30] Verizon DBIR (2025); [S17] EU DORA (2023, app
 
 **Try this next week.** Ask whether your risk appetite statement has changed a single investment decision this year. If not, it is documentation, not governance.
 
-*Load-bearing sources:* [S2] NIST SP 800-37 Rev. 2 (RMF); [S15] Open FAIR Body of Knowledge; [S1] NIST CSF 2.0 (2024). (Sector/geo regulations: see Section 10.)
+*Load-bearing sources:* [2] NIST SP 800-37 Rev. 2 (RMF); [15] Open FAIR Body of Knowledge; [1] NIST CSF 2.0 (2024). (Sector/geo regulations: see Section 10.)
 
 ---
 
@@ -512,7 +512,7 @@ Most load-bearing citations: [S30] Verizon DBIR (2025); [S17] EU DORA (2023, app
 |-------|----------------------|
 | Practitioner | Reports activity metrics (scans run, tickets closed); maintains dashboards; meets reporting deadlines. |
 | Advanced | Distinguishes leading from lagging indicators; sets thresholds and targets; ties select metrics to risk outcomes. |
-| Expert | Runs outcome-driven metrics linked to business outcomes with protection-level agreements (PLAs) [S34]; uses KRIs to trigger action, not just to inform. |
+| Expert | Runs outcome-driven metrics linked to business outcomes with protection-level agreements (PLAs) [36]; uses KRIs to trigger action, not just to inform. |
 | World-Class | Metrics drive the operating cadence and capital allocation; the board reads a stable, decision-grade scorecard; metric design influences peer and industry practice. |
 
 **Evidence signals.** A board scorecard that drives decisions (not a data dump); KRIs with defined thresholds and owned responses; metrics surviving audit scrutiny on definition and source; demonstrable link from metric movement to risk-outcome change; maturity score trended and trusted.
@@ -525,7 +525,7 @@ Most load-bearing citations: [S30] Verizon DBIR (2025); [S17] EU DORA (2023, app
 
 **Try this next week.** Review your last board pack and mark each metric as activity or outcome. If most are activity, you are reporting effort, not protecting value.
 
-*Load-bearing sources:* [S34] Gartner Outcome-Driven Metrics (public, 2023); [S1] NIST CSF 2.0 (2024); [S15] Open FAIR Body of Knowledge.
+*Load-bearing sources:* [36] Gartner Outcome-Driven Metrics (public, 2023); [1] NIST CSF 2.0 (2024); [15] Open FAIR Body of Knowledge.
 
 ---
 
@@ -533,9 +533,9 @@ Most load-bearing citations: [S30] Verizon DBIR (2025); [S17] EU DORA (2023, app
 
 **Crosswalk Integrity Protocol applied.** Each row is tagged with **Confidence** (High/Medium/Low) and a **Provenance** tag, either **[Public-documented]** (the cited source itself states the link or the construct is the same named concept) or **[Inferred]** (a thematic mapping made by this framework). These are orthogonal: an obvious mapping can be High confidence yet still [Inferred] because the source publishes no CISO-competency crosswalk. Where a framework does not publicly cover a competency, the row is marked Low or "gap" rather than forced.
 
-### Table A: Competency to Korn Ferry Leadership Architect (public structure) [S32]
+### Table A: Competency to Korn Ferry Leadership Architect (public structure) [34]
 
-Mapped at the Factor level (Thought, Results, People, Self). The 38 proprietary competency definitions are not reproduced. ([S32] is the sole public source for this crosswalk.) **Blanket rationale:** Korn Ferry publishes the 4-Factor public structure but no public CISO-competency mapping; rows below are inferred by thematic correspondence and are High confidence where the factor fit is unambiguous.
+Mapped at the Factor level (Thought, Results, People, Self). The 38 proprietary competency definitions are not reproduced. ([34] is the sole public source for this crosswalk.) **Blanket rationale:** Korn Ferry publishes the 4-Factor public structure but no public CISO-competency mapping; rows below are inferred by thematic correspondence and are High confidence where the factor fit is unambiguous.
 
 | ID | Korn Ferry Factor | Confidence | Provenance |
 |----|-------------------|------------|------------|
@@ -554,9 +554,9 @@ Mapped at the Factor level (Thought, Results, People, Self). The 38 proprietary 
 | C-13 | Thought / Results | High | [Inferred] |
 | C-14 | Results | High | [Inferred] |
 
-**Load-bearing citations:** [S32] Korn Ferry Leadership Architect public structure (4 Factors, 12 Clusters, 38 Competencies), 2026 access (sole public source for this crosswalk).
+**Load-bearing citations:** [34] Korn Ferry Leadership Architect public structure (4 Factors, 12 Clusters, 38 Competencies), 2026 access (sole public source for this crosswalk).
 
-### Table B: Competency to Spencer Stuart public CISO themes [S33]
+### Table B: Competency to Spencer Stuart public CISO themes [35]
 
 Mapped to Spencer Stuart's publicly documented themes (strategy, communication, collaboration, influence, board interaction, convergence of information-risk and security leadership). The Builder/Scaler/Turnaround archetypes are not used. **Blanket rationale:** Spencer Stuart publishes role themes, not a competency crosswalk; rows are inferred by thematic correspondence.
 
@@ -577,9 +577,9 @@ Mapped to Spencer Stuart's publicly documented themes (strategy, communication, 
 | C-13 | Convergence of risk and security / board interaction | High | [Inferred] |
 | C-14 | Communication / board interaction | High | [Inferred] |
 
-**Load-bearing citations:** [S33] Spencer Stuart public CISO-role write-ups on board readiness and the convergence of information-risk and security leadership, 2026 access (sole public source for this crosswalk).
+**Load-bearing citations:** [35] Spencer Stuart public CISO-role write-ups on board readiness and the convergence of information-risk and security leadership, 2026 access (sole public source for this crosswalk).
 
-### Table C: Competency to Gartner public constructs [S34]
+### Table C: Competency to Gartner public constructs [36]
 
 Mapped to Outcome-Driven Metrics (ODM), Protection-Level Agreements (PLAs), and published top-performer CISO-effectiveness behaviors. **Blanket rationale:** Gartner publishes the ODM/PLA constructs and effectiveness behaviors; the per-competency assignment is inferred by thematic correspondence.
 
@@ -600,27 +600,27 @@ Mapped to Outcome-Driven Metrics (ODM), Protection-Level Agreements (PLAs), and 
 | C-13 | ODM / PLA (risk-to-outcome) | High | [Inferred] |
 | C-14 | ODM and PLA (the core construct) | High | [Public-documented] |
 
-**Load-bearing citations:** [S34] Gartner ODM/PLA glossary and 2023 CISO-effectiveness press release (69% reserve development time; ~3x non-IT stakeholder engagement), 2026 access (sole public source for this crosswalk).
+**Load-bearing citations:** [36] Gartner ODM/PLA glossary and 2023 CISO-effectiveness press release (69% reserve development time; ~3x non-IT stakeholder engagement), 2026 access (sole public source for this crosswalk).
 
 ### Table D: Competency to standards and authority frameworks
 
-Mapped to NIST NICE [S9], ISO/IEC 27001/27002 themes [S10][S11], COBIT 2019 [S13], CIS Controls v8.1 [S14], and ENISA/CISA playbooks [S25][S23][S24]. Each competency is mapped to its 2-4 most relevant frameworks; thin-coverage cells are marked "gap." Acronyms: National Initiative for Cybersecurity Education (NICE); Control Objectives for Information and Related Technologies (COBIT); Center for Internet Security (CIS); European Union Agency for Cybersecurity (ENISA); Cybersecurity and Infrastructure Security Agency (CISA); information security management system (ISMS); Zero Trust Maturity Model (ZTMM); knowledge and skill statements (KSAs); incident response (IR).
+Mapped to NIST NICE [9], ISO/IEC 27001/27002 themes [10][11], COBIT 2019 [13], CIS Controls v8.1 [14], and ENISA/CISA playbooks [25][23][24]. Each competency is mapped to its 2-4 most relevant frameworks; thin-coverage cells are marked "gap." Acronyms: National Initiative for Cybersecurity Education (NICE); Control Objectives for Information and Related Technologies (COBIT); Center for Internet Security (CIS); European Union Agency for Cybersecurity (ENISA); Cybersecurity and Infrastructure Security Agency (CISA); information security management system (ISMS); Zero Trust Maturity Model (ZTMM); knowledge and skill statements (KSAs); incident response (IR).
 
 | ID | Primary framework anchors | Confidence | Provenance |
 |----|---------------------------|------------|------------|
-| C-01 | COBIT EDM/APO [S13]; ISO 27001 ISMS [S10] | High | [Inferred] |
-| C-02 | COBIT APO (portfolio/budget) [S13] | Medium | [Inferred] |
-| C-03 | COBIT EDM (stakeholder) [S13]; NICE oversight roles [S9] | Medium | [Inferred] |
-| C-04 | NICE workforce roles/KSAs [S9]; ISO 27002 People theme [S11] | High | [Public-documented] |
-| C-05 | ISO 27002 Technological [S11]; CIS Controls [S14]; CISA ZTMM [S23] | High | [Public-documented] |
-| C-06 | CIS Controls [S14]; ISO 27002 Technological [S11] | High | [Inferred] |
-| C-07 | CIS Control 16 (App Software Security) [S14]; ISO 27002 [S11] | High | [Public-documented] |
-| C-08 | ISO 27002 (data/crypto) [S11]; CIS Control 3 (Data Protection) [S14] | High | [Public-documented] |
-| C-09 | gap (thin in [S9]-[S14]/[S23]-[S25]; see [S8]/[S12] in Section 10) | Low | [Inferred] |
-| C-10 | CIS Controls 8/13 [S14]; ENISA Threat Landscape [S25] | High | [Public-documented] |
-| C-11 | CIS Control 17 (IR Management) [S14]; CISA CPGs [S24] | High | [Public-documented] |
-| C-12 | CIS Control 15 (Service Provider Mgmt) [S14]; ISO 27002 supplier [S11] | High | [Public-documented] |
-| C-13 | ISO 27001 ISMS [S10]; COBIT MEA [S13]; CISA CPGs [S24] | High | [Public-documented] |
-| C-14 | COBIT MEA (monitor/evaluate) [S13]; CISA CPGs [S24] | Medium | [Inferred] |
+| C-01 | COBIT EDM/APO [13]; ISO 27001 ISMS [10] | High | [Inferred] |
+| C-02 | COBIT APO (portfolio/budget) [13] | Medium | [Inferred] |
+| C-03 | COBIT EDM (stakeholder) [13]; NICE oversight roles [9] | Medium | [Inferred] |
+| C-04 | NICE workforce roles/KSAs [9]; ISO 27002 People theme [11] | High | [Public-documented] |
+| C-05 | ISO 27002 Technological [11]; CIS Controls [14]; CISA ZTMM [23] | High | [Public-documented] |
+| C-06 | CIS Controls [14]; ISO 27002 Technological [11] | High | [Inferred] |
+| C-07 | CIS Control 16 (App Software Security) [14]; ISO 27002 [11] | High | [Public-documented] |
+| C-08 | ISO 27002 (data/crypto) [11]; CIS Control 3 (Data Protection) [14] | High | [Public-documented] |
+| C-09 | gap (thin in [9]-[14]/[23]-[25]; see [8]/[12] in Section 10) | Low | [Inferred] |
+| C-10 | CIS Controls 8/13 [14]; ENISA Threat Landscape [25] | High | [Public-documented] |
+| C-11 | CIS Control 17 (IR Management) [14]; CISA CPGs [24] | High | [Public-documented] |
+| C-12 | CIS Control 15 (Service Provider Mgmt) [14]; ISO 27002 supplier [11] | High | [Public-documented] |
+| C-13 | ISO 27001 ISMS [10]; COBIT MEA [13]; CISA CPGs [24] | High | [Public-documented] |
+| C-14 | COBIT MEA (monitor/evaluate) [13]; CISA CPGs [24] | Medium | [Inferred] |
 
-**Load-bearing citations:** [S14] CIS Controls v8.1, 2024; [S11] ISO/IEC 27002:2022 (93 controls, 4 themes); [S13] ISACA COBIT 2019 (40 objectives, 5 domains); [S9] NIST NICE SP 800-181 Rev. 1, 2020; [S24] CISA Cross-Sector Cybersecurity Performance Goals, 2022.
+**Load-bearing citations:** [14] CIS Controls v8.1, 2024; [11] ISO/IEC 27002:2022 (93 controls, 4 themes); [13] ISACA COBIT 2019 (40 objectives, 5 domains); [9] NIST NICE SP 800-181 Rev. 1, 2020; [24] CISA Cross-Sector Cybersecurity Performance Goals, 2022.

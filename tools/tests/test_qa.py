@@ -41,7 +41,7 @@ def write_fixture_role(root: Path, *, prose: str | None = None,
         default_prose if prose is None else prose, encoding="utf-8")
     role = {
         "id": "t", "title": "T", "version": "v1", "date": "2026-05-29",
-        "citation_style": "s-id-bare", "anchor": "sfia-9",
+        "anchor": "sfia-9",
         "kpi_range": {"prefix": "M", "first": 1, "last": 1},
         "competency_range": {"prefix": "C", "first": 1, "last": 1},
         "source_count": 2, "forbidden_dashes": ["―"], "term_rules": [],
@@ -326,7 +326,7 @@ def test_build_worklist_tiers_and_is_deterministic(tmp_path):
     assert by_key["pci-dss"].tier == "deep"
     assert by_key["pci-dss"].volatility_class == "pci"
     assert by_key["nist-csf"].tier == "cheap"
-    assert by_key["pci-dss"].citation_label == "[S1]"  # s-id-bare, position 1
+    assert by_key["pci-dss"].citation_label == "[1]"  # numeric, position 1
     assert wl1.inputs["qa_prep_version"] == qa.QA_PREP_VERSION
     assert len(wl1.prose_claims) == 2
     # determinism: serialize twice -> byte-identical
@@ -630,7 +630,7 @@ def test_render_report_summarizes(tmp_path):
     fnd = qa.load_findings(tmp_path / "_scratch" / qa.FINDINGS_NAME)
     report = qa.render_report(wl, fnd)
     assert "# QA research report: t" in report
-    assert "pci-dss" in report and "[S1]" in report          # source row with label
+    assert "pci-dss" in report and "[1]" in report            # source row with label
     assert "changed" in report                                # status surfaced
     assert "PC-002" in report                                 # flagged prose claim listed
     assert "Most important to reverify" in report

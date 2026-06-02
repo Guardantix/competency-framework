@@ -2,7 +2,6 @@ id: ciso
 title: World-Class CISO Competency Framework
 version: v1.0
 date: 2026-05-29
-citation_style: s-id-bare
 anchor: sfia-9
 kpi_range: { prefix: M, first: 1, last: 29 }
 competency_range: { prefix: C, first: 1, last: 14 }
@@ -44,16 +43,12 @@ references:
   grouped: true
   section_heading: "## 14) References"
   group_heading: "### {name}"
-  # ciso §14 entry: "{n}. [S{sid}] {title} {url}". The §14 list numeral is positional;
-  # the [S{sid}] label is the source's explicit S-id (1-31 == ordinal, but the last
-  # five are a fixed permutation: ordinals 32-33 carry sids 35-36 and ordinals 34-36
-  # carry sids 32-34). title carries its own trailing period; url has no suffix.
-  entry_template: "{n}. [S{sid}] {title} {url}"
+  # ciso §14 entry: "{n}. {title} {url}". The §14 list numeral is positional;
+  # inline citations use the same positional number [n]. title carries its own
+  # trailing period; url has no suffix.
+  entry_template: "{n}. {title} {url}"
   # Entries butt directly against the group heading (no blank line between).
   group_heading_blanks: 0
-  # The §14 audit resolves inline [S#] against the S-ids parsed from each entry's
-  # "[S#]" label, NOT the leading list numeral, because the S-ids are permuted.
-  entry_id_regex: "\\[S(\\d+)\\]"
 crosswalks:
   section_heading: "## 4) Crosswalk Tables"
   competency_header: "ID"
@@ -147,7 +142,7 @@ contract_views:
       MTTD (M-01), MTTR-style (M-02 or M-05), vulnerability SLA compliance % (M-04), third-party finding closure rate (M-13), and control-coverage % (M-07). Add others as space allows (e.g., M-28 ALE via FAIR-style loss-event-frequency x loss-magnitude).
   sources:
     preamble: |
-      Single source of truth for every citation in the report. Cite by the stable **S-ID** (for example `[S4]`); reconciliation renders S-IDs into numbered Section 14 endnotes. Access date for all entries: **2026-05-29** (verified live by the orchestrator on this date).
+      Single source of truth for every citation in the report. Cite by the stable **source key** (for example `[nist-csf]`); the renderer maps keys to numbered `[n]` citations and builds the Section 14 endnotes. Access date for all entries: **2026-05-29** (verified live by the orchestrator on this date).
 
       Integrity rules for content agents:
       - Do NOT edit or append to this file (concurrent agents would corrupt it). To add a source, `WebFetch` the page, confirm the fact, record the access date 2026-05-29, then report it in your `_scratch` manifest for the orchestrator to merge; never cite ad hoc.

@@ -16,7 +16,7 @@ def test_role_config_fields():
 
 def test_role_config_section_numbers_default_and_override(tmp_path):
     from competency_tools.config import load_role
-    base = ("id: r\ntitle: R\nversion: v1\ndate: 2026-06-01\ncitation_style: numeric\n"
+    base = ("id: r\ntitle: R\nversion: v1\ndate: 2026-06-01\n"
             "anchor: sfia-9\nkpi_range: {prefix: M, first: 1, last: 1}\n"
             "competency_range: {prefix: C, first: 1, last: 1}\nsource_count: 1\n"
             "forbidden_dashes: ['—']\nparts: [{file: p.md, banner_id: b, prose: [a]}]\n"

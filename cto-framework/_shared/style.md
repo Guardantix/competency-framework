@@ -22,11 +22,11 @@ This report is calibrated to a **blended A-01 / A-02 / A-03 CTO** (Product/Engin
 - Define jargon in the Glossary (Section 13). Consistent terminology throughout.
 
 ## 3. Citation rules (CRITICAL — Protocol 0.1)
-- **Cite only from `_shared/sources.md` using the stable S-ID** (for example `[S-07]`). Do NOT invent inline `[1][2]` numbers; reconciliation renumbers S-IDs into numbered endnotes for Section 14.
+- **Cite only from `_shared/sources.md` using the stable source key** (for example `[dora-2025]`). Do NOT invent inline `[1][2]` numbers; the renderer maps source keys to numbered `[n]` citations and builds the Section 14 endnotes.
 - **Never fabricate** URLs, publication dates, access dates, or statistics.
-- To add a source not already in `sources.md`: you MUST `WebFetch` the actual page, confirm the fact, record the real access date **2026-05-29**, then append a new S-ID row to `sources.md` (do not cite ad hoc). Mark its Type as Primary or Secondary.
+- To add a source not already in `sources.md`: you MUST `WebFetch` the actual page, confirm the fact, record the real access date **2026-05-29**, then append a new source row to `sources.md` (do not cite ad hoc). Mark its Type as Primary or Secondary.
 - If a fact cannot be verified live, write the claim and tag it `[UNVERIFIED - confirm before use]`. Never invent a source to fill a gap.
-- After each table or metric block, list the **3-5 most load-bearing S-IDs**.
+- After each table or metric block, list the **3-5 most load-bearing sources**.
 
 ## 4. KPI rules
 - Every KPI is defined once in `_shared/kpi-registry.md` (expanded in Section 7). Reference KPIs by **M-ID only** (for example `M-12`); never redefine a KPI outside Section 7.
@@ -41,13 +41,13 @@ This report is calibrated to a **blended A-01 / A-02 / A-03 CTO** (Product/Engin
 - Where a framework's structure is not publicly verifiable, say so and skip rather than guess names or codes.
 
 ## 6. Terminology disambiguation (0.6) — never use the bare term
-- **DORA:** write "DORA (DevOps, Four Keys)" for the delivery-performance metrics (deployment frequency, lead time for changes, change failure rate, failed-deployment recovery time, plus reliability). Write "EU DORA (Digital Operational Resilience Act)" for the EU financial-sector regulation. The annual DORA report has evolved: cite the **2025 edition** framing (AI-assisted software development; seven team archetypes; the older Elite/High/Medium/Low tiers were dropped). See [S-01].
+- **DORA:** write "DORA (DevOps, Four Keys)" for the delivery-performance metrics (deployment frequency, lead time for changes, change failure rate, failed-deployment recovery time, plus reliability). Write "EU DORA (Digital Operational Resilience Act)" for the EU financial-sector regulation. The annual DORA report has evolved: cite the **2025 edition** framing (AI-assisted software development; seven team archetypes; the older Elite/High/Medium/Low tiers were dropped). See [dora-2025].
 - **Platform:** qualify the sense, one of "platform engineering / internal developer platform", "platform business model / platform product", or "cloud platform" (IaaS/PaaS substrate).
 - **Architecture:** qualify the sense, one of "enterprise architecture" (TOGAF, EA), "solution architecture", or "software/application architecture". Do not blur senses inside one claim.
 
 ## 7. Adjacent-role boundaries (reference, do not re-derive)
 - Internal corporate IT / enterprise systems / ITSM = **CIO partnership**. Reference, do not re-derive. Note startup/scaleup absorption.
-- Cybersecurity program = **CISO partnership**. CTO owns security-by-design in product/SDLC (NIST SSDF [S-18], SLSA [S-21], OpenSSF [S-22]); partners on the broader program. Note early-stage absorption.
+- Cybersecurity program = **CISO partnership**. CTO owns security-by-design in product/SDLC (NIST SSDF [nist-ssdf], SLSA [slsa], OpenSSF [openssf-scorecard]); partners on the broader program. Note early-stage absorption.
 - Data and AI = co-owned with CDO/CAIO where they exist. CTO owns engineering productization (data platform, MLOps, AI in the product surface); governance is the partnership.
 
 ## 8. De-duplication by reference

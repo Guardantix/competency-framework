@@ -39,7 +39,7 @@ def _render_one_part(tmp_path, *, piece_blanks=2, post_banner_blanks=1):
     (role_dir / "prose" / "b.md").write_text("# B\n\nbody B", encoding="utf-8")
     role = {
         "id": "r", "title": "R", "version": "v1", "date": "2026-05-29",
-        "citation_style": "numeric", "anchor": "sfia-9",
+        "anchor": "sfia-9",
         "kpi_range": {"prefix": "M", "first": 1, "last": 1},
         "competency_range": {"prefix": "C", "first": 1, "last": 1},
         "source_count": 0, "forbidden_dashes": ["—"],
@@ -92,7 +92,7 @@ def test_load_role_reads_crosswalks_block(tmp_path):
     from competency_tools.config import load_role
     base = {
         "id": "r", "title": "R", "version": "v1", "date": "2026-05-29",
-        "citation_style": "numeric", "anchor": "sfia-9",
+        "anchor": "sfia-9",
         "kpi_range": {"prefix": "M", "first": 1, "last": 1},
         "competency_range": {"prefix": "C", "first": 1, "last": 1},
         "source_count": 0, "forbidden_dashes": ["—"],
@@ -138,7 +138,7 @@ def test_part_tokens_match_any_section_number(tmp_path):
     )
     role = {
         "id": "x", "title": "X", "version": "v1", "date": "2026-06-01",
-        "citation_style": "numeric", "anchor": "sfia-9",
+        "anchor": "sfia-9",
         "kpi_range": {"prefix": "M", "first": 1, "last": 1},
         "competency_range": {"prefix": "C", "first": 1, "last": 1},
         "source_count": 1, "forbidden_dashes": ["—"],
@@ -153,3 +153,17 @@ def test_part_tokens_match_any_section_number(tmp_path):
     assert "## Section 5. Crosswalk Tables" in out  # crosswalk token dispatched
     assert "## 15) References" in out               # references token dispatched
     assert "§5:crosswalks" not in out and "§15:generated" not in out
+
+
+def test_cto_section14_preserves_primary_secondary_markers():
+    # The [P] (primary, x36) / [S] (secondary, x16) marker is a per-source datum that
+    # survives the citation unification (spec section 5.3). Counting in the rendered
+    # section 14 is a semantic guard independent of the byte oracle's exact positions.
+    from competency_tools.audit import slice_section
+
+    cto = Path(__file__).resolve().parents[2] / "cto-framework"
+    written = render_role(cto / "role.yaml")
+    part3 = next(p for p in written if "part3" in p.name).read_text(encoding="utf-8")
+    sec14 = slice_section(14, [part3])
+    assert sec14.count("[P]") == 36
+    assert sec14.count("[S]") == 16

@@ -30,19 +30,15 @@ _CITE_KEY = re.compile(r"\[([a-z][a-z0-9-]*)\]")
 # other unresolved slug — including a truncated single-char key — must fail
 # fast. audit's _UNRESOLVED_CITE applies the same exemption as a backstop.
 _CITE_PLACEHOLDERS = frozenset({"n"})
-# A rendered positional citation (numeric [7], or [S-07]/[S7]) — the forms _CITE_KEY
-# does NOT match. In canonical prose these are un-migrated citations (spec §3.4).
+# A positional citation token — a plain numeric [7] or a now-invalid legacy [S-07]/[S7]
+# form (only numeric [n] is produced; any s-id form in canonical prose is an un-migrated
+# or invalid citation). These are the forms _CITE_KEY does NOT match.
 _POSITIONAL_CITE = re.compile(r"\[(?:S-?)?\d+\]")
 
 
-def format_citation(style: str, n: int) -> str:
-    """Render a 1-based source position as the role's inline citation token.
-    numeric -> [7]; s-id-padded -> [S-07] (cto/cpo); s-id-bare -> [S7] (ciso)."""
-    if style == "s-id-padded":
-        return f"[S-{n:02d}]"
-    if style == "s-id-bare":
-        return f"[S{n}]"
-    return f"[{n}]"  # numeric (default)
+def format_citation(n: int) -> str:
+    """Render a 1-based citation number as the inline token, e.g. 7 -> "[7]"."""
+    return f"[{n}]"
 
 
 _DEFAULT_REF = {
@@ -90,7 +86,7 @@ def render_references(sources: Sources, ref_cfg: dict | None = None) -> str:
     return "\n".join(lines)
 
 
-def apply_citations(text: str, number_map: dict[str, int], style: str = "numeric") -> str:
+def apply_citations(text: str, number_map: dict[str, int]) -> str:
     """Rewrite ``[source-key]`` tokens to their numeric ``[n]`` citations.
 
     A lowercase-slug bracket token (see ``_CITE_KEY``) that is neither a known
@@ -110,7 +106,7 @@ def apply_citations(text: str, number_map: dict[str, int], style: str = "numeric
     def repl(m: re.Match) -> str:
         key = m.group(1)
         if key in number_map:
-            return format_citation(style, number_map[key])
+            return format_citation(number_map[key])
         if key not in _CITE_PLACEHOLDERS:
             unknown.add(key)
         return m.group(0)
@@ -234,7 +230,7 @@ def render_role(role_yaml: Path) -> list[Path]:
         cw = load_crosswalks(rc.spine_path("crosswalks.yaml"))
         names = {c.id: c.name for c in load_competencies(rc.spine_path("competencies.yaml")).competencies}
         try:
-            return apply_citations(render_crosswalks(cw, names, rc.crosswalks), number_map, rc.citation_style)
+            return apply_citations(render_crosswalks(cw, names, rc.crosswalks), number_map)
         except ValueError as e:  # hardened apply_citations (issue #10); add source context
             raise ValueError(f"crosswalks.yaml: {e}") from e
 
@@ -251,7 +247,7 @@ def render_role(role_yaml: Path) -> list[Path]:
                 if prose_id in part.normalize:
                     piece = normalize_section4(piece)
                 try:
-                    piece = apply_citations(piece, number_map, rc.citation_style)
+                    piece = apply_citations(piece, number_map)
                 except ValueError as e:
                     raise ValueError(f"{rc.prose_path(prose_id).name}: {e}") from e
             pieces.append(piece.rstrip() + "\n")  # body() semantics: uniform single trailing newline

@@ -2,7 +2,6 @@ id: cto
 title: World-Class CTO Competency Framework
 version: v1.0
 date: 2026-05-29
-citation_style: s-id-padded
 anchor: sfia-9
 kpi_range: { prefix: M, first: 1, last: 32 }
 competency_range: { prefix: C, first: 1, last: 14 }
@@ -45,13 +44,10 @@ references:
   grouped: true
   section_heading: "# 14) References"
   group_heading: "**{name}**"
-  # cto §14 entry: "{n}. (S-{sid}) {title}. {url} {marker} Accessed {date}." The sid is
-  # the source's explicit S-id (sparse/decoupled from list position; labels run to S-54
-  # over 52 entries); marker is the per-source [P]/[S] datum (render extension).
-  entry_template: "{n}. (S-{sid:02d}) {title}. {url} {marker} Accessed {date}."
-  # The §14 audit resolves inline [S-NN] against the S-ids parsed from each entry's
-  # "(S-NN)" label, NOT the leading list numeral, because the S-ids are sparse.
-  entry_id_regex: "\\(S-(\\d+)\\)"
+  # cto §14 entry: "{n}. {title}. {url} {marker} Accessed {date}." n is the positional
+  # list number; marker is the per-source [P]/[S] datum (render extension).
+  entry_template: "{n}. {title}. {url} {marker} Accessed {date}."
+  # The §14 audit resolves inline [n] against the leading positional numeral (default).
 archetypes:
   model: Four-archetype CTO model (A-01..A-04)
   view: separate
@@ -94,7 +90,7 @@ banners:
     ## Part 1 of 3: Framework and Crosswalks (Sections 1-4)
     Version 1.0 | 2026-05-29 | Calibrated to a blended A-01 / A-02 / A-03 CTO
 
-    This report is delivered in three parts. Part 1 covers the Snapshot, Executive Summary, the 14-competency Framework, and the Crosswalk Tables. Part 2 covers Assessment, the Question Bank, and the KPI/OKR Library. Part 3 covers the 90/180-day plan, operating-model and sector modifiers, the board toolkit, failure modes, glossary, references, and limitations. KPI IDs (M-XX) cited here resolve to definitions in Part 2, Section 7. Source IDs (S-XX) resolve to Part 3, Section 14.
+    This report is delivered in three parts. Part 1 covers the Snapshot, Executive Summary, the 14-competency Framework, and the Crosswalk Tables. Part 2 covers Assessment, the Question Bank, and the KPI/OKR Library. Part 3 covers the 90/180-day plan, operating-model and sector modifiers, the board toolkit, failure modes, glossary, references, and limitations. KPI IDs (M-XX) cited here resolve to definitions in Part 2, Section 7. Numeric citations [n] resolve to Part 3, Section 14.
 
     ---
   part2: |
@@ -150,20 +146,20 @@ contract_views:
       M-02 lead time for changes; M-03 change failure rate; M-09 SLO error-budget burn; M-04 failed-deployment recovery time; M-14 cloud unit cost / cost-per-transaction; M-17 technical-debt ratio; plus a bonus M-15 R&D spend as % of revenue.
   sources:
     preamble: |
-      Single source of truth for every citation in the report. Cite by the stable **S-ID** (for example `[S-07]`); reconciliation renumbers S-IDs into numbered Section 14 endnotes. **Valid S-IDs are sparse** (they run to S-54 over 52 entries, with gaps at S-40 and S-42); cite only the S-IDs listed here.
+      Single source of truth for every citation in the report. Cite by the stable **source key** (for example `[dora-2025]`); render assigns each source a positional endnote number so inline citations appear as `[n]`. **52 sources total**; cite only the keys listed here.
 
       Access date for every entry: **2026-05-29.** Every URL was fetched or resolved live this session. Type = Primary/Official (P) or Secondary (S).
 
       Integrity rules for content agents:
-      - Do NOT edit or append to this file (concurrent agents would corrupt it). To add a source, `WebFetch` the page, confirm the fact, record the access date 2026-05-29, then add a new S-ID row (set Type P or S); never cite ad hoc.
+      - Do NOT edit or append to this file (concurrent agents would corrupt it). To add a source, `WebFetch` the page, confirm the fact, record the access date 2026-05-29, then add a new source key row (set Type P or S); never cite ad hoc.
       - Never fabricate. Tag anything you cannot verify live as `[UNVERIFIED - confirm before use]`.
 
-      DORA disambiguation: S-01 (DORA 2025) and S-02 (DORA core program) are **DORA (DevOps, Four Keys)**; S-30 is **EU DORA (Digital Operational Resilience Act)**. Never write the bare term where the sense is ambiguous.
+      DORA disambiguation: dora-2025 (DORA 2025) and dora-dev (DORA core program) are **DORA (DevOps, Four Keys)**; eu-dora is **EU DORA (Digital Operational Resilience Act)**. Never write the bare term where the sense is ambiguous.
     notes: |
       ## NOTES (orchestrator; carry these into the Limitations note)
-      - **Proprietary / executive-search instruments [S-44..S-50]:** Korn Ferry, Spencer Stuart, Heidrick & Struggles, Gartner, and the editorial CTO archetype groupings are proprietary, gated, or editorial. Crosswalks (Section 4) map to PUBLIC structure only, tagged [Public-documented] or [Inferred]. Do not reproduce proprietary cluster names, archetype codes, or rubrics.
-      - **DORA performance tiers (RESOLVED 2026-05-29):** the Elite/High/Medium/Low tiers were dropped in the 2025 DORA edition, which reframed around AI-assisted software development and seven team archetypes [S-01]. Section 7 typical ranges are mostly [UNVERIFIED]; the exceptions are the DX Core 4 2024 figures (M-03, M-06, M-08) backed by [S-54].
-      - **Regulatory dates [S-29..S-31]:** confirm the EU AI Act high-risk timeline (which faced simplification/possible-delay discussion in 2025), EU DORA, and the EU Cyber Resilience Act against the current Official Journal text before board use.
+      - **Proprietary / executive-search instruments:** Korn Ferry, Spencer Stuart, Heidrick & Struggles, Gartner, and the editorial CTO archetype groupings are proprietary, gated, or editorial. Crosswalks (Section 4) map to PUBLIC structure only, tagged [Public-documented] or [Inferred]. Do not reproduce proprietary cluster names, archetype codes, or rubrics.
+      - **DORA performance tiers (RESOLVED 2026-05-29):** the Elite/High/Medium/Low tiers were dropped in the 2025 DORA edition, which reframed around AI-assisted software development and seven team archetypes [dora-2025]. Section 7 typical ranges are mostly [UNVERIFIED]; the exceptions are the DX Core 4 2024 figures (M-03, M-06, M-08) backed by [dx-core-4-benchmarks].
+      - **Regulatory dates:** confirm the EU AI Act high-risk timeline (which faced simplification/possible-delay discussion in 2025), EU DORA, and the EU Cyber Resilience Act against the current Official Journal text before board use.
   archetypes:
     preamble: |
       The CTO is the most heterogeneous technology C-suite role; this report reads every competency through a four-archetype model (A-01..A-04), handled per the Crosswalk Integrity Protocol (public taxonomy structure only, no proprietary reproduction). **A-IDs are locked; never rename or renumber.** The report is calibrated to a blended A-01 / A-02 / A-03 CTO; A-04 (R&D / deep-tech) is a weighting modifier. Every Section 3 competency carries a one-line archetype-weighting note using these IDs. The default competency-weighting profile and stage/model modifiers live in Section 3 and Section 1.

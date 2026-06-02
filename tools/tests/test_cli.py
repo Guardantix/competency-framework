@@ -24,7 +24,7 @@ def test_validate_prose_citations_flags_positional_and_unknown(tmp_path):
     )
     role = {
         "id": "t", "title": "T", "version": "v1", "date": "2026-05-29",
-        "citation_style": "numeric", "anchor": "sfia-9",
+        "anchor": "sfia-9",
         "kpi_range": {"prefix": "M", "first": 1, "last": 1},
         "competency_range": {"prefix": "C", "first": 1, "last": 1},
         "source_count": 1, "forbidden_dashes": ["—"], "term_rules": [],
