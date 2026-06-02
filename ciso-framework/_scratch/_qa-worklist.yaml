@@ -12,7 +12,7 @@ inputs:
     prose/sections8-13.md: sha256:5b9e336169d849398f64decb5127f5694870517217835408bedcf5acf83f493a
 sources:
 - key: nist-csf
-  citation_label: '[S1]'
+  citation_label: '[1]'
   url: https://www.nist.gov/cyberframework
   group: Standards and frameworks
   claim: NIST Cybersecurity Framework (CSF) 2.0, 2024 (six functions including the
@@ -20,21 +20,21 @@ sources:
   volatility_class: nist-version
   tier: deep
 - key: nist-800-37
-  citation_label: '[S2]'
+  citation_label: '[2]'
   url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
   group: Standards and frameworks
   claim: NIST SP 800-37 Rev. 2, Risk Management Framework, 2018.
   volatility_class: nist-version
   tier: deep
 - key: nist-800-53
-  citation_label: '[S3]'
+  citation_label: '[3]'
   url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
   group: Standards and frameworks
   claim: NIST SP 800-53 Rev. 5, Security and Privacy Controls.
   volatility_class: nist-version
   tier: deep
 - key: nist-800-61
-  citation_label: '[S4]'
+  citation_label: '[4]'
   url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
   group: Standards and frameworks
   claim: NIST SP 800-61 Rev. 3, Incident Response Recommendations (a CSF 2.0 Community
@@ -42,70 +42,70 @@ sources:
   volatility_class: nist-version
   tier: deep
 - key: nist-800-160
-  citation_label: '[S5]'
+  citation_label: '[5]'
   url: https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final
   group: Standards and frameworks
   claim: NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems, 2022.
   volatility_class: nist-version
   tier: deep
 - key: nist-800-171
-  citation_label: '[S6]'
+  citation_label: '[6]'
   url: https://csrc.nist.gov/pubs/sp/800/171/r3/final
   group: Standards and frameworks
   claim: NIST SP 800-171 Rev. 3, Protecting Controlled Unclassified Information, 2024.
   volatility_class: nist-version
   tier: deep
 - key: nist-ssdf
-  citation_label: '[S7]'
+  citation_label: '[7]'
   url: https://csrc.nist.gov/pubs/sp/800/218/final
   group: Standards and frameworks
   claim: NIST SP 800-218, Secure Software Development Framework (SSDF) v1.1, 2022.
   volatility_class: nist-version
   tier: deep
 - key: nist-ai-rmf
-  citation_label: '[S8]'
+  citation_label: '[8]'
   url: https://www.nist.gov/itl/ai-risk-management-framework
   group: Standards and frameworks
   claim: NIST AI Risk Management Framework (AI RMF 1.0, AI 100-1), 2023.
   volatility_class: nist-version
   tier: deep
 - key: nist-nice
-  citation_label: '[S9]'
+  citation_label: '[9]'
   url: https://csrc.nist.gov/pubs/sp/800/181/r1/final
   group: Standards and frameworks
   claim: NIST NICE Workforce Framework for Cybersecurity (SP 800-181 Rev. 1), 2020.
   volatility_class: nist-version
   tier: deep
 - key: iso-27001
-  citation_label: '[S10]'
+  citation_label: '[10]'
   url: https://www.iso.org/standard/27001
   group: Standards and frameworks
   claim: ISO/IEC 27001:2022, Information security management systems.
   volatility_class: iso-version
   tier: deep
 - key: iso-27002
-  citation_label: '[S11]'
+  citation_label: '[11]'
   url: https://www.iso.org/standard/75652.html
   group: Standards and frameworks
   claim: ISO/IEC 27002:2022, Information security controls (93 controls, 4 themes).
   volatility_class: iso-version
   tier: deep
 - key: iso-42001
-  citation_label: '[S12]'
+  citation_label: '[12]'
   url: https://www.iso.org/standard/42001
   group: Standards and frameworks
   claim: ISO/IEC 42001:2023, Artificial Intelligence Management System.
   volatility_class: iso-version
   tier: deep
 - key: cobit
-  citation_label: '[S13]'
+  citation_label: '[13]'
   url: https://www.isaca.org/resources/cobit
   group: Standards and frameworks
   claim: ISACA COBIT 2019 (40 governance and management objectives, 5 domains).
   volatility_class: null
   tier: cheap
 - key: cis-controls
-  citation_label: '[S14]'
+  citation_label: '[14]'
   url: https://www.cisecurity.org/controls/v8-1
   group: Standards and frameworks
   claim: CIS Critical Security Controls v8.1, 2024 (18 Controls; adds a Governance
@@ -113,14 +113,14 @@ sources:
   volatility_class: null
   tier: cheap
 - key: fair
-  citation_label: '[S15]'
+  citation_label: '[15]'
   url: https://www.opengroup.org/open-fair
   group: Standards and frameworks
   claim: FAIR / Open FAIR Body of Knowledge (Open Group; FAIR Institute).
   volatility_class: credential-bok
   tier: deep
 - key: eu-nis2
-  citation_label: '[S16]'
+  citation_label: '[16]'
   url: https://digital-strategy.ec.europa.eu/en/policies/nis2-directive
   group: Regulators and authorities
   claim: EU NIS2 Directive (Directive (EU) 2022/2555); transposition deadline 17 Oct
@@ -128,28 +128,28 @@ sources:
   volatility_class: null
   tier: cheap
 - key: eu-dora
-  citation_label: '[S17]'
+  citation_label: '[17]'
   url: https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora
   group: Regulators and authorities
   claim: EU DORA (Regulation (EU) 2022/2554); applies from 17 Jan 2025.
   volatility_class: null
   tier: cheap
 - key: eu-ai-act
-  citation_label: '[S18]'
+  citation_label: '[18]'
   url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
   group: Regulators and authorities
   claim: EU AI Act (Regulation (EU) 2024/1689); phased application from 2 Feb 2025.
   volatility_class: eu-ai-act
   tier: deep
 - key: gdpr
-  citation_label: '[S19]'
+  citation_label: '[19]'
   url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
   group: Regulators and authorities
   claim: EU GDPR (Regulation (EU) 2016/679); applicable since 25 May 2018.
   volatility_class: null
   tier: cheap
 - key: sec-cyber-disclosure
-  citation_label: '[S20]'
+  citation_label: '[20]'
   url: https://www.sec.gov/newsroom/press-releases/2023-139
   group: Regulators and authorities
   claim: US SEC Cybersecurity Disclosure Rules, 2023 (Form 8-K Item 1.05; Reg S-K
@@ -157,7 +157,7 @@ sources:
   volatility_class: null
   tier: cheap
 - key: hipaa-security-rule
-  citation_label: '[S21]'
+  citation_label: '[21]'
   url: https://www.hhs.gov/hipaa/for-professionals/security/index.html
   group: Regulators and authorities
   claim: HIPAA Security Rule (45 CFR Part 164 Subpart C), current; Dec 2024 NPRM is
@@ -165,42 +165,42 @@ sources:
   volatility_class: null
   tier: cheap
 - key: pci-dss
-  citation_label: '[S22]'
+  citation_label: '[22]'
   url: https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1
   group: Regulators and authorities
   claim: PCI DSS v4.0.1, 2024; future-dated v4.x requirements effective 31 Mar 2025.
   volatility_class: pci-dss-date
   tier: deep
 - key: cisa-ztmm
-  citation_label: '[S23]'
+  citation_label: '[23]'
   url: https://www.cisa.gov/resources-tools/resources/zero-trust-maturity-model
   group: Regulators and authorities
   claim: CISA Zero Trust Maturity Model v2.0, 2023 (five pillars).
   volatility_class: null
   tier: cheap
 - key: cisa-cpg
-  citation_label: '[S24]'
+  citation_label: '[24]'
   url: https://www.cisa.gov/cross-sector-cybersecurity-performance-goals
   group: Regulators and authorities
   claim: CISA Cross-Sector Cybersecurity Performance Goals (CPGs).
   volatility_class: null
   tier: cheap
 - key: enisa-threat-landscape
-  citation_label: '[S25]'
+  citation_label: '[25]'
   url: https://www.enisa.europa.eu/publications/enisa-threat-landscape-2025
   group: Regulators and authorities
   claim: ENISA Threat Landscape 2025, Oct 2025.
   volatility_class: null
   tier: cheap
 - key: ncsc-board-toolkit
-  citation_label: '[S26]'
+  citation_label: '[26]'
   url: https://www.ncsc.gov.uk/collection/board-toolkit
   group: Regulators and authorities
   claim: UK NCSC Cyber Security Toolkit for Boards.
   volatility_class: null
   tier: cheap
 - key: nacd-cyber-handbook
-  citation_label: '[S27]'
+  citation_label: '[27]'
   url: https://www.nacdonline.org/all-governance/governance-resources/governance-research/director-handbooks/nacd-directors-handbook-on-cyber-risk-oversight/
   group: Governance and board
   claim: NACD / ISA Director's Handbook on Cyber-Risk Oversight, 2023 edition (six
@@ -208,35 +208,35 @@ sources:
   volatility_class: null
   tier: cheap
 - key: mit-cisr
-  citation_label: '[S28]'
+  citation_label: '[28]'
   url: https://cisr.mit.edu/
   group: Governance and board
   claim: MIT CISR / Cybersecurity at MIT Sloan (CAMS), board cyber-governance research.
   volatility_class: null
   tier: cheap
 - key: wef-cyber-outlook
-  citation_label: '[S29]'
+  citation_label: '[29]'
   url: https://www.weforum.org/publications/global-cybersecurity-outlook-2026/
   group: Governance and board
   claim: WEF Global Cybersecurity Outlook 2026 (with Accenture), Jan 2026.
   volatility_class: null
   tier: cheap
 - key: verizon-dbir
-  citation_label: '[S30]'
+  citation_label: '[30]'
   url: https://www.verizon.com/business/resources/reports/dbir/
   group: Benchmarks and workforce
   claim: Verizon 2025 Data Breach Investigations Report (DBIR), 18th annual edition.
   volatility_class: null
   tier: cheap
 - key: isc2-workforce
-  citation_label: '[S31]'
+  citation_label: '[31]'
   url: https://www.isc2.org/Insights/2025/12/2025-ISC2-Cybersecurity-Workforce-Study
   group: Benchmarks and workforce
   claim: ISC2 Cybersecurity Workforce Study 2025, Dec 2025 (skills-gap focus).
   volatility_class: null
   tier: cheap
 - key: ibm-breach-cost
-  citation_label: '[S35]'
+  citation_label: '[32]'
   url: https://www.ibm.com/reports/data-breach
   group: Benchmarks and workforce
   claim: IBM Cost of a Data Breach Report 2025 (global average US$4.44M; ~241-day
@@ -244,7 +244,7 @@ sources:
   volatility_class: null
   tier: cheap
 - key: ians-budget-benchmark
-  citation_label: '[S36]'
+  citation_label: '[33]'
   url: https://www.prnewswire.com/news-releases/ians-research-and-artico-search-release-security-budget-benchmark-report-302521455.html
   group: Benchmarks and workforce
   claim: IANS Research and Artico Search, 2025 Security Budget Benchmark (security
@@ -252,7 +252,7 @@ sources:
   volatility_class: adoption-stat
   tier: deep
 - key: korn-ferry
-  citation_label: '[S32]'
+  citation_label: '[34]'
   url: https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
   group: Executive-search and leadership (public structure only, per the Crosswalk
     Integrity Protocol)
@@ -261,7 +261,7 @@ sources:
   volatility_class: null
   tier: cheap
 - key: spencer-stuart
-  citation_label: '[S33]'
+  citation_label: '[35]'
   url: https://www.spencerstuart.com/what-we-do/functional-roles/technology-officer/chief-information-security-officer
   group: Executive-search and leadership (public structure only, per the Crosswalk
     Integrity Protocol)
@@ -269,7 +269,7 @@ sources:
   volatility_class: null
   tier: cheap
 - key: gartner-odm
-  citation_label: '[S34]'
+  citation_label: '[36]'
   url: https://www.gartner.com/en/information-technology/glossary/outcome-driven-metrics
   group: Executive-search and leadership (public structure only, per the Crosswalk
     Integrity Protocol)

@@ -3,7 +3,7 @@
 # note_column: false on all four tables (CISO has no Note column).
 # separator_style: padded (role.yaml crosswalks block) — dash run = len(header)+2.
 # competency_cell: "{id}" — cells render as bare C-01, no name.
-# Citation keys map to [S#] at render time via the sources spine (s-id-bare).
+# Citation keys map to [n] at render time via the sources spine.
 # All cells are either `basis: inferred` or `basis: public-documented`; `basis: none`
 # is not used. Competency names are NOT stored here; they are looked up from
 # spine/competencies.yaml at render time.

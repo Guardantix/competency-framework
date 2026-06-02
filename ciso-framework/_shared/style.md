@@ -12,7 +12,7 @@ reconciliation pass. Violations will be corrected, so comply at source.
    lists). Paraphrase public summaries within fair use. Any quotation must be short (under ~25
    words) and attributed to a `sources.md` ID.
 3. **No fabricated citations.** Never invent URLs, dates, statistics, or sources. Cite only by
-   ID from `_shared/sources.md` (e.g., `[S4]`). If you need a fact not covered, verify it live
+   source key from `_shared/sources.md` (e.g., `[nist-csf]`). If you need a fact not covered, verify it live
    (WebSearch/WebFetch), then report the new source in your `_scratch` manifest for the
    orchestrator to merge. Do NOT write to any file in `_shared/`. If a fact cannot be verified
    live, write `[UNVERIFIED - confirm before use]` instead of inventing a source.
