@@ -9,42 +9,42 @@
 
 | key | label | status | proposed tag | observed |
 |---|---|---|---|---|
-| nist-csf | [1] | ok |  | The NIST Cybersecurity Framework page confirms CSF 2.0 (finalized February 2024) and the six-function structure including the new Govern function. |
-| nist-800-37 | [2] | ok |  | The CSRC page confirms NIST SP 800-37 Rev. 2, Risk Management Framework, published December 2018. |
-| nist-800-53 | [3] | ok |  | The CSRC page confirms NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations. |
-| nist-800-61 | [4] | ok |  | The CSRC page confirms NIST SP 800-61 Rev. 3, a CSF 2.0 Community Profile, published April 2025. |
-| nist-800-160 | [5] | ok |  | The CSRC page confirms NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems, published November 2022. |
-| nist-800-171 | [6] | ok |  | The CSRC page confirms NIST SP 800-171 Rev. 3, Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations, published May 2024. |
-| nist-ssdf | [7] | ok |  | The CSRC page confirms NIST SP 800-218, Secure Software Development Framework (SSDF) Version 1.1, published February 2022. |
-| nist-ai-rmf | [8] | ok |  | The NIST page confirms the AI Risk Management Framework (AI RMF 1.0, NIST.AI.100-1), released January 26, 2023. |
-| nist-nice | [9] | ok |  | The CSRC page confirms NIST SP 800-181 Rev. 1, Workforce Framework for Cybersecurity (NICE Framework), published November 2020. |
-| iso-27001 | [10] | ok |  | ISO.org blocked direct fetch (403); web search confirms ISO/IEC 27001:2022 Information security management systems is the current edition listed at the iso.org/standard/27001 URL. |
-| iso-27002 | [11] | ok |  | ISO.org blocked direct fetch (403); web search confirms ISO/IEC 27002:2022 Information security controls, consolidating into 93 controls across 4 themes. |
-| iso-42001 | [12] | ok |  | ISO.org blocked direct fetch (403); web search confirms ISO/IEC 42001:2023, the AI management system standard introduced December 2023. |
-| cobit | [13] | ok |  | The ISACA COBIT page confirms COBIT 2019 with the Core Model and its 40 governance/management objectives. |
-| cis-controls | [14] | ok |  | The CIS page confirms CIS Critical Security Controls Version 8.1 (released June 2024), 18 controls with the added Govern security function aligned to NIST CSF 2.0. |
-| fair | [15] | ok |  | The Open Group page confirms the Open FAIR (Factor Analysis of Information Risk) Body of Knowledge, comprising the O-RA and O-RT standards. |
-| eu-nis2 | [16] | ok |  | Page is the EU NIS2 Directive (Directive (EU) 2022/2555) and states the 17 Oct 2024 transposition deadline. |
-| eu-dora | [17] | ok |  | ESMA page confirms EU DORA (Regulation (EU) 2022/2554) applies as of 17 January 2025. |
-| eu-ai-act | [18] | ok |  | Commission page confirms the EU AI Act (Regulation (EU) 2024/1689) with phased application; prohibited-practices and AI-literacy obligations apply from 2 February 2025. |
-| gdpr | [19] | ok |  | EUR-Lex shows Regulation (EU) 2016/679 (GDPR) in force; the 25 May 2018 applicability date is fixed by Article 99 (well-established). |
-| sec-cyber-disclosure | [20] | ok |  | SEC.gov press release blocks automated fetch (403); search confirms the 2023 rules, Form 8-K Item 1.05 due four business days after a materiality determination, and Reg S-K Item 106. |
-| hipaa-security-rule | [21] | ok |  | HHS page blocks automated fetch (403); search confirms the HIPAA Security Rule (45 CFR Part 164 Subpart C) and that the Dec 2024 NPRM is proposed (comments due 7 Mar 2025), not final. |
-| pci-dss | [22] | ok |  | PCI SSC blog confirms PCI DSS v4.0.1 (June 2024) and that the limited revision does not change the 31 March 2025 effective date for the future-dated v4.x new requirements. |
-| cisa-ztmm | [23] | ok |  | CISA page blocks automated fetch (403); search confirms CISA Zero Trust Maturity Model Version 2.0 (April 2023) with five pillars (Identity, Devices, Networks, Applications and Workloads, Data). |
-| cisa-cpg | [24] | ok |  | CISA page blocks automated fetch (403); search confirms the CISA Cross-Sector Cybersecurity Performance Goals (CPGs) at the cited URL (a CPG 2.0 was released Dec 2025, but the page still names the CPGs). |
-| enisa-threat-landscape | [25] | ok |  | ENISA page confirms the ENISA Threat Landscape 2025 with a publication date of 1 October 2025. |
-| ncsc-board-toolkit | [26] | ok |  | NCSC page confirms the UK NCSC Cyber Security Toolkit for Boards (Board Toolkit). |
-| nacd-cyber-handbook | [27] | ok |  | NACD site serves a 404 to automated fetch, but search confirms the cited URL is live and names the NACD/ISA Director's Handbook on Cyber-Risk Oversight (2023 edition), which adds a sixth core principle to the prior five. |
-| mit-cisr | [28] | ok |  | Site confirms MIT CISR (Center for Information Systems Research) at MIT Sloan, the cited governance/digital research center. |
-| wef-cyber-outlook | [29] | ok |  | WEF page blocks automated fetch (403); search confirms the WEF Global Cybersecurity Outlook 2026 (with Accenture) and the 94%-of-leaders-name-AI-as-the-most-significant-driver statistic. |
-| verizon-dbir | [30] | changed | [Volatile - verified June 2026, reverify before use] | The DBIR landing URL now serves the 2026 Data Breach Investigations Report; the cited 2025 (18th annual) edition has rolled over to the next year's report at the same URL. |
-| isc2-workforce | [31] | ok |  | ISC2 page confirms the 2025 ISC2 Cybersecurity Workforce Study, published 4 December 2025, with a skills-gap focus. |
-| ibm-breach-cost | [32] | ok |  | IBM page blocks automated fetch (403); search confirms the IBM Cost of a Data Breach Report 2025 with a USD 4.44M global average and a 241-day mean breach lifecycle. |
-| ians-budget-benchmark | [33] | ok |  | PR Newswire release confirms the IANS Research / Artico Search 2025 Security Budget Benchmark report and the security-as-10.9%-of-IT-spend figure (down from 11.9%). |
-| korn-ferry | [34] | ok |  | Korn Ferry page confirms the Leadership Architect instrument and its 38 competencies (the public 4 Factors / 12 Clusters / 38 Competencies structure); page resolves and names the same instrument. |
-| spencer-stuart | [35] | ok |  | Spencer Stuart page confirms the public CISO-role / board-readiness content the source cites. |
-| gartner-odm | [36] | ok |  | Gartner page blocks automated fetch (403); search confirms the Gartner IT glossary entry for Outcome-Driven Metrics (ODM). |
+| nist-csf | [S1] | ok |  | The NIST Cybersecurity Framework page confirms CSF 2.0 (finalized February 2024) and the six-function structure including the new Govern function. |
+| nist-800-37 | [S2] | ok |  | The CSRC page confirms NIST SP 800-37 Rev. 2, Risk Management Framework, published December 2018. |
+| nist-800-53 | [S3] | ok |  | The CSRC page confirms NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations. |
+| nist-800-61 | [S4] | ok |  | The CSRC page confirms NIST SP 800-61 Rev. 3, a CSF 2.0 Community Profile, published April 2025. |
+| nist-800-160 | [S5] | ok |  | The CSRC page confirms NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems, published November 2022. |
+| nist-800-171 | [S6] | ok |  | The CSRC page confirms NIST SP 800-171 Rev. 3, Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations, published May 2024. |
+| nist-ssdf | [S7] | ok |  | The CSRC page confirms NIST SP 800-218, Secure Software Development Framework (SSDF) Version 1.1, published February 2022. |
+| nist-ai-rmf | [S8] | ok |  | The NIST page confirms the AI Risk Management Framework (AI RMF 1.0, NIST.AI.100-1), released January 26, 2023. |
+| nist-nice | [S9] | ok |  | The CSRC page confirms NIST SP 800-181 Rev. 1, Workforce Framework for Cybersecurity (NICE Framework), published November 2020. |
+| iso-27001 | [S10] | ok |  | ISO.org blocked direct fetch (403); web search confirms ISO/IEC 27001:2022 Information security management systems is the current edition listed at the iso.org/standard/27001 URL. |
+| iso-27002 | [S11] | ok |  | ISO.org blocked direct fetch (403); web search confirms ISO/IEC 27002:2022 Information security controls, consolidating into 93 controls across 4 themes. |
+| iso-42001 | [S12] | ok |  | ISO.org blocked direct fetch (403); web search confirms ISO/IEC 42001:2023, the AI management system standard introduced December 2023. |
+| cobit | [S13] | ok |  | The ISACA COBIT page confirms COBIT 2019 with the Core Model and its 40 governance/management objectives. |
+| cis-controls | [S14] | ok |  | The CIS page confirms CIS Critical Security Controls Version 8.1 (released June 2024), 18 controls with the added Govern security function aligned to NIST CSF 2.0. |
+| fair | [S15] | ok |  | The Open Group page confirms the Open FAIR (Factor Analysis of Information Risk) Body of Knowledge, comprising the O-RA and O-RT standards. |
+| eu-nis2 | [S16] | ok |  | Page is the EU NIS2 Directive (Directive (EU) 2022/2555) and states the 17 Oct 2024 transposition deadline. |
+| eu-dora | [S17] | ok |  | ESMA page confirms EU DORA (Regulation (EU) 2022/2554) applies as of 17 January 2025. |
+| eu-ai-act | [S18] | ok |  | Commission page confirms the EU AI Act (Regulation (EU) 2024/1689) with phased application; prohibited-practices and AI-literacy obligations apply from 2 February 2025. |
+| gdpr | [S19] | ok |  | EUR-Lex shows Regulation (EU) 2016/679 (GDPR) in force; the 25 May 2018 applicability date is fixed by Article 99 (well-established). |
+| sec-cyber-disclosure | [S20] | ok |  | SEC.gov press release blocks automated fetch (403); search confirms the 2023 rules, Form 8-K Item 1.05 due four business days after a materiality determination, and Reg S-K Item 106. |
+| hipaa-security-rule | [S21] | ok |  | HHS page blocks automated fetch (403); search confirms the HIPAA Security Rule (45 CFR Part 164 Subpart C) and that the Dec 2024 NPRM is proposed (comments due 7 Mar 2025), not final. |
+| pci-dss | [S22] | ok |  | PCI SSC blog confirms PCI DSS v4.0.1 (June 2024) and that the limited revision does not change the 31 March 2025 effective date for the future-dated v4.x new requirements. |
+| cisa-ztmm | [S23] | ok |  | CISA page blocks automated fetch (403); search confirms CISA Zero Trust Maturity Model Version 2.0 (April 2023) with five pillars (Identity, Devices, Networks, Applications and Workloads, Data). |
+| cisa-cpg | [S24] | ok |  | CISA page blocks automated fetch (403); search confirms the CISA Cross-Sector Cybersecurity Performance Goals (CPGs) at the cited URL (a CPG 2.0 was released Dec 2025, but the page still names the CPGs). |
+| enisa-threat-landscape | [S25] | ok |  | ENISA page confirms the ENISA Threat Landscape 2025 with a publication date of 1 October 2025. |
+| ncsc-board-toolkit | [S26] | ok |  | NCSC page confirms the UK NCSC Cyber Security Toolkit for Boards (Board Toolkit). |
+| nacd-cyber-handbook | [S27] | ok |  | NACD site serves a 404 to automated fetch, but search confirms the cited URL is live and names the NACD/ISA Director's Handbook on Cyber-Risk Oversight (2023 edition), which adds a sixth core principle to the prior five. |
+| mit-cisr | [S28] | ok |  | Site confirms MIT CISR (Center for Information Systems Research) at MIT Sloan, the cited governance/digital research center. |
+| wef-cyber-outlook | [S29] | ok |  | WEF page blocks automated fetch (403); search confirms the WEF Global Cybersecurity Outlook 2026 (with Accenture) and the 94%-of-leaders-name-AI-as-the-most-significant-driver statistic. |
+| verizon-dbir | [S30] | changed | [Volatile - verified June 2026, reverify before use] | The DBIR landing URL now serves the 2026 Data Breach Investigations Report; the cited 2025 (18th annual) edition has rolled over to the next year's report at the same URL. |
+| isc2-workforce | [S31] | ok |  | ISC2 page confirms the 2025 ISC2 Cybersecurity Workforce Study, published 4 December 2025, with a skills-gap focus. |
+| ibm-breach-cost | [S35] | ok |  | IBM page blocks automated fetch (403); search confirms the IBM Cost of a Data Breach Report 2025 with a USD 4.44M global average and a 241-day mean breach lifecycle. |
+| ians-budget-benchmark | [S36] | ok |  | PR Newswire release confirms the IANS Research / Artico Search 2025 Security Budget Benchmark report and the security-as-10.9%-of-IT-spend figure (down from 11.9%). |
+| korn-ferry | [S32] | ok |  | Korn Ferry page confirms the Leadership Architect instrument and its 38 competencies (the public 4 Factors / 12 Clusters / 38 Competencies structure); page resolves and names the same instrument. |
+| spencer-stuart | [S33] | ok |  | Spencer Stuart page confirms the public CISO-role / board-readiness content the source cites. |
+| gartner-odm | [S34] | ok |  | Gartner page blocks automated fetch (403); search confirms the Gartner IT glossary entry for Outcome-Driven Metrics (ODM). |
 
 ## Flagged prose claims
 
