@@ -35,22 +35,23 @@ The toolchain lives in `tools/` as the `competency_tools` package. It targets **
 and `ruff`.
 
 ```bash
-cd tools
 python3 -m venv .venv && source .venv/bin/activate   # optional but recommended
 pip install pyyaml pytest ruff
 ```
 
 No build or install step is required — the CLI runs as a module from the `tools/` directory
 (`python3 -m competency_tools.cli …`), and pytest is configured to find the package via
-`pythonpath = ["."]`. (An editable install, `pip install -e .`, is optional and pulls in
+`pythonpath = ["."]`. (An editable install, `pip install -e tools`, is optional and pulls in
 PyYAML for you.)
 
-> **Run the tooling from `tools/`.** Every `make` target and CLI invocation assumes the
-> current directory is `tools/`. The `Makefile` lives there.
+> **Where to run things.** Run `make` targets from the **repository root** — the `Makefile`
+> lives there and each target `cd`s into `tools/` for you. Run the bare CLI
+> (`python3 -m competency_tools.cli …`) from **`tools/`**, where the `competency_tools`
+> package is.
 
 ## 4. Run your first check
 
-From `tools/`:
+From the repository root:
 
 ```bash
 make check ROLE=cio
@@ -82,7 +83,8 @@ and prose render to. That round-trip is the core invariant of the data shape; se
 
 ## Command quick reference
 
-All from `tools/`. Swap `ROLE=cio` for any of `cio cto cpo ciso coo caio`.
+Run `make` from the repository root (each target `cd`s into `tools/`). Swap `ROLE=cio` for
+any of `cio cto cpo ciso coo caio`.
 
 | Command | What it does |
 |---|---|
