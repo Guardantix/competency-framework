@@ -83,11 +83,12 @@ def citation_failures(entry_id_regex: str, source_count: int,
     if len(refs14) != source_count:
         fails.append(f"Section 14 has {len(refs14)} entries, expected {source_count}")
     # The valid id range is the set actually DEFINED in §14 (refs14), not 1..count:
-    # S-id labels can be SPARSE — cto's §14 has 52 entries but labels run to S-54
-    # (gaps at 40/42), so an upper bound of source_count would false-fail [S-54].
-    # `dangling` already catches any unresolved id; the range arm keeps a distinct
-    # message for an id below 1 or above the highest §14 label. For a dense numeric
-    # role max(refs14) == source_count, so cio is unchanged.
+    # a role can number §14 by a decoupled sid — coo uses `{sid}` labels that are
+    # non-contiguous (e.g. a label of 53 while source_count is smaller), so bounding
+    # at source_count would false-fail such a label. `dangling` already catches any
+    # unresolved id; the range arm keeps a distinct message for an id below 1 or above
+    # the highest §14 label. For a dense positional role max(refs14) == source_count,
+    # so cio is unchanged.
     max_id = max(refs14) if refs14 else source_count
     oor = sorted(n for n in cites if n < 1 or n > max_id)
     if oor:
@@ -172,7 +173,7 @@ def audit_role(role_yaml: Path) -> list[str]:
         fail.append(f"missing competency headings: {miss}")
 
     # 6. citation resolution. Unresolved lowercase keys must not leak (style-independent),
-    #    then style/width-safe numeric resolution of the role's inline tokens to §14.
+    #    then width-safe numeric resolution of the role's inline tokens to §14.
     unresolved = sorted(set(_UNRESOLVED_CITE.findall(whole)) - _CITE_PLACEHOLDERS)
     if unresolved:
         fail.append(f"unresolved citation keys in output: {unresolved}")

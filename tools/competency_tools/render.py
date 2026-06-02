@@ -30,8 +30,9 @@ _CITE_KEY = re.compile(r"\[([a-z][a-z0-9-]*)\]")
 # other unresolved slug — including a truncated single-char key — must fail
 # fast. audit's _UNRESOLVED_CITE applies the same exemption as a backstop.
 _CITE_PLACEHOLDERS = frozenset({"n"})
-# A rendered positional citation (numeric [7], or [S-07]/[S7]) — the forms _CITE_KEY
-# does NOT match. In canonical prose these are un-migrated citations (spec §3.4).
+# A positional citation token — a plain numeric [7] or a now-invalid legacy [S-07]/[S7]
+# form (only numeric [n] is produced; any s-id form in canonical prose is an un-migrated
+# or invalid citation). These are the forms _CITE_KEY does NOT match.
 _POSITIONAL_CITE = re.compile(r"\[(?:S-?)?\d+\]")
 
 
