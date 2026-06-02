@@ -1,0 +1,325 @@
+access_date: 2026-06-01
+intro: "Numbered endnotes, grouped by type. Every citation in this report resolves to an entry here. All URLs were fetched or resolved live on the access date shown (2026-06-01). Because the Chief AI Officer role and its surrounding standards and regulations move on a timescale of months, items that can plausibly change within 6 to 12 months carry a [Volatile - verified June 2026, reverify before use] flag. Prevalence and adoption figures are cited with their sample and date; where two reputable sources disagree, the spread is reported rather than an average."
+groups:
+  - name: AI risk, management and governance standards
+    sources:
+      - key: nist-ai-rmf
+        title: "NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1)"
+        publisher: NIST
+        url: https://www.nist.gov/itl/ai-risk-management-framework
+        ref_note: "January 2023; voluntary, structured around Govern, Map, Measure, Manage. The de facto US governance baseline US regulators cite by reference."
+        confidence: High
+      - key: nist-ai-genai-profile
+        title: "NIST Generative AI Profile (NIST AI 600-1)"
+        publisher: NIST
+        url: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
+        ref_note: "July 2024; companion to AI RMF 1.0 mapping generative-AI risks to the four RMF functions."
+        confidence: High
+      - key: nist-ai-100-2
+        title: "NIST Adversarial Machine Learning: A Taxonomy and Terminology (NIST AI 100-2 E2025)"
+        publisher: NIST
+        url: https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+        ref_note: "March 2025 edition, superseding the 2023 edition; classifies evasion, poisoning, privacy and abuse attacks across predictive and generative AI. [Volatile - verified June 2026, reverify before use: NIST plans annual editions.]"
+        confidence: High
+      - key: iso-42001
+        title: "ISO/IEC 42001:2023, Artificial intelligence management system (AIMS)"
+        publisher: ISO/IEC JTC 1/SC 42
+        url: https://www.iso.org/standard/42001
+        ref_note: "The first certifiable international AI management-system standard; the AI analogue of ISO/IEC 27001."
+        confidence: High
+      - key: iso-23894
+        title: "ISO/IEC 23894:2023, AI guidance on risk management"
+        publisher: ISO/IEC JTC 1/SC 42
+        url: https://www.iso.org/standard/77304.html
+        ref_note: "AI-specific risk guidance complementing ISO 31000; intended companion to ISO/IEC 42001."
+        confidence: High
+      - key: iso-22989
+        title: "ISO/IEC 22989:2022, AI concepts and terminology"
+        publisher: ISO/IEC JTC 1/SC 42
+        url: https://www.iso.org/standard/74296.html
+        ref_note: "The common AI vocabulary underpinning the SC 42 standards family."
+        confidence: High
+      - key: iso-38507
+        title: "ISO/IEC 38507:2022, Governance implications of the use of AI by organizations"
+        publisher: ISO/IEC JTC 1/SC 40
+        url: https://www.iso.org/standard/56641.html
+        ref_note: "Extends IT governance (ISO/IEC 38500 family) to AI, including selection of human-oversight models for the governing body."
+        confidence: High
+      - key: oecd-ai-principles
+        title: "OECD Recommendation on Artificial Intelligence (AI Principles)"
+        publisher: OECD
+        url: https://oecd.ai/en/ai-principles
+        ref_note: "Originally 2019, updated May 2024 (sustainability, bias, GPAI); 47 adherents including the EU and US; five values-based principles and five policy recommendations."
+        confidence: High
+      - key: unesco-ai-ethics
+        title: "UNESCO Recommendation on the Ethics of Artificial Intelligence"
+        publisher: UNESCO
+        url: https://www.unesco.org/en/artificial-intelligence/recommendation-ethics
+        ref_note: "November 2021; the first global normative instrument on AI ethics, adopted by all 193 member states, with 11 policy action areas."
+        confidence: High
+      - key: csa-aicm
+        title: "CSA AI Controls Matrix (AICM)"
+        publisher: Cloud Security Alliance
+        url: https://cloudsecurityalliance.org/artifacts/ai-controls-matrix
+        ref_note: "v1.0 (July 2025); 243 control objectives across 18 domains, aligned to ISO 42001, ISO 27001 and NIST AI RMF. [Volatile - verified June 2026, reverify before use: active roadmap.]"
+        confidence: High
+  - name: AI security
+    sources:
+      - key: owasp-llm-top10
+        title: "OWASP Top 10 for LLM Applications 2025"
+        publisher: OWASP GenAI Security Project
+        url: https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/
+        ref_note: "Released November 2024; the ten most critical LLM risks (prompt injection, sensitive-information disclosure, supply chain, data and model poisoning, excessive agency, and more). [Volatile - verified June 2026, reverify before use: OWASP revises this list.]"
+        confidence: High
+        claim_anchor: true
+      - key: owasp-agentic-top10
+        title: "OWASP Top 10 for Agentic AI Applications 2026"
+        publisher: OWASP GenAI Security Project
+        url: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+        ref_note: "December 2025; agent-specific risks (goal hijack, tool misuse, identity and privilege abuse, memory and context poisoning, rogue agents). [Volatile - verified June 2026, reverify before use: first edition, cadence not yet set.]"
+        confidence: High
+        claim_anchor: true
+      - key: mitre-atlas
+        title: "MITRE ATLAS (Adversarial Threat Landscape for AI Systems)"
+        publisher: MITRE
+        url: https://atlas.mitre.org/
+        ref_note: "A living ATT&CK-style knowledge base of adversarial-AI tactics, techniques and case studies. [Volatile - verified June 2026, reverify before use: tactic and technique counts change every release; do not cite a specific count without checking the live matrix.]"
+        confidence: High
+  - name: Regulation and law
+    sources:
+      - key: eu-ai-act
+        title: "EU AI Act, Regulation (EU) 2024/1689"
+        publisher: European Parliament and Council of the EU
+        url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+        ref_note: "In force August 2024; phased: prohibited practices and AI literacy from 2 Feb 2025, GPAI obligations from 2 Aug 2025, Annex III high-risk from 2 Aug 2026 under the base Regulation. See the Digital Omnibus entry for the proposed deferral. [Volatile - verified June 2026, reverify before use.]"
+        confidence: High
+        claim_anchor: true
+      - key: eu-ai-act-digital-omnibus
+        title: "Digital Omnibus AI Regulation proposal (COM/2025/836)"
+        publisher: European Commission / Parliament / Council
+        url: https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal
+        ref_note: "Commission proposal 19 Nov 2025; political agreement 7 May 2026 would defer Annex III high-risk to 2 Dec 2027, embedded Annex I to 2 Aug 2028, and watermarking to 2 Dec 2026 — but as of 1 June 2026 it is NOT yet adopted or published in the Official Journal, so the base-Regulation 2 Aug 2026 date remains legally binding until then. [Volatile - verified June 2026, reverify before use: confirm Official Journal text before relying on the deferred dates.]"
+        confidence: High
+        claim_anchor: true
+      - key: eu-gpai-code
+        title: "EU General-Purpose AI (GPAI) Code of Practice"
+        publisher: European Commission / EU AI Office
+        url: https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai
+        ref_note: "Final voluntary code, 10 July 2025; transparency, copyright and safety/security for GPAI model providers under Article 56; Commission enforcement of GPAI obligations from 2 Aug 2026."
+        confidence: High
+        claim_anchor: true
+      - key: gdpr
+        title: "GDPR, Regulation (EU) 2016/679"
+        publisher: European Parliament and Council of the EU
+        url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679
+        ref_note: "Applies fully to AI processing personal data; AI Act Article 10(5) permits limited special-category processing for bias testing under conditions. The two regimes are complementary."
+        confidence: High
+      - key: colorado-ai-act
+        title: "Colorado SB 26-189, Automated Decision-Making Technology Act"
+        publisher: Colorado General Assembly
+        url: https://leg.colorado.gov/bills/sb26-189
+        ref_note: "Signed 14 May 2026; effective 1 Jan 2027; repeals and replaces the original Colorado AI Act (SB 24-205) with a narrower notice-and-transparency framework. [Volatile - verified June 2026, reverify before use: AG rulemaking pending; cite SB 26-189, not the superseded SB 24-205.]"
+        confidence: High
+        claim_anchor: true
+      - key: nyc-ll144
+        title: "NYC Local Law 144, Automated Employment Decision Tools"
+        publisher: NYC Department of Consumer and Worker Protection
+        url: https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page
+        ref_note: "Effective 2023; enforcement since 5 July 2023; requires annual independent bias audits of AEDTs used in NYC hiring or promotion, with public summaries and candidate notice."
+        confidence: High
+        claim_anchor: true
+      - key: us-federal-enforcement-posture
+        title: "US federal enforcement-by-reference (FTC/EEOC and the NIST AI RMF)"
+        publisher: FTC / EEOC / NIST
+        url: https://www.ftc.gov/business-guidance/blog/2024/09/operation-ai-comply-continuing-crackdown-overpromises-ai-use-deception
+        ref_note: "FTC, EEOC, CFPB and others reference NIST AI RMF principles; FTC's Operation AI Comply (Sept 2024) brought five actions against deceptive AI claims; underlying Title VII / ADA protections remain in force. [Volatile - verified June 2026, reverify before use: US enforcement posture is shifting.]"
+        confidence: Medium
+        claim_anchor: true
+      - key: fda-ai-device-guidance
+        title: "FDA draft guidance, AI-enabled device software functions (lifecycle and marketing submissions)"
+        publisher: US Food and Drug Administration
+        url: https://www.fda.gov/regulatory-information/search-fda-guidance-documents/artificial-intelligence-enabled-device-software-functions-lifecycle-management-and-marketing
+        ref_note: "Draft issued Jan 2025 (comment period closed Apr 2025); the companion Predetermined Change Control Plan guidance was finalized Dec 2024. [Volatile - verified June 2026, reverify before use: still draft; do not cite as settled requirement.]"
+        confidence: Medium
+        claim_anchor: true
+      - key: naic-ai-bulletin
+        title: "NAIC Model Bulletin on the Use of AI Systems by Insurers"
+        publisher: National Association of Insurance Commissioners
+        url: https://content.naic.org/sites/default/files/inline-files/2023-12-4%20Model%20Bulletin_Adopted_0.pdf
+        ref_note: "Adopted December 2023; expects insurers to govern AI through documented programs covering accountability, risk management and non-discrimination; adopted by more than half of US states by early 2026. [Volatile - verified June 2026, reverify before use: state adoption is increasing.]"
+        confidence: High
+        claim_anchor: true
+  - name: Public-sector and federal AI policy
+    sources:
+      - key: omb-m-25-21
+        title: "OMB Memorandum M-25-21, Accelerating Federal Use of AI"
+        publisher: US Office of Management and Budget
+        url: https://www.whitehouse.gov/wp-content/uploads/2025/04/M-25-21-Accelerating-Federal-Use-of-Artificial-Intelligence-through-Innovation-Governance-and-Public-Trust.pdf
+        ref_note: "3 April 2025; rescinds M-24-10; requires agency Chief AI Officers within 60 days, AI Governance Boards within 90 days, public AI use-case inventories, and minimum practices for high-impact AI; establishes the CAIO Council. The operative federal CAIO authority."
+        confidence: High
+        claim_anchor: true
+      - key: omb-m-25-22
+        title: "OMB Memorandum M-25-22, Driving Efficient Acquisition of AI in Government"
+        publisher: US Office of Management and Budget
+        url: https://www.whitehouse.gov/wp-content/uploads/2025/04/M-25-22-Driving-Efficient-Acquisition-of-Artificial-Intelligence-in-Government.pdf
+        ref_note: "3 April 2025; companion to M-25-21 governing how agencies acquire AI (competition, performance tracking, cross-functional procurement)."
+        confidence: High
+        claim_anchor: true
+      - key: eo-14179
+        title: "Executive Order 14179, Removing Barriers to American Leadership in AI"
+        publisher: The White House
+        url: https://www.federalregister.gov/documents/2025/01/31/2025-02172/removing-barriers-to-american-leadership-in-artificial-intelligence
+        ref_note: "Signed 23 Jan 2025; directs review and potential rescission of EO 14110-era actions. The CAIO and AI Governance Board requirements flow from OMB M-25-21, not the EO text. Historical baseline: EO 14110 (Oct 2023) and OMB M-24-10 (Mar 2024). [Volatile - verified June 2026, reverify before use.]"
+        confidence: High
+        claim_anchor: true
+      - key: federal-caio-council
+        title: "Federal Chief AI Officer (CAIO) Council"
+        publisher: US Office of Management and Budget
+        url: https://www.cio.gov/
+        ref_note: "Established by M-25-21 as the primary interagency AI coordination body, with all CFO Act agencies represented. [Volatile - verified June 2026, reverify before use: membership and agency CAIO appointments change; cite M-25-21 for the mandate.]"
+        confidence: Medium
+        claim_anchor: true
+  - name: Governance, board and global research
+    sources:
+      - key: nacd-ai-oversight
+        title: "NACD 2024 Blue Ribbon Commission, Technology Leadership in the Boardroom"
+        publisher: National Association of Corporate Directors
+        url: https://www.nacdonline.org/all-governance/governance-resources/governance-research/blue-ribbon-commission-reports/BRC/2024/tech-leadership-in-the-boardroom/
+        ref_note: "October 2024; board guidance on governing AI, data and cyber risk. NACD's 2025 board-practices survey reports more than 62% of directors scheduling full-board AI agenda time and about 40% of companies charging a committee with AI oversight (up from roughly 11% a year earlier). [Volatile - verified June 2026, reverify before use.]"
+        confidence: High
+        claim_anchor: true
+      - key: wef-ai-governance-alliance
+        title: "WEF AI Governance Alliance Briefing Paper Series"
+        publisher: World Economic Forum
+        url: https://www.weforum.org/publications/ai-governance-alliance-briefing-paper-series/
+        ref_note: "January 2024; the Presidio AI Framework plus responsible-transformation and global-governance papers; a 250+ member normative output, not a benchmark study."
+        confidence: High
+      - key: mit-cisr-operating-models
+        title: "MIT CISR, Enterprise IT Operating Models in the AI Era"
+        publisher: MIT Center for Information Systems Research
+        url: https://cisr.mit.edu/publication/2025_1201_EntITOperatingModels_ThorogoodWoerner
+        ref_note: "December 2025 (n=152 enterprises); identifies four operating models and finds AI is blurring IT and business-unit boundaries, requiring rethought operating models."
+        confidence: High
+        claim_anchor: true
+      - key: stanford-hai-ai-index
+        title: "Stanford HAI Artificial Intelligence Index Report 2026"
+        publisher: Stanford Institute for Human-Centered AI
+        url: https://hai.stanford.edu/ai-index/2026-ai-index-report
+        ref_note: "April 2026 (covers 2025); organizational AI adoption around 88%; 47 countries legislating AI while governance lags technical capability. [Volatile - verified June 2026, reverify before use: updated annually.]"
+        confidence: High
+        claim_anchor: true
+      - key: iapp-ai-governance-report
+        title: "IAPP AI Governance Profession Report 2025"
+        publisher: IAPP and Credo AI
+        url: https://iapp.org/resources/article/ai-governance-profession-report
+        ref_note: "April 2025 (n=670+, 45 countries); 77% of organizations working on AI governance (about 90% among AI users); about half of AI-governance professionals sit in ethics, compliance, privacy or legal. [Volatile - verified June 2026, reverify before use.]"
+        confidence: High
+        claim_anchor: true
+  - name: Benchmarks and market research
+    sources:
+      - key: mckinsey-state-of-ai
+        title: "McKinsey, The State of AI in 2025"
+        publisher: McKinsey & Company / QuantumBlack
+        url: https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai
+        ref_note: "November 2025 (n=1,993 across 105 nations). 'AI high performers' (attributing 5%+ of EBIT to AI with significant value) are about 6% of respondents and far likelier to pursue enterprise-wide transformation; useful for grounding 'top-decile' proxies. [Volatile - verified June 2026, reverify before use.]"
+        confidence: High
+        claim_anchor: true
+      - key: deloitte-state-of-genai
+        title: "Deloitte, State of Generative AI in the Enterprise (7th edition)"
+        publisher: Deloitte
+        url: https://www.deloitte.com/us/en/what-we-do/capabilities/applied-artificial-intelligence/content/state-of-ai-in-the-enterprise.html
+        ref_note: "January 2026 (n=3,235, 24 countries); only about 25% of organizations have moved 40%+ of AI pilots into production; sanctioned-AI workforce access roughly rose from under 40% to about 60% in a year. [Volatile - verified June 2026, reverify before use.]"
+        confidence: High
+        claim_anchor: true
+      - key: ibm-ibv-caio
+        title: "IBM Institute for Business Value, CEO study on AI-era C-suite roles"
+        publisher: IBM Institute for Business Value
+        url: https://newsroom.ibm.com/2026-05-04-ibm-study-ceos-are-reshaping-c-suite-roles-for-the-ai-era
+        ref_note: "May 2026 CEO study (n=2,000) reports 76% of organizations with a CAIO, up from 26% in IBM's 2025 CAIO-specific study (n=600+ CAIOs, July 2025), which also found centralized-model CAIOs delivering up to 36% higher ROI. Cite either figure only with its sample and date; the two are frequently misquoted. [Volatile - verified June 2026, reverify before use.]"
+        confidence: High
+        claim_anchor: true
+      - key: gartner-ai-trism
+        title: "Gartner, AI TRiSM (Trust, Risk and Security Management)"
+        publisher: Gartner
+        url: https://www.gartner.com/en/information-technology/glossary/ai-trism
+        ref_note: "Publicly described as four capability layers (explainability, ModelOps, AI application security, privacy). Gartner's '50% improvement in adoption by 2026' is a 2023 forward forecast, not a measured outcome, and must be tagged [UNVERIFIED - Gartner analyst forecast] if used. [Volatile - verified June 2026, reverify before use.]"
+        confidence: Medium
+      - key: foundry-state-of-cio
+        title: "Foundry (CIO.com), State of the CIO 2026"
+        publisher: Foundry
+        url: https://foundryco.com/research/state-of-the-cio/
+        ref_note: "2026 (n=662 IT leaders + 249 line-of-business); about 19% report AI initiatives met or exceeded business goals; 40% cite a lack of in-house expertise as a scaling barrier. [Volatile - verified June 2026, reverify before use.]"
+        confidence: Medium
+        claim_anchor: true
+  - name: Profession and credentials
+    sources:
+      - key: iapp-aigp
+        title: "IAPP AIGP (Artificial Intelligence Governance Professional)"
+        publisher: IAPP
+        url: https://iapp.org/certify/aigp
+        ref_note: "Governance-first credential, no prerequisites; body of knowledge versioned and refreshed (v2.1, February 2026). [Volatile - verified June 2026, reverify before use: body of knowledge is updated periodically.]"
+        confidence: High
+      - key: isaca-aaism
+        title: "ISACA AAISM (Advanced in AI Security Management)"
+        publisher: ISACA
+        url: https://www.isaca.org/credentialing/aaism
+        ref_note: "Requires an active CISM or CISSP; AI security governance and risk specialization. [Volatile - verified June 2026, reverify before use: domains track EU AI Act and NIST AI RMF updates.]"
+        confidence: High
+      - key: isaca-aaia
+        title: "ISACA AAIA (Advanced in AI Audit)"
+        publisher: ISACA
+        url: https://www.isaca.org/credentialing/aaia
+        ref_note: "Requires CISA or an equivalent audit/accounting designation; domains cover governance and risk, AI operations, and AI auditing. [Volatile - verified June 2026, reverify before use.]"
+        confidence: High
+      - key: pecb-iso42001-implementer
+        title: "PECB ISO/IEC 42001 Lead Implementer"
+        publisher: PECB
+        url: https://pecb.com/en/education-and-certification-for-individuals/iso-iec-42001/iso-iec-42001-lead-implementer
+        ref_note: "Implementing and managing an AI management system (AIMS) per ISO/IEC 42001; no formal prior certification required."
+        confidence: High
+      - key: pecb-iso42001-auditor
+        title: "PECB ISO/IEC 42001 Lead Auditor"
+        publisher: PECB
+        url: https://pecb.com/en/education-and-certification-for-individuals/iso-iec-42001/iso-iec-42001-lead-auditor
+        ref_note: "Auditing an AIMS using ISO/IEC 17021-1 and ISO 19011 principles; no formal prior certification required."
+        confidence: High
+      - key: isc2-ai-security
+        title: "ISC2 AI Security Certificate"
+        publisher: ISC2
+        url: https://www.isc2.org/professional-development/certificates/build-ai-strategy
+        ref_note: "A continuing-education certificate (six courses, 16 CPE) launched July 2025, not a standalone exam; ISC2 separately integrated AI topics into its core exams (April 2026). [Volatile - verified June 2026, reverify before use.]"
+        confidence: High
+  - name: Executive-search and leadership (public structure only)
+    sources:
+      - key: korn-ferry-leadership-architect
+        title: "Korn Ferry Leadership Architect"
+        publisher: Korn Ferry
+        url: https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
+        ref_note: "Public structure only: 38 competencies in 12 clusters and 4 factors (Thought, Results, People, Self), plus 10 Career Stallers and Stoppers. Detailed definitions and guides are proprietary and not reproduced."
+        confidence: High
+      - key: spencer-stuart-caio
+        title: "Spencer Stuart, The Rise of the Chief Artificial Intelligence Officer"
+        publisher: Spencer Stuart
+        url: https://www.spencerstuart.com/research-and-insight/rise-of-the-chief-artificial-intelligence-officer
+        ref_note: "February 2024; public CAIO thought leadership on reporting lines, required attributes and early adoption; public framing only."
+        confidence: High
+      - key: russell-reynolds-ai-leadership
+        title: "Russell Reynolds, leading through AI transformation (RRA Systems View)"
+        publisher: Russell Reynolds Associates
+        url: https://www.russellreynolds.com/en/insights/articles/the-rra-systems-view-on-leading-through-ai-transformation
+        ref_note: "August 2024; a public systems view of C-suite AI leadership and AI-leadership career pathways; public framing only."
+        confidence: High
+      - key: heidrick-ai-officers
+        title: "Heidrick & Struggles, 2025 AI, Data and Analytics Officers report"
+        publisher: Heidrick & Struggles
+        url: https://www.heidrick.com/en/insights/data-analytics-artificial-intelligence/2025-ai-data-analytics-officers-ai-report
+        ref_note: "February 2026; public reporting on how organizations structure, govern and reward AI leadership (operating models, compensation, governance). Public structure and data only. [Volatile - verified June 2026, reverify before use.]"
+        confidence: High
+        claim_anchor: true
+      - key: gartner-cdao-ai-strategy
+        title: "Gartner, survey on CDAO responsibility for AI strategy"
+        publisher: Gartner
+        url: https://www.gartner.com/en/newsroom/press-releases/2025-05-12-gartner-survey-finds-seventy-percent-of-cdaos-are-responsible-for-artificial-intelligence-strategy-and-operating-model
+        ref_note: "May 2025; about 70% of CDAOs own AI strategy and the operating model, and while a majority of organizations have a head of AI most lack an explicit CAIO title; useful for the CAIO/CDAO consolidation debate. [Volatile - verified June 2026, reverify before use.]"
+        confidence: Medium
+        claim_anchor: true

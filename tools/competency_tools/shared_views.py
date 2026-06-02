@@ -51,26 +51,21 @@ def render_competencies_view(comp: Competencies, chrome: dict[str, str]) -> str:
 
 
 def render_kpi_view(kr: KpiRegistry, chrome: dict[str, str]) -> str:
+    # Maturity is an optional column, present only when at least one metric carries a tag
+    # (caio). The base columns are spelled once so the two layouts cannot desync.
     has_maturity = any(m.maturity for m in kr.metrics)
-    if has_maturity:
-        header = (
-            "| ID | Metric | One-line definition | Unit | Lead/Lag | Maturity | Primary competency |\n"
-            "|----|--------|---------------------|------|----------|----------|--------------------|"
-        )
-        rows = [
-            f"| {m.id} | {m.name} | {m.definition} | {m.unit} | {m.lead_lag}"
-            f" | {m.maturity} | {m.primary_competency} |"
-            for m in kr.metrics
-        ]
-    else:
-        header = (
-            "| ID | Metric | One-line definition | Unit | Lead/Lag | Primary competency |\n"
-            "|----|--------|---------------------|------|----------|--------------------|"
-        )
-        rows = [
-            f"| {m.id} | {m.name} | {m.definition} | {m.unit} | {m.lead_lag} | {m.primary_competency} |"
-            for m in kr.metrics
-        ]
+    mat_head = " Maturity |" if has_maturity else ""
+    mat_sep = "----------|" if has_maturity else ""
+    header = (
+        f"| ID | Metric | One-line definition | Unit | Lead/Lag |{mat_head} Primary competency |\n"
+        f"|----|--------|---------------------|------|----------|{mat_sep}--------------------|"
+    )
+    rows = [
+        f"| {m.id} | {m.name} | {m.definition} | {m.unit} | {m.lead_lag} |"
+        + (f" {m.maturity} |" if has_maturity else "")
+        + f" {m.primary_competency} |"
+        for m in kr.metrics
+    ]
     table = header + "\n" + "\n".join(rows)
     return _doc(
         "# _shared/kpi-registry.md — Locked KPI/OKR Registry (skeleton)",

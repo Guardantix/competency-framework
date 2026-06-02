@@ -67,6 +67,11 @@ def build_cfg(rc) -> dict[str, str]:
         "kpi_range": rng(rc.kpi_prefix, rc.kpi_first, rc.kpi_last),
         "kpi_count": str(rc.kpi_last - rc.kpi_first + 1),
         "source_count": str(rc.source_count),
+        # Section numbers for the core's methodology cross-refs (outside the override
+        # regions), so a role's prompt matches its own OUTPUT SPEC: cio 7/14/12, caio 8/15/13.
+        "kpi_section": str(rc.kpi_section),
+        "references_section": str(rc.references_section),
+        "failure_modes_section": str(rc.failure_modes_section),
     }
     for i, part in enumerate(rc.parts, start=1):
         cfg[f"part{i}_file"] = part.file

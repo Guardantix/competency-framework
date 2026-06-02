@@ -60,3 +60,34 @@ def test_audit_slices_configured_kpi_and_references_sections(tmp_path):
     default_yaml.write_text(default_yaml_text, encoding="utf-8")
     default_failures = audit_role(default_yaml)
     assert default_failures != [], "expected failures with default 7/14 on §8/§15 output"
+
+
+def test_audit_does_not_read_omb_memo_numbers_as_kpi_refs(tmp_path):
+    # "OMB M-25-21" / "M-25-22" / "M-24-10" are memorandum identifiers (M-YY-NN), not KPI
+    # ids (M-NN). The KPI-ref scan must not read "M-25"/"M-24" out of them and flag them
+    # out of range — caio is the first role to cite the federal OMB AI memos.
+    role_dir = tmp_path / "caio-framework"
+    role_dir.mkdir()
+    (role_dir / "output").mkdir()
+    (role_dir / "spine").mkdir()
+    output_text = (
+        "### C-01 The Competency\n\n"
+        "Federal CAIOs follow OMB M-25-21 and M-25-22; the prior baseline was M-24-10. "
+        "This competency references M-01 and M-02.\n\n"
+        "## Section 8. KPI Library\n\n"
+        "#### M-01 Metric One\nDefinition.\n\n"
+        "#### M-02 Metric Two\nDefinition.\n\n"
+        "## 15) References\n\n1. Source. Publisher, 2026.\n"
+    )
+    (role_dir / "output" / "part1.md").write_text(output_text, encoding="utf-8")
+    role_yaml = role_dir / "role.yaml"
+    role_yaml.write_text(
+        "id: caio\ntitle: T\nversion: v1\ndate: 2026-06-01\ncitation_style: numeric\nanchor: sfia-9\n"
+        "kpi_range: {prefix: M, first: 1, last: 2}\n"
+        "competency_range: {prefix: C, first: 1, last: 1}\n"
+        "source_count: 1\nforbidden_dashes: []\nkpi_section: 8\nreferences_section: 15\n"
+        "parts:\n  - {file: part1.md, banner_id: b, prose: [dummy]}\nbanners: {b: BANNER}\n",
+        encoding="utf-8",
+    )
+    failures = audit_role(role_yaml)
+    assert not any("out of range" in f for f in failures), failures

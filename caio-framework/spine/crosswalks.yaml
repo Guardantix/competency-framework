@@ -1,0 +1,363 @@
+# Section 5 crosswalks, structured (mirrors cio's / cto's spine/crosswalks.yaml shape).
+#
+# Each table maps the 14 competencies (C-01..C-14) to one external reference family.
+# A cell is {competency, target, note, confidence, basis, source_key}; `basis: none` is
+# the "no public basis" honest gap (Crosswalk Integrity Protocol 0.4) and renders the
+# target, confidence, and tag columns as the n/a / "no public basis" trio. `mapped` is
+# true when basis != none. Competency NAMES are not stored here: render looks them up
+# from spine/competencies.yaml so the crosswalk labels can never drift from the
+# competency spine. Citation keys ([nist-ai-rmf], ...) map to [n] at render time,
+# exactly like the prose. The intro / protocol / closing / per-table preamble +
+# load-bearing blocks are author voice held as chrome next to the rows.
+#
+# ORDER NOTE: render order = list order. For this emergent role the AI-standards table
+# is built FIRST and is the anchor (Table A); the executive-search and analyst tables
+# (B, C, D) follow as deliberately thinner supporting context, per the emergence note.
+# This inverts the CIO/CISO convention where the standards table comes last.
+#
+# PROXY NOTE: the schema's `basis` is public-documented | inferred | none only; there is
+# no "[Proxy-adjacent]" tag. Where Protocol 0.4 would tag an adjacent-role (CDAO/CDO/CTO)
+# proxy as `[Proxy-adjacent]`, we render `basis: inferred` and state the proxy nature in
+# the cell note and the table preamble, so the honesty is carried in author voice.
+
+intro: |
+  These tables map the 14 competencies (C-01 to C-14) to four external reference families. Because the Chief AI Officer is an emergent role, the families are weighted unusually: Table A (AI standards and regulation) is the anchor and carries the evidentiary weight, while Tables B, C and D (executive-search and analyst writing) are deliberately thinner and read as supporting context. They let a CAIO, a CHRO, a General Counsel and a board connect this framework to the standards their organization must already meet and to the leadership instruments it may license.
+
+integrity_protocol: |
+  Integrity protocol (Protocol 0.4, adapted for an emergent role): we map ONLY to publicly documented structure (NIST AI RMF functions, ISO/IEC 42001 clauses and Annex A controls, EU AI Act roles and tiers, OWASP and MITRE ATLAS categories, named Korn Ferry factors, published search-firm and Gartner constructs) and reproduce no proprietary competency definitions, full control lists, scoring rubrics, survey datasets, or verbatim model text. Each mapped cell carries a one-line note, a Confidence rating (High, Med, Low), and a provenance tag: `[Public-documented]` where the cited source publicly describes that structure, or `[Inferred]` for a reasoned alignment (including adjacent-role proxies, whose proxy nature is stated in the note) beyond explicit public text. Confidence and tag are independent. For this role we default to Medium or Low confidence and reserve High for mappings to explicit published structure; where a family's relevant structure is not publicly verifiable, the cell reads "no public basis" rather than an invented label.
+
+closing: |
+  Why the tables are weighted this way: the CAIO is a young, contested role, and none of the executive-search houses or analysts yet publishes a mature, CAIO-specific competency instrument the way Korn Ferry has long published a general Leadership Architect, so Tables B, C and D are necessarily thinner, lean on narrative evidence and adjacent-role proxies, and carry more `[Inferred]` and "no public basis" cells than a CIO or CISO crosswalk would. Table A is the load-bearing crosswalk: NIST AI RMF, ISO/IEC 42001, the EU AI Act, the OECD AI Principles, and (for the security competency) OWASP and MITRE ATLAS are all openly published, so its cells are anchors a CAIO can defend in public and an auditor can check. Treat a "no public basis" cell as an honest gap proper to an emerging role, not a deficiency in the model.
+
+tables:
+  - id: ai-standards
+    title: "Table A: Competency to AI standards and regulation (the anchor; most rigorous)"
+    target_header: AI standard / regulation construct (public)
+    note_column: true
+    full_coverage: true
+    preamble: |
+      This is the anchor crosswalk and is built first and most rigorously: every target is an openly published structure. Cells name the relevant construct: NIST AI RMF functions (Govern, Map, Measure, Manage) [nist-ai-rmf]; ISO/IEC 42001 AI-management-system clauses and Annex A controls [iso-42001]; EU AI Act obligations, provider/deployer roles and risk tiers [eu-ai-act]; the OECD AI Principles [oecd-ai-principles]; and, for the security competency (C-11), OWASP Top 10 for LLM and agentic applications [owasp-llm-top10][owasp-agentic-top10] and MITRE ATLAS [mitre-atlas]. We name the function, clause family, role or category, not every control object, to stay within fair use. Regulatory dates move on a timescale of months, so the EU AI Act mapping is structural (roles and tiers) rather than date-specific; confirm the current application calendar against Section 11 before relying on a date.
+    load_bearing: |
+      *Load-bearing citations:* [nist-ai-rmf], [iso-42001], [eu-ai-act], [oecd-ai-principles], [owasp-llm-top10].
+    cells:
+      - competency: C-01
+        target: "NIST AI RMF Govern and Map functions [nist-ai-rmf]; ISO/IEC 42001 leadership and AI-policy clauses [iso-42001]; OECD AI Principle of investing in an AI ecosystem [oecd-ai-principles]"
+        note: "Enterprise AI strategy and posture sit in Govern/Map and the AIMS leadership clauses."
+        confidence: High
+        basis: public-documented
+      - competency: C-02
+        target: "NIST AI RMF Measure and Manage functions [nist-ai-rmf]; ISO/IEC 42001 performance-evaluation and improvement clauses [iso-42001]"
+        note: "Value realization and portfolio prioritization map to Measure/Manage and AIMS performance evaluation."
+        confidence: Medium
+        basis: public-documented
+      - competency: C-03
+        target: "NIST AI RMF Map and Measure functions [nist-ai-rmf]; ISO/IEC 42001 Annex A controls for AI system impact and data [iso-42001]"
+        note: "Problem framing and eval-driven development map to Map (context) and Measure (evaluation)."
+        confidence: Medium
+        basis: public-documented
+      - competency: C-04
+        target: "NIST AI RMF Govern (accountability, roles, transparency) [nist-ai-rmf]; OECD AI Principle of transparency and explainability [oecd-ai-principles]"
+        note: "Board and executive communication maps to Govern's accountability/transparency outcomes; per-competency link is reasoned."
+        confidence: Medium
+        basis: inferred
+        basis_note: "function named, per-competency link inferred"
+      - competency: C-05
+        target: "NIST AI RMF Map and Measure functions [nist-ai-rmf]; ISO/IEC 42001 Annex A controls for AI system lifecycle and resources [iso-42001]"
+        note: "Technical fluency, architecture and evals map to Map (system context) and Measure (evaluation)."
+        confidence: Medium
+        basis: public-documented
+      - competency: C-06
+        target: "NIST AI RMF Manage and Measure functions [nist-ai-rmf]; ISO/IEC 42001 Annex A operation, monitoring and lifecycle controls [iso-42001]"
+        note: "MLOps/LLMOps, observability and cost discipline map to Manage and the AIMS operation controls."
+        confidence: High
+        basis: public-documented
+      - competency: C-07
+        target: "NIST AI RMF Map function (data and provenance) [nist-ai-rmf]; ISO/IEC 42001 Annex A data-management and data-quality controls [iso-42001]"
+        note: "Data foundations and readiness map to Map's data/provenance categories and the AIMS data controls; a CDO/CDAO partnership."
+        confidence: Medium
+        basis: public-documented
+      - competency: C-08
+        target: "OECD AI Principles (human-centred values, fairness, transparency, accountability) [oecd-ai-principles]; NIST AI RMF Govern function (TEVV culture, human oversight) [nist-ai-rmf]"
+        note: "Responsible AI, ethics and human oversight map directly to the OECD values-based principles and Govern."
+        confidence: High
+        basis: public-documented
+      - competency: C-09
+        target: "NIST AI RMF Govern function [nist-ai-rmf]; ISO/IEC 42001 AI management system (full clause set) [iso-42001]; EU AI Act provider/deployer obligations and risk tiers [eu-ai-act]"
+        note: "Enterprise AI governance, policy and regulatory fluency map to Govern, the AIMS clauses, and the AI Act's role and tier obligations."
+        confidence: High
+        basis: public-documented
+      - competency: C-10
+        target: "NIST AI RMF Measure and Manage functions [nist-ai-rmf]; ISO/IEC 42001 Annex A controls for impact assessment, verification and validation [iso-42001]; EU AI Act high-risk risk-management duties [eu-ai-act]"
+        note: "AI and model risk management (tiering, validation, drift, monitoring) map to Measure/Manage and the AI Act's high-risk risk-management system."
+        confidence: High
+        basis: public-documented
+      - competency: C-11
+        target: "OWASP Top 10 for LLM Applications and for Agentic AI [owasp-llm-top10][owasp-agentic-top10]; MITRE ATLAS adversarial-AI tactics and techniques [mitre-atlas]; NIST AI RMF Manage function (security and resilience) [nist-ai-rmf]"
+        note: "AI security and adversarial resilience map to the OWASP LLM/agentic risk lists and ATLAS; a CISO partnership."
+        confidence: High
+        basis: public-documented
+      - competency: C-12
+        target: "EU AI Act Article 4 AI-literacy obligation [eu-ai-act]; NIST AI RMF Govern function (workforce, roles, training) [nist-ai-rmf]"
+        note: "AI talent, literacy and workforce enablement map to the AI Act Article 4 literacy duty and Govern's workforce categories."
+        confidence: High
+        basis: public-documented
+      - competency: C-13
+        target: "NIST AI RMF Govern function (culture, accountability) [nist-ai-rmf]; OECD AI Principle of human-centred values and well-being [oecd-ai-principles]"
+        note: "Change leadership and adoption map to Govern's organizational-culture outcomes and the OECD human-centred principle; per-competency link is reasoned."
+        confidence: Medium
+        basis: inferred
+        basis_note: "function named, per-competency link inferred"
+      - competency: C-14
+        target: "ISO/IEC 42001 Annex A controls for third-party and supplier AI resources [iso-42001]; NIST AI RMF Manage function (third-party risk) [nist-ai-rmf]; EU AI Act value-chain and provider/deployer duties [eu-ai-act]"
+        note: "AI operating model, vendor and supply-chain management map to the AIMS supplier controls, Manage's third-party risk, and the AI Act value-chain duties."
+        confidence: Medium
+        basis: public-documented
+
+  - id: korn-ferry
+    title: "Table B: Competency to Korn Ferry Leadership Architect (public structure)"
+    target_header: Korn Ferry factor (public)
+    note_column: true
+    full_coverage: true
+    preamble: |
+      Korn Ferry publicly describes the Leadership Architect as 38 competencies in 12 clusters and 4 factors (Thought, Results, People, Self), plus career stallers and stoppers [korn-ferry-leadership-architect]. We map at the public factor level only: the four factor names are public, but the cluster labels and the proprietary competency definitions are gated and not reproduced. The instrument is general leadership architecture, not a CAIO model, so the AI specificity of each competency is our reading, not stated in a public document; mapped cells are therefore [Inferred] for AI fit even though the factor structure itself is public. Where the public structure does not support a competency-specific mapping, the cell reads "no public basis".
+    load_bearing: |
+      *Load-bearing citations:* [korn-ferry-leadership-architect].
+    cells:
+      - competency: C-01
+        target: "Thought factor"
+        note: "AI strategy and conceptual judgment sit in the Thought factor."
+        confidence: Medium
+        basis: inferred
+        basis_note: "vendor names factors only; AI fit inferred"
+      - competency: C-02
+        target: "Results factor"
+        note: "Value realization and portfolio outcomes align to Results."
+        confidence: Medium
+        basis: inferred
+        basis_note: "factor fit, no public CAIO crosswalk"
+      - competency: C-03
+        target: "Thought, Results"
+        note: "Product framing plus conversion of pilots to outcomes spans both factors."
+        confidence: Low
+        basis: inferred
+        basis_note: "split across two factors, AI fit inferred"
+      - competency: C-04
+        target: "People factor"
+        note: "Executive influence and trust-building map to the People factor."
+        confidence: Medium
+        basis: inferred
+        basis_note: "factor fit, no public CAIO crosswalk"
+      - competency: C-05
+        target: "Thought factor"
+        note: "Technical and architectural judgment sits in the Thought factor."
+        confidence: Low
+        basis: inferred
+        basis_note: "general factor; AI/agentic specificity not in public structure"
+      - competency: C-06
+        target: "Results factor"
+        note: "Resilient, cost-efficient AI operations align to Results."
+        confidence: Low
+        basis: inferred
+        basis_note: "factor fit, no public CAIO crosswalk"
+      - competency: C-07
+        note: "Data-foundation readiness is not addressed by the public factor structure at a CAIO-specific level."
+        basis: none
+      - competency: C-08
+        target: "Self, People"
+        note: "Responsible-AI ethics and trust-building span the Self (values, integrity) and People factors."
+        confidence: Low
+        basis: inferred
+        basis_note: "split across two factors, AI ethics not in public structure"
+      - competency: C-09
+        target: "Results, Self"
+        note: "Governance accountability and personal integrity span Results and Self."
+        confidence: Low
+        basis: inferred
+        basis_note: "split across two factors, AI fit inferred"
+      - competency: C-10
+        note: "AI/model risk management has no CAIO-specific anchor in the public factor structure."
+        basis: none
+      - competency: C-11
+        note: "AI security and adversarial resilience are not addressed by the public factor structure."
+        basis: none
+      - competency: C-12
+        target: "People factor"
+        note: "Winning talent and building literacy map to the People factor."
+        confidence: Medium
+        basis: inferred
+        basis_note: "factor fit, no public CAIO crosswalk"
+      - competency: C-13
+        target: "People, Self"
+        note: "Leading the human side of change spans People (others) and Self (composure under change)."
+        confidence: Medium
+        basis: inferred
+        basis_note: "split across two factors"
+      - competency: C-14
+        target: "Results, People"
+        note: "Standing up and running the operating model spans Results and People."
+        confidence: Low
+        basis: inferred
+        basis_note: "split across two factors, AI fit inferred"
+
+  - id: search-firms
+    title: "Table C: Competency to Spencer Stuart / Russell Reynolds / Heidrick public CAIO and adjacent-role writing"
+    target_header: Search-firm public construct
+    note_column: true
+    full_coverage: true
+    preamble: |
+      These houses publish narrative thought leadership, not codified competency models: Spencer Stuart's "The Rise of the Chief Artificial Intelligence Officer" on reporting lines, required attributes and early adoption [spencer-stuart-caio]; the Russell Reynolds systems view on leading through AI transformation and AI-leadership pathways [russell-reynolds-ai-leadership]; and the Heidrick & Struggles report on how organizations structure, govern and reward AI leadership [heidrick-ai-officers]. We map to explicit public text where it reaches a competency (`[Public-documented]`) and otherwise to a reasoned reading, including adjacent-role (CDAO / CDO / CTO) proxies whose proxy nature is stated in the note (`[Inferred]`). These are emergent-role proxies, not a rubric; where no public writing reaches a competency the cell reads "no public basis".
+    load_bearing: |
+      *Load-bearing citations:* [spencer-stuart-caio], [heidrick-ai-officers], [russell-reynolds-ai-leadership].
+    cells:
+      - competency: C-01
+        target: "CAIO mandate and AI strategy ownership"
+        note: "Central to the public CAIO framing on mandate, reporting lines and required attributes."
+        confidence: Medium
+        basis: public-documented
+        source_key: spencer-stuart-caio
+      - competency: C-02
+        target: "Value-and-transformation leadership"
+        note: "AI value creation and transformation feature in the systems-view writing."
+        confidence: Low
+        basis: inferred
+        basis_note: "recurs in role commentary, not a discrete codified theme"
+      - competency: C-03
+        note: "AI product management and experimentation are not a distinct public search-firm CAIO theme."
+        basis: none
+      - competency: C-04
+        target: "CAIO reporting lines and executive credibility"
+        note: "Reporting line, executive presence and board credibility are explicit in the public CAIO writing."
+        confidence: Medium
+        basis: public-documented
+        source_key: spencer-stuart-caio
+      - competency: C-05
+        target: "Technical-credibility attribute of the AI leader"
+        note: "Required technical credibility is part of the public attribute framing; AI/agentic depth is read in."
+        confidence: Low
+        basis: inferred
+        basis_note: "attribute named, technical depth inferred"
+      - competency: C-06
+        note: "AI engineering and MLOps operations are below the board-level public commentary."
+        basis: none
+      - competency: C-07
+        target: "Chief Data and AI Officer / CDAO consolidation (adjacent-role proxy)"
+        note: "Data readiness is read through public CDAO/Chief Data and AI Officer structuring; an adjacent-role proxy, not CAIO-specific text."
+        confidence: Low
+        basis: inferred
+        basis_note: "adjacent-role (CDAO) proxy, rationale stated"
+      - competency: C-08
+        target: "Responsible-AI and trust expectation of the AI leader"
+        note: "Trust and responsible-AI stewardship recur in the public AI-leadership writing."
+        confidence: Low
+        basis: inferred
+        basis_note: "implied in role writing, not a discrete theme"
+      - competency: C-09
+        target: "AI governance and operating-model structuring"
+        note: "How organizations structure and govern AI leadership is explicit in the public reporting."
+        confidence: Medium
+        basis: public-documented
+        source_key: heidrick-ai-officers
+      - competency: C-10
+        note: "AI/model risk management is not a discrete public search-firm theme."
+        basis: none
+      - competency: C-11
+        note: "AI security and adversarial resilience are not addressed in the public search-firm writing."
+        basis: none
+      - competency: C-12
+        target: "Scarce AI talent and AI-leadership pathways"
+        note: "Winning scarce AI talent and AI-leadership career pathways are explicit in the public writing."
+        confidence: Medium
+        basis: public-documented
+        source_key: russell-reynolds-ai-leadership
+      - competency: C-13
+        target: "Leading through AI transformation"
+        note: "The human side of AI transformation is central to the public systems-view writing."
+        confidence: Medium
+        basis: public-documented
+        source_key: russell-reynolds-ai-leadership
+      - competency: C-14
+        target: "AI operating model, structure and reward"
+        note: "How AI leadership is structured, governed and rewarded (operating models) is explicit in the public reporting."
+        confidence: Medium
+        basis: public-documented
+        source_key: heidrick-ai-officers
+
+  - id: gartner
+    title: "Table D: Competency to Gartner public AI constructs"
+    target_header: Gartner construct (public)
+    note_column: true
+    full_coverage: true
+    preamble: |
+      Two Gartner constructs are public in framing: AI TRiSM (Trust, Risk and Security Management), publicly described as four capability layers (explainability/ModelOps, AI application security, privacy, and governance) [gartner-ai-trism]; and Gartner's public research and press on AI leadership and the CDAO's ownership of AI strategy and the operating model [gartner-cdao-ai-strategy]. We map to the named public layers and constructs only and reproduce no Gartner figures, forecasts (e.g. the AI TRiSM adoption forecast, which would need a separate [UNVERIFIED] tag) or gated research. The CDAO-strategy construct is an adjacent-role proxy for several CAIO competencies; its proxy nature is stated in the note.
+    load_bearing: |
+      *Load-bearing citations:* [gartner-ai-trism], [gartner-cdao-ai-strategy].
+    cells:
+      - competency: C-01
+        target: "CDAO ownership of AI strategy and operating model (adjacent-role proxy)"
+        note: "AI strategy ownership maps to the public CDAO-strategy finding, used as a CAIO proxy."
+        confidence: Medium
+        basis: inferred
+        basis_note: "adjacent-role (CDAO) proxy, public construct"
+      - competency: C-02
+        target: "CDAO ownership of the AI operating model (adjacent-role proxy)"
+        note: "Value and portfolio ownership maps to the public operating-model finding; an adjacent-role proxy."
+        confidence: Low
+        basis: inferred
+        basis_note: "adjacent-role (CDAO) proxy, link inferred"
+      - competency: C-03
+        note: "No named public Gartner AI construct maps cleanly to product management and experimentation."
+        basis: none
+      - competency: C-04
+        note: "Board and executive communication is not a discrete named public Gartner AI construct."
+        basis: none
+      - competency: C-05
+        target: "AI TRiSM: explainability / ModelOps layer"
+        note: "Technical fluency and model evaluation align to the public ModelOps/explainability layer."
+        confidence: Medium
+        basis: inferred
+        basis_note: "layer named, per-competency link inferred"
+      - competency: C-06
+        target: "AI TRiSM: ModelOps layer"
+        note: "MLOps/LLMOps operations align to the public ModelOps capability layer."
+        confidence: Medium
+        basis: public-documented
+        source_key: gartner-ai-trism
+      - competency: C-07
+        note: "Data foundations are not a distinct named layer of the public AI TRiSM construct."
+        basis: none
+      - competency: C-08
+        target: "AI TRiSM: explainability layer"
+        note: "Responsible-AI explainability maps to the public explainability capability layer."
+        confidence: Medium
+        basis: public-documented
+        source_key: gartner-ai-trism
+      - competency: C-09
+        target: "AI TRiSM: governance layer"
+        note: "Enterprise AI governance aligns to the governance dimension of the public TRiSM framing."
+        confidence: Medium
+        basis: public-documented
+        source_key: gartner-ai-trism
+      - competency: C-10
+        target: "AI TRiSM: ModelOps / risk layer"
+        note: "AI and model risk management align to the public ModelOps and risk layers of TRiSM."
+        confidence: Medium
+        basis: public-documented
+        source_key: gartner-ai-trism
+      - competency: C-11
+        target: "AI TRiSM: AI application security layer"
+        note: "AI security maps to the public AI-application-security capability layer."
+        confidence: High
+        basis: public-documented
+        source_key: gartner-ai-trism
+      - competency: C-12
+        note: "AI talent and literacy are not a named layer of the public AI TRiSM construct."
+        basis: none
+      - competency: C-13
+        note: "Change leadership and adoption are not a discrete named public Gartner AI construct."
+        basis: none
+      - competency: C-14
+        target: "CDAO ownership of the AI operating model (adjacent-role proxy)"
+        note: "The AI operating model maps to the public CDAO operating-model finding; an adjacent-role proxy."
+        confidence: Medium
+        basis: inferred
+        basis_note: "adjacent-role (CDAO) proxy, public construct"

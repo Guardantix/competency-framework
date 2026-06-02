@@ -26,8 +26,9 @@ def test_known_names_parse_per_format():
     assert name("cpo", "C-01") == "Product Vision and Strategy"
     assert name("coo", "C-01") == "Operating Strategy and Execution"
     assert name("ciso", "C-01") == "Enterprise Security Strategy and Roadmapping"
+    assert name("caio", "C-01") == "AI Vision, Strategy and Business Alignment"
 
 
 def test_unknown_role_raises():
     with pytest.raises(ValueError):
-        CompetencySources(REPO).iter_competencies("caio")
+        CompetencySources(REPO).iter_competencies("cmo")

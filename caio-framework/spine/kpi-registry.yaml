@@ -1,0 +1,200 @@
+dora_note: "No DORA (DevOps, Four Keys) metrics in this registry. AI value metrics are immature: most carry an Emerging or Proxy maturity tag (see the Maturity column), and Section 8 pairs adoption with value and risk metrics so the picture is not distorted."
+metrics:
+  - id: M-01
+    name: AI use-case-to-production conversion rate
+    definition: Share of initiated AI use cases that reach sustained production (the anti-pilot-purgatory metric)
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-02
+    maturity: Emerging
+
+  - id: M-02
+    name: AI value realized vs approved business cases
+    definition: Realized AI benefits as a share of the benefits promised in approved business cases (benefits realization)
+    unit: "%"
+    lead_lag: Lagging
+    primary_competency: C-02
+    maturity: Emerging
+
+  - id: M-03
+    name: AI-attributable revenue or cost impact
+    definition: Revenue uplift or cost reduction attributable to AI, net of run cost, against a stated baseline
+    unit: currency
+    lead_lag: Lagging
+    primary_competency: C-02
+    maturity: Proxy
+
+  - id: M-04
+    name: AI portfolio return / payback
+    definition: Risk-adjusted return or payback period of the active AI investment book
+    unit: ratio or months
+    lead_lag: Lagging
+    primary_competency: C-02
+    maturity: Proxy
+
+  - id: M-05
+    name: AI adoption / active-usage rate
+    definition: Share of target users actively using a deployed AI capability over a defined period
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-13
+    maturity: Emerging
+
+  - id: M-06
+    name: Workflow integration depth
+    definition: Share of targeted business workflows with AI embedded in production (not pilot)
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-03
+    maturity: Proxy
+
+  - id: M-07
+    name: Eval pass rate against acceptance thresholds
+    definition: Share of model or agent evaluations meeting the pre-set quality, safety and grounding thresholds
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-05
+    maturity: Emerging
+
+  - id: M-08
+    name: Time-to-production for AI use cases
+    definition: Elapsed time from approved AI use case to sustained production deployment
+    unit: days
+    lead_lag: Leading
+    primary_competency: C-06
+    maturity: Emerging
+
+  - id: M-09
+    name: Inference unit cost / cost-per-task
+    definition: Fully loaded cost of AI per unit of business work (per task, per query, per resolved case); FinOps for AI
+    unit: currency/task
+    lead_lag: Leading
+    primary_competency: C-06
+    maturity: Emerging
+
+  - id: M-10
+    name: AI service availability and latency SLO attainment
+    definition: Share of period in which AI services met their availability and latency service-level objectives
+    unit: "%"
+    lead_lag: Lagging
+    primary_competency: C-06
+    maturity: Established
+
+  - id: M-11
+    name: AI incident rate
+    definition: Count of AI incidents (harmful or non-compliant outputs, model failures, safety events) per unit of usage or period
+    unit: count/period
+    lead_lag: Lagging
+    primary_competency: C-10
+    maturity: Emerging
+
+  - id: M-12
+    name: Data readiness score for AI
+    definition: Composite readiness of data for targeted AI use cases (quality, lineage, access, labeling, unstructured-data readiness)
+    unit: index 0-100
+    lead_lag: Leading
+    primary_competency: C-07
+    maturity: Proxy
+
+  - id: M-13
+    name: AI inventory coverage
+    definition: Share of AI systems in use that are registered in the enterprise AI inventory/registry
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-09
+    maturity: Emerging
+
+  - id: M-14
+    name: High-risk AI impact-assessment coverage
+    definition: Share of high-risk AI systems with a completed and current impact assessment
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-09
+    maturity: Emerging
+
+  - id: M-15
+    name: Model risk coverage
+    definition: Share of in-scope models that are validated and under active monitoring
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-10
+    maturity: Emerging
+
+  - id: M-16
+    name: Drift detection and remediation rate
+    definition: Share of monitored models where performance drift is detected and remediated within target time
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-10
+    maturity: Emerging
+
+  - id: M-17
+    name: Control conformance to AI framework
+    definition: Share of applicable NIST AI RMF / ISO 42001 controls implemented and evidenced
+    unit: "%"
+    lead_lag: Lagging
+    primary_competency: C-09
+    maturity: Emerging
+
+  - id: M-18
+    name: Regulatory readiness coverage
+    definition: Share of in-scope AI systems meeting their mapped regulatory obligations (e.g. EU AI Act provider/deployer duties)
+    unit: "%"
+    lead_lag: Lagging
+    primary_competency: C-09
+    maturity: Emerging
+
+  - id: M-19
+    name: AI security test coverage
+    definition: Share of AI systems with current red-team / adversarial testing against the AI threat model
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-11
+    maturity: Emerging
+
+  - id: M-20
+    name: AI security incident response time
+    definition: Mean time to detect and respond to AI-specific security incidents (prompt injection, data poisoning, model exfiltration)
+    unit: hours
+    lead_lag: Lagging
+    primary_competency: C-11
+    maturity: Proxy
+
+  - id: M-21
+    name: AI literacy coverage
+    definition: Share of the in-scope workforce that has completed role-appropriate AI literacy training (supports EU AI Act Article 4)
+    unit: "%"
+    lead_lag: Leading
+    primary_competency: C-12
+    maturity: Emerging
+
+  - id: M-22
+    name: AI talent fill and retention rate
+    definition: Combined fill rate of priority AI roles and retention of critical AI talent over the period
+    unit: "%"
+    lead_lag: Lagging
+    primary_competency: C-12
+    maturity: Proxy
+
+  - id: M-23
+    name: AI tool user satisfaction
+    definition: User-reported satisfaction or trust with deployed AI tools (survey index)
+    unit: index 0-100
+    lead_lag: Lagging
+    primary_competency: C-13
+    maturity: Proxy
+
+  - id: M-24
+    name: Board and CEO confidence in the AI program
+    definition: Board/CEO-reported confidence in AI governance and value delivery (a maturity signal, surveyed periodically)
+    unit: index 0-100
+    lead_lag: Lagging
+    primary_competency: C-04
+    maturity: Proxy
+
+worked_example_suggestions:
+  - "M-01 AI use-case-to-production conversion rate (anti-pilot-purgatory)"
+  - "M-02 AI value realized vs approved business cases (benefits realization)"
+  - "M-05 AI adoption / active-usage rate"
+  - "M-09 inference unit cost / cost-per-task (FinOps for AI)"
+  - "M-14 high-risk AI impact-assessment coverage"

@@ -23,8 +23,8 @@
   - `./{{cfg.role_dir}}/output/{{cfg.part1_file}}` (Sections 1-4, target 6,000-8,000 words)
   - `./{{cfg.role_dir}}/output/{{cfg.part2_file}}` (Sections 5-7, target 4,000-5,500 words)
   - `./{{cfg.role_dir}}/output/{{cfg.part3_file}}` (Sections 8-14 plus the closing Limitations note, target 4,000-5,500 words)
+- The three files form one report. KPI IDs ({{cfg.kpi_range}}) cited in Part 1 must resolve to their single definition in Part 2, Section {{cfg.kpi_section}}. Competency IDs {{cfg.comp_range}} are consistent across all three parts.
 <!-- END DEFAULT -->
-- The three files form one report. KPI IDs ({{cfg.kpi_range}}) cited in Part 1 must resolve to their single definition in Part 2, Section 7. Competency IDs {{cfg.comp_range}} are consistent across all three parts.
 
 **0.3 Orchestration: contract-first, then parallel Opus sub-agents.** Run the full pipeline autonomously; do not stop to ask me to continue between steps. Parallel agents diverge (different competency names, conflicting KPI IDs, ad-hoc citations) unless the shared contracts are fixed first, so the order below is mandatory.
 
@@ -37,8 +37,8 @@
 <!-- END DEFAULT -->
 - **Step 2, spawn parallel sub-agents on the Opus model via the Task tool.** Give each agent the four `_shared/` contracts plus its assignment, and require it to (a) use only the locked competency set and KPI IDs, (b) cite only from `sources.md`, recording any genuinely new, live-verified source in its manifest as `[NEW-n]` rather than editing `sources.md` (concurrent writes corrupt it), (c) obey `style.md`, and (d) write its output to a named file in `_scratch/` and return ONLY a short `=== MANIFEST ===` block (file path, sections covered, KPI IDs referenced, new sources added). Recommended fan-out (rebalance for load if needed):
 {{delta.fanout}}
-- **Step 3, run the sub-agents concurrently.** All assignments depend only on the Step-1 contracts, so they parallelize cleanly. Section 14 (References) is built from `sources.md` in Step 4, not by a sub-agent.
-- **Step 4, reconciliation pass (orchestrator).** Assemble the `_scratch/` outputs into the three `output/` files (stripping each manifest), then verify: every KPI reference resolves to the registry; competency names and IDs are consistent across all sections; no duplicated failure-mode or operating-model content; Section 14 is built from the deduped `sources.md` with no orphan or fabricated entries; word budgets are roughly met; every role-specific disambiguation rule (0.5) is applied everywhere; no exotic dash codepoints (horizontal bar, figure dash, minus sign). Fix inconsistencies directly, then write the closing Limitations and Confidence note into Part 3.
+- **Step 3, run the sub-agents concurrently.** All assignments depend only on the Step-1 contracts, so they parallelize cleanly. Section {{cfg.references_section}} (References) is built from `sources.md` in Step 4, not by a sub-agent.
+- **Step 4, reconciliation pass (orchestrator).** Assemble the `_scratch/` outputs into the three `output/` files (stripping each manifest), then verify: every KPI reference resolves to the registry; competency names and IDs are consistent across all sections; no duplicated failure-mode or operating-model content; Section {{cfg.references_section}} is built from the deduped `sources.md` with no orphan or fabricated entries; word budgets are roughly met; every role-specific disambiguation rule (0.5) is applied everywhere; no exotic dash codepoints (horizontal bar, figure dash, minus sign). Fix inconsistencies directly, then write the closing Limitations and Confidence note into Part 3.
 - **Step 5, print a one-screen summary:** the three output paths, word count per file, total source count, and any `[UNVERIFIED]` items I must confirm before using this with my Board, CEO, or CFO.
 
 **0.4 Crosswalk Integrity Protocol (proprietary, gated instruments).** For every mapping to a proprietary instrument:
@@ -64,7 +64,7 @@
 ## OPERATING CONSTRAINTS
 - **Public information only.** Do not reproduce proprietary or gated content. Paraphrase and cite. Prefer paraphrase over quotation; any quote must be short and attributed.
 - **Facts over speculation.** Timestamp key claims with year and citation (e.g., "As of 2025, ..."). When authorities conflict, present both views and the practical implication for the role.
-- **De-duplicate by reference.** Each KPI is defined once in `_shared/kpi-registry.md` and expanded in the central KPI/OKR Library (Section 7); competency tables reference KPIs by ID. Failure modes get a one-line mention in the Executive Summary and full treatment only in Section 12. Where a competency overlaps a later section, cross-reference instead of repeating.
+- **De-duplicate by reference.** Each KPI is defined once in `_shared/kpi-registry.md` and expanded in the central KPI/OKR Library (Section {{cfg.kpi_section}}); competency tables reference KPIs by ID. Failure modes get a one-line mention in the Executive Summary and full treatment only in Section {{cfg.failure_modes_section}}. Where a competency overlaps a later section, cross-reference instead of repeating.
 - **Style:** The plain hyphen, em-dash, and en-dash are all fine; only the exotic dash codepoints (horizontal bar U+2015, figure dash U+2012, minus sign U+2212) are banned. Apply the role-specific disambiguation rules (0.5). Consistent terminology. Define jargon in the glossary. Markdown tables must render cleanly.
 - **Recency:** Prioritize 2022-2026 sources for leadership and market trends; include foundational older sources where appropriate. Verify the current status/version of each item before citing.
 {{delta.operating_constraints_extra}}

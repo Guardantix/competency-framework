@@ -11,6 +11,7 @@ capabilities:
       - { role: cpo, competency: C-01, name: "Product Vision and Strategy" }
       - { role: ciso, competency: C-01, name: "Enterprise Security Strategy and Roadmapping" }
       - { role: coo, competency: C-01, name: "Operating Strategy and Execution" }
+      - { role: caio, competency: C-01, name: "AI Vision, Strategy and Business Alignment" }
   - id: CAP-financial-value
     state: active
     name: "Financial management and value realization"
@@ -22,6 +23,7 @@ capabilities:
       - { role: cpo, competency: C-03, name: "Product Economics, Pricing and Monetization" }
       - { role: ciso, competency: C-02, name: "Business and Financial Acumen" }
       - { role: coo, competency: C-03, name: "Operating Performance and Financial Acumen" }
+      - { role: caio, competency: C-02, name: "AI Value Realization and Portfolio Management" }
   - id: CAP-commercial-monetization
     state: active
     name: "Commercial models and monetization"
@@ -43,6 +45,7 @@ capabilities:
       - { role: ciso, competency: C-03, name: "Stakeholder Influence and Board Communication" }
       - { role: coo, competency: C-04, name: "Stakeholder Influence and Executive Communication" }
       - { role: coo, competency: C-02, name: "CEO Partnership and Second-in-Command Effectiveness" }
+      - { role: caio, competency: C-04, name: "Stakeholder Influence, Board and Executive Communication" }
   - id: CAP-talent-workforce
     state: active
     name: "Talent, workforce and people leadership"
@@ -54,6 +57,7 @@ capabilities:
       - { role: cpo, competency: C-12, name: "Product Organization, Talent and Coaching" }
       - { role: ciso, competency: C-04, name: "Culture, Talent and Operating Model" }
       - { role: coo, competency: C-14, name: "Talent, Culture and Frontline Leadership" }
+      - { role: caio, competency: C-12, name: "AI Talent, Literacy and Workforce Enablement" }
   - id: CAP-operating-model-org
     state: active
     name: "Operating model and organization design"
@@ -63,6 +67,7 @@ capabilities:
       - { role: cto, competency: C-11, name: "Engineering Organization Design and Operating Model" }
       - { role: coo, competency: C-12, name: "Operating Model, Shared Services and Organization Design" }
       - { role: cio, competency: C-09, name: "Delivery Operating Model and Engineering Culture" }
+      - { role: caio, competency: C-14, name: "AI Operating Model, Vendor and Supply-Chain Management" }
   - id: CAP-governance-compliance
     state: active
     name: "Governance and regulatory compliance"
@@ -74,6 +79,7 @@ capabilities:
       - { role: cpo, competency: C-14, name: "Product Governance, Trust and Regulatory Fluency" }
       - { role: ciso, competency: C-13, name: "Governance, Risk, Compliance and Regulatory Fluency" }
       - { role: coo, competency: C-11, name: "Health, Safety, Environment and Sustainability Operations" }
+      - { role: caio, competency: C-09, name: "AI Governance, Policy and Regulatory Fluency" }
   - id: CAP-risk-internal-control
     state: active
     name: "Enterprise and operational risk management"
@@ -85,6 +91,7 @@ capabilities:
       - { role: cto, competency: C-13, name: "Technology Governance, Risk and Responsible AI" }
       - { role: cio, competency: C-12, name: "Cybersecurity, Technology Risk and Resilience" }
       - { role: ciso, competency: C-14, name: "Metrics, KRIs and Performance Management" }
+      - { role: caio, competency: C-10, name: "AI Risk and Model Risk Management" }
   - id: CAP-responsible-ai-ethics
     state: active
     name: "Responsible AI, data ethics and digital trust"
@@ -94,6 +101,7 @@ capabilities:
       - { role: cto, competency: C-13, name: "Technology Governance, Risk and Responsible AI" }
       - { role: cpo, competency: C-14, name: "Product Governance, Trust and Regulatory Fluency" }
       - { role: ciso, competency: C-09, name: "Emerging Technology and AI Security" }
+      - { role: caio, competency: C-08, name: "Responsible AI, Ethics and Trust" }
   - id: CAP-data-management
     state: active
     name: "Data management and engineering"
@@ -103,6 +111,7 @@ capabilities:
       - { role: cio, competency: C-08, name: "Data, Analytics and AI Enablement" }
       - { role: cto, competency: C-07, name: "Data, AI/ML Engineering and Productization" }
       - { role: ciso, competency: C-08, name: "Data Security and Privacy Engineering" }
+      - { role: caio, competency: C-07, name: "Data Foundations and Readiness for AI" }
   - id: CAP-ai-ml-productization
     state: active
     name: "AI/ML productization"
@@ -112,6 +121,8 @@ capabilities:
       - { role: cpo, competency: C-07, name: "AI and Data Product Strategy" }
       - { role: cto, competency: C-07, name: "Data, AI/ML Engineering and Productization" }
       - { role: cio, competency: C-08, name: "Data, Analytics and AI Enablement" }
+      - { role: caio, competency: C-03, name: "AI Product Management and Experimentation" }
+      - { role: caio, competency: C-05, name: "AI, ML and Generative/Agentic Technical Fluency and Architecture" }
   - id: CAP-analytics-experimentation
     state: active
     name: "Analytics, measurement and experimentation"
@@ -120,6 +131,7 @@ capabilities:
     seeded_by:
       - { role: cpo, competency: C-09, name: "Product Analytics, Metrics and Experimentation" }
       - { role: cio, competency: C-08, name: "Data, Analytics and AI Enablement" }
+      - { role: caio, competency: C-03, name: "AI Product Management and Experimentation" }
   - id: CAP-architecture
     state: active
     name: "Architecture and technical standards"
@@ -129,6 +141,7 @@ capabilities:
       - { role: cio, competency: C-05, name: "Enterprise and Solution Architecture" }
       - { role: cto, competency: C-04, name: "Enterprise and Software Architecture" }
       - { role: ciso, competency: C-05, name: "Security Architecture and Zero Trust" }
+      - { role: caio, competency: C-05, name: "AI, ML and Generative/Agentic Technical Fluency and Architecture" }
   - id: CAP-platform-infrastructure
     state: active
     name: "Cloud, platform and infrastructure engineering"
@@ -138,6 +151,7 @@ capabilities:
       - { role: cio, competency: C-06, name: "Infrastructure, Cloud and Platform Engineering" }
       - { role: cto, competency: C-08, name: "Platform and Infrastructure Engineering" }
       - { role: ciso, competency: C-06, name: "Cloud and Platform Security" }
+      - { role: caio, competency: C-06, name: "AI Engineering, MLOps/LLMOps and Operations" }
   - id: CAP-software-delivery
     state: active
     name: "Engineering delivery and flow"
@@ -148,6 +162,7 @@ capabilities:
       - { role: cio, competency: C-09, name: "Delivery Operating Model and Engineering Culture" }
       - { role: cpo, competency: C-11, name: "Product Delivery, Operating Model and Technology Partnership" }
       - { role: cto, competency: C-05, name: "Product Engineering Leadership" }
+      - { role: caio, competency: C-06, name: "AI Engineering, MLOps/LLMOps and Operations" }
   - id: CAP-quality-reliability
     state: active
     name: "Quality assurance and reliability engineering"
@@ -156,6 +171,7 @@ capabilities:
     seeded_by:
       - { role: cto, competency: C-09, name: "Technical Quality, Reliability and Security-by-Design" }
       - { role: coo, competency: C-06, name: "Quality, Service Management and Customer Experience" }
+      - { role: caio, competency: C-06, name: "AI Engineering, MLOps/LLMOps and Operations" }
   - id: CAP-customer-market-insight
     state: active
     name: "Customer, market and competitive insight"
@@ -181,6 +197,7 @@ capabilities:
     seeded_by:
       - { role: cpo, competency: C-05, name: "Product Discovery and Validation" }
       - { role: cto, competency: C-02, name: "R&D, Innovation and Emerging-Technology Management" }
+      - { role: caio, competency: C-03, name: "AI Product Management and Experimentation" }
   - id: CAP-portfolio-lifecycle
     state: active
     name: "Portfolio stewardship across the lifecycle"
@@ -191,6 +208,7 @@ capabilities:
       - { role: cpo, competency: C-08, name: "Outcome-Based Roadmapping and Prioritization" }
       - { role: cio, competency: C-07, name: "Application Portfolio Management and Modernization" }
       - { role: coo, competency: C-13, name: "Transformation, Program and Portfolio Leadership" }
+      - { role: caio, competency: C-02, name: "AI Value Realization and Portfolio Management" }
   - id: CAP-roadmap-prioritization
     state: active
     name: "Outcome-driven sequencing and prioritization"
@@ -200,6 +218,7 @@ capabilities:
       - { role: cpo, competency: C-08, name: "Outcome-Based Roadmapping and Prioritization" }
       - { role: cio, competency: C-01, name: "Enterprise Technology Strategy and Roadmapping" }
       - { role: coo, competency: C-01, name: "Operating Strategy and Execution" }
+      - { role: caio, competency: C-01, name: "AI Vision, Strategy and Business Alignment" }
   - id: CAP-operational-excellence
     state: active
     name: "Process excellence and continuous improvement"
@@ -234,6 +253,7 @@ capabilities:
       - { role: cto, competency: C-10, name: "Sourcing, Vendor, Open Source and Ecosystem" }
       - { role: ciso, competency: C-12, name: "Third-Party and Supply Chain Security" }
       - { role: coo, competency: C-07, name: "Supply Chain, Procurement and Logistics" }
+      - { role: caio, competency: C-14, name: "AI Operating Model, Vendor and Supply-Chain Management" }
   - id: CAP-transformation-change
     state: active
     name: "Transformation and change leadership"
@@ -242,6 +262,7 @@ capabilities:
     seeded_by:
       - { role: cio, competency: C-03, name: "Digital Transformation and Innovation" }
       - { role: coo, competency: C-13, name: "Transformation, Program and Portfolio Leadership" }
+      - { role: caio, competency: C-13, name: "Change Leadership and AI Adoption" }
   - id: CAP-innovation-emerging-tech
     state: active
     name: "Innovation and emerging-technology management"
@@ -251,6 +272,7 @@ capabilities:
       - { role: cto, competency: C-02, name: "R&D, Innovation and Emerging-Technology Management" }
       - { role: ciso, competency: C-09, name: "Emerging Technology and AI Security" }
       - { role: cio, competency: C-03, name: "Digital Transformation and Innovation" }
+      - { role: caio, competency: C-05, name: "AI, ML and Generative/Agentic Technical Fluency and Architecture" }
   - id: CAP-application-security
     state: active
     name: "Application and product security"
@@ -259,6 +281,7 @@ capabilities:
     seeded_by:
       - { role: ciso, competency: C-07, name: "Product, Application Security and Secure SDLC" }
       - { role: cto, competency: C-09, name: "Technical Quality, Reliability and Security-by-Design" }
+      - { role: caio, competency: C-11, name: "AI Security and Adversarial Resilience" }
   - id: CAP-data-security-privacy
     state: active
     name: "Data protection and privacy by design"
@@ -268,6 +291,7 @@ capabilities:
       - { role: ciso, competency: C-08, name: "Data Security and Privacy Engineering" }
       - { role: cpo, competency: C-14, name: "Product Governance, Trust and Regulatory Fluency" }
       - { role: cio, competency: C-12, name: "Cybersecurity, Technology Risk and Resilience" }
+      - { role: caio, competency: C-11, name: "AI Security and Adversarial Resilience" }
   - id: CAP-threat-security-operations
     state: active
     name: "Threat management and security operations"
@@ -277,6 +301,7 @@ capabilities:
       - { role: ciso, competency: C-10, name: "Threat Management and Detection Engineering" }
       - { role: cio, competency: C-12, name: "Cybersecurity, Technology Risk and Resilience" }
       - { role: cto, competency: C-09, name: "Technical Quality, Reliability and Security-by-Design" }
+      - { role: caio, competency: C-11, name: "AI Security and Adversarial Resilience" }
   - id: CAP-incident-resilience
     state: active
     name: "Incident response and operational resilience"

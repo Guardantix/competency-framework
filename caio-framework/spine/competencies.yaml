@@ -1,0 +1,143 @@
+domains:
+  - id: A
+    name: AI Strategy, Value and Business Alignment
+    blurb: "The CAIO as the executive who turns AI ambition into a sequenced, value-realizing portfolio the business owns, and who carries that story to the Board."
+
+  - id: B
+    name: AI Technology, Data and Delivery
+    blurb: "The CAIO as the senior-most AI technologist: model and agentic architecture, the MLOps/LLMOps engine, and the data foundation AI runs on (in partnership with the CDO/CDAO)."
+
+  - id: C
+    name: AI Governance, Risk, Ethics and Assurance
+    blurb: "The CAIO as steward of trustworthy AI: responsible-AI practice, enterprise AI governance and policy, model and AI risk, regulatory fluency, and AI security."
+
+  - id: D
+    name: Leadership, Talent, Change and Operating Model
+    blurb: "The CAIO as the leader who builds the AI operating model, scarce talent, organization-wide literacy, and the change capacity to make adoption stick."
+
+competencies:
+  - id: C-01
+    name: AI Vision, Strategy and Business Alignment
+    domain: A
+    definition: "Set an enterprise AI strategy tied to business value, a defensible build/buy/partner posture, and an executive narrative that survives the hype cycle, owned with the business rather than for it."
+    primary_kpi_refs: [M-01, M-02, M-03, M-04]
+    weighting: "Very High for A-02 (value/transformation); High for A-01 and A-03; the consolidated A-04 (CDAO) weights the data-to-AI strategy line heavily."
+    provenance: "Candidate #1. The role definition and archetypes are locked in Section 2 and referenced here, never re-argued."
+    maps_to: [CAP-strategy-roadmapping, CAP-roadmap-prioritization]
+
+  - id: C-02
+    name: AI Value Realization and Portfolio Management
+    domain: A
+    definition: "Select use cases by ROI, feasibility and risk, scale beyond pilots (escape pilot purgatory), and prove benefits against approved cases with outcome-driven value and cost transparency."
+    primary_kpi_refs: [M-01, M-02, M-03, M-04]
+    weighting: "Very High for A-02; High for A-01 and A-04; Medium for A-03 (build-led tilts toward platform leverage over portfolio ROI)."
+    provenance: "Merges candidate #2 (AI Value Realization and Portfolio Management) with candidate #17 (Performance Management and AI Value Metrics). Metric immaturity is treated honestly in Section 8."
+    maps_to: [CAP-financial-value, CAP-portfolio-lifecycle]
+
+  - id: C-03
+    name: AI Product Management and Experimentation
+    domain: A
+    definition: "Frame problems, run eval-driven development with human-in-the-loop design, and integrate AI into real workflows so usage and value compound, not just demos."
+    primary_kpi_refs: [M-05, M-06, M-07, M-08]
+    weighting: "High for A-02 and A-03; Medium for A-01; product discipline rises as the mandate moves from governance toward value and build."
+    provenance: "Candidate #11. Adoption mechanics are developed with C-13 (Change Leadership); the eval/quality dimension cross-references C-05."
+    maps_to: [CAP-ai-ml-productization, CAP-discovery-validation, CAP-analytics-experimentation]
+
+  - id: C-04
+    name: Stakeholder Influence, Board and Executive Communication
+    domain: A
+    definition: "Demystify AI for the Board, CEO, CHRO, General Counsel and CISO, manage hype and expectations, and earn the trust and decision rights the mandate needs. Board mechanics are detailed in Section 12."
+    primary_kpi_refs: [M-24, M-02, M-05, M-23]
+    weighting: "High across all four archetypes; the single most archetype-neutral competency, since every CAIO mandate is granted and renewed in the executive room."
+    provenance: "Candidate #15. Board engagement mechanics live in Section 12 (cross-reference, do not duplicate)."
+    maps_to: [CAP-stakeholder-influence]
+
+  - id: C-05
+    name: AI, ML and Generative/Agentic Technical Fluency and Architecture
+    domain: B
+    definition: "Hold credible command of ML, generative and agentic systems, RAG, model selection and evaluation (evals), and reference architectures, enough to make and defend technical bets without re-deriving them."
+    primary_kpi_refs: [M-07, M-08, M-10]
+    weighting: "Very High for A-03 (build/technical); High for A-04; Medium for A-01 and A-02, who lead it through trusted lieutenants."
+    provenance: "Candidate #9. Engineering and operations are C-06; product framing is C-03."
+    maps_to: [CAP-ai-ml-productization, CAP-architecture, CAP-innovation-emerging-tech]
+
+  - id: C-06
+    name: AI Engineering, MLOps/LLMOps and Operations
+    domain: B
+    definition: "Stand up the deployment, observability, reliability and cost discipline of AI in production (MLOps/LLMOps, evaluation pipelines, FinOps for AI including inference economics)."
+    primary_kpi_refs: [M-08, M-09, M-10, M-11]
+    weighting: "Very High for A-03; High for A-04; Medium for A-01 and A-02. Inference-cost discipline rises with scale regardless of archetype."
+    provenance: "Candidate #10. Treats generative and agentic systems as evaluated, monitored systems, not deterministic software (a Section 13 failure mode)."
+    maps_to: [CAP-software-delivery, CAP-platform-infrastructure, CAP-quality-reliability]
+
+  - id: C-07
+    name: Data Foundations and Readiness for AI
+    domain: B
+    definition: "Secure the governed data foundation AI depends on (quality, lineage, access, unstructured-data readiness) as a CDO/CDAO partnership, referencing data-management standards rather than re-deriving a data program."
+    primary_kpi_refs: [M-12, M-13, M-14]
+    weighting: "Very High for A-04 (the consolidated Chief Data and AI Officer); High for A-03; Medium for A-01 and A-02, who treat it as a partnership dependency."
+    provenance: "Candidate #8. Framed as a partnership competency, not the spine of the role; the CAIO/CDAO boundary is set in Section 2."
+    maps_to: [CAP-data-management]
+
+  - id: C-08
+    name: Responsible AI, Ethics and Trust
+    domain: C
+    definition: "Operationalize fairness, transparency, explainability, human oversight and contestability (OECD/UNESCO principles, ethics-board stewardship) so trust is engineered, not asserted."
+    primary_kpi_refs: [M-11, M-14, M-17]
+    weighting: "Very High for A-01 (governance/risk); High across A-02, A-03, A-04. Ethics-washing is the named anti-pattern (Section 13)."
+    provenance: "Candidate #3. The enterprise-governance machinery is C-09; the model-lifecycle controls are C-10."
+    maps_to: [CAP-responsible-ai-ethics]
+
+  - id: C-09
+    name: AI Governance, Policy and Regulatory Fluency
+    domain: C
+    definition: "Run enterprise AI governance (NIST AI RMF Govern, ISO/IEC 42001 AIMS, AI use policy, AI inventory/registry, decision rights) and stay fluent in the law the enterprise must operate under (EU AI Act roles and tiers, US state and sectoral regimes, IP and privacy overlap). Sector/geo detail is in Section 11."
+    primary_kpi_refs: [M-13, M-14, M-17, M-18]
+    weighting: "Very High for A-01; High for A-04; Medium for A-02 and A-03, who must still meet obligations but lead from value or build."
+    provenance: "Merges candidate #4 (AI Governance and Policy, enterprise sense) with candidate #6 (Regulatory, Legal and IP Fluency). Uses the enterprise-vs-model-governance disambiguation rule. Regulation catalogue lives in Section 11."
+    maps_to: [CAP-governance-compliance]
+
+  - id: C-10
+    name: AI Risk and Model Risk Management
+    domain: C
+    definition: "Tier AI risk, validate and monitor models, manage drift and evaluation, and apply model risk management (AI TRiSM; SR 11-7 by analogy in regulated contexts) to generative and agentic systems."
+    primary_kpi_refs: [M-15, M-16, M-11]
+    weighting: "Very High for A-01; High for A-04; Medium for A-02 and A-03. Model risk management rigor rises sharply in regulated sectors (Section 11)."
+    provenance: "Candidate #5. Distinct from enterprise governance (C-09): this is the model and AI lifecycle control layer, the model-governance/MLOps sense of the disambiguation rule."
+    maps_to: [CAP-risk-internal-control]
+
+  - id: C-11
+    name: AI Security and Adversarial Resilience
+    domain: C
+    definition: "Defend AI systems against prompt injection, data poisoning, and model and tool supply-chain attack (OWASP for LLM and agentic apps, MITRE ATLAS) as a CISO partnership, not a re-derived security program."
+    primary_kpi_refs: [M-19, M-20, M-11]
+    weighting: "Very High for A-01 and A-03; High for A-04; Medium for A-02. Agentic systems sharply raise the security weight regardless of archetype."
+    provenance: "Candidate #7. A CISO partnership competency; the boundary with the CISO is set in Section 2."
+    maps_to: [CAP-application-security, CAP-data-security-privacy, CAP-threat-security-operations]
+
+  - id: C-12
+    name: AI Talent, Literacy and Workforce Enablement
+    domain: D
+    definition: "Win scarce AI talent and build organization-wide AI literacy (including the EU AI Act Article 4 obligation), upskilling and redesigning roles so the workforce can use AI safely and well."
+    primary_kpi_refs: [M-21, M-22, M-23]
+    weighting: "High across all four archetypes; A-02 weights literacy-for-adoption most, A-03 weights scarce engineering talent most."
+    provenance: "Candidate #13. Article 4 AI-literacy obligation is a regulatory as well as a people lever; cross-reference C-09."
+    maps_to: [CAP-talent-workforce]
+
+  - id: C-13
+    name: Change Leadership and AI Adoption
+    domain: D
+    definition: "Lead the human side of AI, culture, managing workforce fear and the automation conversation, and the operating disciplines that turn deployed AI into durable adoption."
+    primary_kpi_refs: [M-05, M-23, M-21]
+    weighting: "Very High for A-02; High for A-01 and A-04; Medium for A-03. Adoption is where value-led mandates are won or lost."
+    provenance: "Candidate #14. Product-side adoption design is C-03; this is the organizational change capacity."
+    maps_to: [CAP-transformation-change]
+
+  - id: C-14
+    name: AI Operating Model, Vendor and Supply-Chain Management
+    domain: D
+    definition: "Choose and run the AI operating model (centralized / CoE / federated / hub-and-spoke) with clear RACI and a funding model, and govern the foundation-model, platform and third-party AI supply chain (open vs closed, lock-in, contracts). Operating-model benchmarks are in Section 10."
+    primary_kpi_refs: [M-09, M-04, M-13, M-01]
+    weighting: "High across all four archetypes; A-04 weights the consolidated data-and-AI operating model most; A-03 weights the model/platform supply chain most."
+    provenance: "Merges candidate #16 (AI Operating Model and Capability Maturity) with candidate #12 (Vendor, Model and AI Supply Chain Management): how the AI function is structured and how it is sourced are one decision. Pattern trade-offs and benchmarks live in Section 10."
+    maps_to: [CAP-operating-model-org, CAP-sourcing-vendor]

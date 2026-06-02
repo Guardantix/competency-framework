@@ -1,0 +1,167 @@
+id: caio
+title: The World-Class CAIO Competency Framework
+version: v1.0
+date: 2026-06-01
+citation_style: numeric
+anchor: sfia-9
+kpi_range: { prefix: M, first: 1, last: 24 }
+competency_range: { prefix: C, first: 1, last: 14 }
+source_count: 47
+# caio's §2 Role Definition pushes every later section down one: the KPI/OKR Library is
+# Section 8 (not 7) and References is Section 15 (not 14). The audit slices these sections.
+kpi_section: 8
+references_section: 15
+# §13 Failure Modes (the core's de-dup-by-reference cross-ref); cio's default is 12.
+failure_modes_section: 13
+# Exotic dash codepoints only; the em-dash and en-dash are allowed (see the engine style core).
+forbidden_dashes: ["―", "‒", "−"]
+# No term_rules: unlike cio's bare "DORA", the caio disambiguations (bare "CAIO" without an
+# anchored archetype/scope; bare "AI governance" without the enterprise-vs-model sense) are
+# too pervasive to encode as never-the-bare-term containment rules without false-failing the
+# board prose. They are carried as soft style/delta guidance instead (mirroring how cto leaves
+# Platform/Architecture-sense as prose, not a mechanical rule).
+term_rules: []
+parts:
+  - file: caio-framework-part1-role-framework-and-crosswalks.md
+    banner_id: part1
+    prose: [sections1-3, section4-domainsAB, section4-domainsCD, "§5:crosswalks"]
+    normalize: []
+  - file: caio-framework-part2-assessment-and-metrics.md
+    banner_id: part2
+    prose: [sections6-7, section8]
+    normalize: []
+  - file: caio-framework-part3-plans-toolkits-references.md
+    banner_id: part3
+    prose: [sections9-14, "§15:generated", limitations]
+    normalize: []
+banners:
+  part1: |
+    # The World-Class CAIO Competency Framework
+    ## Part 1 of 3: Role, Framework and Crosswalks (Sections 1 to 5)
+
+    Version v1.0. Date 2026-06-01. This report is delivered in three parts that form one document. KPI identifiers (M-01 to M-24) cited in this part are defined in Part 2, Section 8. Competency identifiers C-01 to C-14 and archetype labels A-01 to A-04 are consistent across all three parts.
+
+    ---
+  part2: |
+    # The World-Class CAIO Competency Framework
+    ## Part 2 of 3: Assessment and Metrics (Sections 6 to 8)
+
+    Version v1.0. Date 2026-06-01. Section 8 is the single source of truth for every metric (M-01 to M-24) referenced by ID elsewhere in the report. Metric maturity is tagged Established, Emerging or Proxy because many AI value metrics are not yet standardized.
+
+    ---
+  part3: |
+    # The World-Class CAIO Competency Framework
+    ## Part 3 of 3: Plans, Toolkits and References (Sections 9 to 15, plus Limitations)
+
+    Version v1.0. Date 2026-06-01. Section 15 lists every source cited across the three parts, with access dates and volatility flags. The closing Limitations and Confidence note states what to reverify before board use.
+
+    ---
+# Section 5 crosswalk chrome. caio is role #6: it inherits the canonical (cio) defaults and
+# sets no legacy knobs (generated tag builder, ### tables, Competency/Tag headers, Medium->Med,
+# compact separators). The one value it must set is the section number, because its crosswalks
+# are Section 5, not Section 4.
+crosswalks:
+  section_heading: "## Section 5. Crosswalk Tables"
+references:
+  section_heading: "## Section 15. References"
+# The four-archetype roster (A-01..A-04) lives in spine/archetypes.yaml and folds into the
+# 6th _shared contract, role-definition.md (view: role_definition) -- not a standalone
+# archetypes.md (cto) or a competencies.md embed (coo). Without this block write_shared_views
+# never loads the roster (arch stays None) and the locked A-ids the notes promise silently
+# vanish from _shared, orphaning spine/archetypes.yaml.
+archetypes:
+  view: role_definition
+# Non-spine chrome for the rendered _shared/*.md contract views. The spine supplies the rows
+# (competencies, metrics, numbered sources, archetype roster, role definition); these blocks
+# supply the preambles and the orchestration metadata the spine does not hold.
+contract_views:
+  role_definition:
+    definition: |
+      The locked definition of the CAIO and the four archetypes, written FIRST because the
+      role is contested. Every downstream sub-agent inherits this and stops re-litigating what
+      a CAIO is. Section 2 of the report expands this; here it is the locked contract.
+
+      A CAIO is the senior-most executive accountable for an organization's enterprise-wide AI
+      value, governance and capability: turning AI ambition into realized, governed, adopted
+      outcomes across the business. What the CAIO is NOT: not the CDO/CDAO (data is a partnership
+      competency, C-07), not the CISO (AI security is a partnership competency, C-11), not the
+      CTO/CIO (product/engineering and IT operations are adjacent), and not a "head of AI" without
+      enterprise decision rights.
+    scope: |
+      Scope and boundary. This framework primarily addresses a blended A-01 / A-02 CAIO in a
+      general-enterprise, global, industry-agnostic setting, with A-03 (build-led) and A-04
+      (consolidated CDAO) treated as weighting modifiers and the enterprise-vs-public-sector
+      split noted where it changes a competency. The two live debates (CAIO vs CDAO
+      consolidation; permanent vs transitional role) are presented even-handedly in Section 2
+      and never re-argued downstream.
+
+      Disambiguation rules every sub-agent applies: never use bare "CAIO" as if it had one
+      settled meaning (anchor to an archetype/scope); always disambiguate "AI governance
+      (enterprise)" (board/executive oversight, policy, accountability) from "model governance /
+      MLOps" (the technical lifecycle controls); flag volatile facts with a verification date.
+    notes: |
+      The archetype roster above is locked (A-01 to A-04). Every Section 4 competency carries a
+      one-line archetype-weighting note using these IDs. The report is calibrated to a blended
+      A-01 / A-02 CAIO; A-03 and A-04 are weighting modifiers.
+  competencies:
+    preamble: |
+      The final CAIO competency set: **14 competencies in 4 domains.** These IDs and names are
+      fixed. Every sub-agent uses them exactly, including Section 4 (tables), Section 5
+      (crosswalks), Section 6 (rubric) and Section 7 (question bank). Do not rename, renumber,
+      merge or add competencies; the candidate-list overlaps are already merged here.
+
+      The "Primary KPI refs" line lists the registry IDs (`_shared/kpi-registry.md`) Section 4
+      should reference (3 to 5 per competency, by ID only, never redefined). Each competency also
+      carries its archetype weighting (which of A-01..A-04 weight it heavily vs lightly), using
+      the roster in `_shared/role-definition.md`.
+    orchestration: |
+      ## Merge ledger (already merged; downstream agents must NOT re-create these)
+      - Candidate #17 (Performance / AI Value Metrics) -> inside **C-02**; metric definitions in Section 8.
+      - Candidate #4 (AI Governance/Policy) + #6 (Regulatory/Legal/IP) -> merged into **C-09**; regulation catalogue in Section 11.
+      - Candidate #16 (AI Operating Model) + #12 (Vendor/Model/Supply-Chain) -> merged into **C-14**; operating-model benchmarks in Section 10.
+      - Candidate #11 (AI Product) is **C-03**; organization-wide adoption is **C-13** (cross-reference, do not duplicate).
+
+      ## Domain-to-agent assignment for Section 4 (clean split, zero shared competencies)
+      - **Agent A:** Domain A (C-01..C-04) + Domain B (C-05..C-07). Seven competency tables.
+      - **Agent B:** Domain C (C-08..C-11) + Domain D (C-12..C-14). Seven competency tables.
+
+      ## Section 4 table template (every competency uses exactly this shape)
+      Definition; archetype weighting (A-01..A-04); proficiency levels (Practitioner, Advanced, Expert, World-Class) with observable behaviors; evidence signals; KPIs/OKRs (M-IDs only, leading vs lagging, with metric maturity); anti-patterns (one-line, full treatment in Section 13); a 30 to 60 day practice drill; a "Try this next week" callout.
+  kpi_registry:
+    preamble: |
+      The single source of truth for metric identity. **24 metrics, IDs M-01 to M-24, contiguous,
+      no gaps.** Section 4 competency tables reference these by ID only and never redefine a
+      formula. **Section 8 (Agent E) expands each row** into full formula (numerator/denominator),
+      data source, typical range with citation where one exists, and at least five worked examples.
+      Each metric carries a maturity tag (Established / Emerging / Proxy): AI value metrics are
+      immature, so most are Emerging or Proxy. Do NOT invent new M-IDs; if a needed metric is
+      missing, flag it in the manifest.
+    notes: |
+      ## Coverage check (every competency references >= 3 metrics; every metric is referenced)
+      C-01: M-01,02,03,04 | C-02: M-01,02,03,04 | C-03: M-05,06,07,08 | C-04: M-24,02,05,23 | C-05: M-07,08,10 | C-06: M-08,09,10,11 | C-07: M-12,13,14 | C-08: M-11,14,17 | C-09: M-13,14,17,18 | C-10: M-15,16,11 | C-11: M-19,20,11 | C-12: M-21,22,23 | C-13: M-05,23,21 | C-14: M-09,04,13,01.
+
+      ## Suggested worked examples for Section 8 (Agent E picks at least 5)
+      M-01 use-case-to-production conversion (anti-pilot-purgatory); M-02 value realized vs business cases; M-05 adoption / active-usage; M-09 inference unit cost (FinOps for AI); M-14 high-risk AI impact-assessment coverage.
+  sources:
+    preamble: |
+      Single source of truth for every citation in the report. Cite by bracketed number, for
+      example `[5]`. **Valid citation range: [1] to [47].** Section 15 (References) is built from
+      this file during reconciliation.
+
+      Access date for every entry: **2026-06-01.** Every URL was fetched or resolved live this
+      session. Because this role and its standards and regulations move on a timescale of months,
+      volatile items carry a `[Volatile - verified June 2026, reverify before use]` flag.
+
+      Integrity rules for content agents:
+      - Do NOT edit or append to this file (concurrent agents would corrupt it). If you need a
+        source outside [1]-[47], verify it live, cite inline as `[NEW-1]`, `[NEW-2]`, and record
+        the full entry in your manifest. The orchestrator assigns permanent numbers in reconciliation.
+      - Never fabricate. Tag anything you cannot verify live as `[UNVERIFIED - confirm before use]`.
+    notes: |
+      ## NOTES (orchestrator; carry these into the Limitations note)
+      - **EU AI Act Digital Omnibus (Volatile):** the deferred high-risk dates (Annex III to 2 Dec 2027) come from a 7 May 2026 political agreement NOT yet in the Official Journal as of 1 June 2026; the base-Regulation 2 Aug 2026 date is legally binding until then. Present both with the "provisional, pending adoption" caveat.
+      - **IBM CAIO prevalence:** cite each figure ONLY with its sample and date (76% in the 2026 CEO study, n=2,000; 26% in the 2025 CAIO study, n=600+). Never the bare number.
+      - **Gartner "50% improvement by 2026":** a 2023 forward forecast, not a measured outcome; tag `[UNVERIFIED - Gartner analyst forecast]` if used.
+      - **MITRE ATLAS:** never cite a specific tactic/technique count; the matrix changes every release.
+      - **Colorado:** cite SB 26-189 (the 2026 replacement), not the superseded SB 24-205.
+      - **Proprietary instruments (Korn Ferry, Spencer Stuart, Russell Reynolds, Heidrick, Gartner):** map to PUBLIC structure only, tagged [Public-documented] or [Inferred]; reproduce no proprietary definitions, cluster names or scoring.

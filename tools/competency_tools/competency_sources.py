@@ -6,7 +6,7 @@ from pathlib import Path
 
 import yaml
 
-ROLES = ("cio", "cto", "cpo", "ciso", "coo")
+ROLES = ("cio", "cto", "cpo", "ciso", "coo", "caio")
 
 _CID = re.compile(r"\bC-(\d{2})\b")
 # ciso bullet: "- **C-01 Name Of Competency** — definition starts..."  (em dash or hyphen)
