@@ -25,13 +25,13 @@ This handbook serves three audiences with cross-linked notes:
 - [[glossary]] — every domain term used across the handbook (spine, crosswalk, competency,
   capability, KPI registry, archetype, prose, output part, citation, delta/core, oracle, …).
 
-## Reference *(added in Phase 2)*
+## Reference
 
-- **data-model** — every `role.yaml` field and spine schema, the citation conventions, and
+- [[data-model]] — every `role.yaml` field and spine schema, the citation conventions, and
   the Part 1/2/3 cross-file invariants.
-- **tooling** — the full `competency` CLI + `make` command reference; the real verification
+- [[tooling]] — the full `competency` CLI + `make` command reference; the real verification
   path. Supersedes `tools/README.md`.
-- **contributing** — branch/PR discipline, the "staleness is the branch's job" rule, git
+- [[contributing]] — branch/PR discipline, the "staleness is the branch's job" rule, git
   conventions, `ruff` + pre-commit, the CI caveat.
 
 ## Deep dives *(added in Phase 3)*

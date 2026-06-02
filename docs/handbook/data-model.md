@@ -1,0 +1,262 @@
+# Data model
+
+The field-level reference for a role's canonical inputs: `role.yaml` (run-config), the
+`spine/*.yaml` corpus, and the `prose/*.md` drafts. For the big picture see [[architecture]];
+for terms see [[glossary]]. The authoritative dataclasses live in
+`tools/competency_tools/models.py` (spine) and `config.py` (`role.yaml`); this note tracks
+them.
+
+A role directory has a fixed shape:
+
+```
+<role>-framework/
+  role.yaml            run-config (this note, §1)
+  spine/
+    sources.yaml       the master citation list      (§2.1)
+    kpi-registry.yaml  the locked metric registry    (§2.2)
+    competencies.yaml  domains + the 14 competencies (§2.3)
+    crosswalks.yaml    Section 4 tables, structured  (§2.4)
+    archetypes.yaml    archetype roster (some roles) (§2.5)
+  prose/*.md           long-form section drafts, cited by source key (§3)
+  _shared/*.md         rendered contract views (do not hand-edit)
+  output/*.md          the three rendered parts (do not hand-edit)
+```
+
+## 1. `role.yaml` — run-config
+
+Loaded by `config.load_role` into `RoleConfig`. Required fields configure identity and
+layout; optional fields are per-role rendering knobs that default to cio's house style, so a
+**new role sets almost nothing**.
+
+### Required
+
+| Field | Type | Purpose |
+|---|---|---|
+| `id` | str | role slug (`cio`, `caio`, …) |
+| `title` | str | full framework title |
+| `version` | str | e.g. `v1.0` |
+| `date` | str | ISO date, rendered into banners |
+| `anchor` | str | the capability anchor (`sfia-9`) |
+| `kpi_range` | `{prefix, first, last}` | the contiguous KPI ID band (e.g. `{M, 1, 31}`) |
+| `competency_range` | `{prefix, first, last}` | the competency ID band (e.g. `{C, 1, 14}`) |
+| `source_count` | int | number of sources (audit cross-checks the §14 range) |
+| `forbidden_dashes` | list[str] | exotic dash codepoints the audit bans (em/en dashes are allowed) |
+| `parts` | list[Part] | the three output parts (see below) |
+| `banners` | `{banner_id: text}` | the header block emitted atop each part |
+
+Each **`Part`** is `{file, banner_id, prose: [...], normalize: [...]}` plus optional
+`piece_blanks` (blank lines between rendered pieces; default 2, cto uses 1) and
+`post_banner_blanks` (default 1, coo uses 2). The `prose` list names the prose IDs joined
+into the part, in order; a `§N:crosswalks` or `§N:generated` token splices the generated
+Section N (crosswalks / References) at that position. Example (cio Part 1):
+
+```yaml
+parts:
+  - file: cio-framework-part1-framework-and-crosswalks.md
+    banner_id: part1
+    prose: [sections1-2, section3-domainsAB, section3-domainsCD, "§4:crosswalks"]
+    normalize: []
+```
+
+### Optional (per-role knobs; omit to inherit cio defaults)
+
+| Field | Type | Default | Used by |
+|---|---|---|---|
+| `term_rules` | list[`{label, banned, allow_when}`] | none | banned-bare-term audit (DORA; cpo's `\bPM\b`) |
+| `contract_views` | `{view: {key: text}}` | none | non-spine chrome for the `_shared/*.md` views |
+| `references` | dict | numbered, grouped (cio) | §14 rendering (`entry_template`, `grouped`, `section_heading`, `group_heading`, `group_heading_blanks`, `entry_id_regex`) |
+| `archetypes` | `{view: separate\|embedded\|role_definition}` | none | how the archetype roster renders into `_shared/` |
+| `crosswalks` | dict | cio defaults | Section 4 chrome (`section_heading`, headers, `competency_cell`, `confidence_display`, `separator_style`, …) |
+| `kpi_section` | int | 7 | section the audit slices for KPI definitions (caio: 8) |
+| `references_section` | int | 14 | References section (caio: 15) |
+| `failure_modes_section` | int | 12 | failure-modes cross-ref in the prompt core (caio: 13) |
+
+The `references`, `crosswalks`, and the section-number knobs are a **bounded legacy-override
+bridge** frozen by the six committed outputs — they exist so the migrated roles render
+byte-exact; role #7 inherits the cio shape and sets none of them. The knobs table above is the
+human summary; the authoritative semantics live in the code (`config.py` and the renderers
+under `tools/competency_tools/`). See **roles** (Phase 3) for which role sets what.
+
+## 2. The spine
+
+### 2.1 `sources.yaml`
+
+`{access_date, intro, groups: [{name, sources: [Source]}]}`. Each **`Source`**:
+
+| Field | Req | Purpose |
+|---|---|---|
+| `key` | ✓ | the slug prose/crosswalks cite by (`itil-4`, `sfia-9`) |
+| `title`, `publisher`, `url` | ✓ | rendered into the §14 entry |
+| `ref_note` | | trailing note on the §14 entry |
+| `confidence` | | authoring metadata |
+| `verification_note` | | authoring metadata |
+| `sid` | | explicit citation number, decoupled from list position (coo) |
+| `marker` | | per-entry §14 label (cto's `[P]`/`[S]`) |
+| `claim_anchor` | | QA gate: does an adjacent figure count as an external claim? `true`/`false`/absent (see **research-qa**, Phase 3) |
+
+```yaml
+groups:
+  - name: Standards and frameworks (IT leadership and delivery)
+    sources:
+      - key: itil-4
+        title: ITIL 4
+        publisher: PeopleCert (Axelos)
+        url: https://www.peoplecert.org/itil-4
+        ref_note: Current generation; see the Limitations note on the next generation.
+        confidence: High
+```
+
+### 2.2 `kpi-registry.yaml`
+
+`{dora_note, metrics: [Metric], worked_example_suggestions?}`. Each **`Metric`**:
+
+| Field | Req | Purpose |
+|---|---|---|
+| `id` | ✓ | the locked `M-NN` (contiguous, no gaps) |
+| `name`, `definition`, `unit`, `lead_lag` | ✓ | the registry row |
+| `primary_competency` | ✓ | the owning competency ID |
+| `binding_phrase` | | regex for the audit's tight KPI-phrase→`M-id` binding |
+| `maturity` | | `Established`/`Emerging`/`Proxy` (caio); rendered only when present |
+
+```yaml
+- id: M-01
+  name: IT spend as % of revenue
+  definition: Total IT spend divided by enterprise revenue, the headline cost-intensity ratio
+  unit: "%"
+  lead_lag: Lagging
+  primary_competency: C-02
+  binding_phrase: 'IT spend as (?:a )?(?:%|percent)'
+```
+
+### 2.3 `competencies.yaml`
+
+`{domains: [{id, name, blurb}], competencies: [Competency]}`. Each **`Competency`**:
+
+| Field | Req | Purpose |
+|---|---|---|
+| `id` | ✓ | the locked `C-NN` |
+| `name`, `domain`, `definition` | ✓ | the competency identity |
+| `primary_kpi_refs` | ✓ | list of `M-NN` it references (by ID only) |
+| `weighting` | | RtB/TtB or archetype-weighting note |
+| `provenance` | | authoring note (which candidate it absorbed) |
+| `maps_to` | | the capability IDs it draws on (`[CAP-…]`); never rendered into `output/` |
+
+```yaml
+- id: C-01
+  name: Enterprise Technology Strategy and Roadmapping
+  domain: A
+  definition: Translate enterprise strategy into a coherent, sequenced technology vision…
+  primary_kpi_refs: [M-01, M-08, M-07, M-03]
+  weighting: "balanced; tilts TtB for bets and digital strategy."
+  maps_to: [CAP-strategy-roadmapping, CAP-roadmap-prioritization]
+```
+
+### 2.4 `crosswalks.yaml`
+
+`{intro, integrity_protocol, closing, tables: [CrosswalkTable]}`. The `intro` /
+`integrity_protocol` / `closing` and per-table `preamble` / `load_bearing` / `postamble` are
+**author-voice chrome** held next to the rows; competency *names* are **not** stored here —
+render looks them up from `competencies.yaml`, so crosswalk labels cannot drift.
+
+Each **`CrosswalkTable`**: `{id, title, target_header, preamble, load_bearing, cells}` plus
+optional `note_column` (default `true`), `note_header` (default `Note`; coo overrides),
+`full_coverage` (default `true`; `false` lets a table map a subset — cpo Table C), and
+`postamble`.
+
+Each **`CrosswalkCell`**:
+
+| Field | Default | Purpose |
+|---|---|---|
+| `competency` | — | the `C-NN` this row maps (required) |
+| `target` | "" | the mapped construct; empty when unmapped |
+| `note` | "" | one-line note (note-column tables) |
+| `confidence` | "" | `High`/`Medium`/`Low`; empty when unmapped |
+| `basis` | `none` | `public-documented` / `inferred` / `none` ("no public basis") |
+| `basis_note` | "" | trailing rationale for inferred cells |
+| `source_key` | "" | a source ref folded into the generated tag |
+| `tag` | "" | a literal author-written tag that overrides the generated builder (coo/cpo) |
+
+A `basis: none` cell is the honest empty mapping — it renders the `n/a` / "no public basis"
+trio and must carry no target/confidence/source_key/tag (`validate` enforces this). The
+Crosswalk Integrity Protocol behind these tags lives in **methodology** (Phase 3).
+
+```yaml
+- competency: C-01
+  target: "Thought"
+  note: "Strategy and roadmap setting sit in the Thought factor."
+  confidence: High
+  basis: inferred
+  basis_note: "vendor names factors only"
+```
+
+### 2.5 `archetypes.yaml` (roles with archetypes only)
+
+`{model_name, intro, archetypes: [{id, name, definition?, source_key?}]}`. The roster is
+locked like competency/KPI IDs. How it renders into `_shared/` is set by `role.yaml`'s
+`archetypes.view`: `separate` → a standalone `_shared/archetypes.md` (cto); `embedded` → folded
+into the competencies view (coo); `role_definition` → folded into `_shared/role-definition.md`
+(caio). Roles without archetypes (cio, cpo, ciso) omit the file and the knob.
+
+## 3. Prose
+
+`prose/*.md` are manifest-free, long-form section drafts. The **one hard rule**: prose may
+cite **only by `sources.yaml` key** — `[itil-4]`, not a positional `[7]`/`[S-07]`. `validate`
+enforces this gate and `render` raises on a positional token. Render maps each key to its
+numeric `[n]` when assembling the parts (the `sid` field decouples that number from list
+position where a role needs it). Section 4 is **not** prose — it renders from
+`crosswalks.yaml`.
+
+## 4. Citation conventions
+
+All six roles render inline citations as **numeric `[n]`**. Two per-source variants exist:
+
+- **COO `sid`** — a source's citation number is decoupled from its list position. A source at
+  list position 30 with `sid: 53` renders `[53]` inline and `**53.**` in §14, while the §14
+  list numeral stays positional.
+- **CTO `marker`** — each §14 entry carries a `[P]` (primary) or `[S]` (secondary) label.
+
+Render builds the key→number map (`Sources.number_map`) once and applies it everywhere, so a
+citation and its §14 entry always agree.
+
+## 5. The Part 1/2/3 invariants
+
+The three rendered parts are **one document** held together by cross-file referential
+integrity. These are the invariants the `audit` enforces:
+
+```mermaid
+flowchart LR
+    subgraph p1["Part 1 — §1-4"]
+        c["Competency IDs C-01…"]
+        cw["§4 crosswalk cells"]
+    end
+    subgraph p2["Part 2 — §5-7"]
+        kpi["§7 KPI registry<br/>(single definition of each M-NN)"]
+        rub["§5-6 rubric & questions"]
+    end
+    subgraph p3["Part 3 — §8-14"]
+        plans["§8-13 plans & toolkits"]
+        refs["§14 References<br/>(numbered sources)"]
+    end
+
+    cw -- "M-NN refs" --> kpi
+    rub -- "M-NN refs" --> kpi
+    plans -- "M-NN refs" --> kpi
+    c -. "consistent across all parts" .-> rub
+    p1 -- "[n] citations" --> refs
+    p2 -- "[n] citations" --> refs
+    p3 -- "[n] citations" --> refs
+```
+
+- A **KPI ID** (`M-12`) cited anywhere resolves to its **single** definition in **Part 2 §7**
+  (§8 for caio). KPIs expand only there.
+- **Competency IDs** (`C-01…`) are identical across all three parts.
+- A **citation** (`[n]`) resolves to a numbered entry in **Part 3 §14** (§15 for caio).
+
+Because §4 and §14 are generated from the spine, and prose cites only by key, these
+invariants hold by construction; the audit is the backstop that proves it on every render.
+
+## Related
+
+- [[tooling]] — the commands that read and check these files.
+- [[architecture]] — how the inputs flow to output.
+- **roles** (Phase 3) — the per-role differences over this shared model.

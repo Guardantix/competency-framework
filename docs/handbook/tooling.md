@@ -1,0 +1,130 @@
+# Tooling
+
+The complete command reference for `competency_tools`. This note **supersedes**
+`tools/README.md` (now a one-line redirect here). For the files these commands read and
+write, see [[data-model]]; for first-time setup, [[getting-started]].
+
+> **Run everything from `tools/`.** The `Makefile` lives there, and the CLI runs as a module
+> (`python3 -m competency_tools.cli <cmd> <role>`). `make` targets are thin wrappers that
+> `cd tools` for you. Roles: `cio cto cpo ciso coo caio`.
+
+## The two real operations
+
+There is no build step and no app to run. Two operations matter:
+
+1. **Regenerate a framework** — `make render ROLE=<role>` (spine + prose → `output/` + `_shared/`).
+2. **Render + verify** — `make check ROLE=<role>` (pytest + ruff + audit).
+
+## `make` targets
+
+| Target | Expands to | Purpose |
+|---|---|---|
+| `make render ROLE=<role>` | `cli render <role>` | render the three parts + `_shared/` views |
+| `make prompt ROLE=<role>` | `cli prompt <role>` | assemble the master research prompt |
+| `make audit ROLE=<role>` | `cli audit <role>` | static integrity audit |
+| `make check ROLE=<role>` | `pytest -q && ruff check . && cli audit <role>` | **the verification gate** |
+| `make capabilities ROLE=<role>` | `cli capabilities validate <role>` | capability-layer validation |
+| `make qa-prep ROLE=<role>` | `cli qa-prep <role>` | build the live-QA work-list |
+| `make qa-report ROLE=<role>` | `cli qa-report <role>` | validate findings + render the QA report |
+| `make qa-fix ROLE=<role>` | `cli qa-fix <role>` | apply QA tags + re-render (opt-in) |
+
+`ROLE` defaults to `cio`. There is no `make validate` target — run `cli validate <role>`
+directly.
+
+## CLI reference
+
+`python3 -m competency_tools.cli <command> …`
+
+### Generation
+
+**`render <role>`** (alias `assemble`) — reads `role.yaml` + `spine/*` + `prose/*` and writes
+the three `output/` parts **and** regenerates the `_shared/*.md` contract views from the same
+spine + `contract_views` chrome. Section 4 is generated from `crosswalks.yaml` (the
+`§N:crosswalks` token) and Section 14 from `sources.yaml` (`§N:generated`). On a clean
+checkout it produces no diff — the committed output is exactly what the inputs render to.
+
+**`prompt <role>`** — assembles `prompts/<role>-framework.md` = `prompts/_engine/core.md`
+(role-agnostic methodology) + `prompts/_deltas/<role>.md` (role seeds) + `role.yaml`
+run-config. Fails loudly on any unresolved `{{cfg.*}}`/`{{delta.*}}` placeholder. The
+assembled prompt is pinned byte-for-byte by `tests/test_prompt_engine.py`, so forgetting to
+re-run this after editing the core or a delta fails the suite.
+
+### Static checks
+
+**`audit <role>`** — the mechanical integrity audit over `output/` and `_shared/*.md`:
+forbidden dashes, banned bare terms (`term_rules`, e.g. DORA), KPI/competency ID resolution,
+citation resolution and §14 range, the tight KPI-phrase→`M-id` binding (driven by each
+metric's `binding_phrase`), legacy citation-token rejection, competency headings, and
+capability-token (`CAP-`) containment. Prints `AUDIT RESULT: PASS` or `AUDIT FAIL:` with the
+list. Part of `make check`.
+
+**`validate <role>`** — schema validation of the spine:
+
+- every crosswalk cell resolves to a real competency; every mapped cell carries a
+  confidence + basis tag; every `source_key`/inline citation resolves; each `full_coverage`
+  table covers all competencies exactly once;
+- the **prose-citation gate** — prose may cite only by `sources.yaml` key (no positional
+  `[n]`/`[S-NN]`);
+- the KPI `maturity` enum (when present);
+- `maps_to` targets resolve to an **active** capability; if the capability library is not
+  `stable`, it prints that the role is not yet certified publishable.
+
+It also prints a **NOTICE** for any source cited next to a claim-shaped figure but left
+`claim_anchor`-untagged (a possible missed external claim — see **research-qa**, Phase 3).
+
+### Live research QA
+
+The second QA half, beside `audit` — live/semantic, not static. Driven end-to-end by the
+`/research-qa` skill, or run piecewise:
+
+**`qa-prep <role> [--scope tiered|all|volatile|sources]`** (default `tiered`) — builds the
+deterministic, content-hashed work-list from `spine/sources.yaml` + `prose/*.md` into
+`<role>-framework/_scratch/_qa-worklist.yaml`. Prints the source/deep/prose-claim counts.
+
+**`qa-report <role>`** — validates the agent's `_qa-findings.yaml` (input-freshness,
+completeness/exactly-once, evidence incl. the deep tier, anchor uniqueness, date-consistency,
+status↔tag binding, `claim_class`) and renders `_qa-research-report.md`. Prints `PASS` or
+`QA-REPORT FAIL:` with the problems.
+
+**`qa-fix <role>`** — opt-in, fail-closed, transactional: applies the proposed
+`[Volatile]`/`[UNVERIFIED]` tags into `prose/*.md` and re-renders, restoring prose + output on
+any failure. Prints applied/skipped counts.
+
+### Capability layer
+
+**`capabilities validate [role] [--promote]`** — status-aware validation (default role
+`cio`). Reads only committed artifacts; no SFIA license needed. A `stable` library enforces
+Tier B on every run; a `provisional` one defers it except under `--promote` (the
+provisional→stable gate). Prints `CAPABILITIES VALIDATE: PASS (<mode>); Tier B
+enforced|deferred`.
+
+**`capabilities build-anchors`** — regenerate `capabilities/anchors-onet.yaml`
+deterministically from the pinned public-domain O\*NET export.
+
+**`capabilities verify-anchors [--refresh] [--sfia-export PATH] [--verified-by NAME]`** —
+**LICENSE-GATED, local only (never in CI).** Verifies the library's SFIA codes + the
+attestation against the licensed SFIA export in the gitignored `capabilities/_sfia-licensed/`;
+`--refresh` rewrites the attestation.
+
+Full treatment of the capability layer is in **capability-layer** (Phase 3).
+
+## The verification path (and the CI caveat)
+
+**There is no test CI.** The only GitHub workflow is `.github/workflows/claude.yml` — the
+`@claude` mention bot. The test suite, `ruff`, and the `audit` run **locally** via
+`make check ROLE=<role>`; `pre-commit` runs **`ruff` only** (lint + format on `tools/`). So
+`make check` is the gate — run it before every PR. Where older notes or commit messages say a
+stale edit "fails CI," read that as **"fails `make check` locally"** (and the prompt byte-oracle
+in the test suite is what catches a forgotten `prompt` re-assembly).
+
+```bash
+cd tools
+make check ROLE=cio          # pytest + ruff + audit
+python3 -m competency_tools.cli validate cio   # spine schema (run separately)
+```
+
+## Related
+
+- [[data-model]] — the `role.yaml`/spine fields these commands operate on.
+- [[contributing]] — when to run what, and the branch/PR discipline.
+- [[getting-started]] — install and first run.
