@@ -201,8 +201,11 @@ def write_shared_views(rc) -> list[Path]:
         elif view != "role_definition":   # "separate" (default) -> standalone file
             views["archetypes.md"] = render_archetypes_view(arch, cv.get("archetypes", {}))
         # view == "role_definition": roster folds into role-definition.md below
-    if "role_definition" in cv:
-        views["role-definition.md"] = render_role_definition_view(arch, cv["role_definition"])
+    # Emit when the role declares the chrome OR routes archetypes here — the latter
+    # skips archetypes.md, so a missing/misspelled role_definition chrome would otherwise
+    # silently drop the roster (same silent-failure guard as the archetypes branch above).
+    if "role_definition" in cv or (rc.archetypes and rc.archetypes.get("view") == "role_definition"):
+        views["role-definition.md"] = render_role_definition_view(arch, cv.get("role_definition", {}))
     written: list[Path] = []
     for name, text in views.items():
         out = shared / name

@@ -200,7 +200,22 @@ def test_role_definition_view_binds_narrative_and_archetype_roster(tmp_path):
     assert "CAP-" not in txt
 
 
-def _write_role_definition_role(root):
+def test_role_definition_renders_even_without_contract_views_chrome(tmp_path):
+    # Regression: a role declaring archetypes:{view: role_definition} but missing
+    # (or misspelling) the contract_views.role_definition chrome must still emit
+    # role-definition.md with the roster — the view: role_definition branch skips
+    # archetypes.md, so without this the locked A-ids silently vanish from _shared.
+    from competency_tools.shared_views import render_shared_views
+    role_yaml = _write_role_definition_role(tmp_path, with_chrome=False)
+    written = render_shared_views(role_yaml)
+    names = {p.name for p in written}
+    assert "role-definition.md" in names
+    assert "archetypes.md" not in names
+    txt = (tmp_path / "_shared" / "role-definition.md").read_text(encoding="utf-8")
+    assert "### A-01 The Builder" in txt and "### A-02 The Scaler" in txt
+
+
+def _write_role_definition_role(root, with_chrome=True):
     # Mirror _write_archetype_role, but add contract_views.role_definition and
     # archetypes:{view: role_definition}.
     from pathlib import Path
@@ -228,7 +243,8 @@ def _write_role_definition_role(root):
         "  competencies: {preamble: cp, orchestration: co}\n"
         "  kpi_registry: {preamble: kp, notes: kn}\n"
         "  sources: {preamble: sp, notes: sn}\n"
-        "  role_definition: {definition: 'the CAIO is the senior-most AI leader', notes: ''}\n",
+        + ("  role_definition: {definition: 'the CAIO is the senior-most AI leader', notes: ''}\n"
+           if with_chrome else ""),
         encoding="utf-8")
     return root / "role.yaml"
 
