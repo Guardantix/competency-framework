@@ -19,7 +19,7 @@
   - `./caio-framework/_scratch/` for individual sub-agent outputs
   - `./caio-framework/output/` for the three final files
 - Final deliverables (assembled in the reconciliation pass):
-- `./caio-framework/output/caio-framework-part1-role-framework-and-crosswalks.md` (Sections 1-5, target 6,500-8,500 words)
+  - `./caio-framework/output/caio-framework-part1-role-framework-and-crosswalks.md` (Sections 1-5, target 6,500-8,500 words)
   - `./caio-framework/output/caio-framework-part2-assessment-and-metrics.md` (Sections 6-8, target 4,000-5,500 words)
   - `./caio-framework/output/caio-framework-part3-plans-toolkits-references.md` (Sections 9-15 plus the closing Limitations note, target 4,500-6,000 words)
 - The three files form one report. KPI IDs (M-01 to M-24) cited in Part 1 must resolve to their single definition in Part 2, Section 8. Competency IDs C-01 to C-14 and archetype labels A-01 to A-04 are consistent across all three parts.
@@ -32,8 +32,8 @@
   - `kpi-registry.md`: the KPI/OKR registry as a skeleton, one row per metric: stable ID (e.g., `M-01`), name, one-line definition, unit, leading/lagging tag, and a maturity tag (`Established` / `Emerging` / `Proxy`) because many AI value metrics are not yet standardized. (The Section 8 agent later expands each into formula, range, and worked example; Section 4 agents only reference IDs.)
   - `sources.md`: the master, deduped source list with verified URLs, publication or version dates, and access dates. Every citation used anywhere must trace to this file. Tag each source with a freshness note where the underlying item is volatile (see 0.5).
   - `style.md`: the binding constraints (no exotic dashes, board-ready tone, confidence tags, the volatility-flag convention, the role-scope and "AI governance" disambiguation rules in 0.5, and the fair-use and no-proprietary rules) so every sub-agent inherits them.
-- **Step 2, spawn parallel sub-agents on the Opus model via the Task tool.** Give each agent the four `_shared/` contracts plus its assignment, and require it to (a) use only the locked competency set and KPI IDs, (b) cite only from `sources.md`, recording any genuinely new, live-verified source in its manifest as `[NEW-n]` rather than editing `sources.md` (concurrent writes corrupt it), (c) obey `style.md`, and (d) write its output to a named file in `_scratch/` and return ONLY a short `=== MANIFEST ===` block (file path, sections covered, KPI IDs referenced, new sources added). Recommended fan-out (rebalance for load if needed):
-- Agent A: Section 4 competency tables, Domain A (C-01..C-04) + Domain B (C-05..C-07). Seven competency tables.
+- **Step 2, spawn parallel sub-agents on the Opus model via the Task tool.** Give each agent all the `_shared/` contracts plus its assignment, and require it to (a) use only the locked competency set and KPI IDs, (b) cite only from `sources.md`, recording any genuinely new, live-verified source in its manifest as `[NEW-n]` rather than editing `sources.md` (concurrent writes corrupt it), (c) obey `style.md`, and (d) write its output to a named file in `_scratch/` and return ONLY a short `=== MANIFEST ===` block (file path, sections covered, KPI IDs referenced, new sources added). Recommended fan-out (rebalance for load if needed):
+  - Agent A: Section 4 competency tables, Domain A (C-01..C-04) + Domain B (C-05..C-07). Seven competency tables.
   - Agent B: Section 4 competency tables, Domain C (C-08..C-11) + Domain D (C-12..C-14). Seven competency tables.
   - Agent C: Sections 1, 2, 3, and 5 (Snapshot; Role Definition, Archetypes, Scope and Boundary Map; Executive Summary; Crosswalks). Must restate the locked role definition and the four archetypes (A-01..A-04) without re-arguing them, the locked scope assumptions, and a one-line preview of the 5-7 failure modes.
   - Agent D: Section 6 (Assessment Rubric) and Section 7 (Question Bank, 5-7 questions per competency).
