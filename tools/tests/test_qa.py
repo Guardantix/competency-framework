@@ -837,3 +837,206 @@ def test_cli_qa_report_fails_on_stale(tmp_path, monkeypatch):
     monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
     (role_dir / "prose" / "sec.md").write_text("changed\n", encoding="utf-8")
     assert cli.main(["qa-report", "t"]) == 1
+
+
+# --- claim_class: external | internal (issue #32) -------------------------------------
+# A prose `stat`/`claim` may be an EXTERNAL benchmark (verify live) or an INTERNAL,
+# non-web framework value — a target the framework sets ("target 100% for privileged
+# accounts"), a worked-example result ("63%"), or an illustrative/hypothetical figure
+# ("the Board cuts the budget by 20%"). The scanner cannot tell them apart syntactically
+# (an external 22% and an internal 100% can share one sentence), so the agent declares it
+# via `claim_class` and validate_run enforces the consequences: an `internal` value must
+# carry status ok, proposed_tag null, and NO web evidence (so qa-fix can never stamp a
+# freshness/[UNVERIFIED] tag into canonical prose, and the agent never improvises a quote).
+
+
+def _internal_findings(role_dir, *, status="ok", proposed_tag=None, observed="internal value",
+                       evidence=None, claim_class="internal"):
+    """Default-fixture findings where PC-001 (the 30% stat) is declared a non-web internal
+    value; tweak one field per test to exercise each guard. PC-002 (an unverified-tag) is a
+    normal re-stamp target with evidence so only the PC-001 knob under test is exercised."""
+    pc1 = {"id": "PC-001", "status": status, "observed": observed,
+           "evidence": [] if evidence is None else evidence,
+           "proposed_tag": proposed_tag, "anchor": "30% of firms in 2025"}
+    if claim_class is not None:
+        pc1["claim_class"] = claim_class
+    _write_findings(
+        role_dir,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+        ],
+        prose_claims=[
+            pc1,
+            {"id": "PC-002", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": None, "anchor": "[UNVERIFIED - confirm before use]"},
+        ],
+    )
+
+
+def test_findings_loader_parses_claim_class(tmp_path):
+    fnd_yaml = {
+        "role": "t", "verified_at": "2026-06-01T15:10:00Z", "sources": [],
+        "prose_claims": [
+            {"id": "PC-001", "status": "ok", "observed": "x", "evidence": [],
+             "proposed_tag": None, "anchor": "a", "claim_class": "internal"},
+            {"id": "PC-002", "status": "ok", "observed": "y", "evidence": [],
+             "proposed_tag": None, "anchor": "b"},  # absent -> None (default external)
+        ],
+    }
+    p = tmp_path / "_qa-findings.yaml"
+    p.write_text(yaml.safe_dump(fnd_yaml, sort_keys=False), encoding="utf-8")
+    fnd = qa.load_findings(p)
+    assert fnd.prose_claims[0].claim_class == "internal"
+    assert fnd.prose_claims[1].claim_class is None
+
+
+def test_internal_claim_passes_clean_without_evidence(tmp_path, monkeypatch):
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    # internal value: ok + null tag + NO evidence + an observed note -> clean run, and the
+    # deep-tier evidence requirement does NOT apply (it is a non-web claim).
+    _internal_findings(tmp_path, observed="internal worked-example result for M-08")
+    assert qa.validate_run(role_yaml) == []
+
+
+def test_internal_claim_requires_null_tag(tmp_path, monkeypatch):
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    _internal_findings(tmp_path, proposed_tag="[UNVERIFIED - confirm before use]")
+    problems = qa.validate_run(role_yaml)
+    assert any("PC-001" in p and "internal" in p and "proposed_tag null" in p for p in problems)
+
+
+def test_internal_claim_requires_ok_status(tmp_path, monkeypatch):
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    # status unverifiable + [UNVERIFIED] would satisfy the status<->tag binding, but an
+    # internal value is never a failed web verification -> claim_class guard rejects it.
+    _internal_findings(tmp_path, status="unverifiable",
+                       proposed_tag="[UNVERIFIED - confirm before use]")
+    problems = qa.validate_run(role_yaml)
+    assert any("PC-001" in p and "internal" in p and "status ok" in p for p in problems)
+
+
+def test_internal_claim_forbids_evidence(tmp_path, monkeypatch):
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    # attaching a web quote to an internal value is exactly the improvised-evidence
+    # anti-pattern this guard exists to stop.
+    _internal_findings(tmp_path, evidence=_ev())
+    problems = qa.validate_run(role_yaml)
+    assert any("PC-001" in p and "internal" in p and "evidence" in p for p in problems)
+
+
+def test_internal_claim_requires_observed(tmp_path, monkeypatch):
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    _internal_findings(tmp_path, observed="")
+    problems = qa.validate_run(role_yaml)
+    assert any("PC-001" in p and "internal" in p and "observed" in p for p in problems)
+
+
+def test_claim_class_not_allowed_on_tag_kind(tmp_path, monkeypatch):
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    # PC-002 is an unverified-tag (a re-stamp), not a web/internal-value distinction.
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+        ],
+        prose_claims=[
+            {"id": "PC-001", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": None, "anchor": "30% of firms in 2025"},
+            {"id": "PC-002", "status": "ok", "observed": "", "evidence": _ev(),
+             "proposed_tag": None, "anchor": "[UNVERIFIED - confirm before use]",
+             "claim_class": "internal"},
+        ],
+    )
+    problems = qa.validate_run(role_yaml)
+    assert any("PC-002" in p and "claim_class" in p and "unverified-tag" in p for p in problems)
+
+
+def test_unknown_claim_class_rejected(tmp_path, monkeypatch):
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    _internal_findings(tmp_path, claim_class="bogus")
+    problems = qa.validate_run(role_yaml)
+    assert any("PC-001" in p and "claim_class" in p and "bogus" in p for p in problems)
+
+
+def test_internal_class_rejected_on_claim_kind(tmp_path, monkeypatch):
+    # codex PR #36 review: a `claim` is external by construction (scan_prose_claims emits it
+    # only when the clause cites a claim_anchor source), so it must not be markable `internal`
+    # — that would exempt a dated SEC/IBM-style figure from live verification. Only a `stat`
+    # may be internal. Here PC-001 is a `claim` (a regulatory window citing pci-dss); marking
+    # it internal is rejected, even though it satisfies the status/tag/evidence shape.
+    prose = "Filers must report within four business days of the determination [pci-dss].\n"
+    role_yaml = write_fixture_role(tmp_path, prose=prose)
+    wl = qa.build_worklist(role_yaml)
+    qa.write_worklist(wl, tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    assert [p.kind for p in wl.prose_claims] == ["claim"]  # PC-001 is a claim, not a stat
+    pc = wl.prose_claims[0]
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+        ],
+        prose_claims=[
+            {"id": pc.id, "status": "ok", "observed": "internal window", "evidence": [],
+             "proposed_tag": None, "anchor": pc.anchor, "claim_class": "internal"},
+        ],
+    )
+    problems = qa.validate_run(role_yaml)
+    assert any(pc.id in p and "internal" in p and "claim" in p for p in problems)
+
+
+def test_apply_fix_never_tags_internal_claim(tmp_path, monkeypatch):
+    # End-to-end safety: an internal value whose anchor still matches uniquely is left
+    # byte-for-byte untouched by qa-fix (proposed_tag null is enforced for internal, so no
+    # freshness/[UNVERIFIED] tag is ever spliced into canonical prose).
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    _internal_findings(tmp_path, observed="hypothetical interview-case figure")
+    before = (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8")
+    ok, result = qa.apply_fix(role_yaml)
+    assert ok, result
+    assert (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8") == before  # untouched
+    assert "PC-001" not in result["applied"]
+
+
+def test_external_claim_class_still_requires_evidence(tmp_path, monkeypatch):
+    # The check_evidence exemption is internal-ONLY: an explicit `claim_class: external` is a
+    # web-verifiable benchmark, so a deep-tier external stat with no evidence must still fail.
+    # This locks the exemption boundary — broadening the qa.py guard from `== "internal"` to
+    # set-membership (or adding `external` to it) would let this finding skip live verification,
+    # and that regression must break a test rather than pass silently.
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    _internal_findings(tmp_path, claim_class="external", observed="external benchmark")
+    problems = qa.validate_run(role_yaml)
+    assert any("PC-001" in p and "no evidence" in p for p in problems)
+
+
+def test_external_claim_class_passes_with_evidence(tmp_path, monkeypatch):
+    # The valid external path: an explicit `claim_class: external` stat verified live (status
+    # ok + evidence + null tag) passes clean, exactly like the default (absent) behavior.
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    _internal_findings(tmp_path, claim_class="external", evidence=_ev(),
+                       observed="external benchmark verified live")
+    assert qa.validate_run(role_yaml) == []
