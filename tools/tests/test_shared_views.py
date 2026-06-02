@@ -219,13 +219,15 @@ def _write_role_definition_role(root, with_chrome=True):
     # Mirror _write_archetype_role, but add contract_views.role_definition and
     # archetypes:{view: role_definition}.
     from pathlib import Path
-    spine = root / "spine"; spine.mkdir()
+    spine = root / "spine"
+    spine.mkdir()
     (spine / "competencies.yaml").write_text(
         "domains:\n  - {id: A, name: First, blurb: first}\n"
         "competencies:\n  - {id: C-01, name: Alpha, domain: A, definition: d, primary_kpi_refs: [M-01]}\n",
         encoding="utf-8")
     (spine / "kpi-registry.yaml").write_text(
-        "metrics:\n  - {id: M-01, name: One, definition: d, unit: u, lead_lag: L, primary_competency: C-01}\n",
+        "metrics:\n  - {id: M-01, name: One, definition: d, unit: u, "
+        "lead_lag: L, primary_competency: C-01}\n",
         encoding="utf-8")
     (spine / "sources.yaml").write_text(
         "access_date: 2026-06-01\nintro: i\ngroups:\n  - name: G\n    sources:\n"

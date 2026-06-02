@@ -1,0 +1,10 @@
+# Root ruff config.
+#
+# Maintained Python lives under tools/ and is linted by tools/pyproject.toml
+# (select = E,F,I,UP,B; line-length 110). The only Python outside tools/ is the
+# frozen migration/oracle scripts in the per-role _scratch/ directories
+# (_audit.py, _finalcheck.py, _kpicheck.py, _assemble.py, build_library.py).
+# Those are historical artifacts that must not be re-run to regenerate output
+# (see CLAUDE.md); the test suite invokes a couple of them as read-only oracles.
+# They are deliberately terse and are excluded from linting rather than churned.
+extend-exclude = ["**/_scratch"]
