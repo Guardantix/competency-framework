@@ -473,17 +473,21 @@ git commit -m "ciso: re-baseline QA work-list + report to numeric [n] labels (no
 
 ---
 
-## Task 6: Documentation staleness (same-branch rule)
+## Task 6: Documentation + comment staleness (same-branch rule)
+
+This is the comprehensive staleness sweep: prose docs, package docstrings/comments, and dead test-fixture keys. **Apply judgment** — fix every reference that now *lies* about the scheme (describes the removed cto-sparse / ciso-permuted sid, or the deleted `citation_style` styles as live), but KEEP references that are still *accurate*: comments describing the validate/render guards that legitimately still *reject* `[S-NN]`/`[S#]`/`[S-07]` as invalid-in-prose forms are correct and stay (e.g. `render.py` `_POSITIONAL_CITE`, `cli.py` positional-token arms), and coo's decoupled-`sid` (`[53]` at position 30) is live and stays.
 
 **Files:**
 - Modify: `CLAUDE.md`, `tools/README.md`
+- Modify: `tools/competency_tools/*.py` docstrings/comments that now misdescribe the scheme (at least `models.py` `Source.sid` docstring, `config.py` `references` field comment, `shared_views.py` sid comment — see Step 4b)
+- Modify: `tools/tests/*` + `tools/tests/fixtures/mini_role.yaml` — remove the now-dead `citation_style` keys from fixture role dicts/yaml (Step 4c)
 - Modify (if they reference the citation style): cto/ciso `_scratch/_orchestrator-notes.md`, `output/_RUN-SUMMARY.md`
 
-- [ ] **Step 1: Find every stale citation-style reference in the docs.**
+- [ ] **Step 1: Find every stale citation-style reference.**
 
 Run (from repo root):
-`grep -rnE 's-id-padded|s-id-bare|\[S-NN\]|\[S#\]|citation_style' CLAUDE.md tools/README.md cto-framework/_scratch cto-framework/output/_RUN-SUMMARY.md ciso-framework/_scratch ciso-framework/output/_RUN-SUMMARY.md 2>/dev/null`
-This is the work-list for the edits below.
+`grep -rnE 's-id-padded|s-id-bare|\[S-NN\]|\[S#\]|\[S-?[0-9]|citation_style|permuted|sparse S' CLAUDE.md tools/README.md tools/competency_tools/ tools/tests/ cto-framework/_scratch cto-framework/output/_RUN-SUMMARY.md ciso-framework/_scratch ciso-framework/output/_RUN-SUMMARY.md 2>/dev/null`
+This is the work-list. For each hit, decide: does it describe the OLD scheme (fix it) or a still-active guard / coo's live decoupled numbering (keep it)?
 
 - [ ] **Step 2: Rewrite the `CLAUDE.md` citation prose.** Replace the per-role token-style descriptions (cto `[S-NN]`/`s-id-padded`/sparse-`sid`; ciso `[S#]`/`s-id-bare`/permuted-`sid`; "Citation style differs per role"; the `numeric`/`s-id-padded`/`s-id-bare` configurability mentions) with the single-style end-state. The replacement must say, in the project's own voice: **all six roles render inline citations as `numeric` `[n]`; the citation-token-style abstraction (`citation_style`, the s-id `format_citation`/audit branches) was removed; `coo` keeps its decoupled `sid` numbering (e.g. `[53]` at list position 30) under `numeric` style; `cto` retains the `[P]`/`[S]` per-source marker in its §14.** Do **not** delete CLAUDE.md's `sid` / decoupled-numbering explanation — it still describes live behavior (coo). Cross-reference: the brief's `Citation style differs per role` invariant under "Locked contracts" becomes "all roles use `[n]`".
 
@@ -491,16 +495,25 @@ This is the work-list for the edits below.
 
 - [ ] **Step 4: Update the cto/ciso `_scratch` notes + `_RUN-SUMMARY.md`** for any hits from Step 1 — change s-id descriptions to the numeric scheme. (These are not byte-oracle'd; `test_oracle_diff` covers only the three part files.)
 
-- [ ] **Step 5: Verify the docs are consistent and nothing stale remains.**
+- [ ] **Step 4b: Refresh package docstrings/comments on RETAINED code that now misdescribe the scheme** (these survived the deletion because they sit on kept code — `sid`/`references`/`shared_views`):
+  - **`models.py` `Source.sid` docstring** — currently uses ciso's removed permutation as its example (`"32. [S35] ... 34. [S32]"`). Rewrite so the example is coo's live decoupled numbering (a `sid` like 53 emitted at an earlier list position), since coo is now the sole `sid` user. `sid` itself stays.
+  - **`config.py` `references` field comment** — drop "reproduce `[S-NN]`/`[S#]` reference shapes byte-exact" (no role does this now); describe the per-role §14 chrome generically (e.g. coo's bold-label `{sid}` list, cto's `{marker}`).
+  - **`shared_views.py` sid comment** (~line 82) — drop "cto's sparse S-ids; ciso's permuted last…"; keep "coo's 53 at position 30" (the one live example).
+  - **KEEP unchanged** (still accurate): `render.py` `_POSITIONAL_CITE` comment and the `cli.py` positional-token-guard comments — they correctly describe that `[S-07]`/`[S-NN]`/`[S#]` are now *invalid* forms the prose gate still rejects.
 
-Run: `grep -rnE 's-id-padded|s-id-bare|\[S-NN\]|\[S#\]' CLAUDE.md tools/README.md`
-Expected: no matches (any remaining `sid` mentions should be the legitimate coo decoupled-numbering explanation, which is correct — eyeball those).
+- [ ] **Step 4c: Remove the dead `citation_style` keys from test fixtures.** Several test role dicts / `tools/tests/fixtures/mini_role.yaml` still set `citation_style:` (now silently ignored by `load_role`). From the Step 1 grep, edit each such fixture to drop the key. (Harmless either way, but removes dead config.) Run the suite after — it must still pass (these keys were never read).
+
+- [ ] **Step 5: Verify the docs/comments are consistent and nothing stale remains.**
+
+Run: `grep -rnE 's-id-padded|s-id-bare|\[S-NN\]|\[S#\]|citation_style' CLAUDE.md tools/README.md tools/competency_tools/ tools/tests/`
+Expected: no matches (any remaining `sid`/`[S-07]`-shaped mentions should be ONLY the legitimate coo decoupled-numbering explanation or the still-active prose-guard descriptions in `render.py`/`cli.py` — eyeball those; they must read as "now-invalid form the guard rejects", not as a live style).
+Then `cd tools && python3 -m pytest tests/ -q` → all pass.
 
 - [ ] **Step 6: Commit.**
 
 ```bash
-git add CLAUDE.md tools/README.md cto-framework ciso-framework
-git commit -m "docs: update CLAUDE.md/README + run notes for single numeric citation style"
+git add CLAUDE.md tools/README.md tools/competency_tools tools/tests cto-framework ciso-framework
+git commit -m "docs: update CLAUDE.md/README + code comments + fixtures for single numeric citation style"
 ```
 
 ---
@@ -511,5 +524,6 @@ git commit -m "docs: update CLAUDE.md/README + run notes for single numeric cita
 - [ ] **All roles render clean:** from `tools/`, `for r in cio coo cto cpo ciso caio; do python3 -m competency_tools.cli render $r && python3 -m competency_tools.cli audit $r && python3 -m competency_tools.cli validate $r; done` → every audit/validate PASS.
 - [ ] **Byte oracle + four-role regression:** `git diff --stat -- '*-framework/output/*part*.md'` is empty after a fresh render of all roles (cto/ciso already committed; cio/coo/cpo/caio unchanged — coo is the load-bearing proof that `sid` survived).
 - [ ] **No residual s-id tokens anywhere in output OR `_shared/`:** `grep -rEn '\[S[-#0-9Nn]+\]|\(S-[0-9N]+\)' *-framework/output *-framework/_shared` → no matches (markers `[P]`/`[S]` excluded by construction; `_shared/` is in scope because `style.md` is hand-written and `contract_views` preambles/notes render into the views — see Tasks 2/3).
-- [ ] **No dead config:** `grep -rnE 'citation_style|_INLINE_CITE' tools/competency_tools/ *-framework/role.yaml` → no matches.
+- [ ] **No dead config:** `grep -rnE 'citation_style|_INLINE_CITE' tools/competency_tools/ tools/tests/ *-framework/role.yaml` → no matches (Task 6 strips the dead `citation_style` keys from test fixtures too).
+- [ ] **No lying comments:** `grep -rnE 's-id-padded|s-id-bare|sparse S|permuted' tools/competency_tools/` → no matches; any remaining `[S-…]`/`sid` mentions are only coo's live decoupled-numbering or the prose-guard's "now-invalid form" descriptions (eyeball).
 - [ ] **Issue housekeeping:** PR body notes it closes **#29 Item 2** and references **#42** (deferred section-heading unification).
