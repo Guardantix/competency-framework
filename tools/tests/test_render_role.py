@@ -39,7 +39,7 @@ def _render_one_part(tmp_path, *, piece_blanks=2, post_banner_blanks=1):
     (role_dir / "prose" / "b.md").write_text("# B\n\nbody B", encoding="utf-8")
     role = {
         "id": "r", "title": "R", "version": "v1", "date": "2026-05-29",
-        "citation_style": "numeric", "anchor": "sfia-9",
+        "anchor": "sfia-9",
         "kpi_range": {"prefix": "M", "first": 1, "last": 1},
         "competency_range": {"prefix": "C", "first": 1, "last": 1},
         "source_count": 0, "forbidden_dashes": ["—"],
@@ -92,7 +92,7 @@ def test_load_role_reads_crosswalks_block(tmp_path):
     from competency_tools.config import load_role
     base = {
         "id": "r", "title": "R", "version": "v1", "date": "2026-05-29",
-        "citation_style": "numeric", "anchor": "sfia-9",
+        "anchor": "sfia-9",
         "kpi_range": {"prefix": "M", "first": 1, "last": 1},
         "competency_range": {"prefix": "C", "first": 1, "last": 1},
         "source_count": 0, "forbidden_dashes": ["—"],
@@ -138,7 +138,7 @@ def test_part_tokens_match_any_section_number(tmp_path):
     )
     role = {
         "id": "x", "title": "X", "version": "v1", "date": "2026-06-01",
-        "citation_style": "numeric", "anchor": "sfia-9",
+        "anchor": "sfia-9",
         "kpi_range": {"prefix": "M", "first": 1, "last": 1},
         "competency_range": {"prefix": "C", "first": 1, "last": 1},
         "source_count": 1, "forbidden_dashes": ["—"],

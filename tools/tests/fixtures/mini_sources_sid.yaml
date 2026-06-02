@@ -1,5 +1,5 @@
-# Mirrors the ciso oracle shape: explicit S-ids are a fixed permutation of list
-# order (cf. "32. [S35] ... 34. [S32]"). List position 1/2/3 carry sid 3/1/2.
+# A decoupled-sid fixture: explicit sids are not contiguous with list position.
+# List position 1/2/3 carry sid 3/1/2, exercising the coo-style numbering path.
 access_date: 2026-05-29
 intro: Numbered endnotes, grouped by type.
 groups:

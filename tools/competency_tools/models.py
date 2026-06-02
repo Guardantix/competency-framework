@@ -23,9 +23,10 @@ class Source:
     ref_note: str = ""
     confidence: str = ""
     verification_note: str = ""
-    # Optional explicit citation id, decoupled from list position. Some committed
-    # oracles (e.g. ciso) carry an S-id that is a fixed permutation of list order:
-    # "32. [S35] ... 34. [S32]". When present, ``sid`` is the number emitted in the
+    # Optional explicit citation id, decoupled from list position. coo carries
+    # sources whose inline citation number differs from their list position — e.g. a
+    # source at list position 30 carries sid=53, so both the inline token and the §14
+    # bold-label entry emit "53". When present, ``sid`` is the number emitted in the
     # inline citation token AND exposed to the §14 entry template; the §14 list
     # numeral stays positional. Absent (cio and any position-keyed role) -> the
     # citation number is the 1-based position, exactly as before.

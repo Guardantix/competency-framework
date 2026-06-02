@@ -168,7 +168,7 @@ def test_load_sources_blank_or_missing_ref_note():
 
 
 def test_number_map_uses_explicit_sid_when_present():
-    # Decoupled S-id (ciso oracle shape): key -> sid, not list position.
+    # Decoupled sid (coo-style path): key -> sid, not list position.
     s = load_sources(FIX / "mini_sources_sid.yaml")
     assert s.number_map() == {"alpha": 3, "bravo": 1, "charlie": 2}
     # No sid anywhere -> unchanged key -> position.

@@ -32,7 +32,7 @@ def test_audit_slices_configured_kpi_and_references_sections(tmp_path):
 
     role_yaml_text = (
         "id: caio\ntitle: CAIO Framework\nversion: v1\ndate: 2026-06-01\n"
-        "citation_style: numeric\nanchor: sfia-9\n"
+        "anchor: sfia-9\n"
         "kpi_range: {prefix: M, first: 1, last: 1}\n"
         "competency_range: {prefix: C, first: 1, last: 1}\n"
         "source_count: 1\nforbidden_dashes: []\n"
@@ -82,7 +82,7 @@ def test_audit_does_not_read_omb_memo_numbers_as_kpi_refs(tmp_path):
     (role_dir / "output" / "part1.md").write_text(output_text, encoding="utf-8")
     role_yaml = role_dir / "role.yaml"
     role_yaml.write_text(
-        "id: caio\ntitle: T\nversion: v1\ndate: 2026-06-01\ncitation_style: numeric\nanchor: sfia-9\n"
+        "id: caio\ntitle: T\nversion: v1\ndate: 2026-06-01\nanchor: sfia-9\n"
         "kpi_range: {prefix: M, first: 1, last: 2}\n"
         "competency_range: {prefix: C, first: 1, last: 1}\n"
         "source_count: 1\nforbidden_dashes: []\nkpi_section: 8\nreferences_section: 15\n"

@@ -152,7 +152,7 @@ def _write_archetype_role(root: Path, view: str) -> Path:
     )
     (root / "role.yaml").write_text(
         f"id: minit\ntitle: Mini Tmp\nversion: v1.0\ndate: 2026-05-31\n"
-        f"citation_style: numeric\nanchor: sfia-9\n"
+        f"anchor: sfia-9\n"
         f"kpi_range: {{prefix: M, first: 1, last: 1}}\n"
         f"competency_range: {{prefix: C, first: 1, last: 1}}\n"
         f"source_count: 1\nforbidden_dashes: ['—']\n"
@@ -236,7 +236,7 @@ def _write_role_definition_role(root, with_chrome=True):
         (Path(__file__).parent / "fixtures" / "mini_archetypes.yaml").read_text(encoding="utf-8"),
         encoding="utf-8")
     (root / "role.yaml").write_text(
-        "id: minrd\ntitle: Mini RD\nversion: v1.0\ndate: 2026-06-01\ncitation_style: numeric\n"
+        "id: minrd\ntitle: Mini RD\nversion: v1.0\ndate: 2026-06-01\n"
         "anchor: sfia-9\nkpi_range: {prefix: M, first: 1, last: 1}\n"
         "competency_range: {prefix: C, first: 1, last: 1}\nsource_count: 1\nforbidden_dashes: ['—']\n"
         "parts:\n  - {file: p1.md, banner_id: b, prose: [a]}\nbanners: {b: X}\n"

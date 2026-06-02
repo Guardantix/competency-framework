@@ -79,12 +79,12 @@ def render_sources_view(sources: Sources, chrome: dict[str, str]) -> str:
     # A leading-numeral ordered list renumbers by list POSITION in CommonMark / GitHub /
     # Obsidian reading view (only the first item's value is honored), so a source whose sid
     # is decoupled from its global position would display the WRONG number — issue #21. When
-    # ANY sid is decoupled (coo's 53 at position 30; cto's sparse S-ids; ciso's permuted last
-    # five) the whole list switches to bold-label BULLETS ("- **53.** ..."): a bullet is its
-    # own block and carries no auto-numbered marker, so the literal sid always shows and no
-    # entry folds into a numbered neighbor. The switch is all-or-nothing per role so a
-    # decoupled entry can never sit next to an auto-numbered one. Fully-coupled roles
-    # (cio/cpo: sid=None, or every sid == its position) keep the numbered head -> byte-identical.
+    # ANY sid is decoupled (coo's 53 at position 30) the whole list switches to bold-label
+    # BULLETS ("- **53.** ..."): a bullet is its own block and carries no auto-numbered
+    # marker, so the literal sid always shows and no entry folds into a numbered neighbor.
+    # The switch is all-or-nothing per role so a decoupled entry can never sit next to an
+    # auto-numbered one. Fully-coupled roles (cio/cpo: sid=None, or every sid == its
+    # position) keep the numbered head -> byte-identical.
     flat = [s for grp in sources.groups for s in grp.sources]
     use_bullets = any(s.sid is not None and s.sid != pos for pos, s in enumerate(flat, 1))
     n = 0

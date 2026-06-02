@@ -17,7 +17,6 @@ _BASE_ROLE = {
     "title": "T",
     "version": "v1.0",
     "date": "2026-05-29",
-    "citation_style": "numeric",
     "anchor": "sfia-9",
     "kpi_range": {"prefix": "M", "first": 1, "last": 2},
     "competency_range": {"prefix": "C", "first": 1, "last": 2},
