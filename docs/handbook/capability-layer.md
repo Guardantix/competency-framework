@@ -92,8 +92,8 @@ publishable.
 ## Commands
 
 ```bash
-cd tools
-make capabilities ROLE=<role>                       # capabilities validate <role>
+make capabilities ROLE=<role>          # from the repo root: capabilities validate <role>
+cd tools                               # the bare CLI runs from tools/:
 python3 -m competency_tools.cli capabilities build-anchors    # regenerate anchors-onet.yaml
 python3 -m competency_tools.cli capabilities verify-anchors   # LICENSE-GATED, local only
 ```

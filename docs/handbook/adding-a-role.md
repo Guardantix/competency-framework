@@ -83,18 +83,18 @@ two-role floor and anchor coverage intact. See [[capability-layer]].
 ## 5. Render, QA, and close
 
 ```bash
-cd tools
+# make from the repo root (each target cd's into tools/)
 make prompt   ROLE=<role>     # assemble the master prompt
 make render   ROLE=<role>     # spine + prose → output/ + _shared/
 make audit    ROLE=<role>     # static integrity
-python3 -m competency_tools.cli validate <role>          # spine schema
 make capabilities ROLE=<role>                            # Tier A + B (stable)
 make check    ROLE=<role>     # pytest + ruff + audit (the gate)
+cd tools && python3 -m competency_tools.cli validate <role>   # spine schema (from tools/)
 ```
 
-Then run the live half ([[research-qa]]) to re-verify the new role's external claims
-[[research-qa]]). Per the staleness rule (see [[contributing]]), update `CLAUDE.md`, the
-relevant handbook notes, and the role's `output/_RUN-SUMMARY.md` **in the same branch**.
+Then run the live half ([[research-qa]]) to re-verify the new role's external claims. Per
+the staleness rule (see [[contributing]]), update `CLAUDE.md`, the relevant handbook notes,
+and the role's `output/_RUN-SUMMARY.md` **in the same branch**.
 
 ## The backward-compatibility invariant
 

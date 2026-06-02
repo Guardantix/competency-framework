@@ -48,7 +48,9 @@ the core/delta), and the role's `_scratch/_orchestrator-notes.md`, `_dispatch-pr
 
 ## Regeneration and verification (the two real operations)
 
-There is no build/lint/test toolchain beyond `tools/`. Run everything from `tools/`.
+There is no build/lint/test toolchain beyond `tools/`. **Run `make` targets from the repo
+root** (the `Makefile` lives at root and each target `cd`s into `tools/`); run the bare
+`python3 -m competency_tools.cli …` from `tools/`.
 
 - **Regenerate a framework with `render`, never by running the prompt.** For all six roles
   `render <role>` (`make render ROLE=<role>`) produces `output/` + the `_shared/*.md` views from
