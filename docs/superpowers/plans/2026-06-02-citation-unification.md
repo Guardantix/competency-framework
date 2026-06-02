@@ -246,6 +246,11 @@ and **delete** the `entry_id_regex` line (`entry_id_regex: "\\[S(\\d+)\\]"`) so 
 
 - [ ] **Step 6: Fix the stale comment in `ciso-framework/spine/crosswalks.yaml`** — change `Citation keys map to [S#] at render time via the sources spine (s-id-bare).` to `Citation keys map to [n] at render time via the sources spine.` (comment only).
 
+- [ ] **Step 6b: Scrub remaining s-id refs from ciso's `_shared/` contract views.** (This closes the gap found during cto's Task 2 — the original residue check covered only `output/`, but `_shared/style.md` and the `contract_views` preamble/notes also carry s-id references that must be eliminated.)
+  - **`ciso-framework/role.yaml` `contract_views.sources` preamble** (rendered verbatim into `_shared/sources.md`): change `Cite by the stable **S-ID** (for example \`[S4]\`); reconciliation renders S-IDs into numbered Section 14 endnotes.` to `Cite by the stable **source key** (for example \`[nist-csf]\`); the renderer maps keys to numbered \`[n]\` citations and builds the Section 14 endnotes.`
+  - **`ciso-framework/_shared/style.md`** (hand-written; edit directly, NOT re-rendered): change the citation instruction that says `ID from \`_shared/sources.md\` (e.g., \`[S4]\`)` to `source key from \`_shared/sources.md\` (e.g., \`[nist-csf]\`)`. Then scan the whole file for any other `[S<digits>]` token and replace each with its source key (look the key up by the adjacent source name in `spine/sources.yaml`).
+  - Ensure the `references` block comments edited in Step 5 leave no `[S#]`/`[S{sid}]`/S-id language behind.
+
 - [ ] **Step 7: Re-render ciso.**
 
 Run: `cd tools && python3 -m competency_tools.cli render ciso`
@@ -255,8 +260,8 @@ Run: `cd tools && python3 -m competency_tools.cli render ciso`
 `python3 /tmp/guard.py ciso /tmp/cit-ciso`
 Expected: only the §14 **intro** sentence differs.
 
-`grep -rEn '\[S[-#0-9Nn]+\]|\(S-[0-9N]+\)' ciso-framework/output`
-Expected: **no matches**.
+`grep -rEn '\[S[-#0-9Nn]+\]|\(S-[0-9N]+\)' ciso-framework/output ciso-framework/_shared`
+Expected: **no matches** (covers both rendered output AND the `_shared/` contract views, per Step 6b).
 
 - [ ] **Step 9: Audit + validate ciso.**
 
@@ -505,6 +510,6 @@ git commit -m "docs: update CLAUDE.md/README + run notes for single numeric cita
 - [ ] **Whole suite green:** `cd tools && python3 -m pytest tests/ -q` → all pass.
 - [ ] **All roles render clean:** from `tools/`, `for r in cio coo cto cpo ciso caio; do python3 -m competency_tools.cli render $r && python3 -m competency_tools.cli audit $r && python3 -m competency_tools.cli validate $r; done` → every audit/validate PASS.
 - [ ] **Byte oracle + four-role regression:** `git diff --stat -- '*-framework/output/*part*.md'` is empty after a fresh render of all roles (cto/ciso already committed; cio/coo/cpo/caio unchanged — coo is the load-bearing proof that `sid` survived).
-- [ ] **No residual s-id tokens anywhere in output:** `grep -rEn '\[S[-#0-9Nn]+\]|\(S-[0-9N]+\)' *-framework/output` → no matches (markers `[P]`/`[S]` excluded by construction).
+- [ ] **No residual s-id tokens anywhere in output OR `_shared/`:** `grep -rEn '\[S[-#0-9Nn]+\]|\(S-[0-9N]+\)' *-framework/output *-framework/_shared` → no matches (markers `[P]`/`[S]` excluded by construction; `_shared/` is in scope because `style.md` is hand-written and `contract_views` preambles/notes render into the views — see Tasks 2/3).
 - [ ] **No dead config:** `grep -rnE 'citation_style|_INLINE_CITE' tools/competency_tools/ *-framework/role.yaml` → no matches.
 - [ ] **Issue housekeeping:** PR body notes it closes **#29 Item 2** and references **#42** (deferred section-heading unification).
