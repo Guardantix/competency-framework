@@ -57,11 +57,15 @@ class RoleConfig:
     # (section heading, ### tables, Competency/Tag headers, "{id} {name}" cells,
     # Medium->Med). Legacy override only; new roles leave this empty.
     crosswalks: dict = field(default_factory=dict)
-    # Section numbers the audit slices for KPI definitions and References. Default to
-    # cio's layout (KPI §7, References §14); caio overrides to 8 / 15 because its §2
-    # Role Definition pushes every later section down one.
+    # Section numbers the audit slices for KPI definitions and References, plus the
+    # failure-modes section the prompt engine cross-references. Default to cio's layout
+    # (KPI §7, References §14, Failure Modes §12); caio overrides to 8 / 15 / 13 because
+    # its §2 Role Definition pushes every later section down one. The prompt core renders
+    # these as {{cfg.kpi_section}} / {{cfg.references_section}} / {{cfg.failure_modes_section}}
+    # so its methodology cross-refs match each role's overridden OUTPUT SPEC.
     kpi_section: int = 7
     references_section: int = 14
+    failure_modes_section: int = 12
 
     def spine_path(self, name: str) -> Path:
         return self.role_dir / "spine" / name
@@ -90,6 +94,7 @@ def load_role(role_yaml: Path) -> RoleConfig:
     # `crosswalks` below: `raw.get(k, default)` only covers a missing key, not a present
     # null, which would leave None on the non-nullable int hint the audit slices.
     ksec, rsec = raw.get("kpi_section"), raw.get("references_section")
+    fsec = raw.get("failure_modes_section")
     return RoleConfig(
         role_dir=role_yaml.parent,
         id=raw["id"],
@@ -117,4 +122,5 @@ def load_role(role_yaml: Path) -> RoleConfig:
         crosswalks=raw.get("crosswalks") or {},
         kpi_section=ksec if ksec is not None else 7,
         references_section=rsec if rsec is not None else 14,
+        failure_modes_section=fsec if fsec is not None else 12,
     )

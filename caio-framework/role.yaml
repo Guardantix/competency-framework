@@ -11,6 +11,8 @@ source_count: 47
 # Section 8 (not 7) and References is Section 15 (not 14). The audit slices these sections.
 kpi_section: 8
 references_section: 15
+# §13 Failure Modes (the core's de-dup-by-reference cross-ref); cio's default is 12.
+failure_modes_section: 13
 # Exotic dash codepoints only; the em-dash and en-dash are allowed (see the engine style core).
 forbidden_dashes: ["―", "‒", "−"]
 # No term_rules: unlike cio's bare "DORA", the caio disambiguations (bare "CAIO" without an

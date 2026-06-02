@@ -104,3 +104,19 @@ def test_assemble_prompt_cio_is_byte_identical_to_committed():
     committed = (ROOT / "prompts" / "cio-framework.md").read_text(encoding="utf-8")
     out = assemble_prompt(CIO / "role.yaml").read_text(encoding="utf-8")
     assert out == committed
+
+
+def test_assembled_caio_prompt_cross_refs_use_caio_section_numbers():
+    # Methodology cross-refs that live OUTSIDE the override regions (the "one report"
+    # integrity rule, the Step 3/4 reconciliation, the de-dup-by-reference rule) must
+    # reflect caio's section numbers (KPI §8, References §15, failure modes §13), not
+    # cio's literal 7/14/12 — else the assembled caio prompt contradicts its own
+    # overridden 15-section OUTPUT SPEC.
+    caio = ROOT / "caio-framework"
+    txt = assemble_prompt(caio / "role.yaml").read_text(encoding="utf-8")
+    assert "definition in Part 2, Section 8" in txt
+    assert "Section 15 (References) is built" in txt
+    assert "KPI/OKR Library (Section 8)" in txt
+    assert "full treatment only in Section 13" in txt
+    assert "Part 2, Section 7" not in txt
+    assert "Section 14 (References)" not in txt
