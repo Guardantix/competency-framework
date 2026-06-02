@@ -40,7 +40,7 @@ layout; optional fields are per-role rendering knobs that default to cio's house
 | `kpi_range` | `{prefix, first, last}` | the contiguous KPI ID band (e.g. `{M, 1, 31}`) |
 | `competency_range` | `{prefix, first, last}` | the competency ID band (e.g. `{C, 1, 14}`) |
 | `source_count` | int | number of sources (audit cross-checks the §14 range) |
-| `forbidden_dashes` | list[str] | exotic dash codepoints the audit bans (em/en dashes are allowed) |
+| `forbidden_dashes` | list[str] | exotic dash codepoints the audit bans — every role bans horizontal bar `U+2015`, figure dash `U+2012`, minus sign `U+2212`; the plain hyphen, em-dash, and en-dash are allowed |
 | `parts` | list[Part] | the three output parts (see below) |
 | `banners` | `{banner_id: text}` | the header block emitted atop each part |
 
