@@ -146,6 +146,26 @@ def render_archetypes_view(arch, chrome: dict[str, str]) -> str:
     )
 
 
+def render_role_definition_view(arch, chrome: dict[str, str]) -> str:
+    """caio's 6th locked contract: the role definition narrative + the archetype
+    roster the §2 author inherits. `arch` may be None (role without archetypes)."""
+    parts = [
+        "# _shared/role-definition.md — Locked Role Definition and Archetypes",
+        chrome.get("definition", "").strip(),
+        chrome.get("scope", "").strip(),
+    ]
+    if arch is not None:
+        roster = "\n\n".join(f"### {a.id} {a.name}\n{a.definition}".rstrip() for a in arch.archetypes)
+        parts += [
+            f"Model: {arch.model_name}." if arch.model_name else "",
+            arch.intro.strip(),
+            "---",
+            roster,
+        ]
+    parts.append(chrome.get("notes", "").strip())
+    return _doc(*parts)
+
+
 def write_shared_views(rc) -> list[Path]:
     """Regenerate _shared/*.md from an already-loaded RoleConfig. Returns the
     written paths, or [] for a role that carries no contract_views chrome."""
@@ -171,13 +191,18 @@ def write_shared_views(rc) -> list[Path]:
     # optional contract_views.archetypes chrome. A role with archetypes: but a
     # missing/misspelled chrome block would otherwise silently drop the roster
     # (and its locked A-ids) from _shared with no error or audit coverage.
+    arch = None
     if rc.archetypes:
         arch = load_archetypes(rc.spine_path("archetypes.yaml"))
-        rendered = render_archetypes_view(arch, cv.get("archetypes", {}))
-        if rc.archetypes.get("view") == "embedded":
+        view = rc.archetypes.get("view")
+        if view == "embedded":
+            rendered = render_archetypes_view(arch, cv.get("archetypes", {}))
             views["competencies.md"] = views["competencies.md"].rstrip() + "\n\n" + rendered
-        else:
-            views["archetypes.md"] = rendered
+        elif view != "role_definition":   # "separate" (default) -> standalone file
+            views["archetypes.md"] = render_archetypes_view(arch, cv.get("archetypes", {}))
+        # view == "role_definition": roster folds into role-definition.md below
+    if "role_definition" in cv:
+        views["role-definition.md"] = render_role_definition_view(arch, cv["role_definition"])
     written: list[Path] = []
     for name, text in views.items():
         out = shared / name
