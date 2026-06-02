@@ -29,7 +29,12 @@ _DEFAULT_REGION = re.compile(
 
 
 def parse_delta_blocks(text: str) -> dict[str, str]:
-    return {name: body.strip() for name, body in _BLOCK.findall(text)}
+    # Trim only the block's surrounding blank lines and trailing whitespace; preserve
+    # LEADING indentation on the first content line. A block whose body is an indented
+    # sub-list (e.g. `fanout`, two-space-indented agent bullets nested under Step 2)
+    # would otherwise have its first bullet de-indented by a blanket .strip(), making
+    # Markdown parse it as a sibling of the step rather than a child.
+    return {name: body.lstrip("\n").rstrip() for name, body in _BLOCK.findall(text)}
 
 
 def render_prompt(core: str, blocks: dict[str, str], cfg: dict[str, str]) -> str:
