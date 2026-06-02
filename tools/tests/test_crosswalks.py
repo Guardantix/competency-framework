@@ -241,7 +241,8 @@ def test_load_crosswalks_new_fields(tmp_path):
     import textwrap
 
     from competency_tools.models import load_crosswalks
-    spine = tmp_path / "spine"; spine.mkdir()
+    spine = tmp_path / "spine"
+    spine.mkdir()
     (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
         intro: "i"
         integrity_protocol: "p"
@@ -287,7 +288,8 @@ def test_render_crosswalks_literal_tag_overrides_builder():
                        confidence="Medium", basis="public-documented",
                        tag="[Public-documented] factors [korn-ferry]; alignment [Inferred]")])])
     out = render_crosswalks(cw, {"C-01": "Alpha"})
-    assert "| C-01 Alpha | Thought | n | Med | [Public-documented] factors [korn-ferry]; alignment [Inferred] |" in out
+    assert ("| C-01 Alpha | Thought | n | Med | "
+            "[Public-documented] factors [korn-ferry]; alignment [Inferred] |") in out
     # empty integrity_protocol/closing are skipped, not rendered as blank blocks
     assert "## Section 4. Crosswalk Tables\n\nI\n\n### Table A\n\n" in out
     assert out.rstrip().endswith("lb")  # load_bearing is the last block (closing was empty -> skipped)
@@ -311,8 +313,10 @@ def test_render_crosswalks_partial_confidence_display_merges_over_default():
     cw = Crosswalks(intro="I", integrity_protocol="", closing="",
         tables=[CrosswalkTable(id="a", title="Table A", target_header="KF", note_column=False,
             preamble="pre", load_bearing="lb",
-            cells=[CrosswalkCell(competency="C-01", target="t1", confidence="High", basis="public-documented"),
-                   CrosswalkCell(competency="C-02", target="t2", confidence="Medium", basis="public-documented")])])
+            cells=[CrosswalkCell(competency="C-01", target="t1", confidence="High",
+                                 basis="public-documented"),
+                   CrosswalkCell(competency="C-02", target="t2", confidence="Medium",
+                                 basis="public-documented")])])
     out = render_crosswalks(cw, {"C-01": "Alpha", "C-02": "Beta"}, {"confidence_display": {"Low": "Lo"}})
     assert "| C-01 Alpha | t1 | High |" in out   # High kept from default
     assert "| C-02 Beta | t2 | Med |" in out     # Medium->Med kept from default, not raw "Medium"
@@ -322,7 +326,8 @@ def test_validate_crosswalks_checks_title_and_postamble_citations(tmp_path):
     """Codex finding: cited table titles render into §4, so a stale title key must fail
     validate (cio omitted this; coo/cto put citations in titles). Same for postamble."""
     import textwrap
-    spine = tmp_path / "spine"; spine.mkdir()
+    spine = tmp_path / "spine"
+    spine.mkdir()
     (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
         intro: "i"
         integrity_protocol: "p"
@@ -349,7 +354,8 @@ def test_validate_crosswalks_checks_title_and_postamble_citations(tmp_path):
 
 def test_validate_crosswalks_literal_tag_must_match_basis(tmp_path):
     import textwrap
-    spine = tmp_path / "spine"; spine.mkdir()
+    spine = tmp_path / "spine"
+    spine.mkdir()
     (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
         intro: "i"
         integrity_protocol: "p"
@@ -377,7 +383,8 @@ def test_validate_crosswalks_literal_tag_leading_label_catches_dual_label(tmp_pa
     that leads with [Public-documented] but whose basis is inferred is flagged even though
     [Inferred] appears later in the tag (a substring check would have passed it)."""
     import textwrap
-    spine = tmp_path / "spine"; spine.mkdir()
+    spine = tmp_path / "spine"
+    spine.mkdir()
     (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
         intro: "i"
         integrity_protocol: "p"
@@ -405,7 +412,8 @@ def test_validate_crosswalks_no_basis_cell_rejects_literal_tag(tmp_path):
     'no public basis' (render returns the tag before the unmapped branch), so validate
     rejects it."""
     import textwrap
-    spine = tmp_path / "spine"; spine.mkdir()
+    spine = tmp_path / "spine"
+    spine.mkdir()
     (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
         intro: "i"
         integrity_protocol: "p"
@@ -514,7 +522,7 @@ def test_render_crosswalks_config_knobs():
     assert out.startswith("# 4) Crosswalk Tables\n\nI\n\n## Table A\n\npre\n\n")
     assert "| ID | KF | Confidence | Provenance |" in out
     assert "| C-01 | Thought | Medium | [Inferred] |" in out          # {id}-only cell, Medium not abbreviated
-    assert "\n\npost\n\nlb" in out                                     # postamble between table and load_bearing
+    assert "\n\npost\n\nlb" in out  # postamble between table and load_bearing
 
 
 def test_render_crosswalks_note_header_default_and_custom():
@@ -559,7 +567,8 @@ def test_render_crosswalks_separator_style_padded():
 
 def test_load_crosswalks_note_header_default_and_override(tmp_path):
     """load_crosswalks gives 'Note' when note_header is absent; reads an explicit value."""
-    spine = tmp_path / "spine"; spine.mkdir()
+    spine = tmp_path / "spine"
+    spine.mkdir()
     (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
         intro: "i"
         integrity_protocol: "p"

@@ -99,7 +99,8 @@ def test_load_role_reads_crosswalks_block(tmp_path):
         "parts": [{"file": "p.md", "banner_id": "bn", "prose": ["a"], "normalize": []}],
         "banners": {"bn": "# R"},
     }
-    rd = tmp_path / "r-framework"; rd.mkdir()
+    rd = tmp_path / "r-framework"
+    rd.mkdir()
     (rd / "role.yaml").write_text(yaml.safe_dump(base), encoding="utf-8")
     assert load_role(rd / "role.yaml").crosswalks == {}
 
