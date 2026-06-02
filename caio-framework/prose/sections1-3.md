@@ -1,4 +1,4 @@
-## Section 1. Cover and Snapshot
+## 1) Cover and Snapshot
 
 # The World-Class CAIO Competency Framework
 
@@ -35,7 +35,7 @@ Differentiators are stated as observable outcomes, not adjectives. The median CA
 
 ---
 
-## Section 2. Role Definition, Archetypes, Scope and Boundary Map
+## 2) Role Definition, Archetypes, Scope and Boundary Map
 
 This section is locked first and deliberately, because the role is contested: parallel work on a CAIO framework diverges into describing a CDO, a CTO, or a "head of AI" unless the definition, archetypes, and boundaries are fixed up front. Everything downstream references this section and does not re-argue it.
 
@@ -94,7 +94,7 @@ This framework is calibrated to a **blended A-01 / A-02 enterprise CAIO** (gover
 
 ---
 
-## Section 3. Executive Summary
+## 3) Executive Summary
 
 This framework equips a sitting, interim, or fractional CAIO to self-assess across 14 competencies in four domains, score against a 24-metric registry whose maturity is treated honestly, and build a development plan. The role is young and its consensus is forming, not settled; the findings below orient the reader, and full treatment lives in the named sections.
 

@@ -1,4 +1,4 @@
-## Section 1. Cover and Snapshot
+## 1) Cover and Snapshot
 
 **The World-Class COO Competency Framework**
 Version v1.0 | 2026-05-30
@@ -32,7 +32,7 @@ The world-class operator is distinguished by results in the operating reviews, n
 
 Load-bearing citations: [hackett-group], [spencer-stuart].
 
-## Section 2. Executive Summary
+## 2) Executive Summary
 
 The COO role resists a single template, so this framework is built to be tuned. The findings state what changes the right competency mix; the assumptions that follow state the report's defaults, both explicit so a reader can re-weight the model.
 

@@ -1,4 +1,4 @@
-## Section 8. The 90/180-Day Capability Plan
+## 8) The 90/180-Day Capability Plan
 
 This plan sequences a COO's first six months around evidence, not activity. The logic is deliberate: diagnose before you redesign, stabilize the operating rhythm before you touch the operating model, and earn the right to systemic change by banking visible quick wins first. The cadence below assumes the federated/hybrid reference operating model; compress the timeline for a single-site physical operation and extend it for a multi-business-unit global footprint.
 
@@ -36,7 +36,7 @@ Try this in your first week: ask your CEO and CFO each, separately, "What is the
 
 Most load-bearing citations: [oliver-wight-ibp], [apqc-osb], [deloitte-gbs-2025].
 
-## Section 9. Operating Model Patterns and Benchmarks
+## 9) Operating Model Patterns and Benchmarks
 
 This section owns the operating-model patterns and the quantitative benchmarks; C-12 references here rather than repeating them. Read every benchmark as a range, not a target: "world-class" is conventionally defined as top-quartile performance on both efficiency and effectiveness, not lowest cost alone [hackett-group].
 
@@ -73,7 +73,7 @@ The integrity discipline here is to label every number with its source and its c
 
 Most load-bearing citations: [apqc-osb], [hackett-group], [gartner-sct25], [deloitte-gbs-2025], [scor-ds].
 
-## Section 10. Sector and Geography Modifiers
+## 10) Sector and Geography Modifiers
 
 This section owns the regulation catalogue; C-09, C-10, and C-11 reference here. The base framework is industry-agnostic; below are the modifiers that tighten or loosen specific competencies by sector and geography. Every regulatory entry carries its status and date as verified for this report; confirm currency before relying on any date in a live decision.
 
@@ -104,7 +104,7 @@ The UK now runs a distinct, mature operational-resilience and reporting stack (i
 
 Most load-bearing citations: [eu-dora], [uk-ps21-3], [eu-ai-act-omnibus], [eu-csrd], [eu-gpsr].
 
-## Section 11. Board and Executive Engagement Toolkit
+## 11) Board and Executive Engagement Toolkit
 
 A world-class COO earns operating confidence (M-31) by making the operation legible to the Board and the executive team: clear narrative, counterbalanced metrics, and decisions framed for a governance audience. The templates below are reusable skeletons; populate them from Section 7 metrics by ID and keep the story to outcomes, not activity.
 
@@ -144,7 +144,7 @@ Try this next quarter: open your board operations review with the single say-do 
 
 Most load-bearing citations: [oliver-wight-ibp], [nacd-risk], [uk-ps21-3].
 
-## Section 12. Failure Modes and Anti-Patterns
+## 12) Failure Modes and Anti-Patterns
 
 This section owns the failure modes (Section 2 only previews them). Each is stated as symptom, then consequence, then corrective move. These are systemic patterns; the competency-specific anti-patterns in Section 3 are narrower behaviors.
 
@@ -164,7 +164,7 @@ This section owns the failure modes (Section 2 only previews them). Each is stat
 
 Most load-bearing citations: [apqc-pcf], [uk-ps21-3], [pmi-standards].
 
-## Section 13. Glossary and Abbreviations
+## 13) Glossary and Abbreviations
 
 Terms used across this report, alphabetical. Definitions are scoped to operating usage; metric formulas live in Section 7.
 

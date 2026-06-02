@@ -1,4 +1,4 @@
-## Section 6. Assessment Rubric and Self-Diagnostics
+## 6) Assessment Rubric and Self-Diagnostics
 
 ### 6.1 The 0-4 Proficiency Scale
 
@@ -85,7 +85,7 @@ When assessing yourself or a CAIO candidate, request and review the following ar
 
 ---
 
-## Section 7. Interview and Reflection Question Bank
+## 7) Interview and Reflection Question Bank
 
 The questions below are for structured interviews (hiring, peer review, or board-sponsored assessment) and for private reflection as you develop in role. Each competency's set includes behavioral prompts (what did you actually do), situational prompts (what would you do), and case-based prompts (analyze this scenario). Within each set, the guidance on what a great answer includes and what constitutes a red flag is written for an interviewer; a candidate using these for self-reflection should read the red flags as honest checks on their own instincts.
 

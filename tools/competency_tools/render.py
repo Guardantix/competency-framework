@@ -5,10 +5,12 @@ from pathlib import Path
 
 from .models import CrosswalkCell, Crosswalks, Sources
 
-# cio's crosswalk format, used as the per-role default so cio renders byte-identical
-# and a new role that sets no `crosswalks:` block inherits the canonical shape.
+# The canonical crosswalk format (issue #42: all roles use "## N)" h2 section
+# headings), used as the per-role default so a role that sets no `crosswalks:` block
+# inherits the house style. A role overrides `section_heading` only when its crosswalk
+# section number differs from 4 (e.g. caio's "## 5) Crosswalk Tables").
 _DEFAULT_CROSSWALKS = {
-    "section_heading": "## Section 4. Crosswalk Tables",
+    "section_heading": "## 4) Crosswalk Tables",
     "table_heading_prefix": "###",
     "competency_header": "Competency",
     "tag_header": "Tag",
@@ -44,11 +46,12 @@ def format_citation(n: int) -> str:
 _DEFAULT_REF = {
     "grouped": True,
     "entry_template": "{n}. {title}, {publisher}. {url} (accessed {date}).",
-    # §14 chrome (byte-exact per role): the section heading and the per-group label
-    # both vary across the committed oracles — cto "# 14) References" + bold group
-    # labels, cpo/ciso "## 14) References", cio/coo "## Section 14. References" +
-    # "### {name}". Defaults reproduce cio; a role overrides via its references block.
-    "section_heading": "## Section 14. References",
+    # §14 chrome: the canonical section heading is "## 14) References" (issue #42).
+    # The per-group label still varies across roles (cto bold "**{name}**", cpo bold
+    # butted, cio/ciso "### {name}"), so it stays per-role config; the default group
+    # form reproduces cio. A role overrides `section_heading` only when its References
+    # section number differs from 14 (e.g. caio's "## 15) References").
+    "section_heading": "## 14) References",
     "group_heading": "### {name}",
     # Blank lines after each group heading before its entries (cio 1; coo butts entries
     # directly against the heading -> 0).

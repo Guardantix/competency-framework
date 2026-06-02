@@ -1,4 +1,4 @@
-## Section 8. KPI/OKR and Formulas Library
+## 8) KPI/OKR and Formulas Library
 
 This section is the single source of truth for the framework's 24 metrics (M-01 to M-24). Every competency table in Section 4 references these metrics by ID; they are defined once, here, and nowhere else.
 

@@ -11,7 +11,7 @@ FIX = Path(__file__).parent / "fixtures"
 def test_render_references_format():
     s = load_sources(FIX / "mini_sources.yaml")
     out = render_references(s)
-    assert out.startswith("## Section 14. References\n\nNumbered endnotes, grouped by type.\n")
+    assert out.startswith("## 14) References\n\nNumbered endnotes, grouped by type.\n")
     assert (
         "### Group One\n\n1. ITIL 4, PeopleCert (Axelos). https://www.peoplecert.org/itil-4"
         " (accessed 2026-05-29). Current generation."
@@ -98,10 +98,10 @@ def test_render_references_configurable_section_and_group_chrome():
 
 
 def test_render_references_chrome_defaults_reproduce_cio():
-    # No references block -> the cio section heading and ### group label, unchanged.
+    # No references block -> the canonical "## 14)" section heading and ### group label.
     s = load_sources(FIX / "mini_sources.yaml")
     out = render_references(s)
-    assert out.startswith("## Section 14. References\n")
+    assert out.startswith("## 14) References\n")
     assert "### Group One" in out
 
 

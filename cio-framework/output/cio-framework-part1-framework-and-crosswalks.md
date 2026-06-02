@@ -5,7 +5,7 @@ Version v1.0. Date 2026-05-29. This report is delivered in three parts that form
 
 ---
 
-## Section 1. Cover and Snapshot
+## 1) Cover and Snapshot
 
 **The World-Class CIO Competency Framework**
 Version v1.0. Date 2026-05-29.
@@ -39,7 +39,7 @@ Each line is an observable signal, top-decile versus typical, not a trait.
 11. **Resilience that is exercised.** Recovery-time and recovery-point objectives are met and tested (M-27) and audit and regulatory findings close on time (M-26); the median discovers gaps during the event or the audit.
 12. **Above-peer enterprise performance.** Firms that complete genuine digital-business transformation show revenue growth and net margins materially above their industry average, on the order of 17 and 14 percentage points in MIT CISR research [20]; the world-class CIO is a primary engine of that gap.
 
-## Section 2. Executive Summary
+## 2) Executive Summary
 
 ### Key findings
 
@@ -70,7 +70,7 @@ Treat each as a dial: set your industry, scale, operating model, and mandate, th
 Failure modes, previewed here and detailed in Section 12, are: keep-the-lights-on with no business value, order-taker IT, big-bang transformation or ERP failure, shadow IT and ungoverned SaaS sprawl, project-centric delivery, AI pilot purgatory, and a misaligned operating model.
 
 
-## Section 3. CIO Competency Framework
+## 3) CIO Competency Framework
 
 Domain A (Business Leadership and Value) covers how the CIO sets technology direction, runs IT as an investment portfolio, drives digital growth, and commands the executive room. Domain B (Technology and Architecture) covers the engineering substance behind that direction: the reference architecture, the cloud and platform foundation, the application estate, and the data and AI capability. Together they separate CIOs who can articulate intent from those who can also build the machine that delivers it.
 
@@ -529,7 +529,7 @@ Try this next week: name your top single-point-of-failure role and start a succe
 conversation.
 
 
-## Section 4. Crosswalk Tables
+## 4) Crosswalk Tables
 
 These tables map the 14 competencies (C-01 to C-14) to four external reference families: two gated executive-leadership instruments (Korn Ferry, Spencer Stuart), one gated analyst body of work (Gartner), and a set of open standards. They let a CIO, a CHRO, and a board connect this framework to instruments their organization may already license.
 

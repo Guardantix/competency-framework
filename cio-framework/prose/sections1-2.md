@@ -1,4 +1,4 @@
-## Section 1. Cover and Snapshot
+## 1) Cover and Snapshot
 
 **The World-Class CIO Competency Framework**
 Version v1.0. Date 2026-05-29.
@@ -32,7 +32,7 @@ Each line is an observable signal, top-decile versus typical, not a trait.
 11. **Resilience that is exercised.** Recovery-time and recovery-point objectives are met and tested (M-27) and audit and regulatory findings close on time (M-26); the median discovers gaps during the event or the audit.
 12. **Above-peer enterprise performance.** Firms that complete genuine digital-business transformation show revenue growth and net margins materially above their industry average, on the order of 17 and 14 percentage points in MIT CISR research [mit-cisr-archetypes]; the world-class CIO is a primary engine of that gap.
 
-## Section 2. Executive Summary
+## 2) Executive Summary
 
 ### Key findings
 

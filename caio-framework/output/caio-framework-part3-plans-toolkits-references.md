@@ -5,7 +5,7 @@ Version v1.0. Date 2026-06-01. Section 15 lists every source cited across the th
 
 ---
 
-## Section 9. 90/180-Day Capability Plan and Credential Pathway
+## 9) 90/180-Day Capability Plan and Credential Pathway
 
 A new CAIO entering an organization cannot run a full competency programme on day one. The plan below is structured as a staged sprint toward a defensible baseline, not a schedule for perfection. Adapt the timing to the mandate's archetype: an A-01 (governance-and-risk-led) CAIO will front-load the AI inventory and risk-tiering steps; an A-02 (value-and-transformation-led) CAIO will front-load the use-case portfolio and adoption baseline; an A-03 (build-and-technical-led) CAIO will front-load the platform-architecture and MLOps/LLMOps state-of-play; an A-04 (consolidated CDAO) will front-load the data-foundation readiness assessment alongside the AI inventory.
 
@@ -66,7 +66,7 @@ For an emergent role, demonstrated delivery outcomes -- use cases in production,
 
 ---
 
-## Section 10. Operating Model Patterns and Benchmarks
+## 10) Operating Model Patterns and Benchmarks
 
 How the CAIO organizes the AI function is itself a strategic choice that shapes speed, governance, talent economics, and cultural fit. No single operating model is universally correct; the right choice depends on the organization's size, pace, AI maturity, regulatory environment, and the CAIO's archetype mandate [29] [46].
 
@@ -109,7 +109,7 @@ Where vendor benchmarks (Gartner, IDC, McKinsey) are available, flag the sponsor
 
 ---
 
-## Section 11. Sector and Geography Modifiers
+## 11) Sector and Geography Modifiers
 
 The base framework is global and industry-agnostic. This section names where specific sector obligations or geographic regimes tighten the competency requirements or change the compliance floor. Where a regime is in flux, it carries a volatility flag; verify current status before board use.
 
@@ -147,7 +147,7 @@ OMB Memorandum M-25-21 (3 April 2025) is the operative authority for US federal 
 
 ---
 
-## Section 12. Board and Executive Engagement Toolkit
+## 12) Board and Executive Engagement Toolkit
 
 The CAIO's mandate is granted and renewed in the executive room. This section provides the templates and structure for building the ongoing board and CEO relationship around AI -- not for the first-impression deck, but for the standing rhythm that builds durable institutional confidence (C-04; M-24) [27].
 
@@ -189,7 +189,7 @@ Periodically (annually or when the strategy is refreshed), a maturity narrative 
 
 ---
 
-## Section 13. Failure Modes and Anti-Patterns
+## 13) Failure Modes and Anti-Patterns
 
 This is the single source of full treatment for CAIO failure modes. One-line previews appear in Sections 1 and 3; all substance is here. The failure modes apply across archetypes, weighted by archetype note where they weight differently.
 
@@ -221,7 +221,7 @@ This is the single source of full treatment for CAIO failure modes. One-line pre
 
 ---
 
-## Section 14. Glossary and Abbreviations
+## 14) Glossary and Abbreviations
 
 This glossary defines terms used in a technical or disambiguated sense throughout this framework. Where a term is overloaded or contested, the definition states the sense used here.
 
@@ -270,7 +270,7 @@ This glossary defines terms used in a technical or disambiguated sense throughou
 ---
 
 
-## Section 15. References
+## 15) References
 
 Numbered endnotes, grouped by type. Every citation in this report resolves to an entry here. All URLs were fetched or resolved live on the access date shown (2026-06-01). Because the Chief AI Officer role and its surrounding standards and regulations move on a timescale of months, items that can plausibly change within 6 to 12 months carry a [Volatile - verified June 2026, reverify before use] flag. Prevalence and adoption figures are cited with their sample and date; where two reputable sources disagree, the spread is reported rather than an average.
 

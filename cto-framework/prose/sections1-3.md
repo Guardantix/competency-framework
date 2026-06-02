@@ -1,11 +1,11 @@
-# 1) Cover and Snapshot
+## 1) Cover and Snapshot
 
 **The World-Class CTO: A Competency Framework**
 **Version v1.0 | 2026-05-29**
 
 A reference for assessing, developing, and benchmarking the Chief Technology Officer role across in-scope company stages and types. The framework is read through an explicit four-archetype model (A-01 Product/Engineering, A-02 Visionary/Strategy, A-03 Infrastructure/Operations, A-04 Big-Thinker/R&D), synthesized from public taxonomies ([mckinsey-cto][editorial-cto-archetypes]) per the Crosswalk Integrity Protocol. The differentiators below are read through the chosen archetype, not as universal absolutes: the same outcome weights differently for an A-02 strategy CTO than for an A-03 operations CTO.
 
-## What "world-class" means (definition)
+### What "world-class" means (definition)
 
 - **Translates technology into compounding business value.** The technology strategy demonstrably moves revenue, margin, or moat, and the board can see the line from a bet to its payoff.
 - **Builds an engineering organization that gets durably faster and safer at once.** Throughput and reliability rise together rather than trading off, as AI-assisted development amplifies both signal and instability [dora-2025].
@@ -15,7 +15,7 @@ A reference for assessing, developing, and benchmarking the Chief Technology Off
 - **Makes the organization a talent magnet.** The best engineers want to join and stay; bench depth lets the CTO take strategic risk without single-person key-risk.
 - **Governs risk by design, not by afterthought.** Security, reliability, and responsible-AI controls are built into the SDLC rather than bolted on after an incident [nist-ssdf][nist-ai-rmf].
 
-## Differentiators as observable outcomes (8-12)
+### Differentiators as observable outcomes (8-12)
 
 These are outcomes a world-class CTO produces, observable to an outside assessor, not adjectives:
 
@@ -34,9 +34,9 @@ These are outcomes a world-class CTO produces, observable to an outside assessor
 
 Differentiators 1-12 are weighted by archetype (see Section 3). For an A-02 CTO the bet portfolio and board confidence dominate; for an A-03 CTO platform health, reliability, and cost-to-value carry most weight; for A-04 the IP and technology-readiness thread (folded into bets and time-to-market) weighs heaviest.
 
-# 2) Executive Summary
+## 2) Executive Summary
 
-## Calibration (stated once, carried through)
+### Calibration (stated once, carried through)
 
 This report is calibrated to a **blended A-01 / A-02 / A-03 CTO**: Product/Engineering plus Visionary/Strategy plus Infrastructure/Operations. **A-04 (Big-Thinker / R&D / Deep-Tech) is a weighting modifier, not the primary anchor.** The CTO role is the most heterogeneous in the technology C-suite; executive search frames it explicitly as no-one-size-fits-all [spencer-stuart-cto], which is why the framework reads every competency through the archetype model rather than a single ideal profile.
 
@@ -44,7 +44,7 @@ This report is calibrated to a **blended A-01 / A-02 / A-03 CTO**: Product/Engin
 
 **Peer scope:** separate CIO, CISO, and CDO/CAIO roles exist and are treated as partnerships the CTO references but does not own. The CTO owns product technology, the engineering organization, security-by-design in the SDLC, and the engineering productization of data and AI. **At the seed/early-stage end of scope the CTO commonly absorbs CIO, CISO, and CDO/CAIO scope** until those functions are stood up.
 
-## Key findings
+### Key findings
 
 - **The role is archetype-dependent, not monolithic.** Assess a CTO against the blend the company actually needs at its stage, not a universal checklist; the public executive-search framing is explicit that functional lines blur [spencer-stuart-cto][heidrick-tech-ai-officers].
 - **Throughput and reliability are now a joint outcome, not a trade-off.** The 2025 delivery research reframes around AI-assisted development and finds AI amplifies throughput while correlating with more instability and rework; world-class CTOs manage both sides as one system [dora-2025][dora-dev].
@@ -55,7 +55,7 @@ This report is calibrated to a **blended A-01 / A-02 / A-03 CTO**: Product/Engin
 - **Talent density is the gating constraint at scaleup.** Leveling rigor, dual career tracks, bench, and developer experience determine whether the organization can absorb growth [sfia-9].
 - **Board and customer trust is an earned, measurable outcome.** A structured technology-confidence pulse and a high roadmap say-do ratio are the lagging proof that influence is real [spencer-stuart-tech-board-index][product-operating-model].
 
-## What changes across scale, company type, and archetype
+### What changes across scale, company type, and archetype
 
 **By scale.** At **seed / early-stage product**, the CTO is typically a blended A-01 + A-04: bias toward shipping, technical differentiation, and survival, with lighter governance and platform formalism, and absorption of CIO/CISO/CDO scope. At **growth-stage scaleup product** (the primary anchor), the blend shifts to A-01 + A-02 + A-03: the CTO owns engineering and increasingly the AI product surface, delivery performance and platform maturity rise, talent scaling becomes the binding constraint, and CIO/CISO/CDO partnerships begin to form. (Large/public product companies are out of scope.)
 
@@ -63,13 +63,13 @@ This report is calibrated to a **blended A-01 / A-02 / A-03 CTO**: Product/Engin
 
 **By archetype.** A-01 weights product engineering and delivery performance very high; A-02 weights vision, external influence, and board narrative very high while often pairing with a strong VP Engineering who owns execution; A-03 weights platform, reliability, security-by-design, and engineering operations very high; A-04 weights R&D, technology-readiness, and IP/differentiation very high and is applied here as a modifier on top of the blended anchor.
 
-## Failure-mode preview (full detail deferred to Section 12)
+### Failure-mode preview (full detail deferred to Section 12)
 
 Five to seven recurring failure modes, previewed in one line each: (1) **vision without delivery**, a compelling narrative the organization cannot ship; (2) **the bottleneck CTO**, who hoards technical decisions and becomes the single point of failure; (3) **metric gaming**, optimizing one delivery number while quality or experience quietly erodes (the Goodhart trap); (4) **architecture astronautics**, gold-plated platforms with no adoption and ballooning unrealized cost; (5) **governance as afterthought**, security and responsible-AI controls bolted on only after an incident; (6) **talent neglect**, treating attrition as a market problem rather than a leadership and developer-experience problem; (7) **lost board trust**, a broken say-do ratio that erodes executive confidence. Full treatment in Section 12.
 
 ---
 
-# 3) CTO Competency Framework
+## 3) CTO Competency Framework
 
 This is the core of the framework: 14 competencies grouped into four capability domains. Overlapping candidate competencies have been merged (Operating Model into C-11, Regulatory awareness into C-13, Intellectual Property threaded through C-01 and C-14, External Influence and Developer Relations into C-14) so no content is duplicated; later sections are cross-referenced rather than repeated. Each competency follows the same eight-part structure: definition; archetype weighting (how A-01 through A-04 weight it); proficiency levels (Practitioner, Advanced, Expert, World-Class) with observable behaviors; evidence signals; referenced KPIs by M-ID (defined in Part 2, Section 7); anti-patterns (full treatment in Section 12); a 30 to 60 day practice drill; and a "Try this next week" callout. Read every competency through your archetype blend (this report is calibrated to A-01 / A-02 / A-03).
 
@@ -77,11 +77,11 @@ The four domains: (A) Technology Strategy and Vision; (B) Architecture and Engin
 
 ---
 
-## Domain A: Technology Strategy and Vision
+### Domain A: Technology Strategy and Vision
 
 This domain covers how the CTO sets technology direction, runs the innovation portfolio, and owns the economics of technology. Calibration follows style.md §1: a blended A-01 / A-02 / A-03 CTO, with A-04 (R&D / deep-tech) applied as a weighting modifier. The intellectual-property and differentiation thread is folded into C-01 as a strategic moat (and surfaces again in the C-14 narrative), per the merge ledger. Where these competencies overlap later sections, they cross-reference rather than duplicate: technology-economics benchmarks and the FinOps partnership live in Section 9, and cloud-cost optimization detail belongs to C-08.
 
-### C-01 Technology Vision, Strategy and Bets
+#### C-01 Technology Vision, Strategy and Bets
 
 **1. Definition.** Sets the multi-horizon technology direction: a maintained technology radar, a north-star architecture, an explicit build-vs-buy-vs-partner posture, and clear criteria for where to place and where to kill bets. Intellectual property and differentiation run through this as a strategic moat, weighted up for A-04.
 
@@ -105,7 +105,7 @@ This domain covers how the CTO sets technology direction, runs the innovation po
 
 Load-bearing sources: [dora-2025], [mckinsey-cto], [editorial-cto-archetypes], [evolutionary-architecture], [ip-strategy].
 
-### C-02 R&D, Innovation and Emerging-Technology Management
+#### C-02 R&D, Innovation and Emerging-Technology Management
 
 **1. Definition.** Runs the innovation portfolio: structured experimentation, horizon scanning, Technology Readiness Level (TRL) progression, and systems-engineering rigor where deep tech applies. Where a CDO/CAIO exists, AI productization is co-owned; the CTO owns the engineering path from experiment to product surface.
 
@@ -129,7 +129,7 @@ Load-bearing sources: [dora-2025], [mckinsey-cto], [editorial-cto-archetypes], [
 
 Load-bearing sources: [trl], [iso-15288], [incose-handbook], [dora-2025], [mckinsey-cto].
 
-### C-03 Technology Economics and Build-vs-Buy
+#### C-03 Technology Economics and Build-vs-Buy
 
 **1. Definition.** Owns the economics of technology: the R&D budget, the capex/opex split and software capitalization, cloud unit economics (in partnership with FinOps), engineering efficiency, and the ROI of technology bets. Benchmarks and the FinOps partnership are detailed in Section 9; cloud-cost optimization mechanics live in C-08.
 
@@ -153,11 +153,11 @@ Load-bearing sources: [trl], [iso-15288], [incose-handbook], [dora-2025], [mckin
 
 Load-bearing sources: [finops-framework], [flexera-cloud], [evolutionary-architecture], [mit-cisr], [well-architected].
 
-## Domain B: Architecture and Engineering Excellence
+### Domain B: Architecture and Engineering Excellence
 
 This domain covers how the CTO sets architectural direction, leads the engineering of the product, drives delivery performance, and productizes data and AI. Calibration follows style.md §1: a blended A-01 / A-02 / A-03 CTO, with A-04 applied as a weighting modifier. Where these competencies overlap later sections they cross-reference rather than duplicate: platform and reliability engineering live in Domain C (C-08, C-09), AI and technology governance lives in C-13, and the CISO and CDO/CAIO partnerships are referenced per style.md §7, not re-derived here. At the seed end of scope a single CTO commonly absorbs these adjacent roles.
 
-### C-04 Enterprise and Software Architecture
+#### C-04 Enterprise and Software Architecture
 
 **1. Definition.** Sets and stewards architecture across senses: software and application architecture (the product's structure), solution architecture (a given system), and, where the company is enterprise-supporting, enterprise architecture (TOGAF, EA) in partnership with the CIO. Blends TOGAF-informed discipline with modern practice: evolutionary architecture, fitness functions, standards and interoperability, and deliberate technical-debt management.
 
@@ -181,7 +181,7 @@ This domain covers how the CTO sets architectural direction, leads the engineeri
 
 Load-bearing sources: [evolutionary-architecture], [iso-42010], [togaf-10th], [swebok-v4], [c4-arc42].
 
-### C-05 Product Engineering Leadership
+#### C-05 Product Engineering Leadership
 
 **1. Definition.** Where technology is the product, leads the engineering of that product end to end: a tight partnership with the CPO, shipping cadence, time-to-market, and durable product quality and engineering craft. Owns how engineering converts product intent into shipped, reliable customer value, not the product strategy itself, which is co-owned with product.
 
@@ -205,7 +205,7 @@ Load-bearing sources: [evolutionary-architecture], [iso-42010], [togaf-10th], [s
 
 Load-bearing sources: [product-operating-model], [dx-core-4], [space-framework], [devex-framework].
 
-### C-06 Software Delivery Performance and Engineering Excellence
+#### C-06 Software Delivery Performance and Engineering Excellence
 
 **1. Definition.** Builds and sustains high software-delivery performance and engineering excellence: DORA (DevOps, Four Keys) delivery metrics plus reliability, the DX Core 4 unification of DORA, SPACE, and DevEx, and the CI/CD, testing, and feedback-loop practices underneath. Owns throughput and quality together, never one at the expense of the other.
 
@@ -229,7 +229,7 @@ Load-bearing sources: [product-operating-model], [dx-core-4], [space-framework],
 
 Load-bearing sources: [dora-2025], [dora-dev], [dx-core-4], [accelerate], [space-framework].
 
-### C-07 Data, AI/ML Engineering and Productization
+#### C-07 Data, AI/ML Engineering and Productization
 
 **1. Definition.** Owns the engineering productization of data and AI: the data platform, MLOps and the model lifecycle, AI in the product surface, model risk in practice, and the adoption of generative and agentic capabilities. Data and AI governance is co-owned with the CDO/CAIO where they exist and lives as a competency in C-13; this competency owns the engineering, not the governance charter. At seed stage the CTO commonly absorbs the CDO scope (style.md §7).
 
@@ -253,9 +253,9 @@ Load-bearing sources: [dora-2025], [dora-dev], [dx-core-4], [accelerate], [space
 
 Load-bearing sources: [nist-ai-rmf], [nist-ai-rmf-genai], [iso-42001], [nist-ssdf], [finops-framework].
 
-## Domain C: Delivery, Platform and Operations
+### Domain C: Delivery, Platform and Operations
 
-### C-08 Platform and Infrastructure Engineering
+#### C-08 Platform and Infrastructure Engineering
 
 **Definition.** Owns the substrate that engineering builds on: hybrid/multi-cloud (cloud platform, the IaaS/PaaS layer), infrastructure as code, site reliability engineering, and the internal developer platform (platform engineering sense, an internal developer platform that paves a golden path for stream-aligned teams [team-topologies]). The goal is to lower cognitive load and shorten the path from commit to production.
 
@@ -279,7 +279,7 @@ Load-bearing sources: [nist-ai-rmf], [nist-ai-rmf-genai], [iso-42001], [nist-ssd
 
 Load-bearing sources: [cncf-platform-maturity], [google-sre], [finops-framework], [well-architected], [team-topologies].
 
-### C-09 Technical Quality, Reliability and Security-by-Design
+#### C-09 Technical Quality, Reliability and Security-by-Design
 
 **Definition.** Owns engineered quality and resilience and security-by-design inside the product and SDLC: SLOs and error budgets, incident discipline, and a secure software lifecycle built on NIST SSDF ([nist-ssdf]), SLSA build provenance ([slsa]), and OpenSSF practices ([openssf-scorecard]). The broad cybersecurity program (identity, GRC, SOC) is the CISO partnership; the CTO owns making quality and security a property of how software is built, not a gate bolted on afterward.
 
@@ -303,7 +303,7 @@ Load-bearing sources: [cncf-platform-maturity], [google-sre], [finops-framework]
 
 Load-bearing sources: [nist-ssdf], [google-sre], [slsa], [openssf-scorecard], [sbom-standards].
 
-### C-10 Sourcing, Vendor, Open Source and Ecosystem
+#### C-10 Sourcing, Vendor, Open Source and Ecosystem
 
 **Definition.** Owns strategic technology sourcing: vendor selection and management, open-source strategy and the OSPO (open-source program office), software-supply-chain integrity (SBOM, provenance), partner and ecosystem relationships, and technology due diligence on what the org buys, consumes, or acquires.
 
@@ -327,11 +327,11 @@ Load-bearing sources: [nist-ssdf], [google-sre], [slsa], [openssf-scorecard], [s
 
 Load-bearing sources: [slsa], [openssf-scorecard], [sbom-standards], [flexera-cloud], [nist-ssdf].
 
-## Domain D: Organization, Governance and Influence
+### Domain D: Organization, Governance and Influence
 
 This domain covers how the CTO shapes the engineering organization, governs technology and risk, and earns influence across the board, peer C-suite, and the external technical world. Calibration follows style.md §1: a blended A-01 / A-02 / A-03 CTO, with A-04 applied as a weighting modifier. Where these competencies overlap later sections, they cross-reference rather than duplicate: operating-model patterns and benchmarks live in Section 9, and sector and geographic regulatory detail lives in Section 10.
 
-### C-11 Engineering Organization Design and Operating Model
+#### C-11 Engineering Organization Design and Operating Model
 
 **1. Definition.** Designs the engineering organization and its operating model: team boundaries and interaction modes (Team Topologies), the product operating model, Conway's Law as a deliberate design lever, spans and layers, and how structure scales with stage. Operating-model patterns and maturity benchmarks live in Section 9; this competency owns the design judgment, not the catalog.
 
@@ -355,7 +355,7 @@ This domain covers how the CTO shapes the engineering organization, governs tech
 
 Load-bearing sources: [team-topologies], [conways-law], [product-operating-model], [mit-cisr], [cncf-platform-maturity].
 
-### C-12 Engineering Talent, Culture and Leadership Bench
+#### C-12 Engineering Talent, Culture and Leadership Bench
 
 **1. Definition.** Builds and retains the engineering organization: hiring and leveling, an SFIA-informed view of critical skills, parallel staff-plus and management tracks, succession and leadership bench, retention, and developer experience used as a talent lever rather than only a delivery lever.
 
@@ -379,7 +379,7 @@ Load-bearing sources: [team-topologies], [conways-law], [product-operating-model
 
 Load-bearing sources: [sfia-9], [larson-staff-engineer], [fournier-managers-path], [dx-core-4], [stack-overflow-survey].
 
-### C-13 Technology Governance, Risk and Responsible AI
+#### C-13 Technology Governance, Risk and Responsible AI
 
 **1. Definition.** Establishes architecture and technology governance, technical risk management, AI governance, and regulatory awareness across the SDLC. Per the merge ledger this folds in the regulatory and compliance thread; sector and geographic detail lives in Section 10. The CTO owns governance of product technology, security-by-design, and the engineering productization of AI, and partners with the CIO (corporate IT), CISO (broad security program), and CDO/CAIO (enterprise data and AI governance). At seed stage the CTO commonly absorbs all three.
 
@@ -403,7 +403,7 @@ Load-bearing sources: [sfia-9], [larson-staff-engineer], [fournier-managers-path
 
 Load-bearing sources: [nist-ai-rmf], [nist-ai-rmf-genai], [iso-42001], [nist-csf-2], [eu-ai-act].
 
-### C-14 Stakeholder Influence and Executive Communication
+#### C-14 Stakeholder Influence and Executive Communication
 
 **1. Definition.** Earns influence across the CEO, board, CPO, CFO, peer C-suite, and customers by translating technology into business value, negotiating roadmap and demand, and carrying the technical narrative. Per the merge ledger this folds in External Technology Influence and Developer Relations (weighted up for A-02) and the intellectual-property and differentiation narrative (weighted up for A-04).
 

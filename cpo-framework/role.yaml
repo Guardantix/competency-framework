@@ -27,11 +27,11 @@ term_rules:
 references:
   grouped: true
   entry_template: "{n}. {title} {url}"
-  section_heading: "## 14) References"
+  # section_heading inherits the canonical "## 14) References" default (issue #42).
   group_heading: "**{name}**"
   group_heading_blanks: 0
 crosswalks:
-  section_heading: "## 4) Crosswalk Tables"
+  # section_heading inherits the canonical "## 4) Crosswalk Tables" default (issue #42).
   separator_style: padded
   confidence_display: { High: High, Medium: Medium, Low: Low }
 parts:

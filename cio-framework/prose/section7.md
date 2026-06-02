@@ -1,4 +1,4 @@
-## Section 7. KPI/OKR and Formulas Library
+## 7) KPI/OKR and Formulas Library
 
 These 31 metrics (M-01 to M-31) are referenced by ID throughout Section 3 and the competency tables; they are defined once here, in full, so no formula is restated elsewhere.
 

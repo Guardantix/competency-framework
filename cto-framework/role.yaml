@@ -42,7 +42,7 @@ term_rules:
       - "Google Cloud / DORA"
 references:
   grouped: true
-  section_heading: "# 14) References"
+  # section_heading inherits the canonical "## 14) References" default (issue #42; was "# 14)").
   group_heading: "**{name}**"
   # cto §14 entry: "{n}. {title}. {url} {marker} Accessed {date}." n is the positional
   # list number; marker is the per-source [P]/[S] datum (render extension).
@@ -51,14 +51,12 @@ references:
 archetypes:
   model: Four-archetype CTO model (A-01..A-04)
   view: separate
-# Section 4 crosswalk chrome (the cto-shaped overrides on the cio defaults in render.py).
-# cto's §4 heading is "# 4) ...", tables are "## Table X: ...", and Confidence renders
-# verbatim (no "Med" abbreviation). No separator_style -> the default compact "|---|"
-# separators, matching the committed output. competency_cell / competency_header /
-# tag_header stay at their defaults ("{id} {name}" / "Competency" / "Tag").
+# Section 4 crosswalk chrome. Since issue #42 de-leveled cto's headings (h1->h2), §4 is
+# "## 4) ..." with "### Table X: ..." titles -- both the canonical defaults -- so cto sets
+# neither section_heading nor table_heading_prefix. Confidence renders verbatim (no "Med"
+# abbreviation). No separator_style -> the default compact "|---|" separators. competency_cell
+# / competency_header / tag_header stay at their defaults ("{id} {name}" / "Competency" / "Tag").
 crosswalks:
-  section_heading: "# 4) Crosswalk Tables"
-  table_heading_prefix: "##"
   confidence_display: { High: High, Medium: Medium, Low: Low }
 parts:
   # cto's committed output uses single-blank + "---" section separators. Part 1 now joins

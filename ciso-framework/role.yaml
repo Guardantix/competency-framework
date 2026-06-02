@@ -41,7 +41,7 @@ term_rules:
       - "DORA (Digital Operational"
 references:
   grouped: true
-  section_heading: "## 14) References"
+  # section_heading inherits the canonical "## 14) References" default (issue #42).
   group_heading: "### {name}"
   # ciso §14 entry: "{n}. {title} {url}". The §14 list numeral is positional;
   # inline citations use the same positional number [n]. title carries its own
@@ -50,7 +50,7 @@ references:
   # Entries butt directly against the group heading (no blank line between).
   group_heading_blanks: 0
 crosswalks:
-  section_heading: "## 4) Crosswalk Tables"
+  # section_heading inherits the canonical "## 4) Crosswalk Tables" default (issue #42).
   competency_header: "ID"
   tag_header: "Provenance"
   competency_cell: "{id}"

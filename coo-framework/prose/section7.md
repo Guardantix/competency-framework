@@ -1,4 +1,4 @@
-## Section 7. KPI/OKR and Formulas Library
+## 7) KPI/OKR and Formulas Library
 
 These 31 metrics (M-01 through M-31) are the single source of truth for every measure referenced by ID in Section 3; that section names a metric and tags it leading or lagging, but never redefines a formula. Read them as a counterbalanced set, not as single numbers: most operating metrics are gameable in isolation (cost against quality, safety, and service), so a world-class operating scorecard pairs a cost or speed metric with a quality, safety, or service metric and reviews them together. Benchmarks vary widely by sector and scale; where no defensible cited range exists, the metric is stated qualitatively and tagged [UNVERIFIED - confirm before use] rather than given an invented number. The worked examples use illustrative numbers with stated assumptions; they demonstrate the arithmetic, not an industry benchmark.
 

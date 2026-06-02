@@ -60,9 +60,9 @@ banners:
 # compact separators). The one value it must set is the section number, because its crosswalks
 # are Section 5, not Section 4.
 crosswalks:
-  section_heading: "## Section 5. Crosswalk Tables"
+  section_heading: "## 5) Crosswalk Tables"
 references:
-  section_heading: "## Section 15. References"
+  section_heading: "## 15) References"
 # The four-archetype roster (A-01..A-04) lives in spine/archetypes.yaml and folds into the
 # 6th _shared contract, role-definition.md (view: role_definition) -- not a standalone
 # archetypes.md (cto) or a competencies.md embed (coo). Without this block write_shared_views

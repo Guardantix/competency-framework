@@ -3,7 +3,7 @@
 **Part 1 of 3: Framework and Crosswalks (Sections 1-4).** Version 1.0, prepared 2026-05-30.
 
 
-## Section 1. Cover and Snapshot
+## 1) Cover and Snapshot
 
 **The World-Class COO Competency Framework**
 Version v1.0 | 2026-05-30
@@ -37,7 +37,7 @@ The world-class operator is distinguished by results in the operating reviews, n
 
 Load-bearing citations: [43], [51].
 
-## Section 2. Executive Summary
+## 2) Executive Summary
 
 The COO role resists a single template, so this framework is built to be tuned. The findings state what changes the right competency mix; the assumptions that follow state the report's defaults, both explicit so a reader can re-weight the model.
 
@@ -64,7 +64,7 @@ The user confirmed the general defaults, so this report runs on the assumptions 
 
 The role's most common failures, given full treatment in Section 12, are: role ambiguity or conflict with the CEO; the firefighter-only COO who adds no strategic value; cost-cutting that destroys capability, quality, or safety; local and silo optimization that ignores the system constraint; Operational Excellence and certification theater; under-investing in operational resilience until a crisis forces it; and neglected M&A integration.
 
-## Section 3. COO Competency Framework
+## 3) COO Competency Framework
 
 ### Domain A: Business Leadership and Operating Strategy
 
@@ -408,7 +408,7 @@ Load-bearing citations: [41], [6], [42].
 
 **Try this next week.** Identify the one frontline role whose turnover hurts most, talk to the people doing it, and act on the single retention driver they name.
 
-## Section 4. Crosswalk Tables
+## 4) Crosswalk Tables
 
 These tables map the 14 COO competencies (C-01..C-14) to four external reference systems. They exist to let you reconcile this framework with instruments your Board, search partners, and operating standards already use. Integrity governs this section: we map only to publicly documented structure, paraphrase public summaries within fair use, reproduce no proprietary definitions, and prefer a stated "no public basis" over an invented cell. Every mapped cell carries a one-line alignment note, a Confidence rating (High/Med/Low), and either [Public-documented] with the source number or [Inferred] with a rationale.
 

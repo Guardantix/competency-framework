@@ -5,7 +5,7 @@ Version v1.0. Date 2026-06-01. This report is delivered in three parts that form
 
 ---
 
-## Section 1. Cover and Snapshot
+## 1) Cover and Snapshot
 
 # The World-Class CAIO Competency Framework
 
@@ -42,7 +42,7 @@ Differentiators are stated as observable outcomes, not adjectives. The median CA
 
 ---
 
-## Section 2. Role Definition, Archetypes, Scope and Boundary Map
+## 2) Role Definition, Archetypes, Scope and Boundary Map
 
 This section is locked first and deliberately, because the role is contested: parallel work on a CAIO framework diverges into describing a CDO, a CTO, or a "head of AI" unless the definition, archetypes, and boundaries are fixed up front. Everything downstream references this section and does not re-argue it.
 
@@ -101,7 +101,7 @@ This framework is calibrated to a **blended A-01 / A-02 enterprise CAIO** (gover
 
 ---
 
-## Section 3. Executive Summary
+## 3) Executive Summary
 
 This framework equips a sitting, interim, or fractional CAIO to self-assess across 14 competencies in four domains, score against a 24-metric registry whose maturity is treated honestly, and build a development plan. The role is young and its consensus is forming, not settled; the findings below orient the reader, and full treatment lives in the named sections.
 
@@ -134,7 +134,7 @@ The largest uncertainty in this framework is the **definition of "world-class" i
 ---
 
 
-## Section 4. CAIO Competency Framework
+## 4) CAIO Competency Framework
 
 This framework defines 14 competencies organized across four capability domains: (A) AI Strategy, Value and Business Alignment; (B) AI Technology, Data and Delivery; (C) AI Governance, Risk, Ethics and Assurance; and (D) Leadership, Talent, Change and Operating Model. Every competency is read through the four archetypes established in Section 2 -- A-01 Governance-and-Risk-Led, A-02 Value-and-Transformation-Led, A-03 Build-and-Technical-Led, and A-04 Chief Data and AI Officer variant -- because the weighting of each competency shifts materially with mandate. KPI IDs referenced in this section (M-01 and so on) resolve to full formulas, ranges, and worked examples in Section 8; they are cited here by ID only.
 
@@ -638,7 +638,7 @@ Domain D is the CAIO's organizational mandate: building the scarce AI talent bas
 ---
 
 
-## Section 5. Crosswalk Tables
+## 5) Crosswalk Tables
 
 These tables map the 14 competencies (C-01 to C-14) to four external reference families. Because the Chief AI Officer is an emergent role, the families are weighted unusually: Table A (AI standards and regulation) is the anchor and carries the evidentiary weight, while Tables B, C and D (executive-search and analyst writing) are deliberately thinner and read as supporting context. They let a CAIO, a CHRO, a General Counsel and a board connect this framework to the standards their organization must already meet and to the leadership instruments it may license.
 

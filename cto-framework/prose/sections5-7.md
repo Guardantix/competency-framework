@@ -1,8 +1,8 @@
-# 5) Assessment Rubric and Self-Diagnostics
+## 5) Assessment Rubric and Self-Diagnostics
 
 This section gives you a portable way to score any of the fourteen competencies, re-weight by archetype, visualize the result, and turn gaps into a plan. It is calibrated to a blended A-01 / A-02 / A-03 CTO, with A-04 applied as a weighting modifier (see Section 1).
 
-## 5.1 The 0-4 proficiency scale (behavioral anchors)
+### 5.1 The 0-4 proficiency scale (behavioral anchors)
 
 Score each competency on a single 0-4 scale. The anchors below describe behavior, not credentials, and apply across all fourteen competencies. They map onto the Section 3 proficiency ladder so the two stay consistent: levels 2, 3, and 4 align to Advanced, Expert, and World-Class respectively.
 
@@ -14,7 +14,7 @@ Score each competency on a single 0-4 scale. The anchors below describe behavior
 
 Score against demonstrated behavior and artifacts, not aspiration. A half-step (for example 2.5) is acceptable when evidence is mixed; round down for board-facing summaries.
 
-## 5.2 Weighted scoring and archetype re-weighting
+### 5.2 Weighted scoring and archetype re-weighting
 
 Raw scores are not equally important. Weight each competency by how much it matters for the specific role, then compute a weighted average. Convert the archetypes.md emphasis bands to numeric weights:
 
@@ -27,7 +27,7 @@ Raw scores are not equally important. Weight each competency by how much it matt
 
 Procedure: (1) pick the archetype blend for the role (default: blended A-01 / A-02 / A-03, A-04 as modifier); (2) read each competency's emphasis from the archetypes.md weighting profile, blending across the chosen archetypes (average their weights); (3) multiply each 0-4 score by its weight; (4) divide the sum of weighted scores by the sum of weights. The result is a weighted proficiency on the same 0-4 scale, comparable across candidates or across time. Re-running the same scores under a different archetype blend (for example A-03-heavy for a technology-supports-the-business enterprise, or A-04-heavy for deep tech) re-ranks the gaps without re-scoring. Always state the blend used; the weights, not the scores, encode the calibration.
 
-## 5.3 Heatmap template
+### 5.3 Heatmap template
 
 Fill one row per competency. Weight comes from 5.2; Gap is Target minus Score.
 
@@ -51,7 +51,7 @@ Fill one row per competency. Weight comes from 5.2; Gap is Target minus Score.
 
 Read the heatmap as a set, not a leaderboard. The priorities are the largest Gap times Weight cells, not the lowest raw scores.
 
-## 5.4 Gap-to-goal plan template
+### 5.4 Gap-to-goal plan template
 
 For each high-priority gap, complete one block:
 
@@ -68,7 +68,7 @@ For each high-priority gap, complete one block:
 
 Sequence by weighted gap, cap work in progress at two or three competencies at once, and re-score on a fixed cadence (quarterly is typical at scaleup).
 
-## 5.5 Artifacts to review (evidence checklist)
+### 5.5 Artifacts to review (evidence checklist)
 
 Scores are only as credible as the artifacts behind them. Request and inspect:
 
@@ -85,13 +85,13 @@ Cross-check what the artifacts claim against the heatmap scores; unsupported sco
 
 Load-bearing sources: [dora-2025], [dora-dev], [dx-core-4], [google-sre], [sfia-9].
 
-# 6) Interview / Reflection Question Bank
+## 6) Interview / Reflection Question Bank
 
 *(competencies C-01 to C-07; C-08 to C-14 continue in the next file)*
 
 Use these as an interview guide for hiring, a 360 prompt set, or a self-reflection log. Each competency carries five questions (behavioral, situational, and case prompts mixed), then what a great answer includes, red-flag answers, and the evidence portfolio to request. Listen for behavior and artifacts, not vocabulary.
 
-### C-01 Technology Vision, Strategy and Bets
+#### C-01 Technology Vision, Strategy and Bets
 
 1. Walk me through a multi-horizon technology strategy you authored. How did you decide where to place bets and where to kill them? (behavioral)
 2. Your CEO wants to commit publicly to a major platform direction next quarter; you think the evidence is thin. How do you handle it? (situational)
@@ -107,7 +107,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 
 *Archetype note.* A-02 answers lead with narrative, ecosystem, and external signal; A-04 answers lead with TRL progression and IP defensibility; A-01 answers lead with how the strategy translates into shippable product.
 
-### C-02 R&D, Innovation and Emerging-Technology Management
+#### C-02 R&D, Innovation and Emerging-Technology Management
 
 1. How do you run an innovation portfolio so experiments either graduate or die cleanly? (behavioral)
 2. Describe your horizon-scanning process. How does a signal become a funded experiment? (situational)
@@ -123,7 +123,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 
 *Archetype note.* A-04 weights this very high and should show TRL rigor and applied-science depth; A-02 should show ecosystem and trend synthesis; A-03 typically weights it lighter and should at least show disciplined evaluation of operational tech.
 
-### C-03 Technology Economics and Build-vs-Buy
+#### C-03 Technology Economics and Build-vs-Buy
 
 1. Walk me through a build-vs-buy decision you owned end to end. (behavioral)
 2. How do you manage cloud unit economics with the CFO and the FinOps partnership? (situational)
@@ -139,7 +139,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 
 *Archetype note.* A-01 and A-03 weight this high and should show operational cost discipline; A-02 should at least connect economics to strategic narrative; the CFO partnership intensity rises at scaleup.
 
-### C-04 Enterprise and Software Architecture
+#### C-04 Enterprise and Software Architecture
 
 1. How do you keep architecture evolvable rather than letting it ossify? (behavioral)
 2. Describe how you use fitness functions to govern architecture without slowing teams. (situational)
@@ -155,7 +155,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 
 *Archetype note.* A-01, A-03, and A-04 all weight this high; A-04 should show standards and safety-regime fluency where the domain demands it; A-03 should connect architecture to reliability and platform decisions.
 
-### C-05 Product Engineering Leadership
+#### C-05 Product Engineering Leadership
 
 1. Describe your working partnership with the CPO. Where does your authority end and theirs begin? (behavioral)
 2. How do you balance shipping speed against product quality and craft? (situational)
@@ -171,7 +171,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 
 *Archetype note.* A-01 weights this very highest and should anchor the whole answer in product ownership; A-02 and A-03 weight it medium and should at least show a credible CPO partnership rather than ownership.
 
-### C-06 Software Delivery Performance and Engineering Excellence
+#### C-06 Software Delivery Performance and Engineering Excellence
 
 1. How do you measure delivery performance without inviting gaming? (behavioral)
 2. Walk me through how you improved a struggling delivery pipeline. (situational)
@@ -187,7 +187,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 
 *Archetype note.* A-01 and A-03 weight this very high and high respectively and should own it directly; A-02 weights it low and should at minimum avoid metric naivety in front of the board.
 
-### C-07 Data, AI/ML Engineering and Productization
+#### C-07 Data, AI/ML Engineering and Productization
 
 1. How do you take a model from prototype to a reliable, monitored production capability? (behavioral)
 2. Describe your data platform and MLOps approach and how it serves product teams. (situational)
@@ -203,7 +203,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 
 *Archetype note.* A-01, A-02, and A-04 weight this high; A-04 should show research and model depth; A-02 should connect AI to strategy and narrative; all should keep governance referenced to C-13 rather than re-derived here.
 
-### C-08 Platform and Infrastructure Engineering
+#### C-08 Platform and Infrastructure Engineering
 
 1. (Behavioral) Walk me through a time you stood up or overhauled an internal developer platform. What did adoption look like 90 days in, and how did you measure it?
 2. (Situational) Three teams each run their own bespoke deployment pipeline. You want a paved road without grinding delivery to a halt. What is your sequence?
@@ -219,7 +219,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 
 *Archetype note.* This is the home competency for A-03 (Very High); A-01 cares about it as a delivery multiplier (Medium); A-02 weights it lightly and should be able to delegate convincingly.
 
-### C-09 Technical Quality, Reliability and Security-by-Design
+#### C-09 Technical Quality, Reliability and Security-by-Design
 
 1. (Behavioral) Tell me about a major production incident on your watch. What did the blameless postmortem change, structurally, not just the one fix?
 2. (Situational) Security wants a hard gate in the pipeline; product wants to ship Friday. How do you resolve it without theater on either side?
@@ -235,7 +235,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 
 *Archetype note.* Very High for A-03, High for A-01 and A-04; A-02 weights it Low and should partner rather than perform here.
 
-### C-10 Sourcing, Vendor, Open Source and Ecosystem
+#### C-10 Sourcing, Vendor, Open Source and Ecosystem
 
 1. (Behavioral) Describe your most consequential build-versus-buy-versus-partner decision. What did you get right, and what would you redo?
 2. (Situational) Engineering wants to adopt a fast-moving open-source project at the core of the product. How do you decide, and how do you de-risk it?
@@ -251,7 +251,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 
 *Archetype note.* High for A-02 (ecosystem) and A-03 (vendor and operations); Medium for A-01 and A-04. Deep-tech A-04 leans on the IP and partner-ecosystem angle.
 
-### C-11 Engineering Organization Design and Operating Model
+#### C-11 Engineering Organization Design and Operating Model
 
 1. (Behavioral) Describe a reorganization you led. Did you start from the org chart or the architecture, and what happened?
 2. (Situational) Cross-team dependencies are throttling delivery. How do you redraw boundaries without a disruptive big-bang reorg?
@@ -267,7 +267,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 
 *Archetype note.* High for A-01 and A-03; Medium for A-02 and A-04.
 
-### C-12 Engineering Talent, Culture and Leadership Bench
+#### C-12 Engineering Talent, Culture and Leadership Bench
 
 1. (Behavioral) Tell me about your strongest engineer who did not want to manage. How did you grow and retain them?
 2. (Situational) Regretted attrition just spiked in one group. Diagnose it: where do you look first?
@@ -283,7 +283,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 
 *Archetype note.* High for A-01 and A-03; Medium for A-02 and A-04. At seed stage the CTO hires personally and the bench is thin.
 
-### C-13 Technology Governance, Risk and Responsible AI
+#### C-13 Technology Governance, Risk and Responsible AI
 
 1. (Behavioral) Describe a governance forum you built that engineers respected rather than routed around. What gave it teeth?
 2. (Situational) Sales wants to ship an AI feature that makes high-stakes decisions about customers. What must be true first?
@@ -299,7 +299,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 
 *Archetype note.* High for A-02, A-03, and A-04; Medium for A-01. Exposure rises for regulated-sector and EU-facing companies regardless of archetype.
 
-### C-14 Stakeholder Influence and Executive Communication
+#### C-14 Stakeholder Influence and Executive Communication
 
 1. (Behavioral) Tell me about a time you changed the board's mind on a technology bet. What evidence moved them?
 2. (Situational) The CFO sees engineering as a cost center. How do you reframe the conversation in one meeting?
@@ -317,17 +317,17 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 
 ---
 
-# 7) KPI/OKR and Formulas Library
+## 7) KPI/OKR and Formulas Library
 
 This section is the single source of truth for every metric ID (M-ID) referenced anywhere in this report. Section 3 references metrics by M-ID only and never redefines them. Each M-ID below carries a stable identifier, name, definition, formula, unit, operational data source, a leading-versus-lagging tag, and a typical range with citation where one exists. The leading/lagging tags are carried verbatim from the locked kpi-registry; some metrics legitimately serve as both (for example M-09 and M-26).
 
 A note on the "Typical range" column. The master source registry documents the structure of recognized frameworks (DORA, SPACE, DevEx, DX Core 4, SRE, FinOps, NIST, and others); it does not contain numeric benchmark thresholds. The widely quoted DORA Elite/High/Medium/Low performance tiers (for example "lead time under one hour") were dropped in the 2025 DORA edition, which reframed around AI-assisted software development and seven team archetypes ([dora-2025]). For that reason most ranges below are tagged [UNVERIFIED - confirm before use]: state your own current, locally relevant target at cite-time rather than importing a remembered industry number. The exceptions are the few metrics backed by the DX Core 4 2024 benchmark release (M-03, M-06, M-08), which carry verified 2024 figures ([dx-core-4-benchmarks]). Definitions and formulas, by contrast, trace cleanly to the framework sources.
 
-## Goodhart's Law caution (read before using any single metric)
+### Goodhart's Law caution (read before using any single metric)
 
 When a measure becomes a target, it ceases to be a good measure. This applies most sharply to the developer-productivity and delivery metrics (M-01 through M-08). A single number such as deploys per week, diffs per engineer, or change failure rate invites gaming: engineers optimize the metric rather than the outcome the metric was meant to approximate. The discipline is to read these as a counterbalanced set, never as isolated targets. Pair throughput (M-01, M-06) with quality (M-03, M-10) and experience (M-07); pair speed (M-02, M-25) with stability (M-04, M-09). The DX Core 4 model is explicitly constructed this way, unifying DORA, SPACE, and DevEx so that speed, quality, effectiveness, and impact are read together ([dx-core-4][space-framework]). Treat any single-number developer-productivity claim, especially one used for individual performance management, as a misuse.
 
-## Delivery (DORA (DevOps, Four Keys) plus DX Core 4 throughput)
+### Delivery (DORA (DevOps, Four Keys) plus DX Core 4 throughput)
 
 These are DORA (DevOps, Four Keys) delivery metrics and DX Core 4 throughput proxies. Read as a counterbalanced set per the Goodhart caution above.
 
@@ -343,7 +343,7 @@ These are DORA (DevOps, Four Keys) delivery metrics and DX Core 4 throughput pro
 
 Load-bearing sources: [dora-dev], [dx-core-4], [dora-2025], [space-framework].
 
-## Reliability and Quality
+### Reliability and Quality
 
 | M-ID | Name | Definition | Formula | Unit | Data source | L/Lag | Typical range (cite) |
 |---|---|---|---|---|---|---|---|
@@ -356,7 +356,7 @@ Load-bearing sources: [dora-dev], [dx-core-4], [dora-2025], [space-framework].
 
 Load-bearing sources: [google-sre], [dx-core-4], [accelerate], [evolutionary-architecture], [devex-framework].
 
-## Security and Supply Chain
+### Security and Supply Chain
 
 CTO ownership here is security-by-design in the product and SDLC, partnering with the CISO on the broader program. EU DORA (Digital Operational Resilience Act) regulatory readiness is tracked separately under M-29 in Governance.
 
@@ -367,7 +367,7 @@ CTO ownership here is security-by-design in the product and SDLC, partnering wit
 
 Load-bearing sources: [nist-ssdf], [slsa], [openssf-scorecard], [sbom-standards].
 
-## Economics
+### Economics
 
 CTO owns technology economics in partnership with the CFO and the FinOps practice ([finops-framework]). Cross-reference Section 9 for benchmark detail.
 
@@ -381,7 +381,7 @@ CTO owns technology economics in partnership with the CFO and the FinOps practic
 
 Load-bearing sources: [finops-framework], [flexera-cloud], [evolutionary-architecture], [mit-cisr].
 
-## Platform and Talent
+### Platform and Talent
 
 "Platform" here means an internal developer platform (platform engineering sense), not a platform business model or a cloud platform.
 
@@ -395,7 +395,7 @@ Load-bearing sources: [finops-framework], [flexera-cloud], [evolutionary-archite
 
 Load-bearing sources: [cncf-platform-maturity], [dx-core-4], [stack-overflow-survey], [sfia-9].
 
-## Strategy, Innovation and AI
+### Strategy, Innovation and AI
 
 | M-ID | Name | Definition | Formula | Unit | Data source | L/Lag | Typical range (cite) |
 |---|---|---|---|---|---|---|---|
@@ -405,7 +405,7 @@ Load-bearing sources: [cncf-platform-maturity], [dx-core-4], [stack-overflow-sur
 
 Load-bearing sources: [nist-ai-rmf], [nist-ai-rmf-genai], [iso-42001], [trl], [mckinsey-cto].
 
-## Governance and Influence
+### Governance and Influence
 
 | M-ID | Name | Definition | Formula | Unit | Data source | L/Lag | Typical range (cite) |
 |---|---|---|---|---|---|---|---|
@@ -416,11 +416,11 @@ Load-bearing sources: [nist-ai-rmf], [nist-ai-rmf-genai], [iso-42001], [trl], [m
 
 Load-bearing sources: [eu-ai-act], [eu-dora], [eu-cra], [spencer-stuart-tech-board-index], [product-operating-model], [github-octoverse].
 
-## Worked Examples
+### Worked Examples
 
 All inputs below are stated assumptions, not benchmark claims. All outputs are illustrative computations to show method and units, not target values.
 
-### Example 1: M-02 Lead Time for Changes
+#### Example 1: M-02 Lead Time for Changes
 
 Assume a two-week window with five changes reaching production. The elapsed time from commit to production for each: 3.0, 5.5, 9.0, 14.0, and 40.0 hours. Lead time is reported as the median (P50) to resist skew from the one long tail.
 
@@ -428,7 +428,7 @@ Sorted: 3.0, 5.5, 9.0, 14.0, 40.0 hours. The median is the middle value: 9.0 hou
 
 Result: median lead time for changes = 9.0 hours (illustrative). Note that the arithmetic mean would be (3.0 + 5.5 + 9.0 + 14.0 + 40.0) / 5 = 14.3 hours, inflated by the 40-hour outlier. This is why the median is the preferred reporting statistic.
 
-### Example 2: M-03 Change Failure Rate
+#### Example 2: M-03 Change Failure Rate
 
 Assume 50 production deployments in a month. Of these, 4 required remediation (a rollback, hotfix, or patch) to recover from a production failure.
 
@@ -436,7 +436,7 @@ Change failure rate = failed deployments / total deployments x 100 = 4 / 50 x 10
 
 Result: change failure rate = 8.0% (illustrative). Read alongside M-01 deployment frequency: a low failure rate achieved by deploying rarely is not an improvement, which is why this metric must travel with throughput per the Goodhart caution.
 
-### Example 3: M-09 SLO Error-Budget Burn
+#### Example 3: M-09 SLO Error-Budget Burn
 
 Assume an availability SLO of 99.9% over a 30-day window. The error budget is the allowed unavailability: 1 - 0.999 = 0.001, or 0.1% of the window.
 
@@ -448,7 +448,7 @@ Burn rate (normalized) = (fraction of budget consumed) / (fraction of window ela
 
 Result: 69.4% of the error budget consumed, burn rate 2.6x (illustrative). Action: a burn rate well above 1.0x triggers a freeze on risky changes and a shift of effort to reliability, per error-budget policy ([google-sre]).
 
-### Example 4: M-04 Failed-Deployment Recovery Time
+#### Example 4: M-04 Failed-Deployment Recovery Time
 
 Assume 3 failed deployments in a quarter, with recovery durations (failure detected to service restored) of 0.5, 2.0, and 6.0 hours.
 
@@ -456,7 +456,7 @@ Reported as the median: sorted values 0.5, 2.0, 6.0 hours; median = 2.0 hours.
 
 Result: failed-deployment recovery time (median) = 2.0 hours (illustrative). Read with M-03: a higher change failure rate is more tolerable when recovery is fast and automated, so these two lagging metrics are interpreted together.
 
-### Example 5: M-14 Cloud Unit Cost / Cost-per-Transaction
+#### Example 5: M-14 Cloud Unit Cost / Cost-per-Transaction
 
 Assume a monthly cloud bill, attributed to one service, of $48,000. That service processed 12,000,000 billable transactions in the month.
 
@@ -464,7 +464,7 @@ Cost per transaction = total attributed cloud cost / transactions = $48,000 / 12
 
 Result: cloud unit cost = $0.004 per transaction (illustrative). The value of this metric is the trend: if transaction volume grows 25% next month to 15,000,000 while the bill rises only to $52,000, unit cost falls to $52,000 / 15,000,000 = $0.00347, evidence of improving cloud efficiency at scale ([finops-framework]). Absolute spend rising while unit cost falls is a healthy pattern that a raw bill alone would hide.
 
-### Example 6: M-17 Technical-Debt Ratio
+#### Example 6: M-17 Technical-Debt Ratio
 
 Assume a static-analysis platform estimates the cost to remediate all outstanding maintainability issues in a codebase at 90 engineer-days, and estimates the cost to develop (rebuild) the affected codebase at 1,500 engineer-days.
 
@@ -472,7 +472,7 @@ Technical-debt ratio = remediation cost / development cost x 100 = 90 / 1,500 x 
 
 Result: technical-debt ratio = 6.0% (illustrative). Interpreted as a trend rather than an absolute: a ratio that climbs release over release signals that debt is accruing faster than it is being paid down, which is the leading-versus-lagging insight that pairs M-17 with M-19 architecture fitness-function pass rate.
 
-### Bonus check: M-15 R&D Spend as % of Revenue
+#### Bonus check: M-15 R&D Spend as % of Revenue
 
 Assume annual R&D (fully loaded engineering) spend of $9.0M and annual revenue of $30.0M.
 
