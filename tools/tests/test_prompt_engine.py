@@ -22,6 +22,37 @@ def test_render_prompt_raises_on_unknown_placeholder():
     assert "cfg.nope" in msg and "delta.missing" in msg
 
 
+# --- DEFAULT-region override + fixpoint substitution -----------------------
+
+def test_render_prompt_default_region_kept_when_no_override():
+    core = "A\n<!-- DEFAULT: spec -->\ndefault body\n<!-- END DEFAULT -->\nB"
+    assert render_prompt(core, {}, {}) == "A\ndefault body\nB"
+
+
+def test_render_prompt_default_region_replaced_by_delta_block():
+    core = "A\n<!-- DEFAULT: spec -->\ndefault body\n<!-- END DEFAULT -->\nB"
+    assert render_prompt(core, {"spec": "OVERRIDE {{cfg.k}}"}, {"k": "9"}) == "A\nOVERRIDE 9\nB"
+
+
+def test_render_prompt_resolves_cfg_token_inside_delta_block():
+    assert render_prompt("X {{delta.body}}", {"body": "n={{cfg.n}}"}, {"n": "5"}) == "X n=5"
+
+
+def test_render_prompt_default_region_body_tokens_resolve_when_no_override():
+    # The ordering guarantee: a cfg token inside a KEPT (non-overridden) default body
+    # is resolved by the fixpoint loop, exactly as it was before regions existed.
+    core = "A\n<!-- DEFAULT: sect -->\nSections {{cfg.n}}\n<!-- END DEFAULT -->\nB"
+    assert render_prompt(core, {}, {"n": "14"}) == "A\nSections 14\nB"
+
+
+def test_default_region_override_supports_15_section_spec():
+    core = ("pre\n<!-- DEFAULT: output_spec -->\n## OUTPUT SPEC (14 sections)\n**1)** A\n"
+            "<!-- END DEFAULT -->\npost")
+    fifteen = "## OUTPUT SPEC (15 sections)\n**2) Role Definition** ...\n**15) References** ..."
+    out = render_prompt(core, {"output_spec": fifteen}, {})
+    assert "15 sections" in out and "Role Definition" in out and "14 sections" not in out
+
+
 def test_parse_delta_blocks_reads_named_blocks():
     txt = "<!-- BLOCK: a -->\none\n<!-- END -->\n<!-- BLOCK: b -->\ntwo\n<!-- END -->\n"
     assert parse_delta_blocks(txt) == {"a": "one", "b": "two"}
@@ -67,3 +98,9 @@ def test_assemble_prompt_is_idempotent():
     a = assemble_prompt(CIO / "role.yaml").read_text(encoding="utf-8")
     b = assemble_prompt(CIO / "role.yaml").read_text(encoding="utf-8")
     assert a == b
+
+
+def test_assemble_prompt_cio_is_byte_identical_to_committed():
+    committed = (ROOT / "prompts" / "cio-framework.md").read_text(encoding="utf-8")
+    out = assemble_prompt(CIO / "role.yaml").read_text(encoding="utf-8")
+    assert out == committed
