@@ -242,9 +242,9 @@ def render_role(role_yaml: Path) -> list[Path]:
     for part in rc.parts:
         pieces: list[str] = []
         for prose_id in part.prose:
-            if prose_id == "§14:generated":
+            if prose_id.startswith("§") and prose_id.endswith(":generated"):
                 piece = render_references(sources, rc.references)
-            elif prose_id == "§4:crosswalks":
+            elif prose_id.startswith("§") and prose_id.endswith(":crosswalks"):
                 piece = render_section4()
             else:
                 piece = read_prose(rc.prose_path(prose_id))
