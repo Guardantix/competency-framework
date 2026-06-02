@@ -1,6 +1,6 @@
 # NOTE (Plan 1c, 2026-05-30): the canonical dispatch pattern now lives in the prompt engine —
 # the shared preamble + per-section fan-out are generated into `prompts/cio-framework.md` from
-# `prompts/_engine/core.md` (§0.3 + the dispatch skeleton in `prompts/_engine/templates/`) and the
+# `prompts/_engine/core.md` (§0.3 + the Step-2 dispatch preamble) and the
 # `fanout` block of `prompts/_deltas/cio.md`. The locked registry is 31 metrics (M-01..M-31); the
 # `_shared/*.md` contracts are now rendered from the spine via `competency render cio`. The text
 # below is the ORIGINAL run record (it predates M-31 and the engine) — kept for provenance, not as
