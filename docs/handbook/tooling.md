@@ -4,9 +4,10 @@ The complete command reference for `competency_tools`. This note **supersedes**
 `tools/README.md` (now a one-line redirect here). For the files these commands read and
 write, see [[data-model]]; for first-time setup, [[getting-started]].
 
-> **Run everything from `tools/`.** The `Makefile` lives there, and the CLI runs as a module
-> (`python3 -m competency_tools.cli <cmd> <role>`). `make` targets are thin wrappers that
-> `cd tools` for you. Roles: `cio cto cpo ciso coo caio`.
+> **Where to run things.** Run `make` targets from the **repository root** — the `Makefile`
+> lives there and each target `cd`s into `tools/` for you. Run the bare CLI
+> (`python3 -m competency_tools.cli <cmd> <role>`) from **`tools/`**, where the
+> `competency_tools` package is. Roles: `cio cto cpo ciso coo caio`.
 
 ## The two real operations
 
@@ -118,9 +119,8 @@ stale edit "fails CI," read that as **"fails `make check` locally"** (and the pr
 in the test suite is what catches a forgotten `prompt` re-assembly).
 
 ```bash
-cd tools
-make check ROLE=cio          # pytest + ruff + audit
-python3 -m competency_tools.cli validate cio   # spine schema (run separately)
+make check ROLE=cio          # from the repo root: pytest + ruff + audit
+cd tools && python3 -m competency_tools.cli validate cio   # from tools/: spine schema (run separately)
 ```
 
 ## Related

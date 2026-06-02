@@ -65,7 +65,7 @@ pre-commit install
 
 **There is no test CI.** The only GitHub workflow is the `@claude` mention bot
 (`.github/workflows/claude.yml`). The test suite, `ruff`, and the `audit` run **locally**.
-Before opening a PR, from `tools/`:
+Before opening a PR, from the repository root (the `Makefile` `cd`s into `tools/`):
 
 ```bash
 make check ROLE=<role>     # pytest + ruff + audit  — must be green
