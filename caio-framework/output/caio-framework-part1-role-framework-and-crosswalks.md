@@ -435,7 +435,7 @@ Note: M-12 carries Proxy maturity because no standardized "data readiness for AI
 
 Domain C is where the CAIO earns trust as a steward rather than an advocate. It covers four interlocking but distinct layers: responsible AI practice and ethics-board stewardship (C-08), enterprise AI governance, policy and regulatory fluency (C-09), model and AI risk management (C-10), and AI security and adversarial resilience as a CISO partnership (C-11). The disambiguation rule applies throughout: "AI governance" in this domain means the enterprise policy, inventory and assurance layer (C-09) -- not the model-lifecycle controls (C-10) and not the security perimeter (C-11). Domain C weighs most heavily for A-01 (Governance-and-Risk-Led); it is table stakes for every archetype as regulatory obligations accumulate and boards begin asking harder questions. Metric definitions and formulas are in Section 8; the full regulation catalogue is in Section 11 (cross-reference, do not duplicate here); operating-model benchmarks are in Section 10.
 
-#### C-08: Responsible AI, Ethics and Trust
+#### C-08 Responsible AI, Ethics and Trust
 
 **Definition.** Operationalizes fairness, transparency, explainability, human oversight and contestability -- aligning with OECD AI Principles [8] and UNESCO Recommendation on the Ethics of AI [9] -- so trust is engineered into AI systems through governance machinery, not asserted through marketing.
 
@@ -463,7 +463,7 @@ Domain C is where the CAIO earns trust as a steward rather than an advocate. It 
 
 ---
 
-#### C-09: AI Governance, Policy and Regulatory Fluency
+#### C-09 AI Governance, Policy and Regulatory Fluency
 
 **Definition.** Runs enterprise AI governance -- the NIST AI RMF Govern function [1], ISO/IEC 42001 AIMS [4], the AI use policy, the AI inventory and registry, and decision-rights allocation across the business -- while maintaining operational fluency in the legal landscape the enterprise operates under: EU AI Act provider and deployer obligations [14], US state and sectoral regimes, IP and privacy overlaps. The full regulation catalogue lives in Section 11 and is cross-referenced, not duplicated, here.
 
@@ -492,7 +492,7 @@ Domain C is where the CAIO earns trust as a steward rather than an advocate. It 
 
 ---
 
-#### C-10: AI Risk and Model Risk Management
+#### C-10 AI Risk and Model Risk Management
 
 **Definition.** Tiers AI risk, validates and monitors models, manages drift and evaluation failure, and applies model risk management discipline -- aligned to the AI TRiSM framework [35] and, in regulated sectors, SR 11-7 by analogy -- to generative and agentic systems whose outputs are probabilistic and context-dependent. This is the model-governance / MLOps layer: distinct from enterprise governance (C-09) and distinct from security (C-11).
 
@@ -520,7 +520,7 @@ Domain C is where the CAIO earns trust as a steward rather than an advocate. It 
 
 ---
 
-#### C-11: AI Security and Adversarial Resilience
+#### C-11 AI Security and Adversarial Resilience
 
 **Definition.** Defends AI systems against prompt injection, data poisoning, and model and tool supply-chain attack -- using OWASP Top 10 for LLM Applications [11], OWASP Top 10 for Agentic AI Applications [12], and MITRE ATLAS adversarial AI tactics [13] as the primary threat frameworks -- as a CISO partnership, not a re-derived security program. The CAIO/CISO boundary is set in Section 2: the CISO owns the enterprise security posture; the CAIO ensures AI-specific threat modeling is embedded in that posture and that AI development teams understand the AI attack surface.
 
@@ -552,7 +552,7 @@ Domain C is where the CAIO earns trust as a steward rather than an advocate. It 
 
 Domain D is the CAIO's organizational mandate: building the scarce AI talent base and organization-wide literacy that make adoption possible (C-12), leading the human side of AI transformation -- culture, workforce anxiety, and the adoption disciplines that turn deployed AI into durable change (C-13), and choosing and running the AI operating model while governing the foundation-model, platform, and third-party supply chain (C-14). These three competencies are deeply interdependent: the right operating model (C-14) shapes who gets hired and how literacy scales (C-12), and both fail without the change leadership that earns the workforce (C-13). Domain D weights steadily across all four archetypes but shifts emphasis: A-02 (Value-and-Transformation-Led) weights change leadership most; A-03 (Build-and-Technical-Led) weights engineering talent and supply-chain governance most; A-04 (CDAO variant) weights the consolidated data-and-AI operating model most. Operating-model benchmarks live in Section 10 (cross-reference, do not duplicate here); metric definitions are in Section 8.
 
-#### C-12: AI Talent, Literacy and Workforce Enablement
+#### C-12 AI Talent, Literacy and Workforce Enablement
 
 **Definition.** Wins scarce AI talent -- ML engineers, AI product managers, safety/ethics specialists, and the generalist AI-fluent workforce -- while building organization-wide AI literacy at scale, including fulfilling the EU AI Act Article 4 obligation to provide appropriate AI literacy training to those who operate or oversee AI systems [14]. Role redesign, upskilling pathways, and responsible AI practice are the mechanisms; the talent market context is set in Section 9.
 
@@ -580,7 +580,7 @@ Domain D is the CAIO's organizational mandate: building the scarce AI talent bas
 
 ---
 
-#### C-13: Change Leadership and AI Adoption
+#### C-13 Change Leadership and AI Adoption
 
 **Definition.** Leads the human side of AI -- managing workforce fear and the automation and job-redesign conversation honestly, building the cultural readiness and psychological safety that allow experimentation, and applying the operating disciplines (reinforcement, measurement, feedback loops) that turn deployed AI into durable adoption. Product-side adoption design lives in C-03; this competency owns the organizational change capacity.
 
@@ -608,7 +608,7 @@ Domain D is the CAIO's organizational mandate: building the scarce AI talent bas
 
 ---
 
-#### C-14: AI Operating Model, Vendor and Supply-Chain Management
+#### C-14 AI Operating Model, Vendor and Supply-Chain Management
 
 **Definition.** Chooses and runs the AI operating model -- centralized AI CoE, federated, hub-and-spoke, or hybrid -- with clear RACI and a funding model that can survive budget pressure, while governing the foundation-model, platform and third-party AI supply chain: open vs. closed model tradeoffs, lock-in exposure, contractual AI-specific terms (data processing, IP, acceptable use, model access). The design-pattern trade-offs and benchmarks live in Section 10 and are cross-referenced, not duplicated, here.
 
