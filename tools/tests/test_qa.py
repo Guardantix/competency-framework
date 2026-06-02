@@ -974,6 +974,34 @@ def test_unknown_claim_class_rejected(tmp_path, monkeypatch):
     assert any("PC-001" in p and "claim_class" in p and "bogus" in p for p in problems)
 
 
+def test_internal_class_rejected_on_claim_kind(tmp_path, monkeypatch):
+    # codex PR #36 review: a `claim` is external by construction (scan_prose_claims emits it
+    # only when the clause cites a claim_anchor source), so it must not be markable `internal`
+    # — that would exempt a dated SEC/IBM-style figure from live verification. Only a `stat`
+    # may be internal. Here PC-001 is a `claim` (a regulatory window citing pci-dss); marking
+    # it internal is rejected, even though it satisfies the status/tag/evidence shape.
+    prose = "Filers must report within four business days of the determination [pci-dss].\n"
+    role_yaml = write_fixture_role(tmp_path, prose=prose)
+    wl = qa.build_worklist(role_yaml)
+    qa.write_worklist(wl, tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    assert [p.kind for p in wl.prose_claims] == ["claim"]  # PC-001 is a claim, not a stat
+    pc = wl.prose_claims[0]
+    _write_findings(
+        tmp_path,
+        sources=[
+            {"key": "pci-dss", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+            {"key": "nist-csf", "status": "ok", "observed": "", "evidence": _ev(), "proposed_tag": None},
+        ],
+        prose_claims=[
+            {"id": pc.id, "status": "ok", "observed": "internal window", "evidence": [],
+             "proposed_tag": None, "anchor": pc.anchor, "claim_class": "internal"},
+        ],
+    )
+    problems = qa.validate_run(role_yaml)
+    assert any(pc.id in p and "internal" in p and "claim" in p for p in problems)
+
+
 def test_apply_fix_never_tags_internal_claim(tmp_path, monkeypatch):
     # End-to-end safety: an internal value whose anchor still matches uniquely is left
     # byte-for-byte untouched by qa-fix (proposed_tag null is enforced for internal, so no

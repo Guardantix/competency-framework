@@ -61,8 +61,9 @@ ignored on `volatile-tag`/`unverified-tag` re-stamp items — leave it off there
   Gartner, ISC2, WEF, SEC, the EU AI Act, …), usually with a `[source-key]` citation right
   after it. **Verify it live** under the normal procedure: status + evidence (`url` + `quote`
   + `fetched_at`) + the status-driven `proposed_tag`. `claim` items are external by
-  construction (the scanner only emits one when the cited source is an external benchmark).
-- `claim_class: internal` — a **non-web framework value the document itself sets**: a target
+  construction (the scanner only emits one when the cited source is an external benchmark), so
+  **never** mark a `claim` item `internal` — that is rejected; `internal` is only for a `stat`.
+- `claim_class: internal` (only ever on a `stat` item) — a **non-web framework value the document itself sets**: a target
   ("target 100% for privileged accounts", "100% on-cycle completion"), a worked-example
   result ("…divide by 4: 63%", "Closure rate = 80%"), or an illustrative/hypothetical figure
   ("Case: the Board cuts your proposed budget by 20%"). There is **nothing to verify on the

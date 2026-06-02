@@ -584,7 +584,9 @@ def check_evidence(ctx: _RunCtx) -> list[str]:
     for f in _all_findings(fnd):
         # An internal, non-web framework value (issue #32) has no live source to evidence;
         # check_claim_class requires it to carry NO evidence and an explanatory `observed`
-        # instead, so the deep-tier evidence requirement must not also fire on it.
+        # instead, so the deep-tier evidence requirement must not also fire on it. That guard
+        # also rejects `internal` on a claim/tag kind, so an internal that reaches here is
+        # always a `stat` — a figure with genuinely no live source, safe to exempt.
         if getattr(f, "claim_class", None) == "internal":
             continue
         fid = _fid(f)
@@ -730,8 +732,11 @@ def check_claim_class(ctx: _RunCtx) -> list[str]:
     MUST be status ok, proposed_tag null, carry NO web evidence, and explain itself in
     `observed`. The null tag is what guarantees qa-fix never splices a freshness/[UNVERIFIED]
     tag into canonical prose; forbidding evidence stops the agent improvising a quote.
-    claim_class applies only to stat/claim kinds (absent -> external, the unchanged default);
-    on a tag-kind (re-stamp) finding the distinction is meaningless and is rejected."""
+    `external` (or absent) is valid on both stat and claim kinds; `internal` is valid only on
+    a `stat` — a `claim` is external by construction (scan_prose_claims emits it only when the
+    clause cites a claim_anchor source that publishes the figure), so `internal` on a claim
+    (which would exempt it from live verification) is rejected. On a tag-kind (re-stamp)
+    finding any claim_class is meaningless and is rejected."""
     wl, fnd = ctx.wl, ctx.fnd
     kind = {p.id: p.kind for p in wl.prose_claims}
     fails = []
@@ -748,6 +753,16 @@ def check_claim_class(ctx: _RunCtx) -> list[str]:
             continue
         if cc not in _PROSE_CLAIM_CLASSES:
             fails.append(f"{f.id}: unknown claim_class {cc!r} (expected external or internal)")
+            continue
+        if k == "claim" and cc == "internal":
+            # A `claim` is external by construction (scan_prose_claims emits it only when the
+            # clause cites a claim_anchor benchmark/regulation that publishes the figure).
+            # `internal` would exempt it from the live-verification + evidence requirement, so a
+            # misclassified SEC/IBM-style figure could pass unverified. Only a `stat`, which the
+            # scanner genuinely cannot tell from an internal target, may be internal.
+            fails.append(
+                f"{f.id}: claim_class internal not allowed on a claim finding "
+                f"(a claim cites a claim_anchor source and is external by construction)")
             continue
         if cc == "internal":
             if f.status != "ok":
