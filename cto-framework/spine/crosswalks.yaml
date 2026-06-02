@@ -26,7 +26,7 @@ tables:
     preamble: |
       Korn Ferry Leadership Architect publicly describes 38 competencies organized into 12 clusters and 4 factors (Thought, Results, People, Self), plus career stallers and stoppers [korn-ferry-leadership-architect]. The 38 competency definitions and the cluster content are proprietary and gated, so mappings below align to the **public four-factor structure only** and reproduce no proprietary competency or cluster names. Alignment to a factor is reasoned, not stated in a public document, so rows are tagged [Inferred]; the factor structure itself is [Public-documented].
     load_bearing: |
-      Most load-bearing S-IDs: [korn-ferry-leadership-architect].
+      Most load-bearing sources: [korn-ferry-leadership-architect].
     cells:
       - competency: C-01
         target: "Thought factor (strategic, conceptual judgment)"
@@ -93,7 +93,7 @@ tables:
     preamble: |
       Spencer Stuart's public CTO framing is explicit that there is **no one-size-fits-all** for engineering and technology leadership as functional lines blur [spencer-stuart-cto]; its annual U.S. Technology Board Index treats technology and board composition at a governance level [spencer-stuart-tech-board-index]; Heidrick & Struggles publicly frames a combined technology and AI officer practice [heidrick-tech-ai-officers]. Because these houses publish role framing rather than a codified competency model, mappings are construct-level and many are `[Inferred]`. The no-one-size-fits-all framing is the reason each row is read through the archetype model rather than against a fixed profile.
     load_bearing: |
-      Most load-bearing S-IDs: [spencer-stuart-cto], [spencer-stuart-tech-board-index], [heidrick-tech-ai-officers].
+      Most load-bearing sources: [spencer-stuart-cto], [spencer-stuart-tech-board-index], [heidrick-tech-ai-officers].
     cells:
       - competency: C-01
         target: "Technology-officer strategic mandate; role varies by archetype (no-one-size-fits-all) [spencer-stuart-cto]"
@@ -160,7 +160,7 @@ tables:
     preamble: |
       Gartner publishes CTO and software-engineering-leadership research at a public level [gartner-cto-research]; specific figures are not reproduced here and would need WebFetch verification before citing per the source-registry note. Archetype taxonomies are the McKinsey Challenger/Owner/Influencer/Enabler model tied to control and resource environment [mckinsey-cto] and the editorial Visionary/Product/Infrastructure-Operational/Big-Thinker groupings [editorial-cto-archetypes]. The McKinsey set [mckinsey-cto] is publicly documented; the editorial groupings [editorial-cto-archetypes] are editorial and not authoritative, so any row that relies on [editorial-cto-archetypes] is tagged `[Inferred]` per the source registry. Archetype anchors below use the framework's A-IDs.
     load_bearing: |
-      Most load-bearing S-IDs: [mckinsey-cto], [editorial-cto-archetypes], [gartner-cto-research].
+      Most load-bearing sources: [mckinsey-cto], [editorial-cto-archetypes], [gartner-cto-research].
     cells:
       - competency: C-01
         target: "McKinsey Challenger/Influencer (external, strategy); Visionary grouping; anchors A-02 [mckinsey-cto][editorial-cto-archetypes]"
@@ -227,7 +227,7 @@ tables:
     preamble: |
       Each competency maps to the most relevant publicly documented standard or body of knowledge: SFIA 9 [sfia-9], SWEBOK v4 [swebok-v4], TOGAF 10 [togaf-10th], Team Topologies [team-topologies], DORA (DevOps, Four Keys) [dora-dev] and DX Core 4 [dx-core-4], CNCF Platform Engineering Maturity Model [cncf-platform-maturity], INCOSE / ISO-IEC-IEEE 15288 [incose-handbook][iso-15288], NIST SSDF [nist-ssdf] and NIST AI RMF [nist-ai-rmf]. All are publicly documented structures.
     load_bearing: |
-      Most load-bearing S-IDs: [sfia-9], [dora-dev], [dx-core-4], [togaf-10th], [team-topologies].
+      Most load-bearing sources: [sfia-9], [dora-dev], [dx-core-4], [togaf-10th], [team-topologies].
     cells:
       - competency: C-01
         target: "TOGAF 10 ADM strategy/vision phases [togaf-10th]; SFIA 9 strategy skills [sfia-9]"

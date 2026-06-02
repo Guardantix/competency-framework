@@ -83,7 +83,7 @@ Scores are only as credible as the artifacts behind them. Request and inspect:
 
 Cross-check what the artifacts claim against the heatmap scores; unsupported scores drop a level.
 
-Load-bearing S-IDs: [dora-2025], [dora-dev], [dx-core-4], [google-sre], [sfia-9].
+Load-bearing sources: [dora-2025], [dora-dev], [dx-core-4], [google-sre], [sfia-9].
 
 # 6) Interview / Reflection Question Bank
 
@@ -321,7 +321,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 
 This section is the single source of truth for every metric ID (M-ID) referenced anywhere in this report. Section 3 references metrics by M-ID only and never redefines them. Each M-ID below carries a stable identifier, name, definition, formula, unit, operational data source, a leading-versus-lagging tag, and a typical range with citation where one exists. The leading/lagging tags are carried verbatim from the locked kpi-registry; some metrics legitimately serve as both (for example M-09 and M-26).
 
-A note on the "Typical range" column. The master source registry documents the structure of recognized frameworks (DORA, SPACE, DevEx, DX Core 4, SRE, FinOps, NIST, and others); it does not contain numeric benchmark thresholds. The widely quoted DORA Elite/High/Medium/Low performance tiers (for example "lead time under one hour") were dropped in the 2025 DORA edition, which reframed around AI-assisted software development and seven team archetypes ([dora-2025]). For that reason most ranges below are tagged [UNVERIFIED - confirm before use]: state your own current, locally relevant target at cite-time rather than importing a remembered industry number. The exceptions are the few metrics backed by the DX Core 4 2024 benchmark release (M-03, M-06, M-08), which carry verified 2024 figures ([dx-core-4-benchmarks]). Definitions and formulas, by contrast, trace cleanly to the framework S-IDs.
+A note on the "Typical range" column. The master source registry documents the structure of recognized frameworks (DORA, SPACE, DevEx, DX Core 4, SRE, FinOps, NIST, and others); it does not contain numeric benchmark thresholds. The widely quoted DORA Elite/High/Medium/Low performance tiers (for example "lead time under one hour") were dropped in the 2025 DORA edition, which reframed around AI-assisted software development and seven team archetypes ([dora-2025]). For that reason most ranges below are tagged [UNVERIFIED - confirm before use]: state your own current, locally relevant target at cite-time rather than importing a remembered industry number. The exceptions are the few metrics backed by the DX Core 4 2024 benchmark release (M-03, M-06, M-08), which carry verified 2024 figures ([dx-core-4-benchmarks]). Definitions and formulas, by contrast, trace cleanly to the framework sources.
 
 ## Goodhart's Law caution (read before using any single metric)
 
@@ -341,7 +341,7 @@ These are DORA (DevOps, Four Keys) delivery metrics and DX Core 4 throughput pro
 | M-06 | Diffs (PRs) per Engineer | Throughput proxy: merged changes per engineer per period; DX Core 4 speed dimension ([dx-core-4]). | Merged pull requests in window / active engineers / weeks | diffs / eng / wk | VCS / code-review platform plus HRIS headcount | L | Top quartile 4.3 (small/medium tech) and 3.3 (large non-tech) per eng per week, 2024; use P75 as target ([dx-core-4-benchmarks]) |
 | M-25 | Time-to-Market | Idea-to-production cycle time for a meaningful capability ([dx-core-4]). | Production-launch date - idea/commit-to-build date, for a defined capability | days / weeks | Product/portfolio tracker joined to release tooling | Lag | [UNVERIFIED - confirm before use] |
 
-Load-bearing S-IDs: [dora-dev], [dx-core-4], [dora-2025], [space-framework].
+Load-bearing sources: [dora-dev], [dx-core-4], [dora-2025], [space-framework].
 
 ## Reliability and Quality
 
@@ -354,7 +354,7 @@ Load-bearing S-IDs: [dora-dev], [dx-core-4], [dora-2025], [space-framework].
 | M-11 | Incident Frequency / MTBF | Rate of production incidents; mean time between failures ([google-sre]). | Incident count / period; MTBF = total operating time / number of failures | count/period; hrs | Incident-management / on-call platform | Lag | [UNVERIFIED - confirm before use] |
 | M-19 | Architecture Fitness-Function Pass Rate | Share of automated architecture fitness functions passing ([evolutionary-architecture]). | Passing fitness functions / total fitness functions x 100 | % | CI pipeline fitness-function test results | L | [UNVERIFIED - confirm before use] |
 
-Load-bearing S-IDs: [google-sre], [dx-core-4], [accelerate], [evolutionary-architecture], [devex-framework].
+Load-bearing sources: [google-sre], [dx-core-4], [accelerate], [evolutionary-architecture], [devex-framework].
 
 ## Security and Supply Chain
 
@@ -365,7 +365,7 @@ CTO ownership here is security-by-design in the product and SDLC, partnering wit
 | M-12 | Critical Vulnerability Remediation Time | Time to remediate critical/high vulnerabilities in the product and SDLC ([nist-ssdf]). | Median of (remediation/patch timestamp - vulnerability-disclosure timestamp) for critical/high findings | hours / days | Vulnerability scanner / SCA plus ticketing | L | [UNVERIFIED - confirm before use] |
 | M-13 | Software Supply-Chain Integrity | Composite of SBOM coverage, SLSA build level, and OpenSSF Scorecard ([slsa][openssf-scorecard][sbom-standards]). | Composite: SBOM coverage = artifacts with SBOM / total artifacts x 100; SLSA build level (L1-L3); Scorecard score 0-10 | % / level / 0-10 | Build/CI provenance, SBOM tooling, Scorecard | L | [UNVERIFIED - confirm before use]; Scorecard checks scored 0-10 ([openssf-scorecard]) |
 
-Load-bearing S-IDs: [nist-ssdf], [slsa], [openssf-scorecard], [sbom-standards].
+Load-bearing sources: [nist-ssdf], [slsa], [openssf-scorecard], [sbom-standards].
 
 ## Economics
 
@@ -379,7 +379,7 @@ CTO owns technology economics in partnership with the CFO and the FinOps practic
 | M-17 | Technical-Debt Ratio | Remediation cost over development cost, or debt as a share of the estate ([evolutionary-architecture]). | Estimated remediation cost / estimated development (rebuild) cost x 100 | % / ratio | Static-analysis / code-quality platform estimates | Lag | [UNVERIFIED - confirm before use] |
 | M-18 | Technology-Bet ROI / Engineering Cost-to-Value | Value delivered per unit of engineering investment; bet payoff ([mit-cisr]). | Value attributed to the bet (revenue, cost saved, risk reduced) / engineering investment in the bet | ratio / $ | Finance plus product-analytics value attribution | Lag | [UNVERIFIED - confirm before use] |
 
-Load-bearing S-IDs: [finops-framework], [flexera-cloud], [evolutionary-architecture], [mit-cisr].
+Load-bearing sources: [finops-framework], [flexera-cloud], [evolutionary-architecture], [mit-cisr].
 
 ## Platform and Talent
 
@@ -393,7 +393,7 @@ Load-bearing S-IDs: [finops-framework], [flexera-cloud], [evolutionary-architect
 | M-23 | Talent Density and Critical-Skills Coverage | Coverage of critical skills versus demand, SFIA-informed ([sfia-9]). | Critical-skill positions adequately covered / critical-skill positions required x 100 | % / index | Skills inventory mapped to SFIA 9 (147 skills, 7 levels) ([sfia-9]) | Lag | [UNVERIFIED - confirm before use] |
 | M-24 | Succession / Bench Coverage | Share of critical roles with a ready successor ([sfia-9]). | Critical roles with a ready-now/ready-later successor / total critical roles x 100 | % | Succession plan / talent-review records | L | [UNVERIFIED - confirm before use] |
 
-Load-bearing S-IDs: [cncf-platform-maturity], [dx-core-4], [stack-overflow-survey], [sfia-9].
+Load-bearing sources: [cncf-platform-maturity], [dx-core-4], [stack-overflow-survey], [sfia-9].
 
 ## Strategy, Innovation and AI
 
@@ -403,7 +403,7 @@ Load-bearing S-IDs: [cncf-platform-maturity], [dx-core-4], [stack-overflow-surve
 | M-27 | AI/ML Model Lifecycle Velocity | Model evaluation pass rate; deploy-to-production rate for ML/AI ([nist-ai-rmf]). | Models passing eval gate / models evaluated x 100; deploy rate = models promoted to prod / models trained x 100 | % / rate | MLOps/model registry plus evaluation harness | L | [UNVERIFIED - confirm before use] |
 | M-28 | AI Governance Coverage | Share of AI systems with documented risk assessment, model cards, and evals ([nist-ai-rmf-genai][iso-42001]). | AI systems with risk assessment + model card + evals / total AI systems x 100 | % | AI system inventory / governance register | L | [UNVERIFIED - confirm before use] |
 
-Load-bearing S-IDs: [nist-ai-rmf], [nist-ai-rmf-genai], [iso-42001], [trl], [mckinsey-cto].
+Load-bearing sources: [nist-ai-rmf], [nist-ai-rmf-genai], [iso-42001], [trl], [mckinsey-cto].
 
 ## Governance and Influence
 
@@ -414,7 +414,7 @@ Load-bearing S-IDs: [nist-ai-rmf], [nist-ai-rmf-genai], [iso-42001], [trl], [mck
 | M-31 | Roadmap Commitment Reliability | Say-do ratio: committed roadmap outcomes delivered on time ([product-operating-model]). | Committed outcomes delivered on time / committed outcomes x 100 | % | Roadmap/portfolio tracker | L | [UNVERIFIED - confirm before use] |
 | M-32 | External Technology Influence / DevRel Reach | Technical brand reach: community contribution, standards participation, field and customer engagement ([github-octoverse]). | Composite of contribution counts, standards-body roles, talks, and reference engagements | composite | DevRel analytics, contribution and event records | Lag | [UNVERIFIED - confirm before use] |
 
-Load-bearing S-IDs: [eu-ai-act], [eu-dora], [eu-cra], [spencer-stuart-tech-board-index], [product-operating-model], [github-octoverse].
+Load-bearing sources: [eu-ai-act], [eu-dora], [eu-cra], [spencer-stuart-tech-board-index], [product-operating-model], [github-octoverse].
 
 ## Worked Examples
 

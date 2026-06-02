@@ -42,7 +42,7 @@ Stakeholder map to build in week one: CEO (mandate, business bets), CPO (roadmap
 - **Scaleup (anchor):** run the full numbered plan; items 2, 4, and 6 are the gating constraints on scaling.
 - **Tech-supports-the-business enterprise:** lead with items 1, 2, and 5 in close CIO partnership; enabling architecture and governance outweigh product-engineering ownership.
 
-Load-bearing S-IDs: [team-topologies], [product-operating-model], [conways-law], [dora-dev], [cncf-platform-maturity].
+Load-bearing sources: [team-topologies], [product-operating-model], [conways-law], [dora-dev], [cncf-platform-maturity].
 
 # 9) Operating Model Patterns and Benchmarks
 
@@ -72,7 +72,7 @@ The deeper shift is from **plan-build-run** (projects funded, handed off, then o
 
 ## Spans, layers, and ratios
 
-Keep layers few (commonly three to four between the CTO and an individual engineer at scaleup) and managerial spans wide enough to force delegation but narrow enough to coach. The following are typical industry reference ranges; none is verified against a cited S-ID in this build, so each is tagged for confirmation:
+Keep layers few (commonly three to four between the CTO and an individual engineer at scaleup) and managerial spans wide enough to force delegation but narrow enough to coach. The following are typical industry reference ranges; none is verified against a cited source in this build, so each is tagged for confirmation:
 
 - Manager span of control: roughly 5 to 8 engineers per engineering manager [UNVERIFIED - confirm before use].
 - Engineer-to-manager ratio across the org: roughly 6:1 to 10:1 [UNVERIFIED - confirm before use].
@@ -93,7 +93,7 @@ Blend FTE (the differentiating core and anything needing institutional memory), 
 
 By stage: seed runs lean FTE plus heavy open source and buy; scaleup builds the platform and OSPO and tightens the FTE/contractor balance; the tech-supports-the-business enterprise leans on managed services and packaged software in close CIO partnership.
 
-Load-bearing S-IDs: [team-topologies], [product-operating-model], [conways-law], [cncf-platform-maturity], [finops-framework].
+Load-bearing sources: [team-topologies], [product-operating-model], [conways-law], [cncf-platform-maturity], [finops-framework].
 
 # 10) Sector and Geography Modifiers
 
@@ -127,7 +127,7 @@ The base calibration (blended A-01 / A-02 / A-03, A-04 modifier) tightens or loo
 
 Net effect on the plan (Section 8): regulated sectors and EU exposure pull governance items 4 and 5 earlier and raise the readiness bar (M-29); a pure-SaaS, single-region company can run the lighter sequence.
 
-Load-bearing S-IDs: [eu-dora], [eu-ai-act], [sector-safety-regimes], [export-controls], [eu-cra].
+Load-bearing sources: [eu-dora], [eu-ai-act], [sector-safety-regimes], [export-controls], [eu-cra].
 
 ---
 
@@ -164,7 +164,7 @@ Show capacity against roadmap demand, critical-skills coverage, M-23, succession
 ## Scenario / tabletop outline
 Run three board-level tabletops: (1) **major-program go/no-go**, exercising the build-vs-buy template, kill criteria, and reversibility; (2) **scaling or reliability event**, walking error-budget burn, M-09, incident response, and the customer and revenue consequences; (3) **key-person / attrition shock**, testing bench coverage, M-24, against the sudden loss of critical-path people. Each tabletop ends with a decision, an owner, and a follow-up date.
 
-Load-bearing S-IDs: [nist-ai-rmf], [nist-ai-rmf-genai], [iso-42001], [dora-2025].
+Load-bearing sources: [nist-ai-rmf], [nist-ai-rmf-genai], [iso-42001], [dora-2025].
 
 # 12) Failure Modes and Anti-Patterns
 
@@ -198,7 +198,7 @@ This is the only section treating failure modes in full. Each entry names the pa
 
 **Failing to scale yourself.** Staying chief engineer instead of becoming an executive: hoarding the deepest decisions, under-investing in the bench, never building the board narrative. The org caps at your bandwidth. Delegate depth, build successors, M-24, lead through others.
 
-Load-bearing S-IDs: [conways-law], [nist-ai-rmf], [iso-42001].
+Load-bearing sources: [conways-law], [nist-ai-rmf], [iso-42001].
 
 # 13) Glossary and Abbreviations
 

@@ -111,7 +111,7 @@ This domain covers how the CTO sets technology direction, runs the innovation po
 
 **8. Try this next week.** Take your three largest in-flight technology bets and write the single condition under which you would kill each. If you cannot state a kill condition, you are not running a bet, you are running a hope.
 
-Load-bearing S-IDs: [1], [47], [49], [14], [52].
+Load-bearing sources: [1], [47], [49], [14], [52].
 
 ### C-02 R&D, Innovation and Emerging-Technology Management
 
@@ -135,7 +135,7 @@ Load-bearing S-IDs: [1], [47], [49], [14], [52].
 
 **8. Try this next week.** List every active proof of concept and mark the date each one started. Any that have run more than a quarter without a graduation decision are candidates to graduate or stop now.
 
-Load-bearing S-IDs: [11], [10], [9], [1], [47].
+Load-bearing sources: [11], [10], [9], [1], [47].
 
 ### C-03 Technology Economics and Build-vs-Buy
 
@@ -159,7 +159,7 @@ Load-bearing S-IDs: [11], [10], [9], [1], [47].
 
 **8. Try this next week.** Pick your largest cloud cost line and divide it by a business unit (transactions, customers, or requests). That single ratio, tracked over time, turns an opaque bill into a metric the CFO and the board can reason about.
 
-Load-bearing S-IDs: [21], [40], [14], [41], [26].
+Load-bearing sources: [21], [40], [14], [41], [26].
 
 ## Domain B: Architecture and Engineering Excellence
 
@@ -187,7 +187,7 @@ This domain covers how the CTO sets architectural direction, leads the engineeri
 
 **8. Try this next week.** Draw your product's real architecture in one C4 container diagram, then mark every place the running system already diverges from it. Each divergence is either a fitness function you are missing or a diagram you need to fix.
 
-Load-bearing S-IDs: [14], [13], [12], [8], [15].
+Load-bearing sources: [14], [13], [12], [8], [15].
 
 ### C-05 Product Engineering Leadership
 
@@ -211,7 +211,7 @@ Load-bearing S-IDs: [14], [13], [12], [8], [15].
 
 **8. Try this next week.** Take your last shipped feature and trace its full timeline from first commit to customer availability. Mark where time was spent waiting versus working. The biggest wait is your first time-to-market fix.
 
-Load-bearing S-IDs: [17], [6], [4], [5].
+Load-bearing sources: [17], [6], [4], [5].
 
 ### C-06 Software Delivery Performance and Engineering Excellence
 
@@ -235,7 +235,7 @@ Load-bearing S-IDs: [17], [6], [4], [5].
 
 **8. Try this next week.** Put your deployment frequency next to your change failure rate on one slide. If you only have one of the two, you cannot tell speed from recklessness. Closing that gap is the week's task.
 
-Load-bearing S-IDs: [1], [2], [6], [3], [4].
+Load-bearing sources: [1], [2], [6], [3], [4].
 
 ### C-07 Data, AI/ML Engineering and Productization
 
@@ -259,7 +259,7 @@ Load-bearing S-IDs: [1], [2], [6], [3], [4].
 
 **8. Try this next week.** List every model or AI feature in production. For each, note whether an evaluation gate and a per-unit cost figure exist. The blanks are where you are shipping AI blind, and they are your backlog.
 
-Load-bearing S-IDs: [27], [28], [29], [19], [21].
+Load-bearing sources: [27], [28], [29], [19], [21].
 
 ## Domain C: Delivery, Platform and Operations
 
@@ -361,7 +361,7 @@ This domain covers how the CTO shapes the engineering organization, governs tech
 
 **8. Try this next week.** Pick your highest-friction feature stream, draw its current team and service boundaries beside the architecture it touches, and mark every place a handoff crosses both. Those overlaps are your first redesign targets.
 
-Load-bearing S-IDs: [16], [18], [17], [41], [42].
+Load-bearing sources: [16], [18], [17], [41], [42].
 
 ### C-12 Engineering Talent, Culture and Leadership Bench
 
@@ -385,7 +385,7 @@ Load-bearing S-IDs: [16], [18], [17], [41], [42].
 
 **8. Try this next week.** List the three people whose sudden departure would most disrupt delivery. For each, write who would step in tomorrow. Empty answers are your bench plan's first entries.
 
-Load-bearing S-IDs: [37], [50], [51], [6], [38].
+Load-bearing sources: [37], [50], [51], [6], [38].
 
 ### C-13 Technology Governance, Risk and Responsible AI
 
@@ -409,7 +409,7 @@ Load-bearing S-IDs: [37], [50], [51], [6], [38].
 
 **8. Try this next week.** List every AI or ML capability touching a customer or a regulated decision. For each, note whether a risk assessment and a model card exist. The blanks are your governance backlog, in priority order.
 
-Load-bearing S-IDs: [27], [28], [29], [24], [30].
+Load-bearing sources: [27], [28], [29], [24], [30].
 
 ### C-14 Stakeholder Influence and Executive Communication
 
@@ -433,7 +433,7 @@ Load-bearing S-IDs: [27], [28], [29], [24], [30].
 
 **8. Try this next week.** Take your last all-hands or board technology slide and cut every metric that does not map to a business outcome a non-engineer cares about. What remains is your narrative; the rest is appendix.
 
-Load-bearing S-IDs: [45], [39], [52], [17], [47].
+Load-bearing sources: [45], [39], [52], [17], [47].
 
 ---
 
@@ -462,7 +462,7 @@ Korn Ferry Leadership Architect publicly describes 38 competencies organized int
 | C-13 Technology Governance, Risk and Responsible AI | Self plus Thought factors (courage, trust, managing complexity) | Medium | [Inferred] |
 | C-14 Stakeholder Influence and Executive Communication | People factor (influence and communication) | High | [Inferred] |
 
-Most load-bearing S-IDs: [43].
+Most load-bearing sources: [43].
 
 ## Table B: Competency -> Spencer Stuart / Heidrick public CTO/technology-officer constructs [44][45][46]
 
@@ -485,7 +485,7 @@ Spencer Stuart's public CTO framing is explicit that there is **no one-size-fits
 | C-13 Technology Governance, Risk and Responsible AI | Board-level technology and AI oversight [45][46] | High | [Public-documented] |
 | C-14 Stakeholder Influence and Executive Communication | Board and C-suite engagement; board-index governance framing [45] | High | [Public-documented] |
 
-Most load-bearing S-IDs: [44], [45], [46].
+Most load-bearing sources: [44], [45], [46].
 
 ## Table C: Competency -> Gartner [48] and public CTO archetype taxonomies [47][49]
 
@@ -508,7 +508,7 @@ Gartner publishes CTO and software-engineering-leadership research at a public l
 | C-13 Technology Governance, Risk and Responsible AI | Gartner AI-governance research themes; Challenger (scrutiny) [48][47] | Medium | [Inferred] |
 | C-14 Stakeholder Influence and Executive Communication | McKinsey Influencer (external-facing, persuasion); Visionary grouping; anchors A-02 [47][49] | Medium | [Inferred] |
 
-Most load-bearing S-IDs: [47], [49], [48].
+Most load-bearing sources: [47], [49], [48].
 
 ## Table D: Competency -> standards and bodies of knowledge
 
@@ -531,4 +531,4 @@ Each competency maps to the most relevant publicly documented standard or body o
 | C-13 Technology Governance, Risk and Responsible AI | NIST AI RMF (Govern function) [27]; NIST SSDF governance practices [19] | High | [Public-documented] |
 | C-14 Stakeholder Influence and Executive Communication | SFIA 9 behavioural factors and senior responsibility levels [37] | Medium | [Inferred] |
 
-Most load-bearing S-IDs: [37], [2], [6], [12], [16].
+Most load-bearing sources: [37], [2], [6], [12], [16].

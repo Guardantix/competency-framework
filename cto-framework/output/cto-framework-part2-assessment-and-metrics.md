@@ -91,7 +91,7 @@ Scores are only as credible as the artifacts behind them. Request and inspect:
 
 Cross-check what the artifacts claim against the heatmap scores; unsupported scores drop a level.
 
-Load-bearing S-IDs: [1], [2], [6], [20], [37].
+Load-bearing sources: [1], [2], [6], [20], [37].
 
 # 6) Interview / Reflection Question Bank
 
@@ -329,7 +329,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 
 This section is the single source of truth for every metric ID (M-ID) referenced anywhere in this report. Section 3 references metrics by M-ID only and never redefines them. Each M-ID below carries a stable identifier, name, definition, formula, unit, operational data source, a leading-versus-lagging tag, and a typical range with citation where one exists. The leading/lagging tags are carried verbatim from the locked kpi-registry; some metrics legitimately serve as both (for example M-09 and M-26).
 
-A note on the "Typical range" column. The master source registry documents the structure of recognized frameworks (DORA, SPACE, DevEx, DX Core 4, SRE, FinOps, NIST, and others); it does not contain numeric benchmark thresholds. The widely quoted DORA Elite/High/Medium/Low performance tiers (for example "lead time under one hour") were dropped in the 2025 DORA edition, which reframed around AI-assisted software development and seven team archetypes ([1]). For that reason most ranges below are tagged [UNVERIFIED - confirm before use]: state your own current, locally relevant target at cite-time rather than importing a remembered industry number. The exceptions are the few metrics backed by the DX Core 4 2024 benchmark release (M-03, M-06, M-08), which carry verified 2024 figures ([7]). Definitions and formulas, by contrast, trace cleanly to the framework S-IDs.
+A note on the "Typical range" column. The master source registry documents the structure of recognized frameworks (DORA, SPACE, DevEx, DX Core 4, SRE, FinOps, NIST, and others); it does not contain numeric benchmark thresholds. The widely quoted DORA Elite/High/Medium/Low performance tiers (for example "lead time under one hour") were dropped in the 2025 DORA edition, which reframed around AI-assisted software development and seven team archetypes ([1]). For that reason most ranges below are tagged [UNVERIFIED - confirm before use]: state your own current, locally relevant target at cite-time rather than importing a remembered industry number. The exceptions are the few metrics backed by the DX Core 4 2024 benchmark release (M-03, M-06, M-08), which carry verified 2024 figures ([7]). Definitions and formulas, by contrast, trace cleanly to the framework sources.
 
 ## Goodhart's Law caution (read before using any single metric)
 
@@ -349,7 +349,7 @@ These are DORA (DevOps, Four Keys) delivery metrics and DX Core 4 throughput pro
 | M-06 | Diffs (PRs) per Engineer | Throughput proxy: merged changes per engineer per period; DX Core 4 speed dimension ([6]). | Merged pull requests in window / active engineers / weeks | diffs / eng / wk | VCS / code-review platform plus HRIS headcount | L | Top quartile 4.3 (small/medium tech) and 3.3 (large non-tech) per eng per week, 2024; use P75 as target ([7]) |
 | M-25 | Time-to-Market | Idea-to-production cycle time for a meaningful capability ([6]). | Production-launch date - idea/commit-to-build date, for a defined capability | days / weeks | Product/portfolio tracker joined to release tooling | Lag | [UNVERIFIED - confirm before use] |
 
-Load-bearing S-IDs: [2], [6], [1], [4].
+Load-bearing sources: [2], [6], [1], [4].
 
 ## Reliability and Quality
 
@@ -362,7 +362,7 @@ Load-bearing S-IDs: [2], [6], [1], [4].
 | M-11 | Incident Frequency / MTBF | Rate of production incidents; mean time between failures ([20]). | Incident count / period; MTBF = total operating time / number of failures | count/period; hrs | Incident-management / on-call platform | Lag | [UNVERIFIED - confirm before use] |
 | M-19 | Architecture Fitness-Function Pass Rate | Share of automated architecture fitness functions passing ([14]). | Passing fitness functions / total fitness functions x 100 | % | CI pipeline fitness-function test results | L | [UNVERIFIED - confirm before use] |
 
-Load-bearing S-IDs: [20], [6], [3], [14], [5].
+Load-bearing sources: [20], [6], [3], [14], [5].
 
 ## Security and Supply Chain
 
@@ -373,7 +373,7 @@ CTO ownership here is security-by-design in the product and SDLC, partnering wit
 | M-12 | Critical Vulnerability Remediation Time | Time to remediate critical/high vulnerabilities in the product and SDLC ([19]). | Median of (remediation/patch timestamp - vulnerability-disclosure timestamp) for critical/high findings | hours / days | Vulnerability scanner / SCA plus ticketing | L | [UNVERIFIED - confirm before use] |
 | M-13 | Software Supply-Chain Integrity | Composite of SBOM coverage, SLSA build level, and OpenSSF Scorecard ([22][23][25]). | Composite: SBOM coverage = artifacts with SBOM / total artifacts x 100; SLSA build level (L1-L3); Scorecard score 0-10 | % / level / 0-10 | Build/CI provenance, SBOM tooling, Scorecard | L | [UNVERIFIED - confirm before use]; Scorecard checks scored 0-10 ([23]) |
 
-Load-bearing S-IDs: [19], [22], [23], [25].
+Load-bearing sources: [19], [22], [23], [25].
 
 ## Economics
 
@@ -387,7 +387,7 @@ CTO owns technology economics in partnership with the CFO and the FinOps practic
 | M-17 | Technical-Debt Ratio | Remediation cost over development cost, or debt as a share of the estate ([14]). | Estimated remediation cost / estimated development (rebuild) cost x 100 | % / ratio | Static-analysis / code-quality platform estimates | Lag | [UNVERIFIED - confirm before use] |
 | M-18 | Technology-Bet ROI / Engineering Cost-to-Value | Value delivered per unit of engineering investment; bet payoff ([41]). | Value attributed to the bet (revenue, cost saved, risk reduced) / engineering investment in the bet | ratio / $ | Finance plus product-analytics value attribution | Lag | [UNVERIFIED - confirm before use] |
 
-Load-bearing S-IDs: [21], [40], [14], [41].
+Load-bearing sources: [21], [40], [14], [41].
 
 ## Platform and Talent
 
@@ -401,7 +401,7 @@ Load-bearing S-IDs: [21], [40], [14], [41].
 | M-23 | Talent Density and Critical-Skills Coverage | Coverage of critical skills versus demand, SFIA-informed ([37]). | Critical-skill positions adequately covered / critical-skill positions required x 100 | % / index | Skills inventory mapped to SFIA 9 (147 skills, 7 levels) ([37]) | Lag | [UNVERIFIED - confirm before use] |
 | M-24 | Succession / Bench Coverage | Share of critical roles with a ready successor ([37]). | Critical roles with a ready-now/ready-later successor / total critical roles x 100 | % | Succession plan / talent-review records | L | [UNVERIFIED - confirm before use] |
 
-Load-bearing S-IDs: [42], [6], [38], [37].
+Load-bearing sources: [42], [6], [38], [37].
 
 ## Strategy, Innovation and AI
 
@@ -411,7 +411,7 @@ Load-bearing S-IDs: [42], [6], [38], [37].
 | M-27 | AI/ML Model Lifecycle Velocity | Model evaluation pass rate; deploy-to-production rate for ML/AI ([27]). | Models passing eval gate / models evaluated x 100; deploy rate = models promoted to prod / models trained x 100 | % / rate | MLOps/model registry plus evaluation harness | L | [UNVERIFIED - confirm before use] |
 | M-28 | AI Governance Coverage | Share of AI systems with documented risk assessment, model cards, and evals ([28][29]). | AI systems with risk assessment + model card + evals / total AI systems x 100 | % | AI system inventory / governance register | L | [UNVERIFIED - confirm before use] |
 
-Load-bearing S-IDs: [27], [28], [29], [11], [47].
+Load-bearing sources: [27], [28], [29], [11], [47].
 
 ## Governance and Influence
 
@@ -422,7 +422,7 @@ Load-bearing S-IDs: [27], [28], [29], [11], [47].
 | M-31 | Roadmap Commitment Reliability | Say-do ratio: committed roadmap outcomes delivered on time ([17]). | Committed outcomes delivered on time / committed outcomes x 100 | % | Roadmap/portfolio tracker | L | [UNVERIFIED - confirm before use] |
 | M-32 | External Technology Influence / DevRel Reach | Technical brand reach: community contribution, standards participation, field and customer engagement ([39]). | Composite of contribution counts, standards-body roles, talks, and reference engagements | composite | DevRel analytics, contribution and event records | Lag | [UNVERIFIED - confirm before use] |
 
-Load-bearing S-IDs: [30], [31], [32], [45], [17], [39].
+Load-bearing sources: [30], [31], [32], [45], [17], [39].
 
 ## Worked Examples
 
