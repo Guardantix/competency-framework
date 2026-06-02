@@ -23,7 +23,6 @@
   - `./caio-framework/output/caio-framework-part2-assessment-and-metrics.md` (Sections 6-8, target 4,000-5,500 words)
   - `./caio-framework/output/caio-framework-part3-plans-toolkits-references.md` (Sections 9-15 plus the closing Limitations note, target 4,500-6,000 words)
 - The three files form one report. KPI IDs (M-01 to M-24) cited in Part 1 must resolve to their single definition in Part 2, Section 8. Competency IDs C-01 to C-14 and archetype labels A-01 to A-04 are consistent across all three parts.
-- The three files form one report. KPI IDs (M-01 to M-24) cited in Part 1 must resolve to their single definition in Part 2, Section 8. Competency IDs C-01 to C-14 are consistent across all three parts.
 
 **0.3 Orchestration: contract-first, then parallel Opus sub-agents.** Run the full pipeline autonomously; do not stop to ask me to continue between steps. Parallel agents diverge (different competency names, conflicting KPI IDs, ad-hoc citations) unless the shared contracts are fixed first, so the order below is mandatory.
 

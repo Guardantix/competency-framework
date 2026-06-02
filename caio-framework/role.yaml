@@ -64,6 +64,13 @@ crosswalks:
   section_heading: "## Section 5. Crosswalk Tables"
 references:
   section_heading: "## Section 15. References"
+# The four-archetype roster (A-01..A-04) lives in spine/archetypes.yaml and folds into the
+# 6th _shared contract, role-definition.md (view: role_definition) -- not a standalone
+# archetypes.md (cto) or a competencies.md embed (coo). Without this block write_shared_views
+# never loads the roster (arch stays None) and the locked A-ids the notes promise silently
+# vanish from _shared, orphaning spine/archetypes.yaml.
+archetypes:
+  view: role_definition
 # Non-spine chrome for the rendered _shared/*.md contract views. The spine supplies the rows
 # (competencies, metrics, numbered sources, archetype roster, role definition); these blocks
 # supply the preambles and the orchestration metadata the spine does not hold.
@@ -93,7 +100,7 @@ contract_views:
       (enterprise)" (board/executive oversight, policy, accountability) from "model governance /
       MLOps" (the technical lifecycle controls); flag volatile facts with a verification date.
     notes: |
-      The archetype roster below is locked (A-01 to A-04). Every Section 4 competency carries a
+      The archetype roster above is locked (A-01 to A-04). Every Section 4 competency carries a
       one-line archetype-weighting note using these IDs. The report is calibrated to a blended
       A-01 / A-02 CAIO; A-03 and A-04 are weighting modifiers.
   competencies:

@@ -151,12 +151,14 @@ def audit_role(role_yaml: Path) -> list[str]:
     #    "defined" when it appears in §7 in any of the role conventions: bolded
     #    (**M-NN ...**, cio), a leading registry-table cell (| M-NN | ..., cto), or a
     #    heading (#### M-NN ..., coo). Each is a single-definition-in-§7 signal; none is
-    #    matched outside the §7 slice.
+    #    matched outside the §7 slice. The bold/heading forms carry the same (?![\d-]) memo
+    #    guard as the ref scan below, so an OMB memo "M-24-10" inside the §7 slice is not
+    #    read as DEFINING M-24 (the table form already can't: it requires a closing "|").
     last = rc.kpi_last
     sec7 = slice_section(rc.kpi_section, [t for _, t in parts])
-    defined = {int(x) for x in re.findall(r"\*\*M-0*(\d+)", sec7)}
+    defined = {int(x) for x in re.findall(r"\*\*M-0*(\d+)(?![\d-])", sec7)}
     defined |= {int(x) for x in re.findall(r"(?m)^\|\s*M-0*(\d+)\s*\|", sec7)}
-    defined |= {int(x) for x in re.findall(r"(?m)^#{1,6}\s+M-0*(\d+)\b", sec7)}
+    defined |= {int(x) for x in re.findall(r"(?m)^#{1,6}\s+M-0*(\d+)\b(?![\d-])", sec7)}
     for i in range(rc.kpi_first, last + 1):
         if i not in defined:
             fail.append(f"M-{i:02d} not defined in Section {rc.kpi_section}")

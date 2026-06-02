@@ -23,8 +23,8 @@
   - `./{{cfg.role_dir}}/output/{{cfg.part1_file}}` (Sections 1-4, target 6,000-8,000 words)
   - `./{{cfg.role_dir}}/output/{{cfg.part2_file}}` (Sections 5-7, target 4,000-5,500 words)
   - `./{{cfg.role_dir}}/output/{{cfg.part3_file}}` (Sections 8-14 plus the closing Limitations note, target 4,000-5,500 words)
-<!-- END DEFAULT -->
 - The three files form one report. KPI IDs ({{cfg.kpi_range}}) cited in Part 1 must resolve to their single definition in Part 2, Section {{cfg.kpi_section}}. Competency IDs {{cfg.comp_range}} are consistent across all three parts.
+<!-- END DEFAULT -->
 
 **0.3 Orchestration: contract-first, then parallel Opus sub-agents.** Run the full pipeline autonomously; do not stop to ask me to continue between steps. Parallel agents diverge (different competency names, conflicting KPI IDs, ad-hoc citations) unless the shared contracts are fixed first, so the order below is mandatory.
 
