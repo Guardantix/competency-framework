@@ -63,10 +63,10 @@ methodology core (`prompts/_engine/core.md`) plus a per-role delta
 ## The two real commands
 
 There is no build step and no application to run. Two operations matter, both via `make`
-from the `tools/` directory (or the `competency` CLI directly):
+from the **repository root** (the `Makefile` `cd`s into `tools/` for you), or the
+`competency` CLI run directly from `tools/`:
 
 ```bash
-cd tools
 make render ROLE=cio    # spine + prose  ->  output/ three parts + _shared/ views
 make check  ROLE=cio    # pytest + ruff + audit  (the local verification path)
 ```
