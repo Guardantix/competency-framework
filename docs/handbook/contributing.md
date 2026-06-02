@@ -81,8 +81,7 @@ assertions.
 ## Adding or changing a role
 
 Spine/prose/`role.yaml` are the canonical inputs; never hand-edit `output/` or `_shared/*.md`
-(they are rendered). The end-to-end playbook for authoring a *new* role is **adding-a-role**
-(Phase 3). For the field schemas, see [[data-model]].
+(they are rendered). The end-to-end playbook for authoring a *new* role is [[adding-a-role]]. For the field schemas, see [[data-model]].
 
 ## Related
 

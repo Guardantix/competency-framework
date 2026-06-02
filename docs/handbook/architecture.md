@@ -95,7 +95,7 @@ The audit exists because the parts hold together by cross-file referential integ
 
 The integrity rules behind these invariants — never fabricate a source, cite only from the
 locked list, never rename a locked ID, the DORA disambiguation, the Crosswalk Integrity
-Protocol — are covered in **methodology** (Phase 3).
+Protocol — are covered in [[methodology]].
 
 ## 2. The prompt engine
 
@@ -128,8 +128,7 @@ shared measurement space that lets "assess a person → match them to best-fit r
 across roles. Each role's competency carries a binary `maps_to: [CAP-…]` in its spine; the
 library is the inverse (`seeded_by`). With every role mapped, the library is `status:
 stable`. SFIA is license-restricted (only bare codes + a checksummed attestation are
-committed); O\*NET is public-domain and pinned. Full treatment in **capability-layer**
-(Phase 3).
+committed); O\*NET is public-domain and pinned. Full treatment in [[capability-layer]].
 
 ## 4. The QA system (two halves)
 
@@ -144,7 +143,7 @@ Quality is enforced by two complementary checks:
   subagent that re-verifies sources, regulations, and benchmarks live and writes findings;
   `qa-report <role>` validates and renders a report; opt-in `qa-fix` tags drifted/unverifiable
   claims and re-renders. This half is standalone (not wired into `audit` or CI). Full
-  treatment in **research-qa** (Phase 3).
+  treatment in [[research-qa]].
 
 ## Where the design history lives
 

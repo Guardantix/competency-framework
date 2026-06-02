@@ -75,7 +75,7 @@ The `references`, `crosswalks`, and the section-number knobs are a **bounded leg
 bridge** frozen by the six committed outputs — they exist so the migrated roles render
 byte-exact; role #7 inherits the cio shape and sets none of them. The knobs table above is the
 human summary; the authoritative semantics live in the code (`config.py` and the renderers
-under `tools/competency_tools/`). See **roles** (Phase 3) for which role sets what.
+under `tools/competency_tools/`). See [[roles]] for which role sets what.
 
 ## 2. The spine
 
@@ -92,7 +92,7 @@ under `tools/competency_tools/`). See **roles** (Phase 3) for which role sets wh
 | `verification_note` | | authoring metadata |
 | `sid` | | explicit citation number, decoupled from list position (coo) |
 | `marker` | | per-entry §14 label (cto's `[P]`/`[S]`) |
-| `claim_anchor` | | QA gate: does an adjacent figure count as an external claim? `true`/`false`/absent (see **research-qa**, Phase 3) |
+| `claim_anchor` | | QA gate: does an adjacent figure count as an external claim? `true`/`false`/absent (see [[research-qa]]) |
 
 ```yaml
 groups:
@@ -178,7 +178,7 @@ Each **`CrosswalkCell`**:
 
 A `basis: none` cell is the honest empty mapping — it renders the `n/a` / "no public basis"
 trio and must carry no target/confidence/source_key/tag (`validate` enforces this). The
-Crosswalk Integrity Protocol behind these tags lives in **methodology** (Phase 3).
+Crosswalk Integrity Protocol behind these tags lives in [[methodology]].
 
 ```yaml
 - competency: C-01
@@ -259,4 +259,4 @@ invariants hold by construction; the audit is the backstop that proves it on eve
 
 - [[tooling]] — the commands that read and check these files.
 - [[architecture]] — how the inputs flow to output.
-- **roles** (Phase 3) — the per-role differences over this shared model.
+- [[roles]] — the per-role differences over this shared model.
