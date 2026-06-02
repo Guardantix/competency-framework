@@ -452,17 +452,19 @@ Then restructure the archetype/role-definition section of `write_shared_views` (
 
 ```python
     arch = None
+    view = rc.archetypes.get("view") if rc.archetypes else None
     if rc.archetypes:
         arch = load_archetypes(rc.spine_path("archetypes.yaml"))
-        view = rc.archetypes.get("view")
         if view == "embedded":
             rendered = render_archetypes_view(arch, cv.get("archetypes", {}))
             views["competencies.md"] = views["competencies.md"].rstrip() + "\n\n" + rendered
         elif view != "role_definition":   # "separate" (default) -> standalone file
             views["archetypes.md"] = render_archetypes_view(arch, cv.get("archetypes", {}))
         # view == "role_definition": roster folds into role-definition.md below
-    if "role_definition" in cv:
-        views["role-definition.md"] = render_role_definition_view(arch, cv["role_definition"])
+    # Emit when archetypes route here OR the role declares the chrome; a view:
+    # role_definition role missing the chrome must still get role-definition.md.
+    if view == "role_definition" or "role_definition" in cv:
+        views["role-definition.md"] = render_role_definition_view(arch, cv.get("role_definition", {}))
 ```
 
 - [ ] **Step 4: Run it, verify it passes.**

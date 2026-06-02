@@ -68,6 +68,8 @@ The core's OUTPUT SPEC is monolithic 14-section prose with inline numbering; the
 
 > Mechanism note: the exact splice (override-block vs. token) is a writing-plans decision; the **requirement** is "a divergent role supplies its own section scaffold; cio stays byte-identical."
 
+> **Known gap (deferred to PR 2).** The `output_spec`/`shared_contracts` overrides cover the OUTPUT SPEC and the contracts enumeration, but section-number cross-references in the core's **methodology prose** are still hard-coded *outside* any override region: the "one report" integrity rule (`core.md` ~L27: "Part 2, Section 7"), the Step 3/4 reconciliation (~L40–41: "Section 14"), and the de-dup-by-reference rule (~L67: "Section 7" / "Section 12"). For cio these are correct (KPI §7, References §14, failure modes §12), so PR 1 stays byte-identical; but caio's §8/§15/§13 numbering would make those lines contradict caio's overridden output spec. **PR 2 parameterizes them as `cfg` tokens** (`Section {{cfg.kpi_section}}` / `{{cfg.references_section}}` + a failure-modes section token, defaulting to cio's 7/14/12) when caio's full section map is concrete — keeping the byte oracle green. Surfaced in the PR #37 review (Codex).
+
 ### 3.6 What PR 1 does *not* touch
 `ROLES`/`_role_maps` (would break A9), the capability library, and any caio file. The `competency_sources.py` `len(comps) != 14` invariant is left as-is — **caio is authored with exactly 14 competencies** (within the legacy's 12–14 target), so the invariant never trips.
 
@@ -84,7 +86,7 @@ The repo's contract-first → fan-out → reconcile pipeline, writing the new sh
 *Alternative considered:* single-author sequential drafting — rejected as slower and off the house pattern; the contract-first lock is what stops parallel agents from diverging.
 
 ### 4.2 `role.yaml` (caio specifics)
-`citation_style: numeric`; `competency_range: C-01..C-14`; `kpi_range` per the registry (20–30 metrics); `kpi_section: 8`; `references_section: 15`; three `parts` (§1–5 / §6–8 / §9–15 + Limitations) with the `§5:crosswalks` and `§15:generated` tokens; `archetypes: {view: role_definition}` (the roster folds into `_shared/role-definition.md` — no standalone `archetypes.md`, matching the 6th-contract design in §3.4); `crosswalks:` **left at canonical defaults** (role #6 sets no legacy knobs — generated tag builder, `## Section 5. …` via `section_heading`); `references.section_heading: "## 15) References"`; `contract_views` including the new `role_definition` chrome; `forbidden_dashes` as standard.
+`citation_style: numeric`; `competency_range: C-01..C-14`; `kpi_range` per the registry (20–30 metrics); `kpi_section: 8`; `references_section: 15`; three `parts` (§1–5 / §6–8 / §9–15 + Limitations) with the `§5:crosswalks` and `§15:generated` tokens; `archetypes: {view: role_definition}` (the roster folds into `_shared/role-definition.md` — no standalone `archetypes.md`, matching the 6th-contract design in §3.4); `crosswalks:` mostly canonical defaults (generated tag builder; role #6 sets none of the *format* knobs) **except `section_heading: "## Section 5. Crosswalk Tables"`** — the `§5:crosswalks` token number is display-only, so without this override the heading falls back to the default `## Section 4. Crosswalk Tables` inside the §5 slot; `references.section_heading: "## 15) References"`; `contract_views` including the new `role_definition` chrome; `forbidden_dashes` as standard.
 - **Term rules.** Encode as `term_rules` only bans that cannot false-fire. Bare "CAIO" and bare "AI governance" are *too pervasive* to hard-ban (exactly how cto leaves Platform/Architecture-sense as soft prose, not a containment rule) → they stay **style/delta guidance**, not mechanical rules. Any cleanly-bannable disambiguation (if one survives authoring) goes in `term_rules`; otherwise the list is empty.
 
 ### 4.3 Prompt-delta (`prompts/_deltas/caio.md`)
@@ -108,7 +110,7 @@ CLAUDE.md (caio paragraph alongside the five roles; note the 15-section/§2/role
 | Decision | Choice | Why |
 |---|---|---|
 | Competency count | **exactly 14** | within legacy 12–14; leaves the `!= 14` corpus invariant untouched |
-| Archetypes | **A-01..A-04, separate view** | cto's proven pattern; §2 needs the standalone roster |
+| Archetypes | **A-01..A-04, `role_definition` view** | the roster folds into the 6th contract `role-definition.md` (§3.4/§4.2); no standalone `archetypes.md` |
 | Citations | **numeric `[n]`** | legacy caio uses footnote `[1],[2]` |
 | Maturity tag | **first-class optional `Metric` field** | the issue's named schema gap; renders only when present |
 | Bare-term bans | **soft prose, not `term_rules`** | "CAIO"/"AI governance" too pervasive to hard-ban without false-failing |
