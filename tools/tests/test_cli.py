@@ -42,9 +42,8 @@ def test_validate_prose_citations_flags_positional_and_unknown(tmp_path):
 
 
 def test_kpi_maturity_problems_flags_unknown_and_accepts_valid():
-    from competency_tools.models import Metric
-
     from competency_tools.cli import kpi_maturity_problems
+    from competency_tools.models import Metric
 
     m_bogus = Metric("M-01", "One", "d", "u", "L", "C-01", maturity="Bogus")
     m_emerging = Metric("M-02", "Two", "d", "u", "L", "C-01", maturity="Emerging")

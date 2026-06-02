@@ -2,7 +2,8 @@
 # Tight KPI-binding verifier. Checks only DIRECT bindings, two forms:
 #   "M-NN <canonical phrase>"   and   "<canonical phrase> (M-NN)"
 # Uses a NAMED group for the id and non-capturing groups in phrases.
-import re, pathlib
+import re
+import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "output"
 WHOLE = "\n".join((OUT/f).read_text(encoding="utf-8") for f in [

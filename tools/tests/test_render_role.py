@@ -88,6 +88,7 @@ def test_rendered_parts_have_no_unconverted_citation_keys():
 def test_load_role_reads_crosswalks_block(tmp_path):
     """The optional crosswalks: format block loads as a dict; absent -> {}."""
     import yaml
+
     from competency_tools.config import load_role
     base = {
         "id": "r", "title": "R", "version": "v1", "date": "2026-05-29",
@@ -111,6 +112,7 @@ def test_part_tokens_match_any_section_number(tmp_path):
     # A role using §5:crosswalks / §15:generated must dispatch to the crosswalk and
     # references renderers, not be treated as a prose filename.
     import yaml
+
     from competency_tools.render import render_role
     role_dir = tmp_path / "x-framework"
     (role_dir / "spine").mkdir(parents=True)
