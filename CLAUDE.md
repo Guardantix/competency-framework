@@ -62,8 +62,9 @@ root** (the `Makefile` lives at root and each target `cd`s into `tools/`); run t
   from `spine/crosswalks.yaml` and `spine/sources.yaml`. `maps_to` (capability IDs) is never
   rendered into `output/` — `audit` fails if a `CAP-` token leaks into `output/` or `_shared/`.
 - **`make check ROLE=<role>` is the verification gate** (pytest + ruff + audit). **There is no
-  test CI** — the only workflow is the `@claude` mention bot. Run `make check` locally before
-  every PR. After editing the prompt core/delta, re-run `prompt <role>` (a byte-oracle test
+  test CI** — the only Actions workflow is the `@claude` mention bot, though opened PRs also get
+  an automated review from the Codex bot (`chatgpt-codex-connector`, a GitHub App, not in
+  `.github/workflows/`). Run `make check` locally before every PR. After editing the prompt core/delta, re-run `prompt <role>` (a byte-oracle test
   pins each assembled prompt). `validate <role>` and the `qa-*` family are separate; see the
   tooling note.
 - **Do not casually re-run the frozen scripts** under `*/_scratch/` (`_assemble.py`,
