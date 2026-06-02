@@ -7,7 +7,7 @@ back to the design briefs under `docs/architecture/` and the specs under
 `docs/superpowers/specs/`.
 
 New to the vocabulary? Read [[glossary]] alongside this. For the field-level schema see
-**data-model** (Phase 2).
+[[data-model]].
 
 ## The one idea to hold
 

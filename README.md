@@ -76,8 +76,8 @@ make check  ROLE=cio    # pytest + ruff + audit  (the local verification path)
 - **`make check ROLE=<role>`** runs the full local verification: the pytest suite, `ruff`,
   and the integrity `audit`. **There is no test CI** — `make check` is the gate.
 
-See [getting started](docs/handbook/getting-started.md) for setup; the full command
-reference lives in [`tools/README.md`](tools/README.md) (being folded into the handbook).
+See [getting started](docs/handbook/getting-started.md) for setup and
+[tooling](docs/handbook/tooling.md) for the full command reference.
 
 ## Repository map
 

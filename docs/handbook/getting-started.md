@@ -65,8 +65,7 @@ make check ROLE=cio
 
 A green run ends with the test suite passing, `All checks passed!` from ruff, and
 `AUDIT RESULT: PASS`. **There is no test CI** — this command is the gate, run locally before
-every PR. (The only GitHub workflow is the `@claude` mention bot; see **contributing**,
-Phase 2.)
+every PR. (The only GitHub workflow is the `@claude` mention bot; see [[contributing]].)
 
 ## 5. Render a framework
 
@@ -95,5 +94,5 @@ any of `cio cto cpo ciso coo caio`.
 | `make prompt ROLE=<role>` | assemble the master prompt from core + delta |
 | `make capabilities ROLE=<role>` | validate the capability layer for the role |
 
-The full reference — including `validate`, the `qa-*` family, and every CLI flag — lands in
-**tooling** (Phase 2). For now, `tools/README.md` is the authoritative command list.
+The full reference — including `validate`, the `qa-*` family, and every CLI flag — is in
+[[tooling]].
