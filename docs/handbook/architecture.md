@@ -1,0 +1,163 @@
+# Architecture
+
+The whole system on one page. Four subsystems turn structured data into board-ready
+documents: the **render pipeline**, the **prompt engine**, the **capability layer**, and the
+**QA system**. This note is the living overview; for *why* each decision was made it links
+back to the design briefs under `docs/architecture/` and the specs under
+`docs/superpowers/specs/`.
+
+New to the vocabulary? Read [[glossary]] alongside this. For the field-level schema see
+**data-model** (Phase 2).
+
+## The one idea to hold
+
+**A role is data plus prose, rendered — and the three output parts are one document.** The
+canonical inputs are a per-role `role.yaml` (run-config), a structured `spine/` (the
+corpus), and `prose/` (long-form section drafts). Everything a reader sees — the three
+`output/` parts and the `_shared/` contract views — is *rendered* from those inputs. You do
+not hand-edit `output/`; you edit the spine or prose and re-render.
+
+## Pipeline diagram
+
+```mermaid
+flowchart TD
+    subgraph authoring["Prompt engine (how a role is generated)"]
+        core["prompts/_engine/core.md<br/>(role-agnostic methodology)"]
+        delta["prompts/_deltas/{role}.md<br/>(per-role seeds)"]
+        cfg1["role.yaml run-config"]
+        core --> asm["competency prompt {role}"]
+        delta --> asm
+        cfg1 --> asm
+        asm --> master["prompts/{role}-framework.md<br/>(assembled master prompt)"]
+        master -. "human runs it (research)" .-> spine
+        master -. "human runs it (research)" .-> prose
+    end
+
+    subgraph inputs["Canonical inputs (per role)"]
+        cfg["role.yaml<br/>IDs · ranges · parts · chrome"]
+        spine["spine/*.yaml<br/>sources · kpi-registry · competencies · crosswalks · archetypes"]
+        prose["prose/*.md<br/>section drafts, cited by source key"]
+    end
+
+    cfg --> render["competency render {role}"]
+    spine --> render
+    prose --> render
+
+    render --> parts["output/ — 3 parts<br/>Part 1 §1-4 · Part 2 §5-7 · Part 3 §8-14 + Limitations"]
+    render --> shared["_shared/*.md<br/>locked contract views (regenerated)"]
+
+    spine -. "maps_to" .-> caps["capabilities/<br/>role-agnostic capability library<br/>(SFIA 9 / O*NET anchored)"]
+
+    subgraph qa["QA (two halves)"]
+        audit["competency audit {role}<br/>(static integrity)"]
+        qaprep["qa-prep → worklist"]
+        rqa["/research-qa skill<br/>(live web re-verification)"]
+        qarep["qa-report → report"]
+        qaprep --> rqa --> qarep
+    end
+
+    parts --> audit
+    shared --> audit
+    spine --> qaprep
+    prose --> qaprep
+```
+
+## 1. The render pipeline (the regeneration path)
+
+`competency render <role>` (a.k.a. `make render ROLE=<role>`) reads `role.yaml` + `spine/*`
++ `prose/*` and writes:
+
+- **`output/` — the three parts.** Part 1 (Framework and Crosswalks, §1–4), Part 2
+  (Assessment and Metrics, §5–7), Part 3 (Plans, Toolkits and References, §8–14 + a
+  Limitations note). Section 4 (the crosswalk tables) and Section 14 (the numbered
+  References) are *generated* — Section 4 from `spine/crosswalks.yaml` (the `§4:crosswalks`
+  part token), Section 14 from `spine/sources.yaml` (the `§14:generated` token) — so they
+  cannot drift from the data.
+- **`_shared/*.md` — the locked contract views.** `competencies.md`, `kpi-registry.md`,
+  `sources.md`, `style.md`, and (per role) `archetypes.md` / `role-definition.md`. These are
+  regenerated from the same spine plus `role.yaml`'s `contract_views` chrome, so the
+  contracts can never drift from the YAML.
+
+Stable, non-positional IDs are canonical: competencies are `C-01…`, metrics `M-01…`,
+archetypes `A-01…`, and sources are keyed by slug. Numeric `[n]` citations are a *render-time*
+concern — source keys in prose are mapped to numbers when the parts are rendered. This is
+why the **round-trip is the core invariant**: render on a clean checkout produces no diff,
+because the committed `output/` is exactly what the inputs render to.
+
+### Why three parts are one document
+
+The audit exists because the parts hold together by cross-file referential integrity:
+
+- A **KPI ID** cited anywhere (e.g. `M-12`) resolves to its single definition in **Part 2
+  §7**. KPIs are defined once and referenced by ID everywhere else.
+- **Competency IDs** (`C-01…`) are consistent across all three parts.
+- A **citation** (`[n]`) resolves to a numbered entry in **Part 3 §14**.
+
+The integrity rules behind these invariants — never fabricate a source, cite only from the
+locked list, never rename a locked ID, the DORA disambiguation, the Crosswalk Integrity
+Protocol — are covered in **methodology** (Phase 3).
+
+## 2. The prompt engine
+
+The master research prompt that *generates* a role is itself assembled, not hand-written.
+`competency prompt <role>` (`make prompt ROLE=<role>`) assembles
+`prompts/<role>-framework.md` from:
+
+- **`prompts/_engine/core.md`** — the role-agnostic methodology (orchestration pipeline,
+  integrity rules, dispatch preamble, the 14-section output frame), with `{{cfg.*}}` and
+  `{{delta.*}}` placeholders, and
+- **`prompts/_deltas/<role>.md`** — the per-role seeds (persona, competency candidates,
+  regulatory landscape, benchmark sources, role-integrity rules) in 12 standard blocks, some
+  with DEFAULT-region overrides where a role's structure diverges from the core baseline.
+
+**All six roles** are now assembled this way; the per-role `prompts/<role>-framework.md` is a
+*generated* artifact — edit `core` and the delta, not the assembled file. Each assembled
+prompt is pinned byte-for-byte by `tests/test_prompt_engine.py`, so a stale edit that forgets
+to re-run `competency prompt <role>` fails the test suite.
+
+> **The assembled prompt is the methodology of record, not a regeneration shortcut.** Running
+> it by hand produces a *new* research draft; it does **not** reproduce the committed
+> `output/`. The regeneration path is always `render`.
+
+## 3. The capability layer
+
+`capabilities/` is a versioned, role-agnostic library that clusters the six roles'
+84 competencies into ~31 **capabilities** (`CAP-<kebab>` IDs), each seeded by ≥2 roles and
+anchored to **SFIA 9** skill codes (with **O\*NET** for ops/leadership gaps). It is the
+shared measurement space that lets "assess a person → match them to best-fit roles" compute
+across roles. Each role's competency carries a binary `maps_to: [CAP-…]` in its spine; the
+library is the inverse (`seeded_by`). With every role mapped, the library is `status:
+stable`. SFIA is license-restricted (only bare codes + a checksummed attestation are
+committed); O\*NET is public-domain and pinned. Full treatment in **capability-layer**
+(Phase 3).
+
+## 4. The QA system (two halves)
+
+Quality is enforced by two complementary checks:
+
+- **Static integrity — `audit`.** Mechanically checks the rendered output and `_shared/`
+  views: forbidden dashes, banned bare terms (e.g. "DORA"), KPI/competency ID resolution,
+  citation resolution, the KPI-phrase→`M-id` binding, and capability-token containment. Part
+  of `make check`.
+- **Live re-verification — the research-QA agent.** `qa-prep <role>` builds a deterministic,
+  hashed work-list from the sources and prose; the `/research-qa` skill dispatches a web
+  subagent that re-verifies sources, regulations, and benchmarks live and writes findings;
+  `qa-report <role>` validates and renders a report; opt-in `qa-fix` tags drifted/unverifiable
+  claims and re-renders. This half is standalone (not wired into `audit` or CI). Full
+  treatment in **research-qa** (Phase 3).
+
+## Where the design history lives
+
+This note is the *living* overview. The reasoning behind the architecture is recorded in:
+
+- [`docs/architecture/2026-05-30-data-model-and-prompt-engine-brief.md`](../architecture/2026-05-30-data-model-and-prompt-engine-brief.md)
+  — the decisions brief (canonical spine, capability layer, render pipeline, prompt engine).
+- `docs/superpowers/specs/` — the detailed designs (capability layer, Phase-2 foundation,
+  caio native authoring, research-QA agent, crosswalk structuring, citation/heading
+  unification).
+- `docs/superpowers/plans/` — the corresponding implementation plans.
+
+## Related
+
+- [[getting-started]] — set up and run the pipeline.
+- [[glossary]] — the terms used above.
