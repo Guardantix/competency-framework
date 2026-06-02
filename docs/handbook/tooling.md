@@ -70,7 +70,7 @@ list. Part of `make check`.
   `stable`, it prints that the role is not yet certified publishable.
 
 It also prints a **NOTICE** for any source cited next to a claim-shaped figure but left
-`claim_anchor`-untagged (a possible missed external claim — see **research-qa**, Phase 3).
+`claim_anchor`-untagged (a possible missed external claim — see [[research-qa]]).
 
 ### Live research QA
 
@@ -106,7 +106,7 @@ deterministically from the pinned public-domain O\*NET export.
 attestation against the licensed SFIA export in the gitignored `capabilities/_sfia-licensed/`;
 `--refresh` rewrites the attestation.
 
-Full treatment of the capability layer is in **capability-layer** (Phase 3).
+Full treatment of the capability layer is in [[capability-layer]].
 
 ## The verification path (and the CI caveat)
 

@@ -52,7 +52,7 @@ An agent-declared tag (`external` | `internal`) on a research-QA `stat`/`claim` 
 `external` (the default) is a web-verifiable benchmark to re-check live; `internal` is a
 non-web framework value (a target, a worked-example result, an illustrative figure) that must
 not be tagged or "verified". The guard keeps `qa-fix` from ever tagging a canonical internal
-value. See **research-qa** (Phase 3).
+value. See [[research-qa]].
 
 ### Competency (`C-NN`)
 
@@ -219,4 +219,4 @@ resolves, each table covers its competencies, the prose-citation gate, KPI matur
 
 The deterministic, content-hashed QA work-list built by `qa-prep <role>` from
 `spine/sources.yaml` + `prose/*.md` — the input the `/research-qa` agent verifies. Hashing
-pins findings to the exact inputs they were generated against. See **research-qa** (Phase 3).
+pins findings to the exact inputs they were generated against. See [[research-qa]].

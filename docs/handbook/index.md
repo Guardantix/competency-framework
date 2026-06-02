@@ -34,14 +34,14 @@ This handbook serves three audiences with cross-linked notes:
 - [[contributing]] — branch/PR discipline, the "staleness is the branch's job" rule, git
   conventions, `ruff` + pre-commit, the CI caveat.
 
-## Deep dives *(added in Phase 3)*
+## Deep dives
 
-- **methodology** — the contract-first → parallel fan-out research method and the
+- [[methodology]] — the contract-first → parallel fan-out research method and the
   non-negotiable integrity rules.
-- **roles** — how the six roles differ structurally over the shared section spine.
-- **adding-a-role** — the playbook for authoring the next role natively.
-- **research-qa** — the live follow-up-research QA agent.
-- **capability-layer** — the role-agnostic capability library and its SFIA 9 / O\*NET
+- [[roles]] — how the six roles differ structurally over the shared section spine.
+- [[adding-a-role]] — the playbook for authoring the next role natively.
+- [[research-qa]] — the live follow-up-research QA agent.
+- [[capability-layer]] — the role-agnostic capability library and its SFIA 9 / O\*NET
   anchoring.
 
 ## Design history (not part of the handbook)
@@ -53,6 +53,4 @@ not duplicate them.
 
 ---
 
-*The handbook is built out in phases (this is the issue-#47 doc suite). Notes tagged
-`(Phase 2)` / `(Phase 3)` are linked here as they land; every note that exists is reachable
-from this page.*
+*Every note in the handbook is reachable from this page. If you add a note, link it here.*
