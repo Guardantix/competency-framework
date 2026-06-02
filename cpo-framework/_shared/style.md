@@ -19,7 +19,7 @@ This file governs all `_scratch/` output. Violations are caught and fixed in the
 - Other roles spelled in full on first use: CTO, CISO, CDO, CAIO, CRO, CHRO.
 
 ## 4. Citations
-- Cite by **source ID** from `sources.md`, written in square brackets: `[S-01]`, `[S-12]`. The orchestrator converts these to numbered footnotes [1], [2] when assembling Section 14. Do NOT invent your own footnote numbers.
+- Cite by **source key** from `sources.md`, written in square brackets: `[svpg]`, `[build-trap]`. The renderer converts these to numbered footnotes `[1]`, `[2]` for Section 14. Do NOT invent your own footnote numbers.
 - If you believe you need a source that is not in `sources.md`, do NOT WebFetch or invent it. List it in your return manifest under "sources I could not find in sources.md" with the specific claim it supports, and the orchestrator will verify and add it. Sub-agents perform ZERO independent web research.
 - Never fabricate a URL, date, statistic, or framework version. If a figure is not backed by a source in `sources.md`, write the claim with `[UNVERIFIED - confirm before use]` rather than inventing support.
 
@@ -40,6 +40,6 @@ This file governs all `_scratch/` output. Violations are caught and fixed in the
 
 ## 8. Formatting
 - GitHub-flavored Markdown. Tables must render cleanly (header row, separator row, consistent column counts).
-- Use `[S-NN]` inline after the claim or at the end of a table block ("Most load-bearing sources: [S-01], [S-04], [S-09]").
+- Use `[key]` inline after the claim or at the end of a table block ("Most load-bearing sources: [svpg], [build-trap], [pragmatic]").
 - Numbered action lists where the spec asks for "a numbered action plan."
 - Define jargon in the Section 13 glossary rather than inline.
