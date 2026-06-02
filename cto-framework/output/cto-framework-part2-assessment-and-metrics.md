@@ -91,7 +91,7 @@ Scores are only as credible as the artifacts behind them. Request and inspect:
 
 Cross-check what the artifacts claim against the heatmap scores; unsupported scores drop a level.
 
-Load-bearing S-IDs: [S-01], [S-02], [S-06], [S-19], [S-36].
+Load-bearing S-IDs: [1], [2], [6], [20], [37].
 
 # 6) Interview / Reflection Question Bank
 
@@ -219,7 +219,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 4. (Behavioral) Describe a reliability or capacity failure you owned. What did the infrastructure-as-code and SRE posture look like before versus after?
 5. (Situational) Cloud spend is rising faster than revenue. Where do you look first, and what do you change without hurting reliability?
 
-**What a great answer includes.** Treats the platform as a product with internal customers, an explicit service posture, and an adoption mandate rather than a mandate to migrate (Team Topologies platform team, X-as-a-Service [S-15]). References CNCF platform maturity aspects and levels [S-43], infrastructure as code, and SRE primitives (SLOs, error budgets, toil [S-19]). Connects to M-20 platform adoption rate (leading) and M-21 onboarding time-to-first-commit (leading) as evidence the road is paved, and M-09 SLO attainment (leading and lagging) plus M-14 cloud unit cost (lagging) as the reliability and economics counterweights. On cost, names FinOps as a partnership and normalizes spend to a business unit, not absolute dollars [S-20].
+**What a great answer includes.** Treats the platform as a product with internal customers, an explicit service posture, and an adoption mandate rather than a mandate to migrate (Team Topologies platform team, X-as-a-Service [16]). References CNCF platform maturity aspects and levels [42], infrastructure as code, and SRE primitives (SLOs, error budgets, toil [20]). Connects to M-20 platform adoption rate (leading) and M-21 onboarding time-to-first-commit (leading) as evidence the road is paved, and M-09 SLO attainment (leading and lagging) plus M-14 cloud unit cost (lagging) as the reliability and economics counterweights. On cost, names FinOps as a partnership and normalizes spend to a business unit, not absolute dollars [21].
 
 **Red-flag answers.** Platform as a top-down rewrite with no adoption measure; multi-cloud chosen for resume value rather than a named risk; cost cut by throttling reliability; "platform" used as a bare term across cloud substrate, internal developer platform, and platform business model without distinguishing them (style.md jargon discipline).
 
@@ -235,7 +235,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 4. (Behavioral) Describe how you embedded security into the SDLC rather than bolting it on. What did developers actually do differently?
 5. (Situational) A critical vulnerability lands in a widely used dependency. Walk me through the first 24 hours.
 
-**What a great answer includes.** Reliability framed as engineered, not heroic: SLOs and error budgets governing release pace [S-19], M-09 SLO attainment and M-04 failed-deployment recovery time as the operational pair, M-11 incident frequency and M-10 escaped-defect and rework rate as quality lag. Security-by-design owned in the product and SDLC (NIST SSDF practice groups [S-18], SLSA build provenance [S-21], OpenSSF Scorecard [S-22]) with the broad security program named as a CISO partnership. Tracks M-12 critical-vulnerability remediation time (leading) and M-13 supply-chain integrity (leading: SBOM coverage, SLSA level, Scorecard). A strong vulnerability answer assumes an SBOM already exists [S-24] so blast radius is known in minutes, not days.
+**What a great answer includes.** Reliability framed as engineered, not heroic: SLOs and error budgets governing release pace [20], M-09 SLO attainment and M-04 failed-deployment recovery time as the operational pair, M-11 incident frequency and M-10 escaped-defect and rework rate as quality lag. Security-by-design owned in the product and SDLC (NIST SSDF practice groups [19], SLSA build provenance [22], OpenSSF Scorecard [23]) with the broad security program named as a CISO partnership. Tracks M-12 critical-vulnerability remediation time (leading) and M-13 supply-chain integrity (leading: SBOM coverage, SLSA level, Scorecard). A strong vulnerability answer assumes an SBOM already exists [25] so blast radius is known in minutes, not days.
 
 **Red-flag answers.** MTTR worship with no error-budget discipline; security gates that the team routes around; postmortems that name a person, not a system; claiming to own the whole security program rather than security-by-design plus a CISO partnership (calibration boundary).
 
@@ -251,7 +251,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 4. (Behavioral) Tell me about a vendor relationship you renegotiated or exited. What leverage did you build beforehand?
 5. (Situational) Legal flags license risk in your dependency tree the week before a fundraise. What do you do?
 
-**What a great answer includes.** Sourcing as portfolio economics, not procurement: M-18 technology-bet ROI and M-14 cloud unit cost (both lagging) framing the decision, M-13 supply-chain integrity (leading) governing what enters the estate. Open-source strategy with an OSPO posture, contribution as well as consumption, and supply-chain integrity via SBOM, SLSA, and Scorecard [S-21][S-22][S-24]. Due diligence that probes architecture debt, key-person risk, license exposure, and security posture, not just feature lists. License risk handled as a continuous engineered control, not a fire drill.
+**What a great answer includes.** Sourcing as portfolio economics, not procurement: M-18 technology-bet ROI and M-14 cloud unit cost (both lagging) framing the decision, M-13 supply-chain integrity (leading) governing what enters the estate. Open-source strategy with an OSPO posture, contribution as well as consumption, and supply-chain integrity via SBOM, SLSA, and Scorecard [22][23][25]. Due diligence that probes architecture debt, key-person risk, license exposure, and security posture, not just feature lists. License risk handled as a continuous engineered control, not a fire drill.
 
 **Red-flag answers.** Buy decisions justified only by upfront price with no exit cost or lock-in analysis; open source treated as free with no provenance or maintenance plan; vendor lock-in entered with no leverage or exit; license risk discovered, not monitored.
 
@@ -267,7 +267,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 4. (Behavioral) Tell me about a stream-aligned team you overloaded. How did you detect the cognitive-load ceiling and recover?
 5. (Situational) Two senior leaders both claim ownership of a critical platform. How do you resolve decision rights?
 
-**What a great answer includes.** Conway's Law used deliberately as a design lever (inverse Conway maneuver) [S-17], boundaries set by Team Topologies team types and interaction modes with explicit cognitive-load limits [S-15], and a product operating model where teams own outcomes [S-16]. Reorgs sequenced to architecture seams. Metrics: M-07 DXI and M-20 platform adoption (leading), M-25 time-to-market and M-22 regretted attrition (lagging) as the counterbalanced confirmation that the design compounds. Operating-model patterns cross-reference Section 9 rather than being recited.
+**What a great answer includes.** Conway's Law used deliberately as a design lever (inverse Conway maneuver) [18], boundaries set by Team Topologies team types and interaction modes with explicit cognitive-load limits [16], and a product operating model where teams own outcomes [17]. Reorgs sequenced to architecture seams. Metrics: M-07 DXI and M-20 platform adoption (leading), M-25 time-to-market and M-22 regretted attrition (lagging) as the counterbalanced confirmation that the design compounds. Operating-model patterns cross-reference Section 9 rather than being recited.
 
 **Red-flag answers.** Reorg on the chart while ignoring architecture seams; standing up a platform team with no service posture; overloading stream-aligned teams; ownership disputes resolved by politics rather than written decision rights.
 
@@ -283,7 +283,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 4. (Behavioral) Describe building a leadership bench. Who did you develop, and how deep was your succession when you left?
 5. (Situational) You must cut hiring 30 percent but protect growth. What do you protect, and what do you cut?
 
-**What a great answer includes.** Parallel staff-plus and management tracks so senior individual contributors advance without managing [S-51][S-52], calibrated leveling, and an SFIA-informed critical-skills map [S-36]. Developer experience treated as a retention lever, not only a delivery lever [S-06]. Metrics: M-24 succession and bench coverage, M-21 onboarding time-to-first-commit, and M-07 DXI (leading); M-22 regretted attrition and M-23 talent density and critical-skills coverage (lagging). Attrition diagnosed as a leadership and DevEx problem, with named causes, not blamed on the market.
+**What a great answer includes.** Parallel staff-plus and management tracks so senior individual contributors advance without managing [50][51], calibrated leveling, and an SFIA-informed critical-skills map [37]. Developer experience treated as a retention lever, not only a delivery lever [6]. Metrics: M-24 succession and bench coverage, M-21 onboarding time-to-first-commit, and M-07 DXI (leading); M-22 regretted attrition and M-23 talent density and critical-skills coverage (lagging). Attrition diagnosed as a leadership and DevEx problem, with named causes, not blamed on the market.
 
 **Red-flag answers.** A management-only ladder; hero dependence with no successor; attrition explained away by "the market"; hiring cuts that gut the bench or the platform that protects everyone else's velocity.
 
@@ -299,7 +299,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 4. (Behavioral) Tell me about a technical risk you escalated to the board. How did you frame it?
 5. (Situational) New regulation lands with phased deadlines. How do you turn it into an engineered control set, not a legal sign-off?
 
-**What a great answer includes.** A control backbone (NIST CSF 2.0 with the Govern function [S-23]) and the NIST AI RMF functions applied to AI systems with model cards and evals for generative AI [S-26][S-27], ideally with ISO/IEC 42001 management-system discipline [S-28] and a control map against applicable regimes (EU AI Act phased obligations [S-29]). Metrics: M-28 AI governance coverage, M-29 regulatory and compliance readiness, M-12 vulnerability remediation time, and M-13 supply-chain integrity, all leading. Governance that accelerates delivery, with CIO, CISO, and CAIO partnership boundaries named in writing.
+**What a great answer includes.** A control backbone (NIST CSF 2.0 with the Govern function [24]) and the NIST AI RMF functions applied to AI systems with model cards and evals for generative AI [27][28], ideally with ISO/IEC 42001 management-system discipline [29] and a control map against applicable regimes (EU AI Act phased obligations [30]). Metrics: M-28 AI governance coverage, M-29 regulatory and compliance readiness, M-12 vulnerability remediation time, and M-13 supply-chain integrity, all leading. Governance that accelerates delivery, with CIO, CISO, and CAIO partnership boundaries named in writing.
 
 **Red-flag answers.** Governance theater with forums but no decision rights; bolt-on AI governance with no evals or model cards; regulation treated as one-time legal sign-off; claiming sole ownership of enterprise AI and security governance rather than the partnership model.
 
@@ -315,7 +315,7 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 4. (Behavioral) Describe a roadmap commitment you had to renegotiate. How did you protect your say-do ratio?
 5. (Situational) A flagship launch will slip a quarter. How and when do you tell the board?
 
-**What a great answer includes.** Technology framed as business outcomes for the CEO, board, CPO, and CFO, with a defensible roadmap say-do ratio. Metrics: M-30 executive technology confidence index and M-31 roadmap commitment reliability (leading), M-32 external technology influence and DevRel reach and M-26 innovation portfolio yield (lagging and leading) as confirmation influence converts to outcomes [S-46]. For A-02, a deliberate external-influence and developer-relations posture (community, standards, field engagement) [S-38]; for A-04, an IP and differentiation narrative usable in diligence [S-53].
+**What a great answer includes.** Technology framed as business outcomes for the CEO, board, CPO, and CFO, with a defensible roadmap say-do ratio. Metrics: M-30 executive technology confidence index and M-31 roadmap commitment reliability (leading), M-32 external technology influence and DevRel reach and M-26 innovation portfolio yield (lagging and leading) as confirmation influence converts to outcomes [45]. For A-02, a deliberate external-influence and developer-relations posture (community, standards, field engagement) [39]; for A-04, an IP and differentiation narrative usable in diligence [52].
 
 **Red-flag answers.** Board updates in engineering detail rather than business outcomes; over-committing the roadmap to please peers, then eroding say-do; chasing external visibility while internal delivery confidence falls; surfacing a slip late rather than early.
 
@@ -329,11 +329,11 @@ Use these as an interview guide for hiring, a 360 prompt set, or a self-reflecti
 
 This section is the single source of truth for every metric ID (M-ID) referenced anywhere in this report. Section 3 references metrics by M-ID only and never redefines them. Each M-ID below carries a stable identifier, name, definition, formula, unit, operational data source, a leading-versus-lagging tag, and a typical range with citation where one exists. The leading/lagging tags are carried verbatim from the locked kpi-registry; some metrics legitimately serve as both (for example M-09 and M-26).
 
-A note on the "Typical range" column. The master source registry documents the structure of recognized frameworks (DORA, SPACE, DevEx, DX Core 4, SRE, FinOps, NIST, and others); it does not contain numeric benchmark thresholds. The widely quoted DORA Elite/High/Medium/Low performance tiers (for example "lead time under one hour") were dropped in the 2025 DORA edition, which reframed around AI-assisted software development and seven team archetypes ([S-01]). For that reason most ranges below are tagged [UNVERIFIED - confirm before use]: state your own current, locally relevant target at cite-time rather than importing a remembered industry number. The exceptions are the few metrics backed by the DX Core 4 2024 benchmark release (M-03, M-06, M-08), which carry verified 2024 figures ([S-54]). Definitions and formulas, by contrast, trace cleanly to the framework S-IDs.
+A note on the "Typical range" column. The master source registry documents the structure of recognized frameworks (DORA, SPACE, DevEx, DX Core 4, SRE, FinOps, NIST, and others); it does not contain numeric benchmark thresholds. The widely quoted DORA Elite/High/Medium/Low performance tiers (for example "lead time under one hour") were dropped in the 2025 DORA edition, which reframed around AI-assisted software development and seven team archetypes ([1]). For that reason most ranges below are tagged [UNVERIFIED - confirm before use]: state your own current, locally relevant target at cite-time rather than importing a remembered industry number. The exceptions are the few metrics backed by the DX Core 4 2024 benchmark release (M-03, M-06, M-08), which carry verified 2024 figures ([7]). Definitions and formulas, by contrast, trace cleanly to the framework S-IDs.
 
 ## Goodhart's Law caution (read before using any single metric)
 
-When a measure becomes a target, it ceases to be a good measure. This applies most sharply to the developer-productivity and delivery metrics (M-01 through M-08). A single number such as deploys per week, diffs per engineer, or change failure rate invites gaming: engineers optimize the metric rather than the outcome the metric was meant to approximate. The discipline is to read these as a counterbalanced set, never as isolated targets. Pair throughput (M-01, M-06) with quality (M-03, M-10) and experience (M-07); pair speed (M-02, M-25) with stability (M-04, M-09). The DX Core 4 model is explicitly constructed this way, unifying DORA, SPACE, and DevEx so that speed, quality, effectiveness, and impact are read together ([S-06][S-04]). Treat any single-number developer-productivity claim, especially one used for individual performance management, as a misuse.
+When a measure becomes a target, it ceases to be a good measure. This applies most sharply to the developer-productivity and delivery metrics (M-01 through M-08). A single number such as deploys per week, diffs per engineer, or change failure rate invites gaming: engineers optimize the metric rather than the outcome the metric was meant to approximate. The discipline is to read these as a counterbalanced set, never as isolated targets. Pair throughput (M-01, M-06) with quality (M-03, M-10) and experience (M-07); pair speed (M-02, M-25) with stability (M-04, M-09). The DX Core 4 model is explicitly constructed this way, unifying DORA, SPACE, and DevEx so that speed, quality, effectiveness, and impact are read together ([6][4]). Treat any single-number developer-productivity claim, especially one used for individual performance management, as a misuse.
 
 ## Delivery (DORA (DevOps, Four Keys) plus DX Core 4 throughput)
 
@@ -341,28 +341,28 @@ These are DORA (DevOps, Four Keys) delivery metrics and DX Core 4 throughput pro
 
 | M-ID | Name | Definition | Formula | Unit | Data source | L/Lag | Typical range (cite) |
 |---|---|---|---|---|---|---|---|
-| M-01 | Deployment Frequency | How often the org successfully releases to production ([S-02]). | Count of successful production deployments / time window | deploys / time | CI/CD pipeline plus deployment/release tooling | L | [UNVERIFIED - confirm before use]; 2025 DORA dropped the Elite/High tiers ([S-01]) |
-| M-02 | Lead Time for Changes | Time from code committed to that change running in production ([S-02]). | Median or P50 of (production-release timestamp - commit timestamp) across changes in window | hours / days | VCS commit data joined to CI/CD deploy events | L | [UNVERIFIED - confirm before use] ([S-01]) |
-| M-03 | Change Failure Rate | Share of deployments that cause a production failure requiring remediation (hotfix, rollback, patch) ([S-02][S-06]). | Failed deployments / total deployments x 100 | % | CI/CD deploy log joined to incident/rollback tracker | Lag | Mean 2.8% to 4.6% across demographic groups, 2024 ([S-54]); 2025 DORA dropped the Elite/High tiers ([S-01]) |
-| M-04 | Failed-Deployment Recovery Time | Time to restore service after a failed deployment (formerly MTTR) ([S-02]). | Median of (service-restored timestamp - failure-detected timestamp) across failed deployments | hours | Incident tracker plus deploy log | Lag | [UNVERIFIED - confirm before use] ([S-01]) |
-| M-05 | Reliability / Operational Performance | Degree to which the service meets its reliability targets; the DORA fifth metric ([S-02]). | Composite of SLO attainment (see M-09) and availability against target | % / composite | SLO/monitoring platform | Lag | [UNVERIFIED - confirm before use] |
-| M-06 | Diffs (PRs) per Engineer | Throughput proxy: merged changes per engineer per period; DX Core 4 speed dimension ([S-06]). | Merged pull requests in window / active engineers / weeks | diffs / eng / wk | VCS / code-review platform plus HRIS headcount | L | Top quartile 4.3 (small/medium tech) and 3.3 (large non-tech) per eng per week, 2024; use P75 as target ([S-54]) |
-| M-25 | Time-to-Market | Idea-to-production cycle time for a meaningful capability ([S-06]). | Production-launch date - idea/commit-to-build date, for a defined capability | days / weeks | Product/portfolio tracker joined to release tooling | Lag | [UNVERIFIED - confirm before use] |
+| M-01 | Deployment Frequency | How often the org successfully releases to production ([2]). | Count of successful production deployments / time window | deploys / time | CI/CD pipeline plus deployment/release tooling | L | [UNVERIFIED - confirm before use]; 2025 DORA dropped the Elite/High tiers ([1]) |
+| M-02 | Lead Time for Changes | Time from code committed to that change running in production ([2]). | Median or P50 of (production-release timestamp - commit timestamp) across changes in window | hours / days | VCS commit data joined to CI/CD deploy events | L | [UNVERIFIED - confirm before use] ([1]) |
+| M-03 | Change Failure Rate | Share of deployments that cause a production failure requiring remediation (hotfix, rollback, patch) ([2][6]). | Failed deployments / total deployments x 100 | % | CI/CD deploy log joined to incident/rollback tracker | Lag | Mean 2.8% to 4.6% across demographic groups, 2024 ([7]); 2025 DORA dropped the Elite/High tiers ([1]) |
+| M-04 | Failed-Deployment Recovery Time | Time to restore service after a failed deployment (formerly MTTR) ([2]). | Median of (service-restored timestamp - failure-detected timestamp) across failed deployments | hours | Incident tracker plus deploy log | Lag | [UNVERIFIED - confirm before use] ([1]) |
+| M-05 | Reliability / Operational Performance | Degree to which the service meets its reliability targets; the DORA fifth metric ([2]). | Composite of SLO attainment (see M-09) and availability against target | % / composite | SLO/monitoring platform | Lag | [UNVERIFIED - confirm before use] |
+| M-06 | Diffs (PRs) per Engineer | Throughput proxy: merged changes per engineer per period; DX Core 4 speed dimension ([6]). | Merged pull requests in window / active engineers / weeks | diffs / eng / wk | VCS / code-review platform plus HRIS headcount | L | Top quartile 4.3 (small/medium tech) and 3.3 (large non-tech) per eng per week, 2024; use P75 as target ([7]) |
+| M-25 | Time-to-Market | Idea-to-production cycle time for a meaningful capability ([6]). | Production-launch date - idea/commit-to-build date, for a defined capability | days / weeks | Product/portfolio tracker joined to release tooling | Lag | [UNVERIFIED - confirm before use] |
 
-Load-bearing S-IDs: [S-02], [S-06], [S-01], [S-04].
+Load-bearing S-IDs: [2], [6], [1], [4].
 
 ## Reliability and Quality
 
 | M-ID | Name | Definition | Formula | Unit | Data source | L/Lag | Typical range (cite) |
 |---|---|---|---|---|---|---|---|
-| M-07 | Developer Experience Index (DXI) | 14-item survey score of friction and experience; DX Core 4 effectiveness, SPACE satisfaction, DevEx ([S-06][S-04][S-05]). | Normalized aggregate of 14 survey items rescaled to 0-100 | index 0-100 | Developer survey instrument (DXI) | L | [UNVERIFIED - confirm before use] |
-| M-08 | Percent Time on New Capabilities | Share of engineering time on new value versus maintenance; DX Core 4 impact ([S-06]). | Hours (or capacity) on new-capability work / total engineering hours x 100 | % | Work-tracking / time-allocation system | Lag | No single benchmark; DX Core 4 2024 reports company-type spreads of roughly 2.5 hours per developer per week ([S-54]) |
-| M-09 | SLO Attainment / Error-Budget Burn | Attainment of service-level objectives and the rate at which the error budget is consumed ([S-19]). | Attainment = good events / valid events x 100. Error budget = (1 - SLO target). Burn rate = observed error rate / (1 - SLO target) | % / burn rate | SLO/observability platform (SLI time series) | L & Lag | [UNVERIFIED - confirm before use] |
-| M-10 | Escaped Defect and Rework Rate | Defects found after release; share of effort that is rework ([S-03]). | Escaped defects / KLOC (or per release); rework = rework hours / total hours x 100 | defects/KLOC; % | Defect/issue tracker plus VCS churn analysis | Lag | [UNVERIFIED - confirm before use] |
-| M-11 | Incident Frequency / MTBF | Rate of production incidents; mean time between failures ([S-19]). | Incident count / period; MTBF = total operating time / number of failures | count/period; hrs | Incident-management / on-call platform | Lag | [UNVERIFIED - confirm before use] |
-| M-19 | Architecture Fitness-Function Pass Rate | Share of automated architecture fitness functions passing ([S-13]). | Passing fitness functions / total fitness functions x 100 | % | CI pipeline fitness-function test results | L | [UNVERIFIED - confirm before use] |
+| M-07 | Developer Experience Index (DXI) | 14-item survey score of friction and experience; DX Core 4 effectiveness, SPACE satisfaction, DevEx ([6][4][5]). | Normalized aggregate of 14 survey items rescaled to 0-100 | index 0-100 | Developer survey instrument (DXI) | L | [UNVERIFIED - confirm before use] |
+| M-08 | Percent Time on New Capabilities | Share of engineering time on new value versus maintenance; DX Core 4 impact ([6]). | Hours (or capacity) on new-capability work / total engineering hours x 100 | % | Work-tracking / time-allocation system | Lag | No single benchmark; DX Core 4 2024 reports company-type spreads of roughly 2.5 hours per developer per week ([7]) |
+| M-09 | SLO Attainment / Error-Budget Burn | Attainment of service-level objectives and the rate at which the error budget is consumed ([20]). | Attainment = good events / valid events x 100. Error budget = (1 - SLO target). Burn rate = observed error rate / (1 - SLO target) | % / burn rate | SLO/observability platform (SLI time series) | L & Lag | [UNVERIFIED - confirm before use] |
+| M-10 | Escaped Defect and Rework Rate | Defects found after release; share of effort that is rework ([3]). | Escaped defects / KLOC (or per release); rework = rework hours / total hours x 100 | defects/KLOC; % | Defect/issue tracker plus VCS churn analysis | Lag | [UNVERIFIED - confirm before use] |
+| M-11 | Incident Frequency / MTBF | Rate of production incidents; mean time between failures ([20]). | Incident count / period; MTBF = total operating time / number of failures | count/period; hrs | Incident-management / on-call platform | Lag | [UNVERIFIED - confirm before use] |
+| M-19 | Architecture Fitness-Function Pass Rate | Share of automated architecture fitness functions passing ([14]). | Passing fitness functions / total fitness functions x 100 | % | CI pipeline fitness-function test results | L | [UNVERIFIED - confirm before use] |
 
-Load-bearing S-IDs: [S-19], [S-06], [S-03], [S-13], [S-05].
+Load-bearing S-IDs: [20], [6], [3], [14], [5].
 
 ## Security and Supply Chain
 
@@ -370,24 +370,24 @@ CTO ownership here is security-by-design in the product and SDLC, partnering wit
 
 | M-ID | Name | Definition | Formula | Unit | Data source | L/Lag | Typical range (cite) |
 |---|---|---|---|---|---|---|---|
-| M-12 | Critical Vulnerability Remediation Time | Time to remediate critical/high vulnerabilities in the product and SDLC ([S-18]). | Median of (remediation/patch timestamp - vulnerability-disclosure timestamp) for critical/high findings | hours / days | Vulnerability scanner / SCA plus ticketing | L | [UNVERIFIED - confirm before use] |
-| M-13 | Software Supply-Chain Integrity | Composite of SBOM coverage, SLSA build level, and OpenSSF Scorecard ([S-21][S-22][S-24]). | Composite: SBOM coverage = artifacts with SBOM / total artifacts x 100; SLSA build level (L1-L3); Scorecard score 0-10 | % / level / 0-10 | Build/CI provenance, SBOM tooling, Scorecard | L | [UNVERIFIED - confirm before use]; Scorecard checks scored 0-10 ([S-22]) |
+| M-12 | Critical Vulnerability Remediation Time | Time to remediate critical/high vulnerabilities in the product and SDLC ([19]). | Median of (remediation/patch timestamp - vulnerability-disclosure timestamp) for critical/high findings | hours / days | Vulnerability scanner / SCA plus ticketing | L | [UNVERIFIED - confirm before use] |
+| M-13 | Software Supply-Chain Integrity | Composite of SBOM coverage, SLSA build level, and OpenSSF Scorecard ([22][23][25]). | Composite: SBOM coverage = artifacts with SBOM / total artifacts x 100; SLSA build level (L1-L3); Scorecard score 0-10 | % / level / 0-10 | Build/CI provenance, SBOM tooling, Scorecard | L | [UNVERIFIED - confirm before use]; Scorecard checks scored 0-10 ([23]) |
 
-Load-bearing S-IDs: [S-18], [S-21], [S-22], [S-24].
+Load-bearing S-IDs: [19], [22], [23], [25].
 
 ## Economics
 
-CTO owns technology economics in partnership with the CFO and the FinOps practice ([S-20]). Cross-reference Section 9 for benchmark detail.
+CTO owns technology economics in partnership with the CFO and the FinOps practice ([21]). Cross-reference Section 9 for benchmark detail.
 
 | M-ID | Name | Definition | Formula | Unit | Data source | L/Lag | Typical range (cite) |
 |---|---|---|---|---|---|---|---|
-| M-14 | Cloud Unit Cost / Cost-per-Transaction | Cloud cost normalized to a business unit such as a transaction, customer, or request ([S-20]). | Total attributed cloud cost in window / count of business units (transactions, customers, requests) | $ / unit | Cloud billing/cost-management API plus business-volume metric | Lag | [UNVERIFIED - confirm before use] |
-| M-15 | R&D Spend as % of Revenue | Engineering/R&D spend over revenue ([S-39]). | Total R&D (engineering) spend in period / total revenue in period x 100 | % | Finance/ERP (cost ledger) joined to revenue | Lag | [UNVERIFIED - confirm before use] ([S-39]) |
+| M-14 | Cloud Unit Cost / Cost-per-Transaction | Cloud cost normalized to a business unit such as a transaction, customer, or request ([21]). | Total attributed cloud cost in window / count of business units (transactions, customers, requests) | $ / unit | Cloud billing/cost-management API plus business-volume metric | Lag | [UNVERIFIED - confirm before use] |
+| M-15 | R&D Spend as % of Revenue | Engineering/R&D spend over revenue ([40]). | Total R&D (engineering) spend in period / total revenue in period x 100 | % | Finance/ERP (cost ledger) joined to revenue | Lag | [UNVERIFIED - confirm before use] ([40]) |
 | M-16 | Software Capitalization Ratio | Share of engineering cost capitalized versus expensed (capex/opex split). | Capitalized software development cost / total software development cost x 100 | % | Finance/ERP capitalization ledger plus timesheet allocation | Lag | [UNVERIFIED - confirm before use] [confirm authority at cite-time] |
-| M-17 | Technical-Debt Ratio | Remediation cost over development cost, or debt as a share of the estate ([S-13]). | Estimated remediation cost / estimated development (rebuild) cost x 100 | % / ratio | Static-analysis / code-quality platform estimates | Lag | [UNVERIFIED - confirm before use] |
-| M-18 | Technology-Bet ROI / Engineering Cost-to-Value | Value delivered per unit of engineering investment; bet payoff ([S-41]). | Value attributed to the bet (revenue, cost saved, risk reduced) / engineering investment in the bet | ratio / $ | Finance plus product-analytics value attribution | Lag | [UNVERIFIED - confirm before use] |
+| M-17 | Technical-Debt Ratio | Remediation cost over development cost, or debt as a share of the estate ([14]). | Estimated remediation cost / estimated development (rebuild) cost x 100 | % / ratio | Static-analysis / code-quality platform estimates | Lag | [UNVERIFIED - confirm before use] |
+| M-18 | Technology-Bet ROI / Engineering Cost-to-Value | Value delivered per unit of engineering investment; bet payoff ([41]). | Value attributed to the bet (revenue, cost saved, risk reduced) / engineering investment in the bet | ratio / $ | Finance plus product-analytics value attribution | Lag | [UNVERIFIED - confirm before use] |
 
-Load-bearing S-IDs: [S-20], [S-39], [S-13], [S-41].
+Load-bearing S-IDs: [21], [40], [14], [41].
 
 ## Platform and Talent
 
@@ -395,34 +395,34 @@ Load-bearing S-IDs: [S-20], [S-39], [S-13], [S-41].
 
 | M-ID | Name | Definition | Formula | Unit | Data source | L/Lag | Typical range (cite) |
 |---|---|---|---|---|---|---|---|
-| M-20 | Platform Adoption Rate | Share of eligible teams or services using the internal developer platform ([S-43]). | Eligible teams/services using the platform / total eligible teams/services x 100 | % | Platform telemetry / service catalog | L | [UNVERIFIED - confirm before use] |
-| M-21 | Developer Onboarding Time-to-First-Commit | Time for a new engineer to ship their first production change ([S-06]). | Median of (first merged-to-production commit date - start date) across new hires | days | HRIS start dates joined to VCS/deploy events | L | [UNVERIFIED - confirm before use] |
-| M-22 | Regretted Engineering Attrition | Annualized voluntary loss of engineers the org wanted to keep ([S-37]). | Regretted voluntary leavers in period / average headcount, annualized x 100 | % / yr | HRIS plus manager-flagged regret coding | Lag | [UNVERIFIED - confirm before use] |
-| M-23 | Talent Density and Critical-Skills Coverage | Coverage of critical skills versus demand, SFIA-informed ([S-36]). | Critical-skill positions adequately covered / critical-skill positions required x 100 | % / index | Skills inventory mapped to SFIA 9 (147 skills, 7 levels) ([S-36]) | Lag | [UNVERIFIED - confirm before use] |
-| M-24 | Succession / Bench Coverage | Share of critical roles with a ready successor ([S-36]). | Critical roles with a ready-now/ready-later successor / total critical roles x 100 | % | Succession plan / talent-review records | L | [UNVERIFIED - confirm before use] |
+| M-20 | Platform Adoption Rate | Share of eligible teams or services using the internal developer platform ([42]). | Eligible teams/services using the platform / total eligible teams/services x 100 | % | Platform telemetry / service catalog | L | [UNVERIFIED - confirm before use] |
+| M-21 | Developer Onboarding Time-to-First-Commit | Time for a new engineer to ship their first production change ([6]). | Median of (first merged-to-production commit date - start date) across new hires | days | HRIS start dates joined to VCS/deploy events | L | [UNVERIFIED - confirm before use] |
+| M-22 | Regretted Engineering Attrition | Annualized voluntary loss of engineers the org wanted to keep ([38]). | Regretted voluntary leavers in period / average headcount, annualized x 100 | % / yr | HRIS plus manager-flagged regret coding | Lag | [UNVERIFIED - confirm before use] |
+| M-23 | Talent Density and Critical-Skills Coverage | Coverage of critical skills versus demand, SFIA-informed ([37]). | Critical-skill positions adequately covered / critical-skill positions required x 100 | % / index | Skills inventory mapped to SFIA 9 (147 skills, 7 levels) ([37]) | Lag | [UNVERIFIED - confirm before use] |
+| M-24 | Succession / Bench Coverage | Share of critical roles with a ready successor ([37]). | Critical roles with a ready-now/ready-later successor / total critical roles x 100 | % | Succession plan / talent-review records | L | [UNVERIFIED - confirm before use] |
 
-Load-bearing S-IDs: [S-43], [S-06], [S-37], [S-36].
+Load-bearing S-IDs: [42], [6], [38], [37].
 
 ## Strategy, Innovation and AI
 
 | M-ID | Name | Definition | Formula | Unit | Data source | L/Lag | Typical range (cite) |
 |---|---|---|---|---|---|---|---|
-| M-26 | Innovation Portfolio Yield | Revenue from new bets; horizon mix; TRL progression for deep tech ([S-10][S-48]). | New-bet revenue / total revenue x 100; plus horizon-mix split and count of TRL-stage advances | % / mix | Product-analytics, finance, portfolio/TRL tracker | Lag & L | [UNVERIFIED - confirm before use]; TRL is a 1-9 scale ([S-10]) |
-| M-27 | AI/ML Model Lifecycle Velocity | Model evaluation pass rate; deploy-to-production rate for ML/AI ([S-26]). | Models passing eval gate / models evaluated x 100; deploy rate = models promoted to prod / models trained x 100 | % / rate | MLOps/model registry plus evaluation harness | L | [UNVERIFIED - confirm before use] |
-| M-28 | AI Governance Coverage | Share of AI systems with documented risk assessment, model cards, and evals ([S-27][S-28]). | AI systems with risk assessment + model card + evals / total AI systems x 100 | % | AI system inventory / governance register | L | [UNVERIFIED - confirm before use] |
+| M-26 | Innovation Portfolio Yield | Revenue from new bets; horizon mix; TRL progression for deep tech ([11][47]). | New-bet revenue / total revenue x 100; plus horizon-mix split and count of TRL-stage advances | % / mix | Product-analytics, finance, portfolio/TRL tracker | Lag & L | [UNVERIFIED - confirm before use]; TRL is a 1-9 scale ([11]) |
+| M-27 | AI/ML Model Lifecycle Velocity | Model evaluation pass rate; deploy-to-production rate for ML/AI ([27]). | Models passing eval gate / models evaluated x 100; deploy rate = models promoted to prod / models trained x 100 | % / rate | MLOps/model registry plus evaluation harness | L | [UNVERIFIED - confirm before use] |
+| M-28 | AI Governance Coverage | Share of AI systems with documented risk assessment, model cards, and evals ([28][29]). | AI systems with risk assessment + model card + evals / total AI systems x 100 | % | AI system inventory / governance register | L | [UNVERIFIED - confirm before use] |
 
-Load-bearing S-IDs: [S-26], [S-27], [S-28], [S-10], [S-48].
+Load-bearing S-IDs: [27], [28], [29], [11], [47].
 
 ## Governance and Influence
 
 | M-ID | Name | Definition | Formula | Unit | Data source | L/Lag | Typical range (cite) |
 |---|---|---|---|---|---|---|---|
-| M-29 | Regulatory and Compliance Readiness | Control coverage against applicable regimes including EU AI Act, EU DORA (Digital Operational Resilience Act), the EU Cyber Resilience Act, and sector regimes ([S-29][S-30][S-31]). | Controls implemented and evidenced / controls required by applicable regimes x 100 | % | GRC / control-management platform | L | [UNVERIFIED - confirm before use] |
-| M-30 | Executive Technology Confidence Index | Structured board/CEO/CPO/CFO pulse on technology trust and delivery confidence ([S-46]). | Normalized aggregate of structured pulse-survey responses rescaled to 0-100 | index 0-100 | Executive/board pulse-survey instrument | L | [UNVERIFIED - confirm before use] |
-| M-31 | Roadmap Commitment Reliability | Say-do ratio: committed roadmap outcomes delivered on time ([S-16]). | Committed outcomes delivered on time / committed outcomes x 100 | % | Roadmap/portfolio tracker | L | [UNVERIFIED - confirm before use] |
-| M-32 | External Technology Influence / DevRel Reach | Technical brand reach: community contribution, standards participation, field and customer engagement ([S-38]). | Composite of contribution counts, standards-body roles, talks, and reference engagements | composite | DevRel analytics, contribution and event records | Lag | [UNVERIFIED - confirm before use] |
+| M-29 | Regulatory and Compliance Readiness | Control coverage against applicable regimes including EU AI Act, EU DORA (Digital Operational Resilience Act), the EU Cyber Resilience Act, and sector regimes ([30][31][32]). | Controls implemented and evidenced / controls required by applicable regimes x 100 | % | GRC / control-management platform | L | [UNVERIFIED - confirm before use] |
+| M-30 | Executive Technology Confidence Index | Structured board/CEO/CPO/CFO pulse on technology trust and delivery confidence ([45]). | Normalized aggregate of structured pulse-survey responses rescaled to 0-100 | index 0-100 | Executive/board pulse-survey instrument | L | [UNVERIFIED - confirm before use] |
+| M-31 | Roadmap Commitment Reliability | Say-do ratio: committed roadmap outcomes delivered on time ([17]). | Committed outcomes delivered on time / committed outcomes x 100 | % | Roadmap/portfolio tracker | L | [UNVERIFIED - confirm before use] |
+| M-32 | External Technology Influence / DevRel Reach | Technical brand reach: community contribution, standards participation, field and customer engagement ([39]). | Composite of contribution counts, standards-body roles, talks, and reference engagements | composite | DevRel analytics, contribution and event records | Lag | [UNVERIFIED - confirm before use] |
 
-Load-bearing S-IDs: [S-29], [S-30], [S-31], [S-46], [S-16], [S-38].
+Load-bearing S-IDs: [30], [31], [32], [45], [17], [39].
 
 ## Worked Examples
 
@@ -454,7 +454,7 @@ Now assume that 8 days (a little over one quarter) into the window, the service 
 
 Burn rate (normalized) = (fraction of budget consumed) / (fraction of window elapsed) = 0.694 / 0.267 = 2.6x. A sustained burn rate above 1.0x means the budget will be exhausted before the window closes; at 2.6x it will exhaust at roughly day 11.5 of 30.
 
-Result: 69.4% of the error budget consumed, burn rate 2.6x (illustrative). Action: a burn rate well above 1.0x triggers a freeze on risky changes and a shift of effort to reliability, per error-budget policy ([S-19]).
+Result: 69.4% of the error budget consumed, burn rate 2.6x (illustrative). Action: a burn rate well above 1.0x triggers a freeze on risky changes and a shift of effort to reliability, per error-budget policy ([20]).
 
 ### Example 4: M-04 Failed-Deployment Recovery Time
 
@@ -470,7 +470,7 @@ Assume a monthly cloud bill, attributed to one service, of $48,000. That service
 
 Cost per transaction = total attributed cloud cost / transactions = $48,000 / 12,000,000 = $0.004 per transaction (0.4 cents).
 
-Result: cloud unit cost = $0.004 per transaction (illustrative). The value of this metric is the trend: if transaction volume grows 25% next month to 15,000,000 while the bill rises only to $52,000, unit cost falls to $52,000 / 15,000,000 = $0.00347, evidence of improving cloud efficiency at scale ([S-20]). Absolute spend rising while unit cost falls is a healthy pattern that a raw bill alone would hide.
+Result: cloud unit cost = $0.004 per transaction (illustrative). The value of this metric is the trend: if transaction volume grows 25% next month to 15,000,000 while the bill rises only to $52,000, unit cost falls to $52,000 / 15,000,000 = $0.00347, evidence of improving cloud efficiency at scale ([21]). Absolute spend rising while unit cost falls is a healthy pattern that a raw bill alone would hide.
 
 ### Example 6: M-17 Technical-Debt Ratio
 
@@ -486,4 +486,4 @@ Assume annual R&D (fully loaded engineering) spend of $9.0M and annual revenue o
 
 R&D as % of revenue = R&D spend / revenue x 100 = 9.0 / 30.0 x 100 = 30.0%.
 
-Result: R&D intensity = 30.0% of revenue (illustrative). This figure is meaningful only against a peer cohort at comparable stage and model; do not import a remembered cross-industry benchmark. State the locally relevant comparator at cite-time ([S-39]).
+Result: R&D intensity = 30.0% of revenue (illustrative). This figure is meaningful only against a peer cohort at comparable stage and model; do not import a remembered cross-industry benchmark. State the locally relevant comparator at cite-time ([40]).

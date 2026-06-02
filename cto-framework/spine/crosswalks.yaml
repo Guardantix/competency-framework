@@ -6,7 +6,7 @@
 # generated bare [Public-documented] / [Inferred]. Competency NAMES are not stored
 # here: render looks them up from spine/competencies.yaml so the crosswalk labels
 # can never drift from the competency spine (this corrects the 6 stale abbreviated
-# §4 names automatically). Citation keys ([sfia-9], ...) map to [S-NN] at render
+# §4 names automatically). Citation keys ([sfia-9], ...) map to [n] at render
 # time, exactly like the prose. The intro / per-table preamble + load-bearing
 # blocks are author voice held as chrome next to the rows.
 

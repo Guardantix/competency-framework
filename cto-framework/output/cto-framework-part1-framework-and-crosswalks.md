@@ -2,7 +2,7 @@
 ## Part 1 of 3: Framework and Crosswalks (Sections 1-4)
 Version 1.0 | 2026-05-29 | Calibrated to a blended A-01 / A-02 / A-03 CTO
 
-This report is delivered in three parts. Part 1 covers the Snapshot, Executive Summary, the 14-competency Framework, and the Crosswalk Tables. Part 2 covers Assessment, the Question Bank, and the KPI/OKR Library. Part 3 covers the 90/180-day plan, operating-model and sector modifiers, the board toolkit, failure modes, glossary, references, and limitations. KPI IDs (M-XX) cited here resolve to definitions in Part 2, Section 7. Source IDs (S-XX) resolve to Part 3, Section 14.
+This report is delivered in three parts. Part 1 covers the Snapshot, Executive Summary, the 14-competency Framework, and the Crosswalk Tables. Part 2 covers Assessment, the Question Bank, and the KPI/OKR Library. Part 3 covers the 90/180-day plan, operating-model and sector modifiers, the board toolkit, failure modes, glossary, references, and limitations. KPI IDs (M-XX) cited here resolve to definitions in Part 2, Section 7. Numeric citations [n] resolve to Part 3, Section 14.
 
 ---
 
@@ -11,17 +11,17 @@ This report is delivered in three parts. Part 1 covers the Snapshot, Executive S
 **The World-Class CTO: A Competency Framework**
 **Version v1.0 | 2026-05-29**
 
-A reference for assessing, developing, and benchmarking the Chief Technology Officer role across in-scope company stages and types. The framework is read through an explicit four-archetype model (A-01 Product/Engineering, A-02 Visionary/Strategy, A-03 Infrastructure/Operations, A-04 Big-Thinker/R&D), synthesized from public taxonomies ([S-48][S-50]) per the Crosswalk Integrity Protocol. The differentiators below are read through the chosen archetype, not as universal absolutes: the same outcome weights differently for an A-02 strategy CTO than for an A-03 operations CTO.
+A reference for assessing, developing, and benchmarking the Chief Technology Officer role across in-scope company stages and types. The framework is read through an explicit four-archetype model (A-01 Product/Engineering, A-02 Visionary/Strategy, A-03 Infrastructure/Operations, A-04 Big-Thinker/R&D), synthesized from public taxonomies ([47][49]) per the Crosswalk Integrity Protocol. The differentiators below are read through the chosen archetype, not as universal absolutes: the same outcome weights differently for an A-02 strategy CTO than for an A-03 operations CTO.
 
 ## What "world-class" means (definition)
 
 - **Translates technology into compounding business value.** The technology strategy demonstrably moves revenue, margin, or moat, and the board can see the line from a bet to its payoff.
-- **Builds an engineering organization that gets durably faster and safer at once.** Throughput and reliability rise together rather than trading off, as AI-assisted development amplifies both signal and instability [S-01].
+- **Builds an engineering organization that gets durably faster and safer at once.** Throughput and reliability rise together rather than trading off, as AI-assisted development amplifies both signal and instability [1].
 - **Places asymmetric bets and kills losers early.** Capital and engineering effort flow to a small number of high-conviction bets; failed experiments are retired without ego cost.
-- **Designs architecture and organization as one evolving system.** Structure, team boundaries, and platform follow strategy and adapt as the company scales [S-15][S-17].
+- **Designs architecture and organization as one evolving system.** Structure, team boundaries, and platform follow strategy and adapt as the company scales [16][18].
 - **Earns trust as the technical truth-teller in the room.** The CEO, board, CPO, and CFO rely on the CTO's read of feasibility, risk, and timing, and that read proves right over time.
 - **Makes the organization a talent magnet.** The best engineers want to join and stay; bench depth lets the CTO take strategic risk without single-person key-risk.
-- **Governs risk by design, not by afterthought.** Security, reliability, and responsible-AI controls are built into the SDLC rather than bolted on after an incident [S-18][S-26].
+- **Governs risk by design, not by afterthought.** Security, reliability, and responsible-AI controls are built into the SDLC rather than bolted on after an incident [19][27].
 
 ## Differentiators as observable outcomes (8-12)
 
@@ -46,7 +46,7 @@ Differentiators 1-12 are weighted by archetype (see Section 3). For an A-02 CTO 
 
 ## Calibration (stated once, carried through)
 
-This report is calibrated to a **blended A-01 / A-02 / A-03 CTO**: Product/Engineering plus Visionary/Strategy plus Infrastructure/Operations. **A-04 (Big-Thinker / R&D / Deep-Tech) is a weighting modifier, not the primary anchor.** The CTO role is the most heterogeneous in the technology C-suite; executive search frames it explicitly as no-one-size-fits-all [S-45], which is why the framework reads every competency through the archetype model rather than a single ideal profile.
+This report is calibrated to a **blended A-01 / A-02 / A-03 CTO**: Product/Engineering plus Visionary/Strategy plus Infrastructure/Operations. **A-04 (Big-Thinker / R&D / Deep-Tech) is a weighting modifier, not the primary anchor.** The CTO role is the most heterogeneous in the technology C-suite; executive search frames it explicitly as no-one-size-fits-all [44], which is why the framework reads every competency through the archetype model rather than a single ideal profile.
 
 **In scope (treated equally):** seed / early-stage technology-is-the-product companies; growth-stage scaleup technology-is-the-product companies; and technology-supports-the-business enterprises of any size. **Out of scope as a primary calibration target:** large / public technology-is-the-product companies (mature public SaaS and platform giants); benchmarks and behaviors are not anchored there.
 
@@ -54,14 +54,14 @@ This report is calibrated to a **blended A-01 / A-02 / A-03 CTO**: Product/Engin
 
 ## Key findings
 
-- **The role is archetype-dependent, not monolithic.** Assess a CTO against the blend the company actually needs at its stage, not a universal checklist; the public executive-search framing is explicit that functional lines blur [S-45][S-47].
-- **Throughput and reliability are now a joint outcome, not a trade-off.** The 2025 delivery research reframes around AI-assisted development and finds AI amplifies throughput while correlating with more instability and rework; world-class CTOs manage both sides as one system [S-01][S-02].
-- **Developer-productivity metrics must be read as a counterbalanced set.** Single numbers invite gaming (Goodhart's Law); the DX Core 4 and DORA families are read together, speed against quality against impact and experience [S-06][S-02].
-- **Organization design is a primary delivery lever.** Team Topologies and Conway's Law make structure a deliberate design choice that compounds or throttles delivery as headcount grows [S-15][S-17].
-- **Security, reliability, and responsible AI are owned by design in the SDLC.** The CTO partners with the CISO and CDO/CAIO but owns secure-by-design build practices and AI productization controls [S-18][S-21][S-26].
-- **Architecture and platform maturity are measurable.** Fitness functions, platform-adoption levels, and SLO attainment turn architecture and platform health from opinion into evidence [S-13][S-43][S-19].
-- **Talent density is the gating constraint at scaleup.** Leveling rigor, dual career tracks, bench, and developer experience determine whether the organization can absorb growth [S-36].
-- **Board and customer trust is an earned, measurable outcome.** A structured technology-confidence pulse and a high roadmap say-do ratio are the lagging proof that influence is real [S-46][S-16].
+- **The role is archetype-dependent, not monolithic.** Assess a CTO against the blend the company actually needs at its stage, not a universal checklist; the public executive-search framing is explicit that functional lines blur [44][46].
+- **Throughput and reliability are now a joint outcome, not a trade-off.** The 2025 delivery research reframes around AI-assisted development and finds AI amplifies throughput while correlating with more instability and rework; world-class CTOs manage both sides as one system [1][2].
+- **Developer-productivity metrics must be read as a counterbalanced set.** Single numbers invite gaming (Goodhart's Law); the DX Core 4 and DORA families are read together, speed against quality against impact and experience [6][2].
+- **Organization design is a primary delivery lever.** Team Topologies and Conway's Law make structure a deliberate design choice that compounds or throttles delivery as headcount grows [16][18].
+- **Security, reliability, and responsible AI are owned by design in the SDLC.** The CTO partners with the CISO and CDO/CAIO but owns secure-by-design build practices and AI productization controls [19][22][27].
+- **Architecture and platform maturity are measurable.** Fitness functions, platform-adoption levels, and SLO attainment turn architecture and platform health from opinion into evidence [14][42][20].
+- **Talent density is the gating constraint at scaleup.** Leveling rigor, dual career tracks, bench, and developer experience determine whether the organization can absorb growth [37].
+- **Board and customer trust is an earned, measurable outcome.** A structured technology-confidence pulse and a high roadmap say-do ratio are the lagging proof that influence is real [45][17].
 
 ## What changes across scale, company type, and archetype
 
@@ -99,7 +99,7 @@ This domain covers how the CTO sets technology direction, runs the innovation po
 - **Practitioner:** Articulates a one-year technology direction tied to product goals; makes build-vs-buy calls case by case; keeps an informal list of technologies to watch.
 - **Advanced:** Maintains a living technology radar across horizons; defines a north-star architecture and a written build-vs-buy-vs-partner rubric; frames bets with explicit hypotheses, cost, and kill criteria rather than open-ended exploration.
 - **Expert:** Runs a balanced bet portfolio across now/next/later horizons with funded options and disciplined stop decisions; ties technology strategy to differentiation and IP so the moat is named, not assumed; the strategy survives contact with the board and the market.
-- **World-Class:** The technology strategy demonstrably shapes the company's competitive position and valuation; bets compound into durable advantage; killing a failing bet early is routine and unpunished, and the radar anticipates shifts (for example the AI-amplifier dynamics in delivery [S-01]) before competitors react.
+- **World-Class:** The technology strategy demonstrably shapes the company's competitive position and valuation; bets compound into durable advantage; killing a failing bet early is routine and unpunished, and the radar anticipates shifts (for example the AI-amplifier dynamics in delivery [1]) before competitors react.
 
 **4. Evidence signals.** A maintained technology radar with movement over time; a one-page north-star architecture; a written build-vs-buy-vs-partner rubric with real decisions logged against it; a bet portfolio with hypotheses, funding, and documented kills; a differentiation and IP story usable in diligence.
 
@@ -111,7 +111,7 @@ This domain covers how the CTO sets technology direction, runs the innovation po
 
 **8. Try this next week.** Take your three largest in-flight technology bets and write the single condition under which you would kill each. If you cannot state a kill condition, you are not running a bet, you are running a hope.
 
-Load-bearing S-IDs: [S-01], [S-48], [S-50], [S-13], [S-53].
+Load-bearing S-IDs: [1], [47], [49], [14], [52].
 
 ### C-02 R&D, Innovation and Emerging-Technology Management
 
@@ -120,9 +120,9 @@ Load-bearing S-IDs: [S-01], [S-48], [S-50], [S-13], [S-53].
 **2. Archetype weighting.** Weighted Very High for A-04 (the R&D / deep-tech archetype owns research, applied science, and technology readiness), High for A-02, Medium for A-01, and Low for A-03 (per archetypes.md). At seed stage the CTO is often a blended A-01 + A-04 and the innovation portfolio is the product; in a technology-supports-the-business enterprise the emphasis shifts toward disciplined emerging-tech adoption rather than original research.
 
 **3. Proficiency levels.**
-- **Practitioner:** Runs occasional spikes and proofs of concept; tracks emerging technologies informally; can describe TRL in principle [S-10].
-- **Advanced:** Operates a lightweight experimentation pipeline with entry and exit gates; scans horizons on a cadence and feeds the C-01 radar; assigns TRL to deep-tech efforts and applies systems-engineering practice (ISO/IEC/IEEE 15288 life-cycle processes [S-09]; INCOSE handbook [S-08]) where hardware or safety-critical work warrants.
-- **Expert:** Manages a portfolio balanced across horizons with stage-gated funding; advances candidates through TRL bands with evidence, not optimism; integrates AI-assisted development deliberately, accounting for its tendency to amplify both throughput and instability [S-01]; graduates experiments into product on a predictable rhythm.
+- **Practitioner:** Runs occasional spikes and proofs of concept; tracks emerging technologies informally; can describe TRL in principle [11].
+- **Advanced:** Operates a lightweight experimentation pipeline with entry and exit gates; scans horizons on a cadence and feeds the C-01 radar; assigns TRL to deep-tech efforts and applies systems-engineering practice (ISO/IEC/IEEE 15288 life-cycle processes [10]; INCOSE handbook [9]) where hardware or safety-critical work warrants.
+- **Expert:** Manages a portfolio balanced across horizons with stage-gated funding; advances candidates through TRL bands with evidence, not optimism; integrates AI-assisted development deliberately, accounting for its tendency to amplify both throughput and instability [1]; graduates experiments into product on a predictable rhythm.
 - **World-Class:** Innovation is a repeatable engine: a measurable share of revenue traces to recent bets, horizon mix is managed against strategy, and deep-tech programs move through TRL with the discipline of a systems-engineering organization rather than a research hobby.
 
 **4. Evidence signals.** A documented experimentation pipeline with gates and graduation rate; a horizon-scanning cadence feeding the radar; TRL assessments on deep-tech efforts; systems-engineering artifacts (requirements, life-cycle reviews) where applicable; a traceable line from experiment to shipped capability.
@@ -135,7 +135,7 @@ Load-bearing S-IDs: [S-01], [S-48], [S-50], [S-13], [S-53].
 
 **8. Try this next week.** List every active proof of concept and mark the date each one started. Any that have run more than a quarter without a graduation decision are candidates to graduate or stop now.
 
-Load-bearing S-IDs: [S-10], [S-09], [S-08], [S-01], [S-48].
+Load-bearing S-IDs: [11], [10], [9], [1], [47].
 
 ### C-03 Technology Economics and Build-vs-Buy
 
@@ -145,7 +145,7 @@ Load-bearing S-IDs: [S-10], [S-09], [S-08], [S-01], [S-48].
 
 **3. Proficiency levels.**
 - **Practitioner:** Tracks the engineering budget and headcount; understands cloud spend at a total level; can explain build-vs-buy trade-offs qualitatively.
-- **Advanced:** Manages a capex/opex split with a deliberate software-capitalization position; tracks cloud unit cost (cost per transaction or customer) with the FinOps partnership [S-20]; quantifies build-vs-buy with total cost of ownership, not just sticker price.
+- **Advanced:** Manages a capex/opex split with a deliberate software-capitalization position; tracks cloud unit cost (cost per transaction or customer) with the FinOps partnership [21]; quantifies build-vs-buy with total cost of ownership, not just sticker price.
 - **Expert:** Runs technology economics as a portfolio: R&D intensity benchmarked to stage and sector, technical-debt cost made visible and traded against feature spend, and bet ROI measured against value delivered; partners with the CFO so technology spend is legible in business terms.
 - **World-Class:** Technology economics is a competitive lever: unit costs trend down as scale rises, capitalization and R&D-intensity choices are defensible to auditors and the board, and every major bet has a measured payoff that informs the next allocation cycle.
 
@@ -159,7 +159,7 @@ Load-bearing S-IDs: [S-10], [S-09], [S-08], [S-01], [S-48].
 
 **8. Try this next week.** Pick your largest cloud cost line and divide it by a business unit (transactions, customers, or requests). That single ratio, tracked over time, turns an opaque bill into a metric the CFO and the board can reason about.
 
-Load-bearing S-IDs: [S-20], [S-39], [S-13], [S-41], [S-25].
+Load-bearing S-IDs: [21], [40], [14], [41], [26].
 
 ## Domain B: Architecture and Engineering Excellence
 
@@ -172,9 +172,9 @@ This domain covers how the CTO sets architectural direction, leads the engineeri
 **2. Archetype weighting.** Weighted High for A-01, A-03, and A-04 (per archetypes.md), Medium for A-02. Product CTOs own software architecture, infrastructure-operations CTOs own solution and platform shape, and deep-tech CTOs carry architecture under hard physical and systems constraints.
 
 **3. Proficiency levels.**
-- **Practitioner:** Documents the current architecture in a shared, navigable form (C4 model, arc42) [S-14]; can name the relevant architecture sense for a given decision and avoids blurring them [S-07].
-- **Advanced:** Records significant decisions as ADRs against quality attributes; writes architecture descriptions consistent with ISO/IEC/IEEE 42010 [S-12]; introduces a first set of automated fitness functions for the constraints that matter most [S-13].
-- **Expert:** Runs evolutionary architecture as a discipline: fitness functions gate the build, technical debt is tracked and serviced deliberately, and architecture decisions are traceable to business quality attributes [S-13]; applies TOGAF ADM selectively where enterprise alignment is needed rather than wholesale [S-11].
+- **Practitioner:** Documents the current architecture in a shared, navigable form (C4 model, arc42) [15]; can name the relevant architecture sense for a given decision and avoids blurring them [8].
+- **Advanced:** Records significant decisions as ADRs against quality attributes; writes architecture descriptions consistent with ISO/IEC/IEEE 42010 [13]; introduces a first set of automated fitness functions for the constraints that matter most [14].
+- **Expert:** Runs evolutionary architecture as a discipline: fitness functions gate the build, technical debt is tracked and serviced deliberately, and architecture decisions are traceable to business quality attributes [14]; applies TOGAF ADM selectively where enterprise alignment is needed rather than wholesale [12].
 - **World-Class:** The architecture demonstrably evolves without large rewrites; fitness functions catch drift before it reaches production; debt is a managed line item, not a recurring crisis; the architecture is a recognized enabler of speed rather than a brake.
 
 **4. Evidence signals.** A current, navigable architecture map and a living ADR log; a fitness-function suite running in CI with a tracked pass rate; a quantified technical-debt register tied to remediation plans; few architecture-caused incidents or rewrites; quality attributes (scalability, security, evolvability) stated and tested, not assumed.
@@ -187,7 +187,7 @@ This domain covers how the CTO sets architectural direction, leads the engineeri
 
 **8. Try this next week.** Draw your product's real architecture in one C4 container diagram, then mark every place the running system already diverges from it. Each divergence is either a fitness function you are missing or a diagram you need to fix.
 
-Load-bearing S-IDs: [S-13], [S-12], [S-11], [S-07], [S-14].
+Load-bearing S-IDs: [14], [13], [12], [8], [15].
 
 ### C-05 Product Engineering Leadership
 
@@ -197,8 +197,8 @@ Load-bearing S-IDs: [S-13], [S-12], [S-11], [S-07], [S-14].
 
 **3. Proficiency levels.**
 - **Practitioner:** Ships agreed scope on a predictable cadence; works from a shared backlog with product; defines done to include basic quality, not just feature-complete.
-- **Advanced:** Partners with the CPO on outcomes rather than feature lists; shortens time-to-market by removing handoffs and batch size; protects a meaningful share of capacity for new value rather than only maintenance [S-06][S-16].
-- **Expert:** Runs an empowered product operating model where teams own outcomes and discovery happens continuously [S-16]; balances shipping speed with craft so quality is built in, not inspected in; deployment frequency and lead time are healthy without sacrificing the product surface, and developer flow and satisfaction are managed as first-class signals [S-06][S-04][S-05].
+- **Advanced:** Partners with the CPO on outcomes rather than feature lists; shortens time-to-market by removing handoffs and batch size; protects a meaningful share of capacity for new value rather than only maintenance [6][17].
+- **Expert:** Runs an empowered product operating model where teams own outcomes and discovery happens continuously [17]; balances shipping speed with craft so quality is built in, not inspected in; deployment frequency and lead time are healthy without sacrificing the product surface, and developer flow and satisfaction are managed as first-class signals [6][4][5].
 - **World-Class:** The organization ships frequently, with high craft, and converts a large share of engineering effort into new customer value; product and engineering operate as one motion; time-to-market is a durable competitive advantage rather than a quarterly scramble.
 
 **4. Evidence signals.** A joint CPO/CTO operating rhythm with shared outcome metrics; shortening idea-to-production cycle time; a healthy split of time on new capabilities versus maintenance; low post-release defect and rework; engineers reporting low friction and high flow in experience surveys.
@@ -211,7 +211,7 @@ Load-bearing S-IDs: [S-13], [S-12], [S-11], [S-07], [S-14].
 
 **8. Try this next week.** Take your last shipped feature and trace its full timeline from first commit to customer availability. Mark where time was spent waiting versus working. The biggest wait is your first time-to-market fix.
 
-Load-bearing S-IDs: [S-16], [S-06], [S-04], [S-05].
+Load-bearing S-IDs: [17], [6], [4], [5].
 
 ### C-06 Software Delivery Performance and Engineering Excellence
 
@@ -220,9 +220,9 @@ Load-bearing S-IDs: [S-16], [S-06], [S-04], [S-05].
 **2. Archetype weighting.** Weighted Very High for A-01 and High for A-03 (per archetypes.md), Medium for A-04, Low for A-02. Delivery performance is core to product and infrastructure-operations CTOs and least central to the externally facing visionary.
 
 **3. Proficiency levels.**
-- **Practitioner:** Measures the four delivery metrics honestly [S-02]; has CI with automated tests; deploys without heroics for routine changes.
-- **Advanced:** Reads delivery as a counterbalanced set (speed against stability) rather than chasing one number [S-01][S-03]; shortens feedback loops and reduces cognitive load using DevEx and SPACE lenses [S-05][S-04]; raises deployment frequency while holding change failure rate flat.
-- **Expert:** Operates the DX Core 4 model across speed, effectiveness, quality, and impact, with the Developer Experience Index as the leading effectiveness signal [S-06]; treats AI-assisted development as an amplifier that can raise throughput while increasing instability and rework, and counterbalances accordingly [S-01].
+- **Practitioner:** Measures the four delivery metrics honestly [2]; has CI with automated tests; deploys without heroics for routine changes.
+- **Advanced:** Reads delivery as a counterbalanced set (speed against stability) rather than chasing one number [1][3]; shortens feedback loops and reduces cognitive load using DevEx and SPACE lenses [5][4]; raises deployment frequency while holding change failure rate flat.
+- **Expert:** Operates the DX Core 4 model across speed, effectiveness, quality, and impact, with the Developer Experience Index as the leading effectiveness signal [6]; treats AI-assisted development as an amplifier that can raise throughput while increasing instability and rework, and counterbalances accordingly [1].
 - **World-Class:** Sustains top-tier throughput and stability simultaneously; deployment is boring and frequent; recovery is fast; AI assistance is governed so it adds speed without eroding quality; the metric set is trusted because it is never gamed.
 
 **4. Evidence signals.** A published delivery-metric dashboard read as a set, not a leaderboard; trunk-based or short-lived-branch flow with automated testing gates; a DXI survey run on cadence with acted-on findings; falling change failure rate and recovery time as deployment frequency rises; AI-tooling adoption tracked against quality, not just volume.
@@ -235,7 +235,7 @@ Load-bearing S-IDs: [S-16], [S-06], [S-04], [S-05].
 
 **8. Try this next week.** Put your deployment frequency next to your change failure rate on one slide. If you only have one of the two, you cannot tell speed from recklessness. Closing that gap is the week's task.
 
-Load-bearing S-IDs: [S-01], [S-02], [S-06], [S-03], [S-04].
+Load-bearing S-IDs: [1], [2], [6], [3], [4].
 
 ### C-07 Data, AI/ML Engineering and Productization
 
@@ -245,8 +245,8 @@ Load-bearing S-IDs: [S-01], [S-02], [S-06], [S-03], [S-04].
 
 **3. Proficiency levels.**
 - **Practitioner:** Stands up a basic data pipeline and a reproducible path from data to a deployed model; tracks where models run and on what data.
-- **Advanced:** Operates MLOps with versioned data, models, and evaluations; ships AI features behind evaluation gates rather than vibes; partners with the CDO/CAIO on governance and applies the secure-SDLC extension for generative AI [S-18][S-27].
-- **Expert:** Runs a measured model lifecycle with eval-pass gates and a healthy deploy-to-production rate [S-26]; manages cloud unit economics of inference so AI features are economically viable at scale [S-20]; documents risk against the NIST AI RMF and, where adopted, ISO/IEC 42001 discipline [S-26][S-28].
+- **Advanced:** Operates MLOps with versioned data, models, and evaluations; ships AI features behind evaluation gates rather than vibes; partners with the CDO/CAIO on governance and applies the secure-SDLC extension for generative AI [19][28].
+- **Expert:** Runs a measured model lifecycle with eval-pass gates and a healthy deploy-to-production rate [27]; manages cloud unit economics of inference so AI features are economically viable at scale [21]; documents risk against the NIST AI RMF and, where adopted, ISO/IEC 42001 discipline [27][29].
 - **World-Class:** AI and data are a durable product advantage; the model lifecycle is fast, evaluated, and cost-aware; generative and agentic capabilities ship responsibly and economically; engineering productization and the CDO/CAIO governance partnership reinforce rather than block each other.
 
 **4. Evidence signals.** A versioned data and model registry with reproducible pipelines; documented evaluations and model cards for production AI (governance detail in C-13); inference cost tracked per unit and trending down; AI features behind eval gates; a clear, written CDO/CAIO partnership boundary.
@@ -259,13 +259,13 @@ Load-bearing S-IDs: [S-01], [S-02], [S-06], [S-03], [S-04].
 
 **8. Try this next week.** List every model or AI feature in production. For each, note whether an evaluation gate and a per-unit cost figure exist. The blanks are where you are shipping AI blind, and they are your backlog.
 
-Load-bearing S-IDs: [S-26], [S-27], [S-28], [S-18], [S-20].
+Load-bearing S-IDs: [27], [28], [29], [19], [21].
 
 ## Domain C: Delivery, Platform and Operations
 
 ### C-08 Platform and Infrastructure Engineering
 
-**Definition.** Owns the substrate that engineering builds on: hybrid/multi-cloud (cloud platform, the IaaS/PaaS layer), infrastructure as code, site reliability engineering, and the internal developer platform (platform engineering sense, an internal developer platform that paves a golden path for stream-aligned teams [S-15]). The goal is to lower cognitive load and shorten the path from commit to production.
+**Definition.** Owns the substrate that engineering builds on: hybrid/multi-cloud (cloud platform, the IaaS/PaaS layer), infrastructure as code, site reliability engineering, and the internal developer platform (platform engineering sense, an internal developer platform that paves a golden path for stream-aligned teams [16]). The goal is to lower cognitive load and shorten the path from commit to production.
 
 **Archetype weighting.** Heaviest for A-03 (Infrastructure/Operations, Very High); Medium for A-01 and A-04; lightest for A-02. At seed stage the A-01/A-04 CTO often owns this personally and absorbs CIO scope; the dedicated platform investment is a scaleup signal.
 
@@ -275,7 +275,7 @@ Load-bearing S-IDs: [S-26], [S-27], [S-28], [S-18], [S-20].
 - **Expert.** Platform measurably reduces lead time and onboarding friction across the org; capacity, cost, and reliability are engineered together (FinOps and SRE practices embedded); team interactions follow X-as-a-Service rather than ticket queues.
 - **World-Class.** Platform is a durable competitive advantage: new teams reach production in days, adoption is near-universal because the paved road is the easiest road, and platform investment is justified to the board in unit-economics terms.
 
-**Evidence signals.** Internal developer platform with a published catalog and SLAs; IaC coverage and drift reports; CNCF maturity self-assessment ([S-43]); Well-Architected reviews ([S-25]); platform adoption dashboards; cloud cost allocation by team and service.
+**Evidence signals.** Internal developer platform with a published catalog and SLAs; IaC coverage and drift reports; CNCF maturity self-assessment ([42]); Well-Architected reviews ([26]); platform adoption dashboards; cloud cost allocation by team and service.
 
 **KPIs/OKRs (reference only; see Section 7).** M-20 Platform Adoption Rate (leading), M-21 Developer Onboarding Time-to-First-Commit (leading), M-09 SLO Attainment / Error-Budget Burn (leading and lagging), M-14 Cloud Unit Cost / Cost-per-Transaction (lagging). Read M-20 and M-21 as a counterbalanced pair: high adoption with rising onboarding time signals a heavy, not a helpful, platform.
 
@@ -285,11 +285,11 @@ Load-bearing S-IDs: [S-26], [S-27], [S-28], [S-18], [S-20].
 
 **Try this next week.** Time how long it takes a brand-new engineer to ship a one-line production change end to end, then publish that number to your leadership team as the platform's headline metric.
 
-Load-bearing sources: [S-43], [S-19], [S-20], [S-25], [S-15].
+Load-bearing sources: [42], [20], [21], [26], [16].
 
 ### C-09 Technical Quality, Reliability and Security-by-Design
 
-**Definition.** Owns engineered quality and resilience and security-by-design inside the product and SDLC: SLOs and error budgets, incident discipline, and a secure software lifecycle built on NIST SSDF ([S-18]), SLSA build provenance ([S-21]), and OpenSSF practices ([S-22]). The broad cybersecurity program (identity, GRC, SOC) is the CISO partnership; the CTO owns making quality and security a property of how software is built, not a gate bolted on afterward.
+**Definition.** Owns engineered quality and resilience and security-by-design inside the product and SDLC: SLOs and error budgets, incident discipline, and a secure software lifecycle built on NIST SSDF ([19]), SLSA build provenance ([22]), and OpenSSF practices ([23]). The broad cybersecurity program (identity, GRC, SOC) is the CISO partnership; the CTO owns making quality and security a property of how software is built, not a gate bolted on afterward.
 
 **Archetype weighting.** Heaviest for A-03 (Very High) with A-01 and A-04 High; lightest for A-02. At seed stage the CTO commonly absorbs CISO scope and must still meet a credible security-by-design bar for enterprise buyers and diligence.
 
@@ -299,7 +299,7 @@ Load-bearing sources: [S-43], [S-19], [S-20], [S-25], [S-15].
 - **Expert.** Reliability and security are leading indicators that change behavior: error-budget burn pauses feature work, build provenance is attested (SLSA), and remediation SLAs for critical vulnerabilities are met consistently and measured.
 - **World-Class.** Quality and security are an org-wide reflex and a sales asset: resilience is tested by design (chaos and game days), supply-chain integrity is continuously verified, and the CTO can evidence the posture to regulators, auditors, and the board on demand.
 
-**Evidence signals.** SLO and error-budget policy; incident reviews with action-item closure; SSDF control mapping ([S-18]); SLSA attestations and OpenSSF Scorecard runs ([S-21], [S-22]); SBOMs per release ([S-24]); vulnerability remediation SLA reporting; chaos/game-day records.
+**Evidence signals.** SLO and error-budget policy; incident reviews with action-item closure; SSDF control mapping ([19]); SLSA attestations and OpenSSF Scorecard runs ([22], [23]); SBOMs per release ([25]); vulnerability remediation SLA reporting; chaos/game-day records.
 
 **KPIs/OKRs (reference only; see Section 7).** M-09 SLO Attainment / Error-Budget Burn (leading and lagging), M-04 Failed-Deployment Recovery Time (lagging), M-10 Escaped Defect & Rework Rate (lagging), M-11 Incident Frequency / MTBF (lagging), M-12 Critical Vulnerability Remediation Time (leading), M-13 Software Supply-Chain Integrity (leading). Apply the Goodhart caution: never reward a single number such as low incident count, which invites under-reporting; read reliability and security as a counterbalanced set.
 
@@ -309,7 +309,7 @@ Load-bearing sources: [S-43], [S-19], [S-20], [S-25], [S-15].
 
 **Try this next week.** Pull the current remediation time for your open critical and high vulnerabilities, set a written SLA, and put the breach count on the next engineering review agenda.
 
-Load-bearing sources: [S-18], [S-19], [S-21], [S-22], [S-24].
+Load-bearing sources: [19], [20], [22], [23], [25].
 
 ### C-10 Sourcing, Vendor, Open Source and Ecosystem
 
@@ -319,11 +319,11 @@ Load-bearing sources: [S-18], [S-19], [S-21], [S-22], [S-24].
 
 **Proficiency levels.**
 - **Practitioner.** Tracks major vendors and renewals; consumes open source pragmatically; maintains at least a dependency inventory and license awareness.
-- **Advanced.** Build-vs-buy-vs-partner decisions are framed with explicit total-cost and exit criteria; an OSPO or equivalent policy governs OSS consumption and contribution; SBOMs are produced for shipped software ([S-24]).
+- **Advanced.** Build-vs-buy-vs-partner decisions are framed with explicit total-cost and exit criteria; an OSPO or equivalent policy governs OSS consumption and contribution; SBOMs are produced for shipped software ([25]).
 - **Expert.** Supply-chain integrity is continuously verified (SLSA build levels, OpenSSF Scorecard on key dependencies); vendor concentration and lock-in are managed risks with quantified exit paths; ecosystem partnerships create measurable distribution or capability leverage.
 - **World-Class.** Sourcing is a strategic moat: the org shapes ecosystems it depends on (upstream contribution, standards influence), supply-chain assurance is a differentiator in enterprise sales, and bet-level ROI is evidenced rather than asserted.
 
-**Evidence signals.** Vendor register with concentration and exit analysis; OSPO charter and contribution policy; SBOM coverage and SLSA/Scorecard reports ([S-21], [S-22], [S-24]); technology due-diligence playbook; cloud and license cost benchmarks against market ([S-39]); documented build-vs-buy decisions.
+**Evidence signals.** Vendor register with concentration and exit analysis; OSPO charter and contribution policy; SBOM coverage and SLSA/Scorecard reports ([22], [23], [25]); technology due-diligence playbook; cloud and license cost benchmarks against market ([40]); documented build-vs-buy decisions.
 
 **KPIs/OKRs (reference only; see Section 7).** M-13 Software Supply-Chain Integrity (leading), M-18 Technology-Bet ROI / Engineering Cost-to-Value (lagging), M-14 Cloud Unit Cost / Cost-per-Transaction (lagging). Read M-13 alongside M-18: tightening supply-chain assurance has a cost that must be justified against the value and risk it offsets.
 
@@ -333,7 +333,7 @@ Load-bearing sources: [S-18], [S-19], [S-21], [S-22], [S-24].
 
 **Try this next week.** List your top five technology vendors by spend and by criticality, and flag any that score high on both with no documented alternative.
 
-Load-bearing sources: [S-21], [S-22], [S-24], [S-39], [S-18].
+Load-bearing sources: [22], [23], [25], [40], [19].
 
 ## Domain D: Organization, Governance and Influence
 
@@ -346,9 +346,9 @@ This domain covers how the CTO shapes the engineering organization, governs tech
 **2. Archetype weighting.** Weighted High for A-01 (owns the engineering organization) and A-03 (internally facing, owns engineering operations). Medium for A-02 and A-04 (per archetypes.md). At the seed end of scope the CTO designs a single team by hand; at scaleup, deliberate topology and operating-model choices become the primary lever on throughput.
 
 **3. Proficiency levels.**
-- **Practitioner:** Organizes a small team around clear ownership; recognizes Conway's Law after the fact [S-17]. Can name the four Team Topologies team types and three interaction modes [S-15].
-- **Advanced:** Designs stream-aligned teams with explicit ownership and bounded cognitive load; introduces an enabling or platform team when friction warrants [S-15]. Aligns team boundaries to desired architecture (inverse Conway maneuver) [S-17].
-- **Expert:** Runs a coherent product operating model where empowered teams own outcomes, not output [S-16]; tunes spans, layers, and interaction modes as the org scales; sequences reorganizations to architecture seams rather than the reverse.
+- **Practitioner:** Organizes a small team around clear ownership; recognizes Conway's Law after the fact [18]. Can name the four Team Topologies team types and three interaction modes [16].
+- **Advanced:** Designs stream-aligned teams with explicit ownership and bounded cognitive load; introduces an enabling or platform team when friction warrants [16]. Aligns team boundaries to desired architecture (inverse Conway maneuver) [18].
+- **Expert:** Runs a coherent product operating model where empowered teams own outcomes, not output [17]; tunes spans, layers, and interaction modes as the org scales; sequences reorganizations to architecture seams rather than the reverse.
 - **World-Class:** Treats organization design as a continuous discipline tied to strategy and architecture; the operating model demonstrably compounds delivery and developer experience across hundreds of engineers without a proportional rise in coordination cost.
 
 **4. Evidence signals.** A documented team-topology map with ownership and interaction modes; a written operating-model definition (decision rights, funding, planning cadence); reorganizations that track architecture seams; falling cross-team dependency counts; stable or improving developer experience through growth.
@@ -361,7 +361,7 @@ This domain covers how the CTO shapes the engineering organization, governs tech
 
 **8. Try this next week.** Pick your highest-friction feature stream, draw its current team and service boundaries beside the architecture it touches, and mark every place a handoff crosses both. Those overlaps are your first redesign targets.
 
-Load-bearing S-IDs: [S-15], [S-17], [S-16], [S-41], [S-43].
+Load-bearing S-IDs: [16], [18], [17], [41], [42].
 
 ### C-12 Engineering Talent, Culture and Leadership Bench
 
@@ -371,7 +371,7 @@ Load-bearing S-IDs: [S-15], [S-17], [S-16], [S-41], [S-43].
 
 **3. Proficiency levels.**
 - **Practitioner:** Hires competently against a role; uses a basic leveling rubric; relies on a single (usually management) advancement path.
-- **Advanced:** Maps critical skills to demand using an SFIA-informed framework (147 skills, 7 responsibility levels in SFIA 9) [S-36]; runs distinct staff-plus and management tracks so senior individual contributors advance without managing [S-51][S-52]; treats developer experience as a retention driver [S-06].
+- **Advanced:** Maps critical skills to demand using an SFIA-informed framework (147 skills, 7 responsibility levels in SFIA 9) [37]; runs distinct staff-plus and management tracks so senior individual contributors advance without managing [50][51]; treats developer experience as a retention driver [6].
 - **Expert:** Maintains a living skills-coverage and succession map; named successors exist for critical roles; calibrated leveling holds across teams; regretted attrition is low and understood by cause.
 - **World-Class:** The organization is a recognized talent magnet and exporter; bench depth lets the CTO take strategic bets without single-person key-risk; culture and DevEx are durable competitive advantages, not slogans.
 
@@ -385,7 +385,7 @@ Load-bearing S-IDs: [S-15], [S-17], [S-16], [S-41], [S-43].
 
 **8. Try this next week.** List the three people whose sudden departure would most disrupt delivery. For each, write who would step in tomorrow. Empty answers are your bench plan's first entries.
 
-Load-bearing S-IDs: [S-36], [S-51], [S-52], [S-06], [S-37].
+Load-bearing S-IDs: [37], [50], [51], [6], [38].
 
 ### C-13 Technology Governance, Risk and Responsible AI
 
@@ -395,8 +395,8 @@ Load-bearing S-IDs: [S-36], [S-51], [S-52], [S-06], [S-37].
 
 **3. Proficiency levels.**
 - **Practitioner:** Knows which regimes apply; runs lightweight architecture review; keeps an informal risk list.
-- **Advanced:** Operates an architecture and technology governance forum with clear decision rights; adopts a recognized control backbone (NIST CSF 2.0, including the Govern function added in 2024 [S-23]); applies the NIST AI RMF functions Govern, Map, Measure, Manage to AI systems [S-26], with model cards and evals for generative AI per the GenAI Profile [S-27].
-- **Expert:** Runs a risk-tiered AI governance program (ISO/IEC 42001 management-system discipline [S-28]); maps controls to applicable regulation (EU AI Act phased obligations from 2025 to 2027 [S-29]) in partnership with the CISO and CAIO; governance accelerates rather than blocks delivery.
+- **Advanced:** Operates an architecture and technology governance forum with clear decision rights; adopts a recognized control backbone (NIST CSF 2.0, including the Govern function added in 2024 [24]); applies the NIST AI RMF functions Govern, Map, Measure, Manage to AI systems [27], with model cards and evals for generative AI per the GenAI Profile [28].
+- **Expert:** Runs a risk-tiered AI governance program (ISO/IEC 42001 management-system discipline [29]); maps controls to applicable regulation (EU AI Act phased obligations from 2025 to 2027 [30]) in partnership with the CISO and CAIO; governance accelerates rather than blocks delivery.
 - **World-Class:** Governance is largely automated and continuous (policy-as-code, evidence on demand); the organization can demonstrate control coverage to a regulator or acquirer with little scramble; responsible-AI practice is a differentiator in enterprise sales.
 
 **4. Evidence signals.** A governance charter with decision rights and escalation paths; an AI system inventory with risk tiers, model cards, and documented evals; a control-coverage map against applicable regimes; named CIO/CISO/CAIO partnership boundaries; remediation SLAs met for critical vulnerabilities.
@@ -409,7 +409,7 @@ Load-bearing S-IDs: [S-36], [S-51], [S-52], [S-06], [S-37].
 
 **8. Try this next week.** List every AI or ML capability touching a customer or a regulated decision. For each, note whether a risk assessment and a model card exist. The blanks are your governance backlog, in priority order.
 
-Load-bearing S-IDs: [S-26], [S-27], [S-28], [S-23], [S-29].
+Load-bearing S-IDs: [27], [28], [29], [24], [30].
 
 ### C-14 Stakeholder Influence and Executive Communication
 
@@ -420,8 +420,8 @@ Load-bearing S-IDs: [S-26], [S-27], [S-28], [S-23], [S-29].
 **3. Proficiency levels.**
 - **Practitioner:** Reports status clearly to the CEO and CPO; explains technical constraints without jargon; presents to the board on request.
 - **Advanced:** Negotiates roadmap and demand against capacity with a defensible say-do ratio; frames technology choices in business terms for the CFO and board; represents the company credibly to customers and at the occasional external venue.
-- **Expert:** Sets the technical narrative the board and market hear; runs a deliberate external-influence and developer-relations posture (community, standards participation, field engagement) [S-38]; articulates the IP and differentiation story that underwrites valuation [S-53].
-- **World-Class:** Is a trusted technology voice to the board and the market; the company's technical brand attracts talent, partners, and customers; the differentiation and IP narrative is a recognized moat in fundraising, sales, and any diligence (board-governance expectations per [S-46]).
+- **Expert:** Sets the technical narrative the board and market hear; runs a deliberate external-influence and developer-relations posture (community, standards participation, field engagement) [39]; articulates the IP and differentiation story that underwrites valuation [52].
+- **World-Class:** Is a trusted technology voice to the board and the market; the company's technical brand attracts talent, partners, and customers; the differentiation and IP narrative is a recognized moat in fundraising, sales, and any diligence (board-governance expectations per [45]).
 
 **4. Evidence signals.** A board-ready technology narrative tied to business outcomes; a tracked roadmap say-do ratio; a rising executive technology confidence pulse; measurable external reach (talks, contributions, standards roles, customer references); a written differentiation and IP story usable in diligence.
 
@@ -433,7 +433,7 @@ Load-bearing S-IDs: [S-26], [S-27], [S-28], [S-23], [S-29].
 
 **8. Try this next week.** Take your last all-hands or board technology slide and cut every metric that does not map to a business outcome a non-engineer cares about. What remains is your narrative; the rest is appendix.
 
-Load-bearing S-IDs: [S-46], [S-38], [S-53], [S-16], [S-48].
+Load-bearing S-IDs: [45], [39], [52], [17], [47].
 
 ---
 
@@ -441,9 +441,9 @@ Load-bearing S-IDs: [S-46], [S-38], [S-53], [S-16], [S-48].
 
 Each table maps the 14 competencies (C-01..C-14) to an external framework. Per the Crosswalk Integrity Protocol, mappings cite only publicly documented structure, paraphrase within fair use, reproduce no proprietary definitions or rubrics, and carry a confidence rating plus `[Public-documented]` or `[Inferred]`. Where structure is not publicly verifiable, the row says so and skips.
 
-## Table A: Competency -> Korn Ferry Leadership Architect public structure [S-44]
+## Table A: Competency -> Korn Ferry Leadership Architect public structure [43]
 
-Korn Ferry Leadership Architect publicly describes 38 competencies organized into 12 clusters and 4 factors (Thought, Results, People, Self), plus career stallers and stoppers [S-44]. The 38 competency definitions and the cluster content are proprietary and gated, so mappings below align to the **public four-factor structure only** and reproduce no proprietary competency or cluster names. Alignment to a factor is reasoned, not stated in a public document, so rows are tagged [Inferred]; the factor structure itself is [Public-documented].
+Korn Ferry Leadership Architect publicly describes 38 competencies organized into 12 clusters and 4 factors (Thought, Results, People, Self), plus career stallers and stoppers [43]. The 38 competency definitions and the cluster content are proprietary and gated, so mappings below align to the **public four-factor structure only** and reproduce no proprietary competency or cluster names. Alignment to a factor is reasoned, not stated in a public document, so rows are tagged [Inferred]; the factor structure itself is [Public-documented].
 
 | Competency | Korn Ferry public factor alignment | Confidence | Tag |
 |---|---|---|---|
@@ -462,73 +462,73 @@ Korn Ferry Leadership Architect publicly describes 38 competencies organized int
 | C-13 Technology Governance, Risk and Responsible AI | Self plus Thought factors (courage, trust, managing complexity) | Medium | [Inferred] |
 | C-14 Stakeholder Influence and Executive Communication | People factor (influence and communication) | High | [Inferred] |
 
-Most load-bearing S-IDs: [S-44].
+Most load-bearing S-IDs: [43].
 
-## Table B: Competency -> Spencer Stuart / Heidrick public CTO/technology-officer constructs [S-45][S-46][S-47]
+## Table B: Competency -> Spencer Stuart / Heidrick public CTO/technology-officer constructs [44][45][46]
 
-Spencer Stuart's public CTO framing is explicit that there is **no one-size-fits-all** for engineering and technology leadership as functional lines blur [S-45]; its annual U.S. Technology Board Index treats technology and board composition at a governance level [S-46]; Heidrick & Struggles publicly frames a combined technology and AI officer practice [S-47]. Because these houses publish role framing rather than a codified competency model, mappings are construct-level and many are `[Inferred]`. The no-one-size-fits-all framing is the reason each row is read through the archetype model rather than against a fixed profile.
+Spencer Stuart's public CTO framing is explicit that there is **no one-size-fits-all** for engineering and technology leadership as functional lines blur [44]; its annual U.S. Technology Board Index treats technology and board composition at a governance level [45]; Heidrick & Struggles publicly frames a combined technology and AI officer practice [46]. Because these houses publish role framing rather than a codified competency model, mappings are construct-level and many are `[Inferred]`. The no-one-size-fits-all framing is the reason each row is read through the archetype model rather than against a fixed profile.
 
 | Competency | Spencer Stuart / Heidrick public construct alignment | Confidence | Tag |
 |---|---|---|---|
-| C-01 Technology Vision, Strategy and Bets | Technology-officer strategic mandate; role varies by archetype (no-one-size-fits-all) [S-45] | High | [Public-documented] |
-| C-02 R&D, Innovation and Emerging-Technology Management | AI/emerging-tech officer scope in the technology-and-AI practice [S-47] | Medium | [Inferred] |
+| C-01 Technology Vision, Strategy and Bets | Technology-officer strategic mandate; role varies by archetype (no-one-size-fits-all) [44] | High | [Public-documented] |
+| C-02 R&D, Innovation and Emerging-Technology Management | AI/emerging-tech officer scope in the technology-and-AI practice [46] | Medium | [Inferred] |
 | C-03 Technology Economics and Build-vs-Buy | Business-aligned technology leadership; not separately codified publicly | Low | [Inferred] |
-| C-04 Enterprise and Software Architecture | Technical depth expectation within the technology-officer role [S-45] | Medium | [Inferred] |
-| C-05 Product Engineering Leadership | Product-and-engineering technology-officer profile (A-01 analog) [S-45] | Medium | [Inferred] |
-| C-06 Software Delivery Performance and Engineering Excellence | Execution dimension of the engineering-leadership role [S-45] | Low | [Inferred] |
-| C-07 Data, AI/ML Engineering and Productization | AI-officer dimension of the technology-and-AI practice [S-47] | Medium | [Inferred] |
-| C-08 Platform and Infrastructure Engineering | Infrastructure/operations technology-officer profile (A-03 analog) [S-45] | Medium | [Inferred] |
+| C-04 Enterprise and Software Architecture | Technical depth expectation within the technology-officer role [44] | Medium | [Inferred] |
+| C-05 Product Engineering Leadership | Product-and-engineering technology-officer profile (A-01 analog) [44] | Medium | [Inferred] |
+| C-06 Software Delivery Performance and Engineering Excellence | Execution dimension of the engineering-leadership role [44] | Low | [Inferred] |
+| C-07 Data, AI/ML Engineering and Productization | AI-officer dimension of the technology-and-AI practice [46] | Medium | [Inferred] |
+| C-08 Platform and Infrastructure Engineering | Infrastructure/operations technology-officer profile (A-03 analog) [44] | Medium | [Inferred] |
 | C-09 Technical Quality, Reliability and Security-by-Design | Risk and resilience expectation; not separately codified publicly | Low | [Inferred] |
 | C-10 Sourcing, Vendor, Open Source and Ecosystem | Ecosystem/partnership scope; not separately codified publicly | Low | [Inferred] |
-| C-11 Engineering Organization Design and Operating Model | Organizational leadership expectation within the role [S-45] | Medium | [Inferred] |
-| C-12 Engineering Talent, Culture and Leadership Bench | Talent and succession focus central to executive-search practice [S-45][S-47] | Medium | [Inferred] |
-| C-13 Technology Governance, Risk and Responsible AI | Board-level technology and AI oversight [S-46][S-47] | High | [Public-documented] |
-| C-14 Stakeholder Influence and Executive Communication | Board and C-suite engagement; board-index governance framing [S-46] | High | [Public-documented] |
+| C-11 Engineering Organization Design and Operating Model | Organizational leadership expectation within the role [44] | Medium | [Inferred] |
+| C-12 Engineering Talent, Culture and Leadership Bench | Talent and succession focus central to executive-search practice [44][46] | Medium | [Inferred] |
+| C-13 Technology Governance, Risk and Responsible AI | Board-level technology and AI oversight [45][46] | High | [Public-documented] |
+| C-14 Stakeholder Influence and Executive Communication | Board and C-suite engagement; board-index governance framing [45] | High | [Public-documented] |
 
-Most load-bearing S-IDs: [S-45], [S-46], [S-47].
+Most load-bearing S-IDs: [44], [45], [46].
 
-## Table C: Competency -> Gartner [S-49] and public CTO archetype taxonomies [S-48][S-50]
+## Table C: Competency -> Gartner [48] and public CTO archetype taxonomies [47][49]
 
-Gartner publishes CTO and software-engineering-leadership research at a public level [S-49]; specific figures are not reproduced here and would need WebFetch verification before citing per the source-registry note. Archetype taxonomies are the McKinsey Challenger/Owner/Influencer/Enabler model tied to control and resource environment [S-48] and the editorial Visionary/Product/Infrastructure-Operational/Big-Thinker groupings [S-50]. The McKinsey set [S-48] is publicly documented; the editorial groupings [S-50] are editorial and not authoritative, so any row that relies on [S-50] is tagged `[Inferred]` per the source registry. Archetype anchors below use the framework's A-IDs.
+Gartner publishes CTO and software-engineering-leadership research at a public level [48]; specific figures are not reproduced here and would need WebFetch verification before citing per the source-registry note. Archetype taxonomies are the McKinsey Challenger/Owner/Influencer/Enabler model tied to control and resource environment [47] and the editorial Visionary/Product/Infrastructure-Operational/Big-Thinker groupings [49]. The McKinsey set [47] is publicly documented; the editorial groupings [49] are editorial and not authoritative, so any row that relies on [49] is tagged `[Inferred]` per the source registry. Archetype anchors below use the framework's A-IDs.
 
 | Competency | Gartner / archetype-taxonomy alignment | Confidence | Tag |
 |---|---|---|---|
-| C-01 Technology Vision, Strategy and Bets | McKinsey Challenger/Influencer (external, strategy); Visionary grouping; anchors A-02 [S-48][S-50] | Medium | [Inferred] |
-| C-02 R&D, Innovation and Emerging-Technology Management | McKinsey Challenger (R&D scrutiny); Big-Thinker grouping; anchors A-04 [S-48][S-50] | Medium | [Inferred] |
-| C-03 Technology Economics and Build-vs-Buy | McKinsey Owner (centralized R&D, resource control) [S-48] | Medium | [Inferred] |
-| C-04 Enterprise and Software Architecture | Owner/Enabler (centralized technical control vs enabling) [S-48] | Medium | [Inferred] |
-| C-05 Product Engineering Leadership | McKinsey Owner (single product, centralized R&D); Product grouping; anchors A-01 [S-48][S-50] | Medium | [Inferred] |
-| C-06 Software Delivery Performance and Engineering Excellence | Enabler/Owner (delivery and execution environment) [S-48] | Medium | [Inferred] |
-| C-07 Data, AI/ML Engineering and Productization | Gartner AI-in-engineering research themes; Challenger (emerging-tech) [S-49][S-48] | Medium | [Inferred] |
-| C-08 Platform and Infrastructure Engineering | McKinsey Enabler (internal, enabling); Infrastructure-Operational grouping; anchors A-03 [S-48][S-50] | Medium | [Inferred] |
-| C-09 Technical Quality, Reliability and Security-by-Design | Enabler (operational reliability) [S-48] | Medium | [Inferred] |
-| C-10 Sourcing, Vendor, Open Source and Ecosystem | Influencer (external ecosystem) [S-48] | Medium | [Inferred] |
-| C-11 Engineering Organization Design and Operating Model | Owner/Enabler (organizational control vs enablement) [S-48] | Medium | [Inferred] |
-| C-12 Engineering Talent, Culture and Leadership Bench | Gartner engineering-leadership talent research themes [S-49] | Low | [Inferred] |
-| C-13 Technology Governance, Risk and Responsible AI | Gartner AI-governance research themes; Challenger (scrutiny) [S-49][S-48] | Medium | [Inferred] |
-| C-14 Stakeholder Influence and Executive Communication | McKinsey Influencer (external-facing, persuasion); Visionary grouping; anchors A-02 [S-48][S-50] | Medium | [Inferred] |
+| C-01 Technology Vision, Strategy and Bets | McKinsey Challenger/Influencer (external, strategy); Visionary grouping; anchors A-02 [47][49] | Medium | [Inferred] |
+| C-02 R&D, Innovation and Emerging-Technology Management | McKinsey Challenger (R&D scrutiny); Big-Thinker grouping; anchors A-04 [47][49] | Medium | [Inferred] |
+| C-03 Technology Economics and Build-vs-Buy | McKinsey Owner (centralized R&D, resource control) [47] | Medium | [Inferred] |
+| C-04 Enterprise and Software Architecture | Owner/Enabler (centralized technical control vs enabling) [47] | Medium | [Inferred] |
+| C-05 Product Engineering Leadership | McKinsey Owner (single product, centralized R&D); Product grouping; anchors A-01 [47][49] | Medium | [Inferred] |
+| C-06 Software Delivery Performance and Engineering Excellence | Enabler/Owner (delivery and execution environment) [47] | Medium | [Inferred] |
+| C-07 Data, AI/ML Engineering and Productization | Gartner AI-in-engineering research themes; Challenger (emerging-tech) [48][47] | Medium | [Inferred] |
+| C-08 Platform and Infrastructure Engineering | McKinsey Enabler (internal, enabling); Infrastructure-Operational grouping; anchors A-03 [47][49] | Medium | [Inferred] |
+| C-09 Technical Quality, Reliability and Security-by-Design | Enabler (operational reliability) [47] | Medium | [Inferred] |
+| C-10 Sourcing, Vendor, Open Source and Ecosystem | Influencer (external ecosystem) [47] | Medium | [Inferred] |
+| C-11 Engineering Organization Design and Operating Model | Owner/Enabler (organizational control vs enablement) [47] | Medium | [Inferred] |
+| C-12 Engineering Talent, Culture and Leadership Bench | Gartner engineering-leadership talent research themes [48] | Low | [Inferred] |
+| C-13 Technology Governance, Risk and Responsible AI | Gartner AI-governance research themes; Challenger (scrutiny) [48][47] | Medium | [Inferred] |
+| C-14 Stakeholder Influence and Executive Communication | McKinsey Influencer (external-facing, persuasion); Visionary grouping; anchors A-02 [47][49] | Medium | [Inferred] |
 
-Most load-bearing S-IDs: [S-48], [S-50], [S-49].
+Most load-bearing S-IDs: [47], [49], [48].
 
 ## Table D: Competency -> standards and bodies of knowledge
 
-Each competency maps to the most relevant publicly documented standard or body of knowledge: SFIA 9 [S-36], SWEBOK v4 [S-07], TOGAF 10 [S-11], Team Topologies [S-15], DORA (DevOps, Four Keys) [S-02] and DX Core 4 [S-06], CNCF Platform Engineering Maturity Model [S-43], INCOSE / ISO-IEC-IEEE 15288 [S-08][S-09], NIST SSDF [S-18] and NIST AI RMF [S-26]. All are publicly documented structures.
+Each competency maps to the most relevant publicly documented standard or body of knowledge: SFIA 9 [37], SWEBOK v4 [8], TOGAF 10 [12], Team Topologies [16], DORA (DevOps, Four Keys) [2] and DX Core 4 [6], CNCF Platform Engineering Maturity Model [42], INCOSE / ISO-IEC-IEEE 15288 [9][10], NIST SSDF [19] and NIST AI RMF [27]. All are publicly documented structures.
 
 | Competency | Standard / BoK alignment | Confidence | Tag |
 |---|---|---|---|
-| C-01 Technology Vision, Strategy and Bets | TOGAF 10 ADM strategy/vision phases [S-11]; SFIA 9 strategy skills [S-36] | High | [Public-documented] |
-| C-02 R&D, Innovation and Emerging-Technology Management | INCOSE / ISO-IEC-IEEE 15288 life-cycle and readiness [S-08][S-09]; NIST AI RMF for emerging AI [S-26] | High | [Public-documented] |
-| C-03 Technology Economics and Build-vs-Buy | SFIA 9 financial/sourcing skills [S-36]; TOGAF 10 build-vs-buy in ADM [S-11] | Medium | [Inferred] |
-| C-04 Enterprise and Software Architecture | TOGAF 10 ADM and modular structure [S-11]; SWEBOK v4 Software Architecture KA [S-07] | High | [Public-documented] |
-| C-05 Product Engineering Leadership | SWEBOK v4 (engineering KAs) [S-07]; DX Core 4 impact dimension [S-06] | High | [Public-documented] |
-| C-06 Software Delivery Performance and Engineering Excellence | DORA five delivery metrics [S-02]; DX Core 4 speed/quality/effectiveness [S-06] | High | [Public-documented] |
-| C-07 Data, AI/ML Engineering and Productization | NIST AI RMF four functions (Govern/Map/Measure/Manage) [S-26]; SWEBOK v4 operations KA [S-07] | High | [Public-documented] |
-| C-08 Platform and Infrastructure Engineering | CNCF Platform Engineering Maturity Model (five aspects, four levels) [S-43]; Team Topologies platform team type [S-15] | High | [Public-documented] |
-| C-09 Technical Quality, Reliability and Security-by-Design | NIST SSDF (PO/PS/PW/RV practice groups) [S-18]; SWEBOK v4 Software Security KA [S-07] | High | [Public-documented] |
-| C-10 Sourcing, Vendor, Open Source and Ecosystem | SFIA 9 sourcing/supplier skills [S-36]; NIST SSDF supply-chain practices [S-18] | Medium | [Public-documented] |
-| C-11 Engineering Organization Design and Operating Model | Team Topologies (four team types, three interaction modes) [S-15]; SFIA 9 responsibility levels [S-36] | High | [Public-documented] |
-| C-12 Engineering Talent, Culture and Leadership Bench | SFIA 9 (147 skills, 7 responsibility levels) [S-36]; DX Core 4 developer-experience leading signal [S-06] | High | [Public-documented] |
-| C-13 Technology Governance, Risk and Responsible AI | NIST AI RMF (Govern function) [S-26]; NIST SSDF governance practices [S-18] | High | [Public-documented] |
-| C-14 Stakeholder Influence and Executive Communication | SFIA 9 behavioural factors and senior responsibility levels [S-36] | Medium | [Inferred] |
+| C-01 Technology Vision, Strategy and Bets | TOGAF 10 ADM strategy/vision phases [12]; SFIA 9 strategy skills [37] | High | [Public-documented] |
+| C-02 R&D, Innovation and Emerging-Technology Management | INCOSE / ISO-IEC-IEEE 15288 life-cycle and readiness [9][10]; NIST AI RMF for emerging AI [27] | High | [Public-documented] |
+| C-03 Technology Economics and Build-vs-Buy | SFIA 9 financial/sourcing skills [37]; TOGAF 10 build-vs-buy in ADM [12] | Medium | [Inferred] |
+| C-04 Enterprise and Software Architecture | TOGAF 10 ADM and modular structure [12]; SWEBOK v4 Software Architecture KA [8] | High | [Public-documented] |
+| C-05 Product Engineering Leadership | SWEBOK v4 (engineering KAs) [8]; DX Core 4 impact dimension [6] | High | [Public-documented] |
+| C-06 Software Delivery Performance and Engineering Excellence | DORA five delivery metrics [2]; DX Core 4 speed/quality/effectiveness [6] | High | [Public-documented] |
+| C-07 Data, AI/ML Engineering and Productization | NIST AI RMF four functions (Govern/Map/Measure/Manage) [27]; SWEBOK v4 operations KA [8] | High | [Public-documented] |
+| C-08 Platform and Infrastructure Engineering | CNCF Platform Engineering Maturity Model (five aspects, four levels) [42]; Team Topologies platform team type [16] | High | [Public-documented] |
+| C-09 Technical Quality, Reliability and Security-by-Design | NIST SSDF (PO/PS/PW/RV practice groups) [19]; SWEBOK v4 Software Security KA [8] | High | [Public-documented] |
+| C-10 Sourcing, Vendor, Open Source and Ecosystem | SFIA 9 sourcing/supplier skills [37]; NIST SSDF supply-chain practices [19] | Medium | [Public-documented] |
+| C-11 Engineering Organization Design and Operating Model | Team Topologies (four team types, three interaction modes) [16]; SFIA 9 responsibility levels [37] | High | [Public-documented] |
+| C-12 Engineering Talent, Culture and Leadership Bench | SFIA 9 (147 skills, 7 responsibility levels) [37]; DX Core 4 developer-experience leading signal [6] | High | [Public-documented] |
+| C-13 Technology Governance, Risk and Responsible AI | NIST AI RMF (Govern function) [27]; NIST SSDF governance practices [19] | High | [Public-documented] |
+| C-14 Stakeholder Influence and Executive Communication | SFIA 9 behavioural factors and senior responsibility levels [37] | Medium | [Inferred] |
 
-Most load-bearing S-IDs: [S-36], [S-02], [S-06], [S-11], [S-15].
+Most load-bearing S-IDs: [37], [2], [6], [12], [16].

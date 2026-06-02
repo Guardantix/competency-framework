@@ -2,57 +2,47 @@ access_date: 2026-05-29
 # The cto §14 intro carries a trailing blank line in the committed oracle (two blank
 # lines separate the intro from the first bold group label), so the intro string ends
 # with an explicit newline; render then adds the per-group blank.
-intro: "Numbered endnotes grouped by source type. Inline citations throughout this report\
-  \ use the stable source ID (for example [S-07]); each endnote below is labeled with\
-  \ its S-ID so any inline citation traces directly here. All URLs accessed 2026-05-29.\
-  \ Type: P = primary/official or recognized standards body; S = secondary.\n"
+intro: "Numbered endnotes grouped by source type. Inline citations throughout this report use the endnote number (for example [7]); each endnote below is numbered so any inline citation traces directly here. All URLs accessed 2026-05-29. Type: P = primary/official or recognized standards body; S = secondary.\n"
 groups:
   - name: "Developer-productivity & delivery research"
     sources:
       - key: dora-2025
-        sid: 1
         marker: "[P]"
         title: DORA 2025 State of DevOps / State of AI-Assisted Software Development (Google Cloud / DORA)
         publisher: ""
         url: https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report
         ref_note: ""
       - key: dora-dev
-        sid: 2
         marker: "[P]"
         title: DORA core program (dora.dev)
         publisher: ""
         url: https://dora.dev/
         ref_note: ""
       - key: accelerate
-        sid: 3
         marker: "[P]"
         title: Accelerate (Forsgren, Humble, Kim, 2018, IT Revolution)
         publisher: ""
         url: https://itrevolution.com/product/accelerate/
         ref_note: ""
       - key: space-framework
-        sid: 4
         marker: "[P]"
         title: SPACE framework (Forsgren, Storey, Maddila, Zimmermann, Houck, Butler, 2021)
         publisher: ""
         url: https://cacm.acm.org/practice/the-space-of-developer-productivity/
         ref_note: ""
       - key: devex-framework
-        sid: 5
         marker: "[P]"
         title: DevEx framework (Noda, Storey, Forsgren, Butler, 2023, ACM Queue)
         publisher: ""
         url: https://queue.acm.org/detail.cfm?id=3595878
         ref_note: ""
       - key: dx-core-4
-        sid: 6
         marker: "[P]"
         title: DX Core 4 (DX; Tacho, Noda, with DORA/SPACE/DevEx authors, 2024)
         publisher: ""
         url: https://getdx.com/research/measuring-developer-productivity-with-the-dx-core-4/
         ref_note: ""
       - key: dx-core-4-benchmarks
-        sid: 54
         marker: "[P]"
         title: DX Core 4 2024 Benchmarks (DX / getdx)
         publisher: ""
@@ -61,28 +51,24 @@ groups:
   - name: "Software/systems engineering bodies of knowledge"
     sources:
       - key: swebok-v4
-        sid: 7
         marker: "[P]"
         title: SWEBOK Guide v4.0 (IEEE Computer Society, 2024)
         publisher: ""
         url: https://www.computer.org/education/bodies-of-knowledge/software-engineering
         ref_note: ""
       - key: incose-handbook
-        sid: 8
         marker: "[P]"
         title: INCOSE Systems Engineering Handbook, 5th ed. (2023)
         publisher: ""
         url: https://www.incose.org/products-and-publications/se-handbook
         ref_note: ""
       - key: iso-15288
-        sid: 9
         marker: "[P]"
         title: ISO/IEC/IEEE 15288:2023 (system life-cycle processes)
         publisher: ""
         url: https://www.iso.org/standard/81702.html
         ref_note: ""
       - key: trl
-        sid: 10
         marker: "[P]"
         title: Technology Readiness Levels (NASA / US DoD; ISO 16290 for space)
         publisher: ""
@@ -91,28 +77,24 @@ groups:
   - name: "Architecture"
     sources:
       - key: togaf-10th
-        sid: 11
         marker: "[P]"
         title: TOGAF Standard, 10th Edition (The Open Group, 2022; 2025 Update exists)
         publisher: ""
         url: https://pubs.opengroup.org/togaf-standard/
         ref_note: ""
       - key: iso-42010
-        sid: 12
         marker: "[P]"
         title: ISO/IEC/IEEE 42010 (architecture description)
         publisher: ""
         url: https://www.iso.org/standard/74393.html
         ref_note: ""
       - key: evolutionary-architecture
-        sid: 13
         marker: "[S]"
         title: Building Evolutionary Architectures (Ford, Parsons, Kua; practitioner reference)
         publisher: ""
         url: https://www.thoughtworks.com/insights/books/building-evolutionary-architectures
         ref_note: ""
       - key: c4-arc42
-        sid: 14
         marker: "[S]"
         title: C4 model (Brown) & arc42 (community/practitioner references)
         publisher: ""
@@ -121,21 +103,18 @@ groups:
   - name: "Engineering org & operating model"
     sources:
       - key: team-topologies
-        sid: 15
         marker: "[P]"
         title: Team Topologies (Skelton & Pais, 2019, IT Revolution)
         publisher: ""
         url: https://teamtopologies.com/key-concepts
         ref_note: ""
       - key: product-operating-model
-        sid: 16
         marker: "[S]"
         title: "Product operating model (Cagan / SVPG: INSPIRED, EMPOWERED, TRANSFORMED)"
         publisher: ""
         url: https://www.svpg.com/books/
         ref_note: ""
       - key: conways-law
-        sid: 17
         marker: "[S]"
         title: Conway's Law (Conway, 1968)
         publisher: ""
@@ -144,56 +123,48 @@ groups:
   - name: "Cloud, reliability, security-by-design, supply chain"
     sources:
       - key: nist-ssdf
-        sid: 18
         marker: "[P]"
         title: NIST SSDF, SP 800-218 v1.1 (2022); SP 800-218A (2024, GenAI)
         publisher: ""
         url: https://csrc.nist.gov/pubs/sp/800/218/final
         ref_note: ""
       - key: google-sre
-        sid: 19
         marker: "[P]"
         title: Google SRE Book & SRE Workbook (O'Reilly / sre.google)
         publisher: ""
         url: https://sre.google/books/
         ref_note: ""
       - key: finops-framework
-        sid: 20
         marker: "[P]"
         title: FinOps Framework (FinOps Foundation)
         publisher: ""
         url: https://www.finops.org/framework/
         ref_note: ""
       - key: slsa
-        sid: 21
         marker: "[P]"
         title: SLSA - Supply-chain Levels for Software Artifacts (OpenSSF)
         publisher: ""
         url: https://slsa.dev/
         ref_note: ""
       - key: openssf-scorecard
-        sid: 22
         marker: "[P]"
         title: OpenSSF Scorecard (OpenSSF)
         publisher: ""
         url: https://openssf.org/projects/scorecard/
         ref_note: ""
       - key: nist-csf-2
-        sid: 23
         marker: "[P]"
         title: NIST CSF 2.0 (2024)
         publisher: ""
         url: https://www.nist.gov/cyberframework
         ref_note: ""
       - key: sbom-standards
-        sid: 24
         marker: "[P]"
         title: "SBOM standards: SPDX (ISO/IEC 5962:2021) & CycloneDX (OWASP)"
         publisher: ""
         url: https://spdx.dev/
         ref_note: ""
       - key: well-architected
-        sid: 25
         marker: "[P]"
         title: Cloud Well-Architected Frameworks (AWS, Azure, Google Cloud)
         publisher: ""
@@ -202,21 +173,18 @@ groups:
   - name: "Data, AI/ML governance"
     sources:
       - key: nist-ai-rmf
-        sid: 26
         marker: "[P]"
         title: NIST AI RMF (AI 100-1, Jan 2023)
         publisher: ""
         url: https://www.nist.gov/itl/ai-risk-management-framework
         ref_note: ""
       - key: nist-ai-rmf-genai
-        sid: 27
         marker: "[P]"
         title: NIST AI RMF Generative AI Profile (NIST-AI-600-1, Jul 2024)
         publisher: ""
         url: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
         ref_note: ""
       - key: iso-42001
-        sid: 28
         marker: "[P]"
         title: ISO/IEC 42001:2023 (AI management system)
         publisher: ""
@@ -225,49 +193,42 @@ groups:
   - name: "Regulators / authorities (CTO awareness/partnership)"
     sources:
       - key: eu-ai-act
-        sid: 29
         marker: "[P]"
         title: EU AI Act (Regulation (EU) 2024/1689)
         publisher: ""
         url: https://artificialintelligenceact.eu/implementation-timeline/
         ref_note: ""
       - key: eu-dora
-        sid: 30
         marker: "[P]"
         title: EU DORA - Digital Operational Resilience Act (Reg (EU) 2022/2554)
         publisher: ""
         url: https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora
         ref_note: ""
       - key: eu-cra
-        sid: 31
         marker: "[P]"
         title: EU Cyber Resilience Act (Reg (EU) 2024/2847)
         publisher: ""
         url: https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act
         ref_note: ""
       - key: gdpr
-        sid: 32
         marker: "[P]"
         title: GDPR (Regulation (EU) 2016/679)
         publisher: ""
         url: https://gdpr.eu/
         ref_note: ""
       - key: sector-safety-regimes
-        sid: 33
         marker: "[P]"
         title: "Sector software-safety regimes: IEC 62304 (medical device SW); ISO 26262 (automotive functional safety); ISO/SAE 21434 (automotive cybersecurity)"
         publisher: ""
         url: https://www.iso.org/standard/68383.html
         ref_note: ""
       - key: accessibility
-        sid: 34
         marker: "[P]"
         title: "Digital accessibility: WCAG (W3C); EU Accessibility Act; US Section 508/ADA"
         publisher: ""
         url: https://www.w3.org/WAI/standards-guidelines/wcag/
         ref_note: ""
       - key: export-controls
-        sid: 35
         marker: "[P]"
         title: "Export controls: US EAR / ITAR"
         publisher: ""
@@ -276,28 +237,24 @@ groups:
   - name: "Skills, workforce, market benchmarks"
     sources:
       - key: sfia-9
-        sid: 36
         marker: "[P]"
         title: SFIA 9 (SFIA Foundation, 2024)
         publisher: ""
         url: https://sfia-online.org/en/sfia-9
         ref_note: ""
       - key: stack-overflow-survey
-        sid: 37
         marker: "[S]"
         title: Stack Overflow Developer Survey
         publisher: ""
         url: https://survey.stackoverflow.co/
         ref_note: ""
       - key: github-octoverse
-        sid: 38
         marker: "[S]"
         title: GitHub Octoverse
         publisher: ""
         url: https://octoverse.github.com/
         ref_note: ""
       - key: flexera-cloud
-        sid: 39
         marker: "[S]"
         title: Flexera State of the Cloud
         publisher: ""
@@ -306,7 +263,6 @@ groups:
   - name: "Governance / board"
     sources:
       - key: mit-cisr
-        sid: 41
         marker: "[S]"
         title: MIT CISR research (operating-model archetypes; digitally savvy boards/executives)
         publisher: ""
@@ -315,7 +271,6 @@ groups:
   - name: "Platform engineering maturity"
     sources:
       - key: cncf-platform-maturity
-        sid: 43
         marker: "[P]"
         title: CNCF Platform Engineering Maturity Model (2023)
         publisher: ""
@@ -324,49 +279,42 @@ groups:
   - name: "Executive-search / leadership & CTO archetype taxonomies (handle per Protocol 0.4)"
     sources:
       - key: korn-ferry-leadership-architect
-        sid: 44
         marker: "[S]"
         title: Korn Ferry Leadership Architect (public structure)
         publisher: ""
         url: https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
         ref_note: ""
       - key: spencer-stuart-cto
-        sid: 45
         marker: "[S]"
         title: Spencer Stuart - Chief Technology Officer practice (public)
         publisher: ""
         url: https://www.spencerstuart.com/what-we-do/functional-roles/technology-officer/chief-technology-officer
         ref_note: ""
       - key: spencer-stuart-tech-board-index
-        sid: 46
         marker: "[P]"
         title: Spencer Stuart 2025 U.S. Technology Board Index
         publisher: ""
         url: https://www.spencerstuart.com/research-and-insight/tech-board-index
         ref_note: ""
       - key: heidrick-tech-ai-officers
-        sid: 47
         marker: "[S]"
         title: Heidrick & Struggles - Technology & AI Officers practice (public)
         publisher: ""
         url: https://www.heidrick.com/en/expertise/technology-officers
         ref_note: ""
       - key: mckinsey-cto
-        sid: 48
         marker: "[S]"
         title: McKinsey - CTO archetypes & "A new dawn for the technology officer"
         publisher: ""
         url: https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/a-new-dawn-for-the-technology-officer
         ref_note: ""
       - key: gartner-cto-research
-        sid: 49
         marker: "[S]"
         title: Gartner - public CTO & engineering-leadership research/press
         publisher: ""
         url: https://www.gartner.com/en/information-technology
         ref_note: ""
       - key: editorial-cto-archetypes
-        sid: 50
         marker: "[S]"
         title: Common editorial CTO archetype groupings (Visionary / Product / Infrastructure-Operational / Big-Thinker)
         publisher: ""
@@ -375,21 +323,18 @@ groups:
   - name: "Engineering-leadership practitioner references"
     sources:
       - key: larson-staff-engineer
-        sid: 51
         marker: "[S]"
         title: Larson - An Elegant Puzzle; Staff Engineer
         publisher: ""
         url: https://lethain.com/
         ref_note: ""
       - key: fournier-managers-path
-        sid: 52
         marker: "[S]"
         title: Fournier - The Manager's Path
         publisher: ""
         url: https://www.oreilly.com/library/view/the-managers-path/9781491973882/
         ref_note: ""
       - key: ip-strategy
-        sid: 53
         marker: "[P]"
         title: "IP strategy: USPTO & WIPO public guidance"
         publisher: ""
