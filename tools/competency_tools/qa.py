@@ -584,9 +584,11 @@ def check_evidence(ctx: _RunCtx) -> list[str]:
     for f in _all_findings(fnd):
         # An internal, non-web framework value (issue #32) has no live source to evidence;
         # check_claim_class requires it to carry NO evidence and an explanatory `observed`
-        # instead, so the deep-tier evidence requirement must not also fire on it. That guard
-        # also rejects `internal` on a claim/tag kind, so an internal that reaches here is
-        # always a `stat` — a figure with genuinely no live source, safe to exempt.
+        # instead, so the deep-tier evidence requirement must not also fire on it. The checks
+        # run independently and aggregate, so this `continue` also skips a mis-marked `internal`
+        # on a claim/tag kind rather than catching it here — that stays safe because
+        # check_claim_class independently rejects those, failing the run anyway; suppressing the
+        # evidence error here only avoids a redundant second complaint about the same finding.
         if getattr(f, "claim_class", None) == "internal":
             continue
         fid = _fid(f)

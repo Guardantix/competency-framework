@@ -53,8 +53,10 @@ You do **not** edit the framework; you only report.
 
 ## Internal vs external prose figures (the `claim_class` field)
 
-Every `stat`/`claim` prose item is one of two classes. Emit `claim_class` on each (it is
-ignored on `volatile-tag`/`unverified-tag` re-stamp items — leave it off there).
+Every `stat`/`claim` prose item is one of two classes; emit a lowercase `claim_class`
+(`external` or `internal`) on each. Do **not** set it on a `volatile-tag`/`unverified-tag`
+re-stamp item — those carry no external/internal distinction, and qa-report **rejects** a
+`claim_class` on a tag-kind finding.
 
 - `claim_class: external` (the default if omitted) — a figure the framework **attributes to
   an outside source**: a benchmark, report, regulation, or study (IBM, Verizon DBIR,

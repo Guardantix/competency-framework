@@ -1015,3 +1015,28 @@ def test_apply_fix_never_tags_internal_claim(tmp_path, monkeypatch):
     assert ok, result
     assert (tmp_path / "prose" / "sec.md").read_text(encoding="utf-8") == before  # untouched
     assert "PC-001" not in result["applied"]
+
+
+def test_external_claim_class_still_requires_evidence(tmp_path, monkeypatch):
+    # The check_evidence exemption is internal-ONLY: an explicit `claim_class: external` is a
+    # web-verifiable benchmark, so a deep-tier external stat with no evidence must still fail.
+    # This locks the exemption boundary — broadening the qa.py guard from `== "internal"` to
+    # set-membership (or adding `external` to it) would let this finding skip live verification,
+    # and that regression must break a test rather than pass silently.
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    _internal_findings(tmp_path, claim_class="external", observed="external benchmark")
+    problems = qa.validate_run(role_yaml)
+    assert any("PC-001" in p and "no evidence" in p for p in problems)
+
+
+def test_external_claim_class_passes_with_evidence(tmp_path, monkeypatch):
+    # The valid external path: an explicit `claim_class: external` stat verified live (status
+    # ok + evidence + null tag) passes clean, exactly like the default (absent) behavior.
+    role_yaml = write_fixture_role(tmp_path)
+    qa.write_worklist(qa.build_worklist(role_yaml), tmp_path / "_scratch" / qa.WORKLIST_NAME)
+    monkeypatch.setattr(qa, "_now", lambda: qa.datetime(2026, 6, 2, tzinfo=qa.timezone.utc))
+    _internal_findings(tmp_path, claim_class="external", evidence=_ev(),
+                       observed="external benchmark verified live")
+    assert qa.validate_run(role_yaml) == []
