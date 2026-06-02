@@ -51,14 +51,26 @@ def render_competencies_view(comp: Competencies, chrome: dict[str, str]) -> str:
 
 
 def render_kpi_view(kr: KpiRegistry, chrome: dict[str, str]) -> str:
-    header = (
-        "| ID | Metric | One-line definition | Unit | Lead/Lag | Primary competency |\n"
-        "|----|--------|---------------------|------|----------|--------------------|"
-    )
-    rows = [
-        f"| {m.id} | {m.name} | {m.definition} | {m.unit} | {m.lead_lag} | {m.primary_competency} |"
-        for m in kr.metrics
-    ]
+    has_maturity = any(m.maturity for m in kr.metrics)
+    if has_maturity:
+        header = (
+            "| ID | Metric | One-line definition | Unit | Lead/Lag | Maturity | Primary competency |\n"
+            "|----|--------|---------------------|------|----------|----------|--------------------|"
+        )
+        rows = [
+            f"| {m.id} | {m.name} | {m.definition} | {m.unit} | {m.lead_lag}"
+            f" | {m.maturity} | {m.primary_competency} |"
+            for m in kr.metrics
+        ]
+    else:
+        header = (
+            "| ID | Metric | One-line definition | Unit | Lead/Lag | Primary competency |\n"
+            "|----|--------|---------------------|------|----------|--------------------|"
+        )
+        rows = [
+            f"| {m.id} | {m.name} | {m.definition} | {m.unit} | {m.lead_lag} | {m.primary_competency} |"
+            for m in kr.metrics
+        ]
     table = header + "\n" + "\n".join(rows)
     return _doc(
         "# _shared/kpi-registry.md — Locked KPI/OKR Registry (skeleton)",

@@ -109,6 +109,11 @@ class Metric:
     # (issue #7). Like `Competency.maps_to`, this is spine metadata the audit
     # consumes and the renderer never emits. Empty = non-distinctive, so skipped.
     binding_phrase: str = ""
+    # Optional per-metric maturity tag (Established/Emerging/Proxy), authored for roles
+    # whose metrics are not yet standardized (caio). Empty default keeps existing
+    # registries (no `maturity:`) unchanged; rendered into the kpi-registry view only
+    # when at least one metric sets it. validate enforces the enum when present.
+    maturity: str = ""
 
 
 @dataclass
@@ -126,7 +131,7 @@ def load_kpis(path: Path) -> KpiRegistry:
     raw = _load(path)
     return KpiRegistry(
         dora_note=raw.get("dora_note", ""),
-        metrics=[Metric(**m) for m in raw["metrics"]],
+        metrics=[Metric(**{k: v for k, v in m.items() if v is not None}) for m in raw["metrics"]],
         worked_example_suggestions=raw.get("worked_example_suggestions", []),
     )
 
@@ -195,7 +200,7 @@ class CrosswalkTable:
     load_bearing: str
     cells: list[CrosswalkCell]
     note_column: bool = True
-    note_header: str = "Note"    # column header for the note column (default "Note"; coo uses "Alignment note" etc.)
+    note_header: str = "Note"    # column header for the note column (coo uses "Alignment note" etc.)
     full_coverage: bool = True   # False -> table maps a subset (cpo Table C); validate skips the all-14 check
     postamble: str = ""          # chrome between the table and load_bearing (cpo notes)
 

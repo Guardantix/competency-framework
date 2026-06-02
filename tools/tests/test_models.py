@@ -4,6 +4,26 @@ from competency_tools.models import load_sources
 
 FIX = Path(__file__).parent / "fixtures"
 
+
+def test_metric_maturity_defaults_empty_and_loads(tmp_path):
+    from competency_tools.models import load_kpis
+
+    p = tmp_path / "kpi.yaml"
+    p.write_text(
+        "metrics:\n"
+        "  - {id: M-01, name: One, definition: d, unit: u, lead_lag: L, primary_competency: C-01}\n"
+        "  - {id: M-02, name: Two, definition: d, unit: u, lead_lag: L, primary_competency: C-01,"
+        " maturity: Emerging}\n"
+        "  - {id: M-03, name: Three, definition: d, unit: u, lead_lag: L, primary_competency: C-01,"
+        " maturity: null}\n",
+        encoding="utf-8",
+    )
+    kr = load_kpis(p)
+    assert kr.metrics[0].maturity == ""       # absent -> default
+    assert kr.metrics[1].maturity == "Emerging"
+    assert kr.metrics[2].maturity == ""       # explicit null -> filtered to default
+
+
 def test_sources_order_and_number_map():
     s = load_sources(FIX / "mini_sources.yaml")
     keys = [src.key for src in s.iter_sources()]

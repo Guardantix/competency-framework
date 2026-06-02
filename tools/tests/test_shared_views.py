@@ -168,6 +168,21 @@ def _write_archetype_role(root: Path, view: str) -> Path:
     return root / "role.yaml"
 
 
+def test_kpi_view_adds_maturity_column_only_when_present():
+    from competency_tools.models import KpiRegistry, Metric
+    from competency_tools.shared_views import render_kpi_view
+
+    chrome = {"preamble": "p", "notes": "n"}
+    plain = KpiRegistry("", [Metric("M-01", "One", "d", "u", "L", "C-01")])
+    out_plain = render_kpi_view(plain, chrome)
+    assert "Maturity" not in out_plain
+    assert "| ID | Metric | One-line definition | Unit | Lead/Lag | Primary competency |" in out_plain
+    tagged = KpiRegistry("", [Metric("M-01", "One", "d", "u", "L", "C-01", maturity="Proxy")])
+    out_tagged = render_kpi_view(tagged, chrome)
+    assert "| Maturity |" in out_tagged
+    assert "| Proxy |" in out_tagged
+
+
 @pytest.mark.parametrize("view", ["separate", "embedded"])
 def test_archetypes_render_even_without_contract_views_chrome(tmp_path, view):
     # Regression: a role declaring `archetypes:` but missing the optional
