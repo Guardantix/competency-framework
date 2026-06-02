@@ -82,6 +82,29 @@ def test_out_of_range_citation_is_caught(tmp_path):  # Issue D
     assert any("not in Section 14" in f and "50" in f for f in fails), fails
 
 
+def test_legacy_s_id_token_is_caught(tmp_path):  # PR #43 review (codex P2)
+    # Post-migration, only numeric [n] is valid; a stale [S-07]/[S7] in an output
+    # file (a partial regen or manual edit) is invisible to the numeric [(\d+)] scan
+    # and to _UNRESOLVED_CITE (lowercase only). The residue guard must reject it.
+    body = _VALID.replace("definition.\n", "definition. See [S-07] and [S7].\n")
+    fails = audit_role(_role(tmp_path, body))
+    assert any("legacy S-ID" in f and "[S-07]" in f and "[S7]" in f for f in fails), fails
+
+
+def test_bare_p_s_markers_are_not_flagged_as_s_id_residue(tmp_path):
+    # cto keeps bare [P]/[S] §14 markers (primary/secondary), which carry no digits;
+    # the residue guard (\[S-?\d+\]) must not false-fire on them.
+    body = _VALID.replace(
+        "1. Source one, Pub. https://a (accessed 2026-05-29).\n",
+        "1. Source one, Pub. https://a [P] (accessed 2026-05-29).\n",
+    ).replace(
+        "2. Source two, Pub. https://b (accessed 2026-05-29).\n",
+        "2. Source two, Pub. https://b [S] (accessed 2026-05-29).\n",
+    )
+    fails = audit_role(_role(tmp_path, body))
+    assert not any("legacy S-ID" in f for f in fails), fails
+
+
 def test_section14_count_not_masked_by_earlier_numbered_list(tmp_path):  # Issue A
     # source_count=3, but §14 lists only 1-2. An earlier §8 list 1.-3. would have
     # inflated the old whole-part scan to {1,2,3} and masked the missing source.
