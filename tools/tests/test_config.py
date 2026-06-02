@@ -28,3 +28,9 @@ def test_role_config_section_numbers_default_and_override(tmp_path):
     (d2 / "role.yaml").write_text(base + "kpi_section: 8\nreferences_section: 15\n", encoding="utf-8")
     rc2 = load_role(d2 / "role.yaml")
     assert rc2.kpi_section == 8 and rc2.references_section == 15
+    # An explicit YAML null (e.g. `kpi_section:` with no value) must map to the default,
+    # not None — the int hint is non-nullable and the audit slices these numbers.
+    d3 = tmp_path / "c"; d3.mkdir()
+    (d3 / "role.yaml").write_text(base + "kpi_section:\nreferences_section:\n", encoding="utf-8")
+    rc3 = load_role(d3 / "role.yaml")
+    assert rc3.kpi_section == 7 and rc3.references_section == 14

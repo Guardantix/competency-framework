@@ -86,6 +86,10 @@ def load_role(role_yaml: Path) -> RoleConfig:
         )
         for p in raw["parts"]
     ]
+    # Map an explicit YAML null (`kpi_section:` with no value) to the default, same as
+    # `crosswalks` below: `raw.get(k, default)` only covers a missing key, not a present
+    # null, which would leave None on the non-nullable int hint the audit slices.
+    ksec, rsec = raw.get("kpi_section"), raw.get("references_section")
     return RoleConfig(
         role_dir=role_yaml.parent,
         id=raw["id"],
@@ -111,6 +115,6 @@ def load_role(role_yaml: Path) -> RoleConfig:
         # `... or {}`: an explicit `crosswalks:` (null) in role.yaml parses to None, which
         # would violate the non-nullable `crosswalks: dict` hint; map it to {} at the loader.
         crosswalks=raw.get("crosswalks") or {},
-        kpi_section=raw.get("kpi_section", 7),
-        references_section=raw.get("references_section", 14),
+        kpi_section=ksec if ksec is not None else 7,
+        references_section=rsec if rsec is not None else 14,
     )
