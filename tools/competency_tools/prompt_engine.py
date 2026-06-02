@@ -17,6 +17,15 @@ from pathlib import Path
 _BLOCK = re.compile(r"<!--\s*BLOCK:\s*(\w+)\s*-->\n?(.*?)\n?<!--\s*END\s*-->", re.S)
 _TOKEN = re.compile(r"\{\{\s*(cfg|delta)\.(\w+)\s*\}\}")
 _LEFTOVER = re.compile(r"\{\{[^{}]*\}\}")
+# A core region wrapped in DEFAULT markers carries verbatim default text that a
+# delta block of the same name may REPLACE. When no override is supplied the body
+# is kept with the marker lines (and their trailing newlines) stripped, so a core
+# with no override renders byte-identical to one with no markers at all.
+# Limitation: a region body must not itself contain the text "<!-- END DEFAULT -->"
+# (the non-greedy match would close the region early and truncate the body).
+_DEFAULT_REGION = re.compile(
+    r"<!--\s*DEFAULT:\s*(\w+)\s*-->\n?(.*?)\n?<!--\s*END DEFAULT\s*-->", re.S
+)
 
 
 def parse_delta_blocks(text: str) -> dict[str, str]:
@@ -24,16 +33,21 @@ def parse_delta_blocks(text: str) -> dict[str, str]:
 
 
 def render_prompt(core: str, blocks: dict[str, str], cfg: dict[str, str]) -> str:
+    def region(m: re.Match[str]) -> str:
+        name, body = m.group(1), m.group(2)
+        return blocks.get(name, body)  # delta override wins, else default body (markers gone)
+
+    text = _DEFAULT_REGION.sub(region, core)
     tables = {"cfg": cfg, "delta": blocks}
-
-    def repl(m: re.Match[str]) -> str:
-        return tables[m.group(1)].get(m.group(2), m.group(0))
-
-    result = _TOKEN.sub(repl, core)
-    leftover = sorted(set(_LEFTOVER.findall(result)))
+    for _ in range(10):  # fixpoint: an injected block/region may embed more tokens
+        new = _TOKEN.sub(lambda m: tables[m.group(1)].get(m.group(2), m.group(0)), text)
+        if new == text:
+            break
+        text = new
+    leftover = sorted(set(_LEFTOVER.findall(text)))
     if leftover:
         raise ValueError("unresolved prompt placeholders: " + ", ".join(leftover))
-    return result
+    return text
 
 
 def build_cfg(rc) -> dict[str, str]:

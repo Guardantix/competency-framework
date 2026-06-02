@@ -3,9 +3,13 @@ from __future__ import annotations
 import argparse
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from .audit import audit_role
 from .render import _CITE_KEY, _CITE_PLACEHOLDERS, _POSITIONAL_CITE, render_role
+
+if TYPE_CHECKING:
+    from .models import Metric
 
 REPO = Path(__file__).resolve().parents[2]
 CAPS = REPO / "capabilities"
@@ -37,6 +41,18 @@ def _role_maps() -> dict[str, dict[str, list[str]]]:
         if any(role_map.values()):
             out[role] = role_map
     return out
+
+
+_MATURITY_ENUM = {"Established", "Emerging", "Proxy"}
+
+
+def kpi_maturity_problems(metrics: list[Metric]) -> list[str]:
+    """Return a problem string for every metric whose maturity is non-empty and not in the enum."""
+    return [
+        f"{m.id}: maturity {m.maturity!r} not in {sorted(_MATURITY_ENUM)}"
+        for m in metrics
+        if m.maturity and m.maturity not in _MATURITY_ENUM
+    ]
 
 
 def _validate_crosswalks(rc_dir: Path, comp_ids: list[str], source_keys: set[str]) -> list[str]:
@@ -103,7 +119,9 @@ def _validate_crosswalks(rc_dir: Path, comp_ids: list[str], source_keys: set[str
                 # `tag` is included: _crosswalk_tag returns a literal tag BEFORE the unmapped
                 # "no public basis" branch, so a tag on a no-basis cell would render a
                 # provenance claim contradicting the empty target/confidence columns.
-                problems.append(f"{loc}: no-public-basis cell must not carry target/confidence/source_key/tag")
+                problems.append(
+                    f"{loc}: no-public-basis cell must not carry target/confidence/source_key/tag"
+                )
             # target, note, and basis_note AND a literal tag all render into the Section 4 row,
             # so any inline citation in them must resolve (render fails fast on a bad key).
             for field_text in (cell.target, cell.note, cell.basis_note, cell.tag):
@@ -309,6 +327,7 @@ def main(argv: list[str] | None = None) -> int:
             rc_dir, [c.id for c in comp.competencies], source_keys
         )
         problems += _validate_prose_citations(rc, source_keys)
+        problems += kpi_maturity_problems(kr.metrics)
         if lib_path.exists():
             lib = load_library(lib_path)
             active = {c.id for c in lib.active}

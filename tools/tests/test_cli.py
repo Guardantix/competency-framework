@@ -39,3 +39,19 @@ def test_validate_prose_citations_flags_positional_and_unknown(tmp_path):
     assert any("foo" in p and "unknown source" in p for p in problems)
     # the resolvable key produces no problem
     assert not any("itil-4" in p for p in problems)
+
+
+def test_kpi_maturity_problems_flags_unknown_and_accepts_valid():
+    from competency_tools.models import Metric
+
+    from competency_tools.cli import kpi_maturity_problems
+
+    m_bogus = Metric("M-01", "One", "d", "u", "L", "C-01", maturity="Bogus")
+    m_emerging = Metric("M-02", "Two", "d", "u", "L", "C-01", maturity="Emerging")
+    m_empty = Metric("M-03", "Three", "d", "u", "L", "C-01")
+    probs = kpi_maturity_problems([m_bogus, m_emerging, m_empty])
+    assert len(probs) == 1
+    assert "M-01" in probs[0]
+    assert "Bogus" in probs[0]
+    assert "maturity" in probs[0]
+    assert kpi_maturity_problems([m_emerging, m_empty]) == []

@@ -153,7 +153,7 @@ def audit_role(role_yaml: Path) -> list[str]:
     #    heading (#### M-NN ..., coo). Each is a single-definition-in-§7 signal; none is
     #    matched outside the §7 slice.
     last = rc.kpi_last
-    sec7 = slice_section(7, [t for _, t in parts])
+    sec7 = slice_section(rc.kpi_section, [t for _, t in parts])
     defined = {int(x) for x in re.findall(r"\*\*M-0*(\d+)", sec7)}
     defined |= {int(x) for x in re.findall(r"(?m)^\|\s*M-0*(\d+)\s*\|", sec7)}
     defined |= {int(x) for x in re.findall(r"(?m)^#{1,6}\s+M-0*(\d+)\b", sec7)}
@@ -182,7 +182,7 @@ def audit_role(role_yaml: Path) -> list[str]:
     entry_id_regex = rc.references.get("entry_id_regex", r"^(\d+)\.\s")
     fail += citation_failures(
         rc.citation_style, entry_id_regex, rc.source_count,
-        whole, slice_section(14, [parts[-1][1]]),
+        whole, slice_section(rc.references_section, [parts[-1][1]]),
     )
 
     # 7. CAP-* containment (spec §3.8 guard 1): capability IDs must not leak into board docs

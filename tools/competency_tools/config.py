@@ -57,6 +57,11 @@ class RoleConfig:
     # (section heading, ### tables, Competency/Tag headers, "{id} {name}" cells,
     # Medium->Med). Legacy override only; new roles leave this empty.
     crosswalks: dict = field(default_factory=dict)
+    # Section numbers the audit slices for KPI definitions and References. Default to
+    # cio's layout (KPI §7, References §14); caio overrides to 8 / 15 because its §2
+    # Role Definition pushes every later section down one.
+    kpi_section: int = 7
+    references_section: int = 14
 
     def spine_path(self, name: str) -> Path:
         return self.role_dir / "spine" / name
@@ -81,6 +86,10 @@ def load_role(role_yaml: Path) -> RoleConfig:
         )
         for p in raw["parts"]
     ]
+    # Map an explicit YAML null (`kpi_section:` with no value) to the default, same as
+    # `crosswalks` below: `raw.get(k, default)` only covers a missing key, not a present
+    # null, which would leave None on the non-nullable int hint the audit slices.
+    ksec, rsec = raw.get("kpi_section"), raw.get("references_section")
     return RoleConfig(
         role_dir=role_yaml.parent,
         id=raw["id"],
@@ -106,4 +115,6 @@ def load_role(role_yaml: Path) -> RoleConfig:
         # `... or {}`: an explicit `crosswalks:` (null) in role.yaml parses to None, which
         # would violate the non-nullable `crosswalks: dict` hint; map it to {} at the loader.
         crosswalks=raw.get("crosswalks") or {},
+        kpi_section=ksec if ksec is not None else 7,
+        references_section=rsec if rsec is not None else 14,
     )

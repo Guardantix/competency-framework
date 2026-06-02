@@ -19,18 +19,22 @@
   - `./{{cfg.role_dir}}/_scratch/` for individual sub-agent outputs
   - `./{{cfg.role_dir}}/output/` for the three final files
 - Final deliverables (assembled in the reconciliation pass):
+<!-- DEFAULT: deliverables -->
   - `./{{cfg.role_dir}}/output/{{cfg.part1_file}}` (Sections 1-4, target 6,000-8,000 words)
   - `./{{cfg.role_dir}}/output/{{cfg.part2_file}}` (Sections 5-7, target 4,000-5,500 words)
   - `./{{cfg.role_dir}}/output/{{cfg.part3_file}}` (Sections 8-14 plus the closing Limitations note, target 4,000-5,500 words)
+<!-- END DEFAULT -->
 - The three files form one report. KPI IDs ({{cfg.kpi_range}}) cited in Part 1 must resolve to their single definition in Part 2, Section 7. Competency IDs {{cfg.comp_range}} are consistent across all three parts.
 
 **0.3 Orchestration: contract-first, then parallel Opus sub-agents.** Run the full pipeline autonomously; do not stop to ask me to continue between steps. Parallel agents diverge (different competency names, conflicting KPI IDs, ad-hoc citations) unless the shared contracts are fixed first, so the order below is mandatory.
 
+<!-- DEFAULT: shared_contracts -->
 - **Step 1, lock the shared contracts (orchestrator does this directly and sequentially, BEFORE spawning any sub-agent).** Do the foundational web research here, then write each contract to `_shared/`. (In the migrated config-driven shape these three are rendered VIEWS of the spine via `competency render {{cfg.role_id}}`; author the spine and render rather than hand-writing them.)
   - `competencies.md`: the final {{cfg.comp_count}} competencies grouped into the capability domains, each with a one-line definition and a stable ID (e.g., `{{cfg.comp_first}}`). Merge known overlaps here so no downstream agent re-creates them.
   - `kpi-registry.md`: the KPI/OKR registry as a skeleton, one row per metric: stable ID, name, one-line definition, unit, leading/lagging tag. (The Section 7 agent later expands each into formula, range, and worked example; Section 3 agents only reference IDs.)
   - `sources.md`: the master, deduped source list with verified URLs and access dates. Every citation used anywhere must trace to this file.
   - `style.md`: the binding constraints (no exotic dashes, board-ready tone, confidence tags, fair-use and no-proprietary rules, plus the role-specific disambiguation rules in 0.5) so every sub-agent inherits them.
+<!-- END DEFAULT -->
 - **Step 2, spawn parallel sub-agents on the Opus model via the Task tool.** Give each agent the four `_shared/` contracts plus its assignment, and require it to (a) use only the locked competency set and KPI IDs, (b) cite only from `sources.md`, recording any genuinely new, live-verified source in its manifest as `[NEW-n]` rather than editing `sources.md` (concurrent writes corrupt it), (c) obey `style.md`, and (d) write its output to a named file in `_scratch/` and return ONLY a short `=== MANIFEST ===` block (file path, sections covered, KPI IDs referenced, new sources added). Recommended fan-out (rebalance for load if needed):
 {{delta.fanout}}
 - **Step 3, run the sub-agents concurrently.** All assignments depend only on the Step-1 contracts, so they parallelize cleanly. Section 14 (References) is built from `sources.md` in Step 4, not by a sub-agent.
@@ -71,6 +75,7 @@ Use this as a floor, not a ceiling. Confirm current versions.
 
 ---
 
+<!-- DEFAULT: output_spec -->
 ## OUTPUT SPEC (14 sections; word budgets are targets, not caps)
 
 **1) Cover and Snapshot** (~300-400w)
@@ -124,6 +129,7 @@ Full treatment: {{delta.failure_modes}}
 
 **14) References** (~400-700w)
 Numbered endnotes with links and access dates, grouped by type (standards and frameworks, governance and board, regulators, research and analyst, executive-search insights, industry surveys). A strong floor of high-quality sources; at least 50% primary/official or peer-reviewed/recognized bodies. Apply Protocol 0.1 (no fabricated citations).
+<!-- END DEFAULT -->
 
 ---
 

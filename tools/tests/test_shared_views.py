@@ -168,6 +168,87 @@ def _write_archetype_role(root: Path, view: str) -> Path:
     return root / "role.yaml"
 
 
+def test_kpi_view_adds_maturity_column_only_when_present():
+    from competency_tools.models import KpiRegistry, Metric
+    from competency_tools.shared_views import render_kpi_view
+
+    chrome = {"preamble": "p", "notes": "n"}
+    plain = KpiRegistry("", [Metric("M-01", "One", "d", "u", "L", "C-01")])
+    out_plain = render_kpi_view(plain, chrome)
+    assert "Maturity" not in out_plain
+    assert "| ID | Metric | One-line definition | Unit | Lead/Lag | Primary competency |" in out_plain
+    tagged = KpiRegistry("", [Metric("M-01", "One", "d", "u", "L", "C-01", maturity="Proxy")])
+    out_tagged = render_kpi_view(tagged, chrome)
+    assert "| Maturity |" in out_tagged
+    assert "| Proxy |" in out_tagged
+
+
+def test_role_definition_view_binds_narrative_and_archetype_roster(tmp_path):
+    # A role declaring contract_views.role_definition + archetypes:{view: role_definition}
+    # emits _shared/role-definition.md with the narrative AND the A-id roster, and does
+    # NOT emit a standalone archetypes.md.
+    from competency_tools.shared_views import render_shared_views
+    role_yaml = _write_role_definition_role(tmp_path)   # helper below
+    written = render_shared_views(role_yaml)
+    names = {p.name for p in written}
+    assert "role-definition.md" in names
+    assert "archetypes.md" not in names
+    txt = (tmp_path / "_shared" / "role-definition.md").read_text(encoding="utf-8")
+    assert "Locked Role Definition" in txt
+    assert "the CAIO is" in txt                    # narrative from chrome.definition
+    assert "### A-01 The Builder" in txt and "### A-02 The Scaler" in txt  # roster
+    assert "CAP-" not in txt
+
+
+def test_role_definition_renders_even_without_contract_views_chrome(tmp_path):
+    # Regression: a role declaring archetypes:{view: role_definition} but missing
+    # (or misspelling) the contract_views.role_definition chrome must still emit
+    # role-definition.md with the roster — the view: role_definition branch skips
+    # archetypes.md, so without this the locked A-ids silently vanish from _shared.
+    from competency_tools.shared_views import render_shared_views
+    role_yaml = _write_role_definition_role(tmp_path, with_chrome=False)
+    written = render_shared_views(role_yaml)
+    names = {p.name for p in written}
+    assert "role-definition.md" in names
+    assert "archetypes.md" not in names
+    txt = (tmp_path / "_shared" / "role-definition.md").read_text(encoding="utf-8")
+    assert "### A-01 The Builder" in txt and "### A-02 The Scaler" in txt
+
+
+def _write_role_definition_role(root, with_chrome=True):
+    # Mirror _write_archetype_role, but add contract_views.role_definition and
+    # archetypes:{view: role_definition}.
+    from pathlib import Path
+    spine = root / "spine"; spine.mkdir()
+    (spine / "competencies.yaml").write_text(
+        "domains:\n  - {id: A, name: First, blurb: first}\n"
+        "competencies:\n  - {id: C-01, name: Alpha, domain: A, definition: d, primary_kpi_refs: [M-01]}\n",
+        encoding="utf-8")
+    (spine / "kpi-registry.yaml").write_text(
+        "metrics:\n  - {id: M-01, name: One, definition: d, unit: u, lead_lag: L, primary_competency: C-01}\n",
+        encoding="utf-8")
+    (spine / "sources.yaml").write_text(
+        "access_date: 2026-06-01\nintro: i\ngroups:\n  - name: G\n    sources:\n"
+        "      - {key: s1, title: T, publisher: P, url: https://e.com}\n", encoding="utf-8")
+    (spine / "archetypes.yaml").write_text(
+        (Path(__file__).parent / "fixtures" / "mini_archetypes.yaml").read_text(encoding="utf-8"),
+        encoding="utf-8")
+    (root / "role.yaml").write_text(
+        "id: minrd\ntitle: Mini RD\nversion: v1.0\ndate: 2026-06-01\ncitation_style: numeric\n"
+        "anchor: sfia-9\nkpi_range: {prefix: M, first: 1, last: 1}\n"
+        "competency_range: {prefix: C, first: 1, last: 1}\nsource_count: 1\nforbidden_dashes: ['—']\n"
+        "parts:\n  - {file: p1.md, banner_id: b, prose: [a]}\nbanners: {b: X}\n"
+        "archetypes: {view: role_definition}\n"
+        "contract_views:\n"
+        "  competencies: {preamble: cp, orchestration: co}\n"
+        "  kpi_registry: {preamble: kp, notes: kn}\n"
+        "  sources: {preamble: sp, notes: sn}\n"
+        + ("  role_definition: {definition: 'the CAIO is the senior-most AI leader', notes: ''}\n"
+           if with_chrome else ""),
+        encoding="utf-8")
+    return root / "role.yaml"
+
+
 @pytest.mark.parametrize("view", ["separate", "embedded"])
 def test_archetypes_render_even_without_contract_views_chrome(tmp_path, view):
     # Regression: a role declaring `archetypes:` but missing the optional
