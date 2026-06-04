@@ -29,7 +29,11 @@ All three `_qa-*` files live in `<role>-framework/_scratch/`. The `/research-qa`
 
 1. **`qa-prep <role>`** — deterministically scans `role.yaml` + `spine/sources.yaml` +
    `prose/*.md` and writes the **work-list** (`_qa-worklist.yaml`): every source (with a `deep`
-   or cheap tier) plus the extracted prose claims, content-hashed against the exact inputs.
+   or cheap tier) plus the extracted prose claims, content-hashed against the exact inputs. The
+   freshness manifest also hashes `spine/crosswalks.yaml` (the §4 source, since the crosswalk
+   tables now render from the spine rather than prose), so a post-prep crosswalk-cell edit stales
+   the run — though §4 figures themselves are not separately claim-scanned (see the §4 note under
+   *What the scanner extracts* below).
 2. **`/research-qa <role>`** — dispatches a web subagent (per `prompts/_qa/research-qa.md`) that
    verifies each work-list item live and writes **findings** (`_qa-findings.yaml`): per source
    and per prose claim a `status`, `observed`, `evidence` (`url` + `quote` + `fetched_at`), and a
@@ -40,9 +44,9 @@ All three `_qa-*` files live in `<role>-framework/_scratch/`. The `/research-qa`
 4. **`qa-fix <role>`** — opt-in: applies the proposed freshness tags into `prose/*.md` and
    re-renders.
 
-`qa-prep` stamps the work-list with **`QA_PREP_VERSION` (currently 4)**; any change to the
-scanner bumps it, which invalidates committed work-lists so findings can never drift from the
-scanner that produced them.
+`qa-prep` stamps the work-list with **`QA_PREP_VERSION` (currently 5)**; any change to the
+scanner *or its input manifest* bumps it, which invalidates committed work-lists so findings can
+never drift from the scanner that produced them.
 
 ### Scope
 
@@ -66,6 +70,22 @@ corrupt canonical prose):
 - a `%`/claim inside a **markdown table cell** — an internal framework value (a competency
   weight, a crosswalk scoring cell);
 - a feature already carrying a **freshness tag** — subsumed by that tag.
+
+### Section 4 (crosswalks) is hashed, not scanned
+
+`spine/crosswalks.yaml` participates in the **freshness manifest** (an edit to a §4 cell after
+`qa-prep` stales the run), but its content is **not** claim-scanned, by design (issue #35):
+
+- Crosswalk **cells** are framework *mappings* — competency→target, a Confidence rating, a
+  `[Public-documented]`/`[Inferred]` provenance tag — the same internal class the markdown-table
+  exclusion already drops; they render as table rows.
+- The only external figures in §4 sit in **free-text chrome** (a `load_bearing`/`preamble` line)
+  and *restate* figures already scanned in prose (e.g. ciso's "69% / ~3x `[gartner-odm]`" is the
+  same datum as the prose "about 69% of top performers" stat), so scanning §4 would duplicate,
+  not extend, coverage.
+- §4 renders from **structured YAML**, so there is no editable prose anchor for `qa-fix` to splice
+  a tag into (`output/` is never hand-edited); any §4 claim could only be report-only — a weaker
+  contract than this prose path's find → verify → validate → auto-fix.
 
 ## The two safety gates
 

@@ -15,6 +15,11 @@ from .config import RoleConfig, load_role
 from .models import load_sources
 from .render import format_citation, render_role
 
+# 5: manifest_files hashes spine/crosswalks.yaml (the §4 source after PR #34 moved the
+#    crosswalk tables out of prose) for prose-inclusive scopes (issue #35 gap a). Before #34
+#    §4 lived in prose and was hashed, so a post-qa-prep crosswalk-cell edit tripped the
+#    freshness check; the migration silently dropped that coverage. The §4 figures themselves
+#    are NOT separately claim-scanned (gap b, deferred) — see scan_prose_claims for why.
 # 4: the `kind: claim` citation gate now also requires the cited source to be a
 #    `claim_anchor: true` benchmark (PR #33 review). Bare citation-adjacency over-fired on
 #    internal cadences whose clause happens to end on a framework/standard citation
@@ -29,7 +34,7 @@ from .render import format_citation, render_role
 #    and gives stats a separate insert offset (PR #30 review). A version change invalidates
 #    pre-existing work-lists, forcing a re-prep so committed findings cannot drift from the
 #    current scanner.
-QA_PREP_VERSION = 4
+QA_PREP_VERSION = 5
 DEFAULT_RUN_WINDOW_HOURS = 48
 
 WORKLIST_NAME = "_qa-worklist.yaml"
@@ -175,16 +180,24 @@ def _sha256(path: Path) -> str:
 
 def manifest_files(rc: RoleConfig, scope: str = "tiered") -> dict[str, str]:
     """sha256 of every file qa-prep consumes for `scope`, by role-dir-relative path.
-    A source-only run (scope == "sources") never scans prose, so its manifest omits the
-    prose glob — otherwise an unrelated prose edit between qa-prep and qa-report would
-    falsely reject the run. For prose-inclusive scopes the prose dir is globbed in
-    sorted order so an ADDED prose file shows up as a new key (detected by
-    validate_run's input-freshness check)."""
+    A source-only run (scope == "sources") never scans prose or §4, so its manifest omits
+    both the prose glob and spine/crosswalks.yaml — otherwise an unrelated prose/crosswalk
+    edit between qa-prep and qa-report would falsely reject the run. For prose-inclusive
+    scopes: spine/crosswalks.yaml (the §4 source after PR #34 moved the crosswalk tables out
+    of prose) is hashed when present, so a post-qa-prep crosswalk-cell edit is detected by
+    validate_run's input-freshness check (issue #35 gap a — restores coverage the migration
+    dropped; the §4 figures are not separately claim-scanned, see scan_prose_claims); and the
+    prose dir is globbed in sorted order so an ADDED prose file shows up as a new key. The
+    crosswalks hash is existence-guarded for the same reason the prose glob is implicit: an
+    absent file simply contributes no key (and an added one is later caught as 'added')."""
     out = {
         "role.yaml": _sha256(rc.role_dir / "role.yaml"),
         "spine/sources.yaml": _sha256(rc.spine_path("sources.yaml")),
     }
     if scope != "sources":
+        crosswalks = rc.spine_path("crosswalks.yaml")
+        if crosswalks.exists():
+            out["spine/crosswalks.yaml"] = _sha256(crosswalks)
         for md in sorted((rc.role_dir / "prose").glob("*.md")):
             out[f"prose/{md.name}"] = _sha256(md)
     return out
@@ -393,6 +406,21 @@ def scan_prose_claims(rc: RoleConfig) -> list[WorkProseClaim]:
     # (e.g. "target 100% for privileged accounts") still match _STAT_RE and lack a non-web-claim
     # convention to separate them from external figures (issue #32). Any change here bumps
     # QA_PREP_VERSION.
+    #
+    # Section 4 (the crosswalk tables) is deliberately NOT scanned here (issue #35 gap b),
+    # even though after PR #34 it renders from spine/crosswalks.yaml rather than prose. Three
+    # reasons: (1) crosswalk CELLS are framework MAPPINGS — competency->target, a confidence
+    # rating, a [Public-documented]/[Inferred] provenance tag — the same internal class
+    # _in_table_row already excludes, and they render as table rows (so they would be excluded
+    # even if §4 were scanned); (2) the only external figures in §4 sit in free-text chrome
+    # (a load_bearing/preamble line) and RESTATE figures already scanned in prose — e.g. ciso's
+    # "69% / ~3x [gartner-odm]" is the same datum as the prose "about 69% of top performers"
+    # stat — so scanning §4 would duplicate, not extend, coverage; (3) §4 is rendered from
+    # structured YAML, so there is no editable prose anchor for qa-fix to splice a tag into
+    # (output/ is never hand-edited), making any §4 claim report-only — a weaker contract than
+    # this prose-claim path's find->verify->validate->auto-fix. The real exposure (a post-prep
+    # crosswalk edit going unnoticed) is closed by hashing spine/crosswalks.yaml in
+    # manifest_files (gap a), which stales the run and forces a re-prep + re-verification.
     anchor = {s.key: s.claim_anchor for s in load_sources(rc.spine_path("sources.yaml")).iter_sources()}
     feats: list[tuple[str, int, int, str, str]] = []  # (relpath, start, end, kind, text)
     for md in sorted((rc.role_dir / "prose").glob("*.md")):

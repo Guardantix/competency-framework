@@ -1,11 +1,12 @@
 role: ciso
 access_date: '2026-05-29'
 inputs:
-  qa_prep_version: 4
+  qa_prep_version: 5
   scope: tiered
   files:
-    role.yaml: sha256:775c09f69a8f617ee80564cf7750d6498809a3e11892144f96ec1863449cb209
+    role.yaml: sha256:8464ea17fc23d2d0b71320cedf79879fabd4038027983ac479957c5d51af4816
     spine/sources.yaml: sha256:d587700fd5926056ae7d30467b04dd4aade8457ba29e783f410ffae90cfc162c
+    spine/crosswalks.yaml: sha256:569f28aa966f61fbd4a4abc76a78441306e8db872320f983b777d44749ffd4f4
     prose/limitations.md: sha256:d791e40894071d18119fd801565bc5e1d4f37e1fc228d010d1a24fdc6dcb4784
     prose/sections1-3.md: sha256:a4872eba2eec7219a7a85783996aa25e5ae5779ce105c9c33c9183f120fed3a8
     prose/sections5-7.md: sha256:389743f347cd586d12ef2eb9e05a408eda5ddb9d4f1b828514c68a054384544b
