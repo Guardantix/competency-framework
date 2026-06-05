@@ -268,7 +268,7 @@ groups:
         title: Flexera 2025 State of the Cloud
         publisher: Flexera
         url: https://www.flexera.com/about-us/press-center/new-flexera-report-finds-84-percent-of-organizations-struggle-to-manage-cloud-spend
-        ref_note: Self-reported cloud waste near 27 percent, down from a roughly 32 percent peak even as AI cloud adoption rises; confirm the exact figure against the report.
+        ref_note: Self-reported cloud waste near 27 percent in the 2025 report, down from a roughly 32 percent peak in earlier years; the figure moves year to year, so confirm against the current report.
         confidence: High
       - key: flexera-itam-2025
         title: Flexera 2025 State of ITAM
