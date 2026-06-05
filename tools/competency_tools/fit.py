@@ -273,3 +273,44 @@ def compute_fit(demand: DemandMatrix, profile: Profile, *, include_incomplete: b
     divergent = {r for r in pos_fit if pos_fit[r] != pos_raw[r]}
     return FitResult(ranked=ranked, insufficient=deferred, no_data=no_data,
                      divergent_roles=divergent, included_incomplete=include_incomplete)
+
+
+def resolve_profile_dir(repo_root: Path, arg: str | None, env: dict[str, str]) -> Path:
+    """--profile  >  $COMPETENCY_PROFILE_DIR  >  default sibling ../competency-profile."""
+    if arg:
+        return Path(arg).expanduser()
+    env_dir = env.get("COMPETENCY_PROFILE_DIR")
+    if env_dir:
+        return Path(env_dir).expanduser()
+    return repo_root.parent / "competency-profile"
+
+
+def assert_writable(out_path: Path, profile_dir: Path, repo_root: Path) -> None:
+    """Belt-and-braces write guard (D6): the resolved path must stay UNDER the profile dir and
+    must NOT fall inside the framework repo tree. Raises ValueError otherwise."""
+    out = out_path.resolve()
+    pdir = profile_dir.resolve()
+    repo = repo_root.resolve()
+    if out == repo or repo in out.parents:
+        raise ValueError(f"refusing to write inside the framework repo: {out}")
+    if out != pdir and pdir not in out.parents:
+        raise ValueError(f"refusing to write outside the profile directory {pdir}: {out}")
+
+
+def scaffold_profile(active_caps: set[str], ladder: Ladder, profile_id: str, name: str) -> str:
+    lines = [
+        "version: v1.0",
+        "profile:",
+        f"  id: {profile_id}",
+        f"  name: {name}",
+        "# Rate yourself 1–7 on each capability (see the ladder). Every rating needs evidence.",
+        "assessments:",
+    ]
+    for cap in sorted(active_caps):
+        signal = ladder.signals.get(cap, "")
+        lines.append(f"  # {cap}: {signal}")
+        lines.append(f"  - capability: {cap}")
+        lines.append("    level:        # 1..7")
+        lines.append('    evidence: ""  # concrete accomplishment — required')
+        lines.append("    date: 2026-01-01")
+    return "\n".join(lines) + "\n"
