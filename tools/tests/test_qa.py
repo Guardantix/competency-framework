@@ -85,6 +85,31 @@ def test_build_manifest_hashes_all_inputs(tmp_path):
     assert before != after
 
 
+def test_manifest_hashes_crosswalks_for_prose_scopes(tmp_path):
+    # Issue #35 gap (a): spine/crosswalks.yaml (the §4 source after PR #34) must participate
+    # in the QA input manifest for prose-inclusive scopes, so a post-qa-prep crosswalk-cell
+    # edit trips validate_run's input-freshness check. It is omitted for scope == "sources"
+    # (which renders/scans no §4), mirroring the prose glob; and it is hashed only when present
+    # (a role/fixture without a crosswalks file must not crash — see the all-inputs test, which
+    # writes none and still asserts the 3-file set).
+    from competency_tools.config import load_role
+    role_yaml = write_fixture_role(tmp_path)
+    (tmp_path / "spine" / "crosswalks.yaml").write_text("tables: []\n", encoding="utf-8")
+    rc = load_role(role_yaml)
+
+    tiered = qa.build_manifest(rc)["files"]
+    assert "spine/crosswalks.yaml" in tiered
+    assert tiered["spine/crosswalks.yaml"].startswith("sha256:")
+    # a source-only run skips §4 just as it skips prose
+    assert "spine/crosswalks.yaml" not in qa.build_manifest(rc, scope="sources")["files"]
+
+    # editing a crosswalk cell changes the hash -> the freshness check would reject the run
+    before = tiered["spine/crosswalks.yaml"]
+    (tmp_path / "spine" / "crosswalks.yaml").write_text("tables: [{id: x}]\n", encoding="utf-8")
+    after = qa.build_manifest(rc)["files"]["spine/crosswalks.yaml"]
+    assert before != after
+
+
 def test_classify_volatility_defaults_and_extra():
     # adoption % is a default volatile category
     assert qa.classify_volatility("Adoption reached 30% of firms") == "adoption-stat"

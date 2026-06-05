@@ -80,7 +80,9 @@ The second QA half, beside `audit` — live/semantic, not static. Driven end-to-
 
 **`qa-prep <role> [--scope tiered|all|volatile|sources]`** (default `tiered`) — builds the
 deterministic, content-hashed work-list from `spine/sources.yaml` + `prose/*.md` into
-`<role>-framework/_scratch/_qa-worklist.yaml`. Prints the source/deep/prose-claim counts.
+`<role>-framework/_scratch/_qa-worklist.yaml`; the freshness manifest also hashes
+`spine/crosswalks.yaml` (the §4 source) for prose-inclusive scopes. Prints the
+source/deep/prose-claim counts.
 
 **`qa-report <role>`** — validates the agent's `_qa-findings.yaml` (input-freshness,
 completeness/exactly-once, evidence incl. the deep tier, anchor uniqueness, date-consistency,
