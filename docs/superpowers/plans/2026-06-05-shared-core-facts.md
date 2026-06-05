@@ -132,14 +132,11 @@ Create `tools/competency_tools/facts.py`:
 ```python
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
 import yaml
-
-from .models import load_sources
 
 ROLES = ("cio", "cto", "cpo", "ciso", "coo", "caio")
 # The library owns the four shared "what it is" fields (see _MANAGED in the sync section); the
@@ -626,7 +623,7 @@ def test_write_source_fields_clears_stale_when_master_empty():
 Run: `cd tools && python3 -m pytest tests/test_facts.py -k "encode or write_source" -q`
 Expected: FAIL — `cannot import name '_write_source_fields'`.
 
-- [ ] **Step 4: Implement** (append to `facts.py`)
+- [ ] **Step 4: Implement** (append to `facts.py`; first add `import re` to the stdlib import group — `_entry_bounds`/`_write_source_fields` use it — keeping ruff's import order)
 
 ```python
 def _encode_field(name: str, value: str) -> str:
@@ -797,7 +794,7 @@ Add the import at the test top: `from competency_tools.facts import check_librar
 Run: `cd tools && python3 -m pytest tests/test_facts.py -k check_library -q`
 Expected: FAIL — `cannot import name 'check_library'`.
 
-- [ ] **Step 3: Implement** (append to `facts.py`)
+- [ ] **Step 3: Implement** (append to `facts.py`; first add `from .models import load_sources` to the first-party import group — `check_library` reads each role's sources — keeping ruff's import order)
 
 ```python
 def _read_all_prose(repo: Path, role: str) -> str:
