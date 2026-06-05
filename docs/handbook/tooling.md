@@ -111,6 +111,35 @@ attestation against the licensed SFIA export in the gitignored `capabilities/_sf
 
 Full treatment of the capability layer is in [[capability-layer]].
 
+### Fit (assess → match)
+
+Commands for the Goal-1 self-assessment and seat-fit engine. Profile-dir resolution order:
+`--profile` flag > `$COMPETENCY_PROFILE_DIR` > sibling `../competency-profile` (relative to the
+repo root). The profile YAML and rendered report live **only** in the separate private repo;
+the write guard prevents any `fit` command from writing inside this tree.
+
+**`fit validate`** — structural gate over the public scoring model only (validators F1–F4,
+F6). CI-safe: no profile present required. Checks the ladder has levels 1–7 with non-empty
+descriptors; `signals` covers all active capabilities exactly once; each seat's demand set
+equals its live `maps_to` union; all levels are in range; all seats are present; every demand
+entry carries a non-empty `rationale`.
+
+**`fit init [--profile PATH] [--id ID] [--name NAME]`** — scaffolds a guided blank
+`<id>.yaml` in the profile repo, pre-seeded with all 31 capabilities and their evidence-signal
+comments. Refuses to overwrite an existing profile.
+
+**`fit run [--profile PATH] [--render] [--include-incomplete]`** — loads the public scoring
+model (ladder + demand) and the private profile, then ranks the six seats. Fully-assessed seats
+are ranked ascending by the normalized demand-weighted mean gap (`fit_S`); seats with unassessed
+demanded capabilities go to a separate "insufficient data" block. `--render` writes
+`<id>-fit.md` into the profile repo. `--include-incomplete` folds incomplete seats into the
+ordering as a labelled rough read.
+
+```bash
+make fit                   # ≡ fit run --render (from the repo root)
+make fit-validate          # ≡ fit validate (public model gate, CI-safe)
+```
+
 ## The verification path (and the CI caveat)
 
 **There is no test CI.** The only GitHub workflow is `.github/workflows/claude.yml` — the

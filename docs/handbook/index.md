@@ -41,8 +41,8 @@ This handbook serves three audiences with cross-linked notes:
 - [[roles]] — how the six roles differ structurally over the shared section spine.
 - [[adding-a-role]] — the playbook for authoring the next role natively.
 - [[research-qa]] — the live follow-up-research QA agent.
-- [[capability-layer]] — the role-agnostic capability library and its SFIA 9 / O\*NET
-  anchoring.
+- [[capability-layer]] — the role-agnostic capability library, its SFIA 9 / O\*NET
+  anchoring, and the assess → match (Goal 1) computation.
 
 ## Design history (not part of the handbook)
 

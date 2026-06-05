@@ -255,6 +255,29 @@ flowchart LR
 Because §4 and §14 are generated from the spine, and prose cites only by key, these
 invariants hold by construction; the audit is the backstop that proves it on every render.
 
+## 6. Personal layer (private, separate repo)
+
+The self-assessment profile is **not** stored here. It lives in a separate private git repo
+(default sibling `../competency-profile`) and is never committed to this framework repo; the
+`fit` write guard enforces this structurally.
+
+The **`profile`** entity (`<id>.yaml`):
+
+| Field | Purpose |
+|---|---|
+| `id` | safe slug `^[a-z0-9][a-z0-9-]*$` — becomes the filename |
+| `name` | display name |
+| `assessments` | list of `{capability, level, evidence, date}` |
+
+Each assessment references a capability by its `CAP-` id from `capability-library.yaml`, rated
+on the same 1–7 scale as `capabilities/capability-ladder.yaml`. The `evidence` field is
+mandatory (the evidence-backed rule — see the spec). The required levels per seat are defined
+in `capabilities/role-demand.yaml` (public, committed here). The rendered fit report
+(`<id>-fit.md`) also lives only in the profile repo.
+
+For the computation and the fit CLI, see [[tooling]] (`fit` section) and
+[[capability-layer]] (Assess → match section).
+
 ## Related
 
 - [[tooling]] — the commands that read and check these files.

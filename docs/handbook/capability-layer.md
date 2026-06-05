@@ -114,9 +114,53 @@ python3 -m competency_tools.cli capabilities verify-anchors   # LICENSE-GATED, l
   SFIA codes + attestation against the gitignored licensed export; `--refresh` rewrites the
   attestation.
 
+## Assess → match (Goal 1)
+
+Because every seat draws from the same 31 capabilities, the library is the natural space for
+cross-seat fit: assess a person once (using the capability ladder), compare against every
+seat's demand, and rank all six seats together.
+
+**Public / private line.** `capability-ladder.yaml` and `role-demand.yaml` (both committed
+here) are the public scoring model. The personal profile (`<id>.yaml`) and the rendered report
+(`<id>-fit.md`) live **only** in a separate private repo (default sibling
+`../competency-profile`) and are never committed here. `fit.py` is the code that reads across
+the line and writes only to the private side.
+
+**Normalized weighted-shortfall ranking.** For each seat `S`, over its assessed demanded
+capabilities:
+
+- `gap_c = max(0, required − yours)` — only shortfalls; surplus is discarded.
+- `raw_S = Σ gap_c × required_c` — the absolute total-levels-to-close figure; reported, not
+  the ranking key.
+- `fit_S = raw_S / Σ required_c` — demand-weighted mean gap; size-invariant (a broader seat
+  is not penalized for having more demanded capabilities). **Ranked ascending** (lower = better).
+- Ties break by higher coverage, then lower `raw_S`, then role id.
+
+**Divergence flag.** The report flags any seat whose ordering by `raw_S` alone would differ
+from its ordering by `fit_S`, surfacing the breadth effect rather than hiding it.
+
+**No imputation.** Unassessed demanded capabilities are excluded entirely; a seat is
+rankable only when all its demanded capabilities are assessed. Incomplete seats appear in a
+separate "insufficient data" block (or are folded in with `fit run --include-incomplete` as a
+labelled rough read).
+
+**Pre-registration (D7).** The public scoring model — library, ladder, and `role-demand` —
+is frozen and versioned *before* any profile run. Each rendered report pins the SHA-256[:12]
+of the three files it used, making a ranking reproducible and a later model change detectable.
+Every demand level carries a non-empty, spine-grounded `rationale` (F6); the model is never
+edited in response to a fit result.
+
+For the CLI (`fit validate`, `fit init`, `fit run`, `make fit`, `make fit-validate`) and
+profile-dir resolution, see [[tooling]] (`fit` section).
+For the profile entity schema, see [[data-model]] (§6 Personal layer).
+
+Design references:
+- Spec: `docs/superpowers/specs/2026-06-05-goal1-assess-match-design.md`
+- Plan: `docs/superpowers/plans/2026-06-05-goal1-assess-match.md`
+
 ## Related
 
-- [[data-model]] — the `maps_to` competency field.
+- [[data-model]] — the `maps_to` competency field and the personal layer (§6).
 - [[adding-a-role]] — mapping a new role into the library.
 - [[architecture]] — the shared measurement space in context.
 - The full design spec: `docs/superpowers/specs/2026-05-30-capability-layer-design.md`.
