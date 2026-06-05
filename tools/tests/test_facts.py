@@ -247,3 +247,29 @@ def test_check_library_flags_token_present_but_not_in_used_by(tmp_path):
     )
     fails = check_library(lib, repo)
     assert any("token present in cto prose but cto not in used_by" in f for f in fails)
+
+
+def test_load_library_null_fields_are_safe(tmp_path):
+    # A YAML null in any field must become "" (not the truthy "None") and never crash the loader.
+    p = tmp_path / "lib.yaml"
+    p.write_text(
+        "version: v1.0\n"
+        "sources:\n"
+        "  - key: s1\n    title: T\n    url: u\n    publisher:\n    ref_note:\n    used_by: [cio, cto]\n"
+        "    verification:\n      status: volatile\n      verified_at:\n      evidence:\n"
+        "facts: []\n", encoding="utf-8")
+    lib = load_facts_library(p)
+    src = lib.source_by_key["s1"]
+    assert src.publisher == "" and src.ref_note == ""
+    assert src.verification.verified_at == "" and src.verification.evidence == ""  # null -> "", not "None"
+    assert any("requires verified_at" in f for f in validate_library(lib))  # empty volatile date flagged
+
+
+def test_validate_library_flags_malformed_verified_at():
+    lib = FactsLibrary(
+        version="v1.0",
+        sources=[SharedSource(key="s1", title="T", url="u", used_by=["cio", "cto"])],
+        facts=[Fact(id="f1", label="L", value="x", source="s1", used_by=["cio", "cto"],
+                    verification=Verification(status="volatile", verified_at="June 2026"))],
+    )
+    assert any("not a valid ISO date" in f for f in validate_library(lib))

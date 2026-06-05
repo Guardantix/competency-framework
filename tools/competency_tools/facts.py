@@ -67,14 +67,21 @@ class FactsLibrary:
         return {f.id: f for f in self.facts}
 
 
+def _safe_str(v) -> str:
+    """Map a YAML null to "" (not the truthy literal "None") and coerce a non-str scalar
+    (a date or int) to its string form. Mirrors capabilities._str: a bare str(None) would slip
+    "None" past the dash-lint/volatile-date guards, and a None field would crash _lint_dashes."""
+    return "" if v is None else str(v)
+
+
 def _verification(raw: dict | None) -> Verification | None:
     if not raw:
         return None
     return Verification(
-        status=raw.get("status", "live"),
-        verified_at=str(raw.get("verified_at", "")),
-        evidence=raw.get("evidence", "") or "",
-        fetched_at=str(raw.get("fetched_at", "")),
+        status=raw.get("status") or "live",
+        verified_at=_safe_str(raw.get("verified_at")),
+        evidence=_safe_str(raw.get("evidence")),
+        fetched_at=_safe_str(raw.get("fetched_at")),
     )
 
 
@@ -82,20 +89,21 @@ def load_facts_library(path: Path) -> FactsLibrary:
     raw = _load(path)
     sources = [
         SharedSource(
-            key=s["key"], title=s["title"], url=s["url"],
-            publisher=s.get("publisher", "") or "", ref_note=s.get("ref_note", "") or "",
+            key=_safe_str(s["key"]), title=_safe_str(s["title"]), url=_safe_str(s["url"]),
+            publisher=_safe_str(s.get("publisher")), ref_note=_safe_str(s.get("ref_note")),
             used_by=list(s.get("used_by") or []), verification=_verification(s.get("verification")),
         )
         for s in raw.get("sources") or []
     ]
     facts = [
         Fact(
-            id=f["id"], label=f.get("label", ""), value=f["value"], source=f["source"],
+            id=_safe_str(f["id"]), label=_safe_str(f.get("label")), value=_safe_str(f["value"]),
+            source=_safe_str(f["source"]),
             used_by=list(f.get("used_by") or []), verification=_verification(f.get("verification")),
         )
         for f in raw.get("facts") or []
     ]
-    return FactsLibrary(version=str(raw.get("version", "")), sources=sources, facts=facts)
+    return FactsLibrary(version=_safe_str(raw.get("version")), sources=sources, facts=facts)
 
 
 def _month_year(iso: str) -> str:
@@ -137,6 +145,13 @@ def _check_verification(label: str, v: Verification | None, fails: list[str]) ->
     # raises without it). `unverified` renders a static tag and needs no date (spec §3.3).
     if v.status == "volatile" and not v.verified_at:
         fails.append(f"{label}: status 'volatile' requires verified_at")
+    # Any present verified_at must be a parseable ISO date, so the gate certifies the library is
+    # renderable: status_tag -> _month_year would otherwise raise at render on "June 2026"/"2026-13-01".
+    if v.verified_at:
+        try:
+            date.fromisoformat(v.verified_at)
+        except ValueError:
+            fails.append(f"{label}: verified_at {v.verified_at!r} is not a valid ISO date (YYYY-MM-DD)")
 
 
 def validate_library(lib: FactsLibrary) -> list[str]:

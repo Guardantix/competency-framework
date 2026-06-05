@@ -261,7 +261,11 @@ def render_role(role_yaml: Path) -> list[Path]:
         cw = load_crosswalks(rc.spine_path("crosswalks.yaml"))
         names = {c.id: c.name for c in load_competencies(rc.spine_path("competencies.yaml")).competencies}
         try:
-            return apply_citations(render_crosswalks(cw, names, rc.crosswalks), number_map)
+            # §4 crosswalk cell content (target/note/basis_note/tag) is author chrome rendered into
+            # the board doc, so fact tokens resolve here too — parity with citations. §14 (the
+            # generated reference list) stays citation-only.
+            rendered = apply_citations(render_crosswalks(cw, names, rc.crosswalks), number_map)
+            return apply_facts(rendered, fact_map)
         except ValueError as e:  # hardened apply_citations (issue #10); add source context
             raise ValueError(f"crosswalks.yaml: {e}") from e
 
