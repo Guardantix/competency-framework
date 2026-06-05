@@ -163,6 +163,7 @@ def validate_library(lib: FactsLibrary) -> list[str]:
     for i in sorted({i for i in fids if fids.count(i) > 1}):
         fails.append(f"duplicate fact id {i!r}")
     skset = set(skeys)
+    src_by_key = lib.source_by_key
     roleset = set(ROLES)
     for s in lib.sources:
         if not set(s.used_by) <= roleset:
@@ -175,6 +176,13 @@ def validate_library(lib: FactsLibrary) -> list[str]:
     for f in lib.facts:
         if f.source not in skset:
             fails.append(f"fact {f.id}: source {f.source!r} not a library source key")
+        else:
+            # Every role using the fact must also be a role its source is stamped into, else sync
+            # never writes the source there and the role renders the fact with an unresolved citation.
+            uncovered = sorted(set(f.used_by) - set(src_by_key[f.source].used_by))
+            if uncovered:
+                fails.append(f"fact {f.id}: used_by role(s) {uncovered} not in source {f.source!r} "
+                             f"used_by (sync would not stamp the source into them)")
         if not set(f.used_by) <= roleset:
             fails.append(f"fact {f.id}: used_by has unknown role(s) {sorted(set(f.used_by) - roleset)}")
         if len(set(f.used_by)) < 2:
@@ -286,11 +294,17 @@ def sync_library(lib: FactsLibrary, repo: Path) -> list[str]:
     return log
 
 
-def _read_all_prose(repo: Path, role: str) -> str:
-    d = repo / f"{role}-framework" / "prose"
-    if not d.is_dir():
-        return ""
-    return "\n".join(p.read_text(encoding="utf-8") for p in sorted(d.glob("*.md")))
+def _read_fact_surface(repo: Path, role: str) -> str:
+    """All text render runs apply_facts over for a role: prose/*.md PLUS spine/crosswalks.yaml —
+    render_section4 resolves fact tokens in §4 crosswalk cell/chrome content too (parity with citations)."""
+    parts: list[str] = []
+    prose_dir = repo / f"{role}-framework" / "prose"
+    if prose_dir.is_dir():
+        parts += [p.read_text(encoding="utf-8") for p in sorted(prose_dir.glob("*.md"))]
+    cw = repo / f"{role}-framework" / "spine" / "crosswalks.yaml"
+    if cw.exists():
+        parts.append(cw.read_text(encoding="utf-8"))
+    return "\n".join(parts)
 
 
 # Lockstep with render._FACT_TOKEN: the strict token shape render resolves. check_library uses it
@@ -329,27 +343,22 @@ def check_library(lib: FactsLibrary, repo: Path) -> list[str]:
             elif s.key in by:
                 fails.append(f"source {s.key}: {role} carries this shared key but is not in used_by")
 
-    prose_cache: dict[str, str] = {}
-
-    def prose(role: str) -> str:
-        if role not in prose_cache:
-            prose_cache[role] = _read_all_prose(repo, role)
-        return prose_cache[role]
-
-    for f in lib.facts:
-        token = f"{{{{fact:{f.id}}}}}"
-        for role in ROLES:
-            present = token in prose(role)
-            if role in f.used_by and not present:
-                fails.append(f"fact {f.id}: used_by lists {role} but no token in {role} prose")
-            elif role not in f.used_by and present:
-                fails.append(f"fact {f.id}: token present in {role} prose but {role} not in used_by")
-
-    # Catch tokens that resolve to NO library fact (typo / stale id), so `facts check` is
-    # self-sufficient rather than relying on a render (render raises; `make check` audits stale output).
+    # Per role, the set of fact ids referenced anywhere render applies facts (prose + §4 crosswalks);
+    # _PROSE_FACT_TOKEN captures the id for both the {{fact:ID}} and {{fact:ID:tag}} forms.
+    used_ids = {role: set(_PROSE_FACT_TOKEN.findall(_read_fact_surface(repo, role))) for role in ROLES}
     fact_ids = {f.id for f in lib.facts}
+    for f in lib.facts:
+        for role in ROLES:
+            present = f.id in used_ids[role]
+            if role in f.used_by and not present:
+                fails.append(f"fact {f.id}: used_by lists {role} but no token in {role} prose/crosswalks")
+            elif role not in f.used_by and present:
+                fails.append(f"fact {f.id}: token present in {role} prose/crosswalks "
+                             f"but {role} not in used_by")
+    # Tokens that resolve to NO library fact (typo / stale id), so `facts check` is self-sufficient
+    # rather than relying on a render (render raises; `make check` audits already-rendered output).
     for role in ROLES:
-        for fid in sorted(set(_PROSE_FACT_TOKEN.findall(prose(role)))):
-            if fid not in fact_ids:
-                fails.append(f"fact token {{{{fact:{fid}}}}} in {role} prose resolves to no library fact")
+        for fid in sorted(used_ids[role] - fact_ids):
+            fails.append(f"fact token {{{{fact:{fid}}}}} in {role} prose/crosswalks "
+                         f"resolves to no library fact")
     return fails

@@ -246,7 +246,7 @@ def test_check_library_flags_token_present_but_not_in_used_by(tmp_path):
                     source="eu-ai-act", used_by=["ciso", "coo"])],
     )
     fails = check_library(lib, repo)
-    assert any("token present in cto prose but cto not in used_by" in f for f in fails)
+    assert any("token present in cto" in f and "not in used_by" in f for f in fails)
 
 
 def test_load_library_null_fields_are_safe(tmp_path):
@@ -283,3 +283,25 @@ def test_check_library_flags_unknown_token_in_prose(tmp_path):
         "stray {{fact:does-not-exist}}.\n", encoding="utf-8")
     fails = check_library(_two_role_lib(), repo)
     assert any("does-not-exist" in f and "no library fact" in f for f in fails)
+
+
+def test_validate_library_flags_fact_role_not_in_source_used_by():
+    # A fact may not be used by a role its source is not stamped into (sync wouldn't write the source).
+    lib = FactsLibrary(
+        version="v1.0",
+        sources=[SharedSource(key="s1", title="T", url="u", used_by=["cio", "cto"])],
+        facts=[Fact(id="f1", label="L", value="x", source="s1", used_by=["cio", "ciso"])],
+    )
+    assert any("'ciso'" in f and "not in source 's1' used_by" in f for f in validate_library(lib))
+
+
+def test_read_fact_surface_includes_crosswalks(tmp_path):
+    # check_library must scan crosswalks.yaml too (render_section4 resolves facts there now).
+    from competency_tools.facts import _read_fact_surface
+    role = tmp_path / "cto-framework"
+    (role / "prose").mkdir(parents=True)
+    (role / "prose" / "s.md").write_text("prose {{fact:a}}\n", encoding="utf-8")
+    (role / "spine").mkdir(parents=True)
+    (role / "spine" / "crosswalks.yaml").write_text("note: cw {{fact:b}}\n", encoding="utf-8")
+    surface = _read_fact_surface(tmp_path, "cto")
+    assert "{{fact:a}}" in surface and "{{fact:b}}" in surface
