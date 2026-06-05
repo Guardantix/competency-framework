@@ -10,7 +10,7 @@ from pathlib import Path
 
 import yaml
 
-from competency_tools.audit import audit_role
+from competency_tools.audit import _FACT_TOKEN_RESIDUE, audit_role
 
 _BASE_ROLE = {
     "id": "t",
@@ -320,3 +320,22 @@ def test_slice_section_matches_committed_role_outputs():
         assert "M-0" in s7, f"{role}: §7 slice missing metrics (heading not matched?)"
         s14 = slice_section(14, [texts[-1]])
         assert s14.strip(), f"{role}: §14 slice empty (heading not matched?)"
+
+
+def test_fact_token_residue_regex_matches_any_residue():
+    assert _FACT_TOKEN_RESIDUE.findall("ok {{fact:eu-ai-act-annex3-date}} {{fact:x:tag}}") == [
+        "{{fact:eu-ai-act-annex3-date}}", "{{fact:x:tag}}"
+    ]
+    # Mixed-case/malformed tokens (which render's strict _FACT_TOKEN would NOT resolve or raise
+    # on) must also be caught, so they can never silently survive into output.
+    assert _FACT_TOKEN_RESIDUE.findall("typo {{fact:Eu-AI-Act}}") == ["{{fact:Eu-AI-Act}}"]
+    assert _FACT_TOKEN_RESIDUE.findall("no tokens here [itil-4]") == []
+
+
+def test_fact_token_leaked_into_output_is_caught(tmp_path):
+    # An unresolved {{fact:...}} surviving into a rendered output/*.md must be flagged
+    # by audit_role (e.g. render was not re-run after a facts file edit, or the file
+    # was hand-edited). Mirror the S-ID residue test pattern exactly.
+    body = _VALID.replace("definition.\n", "definition. {{fact:eu-ai-act-annex3-date}}.\n")
+    fails = audit_role(_role(tmp_path, body))
+    assert any("unresolved fact token" in f and "eu-ai-act-annex3-date" in f for f in fails), fails

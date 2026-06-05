@@ -1,0 +1,14 @@
+access_date: 2026-05-29
+intro: "Numbered sources, grouped."
+groups:
+  - name: "Standards"
+    # a human comment that MUST survive a sync
+    sources:
+      - key: eu-ai-act
+        title: "OLD TITLE"
+        publisher: ""
+        url: https://old.example/eu-ai-act
+      - key: keep-me
+        title: Untouched
+        publisher: Acme
+        url: https://example/keep
