@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
 import yaml
+
+_SLUG = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 
 
 def _load(path: Path) -> dict:
@@ -121,4 +124,55 @@ def validate_public(ladder: Ladder, demand: DemandMatrix, *, active_caps: set[st
             fails.append(f"F3 {rd.role}: missing demand for mapped capability {cap}")
         for cap in sorted(seen - want):
             fails.append(f"F3 {rd.role}: extra demand capability {cap} not in maps_to union")
+    return fails
+
+
+@dataclass
+class Assessment:
+    capability: str
+    level: int
+    evidence: str
+    date: str
+
+
+@dataclass
+class Profile:
+    id: str
+    name: str
+    assessments: list[Assessment]
+
+    @property
+    def by_cap(self) -> dict[str, Assessment]:
+        return {a.capability: a for a in self.assessments}
+
+
+def load_profile(path: Path) -> Profile:
+    raw = _load(path)
+    p = raw.get("profile", {})
+    assessments = [
+        Assessment(capability=a["capability"], level=int(a["level"]),
+                   evidence=a.get("evidence") or "", date=str(a.get("date") or ""))
+        for a in raw.get("assessments", [])
+    ]
+    return Profile(id=str(p.get("id") or ""), name=str(p.get("name") or ""), assessments=assessments)
+
+
+def validate_profile(profile: Profile, *, active_caps: set[str]) -> list[str]:
+    """F5: id slug, capability resolution + uniqueness, level range, evidence present, ISO date."""
+    fails: list[str] = []
+    if not _SLUG.match(profile.id):
+        fails.append(f"F5 profile.id {profile.id!r}: must match ^[a-z0-9][a-z0-9-]*$ (it becomes a filename)")
+    seen: set[str] = set()
+    for a in profile.assessments:
+        if a.capability not in active_caps:
+            fails.append(f"F5 {a.capability}: not an active library capability")
+        if a.capability in seen:
+            fails.append(f"F5 {a.capability}: duplicate assessment")
+        seen.add(a.capability)
+        if not (1 <= a.level <= 7):
+            fails.append(f"F5 {a.capability}: level {a.level} out of 1..7")
+        if not a.evidence.strip():
+            fails.append(f"F5 {a.capability}: empty evidence (ratings must be evidence-backed)")
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", a.date):
+            fails.append(f"F5 {a.capability}: date {a.date!r} not ISO (YYYY-MM-DD)")
     return fails

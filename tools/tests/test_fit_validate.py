@@ -82,3 +82,25 @@ def test_f1_empty_descriptor_flagged():
     lad.levels[2].descriptor = "   "
     probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
     assert any("F1" in p and "empty descriptor" in p for p in probs)
+
+
+def test_f5_clean_profile_passes():
+    from competency_tools.fit import load_profile, validate_profile
+    prof = load_profile(FIX / "mini_profile.yaml")
+    assert validate_profile(prof, active_caps=ACTIVE) == []
+
+
+def test_f5_rejects_bad_id_duplicate_and_empty_evidence():
+    from competency_tools.fit import Assessment, Profile, validate_profile
+    prof = Profile(id="../escape", name="x", assessments=[
+        Assessment("CAP-ops-risk", 4, "e", "2026-06-05"),
+        Assessment("CAP-ops-risk", 5, "", "2026-06-05"),   # duplicate + empty evidence
+        Assessment("CAP-nope", 3, "e", "2026-06-05"),       # unknown capability
+        Assessment("CAP-strategy-translation", 9, "e", "2026-06-05"),  # level out of range
+    ])
+    probs = validate_profile(prof, active_caps=ACTIVE)
+    assert any("F5" in p and "id" in p for p in probs)
+    assert any("F5" in p and "duplicate" in p for p in probs)
+    assert any("F5" in p and "evidence" in p for p in probs)
+    assert any("F5" in p and "CAP-nope" in p for p in probs)
+    assert any("F5" in p and "level" in p for p in probs)

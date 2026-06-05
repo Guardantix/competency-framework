@@ -1,0 +1,7 @@
+version: v0-test
+profile:
+  id: tester
+  name: Test Person
+assessments:
+  - { capability: CAP-strategy-translation, level: 6, evidence: "Led roadmap X.", date: 2026-06-05 }
+  - { capability: CAP-ops-risk, level: 4, evidence: "Ran controls Y.", date: 2026-06-05 }
