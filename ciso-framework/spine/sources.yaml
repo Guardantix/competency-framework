@@ -36,8 +36,9 @@ groups:
         publisher: ""
         url: https://csrc.nist.gov/pubs/sp/800/218/final
       - key: nist-ai-rmf
-        title: "NIST AI Risk Management Framework (AI RMF 1.0, AI 100-1), 2023."
-        publisher: ""
+        ref_note: Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference.
+        title: NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023
+        publisher: NIST
         url: https://www.nist.gov/itl/ai-risk-management-framework
       - key: nist-nice
         title: "NIST NICE Workforce Framework for Cybersecurity (SP 800-181 Rev. 1), 2020."
@@ -151,8 +152,8 @@ groups:
   - name: "Executive-search and leadership (public structure only, per the Crosswalk Integrity Protocol)"
     sources:
       - key: korn-ferry
-        title: "Korn Ferry Leadership Architect public structure (4 Factors, 12 Clusters, 38 Competencies)."
-        publisher: ""
+        title: 'Korn Ferry Leadership Architect (public structure: 4 Factors, 12 Clusters, 38 Competencies)'
+        publisher: Korn Ferry
         url: https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
       - key: spencer-stuart
         title: "Spencer Stuart, public CISO-role and board-readiness articles."

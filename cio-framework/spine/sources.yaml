@@ -88,10 +88,10 @@ groups:
         ref_note: Scaled and portfolio agile toolkit.
         confidence: High
       - key: nist-ai-rmf
-        title: NIST AI RMF (AI 100-1)
+        title: NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023
         publisher: NIST
         url: https://www.nist.gov/itl/ai-risk-management-framework
-        ref_note: AI Risk Management Framework 1.0, January 2023.
+        ref_note: Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference.
         confidence: High
       - key: nist-ai-600-1
         title: NIST AI 600-1, Generative AI Profile

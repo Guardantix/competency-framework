@@ -174,10 +174,10 @@ groups:
     sources:
       - key: nist-ai-rmf
         marker: "[P]"
-        title: NIST AI RMF (AI 100-1, Jan 2023)
-        publisher: ""
+        title: NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023
+        publisher: NIST
         url: https://www.nist.gov/itl/ai-risk-management-framework
-        ref_note: ""
+        ref_note: Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference.
       - key: nist-ai-rmf-genai
         marker: "[P]"
         title: NIST AI RMF Generative AI Profile (NIST-AI-600-1, Jul 2024)

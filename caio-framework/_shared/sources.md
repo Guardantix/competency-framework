@@ -18,7 +18,7 @@ Integrity rules for content agents:
 
 ## Group 1 — AI risk, management and governance standards
 
-1. **NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1)** — NIST. https://www.nist.gov/itl/ai-risk-management-framework — January 2023; voluntary, structured around Govern, Map, Measure, Manage. The de facto US governance baseline US regulators cite by reference. Confidence: High.
+1. **NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023** — NIST. https://www.nist.gov/itl/ai-risk-management-framework — Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference. Confidence: High.
 2. **NIST Generative AI Profile (NIST AI 600-1)** — NIST. https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf — July 2024; companion to AI RMF 1.0 mapping generative-AI risks to the four RMF functions. Confidence: High.
 3. **NIST Adversarial Machine Learning: A Taxonomy and Terminology (NIST AI 100-2 E2025)** — NIST. https://csrc.nist.gov/pubs/ai/100/2/e2025/final — March 2025 edition, superseding the 2023 edition; classifies evasion, poisoning, privacy and abuse attacks across predictive and generative AI. [Volatile - verified June 2026, reverify before use: NIST plans annual editions.] Confidence: High.
 4. **ISO/IEC 42001:2023, Artificial intelligence management system (AIMS)** — ISO/IEC JTC 1/SC 42. https://www.iso.org/standard/42001 — The first certifiable international AI management-system standard; the AI analogue of ISO/IEC 27001. Confidence: High.

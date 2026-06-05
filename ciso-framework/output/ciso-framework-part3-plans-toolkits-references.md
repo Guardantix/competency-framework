@@ -183,7 +183,7 @@ Numbered sources cited across all three parts, grouped by type. Every URL was ve
 5. NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems, 2022. https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final
 6. NIST SP 800-171 Rev. 3, Protecting Controlled Unclassified Information, 2024. https://csrc.nist.gov/pubs/sp/800/171/r3/final
 7. NIST SP 800-218, Secure Software Development Framework (SSDF) v1.1, 2022. https://csrc.nist.gov/pubs/sp/800/218/final
-8. NIST AI Risk Management Framework (AI RMF 1.0, AI 100-1), 2023. https://www.nist.gov/itl/ai-risk-management-framework
+8. NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023 https://www.nist.gov/itl/ai-risk-management-framework Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference.
 9. NIST NICE Workforce Framework for Cybersecurity (SP 800-181 Rev. 1), 2020. https://csrc.nist.gov/pubs/sp/800/181/r1/final
 10. ISO/IEC 27001:2022, Information security management systems. https://www.iso.org/standard/27001
 11. ISO/IEC 27002:2022, Information security controls (93 controls, 4 themes). https://www.iso.org/standard/75652.html
@@ -217,7 +217,7 @@ Numbered sources cited across all three parts, grouped by type. Every URL was ve
 33. IANS Research and Artico Search, 2025 Security Budget Benchmark (security at 10.9% of IT budget). https://www.prnewswire.com/news-releases/ians-research-and-artico-search-release-security-budget-benchmark-report-302521455.html
 
 ### Executive-search and leadership (public structure only, per the Crosswalk Integrity Protocol)
-34. Korn Ferry Leadership Architect public structure (4 Factors, 12 Clusters, 38 Competencies). https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
+34. Korn Ferry Leadership Architect (public structure: 4 Factors, 12 Clusters, 38 Competencies) https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
 35. Spencer Stuart, public CISO-role and board-readiness articles. https://www.spencerstuart.com/what-we-do/functional-roles/technology-officer/chief-information-security-officer
 36. Gartner, Outcome-Driven Metrics (ODM), Protection-Level Agreements (PLAs), and CISO-effectiveness research (public). https://www.gartner.com/en/information-technology/glossary/outcome-driven-metrics
 

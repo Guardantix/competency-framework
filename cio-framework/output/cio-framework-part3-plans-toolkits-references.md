@@ -222,7 +222,7 @@ Numbered endnotes, grouped by type. Every citation used in this report resolves 
 11. EDM Council DCAM, EDM Council. https://edmcouncil.org/frameworks/dcam/ (accessed 2026-05-29). Data Management Capability Assessment Model; v3 (2025), v3.1 current point release.
 12. SAFe 6.0, Scaled Agile, Inc. https://framework.scaledagile.com/ (accessed 2026-05-29). Scaled agile delivery framework.
 13. PMI Disciplined Agile, Project Management Institute. https://www.pmi.org/disciplined-agile (accessed 2026-05-29). Scaled and portfolio agile toolkit.
-14. NIST AI RMF (AI 100-1), NIST. https://www.nist.gov/itl/ai-risk-management-framework (accessed 2026-05-29). AI Risk Management Framework 1.0, January 2023.
+14. NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023, NIST. https://www.nist.gov/itl/ai-risk-management-framework (accessed 2026-05-29). Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference.
 15. NIST AI 600-1, Generative AI Profile, NIST. https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf (accessed 2026-05-29). July 2024 companion profile.
 16. ISO/IEC 42001:2023, ISO/IEC. https://www.iso.org/standard/42001 (accessed 2026-05-29). AI management system, December 2023.
 17. NIST CSF 2.0, NIST. https://www.nist.gov/cyberframework (accessed 2026-05-29). Cybersecurity Framework 2.0, February 2024; adds the GOVERN function.

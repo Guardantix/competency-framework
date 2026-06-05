@@ -195,10 +195,10 @@ groups:
     confidence: High
   - key: nist-ai-rmf
     sid: 27
-    title: NIST, AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1, January 2023).
+    title: NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023
     publisher: NIST
     url: https://www.nist.gov/itl/ai-risk-management-framework
-    ref_note: ''
+    ref_note: Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference.
     confidence: High
   - key: nist-ai-genai
     sid: 28
@@ -371,7 +371,7 @@ groups:
     confidence: High
   - key: korn-ferry
     sid: 50
-    title: 'Korn Ferry, Leadership Architect public structure (four factors: Thought, Results, People, Self; twelve clusters; thirty-eight competencies; stallers and derailers).'
+    title: 'Korn Ferry Leadership Architect (public structure: 4 Factors, 12 Clusters, 38 Competencies)'
     publisher: Korn Ferry
     url: https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
     ref_note: ''

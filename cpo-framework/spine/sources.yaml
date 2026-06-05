@@ -125,8 +125,9 @@ groups:
 - name: AI and data governance
   sources:
   - key: nist-ai-rmf
+    ref_note: Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference.
     claim_anchor: false  # an AI-risk framework; adjacent "30-60 days" is a drill cadence
-    title: NIST. AI Risk Management Framework 1.0 (NIST AI 100-1), January 2023.
+    title: NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023
     publisher: NIST
     url: https://www.nist.gov/itl/ai-risk-management-framework
     confidence: High
@@ -223,7 +224,7 @@ groups:
 - name: Executive-search insights (public)
   sources:
   - key: korn-ferry
-    title: 'Korn Ferry. Leadership Architect public structure (38 competencies in 12 clusters across 4 factors: Thought, Results, People, Self).'
+    title: 'Korn Ferry Leadership Architect (public structure: 4 Factors, 12 Clusters, 38 Competencies)'
     publisher: Korn Ferry
     url: https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
     confidence: Medium

@@ -45,7 +45,7 @@ DORA disambiguation: the DORA (DevOps, Four Keys) delivery source and the EU DOR
 
 ## Group 5 — AI and data governance
 
-22. **NIST. AI Risk Management Framework 1.0 (NIST AI 100-1), January 2023.** — NIST. https://www.nist.gov/itl/ai-risk-management-framework Confidence: High.
+22. **NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023** — NIST. https://www.nist.gov/itl/ai-risk-management-framework — Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference. Confidence: High.
 23. **NIST. Generative AI Profile (NIST AI 600-1), July 2024.** — NIST. https://www.nist.gov/itl/ai-risk-management-framework Confidence: High.
 24. **ISO/IEC 42001:2023, Artificial intelligence management system.** — ISO/IEC. https://www.iso.org/standard/81230.html Confidence: High.
 25. **EU AI Act, Regulation (EU) 2024/1689; implementation timeline.** — EU. https://artificialintelligenceact.eu/implementation-timeline/ Confidence: High.
@@ -72,7 +72,7 @@ DORA disambiguation: the DORA (DevOps, Four Keys) delivery source and the EU DOR
 
 ## Group 8 — Executive-search insights (public)
 
-40. **Korn Ferry. Leadership Architect public structure (38 competencies in 12 clusters across 4 factors: Thought, Results, People, Self).** — Korn Ferry. https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect Confidence: Medium.
+40. **Korn Ferry Leadership Architect (public structure: 4 Factors, 12 Clusters, 38 Competencies)** — Korn Ferry. https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect Confidence: Medium.
 41. **Spencer Stuart. "Product Leadership: How to Select the Right Product Leader for Your Organization" (April 2024) and "Anatomy of a Product Leader" (May 2021).** — Spencer Stuart. https://www.spencerstuart.com/research-and-insight/product-leadership-how-to-select-the-right-product-leader-for-your-organization Confidence: Medium.
 42. **Gartner. Public product-management and product-leadership research (largely client-gated).** — Gartner. https://www.gartner.com/en/topics/product-management Confidence: Medium.
 43. **Russell Reynolds Associates and Heidrick & Struggles. Public product-officer insights.** — Russell Reynolds Associates. https://www.russellreynolds.com/ Confidence: Medium.

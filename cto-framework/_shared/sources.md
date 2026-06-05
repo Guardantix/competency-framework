@@ -55,7 +55,7 @@ DORA disambiguation: dora-2025 (DORA 2025) and dora-dev (DORA core program) are 
 
 ## Group 6 — Data, AI/ML governance
 
-27. **NIST AI RMF (AI 100-1, Jan 2023)** https://www.nist.gov/itl/ai-risk-management-framework [P]
+27. **NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023** — NIST. https://www.nist.gov/itl/ai-risk-management-framework [P] — Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference.
 28. **NIST AI RMF Generative AI Profile (NIST-AI-600-1, Jul 2024)** https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence [P]
 29. **ISO/IEC 42001:2023 (AI management system)** https://www.iso.org/standard/42001 [P]
 

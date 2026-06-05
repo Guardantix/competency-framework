@@ -1,5 +1,27 @@
 version: v1.0
 # The single source of truth for cross-cutting external facts (spec
-# docs/superpowers/specs/2026-06-04-shared-core-facts-design.md). Seeded in Phase 1.
-sources: []
+# docs/superpowers/specs/2026-06-04-shared-core-facts-design.md). A shared source key
+# means the SAME publication cited by >=2 roles; role-local title/url drift is reconciled
+# here and stamped back by `facts sync`. Fact values inject into prose/§4 via {{fact:id}}.
+sources:
+  - key: nist-ai-rmf
+    title: "NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023"
+    publisher: "NIST"
+    url: https://www.nist.gov/itl/ai-risk-management-framework
+    ref_note: "Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference."
+    used_by: [cio, cto, cpo, ciso, coo, caio]
+    verification:
+      status: live
+      verified_at: 2026-06-04
+      evidence: "NIST AI RMF landing page resolves; AI RMF 1.0 (AI 100-1), January 2023."
+  - key: korn-ferry
+    title: "Korn Ferry Leadership Architect (public structure: 4 Factors, 12 Clusters, 38 Competencies)"
+    publisher: "Korn Ferry"
+    url: https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
+    ref_note: ""
+    used_by: [cpo, ciso, coo]
+    verification:
+      status: live
+      verified_at: 2026-06-04
+      evidence: "Leadership Architect product page resolves; public 4 Factors / 12 Clusters / 38 Competencies structure."
 facts: []
