@@ -120,6 +120,30 @@ def apply_citations(text: str, number_map: dict[str, int]) -> str:
     return out
 
 
+# A fact-injection token: {{fact:KEY}} -> the canonical value, {{fact:KEY:tag}} -> the computed
+# status tag (spec §4). Double-brace delimiter is disjoint from [slug] citations and Obsidian
+# [[links]]. Mirrors apply_citations' no-silent-failure posture; audit's _FACT_TOKEN_RESIDUE is the backstop.
+_FACT_TOKEN = re.compile(r"\{\{fact:([a-z][a-z0-9-]*)(?::(tag))?\}\}")
+
+
+def apply_facts(text: str, fact_map: dict[str, tuple[str, str]]) -> str:
+    """Resolve {{fact:KEY}} / {{fact:KEY:tag}} tokens. ``fact_map`` maps id -> (value, tag)."""
+    unknown: set[str] = set()
+
+    def repl(m: re.Match) -> str:
+        fid, mode = m.group(1), m.group(2)
+        if fid not in fact_map:
+            unknown.add(fid)
+            return m.group(0)
+        value, tag = fact_map[fid]
+        return tag if mode == "tag" else value
+
+    out = _FACT_TOKEN.sub(repl, text)
+    if unknown:
+        raise ValueError(f"unknown fact id(s) not in facts-library: {', '.join(sorted(unknown))}")
+    return out
+
+
 def normalize_section4(text: str) -> str:
     lines = text.split("\n")
     while lines and _SEC4_HDR.match(lines[0]):
@@ -229,6 +253,10 @@ def render_role(role_yaml: Path) -> list[Path]:
     sources = load_sources(rc.spine_path("sources.yaml"))
     number_map = sources.number_map()
 
+    from .facts import fact_render_map, load_facts_library
+    lib_path = role_yaml.parents[1] / "facts" / "facts-library.yaml"
+    fact_map = fact_render_map(load_facts_library(lib_path)) if lib_path.exists() else {}
+
     def render_section4() -> str:
         cw = load_crosswalks(rc.spine_path("crosswalks.yaml"))
         names = {c.id: c.name for c in load_competencies(rc.spine_path("competencies.yaml")).competencies}
@@ -251,6 +279,7 @@ def render_role(role_yaml: Path) -> list[Path]:
                     piece = normalize_section4(piece)
                 try:
                     piece = apply_citations(piece, number_map)
+                    piece = apply_facts(piece, fact_map)
                 except ValueError as e:
                     raise ValueError(f"{rc.prose_path(prose_id).name}: {e}") from e
             pieces.append(piece.rstrip() + "\n")  # body() semantics: uniform single trailing newline
