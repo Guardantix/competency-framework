@@ -77,6 +77,8 @@ Each **role keeps its "how I cite it" fields** in its own `sources.yaml`: `marke
 
 `sync` is a pure field-updater: it updates the shared fields of a role's **existing** entry matched by `key` and never creates, reorders, or regroups entries (group placement and ordering are role-local and author-owned). If a role listed in a library entry's `used_by` has no `sources.yaml` entry for that `key`, `facts check` **fails loudly** — the author adds the entry once (with its role-local fields) and re-runs. So the library can never silently inject a source into a role.
 
+**All four shared fields are managed, including when the master value is empty.** If the canonical entry deliberately blanks `ref_note`/`publisher`, `sync` **clears** a stale role value (rewrites the line to `field: ''`) and `check` compares the field as empty — so a removed note cannot survive in a role's §14. To avoid churn, `sync` clears an existing field but never *inserts* an empty field that was already absent. (This closes a drift path an earlier "manage only non-empty fields" optimization would have left open.)
+
 ### 3.2 Computed status tag (D5)
 
 The rendered hedge is a function of `verification.status`, applied by `apply_facts`:
@@ -127,7 +129,7 @@ The `research-qa` pipeline (`qa-prep` → web subagent → `_qa-findings.yaml` �
 
 1. **`facts verify-prep`.** Emits `facts/_scratch/_facts-worklist.yaml`: one tiered item per `sources[]` URL (liveness, ref_note accuracy) and per `facts[]` claim (value, evidence requirement keyed to status).
 2. **Dispatch one web subagent** per the existing `prompts/_qa/research-qa.md` contract → `_facts-findings.yaml`.
-3. **`facts verify-report`.** Deterministic validation, reusing `qa.py`'s suite where possible (date-consistency: `verified_at` not future, `fetched_at` within window and ≤ `verified_at`; evidence keyed to status; status↔tag binding). On pass, stamps the `verification:` blocks back into the library. Writes `_facts-verify-report.md`.
+3. **`facts verify-report`.** Deterministic validation, reusing `qa.py`'s suite where possible (date-consistency: `verified_at` not future, `fetched_at` within window and ≤ `verified_at`; evidence required on non-`ok` findings). **A finding *outcome* (`ok`/`changed`/`dead`/`redirected`/`unverifiable`) is a separate axis from the persisted `verification.status` (`live`/`volatile`/`unverified`).** Only an `ok` finding refreshes an entry's `verified_at`/evidence; the persisted status intent is **never** changed by a finding (flipping `volatile → live` stays a deliberate manual edit). `changed`/`dead`/`redirected`/`unverifiable` are reported as **action items and never stamped**, so a failed URL — the normal case — cannot persist a status the schema rejects. The stamped library is re-validated before write-back; an invalid stamp aborts. Writes `_facts-verify-report.md` (refreshed items + action items).
 
 **Dissolves the tag-evidence gotcha** (memory `research-qa-sweep-gotchas`): shared facts now carry genuine *central* evidence, verified once — no dishonest per-role `[UNVERIFIED]` re-stamp without evidence. The internal-convention values that could never be honestly evidenced were never shared facts; they stay role-local, outside this library.
 

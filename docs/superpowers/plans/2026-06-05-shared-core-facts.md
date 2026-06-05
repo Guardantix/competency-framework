@@ -142,11 +142,8 @@ import yaml
 from .models import load_sources
 
 ROLES = ("cio", "cto", "cpo", "ciso", "coo", "caio")
-# Shared "what it is" fields the library owns. title/url are always managed; publisher and
-# ref_note are managed only when the master sets a non-empty value (so an empty master value
-# never churns a role that legitimately omits the field). The role keeps marker/sid/confidence.
-_ALWAYS = ("title", "url")
-_OPTIONAL = ("publisher", "ref_note")
+# The library owns the four shared "what it is" fields (see _MANAGED in the sync section); the
+# role keeps marker/sid/confidence/claim_anchor.
 # Em-dash (U+2014) + the always-forbidden exotic dashes (every role bans U+2015/U+2012/U+2212).
 # Fact values inject into any section incl. Part 2, where the legacy oracle bans em-dash too.
 _VALUE_DASHES = {"—", "―", "‒", "−"}
@@ -604,6 +601,24 @@ def test_write_source_fields_absent_key_is_noop():
     text = (FIX / "mini_sources_sync.yaml").read_text(encoding="utf-8")
     out, changed = _write_source_fields(text, "not-here", {"title": "x"})
     assert (out, changed) == (text, 0)
+
+
+def test_write_source_fields_clears_stale_when_master_empty():
+    # Master blanks ref_note -> a stale role ref_note must be CLEARED (not left to render into §14),
+    # but an already-absent empty field must NOT be inserted (no churn).
+    text = (FIX / "mini_sources_sync.yaml").read_text(encoding="utf-8").replace(
+        "        url: https://old.example/eu-ai-act",
+        "        url: https://old.example/eu-ai-act\n        ref_note: STALE", 1)
+    out, changed = _write_source_fields(
+        text, "eu-ai-act",
+        {"title": "T", "url": "https://old.example/eu-ai-act", "publisher": "", "ref_note": ""})
+    assert "ref_note: STALE" not in out and "ref_note: ''" in out  # stale ref_note cleared
+    # eu-ai-act already had publisher: "" -> normalized to '' (managed), keep-me entry untouched
+    assert "title: Untouched" in out
+    # keep-me has no ref_note line and master is empty there too -> none inserted for it
+    out2, _ = _write_source_fields(out, "keep-me",
+        {"title": "Untouched", "url": "https://example/keep", "publisher": "Acme", "ref_note": ""})
+    assert "https://example/keep\n        ref_note:" not in out2  # no empty ref_note inserted
 ```
 
 - [ ] **Step 3: Run, verify it fails**
@@ -647,7 +662,11 @@ def _entry_bounds(lines: list[str], key: str) -> tuple[int, int, int] | None:
 def _write_source_fields(text: str, key: str, fields: dict[str, str]) -> tuple[str, int]:
     """Replace (or insert after the key line) each managed field for the entry `key`, preserving
     every other line incl. comments. Returns (new_text, n_changed). Absent key -> unchanged.
-    Fails closed on a multi-line (block) scalar so it can never silently corrupt the file."""
+
+    Empty master value: CLEAR a stale role value (rewrite the line to `name: ''`) but do NOT
+    insert an empty field that was already absent (no churn). A non-empty master value is
+    replaced-or-inserted. Fails closed on a multi-line (block) scalar so it never silently
+    corrupts the file."""
     lines = text.split("\n")
     bounds = _entry_bounds(lines, key)
     if bounds is None:
@@ -656,9 +675,11 @@ def _write_source_fields(text: str, key: str, fields: dict[str, str]) -> tuple[s
     pad = " " * fi
     changed = 0
     for name, value in fields.items():
-        new_line = pad + _encode_field(name, value)
         fpat = re.compile(rf"^{pad}{re.escape(name)}:(?:[ \t].*)?$")
         found = next((k for k in range(i + 1, j) if fpat.match(lines[k])), None)
+        if value == "" and found is None:
+            continue  # nothing to clear; never insert an empty field
+        new_line = pad + _encode_field(name, value)
         if found is not None:
             if found + 1 < j:
                 nxt = lines[found + 1]
@@ -674,13 +695,14 @@ def _write_source_fields(text: str, key: str, fields: dict[str, str]) -> tuple[s
     return "\n".join(lines), changed
 
 
+# All four shared "what it is" fields are managed, INCLUDING when the canonical value is empty
+# (so a deliberately-blanked ref_note/publisher cannot leave stale role metadata in §14 — the
+# drift hole the gate exists to close). The role keeps marker/sid/confidence/claim_anchor.
+_MANAGED = ("title", "url", "publisher", "ref_note")
+
+
 def _managed_fields(src: SharedSource) -> dict[str, str]:
-    fields = {"title": src.title, "url": src.url}
-    if src.publisher:
-        fields["publisher"] = src.publisher
-    if src.ref_note:
-        fields["ref_note"] = src.ref_note
-    return fields
+    return {name: getattr(src, name) for name in _MANAGED}
 
 
 def sync_library(lib: FactsLibrary, repo: Path) -> list[str]:
@@ -1301,25 +1323,50 @@ git commit -m "feat(facts): verify-prep builds a library web-verification workli
 - [ ] **Step 1: Write the failing test** (append) — a findings file passes validation and stamps `verified_at`:
 
 ```python
-def test_validate_facts_findings_and_stamp(tmp_path):
-    from competency_tools.facts import validate_facts_findings, stamp_verification, load_facts_library
+def test_validate_facts_findings_ok_and_stamp_keeps_intent():
+    from competency_tools.facts import load_facts_library, stamp_verification, validate_facts_findings
     lib = load_facts_library(FIX / "mini_facts_library.yaml")
     findings = {"items": [
-        {"kind": "source", "key": "eu-ai-act", "status": "live", "verified_at": "2026-06-05",
+        {"kind": "source", "key": "eu-ai-act", "status": "ok", "verified_at": "2026-06-05",
          "evidence": "URL resolves; Annex III 2 Dec 2027."},
-        {"kind": "fact", "id": "eu-ai-act-annex3-date", "status": "volatile", "verified_at": "2026-06-05",
+        {"kind": "fact", "id": "eu-ai-act-annex3-date", "status": "ok", "verified_at": "2026-06-05",
          "evidence": "Council press release: 2 December 2027."},
     ]}
     assert validate_facts_findings(lib, findings, now="2026-06-05") == []
-    stamped = stamp_verification(lib, findings)
-    assert stamped.fact_by_id["eu-ai-act-annex3-date"].verification.verified_at == "2026-06-05"
+    stamped, actions = stamp_verification(lib, findings)
+    assert actions == []
+    fv = stamped.fact_by_id["eu-ai-act-annex3-date"].verification
+    assert fv.verified_at == "2026-06-05"
+    assert fv.status == "volatile"  # persisted intent unchanged by an 'ok' finding outcome
+
+
+def test_stamp_does_not_persist_dead_status():
+    # A dead/redirected URL is the NORMAL failure case: it must be reported as an action item,
+    # never stamped as a verification.status (which only accepts live/volatile/unverified).
+    from competency_tools.facts import load_facts_library, stamp_verification, validate_library
+    lib = load_facts_library(FIX / "mini_facts_library.yaml")
+    findings = {"items": [
+        {"kind": "source", "key": "eu-ai-act", "status": "dead", "verified_at": "2026-06-05",
+         "evidence": "URL 404."},
+        {"kind": "fact", "id": "eu-ai-act-annex3-date", "status": "ok", "verified_at": "2026-06-05",
+         "evidence": "ok"},
+    ]}
+    stamped, actions = stamp_verification(lib, findings)
+    assert any("eu-ai-act" in a and "dead" in a for a in actions)
+    assert stamped.source_by_key["eu-ai-act"].verification.status in ("live", "volatile", "unverified")
+    assert validate_library(stamped) == []  # library stays valid after a failed-URL run
 ```
 
-- [ ] **Step 2: Run, verify it fails.** `cd tools && python3 -m pytest tests/test_facts.py -k facts_findings -q` → FAIL.
+- [ ] **Step 2: Run, verify it fails.** `cd tools && python3 -m pytest tests/test_facts.py -k "facts_findings or stamp" -q` → FAIL.
 
 - [ ] **Step 3: Implement** (append to `facts.py`) — reuse the deep-item evidence/date rules from `qa.py` (no future `verified_at`; deep items need evidence; status ∈ enum):
 
 ```python
+# Web-verification finding OUTCOMES — a separate axis from the persisted verification.status
+# (live/volatile/unverified). Only 'ok' refreshes an entry; the rest are blocking action items.
+_FINDING_STATUSES = {"ok", "changed", "dead", "redirected", "unverifiable"}
+
+
 def validate_facts_findings(lib: FactsLibrary, findings: dict, *, now: str) -> list[str]:
     fails: list[str] = []
     want_src = {s.key for s in lib.sources}
@@ -1327,12 +1374,12 @@ def validate_facts_findings(lib: FactsLibrary, findings: dict, *, now: str) -> l
     got_src, got_fact = set(), set()
     for it in findings.get("items", []):
         ident = it.get("key") or it.get("id")
-        if it.get("status") not in ("live", "volatile", "unverified", "changed", "dead", "redirected"):
-            fails.append(f"{ident}: bad status {it.get('status')!r}")
-        if it.get("verified_at", "") > now:
+        if it.get("status") not in _FINDING_STATUSES:
+            fails.append(f"{ident}: bad finding status {it.get('status')!r}")
+        if str(it.get("verified_at", "")) > now:
             fails.append(f"{ident}: verified_at in the future")
-        if it.get("status") in ("volatile", "unverified") and not it.get("evidence"):
-            fails.append(f"{ident}: {it.get('status')} item needs evidence")
+        if it.get("status") != "ok" and not it.get("evidence"):
+            fails.append(f"{ident}: non-ok finding needs evidence/note")
         (got_src if it.get("kind") == "source" else got_fact).add(ident)
     for missing in sorted(want_src - got_src):
         fails.append(f"source {missing}: no finding")
@@ -1341,23 +1388,54 @@ def validate_facts_findings(lib: FactsLibrary, findings: dict, *, now: str) -> l
     return fails
 
 
-def stamp_verification(lib: FactsLibrary, findings: dict) -> FactsLibrary:
+def _refresh(v: Verification | None, it: dict) -> Verification:
+    """Refresh dates/evidence from an 'ok' finding WITHOUT changing the persisted status intent
+    (live/volatile/unverified). A new entry with no prior verification defaults to live."""
+    base = v or Verification(status="live")
+    return Verification(
+        status=base.status,
+        verified_at=str(it.get("verified_at", base.verified_at)),
+        evidence=it.get("evidence", base.evidence),
+        fetched_at=str(it.get("fetched_at", base.fetched_at)),
+    )
+
+
+def stamp_verification(lib: FactsLibrary, findings: dict) -> tuple[FactsLibrary, list[str]]:
+    """Refresh only 'ok' findings (dates/evidence; status intent unchanged). Non-ok findings
+    (changed/dead/redirected/unverifiable) are returned as action items and NEVER stamped, so a
+    failed URL can never persist an invalid verification.status. Re-validate before returning."""
     by_src = {it["key"]: it for it in findings.get("items", []) if it.get("kind") == "source"}
     by_fact = {it["id"]: it for it in findings.get("items", []) if it.get("kind") == "fact"}
+    actions: list[str] = []
     for s in lib.sources:
-        f = by_src.get(s.key)
-        if f:
-            s.verification = Verification(status=f["status"], verified_at=f.get("verified_at", ""),
-                                          evidence=f.get("evidence", ""), fetched_at=f.get("fetched_at", ""))
+        it = by_src.get(s.key)
+        if not it:
+            continue
+        if it["status"] == "ok":
+            s.verification = _refresh(s.verification, it)
+        else:
+            actions.append(f"source {s.key}: {it['status']} — {it.get('evidence', '')} (fix manually)")
     for fact in lib.facts:
-        f = by_fact.get(fact.id)
-        if f:
-            fact.verification = Verification(status=f["status"], verified_at=f.get("verified_at", ""),
-                                             evidence=f.get("evidence", ""), fetched_at=f.get("fetched_at", ""))
-    return lib
+        it = by_fact.get(fact.id)
+        if not it:
+            continue
+        if it["status"] == "ok":
+            fact.verification = _refresh(fact.verification, it)
+        else:
+            actions.append(f"fact {fact.id}: {it['status']} — {it.get('evidence', '')} (fix manually)")
+    lib_fails = validate_library(lib)
+    if lib_fails:
+        raise ValueError("stamped library invalid:\n  - " + "\n  - ".join(lib_fails))
+    return lib, actions
 ```
 
-- [ ] **Step 4: Add `verify-report` CLI action** (in `_facts`) — validate findings, stamp the library back (preserving formatting via `sync`-style writes is unnecessary here; the library is ours to dump), write a markdown report. Use `_now()`-style date injected from `args` to stay deterministic in tests. Implement the report writer to list each item's status + evidence.
+- [ ] **Step 4: Add `verify-report` CLI action** (in `_facts`). Flow, fail-closed at each gate:
+  1. `validate_facts_findings(lib, findings, now=<today>)` — abort and print failures if non-empty.
+  2. `stamped, actions = stamp_verification(lib, findings)` — refreshes only `ok` items; raises if the stamped library is invalid (so a bad run never writes).
+  3. Dump `stamped` back to `facts/facts-library.yaml` via `yaml.safe_dump` (the library is ours — no comment-preservation needed, unlike role `sources.yaml`).
+  4. Write `facts/_scratch/_facts-verify-report.md` listing each refreshed item (status + verified_at + evidence) **and** the `actions` (dead/redirected/changed URLs to fix by hand). Print the count of action items; exit non-zero if any action items remain so the gate surfaces them.
+
+  Inject `<today>` from an arg/param (not a bare `datetime.now()` call inside the pure functions) so tests stay deterministic. Note: dumping the library reformats it (loses authoring comments); that is acceptable for the machine-owned master but means the empty-library header comment from Task 0.8 will not survive the first `verify-report` — re-add it in the dump template if you want it retained.
 
 - [ ] **Step 5: Run + commit.**
 
@@ -1442,4 +1520,8 @@ gh pr create --title "Shared core-facts library — Phase 2 (QA retarget + docs)
 
 - **Spec coverage:** D1 combined layer → schema §3 / Task 0.1. D2 value injection → Task 0.3. D3 verify-once → Tasks 2.1–2.2. D4 stamped sources → Tasks 0.5/0.6. D5 computed tag → `status_tag` (0.1). D6 three PRs → Phase 0/1/2 gates. Field-ownership split → `_managed_fields` (0.5). Audit guard → 0.4. Drift gate (A7 analog) → 0.6. Oracle byte-stability → 0.8 Step 2 / 1.x re-render. QA retarget → 2.3. Docs/staleness → 2.4. Corrected Phase-1 set (DBIR/Flexera excluded) → Phase 1 header.
 - **Placeholder scan:** the only deliberately deferred specifics are Phase-1 per-role prose anchors and per-source canonical metadata — these depend on **live file state** and are resolved by the exact `grep` commands in each task's Step 1 (flagged as intentional migration discipline, not TODOs). Task 2.2 Step 4 and Task 2.3 Step 1 reference reading the adjacent qa.py code for the minimal `RoleConfig` construction the existing tests already use.
-- **Type consistency:** `Verification`/`SharedSource`/`Fact`/`FactsLibrary` used identically across loader, validate, sync, check, worklist, stamp. `fact_render_map` returns `id -> (value, tag)`, consumed by `apply_facts` with that exact shape. `_managed_fields` is the single definition of the shared-field set used by both `sync_library` and `check_library`. CLI action set widens from `["sync","check"]` (P0) to add `["verify-prep","verify-report"]` (P2) — noted at both sites.
+- **Type consistency:** `Verification`/`SharedSource`/`Fact`/`FactsLibrary` used identically across loader, validate, sync, check, worklist, stamp. `fact_render_map` returns `id -> (value, tag)`, consumed by `apply_facts` with that exact shape. `_managed_fields`/`_MANAGED` is the single definition of the shared-field set used by both `sync_library` and `check_library`. `stamp_verification` returns `(FactsLibrary, actions)` — both call sites (test + verify-report CLI) unpack the tuple. CLI action set widens from `["sync","check"]` (P0) to add `["verify-prep","verify-report"]` (P2) — noted at both sites.
+
+**Adversarial-review revisions (Codex, 2026-06-05) — both fixed in this plan + spec:**
+- *Blank-field drift hole.* `_MANAGED` now covers all four shared fields including empties; `_write_source_fields` clears a stale role value when the master blanks a field (but never inserts an already-absent empty field); `check_library` compares all four. Regression test `test_write_source_fields_clears_stale_when_master_empty` (Task 0.5).
+- *Invalid stamped status.* Finding outcomes (`ok`/`changed`/`dead`/`redirected`/`unverifiable`) are separated from the persisted `verification.status` enum; `stamp_verification` refreshes only `ok` items (status intent unchanged), returns non-`ok` as action items, and re-validates the library before write-back. Regression test `test_stamp_does_not_persist_dead_status` (Task 2.2).
