@@ -312,7 +312,8 @@ def _read_fact_surface(repo: Path, role: str) -> str:
 # render._FACT_TOKEN — a library id, optionally :tag). A non-resolvable token (malformed shape OR
 # unknown id) is flagged, so standalone `facts check` catches what render+audit would, without a render.
 _ANY_FACT_TOKEN = re.compile(r"\{\{fact:[^}]+\}\}")
-_RESOLVABLE_FACT_TOKEN = re.compile(r"^\{\{fact:([a-z][a-z0-9-]*)(?::tag)?\}\}$")
+# group(1) = id; group(2) = ":tag" for the tag form (renders only the hedge), None for the value form.
+_RESOLVABLE_FACT_TOKEN = re.compile(r"^\{\{fact:([a-z][a-z0-9-]*)(:tag)?\}\}$")
 
 
 def check_library(lib: FactsLibrary, repo: Path) -> list[str]:
@@ -349,23 +350,24 @@ def check_library(lib: FactsLibrary, repo: Path) -> list[str]:
     # resolvable token adds its id to that role's present set; any non-resolvable token (malformed
     # shape OR unknown id) is flagged, so `facts check` catches what render+audit would, without a render.
     fact_ids = {f.id for f in lib.facts}
-    present: dict[str, set[str]] = {}
+    present: dict[str, set[str]] = {}   # per role: ids whose VALUE token {{fact:ID}} is rendered
     for role in ROLES:
         ids: set[str] = set()
         for tok in sorted(set(_ANY_FACT_TOKEN.findall(_read_fact_surface(repo, role)))):
             m = _RESOLVABLE_FACT_TOKEN.match(tok)
-            if m is not None and m.group(1) in fact_ids:
-                ids.add(m.group(1))
-            else:
+            if m is None or m.group(1) not in fact_ids:
                 fails.append(f"fact token {tok} in {role} prose/crosswalks "
                              f"does not resolve to a library fact")
+            elif m.group(2) is None:   # value form {{fact:ID}}; the :tag form renders only the hedge
+                ids.add(m.group(1))
         present[role] = ids
     for f in lib.facts:
         for role in ROLES:
             is_present = f.id in present[role]
             if role in f.used_by and not is_present:
-                fails.append(f"fact {f.id}: used_by lists {role} but no token in {role} prose/crosswalks")
+                fails.append(f"fact {f.id}: used_by lists {role} but no value token "
+                             f"in {role} prose/crosswalks")
             elif role not in f.used_by and is_present:
-                fails.append(f"fact {f.id}: token present in {role} prose/crosswalks "
+                fails.append(f"fact {f.id}: value token present in {role} prose/crosswalks "
                              f"but {role} not in used_by")
     return fails

@@ -219,7 +219,18 @@ def test_check_library_flags_drift(tmp_path):
 def test_check_library_flags_missing_token(tmp_path):
     repo = _mini_repo(tmp_path, with_token=False)
     fails = check_library(_two_role_lib(), repo)
-    assert any("no token in cto prose" in f for f in fails)
+    assert any("no value token in cto" in f for f in fails)
+
+
+def test_check_library_tag_only_does_not_satisfy_value_presence(tmp_path):
+    # A role with only the :tag variant (value token deleted) renders the hedge but not the value,
+    # so used_by is NOT satisfied — yet the :tag token is resolvable (not flagged as malformed).
+    repo = _mini_repo(tmp_path, with_token=False)
+    (tmp_path / "cto-framework" / "prose" / "tagonly.md").write_text(
+        "hedge {{fact:eu-ai-act-annex3-date:tag}}.\n", encoding="utf-8")
+    fails = check_library(_two_role_lib(), repo)
+    assert not any("does not resolve" in f for f in fails)          # :tag is resolvable
+    assert any("no value token in cto" in f for f in fails)         # but the value is still missing
 
 
 def test_check_library_flags_source_carried_but_not_in_used_by(tmp_path):
