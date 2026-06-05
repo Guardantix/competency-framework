@@ -188,6 +188,11 @@ def validate_library(lib: FactsLibrary) -> list[str]:
         if len(set(f.used_by)) < 2:
             fails.append(f"fact {f.id}: used_by lists <2 roles")
         _lint_dashes(f"fact {f.id} value", f.value, _VALUE_DASHES, fails)
+        # Fact values inject into prose AND §4 crosswalk tables; a `|` or newline (post-`_cell()`
+        # escaping in render_section4) would corrupt the generated Markdown table.
+        if "|" in f.value or "\n" in f.value:
+            fails.append(f"fact {f.id}: value has a table-breaking char (| or newline) — "
+                         f"fact values inject into §4 tables and prose")
         _check_verification(f"fact {f.id}", f.verification, fails)
     return fails
 

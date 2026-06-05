@@ -222,7 +222,7 @@ def _print_capabilities_result(res, label: str) -> int:
 
 
 def _facts(args) -> int:
-    from .facts import check_library, load_facts_library, sync_library
+    from .facts import check_library, load_facts_library, sync_library, validate_library
 
     lib_path = REPO / "facts" / "facts-library.yaml"
     if not lib_path.exists():
@@ -230,6 +230,11 @@ def _facts(args) -> int:
         return 2
     lib = load_facts_library(lib_path)
     if args.action == "sync":
+        # Fail closed: never stamp role files from a structurally-invalid master.
+        problems = validate_library(lib)
+        if problems:
+            print("FACTS SYNC ABORTED (invalid library):\n  - " + "\n  - ".join(problems), file=sys.stderr)
+            return 1
         log = sync_library(lib, REPO)
         detail = f"{len(log)} change(s)\n  - " + "\n  - ".join(log) if log else "nothing to update"
         print("facts sync: " + detail)

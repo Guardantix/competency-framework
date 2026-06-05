@@ -317,6 +317,17 @@ def test_validate_library_flags_fact_role_not_in_source_used_by():
     assert any("'ciso'" in f and "not in source 's1' used_by" in f for f in validate_library(lib))
 
 
+def test_validate_library_flags_table_breaking_value():
+    # A `|` (or newline) in a fact value would corrupt the §4 crosswalk table it injects into.
+    lib = FactsLibrary(
+        version="v1.0",
+        sources=[SharedSource(key="s1", title="T", url="u", used_by=["cio", "cto"])],
+        facts=[Fact(id="f1", label="L", value="Run | Grow | Transform", source="s1",
+                    used_by=["cio", "cto"])],
+    )
+    assert any("table-breaking" in f for f in validate_library(lib))
+
+
 def test_read_fact_surface_includes_crosswalks(tmp_path):
     # check_library must scan crosswalks.yaml too (render_section4 resolves facts there now).
     from competency_tools.facts import _read_fact_surface
