@@ -1,0 +1,63 @@
+from pathlib import Path
+
+from competency_tools.fit import load_demand, load_ladder, validate_public
+
+FIX = Path(__file__).parent / "fixtures"
+ACTIVE = {"CAP-strategy-translation", "CAP-ops-risk"}
+# role -> set(maps_to union); demand must EQUAL this per role (F3)
+ROLE_MAPS = {
+    "cio": {"CAP-strategy-translation", "CAP-ops-risk"},
+    "ciso": {"CAP-strategy-translation", "CAP-ops-risk"},
+}
+
+
+def _good():
+    return load_ladder(FIX / "mini_ladder.yaml"), load_demand(FIX / "mini_role_demand.yaml")
+
+
+def test_public_clean_passes():
+    lad, dm = _good()
+    assert validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS) == []
+
+
+def test_f1_ladder_must_be_1_to_7():
+    lad, dm = _good()
+    lad.levels = lad.levels[:6]  # drop level 7
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    assert any("F1" in p for p in probs)
+
+
+def test_f2_signals_cover_every_active_cap_once():
+    lad, dm = _good()
+    del lad.signals["CAP-ops-risk"]
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    assert any("F2" in p and "CAP-ops-risk" in p for p in probs)
+
+
+def test_f3_demand_must_equal_maps_to_union():
+    lad, dm = _good()
+    dm.by_role["cio"].entries.pop()  # cio now missing CAP-ops-risk
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    assert any("F3" in p and "cio" in p and "missing" in p for p in probs)
+
+
+def test_f3_flags_extra_capability():
+    lad, dm = _good()
+    dm.by_role["cio"].entries.append(
+        type(dm.by_role["cio"].entries[0])(capability="CAP-bogus", level=3, rationale="x"))
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    assert any("F3" in p and "extra" in p for p in probs)
+
+
+def test_f4_level_out_of_range_and_role_set():
+    lad, dm = _good()
+    dm.by_role["cio"].entries[0].level = 9
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    assert any("F4" in p for p in probs)
+
+
+def test_f6_rationale_required():
+    lad, dm = _good()
+    dm.by_role["ciso"].entries[0].rationale = ""
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    assert any("F6" in p for p in probs)
