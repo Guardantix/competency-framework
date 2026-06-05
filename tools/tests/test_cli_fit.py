@@ -40,11 +40,10 @@ def test_fit_validate_missing_model_unit(tmp_path, monkeypatch, capsys):
     assert "not found" in (out.out + out.err)
 
 
-def test_fit_init_then_run_render(tmp_path, monkeypatch):
+def _synthetic_model(tmp_path, monkeypatch):
+    """Build a synthetic public model + library under a monkeypatched REPO/CAPS and return the
+    profile dir to use. Shared by the init/run integration tests."""
     import competency_tools.cli as cli
-
-    # Build a synthetic public model + library under a monkeypatched REPO/CAPS so the test is
-    # independent of the real authored model.
     repo = tmp_path / "repo"
     caps = repo / "capabilities"
     caps.mkdir(parents=True)
@@ -63,10 +62,14 @@ def test_fit_init_then_run_render(tmp_path, monkeypatch):
         "  - { role: ciso, demand: [{capability: CAP-a, level: 7, rationale: r}] }\n", encoding="utf-8")
     monkeypatch.setattr(cli, "REPO", repo)
     monkeypatch.setattr(cli, "CAPS", caps)
-    # F3 needs role_maps; stub _role_maps to the synthetic roles' maps_to union.
     monkeypatch.setattr(cli, "_role_maps", lambda: {"cio": {"C-01": ["CAP-a"]}, "ciso": {"C-01": ["CAP-a"]}})
+    return tmp_path / "profile"
 
-    pdir = tmp_path / "profile"
+
+def test_fit_init_then_run_render(tmp_path, monkeypatch):
+    import competency_tools.cli as cli
+
+    pdir = _synthetic_model(tmp_path, monkeypatch)
     assert cli.main(["fit", "init", "--profile", str(pdir), "--id", "tester", "--name", "Test"]) == 0
     prof = pdir / "tester.yaml"
     assert prof.exists()
@@ -76,3 +79,15 @@ def test_fit_init_then_run_render(tmp_path, monkeypatch):
         "  - { capability: CAP-a, level: 5, evidence: e, date: 2026-06-05 }\n", encoding="utf-8")
     assert cli.main(["fit", "run", "--profile", str(pdir), "--render"]) == 0
     assert (pdir / "tester-fit.md").exists()
+
+
+def test_fit_run_ambiguous_profiles_errors(tmp_path, monkeypatch, capsys):
+    import competency_tools.cli as cli
+    pdir = _synthetic_model(tmp_path, monkeypatch)
+    assert cli.main(["fit", "init", "--profile", str(pdir), "--id", "alice", "--name", "Alice"]) == 0
+    assert cli.main(["fit", "init", "--profile", str(pdir), "--id", "bob", "--name", "Bob"]) == 0
+    # No --id and >1 profile -> exit 2 with an actionable "multiple profiles" message.
+    rc = cli.main(["fit", "run", "--profile", str(pdir), "--render"])
+    assert rc == 2
+    err = capsys.readouterr().err
+    assert "multiple profiles" in err and "alice" in err and "bob" in err

@@ -371,6 +371,13 @@ def _fit(args) -> int:
             ]
             if len(candidates) == 1:
                 prof_path = candidates[0]
+            elif len(candidates) > 1:
+                print(
+                    f"fit run: multiple profiles in {profile_dir} — pass --id to select one: "
+                    + ", ".join(sorted(p.stem for p in candidates)),
+                    file=sys.stderr,
+                )
+                return 2
             else:
                 prof_path = profile_dir / "self.yaml"
         if not prof_path.exists():
