@@ -36,8 +36,10 @@ def test_incomplete_seat_held_out_unless_included():
     res = compute_fit(_demand(), _profile({"A": 5, "B": 5}))
     assert [s.role for s in res.ranked] == ["narrow"]
     assert [s.role for s in res.insufficient] == ["broad"]
+    assert res.included_incomplete is False
     inc = compute_fit(_demand(), _profile({"A": 5, "B": 5}), include_incomplete=True)
     assert {s.role for s in inc.ranked} == {"broad", "narrow"}
+    assert inc.included_incomplete is True
 
 
 def test_no_data_seat_never_scored():
@@ -45,6 +47,16 @@ def test_no_data_seat_never_scored():
     res = compute_fit(_demand(), _profile({"C": 5}), include_incomplete=True)
     assert [s.role for s in res.no_data] == ["narrow"]
     assert all(s.role != "narrow" for s in res.ranked)
+
+
+def test_tie_break_determinism_by_role_id():
+    # Same fit and coverage -> alphabetic role id wins (deterministic ranking).
+    dm = DemandMatrix(version="t", roles=[
+        RoleDemand("zzz", [DemandEntry("A", 6, "r")]),
+        RoleDemand("aaa", [DemandEntry("A", 6, "r")]),
+    ])
+    res = compute_fit(dm, _profile({"A": 5}))
+    assert [s.role for s in res.ranked] == ["aaa", "zzz"]
 
 
 def test_raw_vs_fit_divergence_flagged():
