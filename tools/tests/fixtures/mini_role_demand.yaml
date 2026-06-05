@@ -1,0 +1,10 @@
+version: v0-test
+roles:
+  - role: cio
+    demand:
+      - { capability: CAP-strategy-translation, level: 7, rationale: "C-01 headline." }
+      - { capability: CAP-ops-risk, level: 5, rationale: "C-06 governance." }
+  - role: ciso
+    demand:
+      - { capability: CAP-ops-risk, level: 7, rationale: "C-13 GRC core." }
+      - { capability: CAP-strategy-translation, level: 5, rationale: "C-01 security strategy." }

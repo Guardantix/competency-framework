@@ -1,0 +1,12 @@
+version: v0-test
+ladder:
+  - { level: 1, name: L1, descriptor: "Applies on well-scoped tasks with close guidance." }
+  - { level: 2, name: L2, descriptor: "Works semi-independently on familiar problems." }
+  - { level: 3, name: L3, descriptor: "Owns a team workstream under broad direction." }
+  - { level: 4, name: L4, descriptor: "Leads across a function; sets local standards." }
+  - { level: 5, name: L5, descriptor: "Accountable at org scale; advises executives." }
+  - { level: 6, name: L6, descriptor: "Drives across the enterprise; influences peers." }
+  - { level: 7, name: L7, descriptor: "Sets enterprise strategy for the capability." }
+signals:
+  - { capability: CAP-strategy-translation, signal: "Owned a multi-year roadmap that moved real budget." }
+  - { capability: CAP-ops-risk, signal: "Ran a control framework that survived audit." }
