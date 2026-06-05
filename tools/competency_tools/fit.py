@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
@@ -181,3 +181,93 @@ def validate_profile(profile: Profile, *, active_caps: set[str]) -> list[str]:
         if not _ISO_DATE.match(a.date):
             fails.append(f"F5 {a.capability}: date {a.date!r} not ISO (YYYY-MM-DD)")
     return fails
+
+
+@dataclass
+class CapGap:
+    capability: str
+    required: int
+    yours: int | None     # None = unassessed
+    gap: int               # max(0, required - yours), 0 if unassessed (excluded from score)
+
+
+@dataclass
+class SeatScore:
+    role: str
+    demanded: int
+    assessed: int
+    raw: int               # Σ gap*required over assessed
+    fit: float | None      # raw / Σ required over assessed; None if assessed == 0
+    coverage: float | None  # met / assessed; None if assessed == 0
+    gaps: list[CapGap]
+
+    @property
+    def completeness(self) -> float:
+        return self.assessed / self.demanded if self.demanded else 0.0
+
+    @property
+    def rankable(self) -> bool:
+        return self.assessed > 0 and self.completeness == 1.0
+
+
+@dataclass
+class FitResult:
+    ranked: list[SeatScore] = field(default_factory=list)       # ordered best→worst
+    insufficient: list[SeatScore] = field(default_factory=list)  # assessed>0 but incomplete, held out
+    no_data: list[SeatScore] = field(default_factory=list)       # assessed==0
+    divergent_roles: set[str] = field(default_factory=set)
+    included_incomplete: bool = False
+
+
+def score_seat(rd: RoleDemand, profile: Profile) -> SeatScore:
+    have = profile.by_cap
+    gaps: list[CapGap] = []
+    raw = 0
+    sum_req = 0
+    met = 0
+    assessed = 0
+    for e in rd.entries:
+        a = have.get(e.capability)
+        yours = a.level if a else None
+        if yours is None:
+            gaps.append(CapGap(e.capability, e.level, None, 0))
+            continue
+        assessed += 1
+        g = max(0, e.level - yours)
+        gaps.append(CapGap(e.capability, e.level, yours, g))
+        raw += g * e.level
+        sum_req += e.level
+        if yours >= e.level:
+            met += 1
+    fit = (raw / sum_req) if sum_req else None
+    coverage = (met / assessed) if assessed else None
+    return SeatScore(role=rd.role, demanded=len(rd.entries), assessed=assessed,
+                     raw=raw, fit=fit, coverage=coverage, gaps=gaps)
+
+
+def _positions(scores: list[SeatScore], key) -> dict[str, int]:
+    return {s.role: i for i, s in enumerate(sorted(scores, key=key))}
+
+
+def compute_fit(demand: DemandMatrix, profile: Profile, *, include_incomplete: bool = False) -> FitResult:
+    scores = [score_seat(rd, profile) for rd in demand.roles]
+    no_data = [s for s in scores if s.assessed == 0]
+    scored = [s for s in scores if s.assessed > 0]
+    if include_incomplete:
+        eligible, deferred = scored, []
+    else:
+        eligible = [s for s in scored if s.rankable]
+        deferred = [s for s in scored if not s.rankable]
+
+    def fit_key(s):   # lower fit, then higher coverage, then role id
+        return (s.fit, -s.coverage, s.role)
+
+    def raw_key(s):
+        return (s.raw, -s.coverage, s.role)
+
+    ranked = sorted(eligible, key=fit_key)
+    pos_fit = _positions(eligible, fit_key)
+    pos_raw = _positions(eligible, raw_key)
+    divergent = {r for r in pos_fit if pos_fit[r] != pos_raw[r]}
+    return FitResult(ranked=ranked, insufficient=deferred, no_data=no_data,
+                     divergent_roles=divergent, included_incomplete=include_incomplete)
