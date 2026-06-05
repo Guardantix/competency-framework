@@ -294,6 +294,37 @@ def _capabilities(args) -> int:
     return 2
 
 
+def _role_maps_union() -> dict[str, set[str]]:
+    """Each migrated role -> the UNION of its competencies' maps_to (the demand domain, F3)."""
+    return {role: {t for ts in comp_map.values() for t in ts}
+            for role, comp_map in _role_maps().items()}
+
+
+def _fit(args) -> int:
+    from .capabilities import load_library
+    from .fit import load_demand, load_ladder, validate_public
+
+    ladder_path = CAPS / "capability-ladder.yaml"
+    demand_path = CAPS / "role-demand.yaml"
+    for p in (ladder_path, demand_path):
+        if not p.exists():
+            print(f"fit {args.action}: {p} not found — author the Phase-A model first", file=sys.stderr)
+            return 2
+    lib_path = CAPS / "capability-library.yaml"
+    active = {c.id for c in load_library(lib_path).active}
+    ladder = load_ladder(ladder_path)
+    demand = load_demand(demand_path)
+
+    if args.action == "validate":
+        problems = validate_public(ladder, demand, active_caps=active, role_maps=_role_maps_union())
+        if problems:
+            print("FIT VALIDATE FAIL:\n  - " + "\n  - ".join(problems))
+            return 1
+        print(f"FIT VALIDATE: PASS ({len(demand.roles)} roles, {len(active)} capabilities)")
+        return 0
+    return 2
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="competency")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -317,6 +348,14 @@ def main(argv: list[str] | None = None) -> int:
     cap.add_argument("--verified-by", default=None, help="verify-anchors: name recorded in the attestation")
     fa = sub.add_parser("facts")
     fa.add_argument("action", choices=["sync", "check"])
+    ft = sub.add_parser("fit")
+    ft.add_argument("action", nargs="?", default="run", choices=["run", "init", "validate"])
+    ft.add_argument("--profile", default=None, help="path to the private profile repo/dir")
+    ft.add_argument("--name", default=None, help="fit init: display name for the profile")
+    ft.add_argument("--id", default=None, help="fit init: profile id (safe slug)")
+    ft.add_argument("--render", action="store_true", help="fit run: also write the report")
+    ft.add_argument("--include-incomplete", action="store_true",
+                    help="fit run: fold incomplete seats into the ranking as a labelled rough read")
     args = parser.parse_args(argv)
 
     if args.cmd == "capabilities":
@@ -324,6 +363,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "facts":
         return _facts(args)
+
+    if args.cmd == "fit":
+        return _fit(args)
 
     role_yaml = _role_yaml(args.role)
     if args.cmd in ("render", "assemble"):
