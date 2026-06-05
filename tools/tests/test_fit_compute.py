@@ -73,3 +73,24 @@ def test_raw_vs_fit_divergence_flagged():
     assert all(s.fit == 1.0 for s in res.ranked)          # size-invariant: identical fit
     assert {s.raw for s in res.ranked} == {6, 12, 18}     # raw differs purely by breadth
     assert res.divergent_roles                            # raw/fit ordering differs -> flagged
+
+
+def test_render_report_blocks_and_provenance():
+    from competency_tools.fit import render_report
+    dm = _demand()
+    prof = Profile(id="t", name="Test Person",
+                   assessments=[Assessment(c, 5, "e", "2026-06-05") for c in ("A", "B", "C")])
+    res = compute_fit(dm, prof)
+    md = render_report(res, prof, {"ladder": "abc123", "demand": "def456", "library": "ghi789"})
+    assert "# Fit report — Test Person" in md
+    assert "abc123" in md and "def456" in md and "ghi789" in md   # provenance pinned
+    assert "## Seat ranking" in md
+    assert "narrow" in md and "broad" in md
+    assert "fit" in md.lower() and "raw" in md.lower()
+
+
+def test_render_report_marks_insufficient_and_divergence():
+    from competency_tools.fit import render_report
+    res = compute_fit(_demand(), _profile({"A": 5, "B": 5}))   # broad incomplete
+    md = render_report(res, _profile({"A": 5, "B": 5}), {"ladder": "x", "demand": "y", "library": "z"})
+    assert "Insufficient data" in md and "broad" in md

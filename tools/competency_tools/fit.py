@@ -314,3 +314,43 @@ def scaffold_profile(active_caps: set[str], ladder: Ladder, profile_id: str, nam
         lines.append('    evidence: ""  # concrete accomplishment — required')
         lines.append("    date: 2026-01-01")
     return "\n".join(lines) + "\n"
+
+
+def _fmt(x: float | None) -> str:
+    return "—" if x is None else f"{x:.2f}"
+
+
+def render_report(result: FitResult, profile: Profile, provenance: dict[str, str]) -> str:
+    out: list[str] = [f"# Fit report — {profile.name}", ""]
+    out.append(f"- Profile: `{profile.id}` · {len(profile.assessments)} capabilities assessed")
+    out.append(f"- Scoring model (pinned, D7): ladder `{provenance['ladder']}` · "
+               f"demand `{provenance['demand']}` · library `{provenance['library']}`")
+    if result.included_incomplete:
+        out.append("- ⚠ `--include-incomplete`: incomplete seats are folded in as a rough read.")
+    header = "| # | Seat | fit (mean gap) | raw (levels to close) | coverage | note |"
+    out += ["", "## Seat ranking", "", header,
+            "|---|------|----------------|-----------------------|----------|------|"]
+    for i, s in enumerate(result.ranked, 1):
+        note = "⚠ raw/fit order diverges" if s.role in result.divergent_roles else ""
+        if not s.rankable:
+            note = (note + " · incomplete rough read").strip(" ·")
+        out.append(f"| {i} | {s.role} | {_fmt(s.fit)} | {s.raw} | {_fmt(s.coverage)} | {note} |")
+
+    if result.insufficient:
+        out += ["", "## Insufficient data (held out of ranking)", ""]
+        for s in result.insufficient:
+            unassessed = s.demanded - s.assessed
+            out.append(f"- **{s.role}** — {unassessed} of {s.demanded} demanded capabilities unassessed")
+    if result.no_data:
+        out += ["", "## No data", ""]
+        for s in result.no_data:
+            out.append(f"- **{s.role}** — none of its {s.demanded} demanded capabilities assessed")
+
+    out += ["", "## Per-seat gaps (ranked seats)", ""]
+    for s in result.ranked:
+        out += [f"### {s.role}", "", "| Capability | required | yours | gap |", "|---|---|---|---|"]
+        for g in sorted(s.gaps, key=lambda g: (-g.gap, g.capability)):
+            yours = "—" if g.yours is None else str(g.yours)
+            out.append(f"| {g.capability} | {g.required} | {yours} | {g.gap} |")
+        out.append("")
+    return "\n".join(out) + "\n"
