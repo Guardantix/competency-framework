@@ -273,3 +273,13 @@ def test_validate_library_flags_malformed_verified_at():
                     verification=Verification(status="volatile", verified_at="June 2026"))],
     )
     assert any("not a valid ISO date" in f for f in validate_library(lib))
+
+
+def test_check_library_flags_unknown_token_in_prose(tmp_path):
+    # A typo/stale {{fact:...}} in prose that resolves to no library fact must be flagged directly
+    # (render would raise on it, but standalone `facts check` must catch it without a render).
+    repo = _mini_repo(tmp_path)  # cto/ciso prose carry {{fact:eu-ai-act-annex3-date}}
+    (tmp_path / "cto-framework" / "prose" / "typo.md").write_text(
+        "stray {{fact:does-not-exist}}.\n", encoding="utf-8")
+    fails = check_library(_two_role_lib(), repo)
+    assert any("does-not-exist" in f and "no library fact" in f for f in fails)
