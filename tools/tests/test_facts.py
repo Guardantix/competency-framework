@@ -10,6 +10,7 @@ from competency_tools.facts import (
     Verification,
     _encode_field,
     _write_source_fields,
+    check_library,
     fact_render_map,
     load_facts_library,
     status_tag,
@@ -175,3 +176,74 @@ def test_sync_library_stamps_and_warns(tmp_path):
     assert "title: NEW" in text and "url: https://new/x" in text
     assert any("cto/eu-ai-act" in line for line in log)   # cto stamped
     assert any("WARN cio" in line for line in log)        # cio has no sources.yaml
+
+
+def _mini_repo(tmp_path, *, ciso_url="https://new.example/eu-ai-act", with_token=True):
+    """Build a 2-role mini repo (cto, ciso) with a stamped sources.yaml + optional fact token."""
+    for role in ("cto", "ciso"):
+        spine = tmp_path / f"{role}-framework" / "spine"
+        spine.mkdir(parents=True)
+        url = ciso_url if role == "ciso" else "https://new.example/eu-ai-act"
+        (spine / "sources.yaml").write_text(
+            "access_date: 2026-05-29\nintro: x\ngroups:\n  - name: S\n    sources:\n"
+            f"      - key: eu-ai-act\n        title: T\n        url: {url}\n"
+            "        publisher: ''\n", encoding="utf-8")
+        prose = tmp_path / f"{role}-framework" / "prose"
+        prose.mkdir(parents=True)
+        body = "applies from {{fact:eu-ai-act-annex3-date}}.\n" if with_token else "no token.\n"
+        (prose / "s.md").write_text(body, encoding="utf-8")
+    return tmp_path
+
+
+def _two_role_lib():
+    return FactsLibrary(
+        version="v1.0",
+        sources=[SharedSource(key="eu-ai-act", title="T", url="https://new.example/eu-ai-act",
+                              used_by=["cto", "ciso"])],
+        facts=[Fact(id="eu-ai-act-annex3-date", label="L", value="2 December 2027",
+                    source="eu-ai-act", used_by=["cto", "ciso"])],
+    )
+
+
+def test_check_library_passes_when_synced(tmp_path):
+    repo = _mini_repo(tmp_path)
+    assert check_library(_two_role_lib(), repo) == []
+
+
+def test_check_library_flags_drift(tmp_path):
+    repo = _mini_repo(tmp_path, ciso_url="https://STALE.example/eu-ai-act")
+    fails = check_library(_two_role_lib(), repo)
+    assert any("ciso url drifted" in f for f in fails)
+
+
+def test_check_library_flags_missing_token(tmp_path):
+    repo = _mini_repo(tmp_path, with_token=False)
+    fails = check_library(_two_role_lib(), repo)
+    assert any("no token in cto prose" in f for f in fails)
+
+
+def test_check_library_flags_source_carried_but_not_in_used_by(tmp_path):
+    # cto's sources.yaml carries eu-ai-act, but the library lists only ciso/coo in used_by.
+    repo = _mini_repo(tmp_path)
+    lib = FactsLibrary(
+        version="v1.0",
+        sources=[SharedSource(key="eu-ai-act", title="T", url="https://new.example/eu-ai-act",
+                              used_by=["ciso", "coo"])],
+        facts=[],
+    )
+    fails = check_library(lib, repo)
+    assert any("cto carries this shared key but is not in used_by" in f for f in fails)
+
+
+def test_check_library_flags_token_present_but_not_in_used_by(tmp_path):
+    # cto's prose carries the fact token, but the fact lists only ciso/coo in used_by.
+    repo = _mini_repo(tmp_path)
+    lib = FactsLibrary(
+        version="v1.0",
+        sources=[SharedSource(key="eu-ai-act", title="T", url="https://new.example/eu-ai-act",
+                              used_by=["cto", "ciso"])],
+        facts=[Fact(id="eu-ai-act-annex3-date", label="L", value="2 December 2027",
+                    source="eu-ai-act", used_by=["ciso", "coo"])],
+    )
+    fails = check_library(lib, repo)
+    assert any("token present in cto prose but cto not in used_by" in f for f in fails)

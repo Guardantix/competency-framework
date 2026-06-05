@@ -7,6 +7,8 @@ from pathlib import Path
 
 import yaml
 
+from .models import Source, load_sources
+
 ROLES = ("cio", "cto", "cpo", "ciso", "coo", "caio")
 # The library owns the four shared "what it is" fields (see _MANAGED in the sync section); the
 # role keeps marker/sid/confidence/claim_anchor.
@@ -267,3 +269,58 @@ def sync_library(lib: FactsLibrary, repo: Path) -> list[str]:
                 path.write_text(new_text, encoding="utf-8")
                 log.append(f"{role}/{s.key}: {changed} field(s) updated")
     return log
+
+
+def _read_all_prose(repo: Path, role: str) -> str:
+    d = repo / f"{role}-framework" / "prose"
+    if not d.is_dir():
+        return ""
+    return "\n".join(p.read_text(encoding="utf-8") for p in sorted(d.glob("*.md")))
+
+
+def check_library(lib: FactsLibrary, repo: Path) -> list[str]:
+    """The drift gate (spec §6.1.3). Structural validity + every role's stamped shared fields
+    match master + bidirectional used_by ↔ (source presence / fact token). Mirrors capabilities A7."""
+    fails = list(validate_library(lib))
+    src_cache: dict[str, dict[str, Source]] = {}
+
+    def sources_by_key(role: str) -> dict:
+        if role not in src_cache:
+            p = repo / f"{role}-framework" / "spine" / "sources.yaml"
+            src_cache[role] = load_sources(p).by_key if p.exists() else {}
+        return src_cache[role]
+
+    for s in lib.sources:
+        managed = _managed_fields(s)
+        for role in ROLES:
+            by = sources_by_key(role)
+            if role in s.used_by:
+                if s.key not in by:
+                    fails.append(
+                        f"source {s.key}: used_by lists {role} but {role}/sources.yaml has no such entry"
+                    )
+                    continue
+                got = by[s.key]
+                for name, value in managed.items():
+                    if getattr(got, name) != value:
+                        fails.append(f"source {s.key}: {role} {name} drifted "
+                                     f"({getattr(got, name)!r} != master {value!r})")
+            elif s.key in by:
+                fails.append(f"source {s.key}: {role} carries this shared key but is not in used_by")
+
+    prose_cache: dict[str, str] = {}
+
+    def prose(role: str) -> str:
+        if role not in prose_cache:
+            prose_cache[role] = _read_all_prose(repo, role)
+        return prose_cache[role]
+
+    for f in lib.facts:
+        token = f"{{{{fact:{f.id}}}}}"
+        for role in ROLES:
+            present = token in prose(role)
+            if role in f.used_by and not present:
+                fails.append(f"fact {f.id}: used_by lists {role} but no token in {role} prose")
+            elif role not in f.used_by and present:
+                fails.append(f"fact {f.id}: token present in {role} prose but {role} not in used_by")
+    return fails
