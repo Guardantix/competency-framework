@@ -763,7 +763,8 @@ def _mini_repo(tmp_path, *, ciso_url="https://new.example/eu-ai-act", with_token
         url = ciso_url if role == "ciso" else "https://new.example/eu-ai-act"
         (spine / "sources.yaml").write_text(
             "access_date: 2026-05-29\nintro: x\ngroups:\n  - name: S\n    sources:\n"
-            f"      - key: eu-ai-act\n        title: T\n        url: {url}\n", encoding="utf-8")
+            f"      - key: eu-ai-act\n        title: T\n        publisher: ''\n        url: {url}\n",
+            encoding="utf-8")  # publisher is required by Source; check_library parses via load_sources
         prose = tmp_path / f"{role}-framework" / "prose"
         prose.mkdir(parents=True)
         body = "applies from {{fact:eu-ai-act-annex3-date}}.\n" if with_token else "no token.\n"
