@@ -20,6 +20,6 @@ The crosswalk tables (Section 4) render from `spine/crosswalks.yaml` for cpo (`#
 
 ## Contracts honored
 - 14 competencies (C-01..C-14), 30 metrics (M-01..M-30), 46 sources.
-- Citations numbered [1]..[45]; every inline citation resolves to a Section 14 entry.
+- Citations numbered [1]..[46]; every inline citation resolves to a Section 14 entry.
 - KPI IDs defined once in Section 7 and referenced by ID elsewhere.
 - Product-role disambiguation enforced: bare "CPO" always means Chief Product Officer; bare "PM" and bare "DORA" are banned (DORA (DevOps, Four Keys) is M-27; EU DORA is the regulation).

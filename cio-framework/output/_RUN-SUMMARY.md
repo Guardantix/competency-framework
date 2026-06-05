@@ -7,7 +7,7 @@
 - Total: ~22,750 words
 
 ## Sources
-- 49 verified sources, all live-checked on 2026-05-29. All 49 are cited in-text; zero orphans, zero dangling references, zero fabricated entries. Roughly two-thirds are primary or official (standards bodies, regulators, NIST, ISO, EU).
+- 50 verified sources, all live-checked on 2026-05-29. All 50 are cited in-text; zero orphans, zero dangling references, zero fabricated entries. Roughly two-thirds are primary or official (standards bodies, regulators, NIST, ISO, EU).
 
 ## Integrity checks (all PASS)
 - No forbidden dash codepoints (horizontal bar, figure dash, minus sign) anywhere; output is pure ASCII (em-dash and en-dash are permitted but unused).
@@ -36,7 +36,7 @@ The cio framework was migrated to the config-driven `tools/competency_tools` pac
 
 ### What changed
 - Added `cio-framework/role.yaml` (run-config), `cio-framework/spine/{sources,kpi-registry,competencies}.yaml` (structured YAML spine), and `cio-framework/prose/*.md` (manifest-free section drafts, citations rewritten from numeric `[n]` to stable source keys `[key]`).
-- The three `output/` parts are now **rendered** (not assembled from `_scratch` drafts) via the `tools/competency_tools` package. Citations are keyed in prose/spine and numbered at render time, reproducing the committed [1]..[49] bibliography.
+- The three `output/` parts are now **rendered** (not assembled from `_scratch` drafts) via the `tools/competency_tools` package. Citations are keyed in prose/spine and numbered at render time, reproducing the committed [1]..[50] bibliography.
 
 ### Commands (run from `tools/`)
 ```

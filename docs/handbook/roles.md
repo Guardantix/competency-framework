@@ -34,7 +34,7 @@ default every other role's `role.yaml` measures against. ciso is the closest to 
 
 ### cio — Chief Information Officer (the baseline)
 The proof slice the whole architecture was built against. 14/4, 31 KPIs (M-31 was appended
-after the first draft), 49 sources, one `term_rule` (DORA). No archetypes; no prompt-engine
+after the first draft), 50 sources, one `term_rule` (DORA). No archetypes; no prompt-engine
 DEFAULT overrides. Retains the legacy `_scratch/*.py` scripts as a read-only migration oracle.
 
 ### cto — Chief Technology Officer
@@ -56,7 +56,7 @@ toolkit).
 ### ciso — Chief Information Security Officer
 No archetypes, **no prompt-DEFAULT overrides** (alone among the migrated roles — its sections
 sit at the cio-derived baseline, which is richer than its old monolith, so overriding would
-only downgrade them). 29 metrics, §7 bold metric form, 36 sources. The EU-DORA disambiguation
+only downgrade them). 29 metrics, §7 bold metric form, 37 sources. The EU-DORA disambiguation
 is the load-bearing `term_rule`.
 
 ### coo — Chief Operating Officer (the operations seat)
