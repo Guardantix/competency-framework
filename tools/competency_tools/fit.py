@@ -298,17 +298,17 @@ def assert_writable(out_path: Path, profile_dir: Path, repo_root: Path) -> None:
 
 
 def scaffold_profile(active_caps: set[str], ladder: Ladder, profile_id: str, name: str) -> str:
-    lines = [
-        "version: v1.0",
-        "profile:",
-        f"  id: {profile_id}",
-        f"  name: {name}",
+    header = yaml.safe_dump({"id": profile_id, "name": name}, default_flow_style=False,
+                            sort_keys=False, allow_unicode=True).strip()
+    lines = ["version: v1.0", "profile:"]
+    lines += [f"  {ln}" for ln in header.splitlines()]
+    lines += [
         "# Rate yourself 1–7 on each capability (see the ladder). Every rating needs evidence.",
         "assessments:",
     ]
     for cap in sorted(active_caps):
         signal = ladder.signals.get(cap, "")
-        lines.append(f"  # {cap}: {signal}")
+        lines.append(f"  # {cap}: {signal}".rstrip())
         lines.append(f"  - capability: {cap}")
         lines.append("    level:        # 1..7")
         lines.append('    evidence: ""  # concrete accomplishment — required')

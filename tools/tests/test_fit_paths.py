@@ -3,7 +3,7 @@ import pytest
 from competency_tools.fit import Ladder, LadderLevel, assert_writable, resolve_profile_dir, scaffold_profile
 
 
-def test_resolve_precedence(tmp_path, monkeypatch):
+def test_resolve_precedence(tmp_path):
     repo = tmp_path / "repo"
     repo.mkdir()
     # default = sibling ../competency-profile
@@ -37,3 +37,14 @@ def test_scaffold_lists_all_caps_with_signal_comments():
     assert "id: tester" in text and "name: Test Person" in text
     assert "CAP-a" in text and "signal a" in text  # signal rendered as a guiding comment
     assert text.count("capability:") == 2
+
+
+def test_scaffold_handles_colon_in_name():
+    import yaml
+    lad = Ladder(version="v1", levels=[LadderLevel(i, f"L{i}", "d") for i in range(1, 8)],
+                 signals={"CAP-a": "signal a"})
+    text = scaffold_profile({"CAP-a"}, lad, "tester", "Smith: John")
+    doc = yaml.safe_load(text)  # must parse without raising
+    assert doc["profile"]["name"] == "Smith: John"
+    assert doc["profile"]["id"] == "tester"
+    assert doc["assessments"][0]["capability"] == "CAP-a"
