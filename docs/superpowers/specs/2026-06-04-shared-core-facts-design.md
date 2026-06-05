@@ -166,23 +166,21 @@ The `research-qa` pipeline (`qa-prep` → web subagent → `_qa-findings.yaml` �
 ### PR 2 — Phase 1: seed the library + reconcile keys (fixed scope)
 Populate the initial set — the facts that actually drifted in the sweep — then for each: write the library entry → `sync` to stamp shared fields into the using roles → swap the in-prose value for a `{{fact:…}}` token → re-render → `make check`.
 
-**Phase-1 fact set (fixed — kept as scoped):**
+**Phase-1 fact set (corrected after usage verification, 2026-06-04).** Pre-write grep confirmed two originally-scoped items are **single-role** and therefore fail the §3.3 ≥2-role bar, so they are excluded (they stay role-local): **Verizon/DBIR** is cited only by ciso (the #55 drift was a QA false positive, not real divergence) and **Flexera** cloud-waste is stated only by cio (the #56 fix already merged cio-local in PR#59). The remaining set:
 
-| Library entry | What it centralizes | Reconciliation |
-|---|---|---|
-| `eu-ai-act` (source) + facts: `…-annex3-date` (2 Dec 2027), `…-annex1-date` (2 Aug 2028), `…-watermarking-date` (2 Dec 2026) | EU AI Act Digital Omnibus dates — **closes #54** | collapse the **two URLs** (artificialintelligenceact.eu vs digital-strategy.ec.europa.eu) to one canonical; fold **COO's split** `eu-ai-act-omnibus`/`eu-ai-act-framework` back to the shared `eu-ai-act` key |
-| `dora-fourkeys` (source) + fact: the Four-Keys / five-metric framing | DORA delivery metrics | collapse `dora-dev` / `dora-2025` / `dora-devops`; **EU-DORA kept strictly separate** (`eu-dora`) per the disambiguation rule |
-| `verizon-dbir` (source) + fact: third-party involvement ≈ 30% of breaches | DBIR headline | single canonical entry; resolves the #55 false-positive subject confusion at the source |
-| `flexera-cloud-2025` (source) + fact: self-reported cloud waste ≈ 27% (directional) | cloud-waste benchmark — **#56 already merged (PR#59)**; absorb into the library | reuse the live press-release URL from #59; fact value carries `status: volatile` (directional, paywalled exact figure) |
-| `nist-ai-rmf`, `gartner`, `korn-ferry`, `spencer-stuart`, `nacd` (sources only) | the all-six foundational sources where metadata variance lives | unify `title`/`url`/`publisher`/`ref_note`; roles keep `marker`/`confidence`/`sid` |
+| Library entry | Verified usage | What it centralizes | Reconciliation |
+|---|---|---|---|
+| `eu-ai-act` (source) + facts `…-annex3-date` (2 Dec 2027), `…-annex1-date` (2 Aug 2028), `…-watermarking-date` (2 Dec 2026) | all 6 roles, **drifted** (cio/coo/caio at 2 Dec 2027; cto/ciso/cpo stale at 2 Aug 2026) | EU AI Act Digital Omnibus dates — **closes #54** | collapse the **two URLs** (artificialintelligenceact.eu vs digital-strategy.ec.europa.eu) to one canonical; fold **COO's split** `eu-ai-act-omnibus`/`eu-ai-act-framework` back to the shared `eu-ai-act` key |
+| `dora-fourkeys` (source) + fact: the Four-Keys framing | cto, cio, cpo, caio (4 roles) | DORA delivery-metric framing | collapse `dora-dev` / `dora-2025` / `dora-devops`; **EU-DORA kept strictly separate** (`eu-dora`) per the disambiguation rule |
+| `nist-ai-rmf`, `gartner`, `korn-ferry`, `spencer-stuart`, `nacd` (sources only) | multi-role | the foundational sources where metadata variance lives | unify `title`/`url`/`publisher`/`ref_note`; roles keep `marker`/`confidence`/`sid` |
 
-This is where **#54, #57, #58** are absorbed: each becomes "add to library + `sync`," not six edits apiece. (#56 is already merged; Phase 1 folds its result into the library so it can never re-drift.)
+This is where **#54** is absorbed (it becomes "add to library + `sync`," not six edits), and **#58** partially — via the foundational-source URL unification and the DORA key reconciliation. **#57** (caio AI-policy sources) is tracked separately and is **not** in Phase 1. **DBIR** (#55, closed false positive) and **Flexera** (#56, merged cio-local) are confirmed single-role and remain role-local — the ≥2-role rule holds.
 
 ### PR 3 — Phase 2: retarget QA + docs
 `qa-prep <role>` excludes shared-fact claims; `facts verify` becomes the canonical sweep for them. Per the staleness rule, in the same PR: update `CLAUDE.md` (new `facts/` rules — never hand-edit stamped entries, edit the library + `sync`), the `research-qa` skill doc, and the **handbook** (new `facts-library.md` note + edits to `architecture.md`, `data-model.md`, `research-qa.md`, `tooling.md`), re-rendering any affected role in-branch.
 
 ### Scope discipline (YAGNI)
-Only volatile cross-cutting facts + high-variance foundational sources enter the library. **A source used by one role is not a library entry.** The ~1,800-line role-local tail stays where it is; the library grows only when a fact proves cross-cutting.
+Only volatile cross-cutting facts + high-variance foundational sources enter the library. **A source or fact used by one role is not a library entry** — verified per item, not assumed (the Phase-1 pre-write grep dropped DBIR and Flexera on exactly this rule). The ~1,800-line role-local tail stays where it is; the library grows only when a fact proves cross-cutting.
 
 ---
 
@@ -193,4 +191,4 @@ Only volatile cross-cutting facts + high-variance foundational sources enter the
 - An unknown `{{fact:…}}` token fails render; a surviving token fails audit; an off-master stamped entry fails `facts check` (all three folded into `make check`).
 - `make check ROLE=<role>` stays green for every role at each phase boundary; source/§14 oracle goldens are byte-stable except for the one intentional re-render in PR 2.
 - `facts verify-report` produces a report whose flagged claims carry real central evidence; per-role `qa-prep` no longer lists shared-fact claims.
-- #54, #57, #58 closable by library entries; #56 folded in.
+- #54 closable by the `eu-ai-act` library entries; #58 partially addressed by the foundational-source/DORA reconciliation; #57 remains separate; DBIR/Flexera verified single-role and excluded (≥2-role rule holds).
