@@ -1,0 +1,140 @@
+version: v1.0
+# Required capability level per executive seat (Goal-1 assess-and-rank engine). Each seat's
+# demand set EQUALS its maps_to union from <role>-framework/spine/competencies.yaml (F3).
+# `level` is a 1..7 point on capability-ladder.yaml, calibrated on ONE cross-seat rubric so the
+# same capability can legitimately demand different levels across seats (D7). `rationale` is
+# spine-grounded provenance — it cites the contributing competency (C-id + name/basis) and why
+# its weighting/centrality yields this level. It NEVER references a fit result, a person, or a
+# desired ranking (D7 no-target-leakage). All six seats are C-suite, so levels sit in the 4..7
+# band; a 3 is the exception and is justified in its rationale.
+roles:
+  - role: cto
+    demand:
+      - { capability: CAP-strategy-roadmapping, level: 7, rationale: "C-01 Technology Vision, Strategy and Bets — the seat's headline competency (Very High/High weighting); defining enterprise technology strategy is the CTO's identity." }
+      - { capability: CAP-discovery-validation, level: 4, rationale: "C-02 R&D, Innovation and Emerging-Technology Management — discovery/validation is a supporting slice the CTO leads within R&D, not the seat's lead craft." }
+      - { capability: CAP-innovation-emerging-tech, level: 6, rationale: "C-02 R&D, Innovation and Emerging-Technology Management (Very High/High weighting) — the CTO is the enterprise's emerging-technology authority, a primary enterprise-wide accountability." }
+      - { capability: CAP-financial-value, level: 5, rationale: "C-03 Technology Economics and Build-vs-Buy (High weighting) — the CTO is accountable for technology economics at org scale." }
+      - { capability: CAP-commercial-monetization, level: 4, rationale: "C-03 Technology Economics and Build-vs-Buy — the CTO leads tech-enabled monetization within the function, but pricing and packaging are owned by the CPO." }
+      - { capability: CAP-architecture, level: 6, rationale: "C-04 Enterprise and Software Architecture (High across most archetypes) — the CTO is the enterprise's technical-architecture authority, a primary accountability." }
+      - { capability: CAP-software-delivery, level: 6, rationale: "C-05 Product Engineering Leadership / C-06 Software Delivery Performance (Very High for the builder archetype) — engineering-delivery excellence is a primary enterprise-wide CTO accountability." }
+      - { capability: CAP-platform-infrastructure, level: 5, rationale: "C-08 Platform and Infrastructure Engineering (Very High for the infrastructure archetype, Medium otherwise) — core platform accountability at org scale." }
+      - { capability: CAP-application-security, level: 5, rationale: "C-09 Technical Quality, Reliability and Security-by-Design (High/Very High weighting) — the CTO owns security-by-design in the SDLC at org scale." }
+      - { capability: CAP-quality-reliability, level: 5, rationale: "C-09 Technical Quality, Reliability and Security-by-Design (High/Very High weighting) — the CTO is accountable for technical quality and reliability at org scale." }
+      - { capability: CAP-threat-security-operations, level: 3, rationale: "C-09 Technical Quality, Reliability and Security-by-Design — detection-and-response/SOC is led by the CISO; the CTO must be competent in it but does not lead threat operations (adjacent capability)." }
+      - { capability: CAP-sourcing-vendor, level: 4, rationale: "C-10 Sourcing, Vendor, Open Source and Ecosystem (High/Medium weighting) — the CTO leads technology sourcing and open-source/vendor decisions within the function." }
+      - { capability: CAP-operating-model-org, level: 5, rationale: "C-11 Engineering Organization Design and Operating Model (High/Medium weighting) — the CTO designs the engineering operating model at org scale." }
+      - { capability: CAP-talent-workforce, level: 5, rationale: "C-12 Engineering Talent, Culture and Leadership Bench (High/Medium weighting) — the CTO builds the engineering leadership bench at org scale." }
+      - { capability: CAP-governance-compliance, level: 4, rationale: "C-13 Technology Governance, Risk and Responsible AI (High/Medium weighting) — the CTO leads technology governance within the function; enterprise compliance sits elsewhere." }
+      - { capability: CAP-responsible-ai-ethics, level: 4, rationale: "C-13 Technology Governance, Risk and Responsible AI — the CTO contributes to responsible-AI practice, which the CAIO leads at enterprise scale." }
+      - { capability: CAP-risk-internal-control, level: 4, rationale: "C-13 Technology Governance, Risk and Responsible AI — the CTO leads technology risk and internal control within the function." }
+      - { capability: CAP-stakeholder-influence, level: 5, rationale: "C-14 Stakeholder Influence and Executive Communication (Very High for the strategist archetype, High otherwise) — the CTO advises the board on technology at org scale, a strong supporting capability." }
+      - { capability: CAP-ai-ml-productization, level: 5, rationale: "C-07 Data, AI/ML Engineering and Productization (High weighting) — the CTO ships ML/AI into production at org scale." }
+      - { capability: CAP-data-management, level: 5, rationale: "C-07 Data, AI/ML Engineering and Productization (High weighting) — the CTO is accountable for data engineering and pipelines at org scale." }
+  - role: cio
+    demand:
+      - { capability: CAP-strategy-roadmapping, level: 7, rationale: "C-01 Enterprise Technology Strategy and Roadmapping — the seat's headline competency; defining enterprise technology strategy is the CIO's identity." }
+      - { capability: CAP-roadmap-prioritization, level: 6, rationale: "C-01 Enterprise Technology Strategy and Roadmapping — sequencing the enterprise IT portfolio is a primary CIO accountability under the headline strategy competency." }
+      - { capability: CAP-financial-value, level: 6, rationale: "C-02 IT Financial Management and Value Realization — the CIO owns the enterprise IT budget and value realization, a primary enterprise-wide accountability." }
+      - { capability: CAP-digital-operations-automation, level: 5, rationale: "C-03 Digital Transformation and Innovation (strongly transform-the-business) — the CIO drives operations automation at org scale." }
+      - { capability: CAP-innovation-emerging-tech, level: 5, rationale: "C-03 Digital Transformation and Innovation (strongly transform-the-business) — the CIO evaluates and adopts emerging technology at org scale." }
+      - { capability: CAP-transformation-change, level: 6, rationale: "C-03 Digital Transformation and Innovation (strongly transform-the-business) — leading enterprise digital transformation is a primary, defining CIO accountability." }
+      - { capability: CAP-stakeholder-influence, level: 5, rationale: "C-04 Stakeholder Influence and Executive Communication (balanced, foundational) — the CIO advises the board at org scale, a strong supporting capability rather than the seat identity." }
+      - { capability: CAP-architecture, level: 5, rationale: "C-05 Enterprise and Solution Architecture (balanced) — the CIO owns enterprise architecture at org scale." }
+      - { capability: CAP-platform-infrastructure, level: 6, rationale: "C-06 Infrastructure, Cloud and Platform Engineering (tilts run-the-business for reliability/cost) — the CIO is accountable for the enterprise infrastructure and cloud estate, a primary accountability." }
+      - { capability: CAP-portfolio-lifecycle, level: 5, rationale: "C-07 Application Portfolio Management and Modernization (balanced) — the CIO governs and modernizes the application portfolio at org scale." }
+      - { capability: CAP-ai-ml-productization, level: 4, rationale: "C-08 Data, Analytics and AI Enablement — the CIO enables AI delivery; productization proper is led by the CTO/CAIO." }
+      - { capability: CAP-analytics-experimentation, level: 4, rationale: "C-08 Data, Analytics and AI Enablement — the CIO enables analytics; experimentation craft is led in the product organization." }
+      - { capability: CAP-data-management, level: 5, rationale: "C-08 Data, Analytics and AI Enablement (strongly transform-the-business) — the CIO owns enterprise data management and governance at org scale." }
+      - { capability: CAP-operating-model-org, level: 5, rationale: "C-09 Delivery Operating Model and Engineering Culture (balanced) — the CIO designs the IT delivery operating model at org scale." }
+      - { capability: CAP-operational-excellence, level: 5, rationale: "C-10 IT Service Management and Operational Excellence (strongly run-the-business) — the CIO drives IT operational excellence at org scale." }
+      - { capability: CAP-service-management, level: 5, rationale: "C-10 IT Service Management and Operational Excellence (strongly run-the-business) — the CIO runs enterprise IT service management at org scale." }
+      - { capability: CAP-sourcing-vendor, level: 5, rationale: "C-11 Sourcing, Vendor and Ecosystem Management (balanced) — the CIO is accountable for major IT sourcing and vendor relationships at org scale." }
+      - { capability: CAP-data-security-privacy, level: 4, rationale: "C-12 Cybersecurity, Technology Risk and Resilience (strongly run-the-business) — the CIO is co-accountable for data protection; the CISO leads." }
+      - { capability: CAP-incident-resilience, level: 4, rationale: "C-12 Cybersecurity, Technology Risk and Resilience — the CIO co-owns IT continuity; the CISO leads cyber resilience." }
+      - { capability: CAP-risk-internal-control, level: 5, rationale: "C-12 Cybersecurity, Technology Risk and Resilience — the CIO is accountable for technology risk and internal control at org scale." }
+      - { capability: CAP-threat-security-operations, level: 4, rationale: "C-12 Cybersecurity, Technology Risk and Resilience — the CIO supports detection-and-response; the CISO leads threat operations." }
+      - { capability: CAP-governance-compliance, level: 5, rationale: "C-13 Governance, Compliance and Regulatory Fluency (balanced) — the CIO is accountable for IT governance and regulatory compliance at org scale." }
+      - { capability: CAP-talent-workforce, level: 5, rationale: "C-14 Talent, Culture and Org Design (foundational) — the CIO builds the IT organization and bench at org scale." }
+      - { capability: CAP-software-delivery, level: 4, rationale: "C-09 Delivery Operating Model and Engineering Culture — the CIO runs IT delivery, while deep engineering-delivery excellence sits with the CTO." }
+  - role: cpo
+    demand:
+      - { capability: CAP-strategy-roadmapping, level: 7, rationale: "C-01 Product Vision and Strategy — the seat's headline competency (the price of entry for all mandates); defining product strategy is the CPO's identity." }
+      - { capability: CAP-customer-market-insight, level: 6, rationale: "C-02 Market, Customer and Competitive Insight / C-05 Product Discovery and Validation (foundational across all) — customer and market insight is the CPO's defining input, a primary accountability." }
+      - { capability: CAP-commercial-monetization, level: 6, rationale: "C-03 Product Economics, Pricing and Monetization / C-10 Growth and Commercial Alignment (rising with stage) — the CPO owns product pricing and monetization, a primary accountability." }
+      - { capability: CAP-financial-value, level: 5, rationale: "C-03 Product Economics, Pricing and Monetization — the CPO is accountable for product unit economics and value at org scale." }
+      - { capability: CAP-portfolio-lifecycle, level: 5, rationale: "C-04 Portfolio and Lifecycle Governance / C-08 Outcome-Based Roadmapping — the CPO governs the product portfolio across its lifecycle at org scale." }
+      - { capability: CAP-discovery-validation, level: 6, rationale: "C-05 Product Discovery and Validation (heaviest in zero-to-one) — evidence-based discovery is core CPO craft, a primary accountability." }
+      - { capability: CAP-experience-design, level: 5, rationale: "C-06 UX, Design and Product Craft (steady across all) — the CPO leads product design direction at org scale." }
+      - { capability: CAP-ai-ml-productization, level: 5, rationale: "C-07 AI and Data Product Strategy (rising for all) — the CPO sets AI/data product strategy at org scale." }
+      - { capability: CAP-roadmap-prioritization, level: 6, rationale: "C-08 Outcome-Based Roadmapping and Prioritization (foundational across all) — outcome-based prioritization is a defining CPO discipline, a primary accountability." }
+      - { capability: CAP-analytics-experimentation, level: 5, rationale: "C-09 Product Analytics, Metrics and Experimentation (heaviest in zero-to-one and scale) — the CPO leads product experimentation at org scale." }
+      - { capability: CAP-software-delivery, level: 4, rationale: "C-11 Product Delivery, Operating Model and Technology Partnership — the CPO partners with engineering on delivery; engineering-delivery excellence sits with the CTO." }
+      - { capability: CAP-talent-workforce, level: 5, rationale: "C-12 Product Organization, Talent and Coaching — the CPO builds the product organization and bench at org scale." }
+      - { capability: CAP-stakeholder-influence, level: 5, rationale: "C-13 Stakeholder Influence and Executive Communication (heaviest in turnaround/public-company) — the CPO advises the board on product at org scale, a strong supporting capability." }
+      - { capability: CAP-data-security-privacy, level: 4, rationale: "C-14 Product Governance, Trust and Regulatory Fluency — the CPO ensures product data-trust; the CISO and legal lead privacy." }
+      - { capability: CAP-governance-compliance, level: 4, rationale: "C-14 Product Governance, Trust and Regulatory Fluency — the CPO leads product compliance within the function." }
+      - { capability: CAP-responsible-ai-ethics, level: 4, rationale: "C-14 Product Governance, Trust and Regulatory Fluency — the CPO embeds responsible AI in products, which the CAIO leads at enterprise scale." }
+  - role: ciso
+    demand:
+      - { capability: CAP-strategy-roadmapping, level: 7, rationale: "C-01 Enterprise Security Strategy and Roadmapping — the seat's headline competency; defining enterprise security strategy is the CISO's identity." }
+      - { capability: CAP-financial-value, level: 4, rationale: "C-02 Business and Financial Acumen — the CISO needs financial acumen to justify security investment but does not own the enterprise P&L (supporting)." }
+      - { capability: CAP-stakeholder-influence, level: 6, rationale: "C-03 Stakeholder Influence and Board Communication — communicating cyber risk to the board is a named, primary CISO accountability." }
+      - { capability: CAP-talent-workforce, level: 5, rationale: "C-04 Culture, Talent and Operating Model — the CISO builds the security organization and culture at org scale." }
+      - { capability: CAP-architecture, level: 6, rationale: "C-05 Security Architecture and Zero Trust — defining security architecture and zero-trust is a primary, defining CISO accountability." }
+      - { capability: CAP-platform-infrastructure, level: 5, rationale: "C-06 Cloud and Platform Security — the CISO secures the enterprise cloud and platform estate at org scale." }
+      - { capability: CAP-application-security, level: 5, rationale: "C-07 Product, Application Security and Secure SDLC — the CISO is accountable for application security and secure SDLC at org scale." }
+      - { capability: CAP-data-management, level: 4, rationale: "C-08 Data Security and Privacy Engineering — the CISO governs data security, while data management/engineering proper sits with the CIO/CDO (supporting)." }
+      - { capability: CAP-data-security-privacy, level: 5, rationale: "C-08 Data Security and Privacy Engineering — the CISO leads data protection and privacy engineering at org scale." }
+      - { capability: CAP-responsible-ai-ethics, level: 4, rationale: "C-09 Emerging Technology and AI Security — the CISO addresses AI-security implications; responsible-AI practice is led by the CAIO (supporting)." }
+      - { capability: CAP-innovation-emerging-tech, level: 4, rationale: "C-09 Emerging Technology and AI Security — the CISO tracks emerging technology for security implications but does not lead enterprise innovation (supporting)." }
+      - { capability: CAP-threat-security-operations, level: 7, rationale: "C-10 Threat Management and Detection Engineering — detect-and-respond is the CISO's core operational accountability and an identity capability of the seat." }
+      - { capability: CAP-incident-resilience, level: 6, rationale: "C-11 Incident Response, Crisis and Cyber Resilience — the CISO commands cyber incident and crisis response, a primary enterprise-wide accountability." }
+      - { capability: CAP-sourcing-vendor, level: 4, rationale: "C-12 Third-Party and Supply Chain Security — the CISO assesses third-party and supply-chain security risk; procurement/CIO lead sourcing (supporting)." }
+      - { capability: CAP-governance-compliance, level: 5, rationale: "C-13 Governance, Risk, Compliance and Regulatory Fluency — the CISO runs the security governance and compliance program at org scale." }
+      - { capability: CAP-risk-internal-control, level: 6, rationale: "C-13 Governance, Risk, Compliance and C-14 Metrics, KRIs and Performance Management — enterprise cyber-risk and internal-control ownership (double-mapped) is a primary CISO accountability." }
+  - role: coo
+    demand:
+      - { capability: CAP-strategy-roadmapping, level: 7, rationale: "C-01 Operating Strategy and Execution — the seat's headline competency (steady across all archetypes); defining operating strategy and execution is the COO's identity." }
+      - { capability: CAP-roadmap-prioritization, level: 5, rationale: "C-01 Operating Strategy and Execution — the COO sequences the operating agenda at org scale under the headline strategy competency." }
+      - { capability: CAP-stakeholder-influence, level: 6, rationale: "C-02 CEO Partnership and Second-in-Command Effectiveness / C-04 Stakeholder Influence (defines the partner and second-in-command archetypes) — CEO partnership is a primary, defining COO accountability." }
+      - { capability: CAP-financial-value, level: 6, rationale: "C-03 Operating Performance and Financial Acumen (high for all, the price of entry) — the COO owns operating performance and the operational P&L, a primary accountability." }
+      - { capability: CAP-operational-excellence, level: 6, rationale: "C-05 Operational Excellence and Process Architecture (highest for the change-agent and mentor archetypes) — the COO drives operational excellence across the enterprise, a primary accountability." }
+      - { capability: CAP-customer-market-insight, level: 4, rationale: "C-06 Quality, Service Management and Customer Experience — the COO ensures operational service quality; market insight is led by the CPO/CMO (supporting)." }
+      - { capability: CAP-experience-design, level: 4, rationale: "C-06 Quality, Service Management and Customer Experience — the COO shapes service experience in operations; design craft is led by the CPO/design (supporting)." }
+      - { capability: CAP-quality-reliability, level: 5, rationale: "C-06 Quality, Service Management and Customer Experience — the COO is accountable for operational quality and reliability at org scale." }
+      - { capability: CAP-service-management, level: 5, rationale: "C-06 Quality, Service Management and Customer Experience — the COO runs service operations to agreed SLAs at org scale." }
+      - { capability: CAP-sourcing-vendor, level: 6, rationale: "C-07 Supply Chain, Procurement and Logistics (highest for the executor archetype, heavy in physical operations) — supply chain, procurement and logistics is a primary COO accountability." }
+      - { capability: CAP-digital-operations-automation, level: 5, rationale: "C-08 Digital Operations, Automation and AI (highest for the change-agent archetype) — the COO drives operations automation at org scale." }
+      - { capability: CAP-risk-internal-control, level: 5, rationale: "C-09 Operational Risk Management and Internal Control (steady across all) — the COO is accountable for operational risk and internal control at org scale." }
+      - { capability: CAP-incident-resilience, level: 5, rationale: "C-10 Business Continuity and Operational Resilience (highest for the executor archetype) — the COO owns business continuity and operational resilience at org scale." }
+      - { capability: CAP-governance-compliance, level: 4, rationale: "C-11 Health, Safety, Environment and Sustainability Operations (heaviest in industrial sectors) — the COO leads HSE and operational compliance within the function (sector-dependent)." }
+      - { capability: CAP-operating-model-org, level: 6, rationale: "C-12 Operating Model, Shared Services and Organization Design (highest for the change-agent archetype) — the COO designs the enterprise operating model, a primary accountability." }
+      - { capability: CAP-portfolio-lifecycle, level: 4, rationale: "C-13 Transformation, Program and Portfolio Leadership — the COO runs the operational program/portfolio; the headline of this competency is transformation (supporting)." }
+      - { capability: CAP-transformation-change, level: 5, rationale: "C-13 Transformation, Program and Portfolio Leadership (defines the change-agent archetype) — the COO leads enterprise transformation programs at org scale." }
+      - { capability: CAP-talent-workforce, level: 5, rationale: "C-14 Talent, Culture and Frontline Leadership (defines the mentor archetype) — the COO leads the frontline operational workforce at org scale." }
+  - role: caio
+    demand:
+      - { capability: CAP-strategy-roadmapping, level: 7, rationale: "C-01 AI Vision, Strategy and Business Alignment (Very High/High weighting) — the seat's headline competency; defining enterprise AI strategy is the CAIO's identity." }
+      - { capability: CAP-roadmap-prioritization, level: 5, rationale: "C-01 AI Vision, Strategy and Business Alignment — the CAIO sequences the AI roadmap and use-case portfolio at org scale under the headline strategy competency." }
+      - { capability: CAP-financial-value, level: 6, rationale: "C-02 AI Value Realization and Portfolio Management (Very High for the value archetype) — AI value realization and ROI is a primary, defining CAIO accountability." }
+      - { capability: CAP-portfolio-lifecycle, level: 5, rationale: "C-02 AI Value Realization and Portfolio Management (High weighting) — the CAIO manages the AI use-case portfolio across its lifecycle at org scale." }
+      - { capability: CAP-ai-ml-productization, level: 6, rationale: "C-03 AI Product Management and Experimentation / C-05 AI Technical Fluency and Architecture (Very High for the build archetype, double-mapped) — productizing AI is a primary enterprise-wide CAIO accountability." }
+      - { capability: CAP-analytics-experimentation, level: 5, rationale: "C-03 AI Product Management and Experimentation (High for the value and build archetypes) — the CAIO leads model evaluation and experimentation at org scale." }
+      - { capability: CAP-discovery-validation, level: 4, rationale: "C-03 AI Product Management and Experimentation — the CAIO validates AI use cases before build, a supporting slice of the product-management competency." }
+      - { capability: CAP-stakeholder-influence, level: 6, rationale: "C-04 Stakeholder Influence, Board and Executive Communication (High across all archetypes, the most archetype-neutral) — securing and renewing the AI mandate in the executive room is a primary accountability." }
+      - { capability: CAP-architecture, level: 5, rationale: "C-05 AI, ML and Generative/Agentic Technical Fluency and Architecture (Very High for the build archetype, Medium otherwise) — the CAIO owns AI/ML architecture at org scale, led through lieutenants for non-technical archetypes." }
+      - { capability: CAP-innovation-emerging-tech, level: 5, rationale: "C-05 AI, ML and Generative/Agentic Technical Fluency and Architecture (Very High for the build archetype) — the CAIO is the enterprise's emerging-AI authority at org scale." }
+      - { capability: CAP-platform-infrastructure, level: 5, rationale: "C-06 AI Engineering, MLOps/LLMOps and Operations (Very High for the build archetype, Medium otherwise) — the CAIO is accountable for the AI platform and MLOps at org scale." }
+      - { capability: CAP-quality-reliability, level: 4, rationale: "C-06 AI Engineering, MLOps/LLMOps and Operations (Medium for most archetypes) — the CAIO ensures model quality and reliability, a supporting capability." }
+      - { capability: CAP-software-delivery, level: 4, rationale: "C-06 AI Engineering, MLOps/LLMOps and Operations — the CAIO partners on AI engineering delivery, a supporting capability." }
+      - { capability: CAP-data-management, level: 5, rationale: "C-07 Data Foundations and Readiness for AI (Very High for the consolidated CDAO, Medium otherwise as a partnership dependency) — data readiness for AI is core at org scale." }
+      - { capability: CAP-responsible-ai-ethics, level: 7, rationale: "C-08 Responsible AI, Ethics and Trust (Very High for the governance archetype; the named anti-pattern competency) — defining responsible-AI practice is the CAIO's signature identity capability." }
+      - { capability: CAP-governance-compliance, level: 6, rationale: "C-09 AI Governance, Policy and Regulatory Fluency (Very High for the governance archetype) — AI governance, policy and regulatory fluency (e.g., EU AI Act) is a primary CAIO accountability." }
+      - { capability: CAP-risk-internal-control, level: 6, rationale: "C-10 AI Risk and Model Risk Management (Very High for the governance archetype) — AI and model-risk management is a primary CAIO accountability." }
+      - { capability: CAP-application-security, level: 4, rationale: "C-11 AI Security and Adversarial Resilience — the CAIO co-owns AI-specific application security; the CISO leads enterprise security (supporting)." }
+      - { capability: CAP-data-security-privacy, level: 4, rationale: "C-11 AI Security and Adversarial Resilience — the CAIO co-owns AI data protection; the CISO leads enterprise privacy and security (supporting)." }
+      - { capability: CAP-threat-security-operations, level: 4, rationale: "C-11 AI Security and Adversarial Resilience — the CAIO addresses adversarial threats to AI systems; the CISO leads threat operations (supporting)." }
+      - { capability: CAP-talent-workforce, level: 5, rationale: "C-12 AI Talent, Literacy and Workforce Enablement (High across all archetypes) — the CAIO builds AI talent and enterprise AI literacy at org scale." }
+      - { capability: CAP-transformation-change, level: 6, rationale: "C-13 Change Leadership and AI Adoption (Very High for the value archetype; where value is won or lost) — driving enterprise AI adoption is a primary CAIO accountability." }
+      - { capability: CAP-operating-model-org, level: 5, rationale: "C-14 AI Operating Model, Vendor and Supply-Chain Management (High across all archetypes) — the CAIO designs the AI operating model at org scale." }
+      - { capability: CAP-sourcing-vendor, level: 4, rationale: "C-14 AI Operating Model, Vendor and Supply-Chain Management — the CAIO manages the AI/model vendor supply chain, a supporting slice of the operating-model competency." }
