@@ -64,7 +64,7 @@ DORA disambiguation: source [9] is **DORA (DevOps, Four Keys)**; source [25] is 
 39. **Gartner Outcome-Driven Metrics (ODM)** — Gartner. https://www.gartner.com/en/information-technology/glossary/outcome-driven-metrics — Links IT metrics to business outcomes; metric trees gated. Confidence: High.
 40. **McKinsey, tech debt and technology value** — McKinsey and Company. https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/tech-debt-reclaiming-tech-equity — Tech debt framed as a share of the technology estate. Confidence: High.
 41. **ISG Index** — Information Services Group. https://isg-one.com/research/isg-index — Quarterly sourcing and managed-services benchmark. Confidence: High.
-42. **Flexera 2025 State of the Cloud** — Flexera. https://www.flexera.com/about-us/press-center/flexera-releases-2025-state-of-the-cloud-report — Self-reported cloud waste in roughly the 27 to 32 percent range; confirm the exact figure against the report. Confidence: High.
+42. **Flexera 2025 State of the Cloud** — Flexera. https://www.flexera.com/about-us/press-center/new-flexera-report-finds-84-percent-of-organizations-struggle-to-manage-cloud-spend — Press release announces the Flexera 2025 State of the Cloud report and states that estimated wasted cloud spend is falling; the specific self-reported waste percentage (a directional figure in the roughly 27 to 32 percent range) is not printed on the public page, so confirm the exact number against the current report. Confidence: High.
 43. **Flexera 2025 State of ITAM** — Flexera. https://www.flexera.com/ — IT asset management trends. Confidence: High.
 
 ## Group 5 — Executive-search insights (public only)

@@ -450,7 +450,7 @@ Typical range: unit cost is meaningful only as an internal trend (downward is th
 **M-06 Cloud cost efficiency (waste %).** Definition: the share of cloud spend that is unused, idle, or unoptimized (a FinOps measure).
 Formula: wasted cloud spend (idle, oversized, orphaned, unattached, or committed-but-unused resources) / total cloud spend, same period.
 Unit: %. Data source: FinOps tooling and cloud provider cost-and-usage reports, mapped under the FinOps framework [8]. Lead/lag: leading.
-Typical range: self-reported cloud waste sits in roughly the 27% to 30%-plus band, and Flexera reports it ticking upward recently as AI workloads grow [42]; treat the exact figure as directional and confirm against the current report before Board use. Waste reduction is consistently the top FinOps priority [49].
+Typical range: Flexera's 2025 report finds that estimated wasted cloud spend is falling, even as managing cloud spend remains a top cloud challenge [42]. Self-reported waste has run in roughly the 27% to 32% range across recent industry self-reports (around 27% lately, down from a peak near 32%); the exact percentage is not printed on the cited public page, so treat it as directional (it moves year to year) and confirm against the current report before Board use. Waste reduction is consistently the top FinOps priority [49].
 
 **M-07 Digital revenue contribution.** Definition: the share of enterprise revenue generated through digital channels, products, or business models.
 Formula: revenue from digital channels/products/models / total enterprise revenue, same period.
@@ -612,7 +612,7 @@ Result: IT spend = 6.0% of revenue; mix = 65% run / 25% grow / 10% transform. In
 **Worked example 3: M-06 cloud cost efficiency (waste %). FinOps.**
 Illustrative assumptions: monthly cloud spend = $4,000,000; identified waste = $640,000 idle/oversized instances + $200,000 orphaned storage and unattached resources + $360,000 committed-but-unused capacity = $1,200,000 total waste.
 Formula: wasted cloud spend / total cloud spend = 1,200,000 / 4,000,000 = 0.30 = 30%.
-Result: cloud waste = 30%, at the upper end of the roughly 27% to 30%-plus self-reported band Flexera reports, with waste rising as AI workloads grow [42]. Interpretation: a FinOps optimization backlog targeting rightsizing and commitment coverage is warranted; waste reduction is the leading FinOps priority [49].
+Result: cloud waste = 30%, toward the upper end of the roughly 27% to 32% self-reported range noted above for M-06 (a directional figure). Interpretation: a FinOps optimization backlog targeting rightsizing and commitment coverage is warranted; waste reduction is the leading FinOps priority [49].
 
 **Worked example 4: M-03 benefits realization rate.**
 Illustrative assumptions: a portfolio of completed initiatives committed $50,000,000 in annual benefits in their approved business cases; the post-implementation review measured $36,000,000 realized.
