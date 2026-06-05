@@ -27,3 +27,14 @@ def test_fit_validate_missing_model_is_clean_error():
     r = _run("fit", "validate")
     assert r.returncode == 2
     assert "not found" in (r.stdout + r.stderr)
+
+
+def test_fit_validate_missing_model_unit(tmp_path, monkeypatch, capsys):
+    # In-process, model-independent: with CAPS pointing at an empty dir, `fit validate`
+    # must exit 2 with a "not found" message — stays covered after the ladder is authored.
+    import competency_tools.cli as cli
+    monkeypatch.setattr(cli, "CAPS", tmp_path)
+    rc = cli.main(["fit", "validate"])
+    assert rc == 2
+    out = capsys.readouterr()
+    assert "not found" in (out.out + out.err)

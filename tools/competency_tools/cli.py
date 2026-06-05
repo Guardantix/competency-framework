@@ -306,11 +306,11 @@ def _fit(args) -> int:
 
     ladder_path = CAPS / "capability-ladder.yaml"
     demand_path = CAPS / "role-demand.yaml"
-    for p in (ladder_path, demand_path):
+    lib_path = CAPS / "capability-library.yaml"
+    for p in (ladder_path, demand_path, lib_path):
         if not p.exists():
             print(f"fit {args.action}: {p} not found — author the Phase-A model first", file=sys.stderr)
             return 2
-    lib_path = CAPS / "capability-library.yaml"
     active = {c.id for c in load_library(lib_path).active}
     ladder = load_ladder(ladder_path)
     demand = load_demand(demand_path)
