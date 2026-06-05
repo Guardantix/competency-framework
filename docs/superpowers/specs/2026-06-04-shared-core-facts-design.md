@@ -100,7 +100,8 @@ The tag text uses plain hyphens (forbidden-dash compliant) and the corpus's exis
 - every `facts[].source` resolves to a `sources[].key` (FK).
 - `used_by` ⊆ the six known role ids; non-empty.
 - a shared entry is genuinely shared: `len(used_by) ≥ 2` (a one-role fact does not belong in the library — YAGNI gate, mirrors the capability layer's ≥2-role rule).
-- `verification.status ∈ {live, volatile, unverified}`; `verified_at` not in the future. Only `volatile` *requires* `verified_at` (it is load-bearing — `status_tag` renders the dated hedge from it); `unverified` renders a static tag and needs no date.
+- `verification.status ∈ {live, volatile, unverified}`; a present `verified_at` must be a **parseable ISO date** (`validate_library` rejects e.g. `June 2026` / `2026-13-01`, so the gate certifies the library is renderable — `status_tag` → `_month_year` would otherwise raise). Only `volatile` *requires* `verified_at` (load-bearing — `status_tag` renders the dated hedge from it); `unverified` renders a static tag and needs no date.
+  - **The not-in-the-future / freshness check is deliberately NOT at load time.** It needs a wall-clock, which would make the deterministic structural gate (`validate_library`/`check_library`, run by `make check`) time-dependent — a library valid today would fail tomorrow, breaking reproducible `make check`/CI. Freshness lives in the Phase-2 `facts verify-report`, which has a mockable run window (§5). Load-time = format + membership (deterministic); verify-time = freshness (clock-aware). *(Clarified per PR #60 review.)*
 - library values lint clean against the role-forbidden dash set (caught centrally, once).
 
 ---

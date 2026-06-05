@@ -826,6 +826,12 @@ def _read_all_prose(repo: Path, role: str) -> str:
     return "\n".join(p.read_text(encoding="utf-8") for p in sorted(d.glob("*.md")))
 
 
+# Lockstep with render._FACT_TOKEN: the strict token shape render resolves. check_library uses it
+# to flag a prose token that resolves to NO library fact (a typo/stale id) — render would raise on
+# it, but `make check` audits already-rendered output, so the gate must catch it itself.
+_PROSE_FACT_TOKEN = re.compile(r"\{\{fact:([a-z][a-z0-9-]*)(?::tag)?\}\}")
+
+
 def check_library(lib: FactsLibrary, repo: Path) -> list[str]:
     """The drift gate (spec §6.1.3). Structural validity + every role's stamped shared fields
     match master + bidirectional used_by ↔ (source presence / fact token). Mirrors capabilities A7."""
@@ -869,6 +875,14 @@ def check_library(lib: FactsLibrary, repo: Path) -> list[str]:
                 fails.append(f"fact {f.id}: used_by lists {role} but no token in {role} prose")
             elif role not in f.used_by and present:
                 fails.append(f"fact {f.id}: token present in {role} prose but {role} not in used_by")
+
+    # Catch tokens that resolve to NO library fact (typo / stale id), so `facts check` is
+    # self-sufficient rather than relying on a render (render raises; `make check` audits stale output).
+    fact_ids = {f.id for f in lib.facts}
+    for role in ROLES:
+        for fid in sorted(set(_PROSE_FACT_TOKEN.findall(prose(role)))):
+            if fid not in fact_ids:
+                fails.append(f"fact token {{{{fact:{fid}}}}} in {role} prose resolves to no library fact")
     return fails
 ```
 
