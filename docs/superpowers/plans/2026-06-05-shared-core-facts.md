@@ -315,8 +315,10 @@ def _check_verification(label: str, v: Verification | None, fails: list[str]) ->
         return
     if v.status not in ("live", "volatile", "unverified"):
         fails.append(f"{label}: unknown verification status {v.status!r}")
-    if v.status in ("volatile", "unverified") and not v.verified_at:
-        fails.append(f"{label}: status {v.status!r} requires verified_at")
+    # Only `volatile` requires verified_at: status_tag reads it to render the dated hedge (and
+    # raises without it). `unverified` renders a static tag and needs no date (spec §3.3).
+    if v.status == "volatile" and not v.verified_at:
+        fails.append(f"{label}: status 'volatile' requires verified_at")
 
 
 def validate_library(lib: FactsLibrary) -> list[str]:

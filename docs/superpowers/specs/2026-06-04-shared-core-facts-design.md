@@ -100,7 +100,7 @@ The tag text uses plain hyphens (forbidden-dash compliant) and the corpus's exis
 - every `facts[].source` resolves to a `sources[].key` (FK).
 - `used_by` ⊆ the six known role ids; non-empty.
 - a shared entry is genuinely shared: `len(used_by) ≥ 2` (a one-role fact does not belong in the library — YAGNI gate, mirrors the capability layer's ≥2-role rule).
-- `verification.status ∈ {live, volatile, unverified}`; `verified_at` not in the future.
+- `verification.status ∈ {live, volatile, unverified}`; `verified_at` not in the future. Only `volatile` *requires* `verified_at` (it is load-bearing — `status_tag` renders the dated hedge from it); `unverified` renders a static tag and needs no date.
 - library values lint clean against the role-forbidden dash set (caught centrally, once).
 
 ---
