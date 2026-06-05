@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -164,3 +165,105 @@ def validate_library(lib: FactsLibrary) -> list[str]:
         _lint_dashes(f"fact {f.id} value", f.value, _VALUE_DASHES, fails)
         _check_verification(f"fact {f.id}", f.verification, fails)
     return fails
+
+
+# ---------------------------------------------------------------------------
+# Comment-preserving sync writer
+# ---------------------------------------------------------------------------
+
+
+def _encode_field(name: str, value: str) -> str:
+    """Encode "name: value" exactly as PyYAML would (consistent quoting; round-trips through
+    load_sources). width huge so a long URL/note never wraps; strip the trailing doc newline."""
+    if "\n" in value:
+        raise ValueError(f"{name}: value contains a newline; sync does not support multi-line scalars")
+    return yaml.safe_dump(
+        {name: value}, default_flow_style=False, allow_unicode=True, sort_keys=False, width=1_000_000
+    ).strip()
+
+
+def _entry_bounds(lines: list[str], key: str) -> tuple[int, int, int] | None:
+    """(start_line_idx, end_line_idx, field_indent) for the `- key: <key>` list item, or None.
+    The block runs until the next sibling dash at the same indent or a dedent (new group / EOF)."""
+    pat = re.compile(rf"^( *)-[ \t]+key:[ \t]*['\"]?{re.escape(key)}['\"]?[ \t]*$")
+    for i, ln in enumerate(lines):
+        m = pat.match(ln)
+        if not m:
+            continue
+        dash_indent = len(m.group(1))
+        j = i + 1
+        while j < len(lines):
+            s = lines[j]
+            if s.strip() == "":
+                j += 1
+                continue
+            if len(s) - len(s.lstrip(" ")) <= dash_indent:
+                break
+            j += 1
+        return i, j, dash_indent + 2
+    return None
+
+
+def _write_source_fields(text: str, key: str, fields: dict[str, str]) -> tuple[str, int]:
+    """Replace (or insert after the key line) each managed field for the entry `key`, preserving
+    every other line incl. comments. Returns (new_text, n_changed). Absent key -> unchanged.
+
+    Empty master value: CLEAR a stale role value (rewrite the line to `name: ''`) but do NOT
+    insert an empty field that was already absent (no churn). A non-empty master value is
+    replaced-or-inserted. Fails closed on a multi-line (block) scalar so it never silently
+    corrupts the file."""
+    lines = text.split("\n")
+    bounds = _entry_bounds(lines, key)
+    if bounds is None:
+        return text, 0
+    i, j, fi = bounds
+    pad = " " * fi
+    changed = 0
+    for name, value in fields.items():
+        fpat = re.compile(rf"^{pad}{re.escape(name)}:(?:[ \t].*)?$")
+        found = next((k for k in range(i + 1, j) if fpat.match(lines[k])), None)
+        if value == "" and found is None:
+            continue  # nothing to clear; never insert an empty field
+        new_line = pad + _encode_field(name, value)
+        if found is not None:
+            if found + 1 < j:
+                nxt = lines[found + 1]
+                if nxt.strip() and (len(nxt) - len(nxt.lstrip(" "))) > fi:
+                    raise ValueError(f"{key}/{name}: multi-line scalar not supported by sync")
+            if lines[found] != new_line:
+                lines[found] = new_line
+                changed += 1
+        else:
+            lines.insert(i + 1, new_line)
+            j += 1
+            changed += 1
+    return "\n".join(lines), changed
+
+
+# All four shared "what it is" fields are managed, INCLUDING when the canonical value is empty
+# (so a deliberately-blanked ref_note/publisher cannot leave stale role metadata in §14 — the
+# drift hole the gate exists to close). The role keeps marker/sid/confidence/claim_anchor.
+_MANAGED = ("title", "url", "publisher", "ref_note")
+
+
+def _managed_fields(src: SharedSource) -> dict[str, str]:
+    return {name: getattr(src, name) for name in _MANAGED}
+
+
+def sync_library(lib: FactsLibrary, repo: Path) -> list[str]:
+    """Stamp each shared source's managed fields into every role in its used_by. Returns a
+    human-readable change log. Idempotent: a no-drift library produces an empty log."""
+    log: list[str] = []
+    for s in lib.sources:
+        fields = _managed_fields(s)
+        for role in s.used_by:
+            path = repo / f"{role}-framework" / "spine" / "sources.yaml"
+            if not path.exists():
+                log.append(f"WARN {role}: no sources.yaml")
+                continue
+            text = path.read_text(encoding="utf-8")
+            new_text, changed = _write_source_fields(text, s.key, fields)
+            if changed:
+                path.write_text(new_text, encoding="utf-8")
+                log.append(f"{role}/{s.key}: {changed} field(s) updated")
+    return log

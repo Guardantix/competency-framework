@@ -8,9 +8,12 @@ from competency_tools.facts import (
     FactsLibrary,
     SharedSource,
     Verification,
+    _encode_field,
+    _write_source_fields,
     fact_render_map,
     load_facts_library,
     status_tag,
+    sync_library,
     validate_library,
 )
 
@@ -102,3 +105,73 @@ def test_validate_library_verification_and_role_branches():
     assert any("bad-volatile" in f and "requires verified_at" in f for f in fails)
     assert any("bad-role" in f and "unknown role" in f for f in fails)
     assert any("bad-role" in f and "unknown verification status" in f for f in fails)
+
+
+def test_encode_field_quotes_like_pyyaml():
+    assert _encode_field("url", "https://x.example/a") == "url: https://x.example/a"
+    assert _encode_field("ref_note", "") == "ref_note: ''"
+    assert _encode_field("title", "A: B") == "title: 'A: B'"
+
+
+def test_write_source_fields_replaces_inserts_and_preserves_comment(tmp_path):
+    text = (FIX / "mini_sources_sync.yaml").read_text(encoding="utf-8")
+    out, changed = _write_source_fields(
+        text, "eu-ai-act",
+        {"title": "NEW TITLE", "url": "https://new.example/eu-ai-act",
+         "ref_note": "Added note."},
+    )
+    assert changed == 3  # title replaced, url replaced, ref_note inserted
+    assert "title: NEW TITLE" in out
+    assert "url: https://new.example/eu-ai-act" in out
+    assert "ref_note: Added note." in out
+    assert "# a human comment that MUST survive a sync" in out  # comment preserved
+    assert "title: Untouched" in out  # sibling entry untouched
+    # Idempotent: a second identical write makes no change
+    out2, changed2 = _write_source_fields(out, "eu-ai-act",
+        {"title": "NEW TITLE", "url": "https://new.example/eu-ai-act", "ref_note": "Added note."})
+    assert changed2 == 0
+    assert out2 == out
+
+
+def test_write_source_fields_absent_key_is_noop():
+    text = (FIX / "mini_sources_sync.yaml").read_text(encoding="utf-8")
+    out, changed = _write_source_fields(text, "not-here", {"title": "x"})
+    assert (out, changed) == (text, 0)
+
+
+def test_write_source_fields_clears_stale_when_master_empty():
+    # Master blanks ref_note -> a stale role ref_note must be CLEARED (not left to render into §14),
+    # but an already-absent empty field must NOT be inserted (no churn).
+    text = (FIX / "mini_sources_sync.yaml").read_text(encoding="utf-8").replace(
+        "        url: https://old.example/eu-ai-act",
+        "        url: https://old.example/eu-ai-act\n        ref_note: STALE", 1)
+    out, changed = _write_source_fields(
+        text, "eu-ai-act",
+        {"title": "T", "url": "https://old.example/eu-ai-act", "publisher": "", "ref_note": ""})
+    assert "ref_note: STALE" not in out and "ref_note: ''" in out  # stale ref_note cleared
+    # eu-ai-act already had publisher: "" -> normalized to '' (managed), keep-me entry untouched
+    assert "title: Untouched" in out
+    # keep-me has no ref_note line and master is empty there too -> none inserted for it
+    out2, _ = _write_source_fields(out, "keep-me",
+        {"title": "Untouched", "url": "https://example/keep", "publisher": "Acme", "ref_note": ""})
+    assert "https://example/keep\n        ref_note:" not in out2  # no empty ref_note inserted
+
+
+def test_encode_field_rejects_newline():
+    with pytest.raises(ValueError):
+        _encode_field("ref_note", "line1\nline2")
+
+
+def test_sync_library_stamps_and_warns(tmp_path):
+    spine = tmp_path / "cto-framework" / "spine"
+    spine.mkdir(parents=True)
+    (spine / "sources.yaml").write_text(
+        "access_date: 2026-05-29\nintro: x\ngroups:\n  - name: S\n    sources:\n"
+        "      - key: eu-ai-act\n        title: OLD\n        url: https://old/x\n", encoding="utf-8")
+    lib = FactsLibrary(version="v1.0", sources=[SharedSource(
+        key="eu-ai-act", title="NEW", url="https://new/x", used_by=["cto", "cio"])], facts=[])
+    log = sync_library(lib, tmp_path)
+    text = (spine / "sources.yaml").read_text(encoding="utf-8")
+    assert "title: NEW" in text and "url: https://new/x" in text
+    assert any("cto/eu-ai-act" in line for line in log)   # cto stamped
+    assert any("WARN cio" in line for line in log)        # cio has no sources.yaml
