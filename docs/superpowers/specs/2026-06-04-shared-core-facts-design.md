@@ -98,6 +98,7 @@ The tag text uses plain hyphens (forbidden-dash compliant) and the corpus's exis
 
 - `version` present; `sources[].key` unique; `facts[].id` unique.
 - every `facts[].source` resolves to a `sources[].key` (FK).
+- every `facts[].used_by` ⊆ its `source`'s `used_by` — a role using a fact must be a role the source is stamped into, else `sync` never writes the source there and the role renders the fact next to an unresolved `[source-key]` citation. *(Added per PR #60 review.)*
 - `used_by` ⊆ the six known role ids; non-empty.
 - a shared entry is genuinely shared: `len(used_by) ≥ 2` (a one-role fact does not belong in the library — YAGNI gate, mirrors the capability layer's ≥2-role rule).
 - `verification.status ∈ {live, volatile, unverified}`; a present `verified_at` must be a **parseable ISO date** (`validate_library` rejects e.g. `June 2026` / `2026-13-01`, so the gate certifies the library is renderable — `status_tag` → `_month_year` would otherwise raise). Only `volatile` *requires* `verified_at` (load-bearing — `status_tag` renders the dated hedge from it); `unverified` renders a static tag and needs no date.
@@ -149,7 +150,7 @@ The `research-qa` pipeline (`qa-prep` → web subagent → `_qa-findings.yaml` �
 2. **Audit leak guard:** a new regex flags any surviving `{{fact:…}}` in `output/`/`_shared/`; documented as lockstep with render (audit.py:13 philosophy).
 3. **`facts check` — drift gate (A7 analog, capabilities.py:277):**
    - for every `sources[]` with role R in `used_by`, re-derive from the master and assert R's stamped **shared fields** match byte-for-byte; mismatch fails.
-   - bidirectional integrity (like `maps_to` ↔ `seeded_by`): every prose `{{fact:KEY}}` resolves to a library fact whose `used_by` lists that role; every `used_by` role actually carries the token/cites the source.
+   - bidirectional integrity (like `maps_to` ↔ `seeded_by`): every `{{fact:KEY}}` token resolves to a library fact whose `used_by` lists that role; every `used_by` role actually carries the token. The token scan covers a role's **whole fact surface — `prose/*.md` AND `spine/crosswalks.yaml`** (render resolves facts in §4 too), and flags any token resolving to no library fact (a typo/stale id) so the gate is self-sufficient without a render. *(Crosswalk surface + unknown-token scan added per PR #60 review.)*
    - status ↔ rendered-tag agreement.
 4. **Integrity rules unchanged.** Never-fabricate, locked-source-list, **DORA disambiguation** (library stores the two senses as distinct keys — `dora-fourkeys` vs `eu-dora` — enforcing the bare-"DORA" ban at the source), crosswalk confidence — all still bind.
 5. **Where it runs:** `facts check` folds into **`make check ROLE=<role>`** (every role's gate asserts its stamped entries match master) and a standalone **`make facts`**. Drift cannot merge.
