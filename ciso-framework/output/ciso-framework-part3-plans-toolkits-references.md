@@ -97,7 +97,7 @@ This section is the authoritative regulatory and sector treatment that C-08, C-0
 
 - *Incident disclosure.* US public companies must file Form 8-K Item 1.05 for a material cybersecurity incident, generally within four business days of the materiality determination, and describe risk management and governance under Regulation S-K Item 106 [20]. This makes the materiality decision (Section 11) a governance event, not just an operational one.
 - *Privacy.* The EU General Data Protection Regulation (GDPR) has applied since 25 May 2018 and governs personal-data processing, lawful basis, and breach notification; it raises the weight of data security and privacy engineering (C-08) and DLP egress tracking (M-21) [19].
-- *Artificial intelligence.* The EU AI Act applies in phases: prohibited practices and AI-literacy duties from 2 February 2025, general-purpose AI (GPAI) obligations from 2 August 2025, and most high-risk obligations from 2 August 2026 [18]. This drives AI inventory (M-22) and AI risk-assessment (M-23) expectations for in-scope systems (C-09).
+- *Artificial intelligence.* The EU AI Act applies in phases: prohibited practices and AI-literacy duties from 2 February 2025, general-purpose AI (GPAI) obligations from 2 August 2025, and most high-risk obligations originally from 2 August 2026 under the base Regulation, which the Digital Omnibus (political agreement 7 May 2026, not yet adopted in the Official Journal) would defer to 2 December 2027 [Volatile - verified June 2026, reverify before use] [18] [37]. This drives AI inventory (M-22) and AI risk-assessment (M-23) expectations for in-scope systems (C-09).
 - *Payment data.* PCI DSS v4.0.1 is the current standard; future-dated v4.x requirements became effective 31 March 2025, and v4.0 is retired [22]. Any organization handling cardholder data should confirm it is operating against v4.0.1.
 - *United Kingdom.* The NCSC Cyber Security Toolkit for Boards, organized around the Cyber Governance Code of Practice, frames UK board engagement expectations [26] and is a useful template even outside the UK (Section 11).
 
@@ -195,7 +195,7 @@ Numbered sources cited across all three parts, grouped by type. Every URL was ve
 ### Regulators and authorities
 16. EU NIS2 Directive (Directive (EU) 2022/2555); transposition deadline 17 Oct 2024 (largely missed). https://digital-strategy.ec.europa.eu/en/policies/nis2-directive
 17. EU DORA (Regulation (EU) 2022/2554); applies from 17 Jan 2025. https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora
-18. EU AI Act (Regulation (EU) 2024/1689); phased application from 2 Feb 2025. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+18. EU AI Act (Regulation (EU) 2024/1689) https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates amended by the Digital Omnibus; see separate entry.
 19. EU GDPR (Regulation (EU) 2016/679); applicable since 25 May 2018. https://eur-lex.europa.eu/eli/reg/2016/679/oj
 20. US SEC Cybersecurity Disclosure Rules, 2023 (Form 8-K Item 1.05; Reg S-K Item 106). https://www.sec.gov/newsroom/press-releases/2023-139
 21. HIPAA Security Rule (45 CFR Part 164 Subpart C), current; Dec 2024 NPRM is proposed, not final. https://www.hhs.gov/hipaa/for-professionals/security/index.html
@@ -220,6 +220,9 @@ Numbered sources cited across all three parts, grouped by type. Every URL was ve
 34. Korn Ferry Leadership Architect (public structure: 4 Factors, 12 Clusters, 38 Competencies) https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
 35. Spencer Stuart, public CISO-role and board-readiness articles. https://www.spencerstuart.com/what-we-do/functional-roles/technology-officer/chief-information-security-officer
 36. Gartner, Outcome-Driven Metrics (ODM), Protection-Level Agreements (PLAs), and CISO-effectiveness research (public). https://www.gartner.com/en/information-technology/glossary/outcome-driven-metrics
+
+### EU AI Act Digital Omnibus (proposed amendment)
+37. Digital Omnibus AI Regulation proposal (COM/2025/836) https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then.
 
 ## Limitations and Confidence Note
 

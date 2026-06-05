@@ -103,7 +103,7 @@ This section owns the regulation catalogue that C-13 cross-references. The 14 co
 - **Public sector:** procurement rules, accessibility, and sovereignty tighten. Accessibility obligations (Section 508 [33], ADA Title II [34] in the US) and cloud-authorization regimes (such as FedRAMP [35] in the US) apply; transformation pace is governance-bound (C-13).
 
 ### Regulatory modifiers (status and dates)
-- **EU AI Act (Regulation (EU) 2024/1689) [23]:** phased application. In force 1 August 2024; prohibited-practice bans apply since 2 February 2025; general-purpose AI (GPAI) obligations since 2 August 2025. The high-risk timeline has been deferred by the "Digital Omnibus" (European Commission proposal 19 November 2025; provisional Council and Parliament agreement 7 May 2026): standalone Annex III high-risk obligations move from 2 August 2026 to 2 December 2027, and high-risk AI embedded in regulated products (Annex I) to 2 August 2028. As of 2026-05-29 this deferral is provisional, pending formal adoption and publication in the Official Journal, so confirm the final text before relying on the 2 December 2027 date. [UNVERIFIED - confirm final adoption before use]
+- **EU AI Act (Regulation (EU) 2024/1689) [23]:** phased application. In force 1 August 2024; prohibited-practice bans apply since 2 February 2025; general-purpose AI (GPAI) obligations since 2 August 2025. The high-risk timeline has been deferred by the "Digital Omnibus" [50] (European Commission proposal 19 November 2025; provisional Council and Parliament agreement 7 May 2026): standalone Annex III high-risk obligations move from 2 August 2026 to 2 December 2027, and high-risk AI embedded in regulated products (Annex I) to 2 August 2028. As of 2026-05-29 this deferral is provisional, pending formal adoption and publication in the Official Journal, so confirm the final text before relying on the 2 December 2027 date. [UNVERIFIED - confirm final adoption before use]
 - **GDPR (Regulation (EU) 2016/679) [24]:** the EU data-protection baseline, applicable since 25 May 2018. Governs personal-data processing across all sectors operating in the EU.
 - **EU DORA (Digital Operational Resilience Act, Regulation (EU) 2022/2554) [25]:** applies since 17 January 2025 to EU financial entities and their ICT third-party providers. ICT risk management, incident reporting, resilience testing, and third-party oversight.
 - **NIS2 Directive (Directive (EU) 2022/2555) [26]:** transposition deadline was 17 October 2024, but uptake is uneven across member states (some still transposing through 2025, with infringement procedures opened). Expands cybersecurity obligations and management accountability across more sectors.
@@ -237,7 +237,7 @@ Numbered endnotes, grouped by type. Every citation used in this report resolves 
 
 ### Regulators and authorities
 
-23. EU AI Act (Regulation (EU) 2024/1689), European Union. https://artificialintelligenceact.eu/implementation-timeline/ (accessed 2026-05-29). Phased application; high-risk dates amended by the Digital Omnibus (see the Limitations note). Council statement: https://www.consilium.europa.eu/en/press/press-releases/2026/05/07/artificial-intelligence-council-and-parliament-agree-to-simplify-and-streamline-rules/ (accessed 2026-05-29).
+23. EU AI Act (Regulation (EU) 2024/1689), European Union. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai (accessed 2026-05-29). In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates amended by the Digital Omnibus; see separate entry.
 24. GDPR (Regulation (EU) 2016/679), European Union. https://eur-lex.europa.eu/eli/reg/2016/679/oj (accessed 2026-05-29). Applies since 25 May 2018.
 25. EU DORA (Digital Operational Resilience Act, Regulation (EU) 2022/2554), European Union. https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en (accessed 2026-05-29). Applies since 17 January 2025.
 26. EU NIS2 Directive (Directive (EU) 2022/2555), European Union. https://eur-lex.europa.eu/eli/dir/2022/2555/oj (accessed 2026-05-29). Transposition deadline 17 October 2024; uneven national transposition.
@@ -273,6 +273,10 @@ Numbered endnotes, grouped by type. Every citation used in this report resolves 
 47. Deloitte Global Technology Leadership Study, Deloitte. https://www2.deloitte.com/us/en/insights/topics/leadership/global-technology-leadership-study.html (accessed 2026-05-29). Formerly the Global CIO Survey.
 48. TBM Council State of TBM, TBM Council. https://www.tbmcouncil.org/ (accessed 2026-05-29). Annual TBM adoption benchmark.
 49. FinOps Foundation State of FinOps 2025, FinOps Foundation. https://data.finops.org/2025-report/ (accessed 2026-05-29). FinOps priorities and waste-reduction focus.
+
+### EU AI Act Digital Omnibus (proposed amendment)
+
+50. Digital Omnibus AI Regulation proposal (COM/2025/836), European Commission. https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal (accessed 2026-05-29). Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then.
 
 
 ## Limitations and Confidence Note

@@ -61,7 +61,7 @@ DORA disambiguation: dora-2025 (DORA 2025) and dora-dev (DORA core program) are 
 
 ## Group 7 — Regulators / authorities (CTO awareness/partnership)
 
-30. **EU AI Act (Regulation (EU) 2024/1689)** https://artificialintelligenceact.eu/implementation-timeline/ [P]
+30. **EU AI Act (Regulation (EU) 2024/1689)** — European Union. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai [P] — In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates amended by the Digital Omnibus; see separate entry.
 31. **EU DORA - Digital Operational Resilience Act (Reg (EU) 2022/2554)** https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora [P]
 32. **EU Cyber Resilience Act (Reg (EU) 2024/2847)** https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act [P]
 33. **GDPR (Regulation (EU) 2016/679)** https://gdpr.eu/ [P]
@@ -99,6 +99,10 @@ DORA disambiguation: dora-2025 (DORA 2025) and dora-dev (DORA core program) are 
 50. **Larson - An Elegant Puzzle; Staff Engineer** https://lethain.com/ [S]
 51. **Fournier - The Manager's Path** https://www.oreilly.com/library/view/the-managers-path/9781491973882/ [S]
 52. **IP strategy: USPTO & WIPO public guidance** https://www.uspto.gov/ [P]
+
+## Group 13 — EU AI Act Digital Omnibus (proposed amendment)
+
+53. **Digital Omnibus AI Regulation proposal (COM/2025/836)** — European Commission. https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal [P] — Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then.
 
 ---
 

@@ -184,7 +184,7 @@ A note on ranges. Where a credible public benchmark exists, it is cited with its
 - **Leading/Lagging:** Lagging.
 - **Maturity:** Emerging.
 - **Data source:** The regulatory-obligation mapping (Section 11 catalogue) against the AI inventory (M-13), maintained by the governance and legal functions.
-- **Typical range:** No credible public benchmark. The obligation set itself is in flux: under the EU AI Act [eu-ai-act], standalone Annex III high-risk obligations apply from 2 August 2026 under the base Regulation, while the Digital Omnibus proposal [eu-ai-act-digital-omnibus] would defer them to 2 December 2027 but, as of 1 June 2026, is not yet adopted or published in the Official Journal, so the 2 August 2026 date remains legally binding until then [Volatile - verified June 2026, reverify before use]. Target full coverage and reverify the dates before relying on them.
+- **Typical range:** No credible public benchmark. The obligation set itself is in flux: under the EU AI Act [eu-ai-act], standalone Annex III high-risk obligations apply from 2 August 2026 under the base Regulation, while the Digital Omnibus proposal [eu-ai-act-digital-omnibus] would defer them to {{fact:eu-ai-act-annex3-date}} but, as of 1 June 2026, is not yet adopted or published in the Official Journal, so the 2 August 2026 date remains legally binding until then [Volatile - verified June 2026, reverify before use]. Target full coverage and reverify the dates before relying on them.
 
 #### M-19 AI security test coverage
 

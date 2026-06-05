@@ -95,16 +95,16 @@ print("  (silence above = no phrase is glued to the wrong M-id)")
 
 # ---- CHECK 6: source citation resolution ----
 print("== CHECK 6: source citations resolve to Section 14 ==")
-# citations are [n] with n 1..49; ignore [UNVERIFIED], [Inferred], [Public-documented], [NEW-...]
+# citations are [n] with n 1..50; ignore [UNVERIFIED], [Inferred], [Public-documented], [NEW-...]
 cites = set(int(x) for x in re.findall(r'\[(\d{1,2})\]', WHOLE))
-oor_c = sorted(n for n in cites if n<1 or n>49)
+oor_c = sorted(n for n in cites if n<1 or n>50)
 if oor_c: fail.append(f"citation out of range: {oor_c}"); print(f"  FAIL out-of-range citations: {oor_c}")
 # Section 14 numbered entries in Part 3
 refs14 = set(int(x) for x in re.findall(r'(?m)^(\d{1,2})\.\s', P3))
-dangling = sorted(n for n in cites if 1<=n<=49 and n not in refs14)
-orphan = sorted(n for n in range(1,50) if n not in cites)
+dangling = sorted(n for n in cites if 1<=n<=50 and n not in refs14)
+orphan = sorted(n for n in range(1,51) if n not in cites)
 if dangling: fail.append(f"cited but not in S14: {dangling}"); print(f"  FAIL dangling (cited, not in refs): {dangling}")
-print(f"  Section 14 numbered entries found: {len(refs14)} (expect 49)")
+print(f"  Section 14 numbered entries found: {len(refs14)} (expect 50)")
 print(f"  distinct citations used in body: {len(cites)} -> {sorted(cites)}")
 print(f"  orphan sources (in list, never cited): {orphan if orphan else 'none'}")
 

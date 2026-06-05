@@ -32,7 +32,7 @@ Numbered endnotes, grouped by type. Every citation used in this report resolves 
 
 ### Regulators and authorities
 
-23. EU AI Act (Regulation (EU) 2024/1689), European Union. https://artificialintelligenceact.eu/implementation-timeline/ (accessed 2026-05-29). Phased application; high-risk dates amended by the Digital Omnibus (see the Limitations note). Council statement: https://www.consilium.europa.eu/en/press/press-releases/2026/05/07/artificial-intelligence-council-and-parliament-agree-to-simplify-and-streamline-rules/ (accessed 2026-05-29).
+23. EU AI Act (Regulation (EU) 2024/1689), European Union. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai (accessed 2026-05-29). In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates amended by the Digital Omnibus; see separate entry.
 24. GDPR (Regulation (EU) 2016/679), European Union. https://eur-lex.europa.eu/eli/reg/2016/679/oj (accessed 2026-05-29). Applies since 25 May 2018.
 25. EU DORA (Digital Operational Resilience Act, Regulation (EU) 2022/2554), European Union. https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en (accessed 2026-05-29). Applies since 17 January 2025.
 26. EU NIS2 Directive (Directive (EU) 2022/2555), European Union. https://eur-lex.europa.eu/eli/dir/2022/2555/oj (accessed 2026-05-29). Transposition deadline 17 October 2024; uneven national transposition.
@@ -68,3 +68,7 @@ Numbered endnotes, grouped by type. Every citation used in this report resolves 
 47. Deloitte Global Technology Leadership Study, Deloitte. https://www2.deloitte.com/us/en/insights/topics/leadership/global-technology-leadership-study.html (accessed 2026-05-29). Formerly the Global CIO Survey.
 48. TBM Council State of TBM, TBM Council. https://www.tbmcouncil.org/ (accessed 2026-05-29). Annual TBM adoption benchmark.
 49. FinOps Foundation State of FinOps 2025, FinOps Foundation. https://data.finops.org/2025-report/ (accessed 2026-05-29). FinOps priorities and waste-reduction focus.
+
+### EU AI Act Digital Omnibus (proposed amendment)
+
+50. Digital Omnibus AI Regulation proposal (COM/2025/836), European Commission. https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal (accessed 2026-05-29). Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then.

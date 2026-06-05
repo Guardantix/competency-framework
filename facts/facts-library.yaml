@@ -24,4 +24,42 @@ sources:
       status: live
       verified_at: 2026-06-04
       evidence: "Leadership Architect product page resolves; public 4 Factors / 12 Clusters / 38 Competencies structure."
-facts: []
+  - key: eu-ai-act
+    title: "EU AI Act (Regulation (EU) 2024/1689)"
+    publisher: "European Union"
+    url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+    ref_note: "In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates amended by the Digital Omnibus; see separate entry."
+    used_by: [cio, cto, cpo, ciso, coo, caio]
+    verification:
+      status: live
+      verified_at: 2026-06-04
+      evidence: "EC regulatory-framework-ai page resolves; Regulation (EU) 2024/1689."
+  - key: eu-ai-act-digital-omnibus
+    title: "Digital Omnibus AI Regulation proposal (COM/2025/836)"
+    publisher: "European Commission"
+    url: https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal
+    ref_note: "Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then."
+    used_by: [cio, cto, cpo, ciso, coo, caio]
+    verification:
+      status: live
+      verified_at: 2026-06-04
+      evidence: "EC Digital Omnibus AI Regulation proposal page; COM/2025/836; political agreement 7 May 2026."
+facts:
+  - id: eu-ai-act-annex3-date
+    label: "EU AI Act high-risk (Annex III) application date (Digital Omnibus deferral)"
+    value: "2 December 2027"
+    source: eu-ai-act-digital-omnibus
+    used_by: [cio, cto, cpo, ciso, coo, caio]
+    verification:
+      status: volatile
+      verified_at: 2026-06-04
+      evidence: "Digital Omnibus political agreement defers Annex III high-risk obligations to 2 December 2027; pending Official Journal publication."
+  - id: eu-ai-act-annex1-date
+    label: "EU AI Act high-risk (Annex I embedded-product) application date (Digital Omnibus deferral)"
+    value: "2 August 2028"
+    source: eu-ai-act-digital-omnibus
+    used_by: [cio, coo]
+    verification:
+      status: volatile
+      verified_at: 2026-06-04
+      evidence: "Digital Omnibus moves Annex I product-embedded high-risk obligations to 2 August 2028; pending Official Journal publication."

@@ -5,7 +5,7 @@ date: 2026-05-29
 anchor: sfia-9
 kpi_range: { prefix: M, first: 1, last: 29 }
 competency_range: { prefix: C, first: 1, last: 14 }
-source_count: 36
+source_count: 37
 # Follow-up-research QA (issue #28): ciso's high-value deep re-verification surface —
 # the versioned standards whose version/edition is the thing that drifts (PCI DSS
 # effective dates, every NIST CSF/SP-800/RMF/SSDF/NICE document, the ISO/IEC 270xx +
