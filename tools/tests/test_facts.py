@@ -4,10 +4,14 @@ import pytest
 
 from competency_tools.facts import (
     ROLES,
+    Fact,
+    FactsLibrary,
+    SharedSource,
     Verification,
     fact_render_map,
     load_facts_library,
     status_tag,
+    validate_library,
 )
 
 FIX = Path(__file__).parent / "fixtures"
@@ -57,3 +61,44 @@ def test_status_tag_unknown_status_raises():
 def test_status_tag_volatile_missing_verified_at_raises():
     with pytest.raises(ValueError):
         status_tag(Verification(status="volatile", verified_at=""))
+
+
+def test_validate_library_clean_passes():
+    lib = load_facts_library(FIX / "mini_facts_library.yaml")
+    assert validate_library(lib) == []
+
+
+def test_validate_library_flags_bad_fk_dup_used_by_and_dash():
+    lib = FactsLibrary(
+        version="v1.0",
+        sources=[SharedSource(key="s1", title="T", url="u", used_by=["cio"])],  # <2 roles
+        facts=[
+            Fact(id="f1", label="L", value="x", source="missing", used_by=["cio", "cto"]),  # bad FK
+            Fact(id="f1", label="L", value="a — b", source="s1", used_by=["cio", "cto"]),  # dup id + em-dash
+        ],
+    )
+    fails = validate_library(lib)
+    assert any("source s1: used_by lists <2 roles" in f for f in fails)
+    assert any("source 'missing' not a library source key" in f for f in fails)
+    assert any("duplicate fact id" in f for f in fails)
+    assert any("forbidden dash" in f for f in fails)
+
+
+def test_validate_library_verification_and_role_branches():
+    lib = FactsLibrary(
+        version="v1.0",
+        sources=[SharedSource(key="s1", title="T", url="u", used_by=["cio", "cto"])],
+        facts=[
+            Fact(id="ok-unverified", label="L", value="v", source="s1", used_by=["cio", "cto"],
+                 verification=Verification(status="unverified")),  # no verified_at -> must be accepted
+            Fact(id="bad-volatile", label="L", value="v", source="s1", used_by=["cio", "cto"],
+                 verification=Verification(status="volatile", verified_at="")),  # must be flagged
+            Fact(id="bad-role", label="L", value="v", source="s1", used_by=["cio", "nope"],
+                 verification=Verification(status="weird")),  # unknown role + unknown status
+        ],
+    )
+    fails = validate_library(lib)
+    assert not any("ok-unverified" in f for f in fails)
+    assert any("bad-volatile" in f and "requires verified_at" in f for f in fails)
+    assert any("bad-role" in f and "unknown role" in f for f in fails)
+    assert any("bad-role" in f and "unknown verification status" in f for f in fails)

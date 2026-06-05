@@ -116,3 +116,51 @@ def status_tag(v: Verification | None) -> str:
 def fact_render_map(lib: FactsLibrary) -> dict[str, tuple[str, str]]:
     """id -> (value, computed status tag), consumed by render.apply_facts."""
     return {f.id: (f.value, status_tag(f.verification)) for f in lib.facts}
+
+
+def _lint_dashes(label: str, text: str, banned: set[str], fails: list[str]) -> None:
+    bad = sorted({c for c in text if c in banned})
+    if bad:
+        codes = ", ".join(f"U+{ord(c):04X}" for c in bad)
+        fails.append(f"{label}: forbidden dash char(s) {codes} — use a plain hyphen")
+
+
+def _check_verification(label: str, v: Verification | None, fails: list[str]) -> None:
+    if v is None:
+        return
+    if v.status not in ("live", "volatile", "unverified"):
+        fails.append(f"{label}: unknown verification status {v.status!r}")
+    # Only `volatile` requires verified_at: status_tag reads it to render the dated hedge (and
+    # raises without it). `unverified` renders a static tag and needs no date (spec §3.3).
+    if v.status == "volatile" and not v.verified_at:
+        fails.append(f"{label}: status 'volatile' requires verified_at")
+
+
+def validate_library(lib: FactsLibrary) -> list[str]:
+    fails: list[str] = []
+    skeys = [s.key for s in lib.sources]
+    for k in sorted({k for k in skeys if skeys.count(k) > 1}):
+        fails.append(f"duplicate source key {k!r}")
+    fids = [f.id for f in lib.facts]
+    for i in sorted({i for i in fids if fids.count(i) > 1}):
+        fails.append(f"duplicate fact id {i!r}")
+    skset = set(skeys)
+    roleset = set(ROLES)
+    for s in lib.sources:
+        if not set(s.used_by) <= roleset:
+            fails.append(f"source {s.key}: used_by has unknown role(s) {sorted(set(s.used_by) - roleset)}")
+        if len(set(s.used_by)) < 2:
+            fails.append(f"source {s.key}: used_by lists <2 roles")
+        _lint_dashes(f"source {s.key} title", s.title, _REF_DASHES, fails)
+        _lint_dashes(f"source {s.key} ref_note", s.ref_note, _REF_DASHES, fails)
+        _check_verification(f"source {s.key}", s.verification, fails)
+    for f in lib.facts:
+        if f.source not in skset:
+            fails.append(f"fact {f.id}: source {f.source!r} not a library source key")
+        if not set(f.used_by) <= roleset:
+            fails.append(f"fact {f.id}: used_by has unknown role(s) {sorted(set(f.used_by) - roleset)}")
+        if len(set(f.used_by)) < 2:
+            fails.append(f"fact {f.id}: used_by lists <2 roles")
+        _lint_dashes(f"fact {f.id} value", f.value, _VALUE_DASHES, fails)
+        _check_verification(f"fact {f.id}", f.verification, fails)
+    return fails
