@@ -1,9 +1,9 @@
 # _shared/sources.md — Master Verified Source List (LOCKED)
 
-The single source of truth for every citation. Every numbered citation `[n]` used anywhere in the report MUST resolve to an entry below. Cite ONLY from this list, by bracketed number (for example `[12]`). The valid range is **[1] to [45]**. Access date for every entry: **2026-05-29**; volatile regulatory and version facts were verified live against the official source on that date.
+The single source of truth for every citation. Every numbered citation `[n]` used anywhere in the report MUST resolve to an entry below. Cite ONLY from this list, by bracketed number (for example `[12]`). The valid range is **[1] to [46]**. Access date for every entry: **2026-05-29**; volatile regulatory and version facts were verified live against the official source on that date.
 
 Integrity rules for content agents:
-- Do NOT edit or append to this file (concurrent agents would corrupt it). If you need a source outside [1]-[45], verify it live, cite inline as `[NEW-1]`, `[NEW-2]`, and record the full entry in your manifest. The orchestrator assigns permanent numbers in reconciliation.
+- Do NOT edit or append to this file (concurrent agents would corrupt it). If you need a source outside [1]-[46], verify it live, cite inline as `[NEW-1]`, `[NEW-2]`, and record the full entry in your manifest. The orchestrator assigns permanent numbers in reconciliation.
 - Never fabricate a URL, date, or statistic; tag anything that cannot be verified live as `[UNVERIFIED - confirm before use]`.
 
 DORA disambiguation: the DORA (DevOps, Four Keys) delivery source and the EU DORA (Digital Operational Resilience Act) regulation are distinct entries; never write the bare term "DORA".

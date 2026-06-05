@@ -1,6 +1,6 @@
 # _shared/sources.md — Master Verified Source List (LOCKED)
 
-Single source of truth for every citation in the report. Cite by the stable **source key** (for example `[dora-2025]`); render assigns each source a positional endnote number so inline citations appear as `[n]`. **52 sources total**; cite only the keys listed here.
+Single source of truth for every citation in the report. Cite by the stable **source key** (for example `[dora-2025]`); render assigns each source a positional endnote number so inline citations appear as `[n]`. **53 sources total**; cite only the keys listed here.
 
 Access date for every entry: **2026-05-29.** Every URL was fetched or resolved live this session. Type = Primary/Official (P) or Secondary (S).
 

@@ -80,12 +80,12 @@ contract_views:
       M-16 lead time for changes; M-01 + M-02 IT spend % of revenue and the run/grow/transform split; M-05 or M-06 cloud unit cost / cloud waste (FinOps); M-03 benefits realization; M-10 application rationalization; M-20 service availability and SLA attainment; M-08 digital/AI initiative success rate.
   sources:
     preamble: |
-      Single source of truth for every citation in the report. Cite by bracketed number, for example `[5]`. **Valid citation range: [1] to [49].** Section 14 (References) is built from this file during reconciliation.
+      Single source of truth for every citation in the report. Cite by bracketed number, for example `[5]`. **Valid citation range: [1] to [50].** Section 14 (References) is built from this file during reconciliation.
 
       Access date for every entry: **2026-05-29.** Every URL was fetched or resolved live this session by the orchestrator or a verification sub-agent. Where a primary catalogue page (notably iso.org) intermittently blocked automated fetch, the edition was cross-confirmed via the standards committee listing or another authoritative source and is noted.
 
       Integrity rules for content agents:
-      - Do NOT edit or append to this file (concurrent agents would corrupt it). If you need a source outside [1]-[49], verify it live, cite inline as `[NEW-1]`, `[NEW-2]`, and record the full entry in your manifest. The orchestrator assigns permanent numbers in reconciliation.
+      - Do NOT edit or append to this file (concurrent agents would corrupt it). If you need a source outside [1]-[50], verify it live, cite inline as `[NEW-1]`, `[NEW-2]`, and record the full entry in your manifest. The orchestrator assigns permanent numbers in reconciliation.
       - Never fabricate. Tag anything you cannot verify live as `[UNVERIFIED - confirm before use]`.
 
       DORA disambiguation: source [9] is **DORA (DevOps, Four Keys)**; source [25] is **EU DORA (Digital Operational Resilience Act)**. Never write the bare term.
