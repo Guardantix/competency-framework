@@ -6,7 +6,8 @@ from pathlib import Path
 
 import yaml
 
-_SLUG = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+_SLUG = re.compile(r"^[a-z0-9]([a-z0-9-]*[a-z0-9])?$")
+_ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def _load(path: Path) -> dict:
@@ -143,6 +144,7 @@ class Profile:
 
     @property
     def by_cap(self) -> dict[str, Assessment]:
+        # Last-wins on duplicate capabilities; validate_profile (F5) must be run first to reject dupes.
         return {a.capability: a for a in self.assessments}
 
 
@@ -158,10 +160,13 @@ def load_profile(path: Path) -> Profile:
 
 
 def validate_profile(profile: Profile, *, active_caps: set[str]) -> list[str]:
-    """F5: id slug, capability resolution + uniqueness, level range, evidence present, ISO date."""
+    """F5: id slug, capability resolution + uniqueness, level range, evidence present,
+    date in YYYY-MM-DD format (calendar validity not checked)."""
     fails: list[str] = []
     if not _SLUG.match(profile.id):
-        fails.append(f"F5 profile.id {profile.id!r}: must match ^[a-z0-9][a-z0-9-]*$ (it becomes a filename)")
+        fails.append(
+            f"F5 profile.id {profile.id!r}: must be slug ^[a-z0-9]([a-z0-9-]*[a-z0-9])?$ (becomes a filename)"
+        )
     seen: set[str] = set()
     for a in profile.assessments:
         if a.capability not in active_caps:
@@ -173,6 +178,6 @@ def validate_profile(profile: Profile, *, active_caps: set[str]) -> list[str]:
             fails.append(f"F5 {a.capability}: level {a.level} out of 1..7")
         if not a.evidence.strip():
             fails.append(f"F5 {a.capability}: empty evidence (ratings must be evidence-backed)")
-        if not re.match(r"^\d{4}-\d{2}-\d{2}$", a.date):
+        if not _ISO_DATE.match(a.date):
             fails.append(f"F5 {a.capability}: date {a.date!r} not ISO (YYYY-MM-DD)")
     return fails

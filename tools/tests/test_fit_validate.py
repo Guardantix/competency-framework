@@ -90,6 +90,22 @@ def test_f5_clean_profile_passes():
     assert validate_profile(prof, active_caps=ACTIVE) == []
 
 
+def test_f5_rejects_trailing_dash_id():
+    from competency_tools.fit import Assessment, Profile, validate_profile
+    prof = Profile(id="trailing-", name="x",
+                   assessments=[Assessment("CAP-ops-risk", 4, "e", "2026-06-05")])
+    probs = validate_profile(prof, active_caps=ACTIVE)
+    assert any("F5" in p and "id" in p for p in probs)
+
+
+def test_f5_rejects_bad_date_format():
+    from competency_tools.fit import Assessment, Profile, validate_profile
+    prof = Profile(id="tester", name="x",
+                   assessments=[Assessment("CAP-ops-risk", 4, "e", "06/05/2026")])
+    probs = validate_profile(prof, active_caps=ACTIVE)
+    assert any("F5" in p and "date" in p for p in probs)
+
+
 def test_f5_rejects_bad_id_duplicate_and_empty_evidence():
     from competency_tools.fit import Assessment, Profile, validate_profile
     prof = Profile(id="../escape", name="x", assessments=[
