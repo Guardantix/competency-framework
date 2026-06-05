@@ -301,8 +301,22 @@ def _role_maps_union() -> dict[str, set[str]]:
 
 
 def _fit(args) -> int:
+    import hashlib
+    import os
+
     from .capabilities import load_library
-    from .fit import load_demand, load_ladder, validate_public
+    from .fit import (
+        assert_writable,
+        compute_fit,
+        load_demand,
+        load_ladder,
+        load_profile,
+        render_report,
+        resolve_profile_dir,
+        scaffold_profile,
+        validate_profile,
+        validate_public,
+    )
 
     ladder_path = CAPS / "capability-ladder.yaml"
     demand_path = CAPS / "role-demand.yaml"
@@ -321,6 +335,73 @@ def _fit(args) -> int:
             print("FIT VALIDATE FAIL:\n  - " + "\n  - ".join(problems))
             return 1
         print(f"FIT VALIDATE: PASS ({len(demand.roles)} roles, {len(active)} capabilities)")
+        return 0
+
+    profile_dir = resolve_profile_dir(REPO, args.profile, dict(os.environ))
+
+    if args.action == "init":
+        pid = args.id or "self"
+        out = profile_dir / f"{pid}.yaml"
+        try:
+            assert_writable(out, profile_dir, REPO)
+        except ValueError as exc:
+            print(f"fit init: {exc}", file=sys.stderr)
+            return 2
+        if out.exists():
+            print(f"fit init: {out} already exists — refusing to overwrite", file=sys.stderr)
+            return 2
+        profile_dir.mkdir(parents=True, exist_ok=True)
+        out.write_text(scaffold_profile(active, ladder, pid, args.name or pid), encoding="utf-8")
+        print(f"fit init: scaffolded {out}")
+        return 0
+
+    if args.action == "run":
+        # Public model must be clean before any private run (D7 — no scoring against a broken target).
+        problems = validate_public(ladder, demand, active_caps=active, role_maps=_role_maps_union())
+        if problems:
+            print("FIT RUN ABORTED (public model invalid):\n  - " + "\n  - ".join(problems), file=sys.stderr)
+            return 1
+        if args.id:
+            prof_path = profile_dir / f"{args.id}.yaml"
+        else:
+            # Auto-discover: find the single non-report YAML in the profile dir.
+            candidates = [
+                p for p in (profile_dir.glob("*.yaml") if profile_dir.exists() else [])
+                if not p.stem.endswith("-fit")
+            ]
+            if len(candidates) == 1:
+                prof_path = candidates[0]
+            else:
+                prof_path = profile_dir / "self.yaml"
+        if not prof_path.exists():
+            print(f"fit run: no profile at {prof_path} — run `fit init` first", file=sys.stderr)
+            return 2
+        profile = load_profile(prof_path)
+        # Use the profile's declared id for output naming (authoritative over the filename).
+        pid = profile.id or prof_path.stem
+        pp = validate_profile(profile, active_caps=active)
+        if pp:
+            print("FIT RUN ABORTED (invalid profile):\n  - " + "\n  - ".join(pp), file=sys.stderr)
+            return 1
+        result = compute_fit(demand, profile, include_incomplete=args.include_incomplete)
+        for s in result.ranked:
+            print(f"{s.role}: fit={s.fit:.2f} raw={s.raw} coverage={s.coverage:.2f}"
+                  + ("  [incomplete]" if not s.rankable else ""))
+        for s in result.insufficient:
+            print(f"{s.role}: insufficient ({s.demanded - s.assessed}/{s.demanded} unassessed)")
+        if args.render:
+            def _h(p):
+                return hashlib.sha256(p.read_bytes()).hexdigest()[:12]
+            prov = {"ladder": _h(ladder_path), "demand": _h(demand_path), "library": _h(lib_path)}
+            report = render_report(result, profile, prov)
+            report_path = profile_dir / f"{pid}-fit.md"
+            try:
+                assert_writable(report_path, profile_dir, REPO)
+            except ValueError as exc:
+                print(f"fit run: {exc}", file=sys.stderr)
+                return 2
+            report_path.write_text(report, encoding="utf-8")
+            print(f"fit run: wrote {report_path}")
         return 0
     return 2
 
