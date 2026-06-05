@@ -484,10 +484,13 @@ git commit -m "feat(render): resolve {{fact:...}} tokens via the facts library"
 from competency_tools.audit import _FACT_TOKEN_RESIDUE
 
 
-def test_fact_token_residue_regex_matches_value_and_tag_forms():
+def test_fact_token_residue_regex_matches_any_residue():
     assert _FACT_TOKEN_RESIDUE.findall("ok {{fact:eu-ai-act-annex3-date}} {{fact:x:tag}}") == [
         "{{fact:eu-ai-act-annex3-date}}", "{{fact:x:tag}}"
     ]
+    # Mixed-case/malformed tokens (which render's strict _FACT_TOKEN would NOT resolve or raise
+    # on) must also be caught, so they can never silently survive into output.
+    assert _FACT_TOKEN_RESIDUE.findall("typo {{fact:Eu-AI-Act}}") == ["{{fact:Eu-AI-Act}}"]
     assert _FACT_TOKEN_RESIDUE.findall("no tokens here [itil-4]") == []
 ```
 
@@ -500,9 +503,11 @@ Expected: FAIL — `cannot import name '_FACT_TOKEN_RESIDUE'`.
 
 ```python
 # An unresolved fact token surviving into a rendered part or contract view (render.apply_facts
-# substitutes them; a residue means render did not run or was hand-edited). Lockstep with
-# render._FACT_TOKEN, same posture as the CAP-* / S-ID leak guards.
-_FACT_TOKEN_RESIDUE = re.compile(r"\{\{fact:[a-z0-9-]+(?::tag)?\}\}")
+# substitutes them; a residue means render did not run or was hand-edited). DELIBERATELY broader
+# than render._FACT_TOKEN (`[^}]+`, not `[a-z…]`): a mixed-case/malformed typo like {{fact:Foo}}
+# won't match render's strict token (render neither resolves nor raises on it) and would otherwise
+# ship silently — the backstop must catch ANY {{fact:...}} residue. Same posture as the CAP-*/S-ID guards.
+_FACT_TOKEN_RESIDUE = re.compile(r"\{\{fact:[^}]+\}\}")
 ```
 
 Then in `audit_role`, inside the existing `for fn, txt in parts:` CAP-* loop (line 202) add a sibling check, and the same inside the `_shared` loop (line 207):
