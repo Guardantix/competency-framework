@@ -221,6 +221,29 @@ def _print_capabilities_result(res, label: str) -> int:
     return 1
 
 
+def _facts(args) -> int:
+    from .facts import check_library, load_facts_library, sync_library
+
+    lib_path = REPO / "facts" / "facts-library.yaml"
+    if not lib_path.exists():
+        print(f"facts {args.action}: {lib_path} not found", file=sys.stderr)
+        return 2
+    lib = load_facts_library(lib_path)
+    if args.action == "sync":
+        log = sync_library(lib, REPO)
+        detail = f"{len(log)} change(s)\n  - " + "\n  - ".join(log) if log else "nothing to update"
+        print("facts sync: " + detail)
+        return 0
+    if args.action == "check":
+        fails = check_library(lib, REPO)
+        if fails:
+            print("FACTS CHECK FAIL:\n  - " + "\n  - ".join(fails))
+            return 1
+        print("FACTS CHECK: PASS")
+        return 0
+    return 2
+
+
 def _capabilities(args) -> int:
     from .build_anchors import generate, regenerate_matches, verify_manifest
     from .capabilities import load_attestation, load_library, load_onet_registry, validate_capabilities
@@ -287,10 +310,15 @@ def main(argv: list[str] | None = None) -> int:
                      help="verify-anchors: rewrite the attestation from the licensed SFIA export")
     cap.add_argument("--sfia-export", default=None, help="verify-anchors: path to the licensed SFIA export")
     cap.add_argument("--verified-by", default=None, help="verify-anchors: name recorded in the attestation")
+    fa = sub.add_parser("facts")
+    fa.add_argument("action", choices=["sync", "check"])
     args = parser.parse_args(argv)
 
     if args.cmd == "capabilities":
         return _capabilities(args)
+
+    if args.cmd == "facts":
+        return _facts(args)
 
     role_yaml = _role_yaml(args.role)
     if args.cmd in ("render", "assemble"):
