@@ -220,10 +220,10 @@ Numbered endnotes, grouped by type. All URLs accessed 2026-05-29. Volatile regul
 21. Nicole Forsgren, Jez Humble, Gene Kim. Accelerate: The Science of Lean Software and DevOps. IT Revolution, 2018. https://itrevolution.com/
 
 **AI and data governance**
-22. NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023 https://www.nist.gov/itl/ai-risk-management-framework Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference.
+22. NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023. https://www.nist.gov/itl/ai-risk-management-framework Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference.
 23. NIST. Generative AI Profile (NIST AI 600-1), July 2024. https://www.nist.gov/itl/ai-risk-management-framework
 24. ISO/IEC 42001:2023, Artificial intelligence management system. https://www.iso.org/standard/81230.html
-25. EU AI Act (Regulation (EU) 2024/1689) https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates amended by the Digital Omnibus; see separate entry.
+25. EU AI Act (Regulation (EU) 2024/1689). https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates would be deferred by the pending Digital Omnibus; see separate entry.
 
 **Regulators: consumer protection, privacy, accessibility, children**
 26. GDPR, Regulation (EU) 2016/679, Article 25 (data protection by design and by default). https://eur-lex.europa.eu/eli/reg/2016/679/oj
@@ -244,7 +244,7 @@ Numbered endnotes, grouped by type. All URLs accessed 2026-05-29. Volatile regul
 39. National Association of Corporate Directors (NACD). Board oversight of innovation and technology. https://www.nacdonline.org/
 
 **Executive-search insights (public)**
-40. Korn Ferry Leadership Architect (public structure: 4 Factors, 12 Clusters, 38 Competencies) https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
+40. Korn Ferry Leadership Architect (public structure: 4 Factors, 12 Clusters, 38 Competencies). https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
 41. Spencer Stuart. "Product Leadership: How to Select the Right Product Leader for Your Organization" (April 2024) and "Anatomy of a Product Leader" (May 2021). https://www.spencerstuart.com/research-and-insight/product-leadership-how-to-select-the-right-product-leader-for-your-organization
 42. Gartner. Public product-management and product-leadership research (largely client-gated). https://www.gartner.com/en/topics/product-management
 43. Russell Reynolds Associates and Heidrick & Struggles. Public product-officer insights. https://www.russellreynolds.com/
@@ -254,7 +254,7 @@ Numbered endnotes, grouped by type. All URLs accessed 2026-05-29. Volatile regul
 45. OpenView. SaaS and Product Benchmarks (historical, through 2023; the firm wound down new investment in December 2023, so post-2023 successor benchmarks are published by other parties). https://openviewpartners.com/blog/category/metrics-benchmarks/
 
 **EU AI Act Digital Omnibus (proposed amendment)**
-46. Digital Omnibus AI Regulation proposal (COM/2025/836) https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then.
+46. Digital Omnibus AI Regulation proposal (COM/2025/836). https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then.
 
 ---
 

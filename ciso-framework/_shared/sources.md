@@ -32,7 +32,7 @@ Type tags: STD = standard/framework; REG = regulator/authority; GOV = governance
 
 16. **EU NIS2 Directive (Directive (EU) 2022/2555); transposition deadline 17 Oct 2024 (largely missed).** https://digital-strategy.ec.europa.eu/en/policies/nis2-directive
 17. **EU DORA (Regulation (EU) 2022/2554); applies from 17 Jan 2025.** https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora
-18. **EU AI Act (Regulation (EU) 2024/1689)** — European Union. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai — In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates amended by the Digital Omnibus; see separate entry.
+18. **EU AI Act (Regulation (EU) 2024/1689)** — European Union. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai — In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates would be deferred by the pending Digital Omnibus; see separate entry.
 19. **EU GDPR (Regulation (EU) 2016/679); applicable since 25 May 2018.** https://eur-lex.europa.eu/eli/reg/2016/679/oj
 20. **US SEC Cybersecurity Disclosure Rules, 2023 (Form 8-K Item 1.05; Reg S-K Item 106).** https://www.sec.gov/newsroom/press-releases/2023-139
 21. **HIPAA Security Rule (45 CFR Part 164 Subpart C), current; Dec 2024 NPRM is proposed, not final.** https://www.hhs.gov/hipaa/for-professionals/security/index.html

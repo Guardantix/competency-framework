@@ -48,7 +48,7 @@ DORA disambiguation: the DORA (DevOps, Four Keys) delivery source and the EU DOR
 22. **NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023** — NIST. https://www.nist.gov/itl/ai-risk-management-framework — Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference. Confidence: High.
 23. **NIST. Generative AI Profile (NIST AI 600-1), July 2024.** — NIST. https://www.nist.gov/itl/ai-risk-management-framework Confidence: High.
 24. **ISO/IEC 42001:2023, Artificial intelligence management system.** — ISO/IEC. https://www.iso.org/standard/81230.html Confidence: High.
-25. **EU AI Act (Regulation (EU) 2024/1689)** — European Union. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai — In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates amended by the Digital Omnibus; see separate entry. Confidence: High.
+25. **EU AI Act (Regulation (EU) 2024/1689)** — European Union. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai — In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates would be deferred by the pending Digital Omnibus; see separate entry. Confidence: High.
 
 ## Group 6 — Regulators: consumer protection, privacy, accessibility, children
 

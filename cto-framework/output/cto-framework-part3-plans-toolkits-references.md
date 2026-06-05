@@ -312,7 +312,7 @@ Numbered endnotes grouped by source type. Inline citations throughout this repor
 
 **Regulators / authorities (CTO awareness/partnership)**
 
-30. EU AI Act (Regulation (EU) 2024/1689). https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai [P] Accessed 2026-05-29. In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates amended by the Digital Omnibus; see separate entry.
+30. EU AI Act (Regulation (EU) 2024/1689). https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai [P] Accessed 2026-05-29. In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates would be deferred by the pending Digital Omnibus; see separate entry.
 31. EU DORA - Digital Operational Resilience Act (Reg (EU) 2022/2554). https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora [P] Accessed 2026-05-29.
 32. EU Cyber Resilience Act (Reg (EU) 2024/2847). https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act [P] Accessed 2026-05-29.
 33. GDPR (Regulation (EU) 2016/679). https://gdpr.eu/ [P] Accessed 2026-05-29.

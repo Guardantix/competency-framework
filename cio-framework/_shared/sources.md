@@ -42,7 +42,7 @@ DORA disambiguation: source [9] is **DORA (DevOps, Four Keys)**; source [25] is 
 
 ## Group 3 — Regulators and authorities
 
-23. **EU AI Act (Regulation (EU) 2024/1689)** — European Union. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai — In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates amended by the Digital Omnibus; see separate entry. Confidence: High.
+23. **EU AI Act (Regulation (EU) 2024/1689)** — European Union. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai — In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates would be deferred by the pending Digital Omnibus; see separate entry. Confidence: High.
 24. **GDPR (Regulation (EU) 2016/679)** — European Union. https://eur-lex.europa.eu/eli/reg/2016/679/oj — Applies since 25 May 2018. Confidence: High.
 25. **EU DORA (Digital Operational Resilience Act, Regulation (EU) 2022/2554)** — European Union. https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en — Applies since 17 January 2025. Confidence: High.
 26. **EU NIS2 Directive (Directive (EU) 2022/2555)** — European Union. https://eur-lex.europa.eu/eli/dir/2022/2555/oj — Transposition deadline 17 October 2024; uneven national transposition. Confidence: High.

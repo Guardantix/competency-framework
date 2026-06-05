@@ -26,7 +26,7 @@ term_rules:
 # group labels are bold and entries butt directly against them (group_heading_blanks: 0).
 references:
   grouped: true
-  entry_template: "{n}. {title} {url}"
+  entry_template: "{n}. {title_terminated} {url}"
   # section_heading inherits the canonical "## 14) References" default (issue #42).
   group_heading: "**{name}**"
   group_heading_blanks: 0

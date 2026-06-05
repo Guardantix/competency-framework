@@ -59,6 +59,24 @@ _DEFAULT_REF = {
 }
 
 
+def _terminate_title(title: str) -> str:
+    """Ensure a §14 title ends with terminal punctuation, for templates that place
+    ``{title}`` directly before the URL with only a space (cpo/ciso/coo's ``{title} {url}``).
+    Those templates assume the title carries its own trailing period — true for locally
+    authored titles, but NOT for the bare canonical titles synced from the shared facts
+    library (e.g. "... January 2023", "... (Regulation (EU) 2024/1689)"), which would
+    otherwise run straight into the URL. A no-op when the title already ends in sentence
+    punctuation, including a period tucked inside a closing quote/paren ("... Six Sigma.").
+    Templates that own their own separator (cto's ``{title}.``, cio/caio's ``{title},
+    {publisher}.``) keep using ``{title}`` and are unaffected."""
+    s = title.rstrip()
+    if not s or s[-1] in ".!?":
+        return title
+    if len(s) >= 2 and s[-1] in '")\']' and s[-2] in ".!?":
+        return title
+    return s + "."
+
+
 def render_references(sources: Sources, ref_cfg: dict | None = None) -> str:
     # Drop explicit YAML nulls from the role's references block so they fall back to the
     # typed defaults above rather than overriding them with None (e.g. a `group_heading_blanks:
@@ -80,7 +98,8 @@ def render_references(sources: Sources, ref_cfg: dict | None = None) -> str:
             # omits {sid}/{marker} renders byte-identically to before.
             entry = tmpl.format(
                 n=n, sid=src.sid if src.sid is not None else n,
-                title=src.title, publisher=src.publisher,
+                title=src.title, title_terminated=_terminate_title(src.title),
+                publisher=src.publisher,
                 url=src.url, date=sources.access_date, marker=src.marker,
             )
             if src.ref_note:
