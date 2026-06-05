@@ -4,6 +4,7 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -246,7 +247,7 @@ def score_seat(rd: RoleDemand, profile: Profile) -> SeatScore:
                      raw=raw, fit=fit, coverage=coverage, gaps=gaps)
 
 
-def _positions(scores: list[SeatScore], key: Callable[[SeatScore], object]) -> dict[str, int]:
+def _positions(scores: list[SeatScore], key: Callable[[SeatScore], Any]) -> dict[str, int]:
     return {s.role: i for i, s in enumerate(sorted(scores, key=key))}
 
 
