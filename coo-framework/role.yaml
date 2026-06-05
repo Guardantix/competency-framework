@@ -27,7 +27,7 @@ term_rules:
 # fold. entry_id_regex (single-quoted to avoid backslash doubling) reads the sid from that label.
 references:
   grouped: true
-  entry_template: "- **{sid}.** {title} {url}"
+  entry_template: "- **{sid}.** {title_terminated} {url}"
   # section_heading inherits the canonical "## 14) References" default (issue #42).
   group_heading: "### {name}"
   group_heading_blanks: 0

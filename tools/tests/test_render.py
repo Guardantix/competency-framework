@@ -117,6 +117,41 @@ def test_render_references_bulleted_ungrouped_template():
     assert "### Group One" not in out  # ungrouped: no group headings
 
 
+def test_terminate_title_appends_period_only_when_missing():
+    from competency_tools.render import _terminate_title
+
+    # Bare canonical titles synced from the shared facts library (no trailing punctuation)
+    # gain a period so a "{title_terminated} {url}" template does not run into the URL.
+    assert _terminate_title("NIST AI RMF (AI 100-1), January 2023") == (
+        "NIST AI RMF (AI 100-1), January 2023."
+    )
+    assert _terminate_title("EU AI Act (Regulation (EU) 2024/1689)") == (
+        "EU AI Act (Regulation (EU) 2024/1689)."
+    )
+    # Already-terminated titles are a byte-exact no-op, including a period tucked inside a
+    # closing quote/paren (coo's locally authored quoted titles) and ! / ? terminators.
+    assert _terminate_title("TOGAF Standard, 10th Edition, The Open Group.") == (
+        "TOGAF Standard, 10th Edition, The Open Group."
+    )
+    assert _terminate_title('ASQ, "What Is Six Sigma? / Lean Six Sigma."') == (
+        'ASQ, "What Is Six Sigma? / Lean Six Sigma."'
+    )
+    assert _terminate_title("A claim!") == "A claim!"
+    assert _terminate_title("Is it so?") == "Is it so?"
+
+
+def test_render_references_title_terminated_template():
+    # cpo/ciso/coo shape: "{title_terminated} {url}" — the template owns no separator, so the
+    # title must end in punctuation. A bare title gains a period; a period-ending one does not.
+    s = load_sources(FIX / "mini_sources.yaml")
+    cfg = {"grouped": True, "entry_template": "{n}. {title_terminated} {url}"}
+    out = render_references(s, cfg)
+    # Both fixture titles are bare (no trailing punctuation) -> each gains a single period.
+    assert "1. ITIL 4. https://www.peoplecert.org/itil-4" in out          # "ITIL 4" -> "ITIL 4."
+    assert "2. TOGAF Standard, 10th Edition. https://" in out             # "...Edition" -> "...Edition."
+    assert "ITIL 4.. " not in out  # no double period (no-op cases covered by _terminate_title test)
+
+
 def test_render_references_marker_template():
     # cto oracle shape: each source carries a per-entry marker ([P] primary / [S] secondary)
     # threaded into the §14 entry. The marker is a per-source datum, not a fixed literal.

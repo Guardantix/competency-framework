@@ -1,5 +1,65 @@
 version: v1.0
 # The single source of truth for cross-cutting external facts (spec
-# docs/superpowers/specs/2026-06-04-shared-core-facts-design.md). Seeded in Phase 1.
-sources: []
-facts: []
+# docs/superpowers/specs/2026-06-04-shared-core-facts-design.md). A shared source key
+# means the SAME publication cited by >=2 roles; role-local title/url drift is reconciled
+# here and stamped back by `facts sync`. Fact values inject into prose/§4 via {{fact:id}}.
+sources:
+  - key: nist-ai-rmf
+    title: "NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023"
+    publisher: "NIST"
+    url: https://www.nist.gov/itl/ai-risk-management-framework
+    ref_note: "Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference."
+    used_by: [cio, cto, cpo, ciso, coo, caio]
+    verification:
+      status: live
+      verified_at: 2026-06-04
+      evidence: "NIST AI RMF landing page resolves; AI RMF 1.0 (AI 100-1), January 2023."
+  - key: korn-ferry
+    title: "Korn Ferry Leadership Architect (public structure: 4 Factors, 12 Clusters, 38 Competencies)"
+    publisher: "Korn Ferry"
+    url: https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
+    ref_note: ""
+    used_by: [cpo, ciso, coo]
+    verification:
+      status: live
+      verified_at: 2026-06-04
+      evidence: "Leadership Architect product page resolves; public 4 Factors / 12 Clusters / 38 Competencies structure."
+  - key: eu-ai-act
+    title: "EU AI Act (Regulation (EU) 2024/1689)"
+    publisher: "European Union"
+    url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+    ref_note: "In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates would be deferred by the pending Digital Omnibus; see separate entry."
+    used_by: [cio, cto, cpo, ciso, coo, caio]
+    verification:
+      status: live
+      verified_at: 2026-06-04
+      evidence: "EC regulatory-framework-ai page resolves; Regulation (EU) 2024/1689."
+  - key: eu-ai-act-digital-omnibus
+    title: "Digital Omnibus AI Regulation proposal (COM/2025/836)"
+    publisher: "European Commission"
+    url: https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal
+    ref_note: "Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then."
+    used_by: [cio, cto, cpo, ciso, coo, caio]
+    verification:
+      status: live
+      verified_at: 2026-06-04
+      evidence: "EC Digital Omnibus AI Regulation proposal page; COM/2025/836; political agreement 7 May 2026."
+facts:
+  - id: eu-ai-act-annex3-date
+    label: "EU AI Act high-risk (Annex III) application date (Digital Omnibus deferral)"
+    value: "2 December 2027"
+    source: eu-ai-act-digital-omnibus
+    used_by: [cio, cto, cpo, ciso, coo, caio]
+    verification:
+      status: volatile
+      verified_at: 2026-06-04
+      evidence: "Digital Omnibus political agreement defers Annex III high-risk obligations to 2 December 2027; pending Official Journal publication."
+  - id: eu-ai-act-annex1-date
+    label: "EU AI Act high-risk (Annex I embedded-product) application date (Digital Omnibus deferral)"
+    value: "2 August 2028"
+    source: eu-ai-act-digital-omnibus
+    used_by: [cio, coo]
+    verification:
+      status: volatile
+      verified_at: 2026-06-04
+      evidence: "Digital Omnibus moves Annex I product-embedded high-risk obligations to 2 August 2028; pending Official Journal publication."

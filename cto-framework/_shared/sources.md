@@ -1,6 +1,6 @@
 # _shared/sources.md — Master Verified Source List (LOCKED)
 
-Single source of truth for every citation in the report. Cite by the stable **source key** (for example `[dora-2025]`); render assigns each source a positional endnote number so inline citations appear as `[n]`. **52 sources total**; cite only the keys listed here.
+Single source of truth for every citation in the report. Cite by the stable **source key** (for example `[dora-2025]`); render assigns each source a positional endnote number so inline citations appear as `[n]`. **53 sources total**; cite only the keys listed here.
 
 Access date for every entry: **2026-05-29.** Every URL was fetched or resolved live this session. Type = Primary/Official (P) or Secondary (S).
 
@@ -55,13 +55,13 @@ DORA disambiguation: dora-2025 (DORA 2025) and dora-dev (DORA core program) are 
 
 ## Group 6 — Data, AI/ML governance
 
-27. **NIST AI RMF (AI 100-1, Jan 2023)** https://www.nist.gov/itl/ai-risk-management-framework [P]
+27. **NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023** — NIST. https://www.nist.gov/itl/ai-risk-management-framework [P] — Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference.
 28. **NIST AI RMF Generative AI Profile (NIST-AI-600-1, Jul 2024)** https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence [P]
 29. **ISO/IEC 42001:2023 (AI management system)** https://www.iso.org/standard/42001 [P]
 
 ## Group 7 — Regulators / authorities (CTO awareness/partnership)
 
-30. **EU AI Act (Regulation (EU) 2024/1689)** https://artificialintelligenceact.eu/implementation-timeline/ [P]
+30. **EU AI Act (Regulation (EU) 2024/1689)** — European Union. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai [P] — In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates would be deferred by the pending Digital Omnibus; see separate entry.
 31. **EU DORA - Digital Operational Resilience Act (Reg (EU) 2022/2554)** https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora [P]
 32. **EU Cyber Resilience Act (Reg (EU) 2024/2847)** https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act [P]
 33. **GDPR (Regulation (EU) 2016/679)** https://gdpr.eu/ [P]
@@ -99,6 +99,10 @@ DORA disambiguation: dora-2025 (DORA 2025) and dora-dev (DORA core program) are 
 50. **Larson - An Elegant Puzzle; Staff Engineer** https://lethain.com/ [S]
 51. **Fournier - The Manager's Path** https://www.oreilly.com/library/view/the-managers-path/9781491973882/ [S]
 52. **IP strategy: USPTO & WIPO public guidance** https://www.uspto.gov/ [P]
+
+## Group 13 — EU AI Act Digital Omnibus (proposed amendment)
+
+53. **Digital Omnibus AI Regulation proposal (COM/2025/836)** — European Commission. https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal [P] — Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then.
 
 ---
 

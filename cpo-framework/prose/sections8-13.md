@@ -81,7 +81,7 @@ The competency set is constant; what tightens or loosens is the weighting and th
 - **Public sector:** Procurement cycles, accessibility mandates, and transparency requirements dominate; outcomes are defined by public value and equity, not revenue.
 
 **Regulatory modifiers (current status).**
-- **EU AI Act [eu-ai-act]:** Article 5 prohibitions (including manipulative and deceptive techniques) have applied since 2 February 2025; general-purpose AI (GPAI) obligations since 2 August 2025; high-risk (Annex III) obligations are scheduled from 2 August 2026, but a 2026 "Digital Omnibus" process may extend high-risk deadlines, so treat the high-risk timing as [UNVERIFIED - confirm before use].
+- **EU AI Act [eu-ai-act]:** Article 5 prohibitions (including manipulative and deceptive techniques) have applied since 2 February 2025; general-purpose AI (GPAI) obligations since 2 August 2025; high-risk (Annex III) obligations were scheduled from 2 August 2026 under the base Regulation, which the Digital Omnibus (political agreement 7 May 2026, not yet adopted in the Official Journal) would defer to {{fact:eu-ai-act-annex3-date}} {{fact:eu-ai-act-annex3-date:tag}} [eu-ai-act-digital-omnibus].
 - **GDPR [gdpr]:** Privacy by design and by default (Art. 25) is a standing obligation; bake it into definition of done, not a late legal gate.
 - **EU DSA [eu-dsa]:** The Art. 25 prohibition on deceptive or manipulative interface design has been applicable since the DSA became fully applicable on 17 February 2024.
 - **EU DMA [eu-dma]:** Gatekeeper obligations (consent, anti-circumvention) have applied since 7 March 2024; relevant to large platforms and their ecosystem partners.

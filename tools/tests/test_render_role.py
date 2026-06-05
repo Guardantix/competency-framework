@@ -156,14 +156,15 @@ def test_part_tokens_match_any_section_number(tmp_path):
 
 
 def test_cto_section14_preserves_primary_secondary_markers():
-    # The [P] (primary, x36) / [S] (secondary, x16) marker is a per-source datum that
+    # The [P] (primary, x37) / [S] (secondary, x16) marker is a per-source datum that
     # survives the citation unification (spec section 5.3). Counting in the rendered
     # section 14 is a semantic guard independent of the byte oracle's exact positions.
+    # (x37: the EU AI Act Digital Omnibus proposal was added as a primary [P] source.)
     from competency_tools.audit import slice_section
 
     cto = Path(__file__).resolve().parents[2] / "cto-framework"
     written = render_role(cto / "role.yaml")
     part3 = next(p for p in written if "part3" in p.name).read_text(encoding="utf-8")
     sec14 = slice_section(14, [part3])
-    assert sec14.count("[P]") == 36
+    assert sec14.count("[P]") == 37
     assert sec14.count("[S]") == 16

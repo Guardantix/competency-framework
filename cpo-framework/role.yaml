@@ -5,7 +5,7 @@ date: 2026-05-29
 anchor: sfia-9
 kpi_range: { prefix: M, first: 1, last: 30 }
 competency_range: { prefix: C, first: 1, last: 14 }
-source_count: 45
+source_count: 46
 # Exotic dash codepoints only; the em-dash and en-dash are allowed (see style.md). The
 # committed output predates this policy and is pure-hyphen, so the oracle still holds.
 forbidden_dashes: ["―", "‒", "−"]
@@ -22,11 +22,11 @@ term_rules:
   # "PM" must be spelled out (Product Manager / Project Manager / Product Marketing Manager).
   # banned is a RAW REGEX, word-boundary anchored so it does NOT match inside PMM/CPM/PMF.
   - { label: PM, banned: "\\bPM\\b", allow_when: [] }
-# Section 14: dense, positional numbering (1..45, no gaps), so the entry template uses {n};
+# Section 14: dense, positional numbering (1..46, no gaps), so the entry template uses {n};
 # group labels are bold and entries butt directly against them (group_heading_blanks: 0).
 references:
   grouped: true
-  entry_template: "{n}. {title} {url}"
+  entry_template: "{n}. {title_terminated} {url}"
   # section_heading inherits the canonical "## 14) References" default (issue #42).
   group_heading: "**{name}**"
   group_heading_blanks: 0
@@ -91,10 +91,10 @@ contract_views:
       NRR and GRR (M-01/M-02); LTV:CAC and CAC payback (M-03/M-04); activation rate and time-to-value (M-18/M-19); retention curve and DAU/MAU stickiness (M-20/M-21); A/B test MDE, sample size, observed lift with significance (M-16); NPS with limitations (M-25); feature adoption (M-23); PQL conversion (M-24); roadmap outcome attainment (M-13); cycle time and time-to-market cross-referencing DORA (DevOps, Four Keys) (M-26/M-27).
   sources:
     preamble: |
-      The single source of truth for every citation. Every numbered citation `[n]` used anywhere in the report MUST resolve to an entry below. Cite ONLY from this list, by bracketed number (for example `[12]`). The valid range is **[1] to [45]**. Access date for every entry: **2026-05-29**; volatile regulatory and version facts were verified live against the official source on that date.
+      The single source of truth for every citation. Every numbered citation `[n]` used anywhere in the report MUST resolve to an entry below. Cite ONLY from this list, by bracketed number (for example `[12]`). The valid range is **[1] to [46]**. Access date for every entry: **2026-05-29**; volatile regulatory and version facts were verified live against the official source on that date.
 
       Integrity rules for content agents:
-      - Do NOT edit or append to this file (concurrent agents would corrupt it). If you need a source outside [1]-[45], verify it live, cite inline as `[NEW-1]`, `[NEW-2]`, and record the full entry in your manifest. The orchestrator assigns permanent numbers in reconciliation.
+      - Do NOT edit or append to this file (concurrent agents would corrupt it). If you need a source outside [1]-[46], verify it live, cite inline as `[NEW-1]`, `[NEW-2]`, and record the full entry in your manifest. The orchestrator assigns permanent numbers in reconciliation.
       - Never fabricate a URL, date, or statistic; tag anything that cannot be verified live as `[UNVERIFIED - confirm before use]`.
 
       DORA disambiguation: the DORA (DevOps, Four Keys) delivery source and the EU DORA (Digital Operational Resilience Act) regulation are distinct entries; never write the bare term "DORA".

@@ -5,7 +5,7 @@ date: 2026-05-29
 anchor: sfia-9
 kpi_range: { prefix: M, first: 1, last: 29 }
 competency_range: { prefix: C, first: 1, last: 14 }
-source_count: 36
+source_count: 37
 # Follow-up-research QA (issue #28): ciso's high-value deep re-verification surface —
 # the versioned standards whose version/edition is the thing that drifts (PCI DSS
 # effective dates, every NIST CSF/SP-800/RMF/SSDF/NICE document, the ISO/IEC 270xx +
@@ -43,10 +43,10 @@ references:
   grouped: true
   # section_heading inherits the canonical "## 14) References" default (issue #42).
   group_heading: "### {name}"
-  # ciso §14 entry: "{n}. {title} {url}". The §14 list numeral is positional;
-  # inline citations use the same positional number [n]. title carries its own
-  # trailing period; url has no suffix.
-  entry_template: "{n}. {title} {url}"
+  # ciso §14 entry: "{n}. {title_terminated} {url}". The §14 list numeral is positional;
+  # inline citations use the same positional number [n]. {title_terminated} appends a
+  # period when the title lacks one (bare facts-library titles); url has no suffix.
+  entry_template: "{n}. {title_terminated} {url}"
   # Entries butt directly against the group heading (no blank line between).
   group_heading_blanks: 0
 crosswalks:

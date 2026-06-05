@@ -119,7 +119,7 @@ The base calibration (blended A-01 / A-02 / A-03, A-04 modifier) tightens or loo
 
 ### Regulatory modifiers (the clocks to watch as of 2025)
 
-- **EU AI Act (Regulation (EU) 2024/1689):** in force since 1 August 2024; prohibited practices and AI-literacy duties from 2 February 2025, general-purpose AI rules from 2 August 2025, high-risk (Annex III) and transparency obligations from 2 August 2026, full application (including AI in regulated products) 2 August 2027. A simplification and possible-delay discussion was ongoing in 2025, so confirm current dates at cite-time [30]. Track via AI governance coverage (M-28) and regulatory readiness (M-29).
+- **EU AI Act (Regulation (EU) 2024/1689):** in force since 1 August 2024; prohibited practices and AI-literacy duties from 2 February 2025, general-purpose AI rules from 2 August 2025, high-risk (Annex III) and transparency obligations originally from 2 August 2026 under the base Regulation. The Digital Omnibus (European Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026) would defer the Annex III high-risk date to 2 December 2027 [Volatile - verified June 2026, reverify before use], but as of the access date it is not yet adopted or published in the Official Journal, so confirm the final text before relying on the deferred date [30] [53]. Track via AI governance coverage (M-28) and regulatory readiness (M-29).
 - **GDPR (Regulation (EU) 2016/679):** the cross-sector privacy baseline for any EU personal data; drives data-protection-by-design and minimization in the SDLC [33].
 - **EU DORA (Digital Operational Resilience Act):** financial-sector operational resilience, applicable from 17 January 2025 [31] (see fintech above).
 - **EU Cyber Resilience Act (Regulation (EU) 2024/2847):** for products with digital elements; vulnerability and incident reporting obligations from 11 September 2026 and main obligations from 11 December 2027, so security-by-design and SBOM (M-13) become product-market-access requirements, not optional hygiene [32].
@@ -306,13 +306,13 @@ Numbered endnotes grouped by source type. Inline citations throughout this repor
 
 **Data, AI/ML governance**
 
-27. NIST AI RMF (AI 100-1, Jan 2023). https://www.nist.gov/itl/ai-risk-management-framework [P] Accessed 2026-05-29.
+27. NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023. https://www.nist.gov/itl/ai-risk-management-framework [P] Accessed 2026-05-29. Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference.
 28. NIST AI RMF Generative AI Profile (NIST-AI-600-1, Jul 2024). https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence [P] Accessed 2026-05-29.
 29. ISO/IEC 42001:2023 (AI management system). https://www.iso.org/standard/42001 [P] Accessed 2026-05-29.
 
 **Regulators / authorities (CTO awareness/partnership)**
 
-30. EU AI Act (Regulation (EU) 2024/1689). https://artificialintelligenceact.eu/implementation-timeline/ [P] Accessed 2026-05-29.
+30. EU AI Act (Regulation (EU) 2024/1689). https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai [P] Accessed 2026-05-29. In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates would be deferred by the pending Digital Omnibus; see separate entry.
 31. EU DORA - Digital Operational Resilience Act (Reg (EU) 2022/2554). https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora [P] Accessed 2026-05-29.
 32. EU Cyber Resilience Act (Reg (EU) 2024/2847). https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act [P] Accessed 2026-05-29.
 33. GDPR (Regulation (EU) 2016/679). https://gdpr.eu/ [P] Accessed 2026-05-29.
@@ -350,6 +350,10 @@ Numbered endnotes grouped by source type. Inline citations throughout this repor
 50. Larson - An Elegant Puzzle; Staff Engineer. https://lethain.com/ [S] Accessed 2026-05-29.
 51. Fournier - The Manager's Path. https://www.oreilly.com/library/view/the-managers-path/9781491973882/ [S] Accessed 2026-05-29.
 52. IP strategy: USPTO & WIPO public guidance. https://www.uspto.gov/ [P] Accessed 2026-05-29.
+
+**EU AI Act Digital Omnibus (proposed amendment)**
+
+53. Digital Omnibus AI Regulation proposal (COM/2025/836). https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal [P] Accessed 2026-05-29. Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then.
 
 ---
 

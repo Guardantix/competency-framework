@@ -88,10 +88,10 @@ groups:
         ref_note: Scaled and portfolio agile toolkit.
         confidence: High
       - key: nist-ai-rmf
-        title: NIST AI RMF (AI 100-1)
+        title: NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023
         publisher: NIST
         url: https://www.nist.gov/itl/ai-risk-management-framework
-        ref_note: AI Risk Management Framework 1.0, January 2023.
+        ref_note: Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference.
         confidence: High
       - key: nist-ai-600-1
         title: NIST AI 600-1, Generative AI Profile
@@ -148,10 +148,8 @@ groups:
       - key: eu-ai-act
         title: EU AI Act (Regulation (EU) 2024/1689)
         publisher: European Union
-        url: https://artificialintelligenceact.eu/implementation-timeline/
-        ref_note: "Phased application; high-risk dates amended by the Digital Omnibus\
-          \ (see the Limitations note). Council statement: https://www.consilium.europa.eu/en/press/press-releases/2026/05/07/artificial-intelligence-council-and-parliament-agree-to-simplify-and-streamline-rules/\
-          \ (accessed 2026-05-29)."
+        url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+        ref_note: In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates would be deferred by the pending Digital Omnibus; see separate entry.
         confidence: High
       - key: gdpr
         title: GDPR (Regulation (EU) 2016/679)
@@ -315,4 +313,12 @@ groups:
         publisher: FinOps Foundation
         url: https://data.finops.org/2025-report/
         ref_note: FinOps priorities and waste-reduction focus.
+        confidence: High
+  - name: EU AI Act Digital Omnibus (proposed amendment)
+    sources:
+      - key: eu-ai-act-digital-omnibus
+        title: Digital Omnibus AI Regulation proposal (COM/2025/836)
+        publisher: European Commission
+        url: https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal
+        ref_note: Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then.
         confidence: High
