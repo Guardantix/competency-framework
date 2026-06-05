@@ -67,6 +67,10 @@ root** (the `Makefile` lives at root and each target `cd`s into `tools/`); run t
   `.github/workflows/`). Run `make check` locally before every PR. After editing the prompt core/delta, re-run `prompt <role>` (a byte-oracle test
   pins each assembled prompt). `validate <role>` and the `qa-*` family are separate; see the
   tooling note.
+- **`fit validate` (`make fit-validate`) gates the assess→match public scoring model** —
+  `capabilities/capability-ladder.yaml` (1–7 responsibility ladder + evidence signals) and
+  `capabilities/role-demand.yaml` (required level per seat, all six roles). These are the
+  pre-registered artifacts for Goal-1; see the [capability-layer note](docs/handbook/capability-layer.md).
 - **Do not casually re-run the frozen scripts** under `*/_scratch/` (`_assemble.py`,
   `_finalcheck.py`, `_kpicheck.py`, `_audit.py`) or `capabilities/_scratch/build_library.py`.
   They are retained as read-only migration/authoring oracles; re-running them overwrites curated

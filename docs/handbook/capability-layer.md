@@ -51,6 +51,14 @@ invention — but the two anchors have different licenses, handled differently:
 | `_sources/onet/` | ✓ | the pinned public-domain O\*NET export |
 | `_sfia-licensed/` | **gitignored** | the licensed SFIA export (local only) |
 | `_scratch/build_library.py` | ✓ | the authoring aid that first generated the library — **do not re-run casually** (it overwrites the curated library) |
+| `capability-ladder.yaml` | ✓ | the 1–7 own-voice responsibility ladder (levels Assisted → Defining) + one evidence-signal line per active capability (31 signals) |
+| `role-demand.yaml` | ✓ | required capability level per seat for all six roles, each entry with a spine-grounded `rationale`; each seat's demand set equals its `maps_to` union (validator F3) |
+
+These two files are the **pre-registered, versioned scoring model** for the Goal-1 assess→match
+capability (decision D7). They are frozen and version-controlled before any private personal
+profile is scored against them, making the ranking reproducible and not tuned to a result.
+`fit validate` (validators F1–F4, F6) is the gate command; `make fit-validate` runs it from the
+repo root.
 
 ## Validation: Tier A and Tier B
 
