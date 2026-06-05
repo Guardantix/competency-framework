@@ -90,10 +90,10 @@ def validate_public(ladder: Ladder, demand: DemandMatrix, *, active_caps: set[st
             fails.append(f"F1 ladder: level {lvl.level} has an empty descriptor")
 
     # F2: signals cover every active capability exactly once.
-    sig = set(ladder.signals)
-    for cap in sorted(active_caps - sig):
+    sig_caps = set(ladder.signals)
+    for cap in sorted(active_caps - sig_caps):
         fails.append(f"F2 signals: missing capability {cap}")
-    for cap in sorted(sig - active_caps):
+    for cap in sorted(sig_caps - active_caps):
         fails.append(f"F2 signals: capability {cap} not an active library capability")
 
     # F4 (role set): demand roles must be exactly the migrated roles.

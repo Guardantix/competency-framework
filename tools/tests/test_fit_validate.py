@@ -61,3 +61,24 @@ def test_f6_rationale_required():
     dm.by_role["ciso"].entries[0].rationale = ""
     probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
     assert any("F6" in p for p in probs)
+
+
+def test_f4_unknown_role():
+    lad, dm = _good()
+    probs = validate_public(lad, dm, active_caps=ACTIVE,
+                            role_maps={k: v for k, v in ROLE_MAPS.items() if k != "ciso"})
+    assert any("F4" in p and "unknown role" in p for p in probs)
+
+
+def test_f2_signals_no_orphan_cap():
+    lad, dm = _good()
+    lad.signals["CAP-retired"] = "some signal"
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    assert any("F2" in p and "CAP-retired" in p and "not an active" in p for p in probs)
+
+
+def test_f1_empty_descriptor_flagged():
+    lad, dm = _good()
+    lad.levels[2].descriptor = "   "
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    assert any("F1" in p and "empty descriptor" in p for p in probs)
