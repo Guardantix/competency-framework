@@ -346,11 +346,12 @@ def render_report(result: FitResult, profile: Profile, provenance: dict[str, str
         for s in result.no_data:
             out.append(f"- **{s.role}** — none of its {s.demanded} demanded capabilities assessed")
 
-    out += ["", "## Per-seat gaps (ranked seats)", ""]
-    for s in result.ranked:
-        out += [f"### {s.role}", "", "| Capability | required | yours | gap |", "|---|---|---|---|"]
-        for g in sorted(s.gaps, key=lambda g: (-g.gap, g.capability)):
-            yours = "—" if g.yours is None else str(g.yours)
-            out.append(f"| {g.capability} | {g.required} | {yours} | {g.gap} |")
-        out.append("")
+    if result.ranked:
+        out += ["", "## Per-seat gaps (ranked seats)", ""]
+        for s in result.ranked:
+            out += [f"### {s.role}", "", "| Capability | required | yours | gap |", "|---|---|---|---|"]
+            for g in sorted(s.gaps, key=lambda g: (-g.gap, g.capability)):
+                yours = "—" if g.yours is None else str(g.yours)
+                out.append(f"| {g.capability} | {g.required} | {yours} | {g.gap} |")
+            out.append("")
     return "\n".join(out) + "\n"

@@ -89,8 +89,22 @@ def test_render_report_blocks_and_provenance():
     assert "fit" in md.lower() and "raw" in md.lower()
 
 
-def test_render_report_marks_insufficient_and_divergence():
+def test_render_report_marks_insufficient_data():
     from competency_tools.fit import render_report
-    res = compute_fit(_demand(), _profile({"A": 5, "B": 5}))   # broad incomplete
-    md = render_report(res, _profile({"A": 5, "B": 5}), {"ladder": "x", "demand": "y", "library": "z"})
+    prof = _profile({"A": 5, "B": 5})   # broad incomplete -> only narrow ranked
+    res = compute_fit(_demand(), prof)
+    md = render_report(res, prof, {"ladder": "x", "demand": "y", "library": "z"})
     assert "Insufficient data" in md and "broad" in md
+
+
+def test_render_report_flags_divergence():
+    from competency_tools.fit import render_report
+    dm = DemandMatrix(version="t", roles=[
+        RoleDemand("broad", [DemandEntry("A", 6, "r"), DemandEntry("B", 6, "r"), DemandEntry("C", 6, "r")]),
+        RoleDemand("narrow", [DemandEntry("A", 6, "r"), DemandEntry("B", 6, "r")]),
+        RoleDemand("tiny", [DemandEntry("A", 6, "r")]),
+    ])
+    prof = _profile({"A": 5, "B": 5, "C": 5})
+    res = compute_fit(dm, prof)
+    md = render_report(res, prof, {"ladder": "x", "demand": "y", "library": "z"})
+    assert "diverges" in md
