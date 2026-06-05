@@ -564,8 +564,8 @@ groups:
         publisher: ""
         url: https://old.example/eu-ai-act
       - key: keep-me
-        title: "Untouched"
-        publisher: "Acme"
+        title: Untouched
+        publisher: Acme
         url: https://example/keep
 ```
 
@@ -635,7 +635,11 @@ Expected: FAIL — `cannot import name '_write_source_fields'`.
 ```python
 def _encode_field(name: str, value: str) -> str:
     """Encode "name: value" exactly as PyYAML would (consistent quoting; round-trips through
-    load_sources). width huge so a long URL/note never wraps; strip the trailing doc newline."""
+    load_sources). width huge so a long URL/note never wraps; strip the trailing doc newline.
+    Fail closed on a newline value: safe_dump would emit a multi-line scalar that the line-editor
+    would inject as raw lines, corrupting the file (source fields are single-line by contract)."""
+    if "\n" in value:
+        raise ValueError(f"{name}: value contains a newline; sync does not support multi-line scalars")
     return yaml.safe_dump(
         {name: value}, default_flow_style=False, allow_unicode=True, sort_keys=False, width=1_000_000
     ).strip()
@@ -644,7 +648,7 @@ def _encode_field(name: str, value: str) -> str:
 def _entry_bounds(lines: list[str], key: str) -> tuple[int, int, int] | None:
     """(start_line_idx, end_line_idx, field_indent) for the `- key: <key>` list item, or None.
     The block runs until the next sibling dash at the same indent or a dedent (new group / EOF)."""
-    pat = re.compile(rf"^([ \t]*)-[ \t]+key:[ \t]*['\"]?{re.escape(key)}['\"]?[ \t]*$")
+    pat = re.compile(rf"^( *)-[ \t]+key:[ \t]*['\"]?{re.escape(key)}['\"]?[ \t]*$")  # spaces-only indent (YAML mandates spaces)
     for i, ln in enumerate(lines):
         m = pat.match(ln)
         if not m:
