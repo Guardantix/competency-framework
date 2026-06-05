@@ -900,7 +900,7 @@ git commit -m "feat(facts): check_library drift gate (stamped fields + bidirecti
 
 > **PR #60 review hardening (applied to the committed code; spec §3.3/§6 are the canonical record):**
 > - `validate_library` (Task 0.2) also rejects a fact whose `used_by` is **not ⊆ its source's `used_by`** (else `sync` never stamps the source into that role → unresolved citation at render).
-> - `check_library` scans the **whole fact surface — `prose/*.md` + `spine/crosswalks.yaml`** (render resolves facts in §4 too), via `_read_fact_surface`, using `_PROSE_FACT_TOKEN.findall` (handles `{{fact:ID}}` and `{{fact:ID:tag}}`), and flags any token resolving to **no library fact** (typo/stale id) so the gate is self-sufficient without a render. `validate_library` also rejects a non-ISO `verified_at`; the loader uses `_safe_str` (null → `""`). See the spec for rationale.
+> - `check_library` scans the **whole fact surface — `prose/*.md` + `spine/crosswalks.yaml`** (render resolves facts in §4 too) via `_read_fact_surface`, finds every `{{fact:...}}` with a **broad** regex (lockstep with `audit._FACT_TOKEN_RESIDUE`), and flags any token that is not a **resolvable** library id — covering both unknown ids (`{{fact:typo}}`) and malformed shapes (`{{fact:Eu-AI-Act}}` / `{{fact:bad_id}}`) — so the gate is self-sufficient without a render. (The inline code block above is the round-2 baseline; the committed final form uses the broad+strict regex pair.) `validate_library` also rejects a non-ISO `verified_at`; the loader uses `_safe_str` (null → `""`). See the spec for rationale.
 
 **Files:**
 - Modify: `tools/competency_tools/cli.py` (subparser block lines 269–290; dispatch lines 292–293)
