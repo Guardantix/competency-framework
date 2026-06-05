@@ -282,7 +282,18 @@ def test_check_library_flags_unknown_token_in_prose(tmp_path):
     (tmp_path / "cto-framework" / "prose" / "typo.md").write_text(
         "stray {{fact:does-not-exist}}.\n", encoding="utf-8")
     fails = check_library(_two_role_lib(), repo)
-    assert any("does-not-exist" in f and "no library fact" in f for f in fails)
+    assert any("does-not-exist" in f and "library fact" in f for f in fails)
+
+
+def test_check_library_flags_malformed_token_in_surface(tmp_path):
+    # A malformed token (uppercase / underscore) is ignored by render's strict regex and only caught
+    # by audit after a render; the gate must flag it directly via the broad scan.
+    repo = _mini_repo(tmp_path)
+    (tmp_path / "cto-framework" / "prose" / "bad.md").write_text(
+        "bad {{fact:Eu-AI-Act}} and {{fact:bad_id}}.\n", encoding="utf-8")
+    fails = check_library(_two_role_lib(), repo)
+    assert any("{{fact:Eu-AI-Act}}" in f for f in fails)
+    assert any("{{fact:bad_id}}" in f for f in fails)
 
 
 def test_validate_library_flags_fact_role_not_in_source_used_by():

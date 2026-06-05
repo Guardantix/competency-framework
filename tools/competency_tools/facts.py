@@ -307,10 +307,12 @@ def _read_fact_surface(repo: Path, role: str) -> str:
     return "\n".join(parts)
 
 
-# Lockstep with render._FACT_TOKEN: the strict token shape render resolves. check_library uses it
-# to flag a prose token that resolves to NO library fact (a typo/stale id) — render would raise on
-# it, but `make check` audits already-rendered output, so the gate must catch it itself.
-_PROSE_FACT_TOKEN = re.compile(r"\{\{fact:([a-z][a-z0-9-]*)(?::tag)?\}\}")
+# check_library scans the fact surface for BOTH: (a) any {{fact:...}} occurrence (broad, lockstep
+# with audit._FACT_TOKEN_RESIDUE), and (b) whether each is a *resolvable* token (strict, lockstep with
+# render._FACT_TOKEN — a library id, optionally :tag). A non-resolvable token (malformed shape OR
+# unknown id) is flagged, so standalone `facts check` catches what render+audit would, without a render.
+_ANY_FACT_TOKEN = re.compile(r"\{\{fact:[^}]+\}\}")
+_RESOLVABLE_FACT_TOKEN = re.compile(r"^\{\{fact:([a-z][a-z0-9-]*)(?::tag)?\}\}$")
 
 
 def check_library(lib: FactsLibrary, repo: Path) -> list[str]:
@@ -343,22 +345,27 @@ def check_library(lib: FactsLibrary, repo: Path) -> list[str]:
             elif s.key in by:
                 fails.append(f"source {s.key}: {role} carries this shared key but is not in used_by")
 
-    # Per role, the set of fact ids referenced anywhere render applies facts (prose + §4 crosswalks);
-    # _PROSE_FACT_TOKEN captures the id for both the {{fact:ID}} and {{fact:ID:tag}} forms.
-    used_ids = {role: set(_PROSE_FACT_TOKEN.findall(_read_fact_surface(repo, role))) for role in ROLES}
+    # Classify every {{fact:...}} token in each role's fact surface (prose + §4 crosswalks): a
+    # resolvable token adds its id to that role's present set; any non-resolvable token (malformed
+    # shape OR unknown id) is flagged, so `facts check` catches what render+audit would, without a render.
     fact_ids = {f.id for f in lib.facts}
+    present: dict[str, set[str]] = {}
+    for role in ROLES:
+        ids: set[str] = set()
+        for tok in sorted(set(_ANY_FACT_TOKEN.findall(_read_fact_surface(repo, role)))):
+            m = _RESOLVABLE_FACT_TOKEN.match(tok)
+            if m is not None and m.group(1) in fact_ids:
+                ids.add(m.group(1))
+            else:
+                fails.append(f"fact token {tok} in {role} prose/crosswalks "
+                             f"does not resolve to a library fact")
+        present[role] = ids
     for f in lib.facts:
         for role in ROLES:
-            present = f.id in used_ids[role]
-            if role in f.used_by and not present:
+            is_present = f.id in present[role]
+            if role in f.used_by and not is_present:
                 fails.append(f"fact {f.id}: used_by lists {role} but no token in {role} prose/crosswalks")
-            elif role not in f.used_by and present:
+            elif role not in f.used_by and is_present:
                 fails.append(f"fact {f.id}: token present in {role} prose/crosswalks "
                              f"but {role} not in used_by")
-    # Tokens that resolve to NO library fact (typo / stale id), so `facts check` is self-sufficient
-    # rather than relying on a render (render raises; `make check` audits already-rendered output).
-    for role in ROLES:
-        for fid in sorted(used_ids[role] - fact_ids):
-            fails.append(f"fact token {{{{fact:{fid}}}}} in {role} prose/crosswalks "
-                         f"resolves to no library fact")
     return fails
