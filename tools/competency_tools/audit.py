@@ -22,6 +22,13 @@ _UNRESOLVED_CITE = re.compile(r"\[([a-z][a-z0-9-]*)\]")
 # so cto's bare [P]/[S] §14 markers and valid numeric [n] are not matched.
 _SID_RESIDUE = re.compile(r"\[S-?\d+\]")
 
+# An unresolved fact token surviving into a rendered part or contract view (render.apply_facts
+# substitutes them; a residue means render did not run or was hand-edited). DELIBERATELY broader
+# than render._FACT_TOKEN (`[^}]+`, not `[a-z…]`): a mixed-case/malformed typo like {{fact:Foo}}
+# won't match render's strict token (render neither resolves nor raises on it) and would otherwise
+# ship silently — the backstop must catch ANY {{fact:...}} residue. Same posture as the CAP-*/S-ID guards.
+_FACT_TOKEN_RESIDUE = re.compile(r"\{\{fact:[^}]+\}\}")
+
 
 def slice_section(num: int, texts: list[str]) -> str:
     """Return the text of section ``num`` (e.g. 7 or 14), tolerant of role heading
@@ -202,6 +209,9 @@ def audit_role(role_yaml: Path) -> list[str]:
     for fn, txt in parts:
         if "CAP-" in txt:
             fail.append(f"{fn}: CAP-* token leaked into rendered output")
+        leaked = sorted(set(_FACT_TOKEN_RESIDUE.findall(txt)))
+        if leaked:
+            fail.append(f"{fn}: unresolved fact token(s) leaked into output: {leaked}")
     shared = rc.role_dir / "_shared"
     if shared.is_dir():
         for md in sorted(shared.glob("*.md")):
@@ -213,6 +223,11 @@ def audit_role(role_yaml: Path) -> list[str]:
                 fail.append(
                     f"_shared/{md.name}: legacy S-ID citation token(s) "
                     f"leaked into contract view: {sids}"
+                )
+            leaked = sorted(set(_FACT_TOKEN_RESIDUE.findall(txt)))
+            if leaked:
+                fail.append(
+                    f"_shared/{md.name}: unresolved fact token(s) leaked into contract view: {leaked}"
                 )
 
     # 8. tight KPI phrase->M-id binding (issue #7). Spine-driven: each metric's
