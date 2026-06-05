@@ -119,6 +119,7 @@ Prose keeps its own voice and pairs a fact token with the normal citation:
 - `render_role` loads the global library **once**, builds `fact_map` (id → resolved value, plus computed tag where the `:tag` variant is used), and runs `apply_facts` immediately alongside `apply_citations` (render.py:253 region).
 - New token regex `_FACT_TOKEN = re.compile(r"\{\{fact:([a-z][a-z0-9-]*)(?::tag)?\}\}")` — double-brace, disjoint from `[slug]` citations and from Obsidian `[[…]]` vault links.
 - The fact's `source` is already stamped into the role's `sources.yaml` by `sync`, so `[eu-ai-act]` resolves through the **completely unchanged** citation/§14 path. Source-side render is byte-exact (D4).
+- **Facts resolve in all author content, at parity with citations:** prose pieces AND the generated **§4 crosswalk** cell content (`target`/`note`/`basis_note`/`tag`), where `apply_facts` runs after `apply_citations` in `render_section4`. **§14 (References) stays citation-only** — a pure generated source list, not author content. (Refined per PR #60 review; an earlier draft was prose-only.)
 - **No silent failure:** `apply_facts` raises `ValueError` on an unknown `{{fact:KEY}}`, with source-file context (mirrors hardened `apply_citations`, render.py:237–249).
 
 ---

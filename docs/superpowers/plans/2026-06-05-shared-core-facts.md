@@ -458,6 +458,16 @@ Then in the prose branch, after the existing `piece = apply_citations(piece, num
 
 (Order matters: `apply_citations` first so the injected `[Volatile …]`/`[UNVERIFIED …]` tags — which start with an uppercase letter and so are not matched by `_CITE_KEY` — are never re-scanned as citation keys.)
 
+Also wire facts into the generated **§4 crosswalks** (`render_section4`), after its `apply_citations` — crosswalk cell content (`target`/`note`/`basis_note`/`tag`) is author chrome rendered into the board document, so `{{fact:…}}` tokens resolve there too, at **parity with citations**. **§14 (References) stays citation-only** — it is a pure generated source list, not author content. (Contract refined per PR #60 review; the original draft was prose-only.)
+
+```python
+        try:
+            rendered = apply_citations(render_crosswalks(cw, names, rc.crosswalks), number_map)
+            return apply_facts(rendered, fact_map)
+        except ValueError as e:
+            raise ValueError(f"crosswalks.yaml: {e}") from e
+```
+
 - [ ] **Step 6: Verify existing render tests still pass (no library present → identity)**
 
 Run: `cd tools && python3 -m pytest tests/test_render.py tests/test_render_role.py tests/test_oracle_diff.py -q`
