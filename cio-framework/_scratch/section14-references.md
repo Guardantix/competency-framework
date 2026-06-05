@@ -54,7 +54,7 @@ Numbered endnotes, grouped by type. Every citation used in this report resolves 
 39. Gartner Outcome-Driven Metrics (ODM), Gartner. https://www.gartner.com/en/information-technology/glossary/outcome-driven-metrics (accessed 2026-05-29). Links IT metrics to business outcomes; metric trees gated.
 40. McKinsey, tech debt and technology value, McKinsey and Company. https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/tech-debt-reclaiming-tech-equity (accessed 2026-05-29). Tech debt framed as a share of the technology estate.
 41. ISG Index, Information Services Group. https://isg-one.com/research/isg-index (accessed 2026-05-29). Quarterly sourcing and managed-services benchmark.
-42. Flexera 2025 State of the Cloud, Flexera. https://www.flexera.com/about-us/press-center/new-flexera-report-finds-84-percent-of-organizations-struggle-to-manage-cloud-spend (accessed 2026-05-29). Self-reported cloud waste near 27 percent in the 2025 report, down from a roughly 32 percent peak in earlier years; the figure moves year to year, so confirm against the current report.
+42. Flexera 2025 State of the Cloud, Flexera. https://www.flexera.com/about-us/press-center/new-flexera-report-finds-84-percent-of-organizations-struggle-to-manage-cloud-spend (accessed 2026-05-29). Press release announces the 2025 report and that estimated wasted cloud spend is falling; the 27 percent figure (down from about 32 percent in earlier years) is from Flexera's report writeup and is directional, so confirm against the current report.
 43. Flexera 2025 State of ITAM, Flexera. https://www.flexera.com/ (accessed 2026-05-29). IT asset management trends.
 
 ### Executive-search insights (public only)
