@@ -153,11 +153,17 @@ class Profile:
 def load_profile(path: Path) -> Profile:
     raw = _load(path)
     p = raw.get("profile", {})
-    assessments = [
-        Assessment(capability=a["capability"], level=int(a["level"]),
-                   evidence=a.get("evidence") or "", date=str(a.get("date") or ""))
-        for a in raw.get("assessments", [])
-    ]
+    assessments = []
+    for a in raw.get("assessments", []):
+        level = a.get("level")
+        # A blank/absent level marks an unassessed capability (the scaffold default): it is
+        # excluded from scoring, never imputed. Only fully-rated rows become assessments.
+        if level is None or (isinstance(level, str) and not level.strip()):
+            continue
+        assessments.append(Assessment(
+            capability=a["capability"], level=int(level),
+            evidence=a.get("evidence") or "", date=str(a.get("date") or ""),
+        ))
     return Profile(id=str(p.get("id") or ""), name=str(p.get("name") or ""), assessments=assessments)
 
 
@@ -261,8 +267,8 @@ def compute_fit(demand: DemandMatrix, profile: Profile, *, include_incomplete: b
         eligible = [s for s in scored if s.rankable]
         deferred = [s for s in scored if not s.rankable]
 
-    def fit_key(s):   # lower fit, then higher coverage, then role id
-        return (s.fit, -s.coverage, s.role)
+    def fit_key(s):   # lower fit, then higher coverage, then lower raw, then role id
+        return (s.fit, -s.coverage, s.raw, s.role)
 
     def raw_key(s):
         return (s.raw, -s.coverage, s.role)
@@ -304,6 +310,7 @@ def scaffold_profile(active_caps: set[str], ladder: Ladder, profile_id: str, nam
     lines += [f"  {ln}" for ln in header.splitlines()]
     lines += [
         "# Rate yourself 1–7 on each capability (see the ladder). Every rating needs evidence.",
+        "# Leave a capability's level blank to mark it unassessed (excluded from scoring).",
         "assessments:",
     ]
     for cap in sorted(active_caps):
@@ -346,12 +353,19 @@ def render_report(result: FitResult, profile: Profile, provenance: dict[str, str
         for s in result.no_data:
             out.append(f"- **{s.role}** — none of its {s.demanded} demanded capabilities assessed")
 
-    if result.ranked:
-        out += ["", "## Per-seat gaps (ranked seats)", ""]
+    def _seat_gap_lines(seat, heading):
+        lines = [f"### {heading}", "", "| Capability | required | yours | gap |", "|---|---|---|---|"]
+        for g in sorted(seat.gaps, key=lambda g: (-g.gap, g.capability)):
+            yours = "—" if g.yours is None else str(g.yours)
+            lines.append(f"| {g.capability} | {g.required} | {yours} | {g.gap} |")
+        lines.append("")
+        return lines
+
+    if result.ranked or result.insufficient:
+        out += ["", "## Per-seat gaps", ""]
         for s in result.ranked:
-            out += [f"### {s.role}", "", "| Capability | required | yours | gap |", "|---|---|---|---|"]
-            for g in sorted(s.gaps, key=lambda g: (-g.gap, g.capability)):
-                yours = "—" if g.yours is None else str(g.yours)
-                out.append(f"| {g.capability} | {g.required} | {yours} | {g.gap} |")
-            out.append("")
+            out += _seat_gap_lines(s, s.role)
+        for s in result.insufficient:
+            out += _seat_gap_lines(
+                s, f"{s.role} (incomplete — {s.demanded - s.assessed} of {s.demanded} unassessed)")
     return "\n".join(out) + "\n"

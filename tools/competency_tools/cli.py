@@ -306,6 +306,7 @@ def _fit(args) -> int:
 
     from .capabilities import load_library
     from .fit import (
+        _SLUG,
         assert_writable,
         compute_fit,
         load_demand,
@@ -341,6 +342,9 @@ def _fit(args) -> int:
 
     if args.action == "init":
         pid = args.id or "self"
+        if not _SLUG.match(pid):
+            print(f"fit init: id {pid!r} must be a slug (lowercase letters/digits/hyphens)", file=sys.stderr)
+            return 2
         out = profile_dir / f"{pid}.yaml"
         try:
             assert_writable(out, profile_dir, REPO)
@@ -396,6 +400,8 @@ def _fit(args) -> int:
                   + ("  [incomplete]" if not s.rankable else ""))
         for s in result.insufficient:
             print(f"{s.role}: insufficient ({s.demanded - s.assessed}/{s.demanded} unassessed)")
+        for s in result.no_data:
+            print(f"{s.role}: no data (none of its {s.demanded} demanded capabilities assessed)")
         if args.render:
             def _h(p):
                 return hashlib.sha256(p.read_bytes()).hexdigest()[:12]

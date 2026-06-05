@@ -28,3 +28,16 @@ def test_load_profile_shapes():
     assert prof.id == "tester" and prof.name == "Test Person"
     assert prof.by_cap["CAP-ops-risk"].level == 4
     assert prof.by_cap["CAP-strategy-translation"].evidence == "Led roadmap X."
+
+
+def test_load_profile_skips_blank_level(tmp_path):
+    from competency_tools.fit import load_profile
+    pf = tmp_path / "p.yaml"
+    pf.write_text(
+        "version: v1\nprofile:\n  id: t\n  name: T\nassessments:\n"
+        "  - { capability: CAP-x, level: 5, evidence: e, date: 2026-06-05 }\n"
+        "  - capability: CAP-y\n    level:\n    evidence: \"\"\n    date: 2026-01-01\n",
+        encoding="utf-8")
+    prof = load_profile(pf)
+    caps = {a.capability for a in prof.assessments}
+    assert caps == {"CAP-x"}            # blank-level CAP-y skipped, no crash

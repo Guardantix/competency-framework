@@ -60,19 +60,19 @@ def test_tie_break_determinism_by_role_id():
 
 
 def test_raw_vs_fit_divergence_flagged():
-    # Three seats of different breadth, all 1 level short everywhere: identical fit (1.0) but
-    # raw differs (6/12/18). fit ties break by role id (broad<narrow<tiny); raw orders
-    # tiny<narrow<broad -> the two orderings differ, so divergence must be flagged.
+    # 'wide' has better fit ratio (1.0) but higher raw (30) than 'deep' (fit=2.0, raw=14):
+    # fit-key ranks wide first; raw-key ranks deep first -> orderings differ -> divergence flagged.
+    # wide: A=6,B=6,C=6,D=6,E=6 demanded; yours=5 each -> gap=1 each, raw=30, fit=30/30=1.0
+    # deep: A=7 demanded; yours=5 -> gap=2, raw=14, fit=14/7=2.0
     dm = DemandMatrix(version="t", roles=[
-        RoleDemand("broad", [DemandEntry("A", 6, "r"), DemandEntry("B", 6, "r"), DemandEntry("C", 6, "r")]),
-        RoleDemand("narrow", [DemandEntry("A", 6, "r"), DemandEntry("B", 6, "r")]),
-        RoleDemand("tiny", [DemandEntry("A", 6, "r")]),
+        RoleDemand("wide", [DemandEntry("A", 6, "r"), DemandEntry("B", 6, "r"), DemandEntry("C", 6, "r"),
+                            DemandEntry("D", 6, "r"), DemandEntry("E", 6, "r")]),
+        RoleDemand("deep", [DemandEntry("A", 7, "r")]),
     ])
-    prof = _profile({"A": 5, "B": 5, "C": 5})
+    prof = _profile({"A": 5, "B": 5, "C": 5, "D": 5, "E": 5})
     res = compute_fit(dm, prof)
-    assert all(s.fit == 1.0 for s in res.ranked)          # size-invariant: identical fit
-    assert {s.raw for s in res.ranked} == {6, 12, 18}     # raw differs purely by breadth
-    assert res.divergent_roles                            # raw/fit ordering differs -> flagged
+    assert {s.raw for s in res.ranked} == {30, 14}           # raw differs
+    assert res.divergent_roles                               # raw/fit ordering differs -> flagged
 
 
 def test_render_report_blocks_and_provenance():
@@ -99,12 +99,33 @@ def test_render_report_marks_insufficient_data():
 
 def test_render_report_flags_divergence():
     from competency_tools.fit import render_report
+    # wide (fit=1.0, raw=30) vs deep (fit=2.0, raw=14): fit-key and raw-key disagree -> divergence.
     dm = DemandMatrix(version="t", roles=[
-        RoleDemand("broad", [DemandEntry("A", 6, "r"), DemandEntry("B", 6, "r"), DemandEntry("C", 6, "r")]),
-        RoleDemand("narrow", [DemandEntry("A", 6, "r"), DemandEntry("B", 6, "r")]),
-        RoleDemand("tiny", [DemandEntry("A", 6, "r")]),
+        RoleDemand("wide", [DemandEntry("A", 6, "r"), DemandEntry("B", 6, "r"), DemandEntry("C", 6, "r"),
+                            DemandEntry("D", 6, "r"), DemandEntry("E", 6, "r")]),
+        RoleDemand("deep", [DemandEntry("A", 7, "r")]),
     ])
-    prof = _profile({"A": 5, "B": 5, "C": 5})
+    prof = _profile({"A": 5, "B": 5, "C": 5, "D": 5, "E": 5})
     res = compute_fit(dm, prof)
     md = render_report(res, prof, {"ladder": "x", "demand": "y", "library": "z"})
     assert "diverges" in md
+
+
+def test_render_report_shows_gaps_for_incomplete_seats():
+    from competency_tools.fit import render_report
+    prof = _profile({"A": 5, "B": 5})   # broad needs A,B,C -> incomplete (insufficient)
+    res = compute_fit(_demand(), prof)
+    md = render_report(res, prof, {"ladder": "x", "demand": "y", "library": "z"})
+    assert "## Per-seat gaps" in md
+    assert "broad (incomplete" in md           # incomplete seat gets a gap table
+    assert "| C |" in md                        # its unassessed cap C is shown in the gap table
+
+
+def test_tie_break_raw_before_role_id():
+    # identical fit (1.0) + coverage (0.0), different raw -> lower raw ranks first, beating role id.
+    dm = DemandMatrix(version="t", roles=[
+        RoleDemand("zzz", [DemandEntry("A", 6, "r")]),                            # raw 6
+        RoleDemand("aaa", [DemandEntry("A", 6, "r"), DemandEntry("B", 6, "r")]),  # raw 12
+    ])
+    res = compute_fit(dm, _profile({"A": 5, "B": 5}))
+    assert [s.role for s in res.ranked] == ["zzz", "aaa"]   # zzz (raw 6) before aaa (raw 12)

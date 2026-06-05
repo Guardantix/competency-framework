@@ -15,7 +15,7 @@ def test_fit_validate_runs_when_model_present():
         import pytest
         pytest.skip("ladder not authored yet (Task 4)")
     r = _run("fit", "validate")
-    assert r.returncode in (0, 1), r.stderr
+    assert r.returncode == 0, r.stdout + r.stderr
     assert "FIT VALIDATE" in (r.stdout + r.stderr)
 
 
