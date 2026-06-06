@@ -71,6 +71,19 @@ def test_load_profile_nonmapping_header_clean_f5(tmp_path):
     assert not any("must be slug" in p for p in probs)   # the precise message supersedes the slug one
 
 
+def test_load_profile_nonmapping_root_no_crash(tmp_path):
+    # A profile file whose YAML *document root* is a list/scalar (not just the `profile:` header) must
+    # not AttributeError on raw.get: _load coerces a non-mapping root to {}, so the profile loads empty
+    # and F5 surfaces the empty/invalid id rather than tracebacking. (PR #62 review.)
+    from competency_tools.fit import load_profile, validate_profile
+    pf = tmp_path / "profile.yaml"
+    pf.write_text("- stray list item\n- another\n", encoding="utf-8")
+    prof = load_profile(pf)                 # no AttributeError on the list root
+    assert prof.id == "" and prof.name == "" and prof.assessments == []
+    assert prof.malformed_header is False   # a non-mapping root reads as empty, not a malformed header
+    assert validate_profile(prof, active_caps=set())   # F5 surfaces the empty profile, no traceback
+
+
 def test_load_profile_skips_blank_level(tmp_path):
     from competency_tools.fit import load_profile
     pf = tmp_path / "p.yaml"

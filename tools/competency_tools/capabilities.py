@@ -8,7 +8,12 @@ import yaml
 
 
 def _load(path: Path) -> dict:
-    return yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    # Honor the -> dict contract for every root shape. A bare `or {}` only coerces an empty/None doc;
+    # a YAML root that is a list or scalar (a hand-edit like a file starting `- ...`) is truthy and
+    # would pass through, so callers' `raw.get(...)` AttributeError before any validator runs. Coercing
+    # a non-mapping root to {} makes the loaders surface a clean validation failure instead.
+    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    return raw if isinstance(raw, dict) else {}
 
 
 def _str(v) -> str:

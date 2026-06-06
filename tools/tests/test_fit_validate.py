@@ -292,6 +292,22 @@ def test_load_demand_nonstring_scalar_rationale_no_crash(tmp_path):
     assert not any("F6 cio/CAP-strategy-translation" in p for p in probs)      # rationale: 42 -> '42', fine
 
 
+def test_load_public_model_nonmapping_root_no_crash(tmp_path):
+    # A public model file whose YAML *document root* is a list/scalar (a hand-edit like a file starting
+    # `- ...`) must not AttributeError on raw.get before the gate runs: _load coerces a non-mapping root
+    # to {}, so the loaders yield empty and F1/F4 report the gap cleanly. (PR #62 review.)
+    lad_path = tmp_path / "ladder.yaml"
+    lad_path.write_text("- not a mapping\n- another item\n", encoding="utf-8")   # list root
+    dm_path = tmp_path / "demand.yaml"
+    dm_path.write_text("just a scalar string\n", encoding="utf-8")               # scalar root
+    lad = load_ladder(lad_path)           # no AttributeError on the list root
+    dm = load_demand(dm_path)             # no AttributeError on the scalar root
+    assert lad.levels == [] and lad.signal_rows == [] and dm.roles == []
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    assert any("F1" in p for p in probs)  # empty ladder -> levels [], need exactly 1..7
+    assert any("F4" in p for p in probs)  # empty demand -> missing roles
+
+
 def test_f5_clean_profile_passes():
     from competency_tools.fit import load_profile, validate_profile
     prof = load_profile(FIX / "mini_profile.yaml")
