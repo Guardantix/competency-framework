@@ -84,6 +84,23 @@ def test_f1_empty_descriptor_flagged():
     assert any("F1" in p and "empty descriptor" in p for p in probs)
 
 
+def test_f4_rejects_duplicate_role():
+    # A doubled seat collapses in by_role/set, so the role-set check alone can't see it;
+    # the gate must count raw role ids and reject the duplicate (else fit run ranks it twice).
+    lad, dm = _good()
+    dm.roles.append(dm.roles[0])  # 'cio' appears twice
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    assert any("F4" in p and "duplicate role" in p and "cio" in p for p in probs)
+
+
+def test_f2_rejects_duplicate_signal():
+    # A doubled signal row last-wins in the dict; F2's "exactly once" gate must catch it.
+    lad, dm = _good()
+    lad.signal_caps.append("CAP-ops-risk")  # second signal row for the same capability
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    assert any("F2" in p and "duplicate capability" in p and "CAP-ops-risk" in p for p in probs)
+
+
 def test_f5_clean_profile_passes():
     from competency_tools.fit import load_profile, validate_profile
     prof = load_profile(FIX / "mini_profile.yaml")

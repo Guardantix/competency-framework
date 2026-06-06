@@ -28,6 +28,7 @@ class Ladder:
     version: str
     levels: list[LadderLevel]
     signals: dict[str, str]  # capability id -> evidence-signal line
+    signal_caps: list[str] = field(default_factory=list)  # raw row order, dupes kept (F2 dedupe gate)
 
 
 def load_ladder(path: Path) -> Ladder:
@@ -36,8 +37,11 @@ def load_ladder(path: Path) -> Ladder:
         LadderLevel(level=int(lvl["level"]), name=lvl.get("name", ""), descriptor=lvl.get("descriptor", ""))
         for lvl in raw.get("ladder", [])
     ]
-    signals = {s["capability"]: s.get("signal", "") for s in raw.get("signals", [])}
-    return Ladder(version=str(raw.get("version") or ""), levels=levels, signals=signals)
+    sig_rows = raw.get("signals", [])
+    signals = {s["capability"]: s.get("signal", "") for s in sig_rows}
+    signal_caps = [s["capability"] for s in sig_rows]  # preserved so F2 can see a doubled row
+    return Ladder(version=str(raw.get("version") or ""), levels=levels,
+                  signals=signals, signal_caps=signal_caps)
 
 
 @dataclass
@@ -101,13 +105,20 @@ def validate_public(ladder: Ladder, demand: DemandMatrix, *, active_caps: set[st
         fails.append(f"F2 signals: missing capability {cap}")
     for cap in sorted(sig_caps - active_caps):
         fails.append(f"F2 signals: capability {cap} not an active library capability")
+    # A doubled signal row last-wins in the dict above; the raw list catches the duplicate.
+    for cap in sorted({c for c in ladder.signal_caps if ladder.signal_caps.count(c) > 1}):
+        fails.append(f"F2 signals: duplicate capability {cap}")
 
-    # F4 (role set): demand roles must be exactly the migrated roles.
+    # F4 (role set): demand roles must be exactly the migrated roles, each declared once.
     droles, mroles = set(demand.by_role), set(role_maps)
     for role in sorted(mroles - droles):
         fails.append(f"F4 role-demand: missing role {role}")
     for role in sorted(droles - mroles):
         fails.append(f"F4 role-demand: unknown role {role}")
+    # A doubled seat collapses in by_role/set; count raw ids so it can't pass and get ranked twice.
+    role_ids = [r.role for r in demand.roles]
+    for role in sorted({r for r in role_ids if role_ids.count(r) > 1}):
+        fails.append(f"F4 role-demand: duplicate role {role}")
 
     for rd in demand.roles:
         seen: set[str] = set()
@@ -155,13 +166,21 @@ def load_profile(path: Path) -> Profile:
     p = raw.get("profile", {})
     assessments = []
     for a in raw.get("assessments", []):
+        if not isinstance(a, dict):
+            continue  # a mangled (non-mapping) row: drop rather than AttributeError
         level = a.get("level")
         # A blank/absent level marks an unassessed capability (the scaffold default): it is
         # excluded from scoring, never imputed. Only fully-rated rows become assessments.
         if level is None or (isinstance(level, str) and not level.strip()):
             continue
+        try:
+            level_val = int(level)
+        except (ValueError, TypeError):
+            level_val = -1  # non-integer rating: keep it so validate_profile (F5) rejects it cleanly
+        # Soft-load required fields (like id/evidence/date) so F5 reports a clean message
+        # rather than a KeyError traceback on a hand-edited profile.
         assessments.append(Assessment(
-            capability=a["capability"], level=int(level),
+            capability=a.get("capability") or "", level=level_val,
             evidence=a.get("evidence") or "", date=str(a.get("date") or ""),
         ))
     return Profile(id=str(p.get("id") or ""), name=str(p.get("name") or ""), assessments=assessments)

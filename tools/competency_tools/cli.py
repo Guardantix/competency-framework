@@ -366,6 +366,10 @@ def _fit(args) -> int:
             print("FIT RUN ABORTED (public model invalid):\n  - " + "\n  - ".join(problems), file=sys.stderr)
             return 1
         if args.id:
+            if not _SLUG.match(args.id):
+                print(f"fit run: id {args.id!r} must be a slug (lowercase letters/digits/hyphens)",
+                      file=sys.stderr)
+                return 2
             prof_path = profile_dir / f"{args.id}.yaml"
         else:
             # Auto-discover: find the single non-report YAML in the profile dir.

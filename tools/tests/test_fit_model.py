@@ -41,3 +41,42 @@ def test_load_profile_skips_blank_level(tmp_path):
     prof = load_profile(pf)
     caps = {a.capability for a in prof.assessments}
     assert caps == {"CAP-x"}            # blank-level CAP-y skipped, no crash
+
+
+def test_load_profile_nonint_level_no_crash(tmp_path):
+    # A non-integer rating must not traceback; it becomes a sentinel so F5 rejects it cleanly.
+    from competency_tools.fit import load_profile, validate_profile
+    pf = tmp_path / "p.yaml"
+    pf.write_text(
+        "version: v1\nprofile:\n  id: t\n  name: T\nassessments:\n"
+        "  - { capability: CAP-ops-risk, level: \"3.5\", evidence: e, date: 2026-06-05 }\n",
+        encoding="utf-8")
+    prof = load_profile(pf)                       # no ValueError
+    probs = validate_profile(prof, active_caps={"CAP-ops-risk"})
+    assert any("F5" in p and "level" in p for p in probs)
+
+
+def test_load_profile_skips_non_dict_row(tmp_path):
+    # A mangled (non-mapping) assessment row must not AttributeError.
+    from competency_tools.fit import load_profile
+    pf = tmp_path / "p.yaml"
+    pf.write_text(
+        "version: v1\nprofile:\n  id: t\n  name: T\nassessments:\n"
+        "  - { capability: CAP-x, level: 5, evidence: e, date: 2026-06-05 }\n"
+        "  - just-a-string\n",
+        encoding="utf-8")
+    prof = load_profile(pf)
+    assert {a.capability for a in prof.assessments} == {"CAP-x"}   # bad row dropped, no crash
+
+
+def test_load_profile_missing_capability_is_soft(tmp_path):
+    # A row missing its capability key fails through F5 cleanly, not as a KeyError traceback.
+    from competency_tools.fit import load_profile, validate_profile
+    pf = tmp_path / "p.yaml"
+    pf.write_text(
+        "version: v1\nprofile:\n  id: t\n  name: T\nassessments:\n"
+        "  - { level: 5, evidence: e, date: 2026-06-05 }\n",
+        encoding="utf-8")
+    prof = load_profile(pf)                       # no KeyError
+    probs = validate_profile(prof, active_caps={"CAP-ops-risk"})
+    assert any("F5" in p and "not an active" in p for p in probs)
