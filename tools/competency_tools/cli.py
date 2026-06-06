@@ -400,6 +400,16 @@ def _fit(args) -> int:
             print(f"fit run: no profile at {prof_path} — run `fit init` first", file=sys.stderr)
             return 2
         profile = load_profile(prof_path)
+        # A --id selection picks the file by stem; its declared profile.id must match. Otherwise a
+        # hand-edited mismatch (alice.yaml declaring `id: bob`) would render bob-fit.md — clobbering
+        # another profile's report while the CLI looked like it ran alice. Abort rather than silently
+        # redirect the output or mislabel it. (Auto-discover takes no --id and keeps profile.id
+        # authoritative over the filename by design — one profile in the dir, so no cross-clobber.)
+        if args.id and profile.id and profile.id != args.id:
+            print(f"fit run: {prof_path.name} declares profile.id {profile.id!r}, which does not match "
+                  f"the selected --id {args.id!r} — fix the profile's id: or select the right file",
+                  file=sys.stderr)
+            return 2
         # Use the profile's declared id for output naming (authoritative over the filename).
         pid = profile.id or prof_path.stem
         pp = validate_profile(profile, active_caps=active)

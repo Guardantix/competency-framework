@@ -126,6 +126,24 @@ def test_fit_init_refuses_overwrite(tmp_path, monkeypatch, capsys):
     assert prof.read_text(encoding="utf-8") == "MY FILLED-IN PROFILE"   # bytes untouched
 
 
+def test_fit_run_rejects_id_mismatch_before_rendering(tmp_path, monkeypatch, capsys):
+    # `fit run --id alice` selects alice.yaml by stem; if the file's profile.id was hand-edited to
+    # another valid slug (bob), rendering by the declared id would write bob-fit.md and clobber bob's
+    # report while the CLI looked like it ran alice. The mismatch must abort (rc 2) before any render.
+    import competency_tools.cli as cli
+    pdir = _synthetic_model(tmp_path, monkeypatch)
+    assert cli.main(["fit", "init", "--profile", str(pdir), "--id", "alice", "--name", "Alice"]) == 0
+    # Valid, fully-assessed profile — but the header declares a DIFFERENT (valid) id than the filename.
+    (pdir / "alice.yaml").write_text(
+        "version: v1\nprofile:\n  id: bob\n  name: Alice\nassessments:\n"
+        "  - { capability: CAP-a, level: 5, evidence: e, date: 2026-06-05 }\n", encoding="utf-8")
+    rc = cli.main(["fit", "run", "--profile", str(pdir), "--id", "alice", "--render"])
+    assert rc == 2
+    assert "does not match" in capsys.readouterr().err
+    assert not (pdir / "bob-fit.md").exists()      # the cross-clobber this guards against
+    assert not (pdir / "alice-fit.md").exists()    # nothing rendered at all
+
+
 def test_fit_run_ambiguous_profiles_errors(tmp_path, monkeypatch, capsys):
     import competency_tools.cli as cli
     pdir = _synthetic_model(tmp_path, monkeypatch)
