@@ -252,6 +252,52 @@ def test_load_demand_nonmapping_row_clean_f(tmp_path):
     assert any("F3 cio" in p and "CAP-ops-risk" in p for p in probs)
 
 
+def test_complete_ladder_with_stray_row_is_rejected_not_silently_dropped(tmp_path):
+    # A COMPLETE, valid ladder/signals set PLUS one stray non-mapping item must NOT validate clean.
+    # _rows drops the junk, so it leaves no structural gap — without recording it, the CI gate would
+    # silently accept malformed authored YAML. Mirrors load_profile's record-and-surface of bad rows
+    # (the no-gap case the earlier drop-before-traceback fix didn't cover). (PR #62 review.)
+    lad_path = tmp_path / "ladder.yaml"
+    lad_path.write_text(
+        "version: v\nladder:\n"
+        + "".join(f"  - {{ level: {i}, name: L{i}, descriptor: d }}\n" for i in range(1, 8))  # complete 1..7
+        + "  - L8\n"                                  # stray scalar — no gap left, passed silently before
+        + "signals:\n"
+        + "".join(f"  - {{ capability: {c}, signal: s }}\n" for c in sorted(ACTIVE))  # full coverage
+        + "  - stray-signal\n",                       # stray scalar — coverage complete, passed silently
+        encoding="utf-8")
+    lad = load_ladder(lad_path)
+    _, dm = _good()
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    assert any("F1" in p and "row" in p and "mapping" in p for p in probs)  # stray level row named
+    assert any("F2" in p and "row" in p and "mapping" in p for p in probs)  # stray signal row named
+
+
+def test_complete_demand_with_stray_row_is_rejected_not_silently_dropped(tmp_path):
+    # A COMPLETE demand matrix PLUS a stray non-mapping role row / demand entry must be rejected, not
+    # silently dropped: the role/demand sets stay complete so F3/F4 see no gap, yet the artifact is
+    # malformed. The loader records the bad rows and the gate names them by index. (PR #62 review.)
+    dm_path = tmp_path / "demand.yaml"
+    dm_path.write_text(
+        "version: v\nroles:\n"
+        "  - role: cio\n"
+        "    demand:\n"
+        "      - { capability: CAP-strategy-translation, level: 7, rationale: r }\n"
+        "      - { capability: CAP-ops-risk, level: 5, rationale: r }\n"
+        "      - stray-entry\n"                        # stray demand entry — cio's demand set still complete
+        "  - role: ciso\n"
+        "    demand:\n"
+        "      - { capability: CAP-strategy-translation, level: 6, rationale: r }\n"
+        "      - { capability: CAP-ops-risk, level: 5, rationale: r }\n"
+        "  - stray-role\n",                            # stray role row — role set still complete
+        encoding="utf-8")
+    lad, _ = _good()
+    dm = load_demand(dm_path)
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    assert any("F4 role-demand" in p and "row" in p and "mapping" in p for p in probs)  # stray role row
+    assert any("F4 cio" in p and "demand row" in p and "mapping" in p for p in probs)   # stray demand entry
+
+
 def test_load_ladder_nonstring_scalar_prose_no_crash(tmp_path):
     # A non-string scalar in a public prose field (descriptor: 1, signal: true) must coerce to str at the
     # loader, not reach the F1/F2 `.strip()` and AttributeError. A scalar that coerces to "" (false/0)

@@ -15,12 +15,24 @@ _SLUG = re.compile(r"^[a-z0-9]([a-z0-9-]*[a-z0-9])?$")
 _ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
-def _rows(x: Any) -> list[dict]:
-    """Mapping rows from a YAML sequence. A non-mapping row (or a non-list value) is dropped so a
-    hand-edited ladder/demand surfaces as a clean F-check failure (a missing level/role/capability)
-    rather than an AttributeError on `.get` before validate_public ever runs — the structural-error
-    hardening load_profile already gets, extended to the public artifacts."""
-    return [r for r in x if isinstance(r, dict)] if isinstance(x, list) else []
+def _rows(x: Any) -> tuple[list[dict], list[int]]:
+    """Split a YAML sequence into (mapping rows, indices of non-mapping rows). A non-mapping row is
+    held out of the parsed result — so a hand-edit can't AttributeError on `.get` before
+    validate_public runs — AND its index is recorded, so the public gate can REJECT the artifact by
+    name instead of silently dropping junk. (Dropping alone is unsafe: an otherwise-complete artifact
+    plus one stray row leaves no structural gap, so the F-checks would pass and ignore the malformed
+    YAML.) This is the record-and-surface treatment load_profile already gives assessment rows,
+    extended to the public artifacts. A non-list value (absent/null key) yields ([], [])."""
+    if not isinstance(x, list):
+        return [], []
+    rows: list[dict] = []
+    malformed: list[int] = []
+    for i, r in enumerate(x):
+        if isinstance(r, dict):
+            rows.append(r)
+        else:
+            malformed.append(i)
+    return rows, malformed
 
 
 INVALID_LEVEL = -1  # a rating that isn't a whole number 1..7; the F-checks reject it cleanly
@@ -55,6 +67,8 @@ class Ladder:
     version: str
     levels: list[LadderLevel]
     signal_rows: list[tuple[str, str]]  # (capability, signal) in file order, dupes kept (F2 gate)
+    malformed_levels: list[int] = field(default_factory=list)   # non-mapping `ladder:` rows, by index (F1)
+    malformed_signals: list[int] = field(default_factory=list)  # non-mapping `signals:` rows, by index (F2)
 
     @property
     def signals(self) -> dict[str, str]:
@@ -65,17 +79,20 @@ class Ladder:
 
 def load_ladder(path: Path) -> Ladder:
     raw = _load(path)
+    level_rows, mal_levels = _rows(raw.get("ladder"))
     levels = [
         LadderLevel(level=_to_level(lvl.get("level")), name=str(lvl.get("name") or ""),
                     descriptor=str(lvl.get("descriptor") or ""))
-        for lvl in _rows(raw.get("ladder"))
+        for lvl in level_rows
     ]
     # str(... or "") (not a bare `or ""`): a non-string scalar (descriptor: 1, signal: true) would
     # otherwise reach the F1/F2 `.strip()` and AttributeError instead of the advertised F-check —
     # the same coercion load_profile already applies to evidence/date.
+    signal_dicts, mal_signals = _rows(raw.get("signals"))
     signal_rows = [(str(s.get("capability") or ""), str(s.get("signal") or ""))
-                   for s in _rows(raw.get("signals"))]
-    return Ladder(version=str(raw.get("version") or ""), levels=levels, signal_rows=signal_rows)
+                   for s in signal_dicts]
+    return Ladder(version=str(raw.get("version") or ""), levels=levels, signal_rows=signal_rows,
+                  malformed_levels=mal_levels, malformed_signals=mal_signals)
 
 
 @dataclass
@@ -89,6 +106,7 @@ class DemandEntry:
 class RoleDemand:
     role: str
     entries: list[DemandEntry]
+    malformed_entries: list[int] = field(default_factory=list)  # non-mapping `demand:` rows, by index (F4)
 
     @property
     def by_cap(self) -> dict[str, int]:
@@ -99,6 +117,7 @@ class RoleDemand:
 class DemandMatrix:
     version: str
     roles: list[RoleDemand]
+    malformed_roles: list[int] = field(default_factory=list)  # non-mapping `roles:` rows, by index (F4)
 
     @property
     def by_role(self) -> dict[str, RoleDemand]:
@@ -107,18 +126,20 @@ class DemandMatrix:
 
 def load_demand(path: Path) -> DemandMatrix:
     raw = _load(path)
-    roles = [
-        RoleDemand(
+    role_rows, mal_roles = _rows(raw.get("roles"))
+    roles = []
+    for r in role_rows:
+        demand_rows, mal_entries = _rows(r.get("demand"))
+        roles.append(RoleDemand(
             # str(... or "") guards a non-string scalar (rationale: 42) from the F6 `.strip()` — parity
             # with the ladder loader / load_profile; a bare `or ""` would leave the int and AttributeError.
             role=str(r.get("role") or ""),
             entries=[DemandEntry(capability=str(e.get("capability") or ""), level=_to_level(e.get("level")),
                                  rationale=str(e.get("rationale") or ""))
-                     for e in _rows(r.get("demand"))],
-        )
-        for r in _rows(raw.get("roles"))
-    ]
-    return DemandMatrix(version=str(raw.get("version") or ""), roles=roles)
+                     for e in demand_rows],
+            malformed_entries=mal_entries,
+        ))
+    return DemandMatrix(version=str(raw.get("version") or ""), roles=roles, malformed_roles=mal_roles)
 
 
 def validate_public(ladder: Ladder, demand: DemandMatrix, *, active_caps: set[str],
@@ -136,6 +157,10 @@ def validate_public(ladder: Ladder, demand: DemandMatrix, *, active_caps: set[st
     for lvl in ladder.levels:
         if not lvl.descriptor.strip():
             fails.append(f"F1 ladder: level {lvl.level} has an empty descriptor")
+    # A non-mapping ladder row is held out of `levels` by the loader; name it so a complete 1..7 set
+    # plus a stray item is rejected, not silently accepted (the no-gap case `_rows` dropping alone misses).
+    for i in ladder.malformed_levels:
+        fails.append(f"F1 ladder: row {i} is not a mapping (fix the YAML structure)")
 
     # F2: signals cover every active capability exactly once.
     sig_caps = set(ladder.signals)
@@ -152,6 +177,10 @@ def validate_public(ladder: Ladder, demand: DemandMatrix, *, active_caps: set[st
     for cap, sig in ladder.signal_rows:
         if cap in active_caps and not sig.strip():
             fails.append(f"F2 signals: capability {cap} has an empty evidence signal")
+    # A non-mapping signal row is held out of signal_rows by the loader; name it so full coverage plus
+    # a stray item is rejected rather than silently accepted.
+    for i in ladder.malformed_signals:
+        fails.append(f"F2 signals: row {i} is not a mapping (fix the YAML structure)")
 
     # F4 (role set): demand roles must be exactly the migrated roles, each declared once.
     droles, mroles = set(demand.by_role), set(role_maps)
@@ -163,9 +192,17 @@ def validate_public(ladder: Ladder, demand: DemandMatrix, *, active_caps: set[st
     role_ids = [r.role for r in demand.roles]
     for role in sorted(r for r, n in Counter(role_ids).items() if n > 1):
         fails.append(f"F4 role-demand: duplicate role {role}")
+    # A non-mapping role row is held out of demand.roles by the loader; name it so the full six seats
+    # plus a stray item is rejected rather than silently accepted.
+    for i in demand.malformed_roles:
+        fails.append(f"F4 role-demand: row {i} is not a mapping (fix the YAML structure)")
 
     for rd in demand.roles:
         seen: set[str] = set()
+        # A non-mapping demand row is held out of rd.entries; name it (by seat + index) so a complete
+        # demand set plus a stray item is rejected rather than silently accepted.
+        for i in rd.malformed_entries:
+            fails.append(f"F4 {rd.role}: demand row {i} is not a mapping (fix the YAML structure)")
         for e in rd.entries:
             # F4: level range; no duplicate capability within a seat.
             if e.level == INVALID_LEVEL:
