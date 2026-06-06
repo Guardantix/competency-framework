@@ -29,7 +29,7 @@ def test_f1_ladder_must_be_1_to_7():
 
 def test_f2_signals_cover_every_active_cap_once():
     lad, dm = _good()
-    del lad.signals["CAP-ops-risk"]
+    lad.signal_rows = [r for r in lad.signal_rows if r[0] != "CAP-ops-risk"]
     probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
     assert any("F2" in p and "CAP-ops-risk" in p for p in probs)
 
@@ -72,7 +72,7 @@ def test_f4_unknown_role():
 
 def test_f2_signals_no_orphan_cap():
     lad, dm = _good()
-    lad.signals["CAP-retired"] = "some signal"
+    lad.signal_rows.append(("CAP-retired", "some signal"))
     probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
     assert any("F2" in p and "CAP-retired" in p and "not an active" in p for p in probs)
 
@@ -93,12 +93,82 @@ def test_f4_rejects_duplicate_role():
     assert any("F4" in p and "duplicate role" in p and "cio" in p for p in probs)
 
 
-def test_f2_rejects_duplicate_signal():
-    # A doubled signal row last-wins in the dict; F2's "exactly once" gate must catch it.
+def test_f4_rejects_in_seat_duplicate_capability():
+    # A capability listed twice INSIDE one seat would double-count in score_seat (its loop has no
+    # de-dup), skewing the fit ratio. F4 must reject it before scoring ever runs.
     lad, dm = _good()
-    lad.signal_caps.append("CAP-ops-risk")  # second signal row for the same capability
+    cio = dm.by_role["cio"]
+    cio.entries.append(type(cio.entries[0])(capability="CAP-ops-risk", level=5, rationale="dup"))
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    assert any("F4" in p and "duplicate capability" in p and "CAP-ops-risk" in p for p in probs)
+
+
+def test_f2_rejects_duplicate_signal():
+    # A doubled signal row last-wins in the derived dict; F2's "exactly once" gate inspects the raw
+    # signal_rows to catch it.
+    lad, dm = _good()
+    lad.signal_rows.append(("CAP-ops-risk", "second signal for the same capability"))
     probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
     assert any("F2" in p and "duplicate capability" in p and "CAP-ops-risk" in p for p in probs)
+
+
+def test_f1_rejects_non_whole_ladder_level(tmp_path):
+    # A fractional level in the curated ladder must not truncate past F1 — load_ladder uses
+    # _to_level, not int(), so 3.5 lands as the sentinel and F1 names it.
+    lad_path = tmp_path / "ladder.yaml"
+    lad_path.write_text(
+        "version: v\nladder:\n"
+        "  - { level: 3.5, name: L1, descriptor: d }\n"
+        "signals:\n"
+        "  - { capability: CAP-ops-risk, signal: s }\n",
+        encoding="utf-8")
+    lad = load_ladder(lad_path)
+    _, dm = _good()
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    assert any("F1" in p and "whole number" in p for p in probs)
+
+
+def test_f4_rejects_non_whole_demand_level(tmp_path):
+    # A fractional demand level must not truncate past F4 — load_demand uses _to_level.
+    dm_path = tmp_path / "demand.yaml"
+    dm_path.write_text(
+        "version: v\nroles:\n"
+        "  - role: cio\n    demand:\n"
+        "      - { capability: CAP-strategy-translation, level: 3.5, rationale: r }\n",
+        encoding="utf-8")
+    lad, _ = _good()
+    dm = load_demand(dm_path)
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    assert any("F4" in p and "whole number" in p for p in probs)
+
+
+def test_load_ladder_missing_key_clean_f(tmp_path):
+    # A structurally-damaged curated ladder (a signal row missing its capability) must surface as a
+    # clean F2 message, not a KeyError — load_ladder soft-loads so the validator is the failure surface.
+    lad_path = tmp_path / "ladder.yaml"
+    lad_path.write_text(
+        "version: v\nladder:\n"
+        + "".join(f"  - {{ level: {i}, name: L{i}, descriptor: d }}\n" for i in range(1, 8))
+        + "signals:\n  - { signal: orphan row with no capability key }\n",
+        encoding="utf-8")
+    lad = load_ladder(lad_path)            # no KeyError
+    _, dm = _good()
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    assert any("F2" in p for p in probs)
+
+
+def test_load_demand_missing_key_clean_f(tmp_path):
+    # A demand row missing its role/capability must surface via F3/F4, not a KeyError.
+    dm_path = tmp_path / "demand.yaml"
+    dm_path.write_text(
+        "version: v\nroles:\n"
+        "  - demand:\n"
+        "      - { level: 5, rationale: r }\n",   # row missing both role and capability
+        encoding="utf-8")
+    lad, _ = _good()
+    dm = load_demand(dm_path)              # no KeyError
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    assert probs   # surfaced cleanly (unknown/missing role, extra capability), not a traceback
 
 
 def test_f5_clean_profile_passes():

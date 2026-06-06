@@ -16,6 +16,26 @@ def _load(path: Path) -> dict:
     return yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
 
 
+INVALID_LEVEL = -1  # a rating that isn't a whole number 1..7; the F-checks reject it cleanly
+
+
+def _to_level(raw: Any) -> int:
+    """Parse a 1..7 rating WITHOUT coercion. int() truncates (int(3.5)==3) and accepts bools
+    (int(True)==1), so it must never gate a rating. Accept a genuine int (not bool) or an
+    integer-valued string; everything else (float, bool, junk) becomes INVALID_LEVEL so F1/F4/F5
+    name it instead of scoring a silently-wrong number."""
+    if isinstance(raw, bool):
+        return INVALID_LEVEL
+    if isinstance(raw, int):
+        return raw
+    if isinstance(raw, str):
+        try:
+            return int(raw)          # int("5") -> 5; int("3.5")/int("x") raise -> sentinel
+        except ValueError:
+            return INVALID_LEVEL
+    return INVALID_LEVEL             # float / list / dict / None
+
+
 @dataclass
 class LadderLevel:
     level: int
@@ -27,21 +47,24 @@ class LadderLevel:
 class Ladder:
     version: str
     levels: list[LadderLevel]
-    signals: dict[str, str]  # capability id -> evidence-signal line
-    signal_caps: list[str] = field(default_factory=list)  # raw row order, dupes kept (F2 dedupe gate)
+    signal_rows: list[tuple[str, str]]  # (capability, signal) in file order, dupes kept (F2 gate)
+
+    @property
+    def signals(self) -> dict[str, str]:
+        # Derived, last-wins — matches RoleDemand.by_cap / Profile.by_cap. A doubled row collapses
+        # here; F2 inspects signal_rows (not this) to reject it.
+        return dict(self.signal_rows)
 
 
 def load_ladder(path: Path) -> Ladder:
     raw = _load(path)
     levels = [
-        LadderLevel(level=int(lvl["level"]), name=lvl.get("name", ""), descriptor=lvl.get("descriptor", ""))
+        LadderLevel(level=_to_level(lvl.get("level")), name=lvl.get("name", ""),
+                    descriptor=lvl.get("descriptor", ""))
         for lvl in raw.get("ladder", [])
     ]
-    sig_rows = raw.get("signals", [])
-    signals = {s["capability"]: s.get("signal", "") for s in sig_rows}
-    signal_caps = [s["capability"] for s in sig_rows]  # preserved so F2 can see a doubled row
-    return Ladder(version=str(raw.get("version") or ""), levels=levels,
-                  signals=signals, signal_caps=signal_caps)
+    signal_rows = [(s.get("capability") or "", s.get("signal") or "") for s in raw.get("signals", [])]
+    return Ladder(version=str(raw.get("version") or ""), levels=levels, signal_rows=signal_rows)
 
 
 @dataclass
@@ -75,8 +98,8 @@ def load_demand(path: Path) -> DemandMatrix:
     raw = _load(path)
     roles = [
         RoleDemand(
-            role=r["role"],
-            entries=[DemandEntry(capability=e["capability"], level=int(e["level"]),
+            role=r.get("role") or "",
+            entries=[DemandEntry(capability=e.get("capability") or "", level=_to_level(e.get("level")),
                                  rationale=e.get("rationale") or "")
                      for e in r.get("demand", [])],
         )
@@ -95,6 +118,8 @@ def validate_public(ladder: Ladder, demand: DemandMatrix, *, active_caps: set[st
     levels = sorted(lvl.level for lvl in ladder.levels)
     if levels != list(range(1, 8)):
         fails.append(f"F1 ladder: levels {levels}, need exactly 1..7")
+    if any(lvl.level == INVALID_LEVEL for lvl in ladder.levels):
+        fails.append("F1 ladder: a level row is not a whole number 1..7")
     for lvl in ladder.levels:
         if not lvl.descriptor.strip():
             fails.append(f"F1 ladder: level {lvl.level} has an empty descriptor")
@@ -105,8 +130,9 @@ def validate_public(ladder: Ladder, demand: DemandMatrix, *, active_caps: set[st
         fails.append(f"F2 signals: missing capability {cap}")
     for cap in sorted(sig_caps - active_caps):
         fails.append(f"F2 signals: capability {cap} not an active library capability")
-    # A doubled signal row last-wins in the dict above; the raw list catches the duplicate.
-    for cap in sorted({c for c in ladder.signal_caps if ladder.signal_caps.count(c) > 1}):
+    # A doubled signal row last-wins in the derived dict above; the raw rows catch the duplicate.
+    sig_cap_list = [c for c, _ in ladder.signal_rows]
+    for cap in sorted({c for c in sig_cap_list if sig_cap_list.count(c) > 1}):
         fails.append(f"F2 signals: duplicate capability {cap}")
 
     # F4 (role set): demand roles must be exactly the migrated roles, each declared once.
@@ -124,7 +150,9 @@ def validate_public(ladder: Ladder, demand: DemandMatrix, *, active_caps: set[st
         seen: set[str] = set()
         for e in rd.entries:
             # F4: level range; no duplicate capability within a seat.
-            if not (1 <= e.level <= 7):
+            if e.level == INVALID_LEVEL:
+                fails.append(f"F4 {rd.role}/{e.capability}: level rating must be a whole number 1..7")
+            elif not (1 <= e.level <= 7):
                 fails.append(f"F4 {rd.role}/{e.capability}: level {e.level} out of 1..7")
             if e.capability in seen:
                 fails.append(f"F4 {rd.role}: duplicate capability {e.capability}")
@@ -154,6 +182,7 @@ class Profile:
     id: str
     name: str
     assessments: list[Assessment]
+    malformed_rows: list[int] = field(default_factory=list)  # non-mapping rows, by file index (F5)
 
     @property
     def by_cap(self) -> dict[str, Assessment]:
@@ -165,25 +194,25 @@ def load_profile(path: Path) -> Profile:
     raw = _load(path)
     p = raw.get("profile", {})
     assessments = []
-    for a in raw.get("assessments", []):
+    malformed: list[int] = []
+    for i, a in enumerate(raw.get("assessments", [])):
         if not isinstance(a, dict):
-            continue  # a mangled (non-mapping) row: drop rather than AttributeError
+            malformed.append(i)  # a non-mapping row: F5 surfaces it instead of a silent drop
+            continue
         level = a.get("level")
         # A blank/absent level marks an unassessed capability (the scaffold default): it is
-        # excluded from scoring, never imputed. Only fully-rated rows become assessments.
+        # excluded from scoring, never imputed. Only rows the user has rated (level present)
+        # become assessments; F5 then validates them.
         if level is None or (isinstance(level, str) and not level.strip()):
             continue
-        try:
-            level_val = int(level)
-        except (ValueError, TypeError):
-            level_val = -1  # non-integer rating: keep it so validate_profile (F5) rejects it cleanly
-        # Soft-load required fields (like id/evidence/date) so F5 reports a clean message
+        # Soft-load the remaining fields (capability/evidence/date) so F5 reports a clean message
         # rather than a KeyError traceback on a hand-edited profile.
         assessments.append(Assessment(
-            capability=a.get("capability") or "", level=level_val,
-            evidence=a.get("evidence") or "", date=str(a.get("date") or ""),
+            capability=a.get("capability") or "", level=_to_level(level),
+            evidence=str(a.get("evidence") or ""), date=str(a.get("date") or ""),
         ))
-    return Profile(id=str(p.get("id") or ""), name=str(p.get("name") or ""), assessments=assessments)
+    return Profile(id=str(p.get("id") or ""), name=str(p.get("name") or ""),
+                   assessments=assessments, malformed_rows=malformed)
 
 
 def validate_profile(profile: Profile, *, active_caps: set[str]) -> list[str]:
@@ -194,6 +223,8 @@ def validate_profile(profile: Profile, *, active_caps: set[str]) -> list[str]:
         fails.append(
             f"F5 profile.id {profile.id!r}: must be slug ^[a-z0-9]([a-z0-9-]*[a-z0-9])?$ (becomes a filename)"
         )
+    for i in profile.malformed_rows:
+        fails.append(f"F5 assessment row {i}: not a mapping (fix the YAML structure)")
     seen: set[str] = set()
     for a in profile.assessments:
         if a.capability not in active_caps:
@@ -201,7 +232,9 @@ def validate_profile(profile: Profile, *, active_caps: set[str]) -> list[str]:
         if a.capability in seen:
             fails.append(f"F5 {a.capability}: duplicate assessment")
         seen.add(a.capability)
-        if not (1 <= a.level <= 7):
+        if a.level == INVALID_LEVEL:
+            fails.append(f"F5 {a.capability}: level rating must be a whole number 1..7")
+        elif not (1 <= a.level <= 7):
             fails.append(f"F5 {a.capability}: level {a.level} out of 1..7")
         if not a.evidence.strip():
             fails.append(f"F5 {a.capability}: empty evidence (ratings must be evidence-backed)")
@@ -234,7 +267,9 @@ class SeatScore:
 
     @property
     def rankable(self) -> bool:
-        return self.assessed > 0 and self.completeness == 1.0
+        # Every demanded capability rated (assessed == demanded), stated as an integer compare
+        # rather than `completeness == 1.0` so the intent is plain without float reasoning.
+        return self.assessed > 0 and self.assessed == self.demanded
 
 
 @dataclass
@@ -277,6 +312,8 @@ def _positions(scores: list[SeatScore], key: Callable[[SeatScore], Any]) -> dict
 
 
 def compute_fit(demand: DemandMatrix, profile: Profile, *, include_incomplete: bool = False) -> FitResult:
+    """Rank seats by fit. Assumes validate_public + validate_profile have already passed; scoring
+    does NOT re-validate, so an unvalidated profile (e.g. an INVALID_LEVEL rating) scores garbage."""
     scores = [score_seat(rd, profile) for rd in demand.roles]
     no_data = [s for s in scores if s.assessed == 0]
     scored = [s for s in scores if s.assessed > 0]

@@ -81,6 +81,33 @@ def test_fit_init_then_run_render(tmp_path, monkeypatch):
     assert (pdir / "tester-fit.md").exists()
 
 
+def test_fit_run_aborts_on_invalid_profile(tmp_path, monkeypatch, capsys):
+    # The D7 gate: `fit run` must refuse to score a profile that fails F5 (here, empty evidence),
+    # not rank it anyway. Guards the validate_profile wiring end-to-end through the CLI.
+    import competency_tools.cli as cli
+    pdir = _synthetic_model(tmp_path, monkeypatch)
+    assert cli.main(["fit", "init", "--profile", str(pdir), "--id", "tester", "--name", "Test"]) == 0
+    (pdir / "tester.yaml").write_text(
+        "version: v1\nprofile:\n  id: tester\n  name: Test\nassessments:\n"
+        '  - { capability: CAP-a, level: 5, evidence: "", date: 2026-06-05 }\n', encoding="utf-8")
+    rc = cli.main(["fit", "run", "--profile", str(pdir)])
+    assert rc == 1
+    assert "FIT RUN ABORTED (invalid profile)" in capsys.readouterr().err
+
+
+def test_fit_init_refuses_overwrite(tmp_path, monkeypatch, capsys):
+    # Re-running `fit init` must NOT clobber a user's filled-in self-assessment.
+    import competency_tools.cli as cli
+    pdir = _synthetic_model(tmp_path, monkeypatch)
+    assert cli.main(["fit", "init", "--profile", str(pdir), "--id", "tester", "--name", "Test"]) == 0
+    prof = pdir / "tester.yaml"
+    prof.write_text("MY FILLED-IN PROFILE", encoding="utf-8")   # stand-in for the user's edits
+    rc = cli.main(["fit", "init", "--profile", str(pdir), "--id", "tester", "--name", "Test"])
+    assert rc == 2
+    assert "already exists" in capsys.readouterr().err
+    assert prof.read_text(encoding="utf-8") == "MY FILLED-IN PROFILE"   # bytes untouched
+
+
 def test_fit_run_ambiguous_profiles_errors(tmp_path, monkeypatch, capsys):
     import competency_tools.cli as cli
     pdir = _synthetic_model(tmp_path, monkeypatch)

@@ -53,20 +53,78 @@ def test_load_profile_nonint_level_no_crash(tmp_path):
         encoding="utf-8")
     prof = load_profile(pf)                       # no ValueError
     probs = validate_profile(prof, active_caps={"CAP-ops-risk"})
-    assert any("F5" in p and "level" in p for p in probs)
+    assert any("F5" in p and "whole number" in p for p in probs)
 
 
-def test_load_profile_skips_non_dict_row(tmp_path):
-    # A mangled (non-mapping) assessment row must not AttributeError.
-    from competency_tools.fit import load_profile
+def test_load_profile_float_level_rejected(tmp_path):
+    # A bare YAML float parses as Python float; int(3.5)==3 silently — the rating must NOT be
+    # truncated into a valid level. It becomes the sentinel so F5 names it as a non-whole number.
+    from competency_tools.fit import load_profile, validate_profile
     pf = tmp_path / "p.yaml"
     pf.write_text(
         "version: v1\nprofile:\n  id: t\n  name: T\nassessments:\n"
-        "  - { capability: CAP-x, level: 5, evidence: e, date: 2026-06-05 }\n"
+        "  - { capability: CAP-ops-risk, level: 3.5, evidence: e, date: 2026-06-05 }\n",
+        encoding="utf-8")
+    prof = load_profile(pf)                       # no truncation to 3
+    probs = validate_profile(prof, active_caps={"CAP-ops-risk"})
+    assert any("F5" in p and "whole number" in p for p in probs)
+
+
+def test_load_profile_bool_level_rejected(tmp_path):
+    # YAML `true` parses as Python True; int(True)==1 silently passes the 1..7 range. bool is an
+    # int subclass, so it must be rejected explicitly rather than scored as level 1.
+    from competency_tools.fit import load_profile, validate_profile
+    pf = tmp_path / "p.yaml"
+    pf.write_text(
+        "version: v1\nprofile:\n  id: t\n  name: T\nassessments:\n"
+        "  - { capability: CAP-ops-risk, level: true, evidence: e, date: 2026-06-05 }\n",
+        encoding="utf-8")
+    prof = load_profile(pf)
+    probs = validate_profile(prof, active_caps={"CAP-ops-risk"})
+    assert any("F5" in p and "whole number" in p for p in probs)
+
+
+def test_load_profile_quoted_int_level_ok(tmp_path):
+    # A quoted integer string is a legitimate hand-edit; int("5") genuinely validates → keep it.
+    from competency_tools.fit import load_profile, validate_profile
+    pf = tmp_path / "p.yaml"
+    pf.write_text(
+        "version: v1\nprofile:\n  id: t\n  name: T\nassessments:\n"
+        "  - { capability: CAP-ops-risk, level: \"5\", evidence: e, date: 2026-06-05 }\n",
+        encoding="utf-8")
+    prof = load_profile(pf)
+    assert prof.by_cap["CAP-ops-risk"].level == 5
+    assert validate_profile(prof, active_caps={"CAP-ops-risk"}) == []
+
+
+def test_load_profile_nonstr_evidence_no_crash(tmp_path):
+    # Unquoted `evidence: 2024` parses as int; (2024).strip() would AttributeError in F5. Evidence
+    # is coerced to str at load (like date) so F5 runs cleanly instead of throwing a traceback.
+    from competency_tools.fit import load_profile, validate_profile
+    pf = tmp_path / "p.yaml"
+    pf.write_text(
+        "version: v1\nprofile:\n  id: t\n  name: T\nassessments:\n"
+        "  - { capability: CAP-ops-risk, level: 4, evidence: 2024, date: 2026-06-05 }\n",
+        encoding="utf-8")
+    prof = load_profile(pf)
+    assert prof.by_cap["CAP-ops-risk"].evidence == "2024"
+    assert validate_profile(prof, active_caps={"CAP-ops-risk"}) == []   # no crash; "2024" non-empty
+
+
+def test_load_profile_skips_non_dict_row(tmp_path):
+    # A mangled (non-mapping) assessment row must not AttributeError, AND must not vanish silently:
+    # F5 names the row index so the user isn't told the capability is merely "unassessed".
+    from competency_tools.fit import load_profile, validate_profile
+    pf = tmp_path / "p.yaml"
+    pf.write_text(
+        "version: v1\nprofile:\n  id: t\n  name: T\nassessments:\n"
+        "  - { capability: CAP-ops-risk, level: 5, evidence: e, date: 2026-06-05 }\n"
         "  - just-a-string\n",
         encoding="utf-8")
     prof = load_profile(pf)
-    assert {a.capability for a in prof.assessments} == {"CAP-x"}   # bad row dropped, no crash
+    assert {a.capability for a in prof.assessments} == {"CAP-ops-risk"}   # bad row dropped, no crash
+    probs = validate_profile(prof, active_caps={"CAP-ops-risk"})
+    assert any("F5" in p and "row" in p and "mapping" in p for p in probs)  # surfaced, not silent
 
 
 def test_load_profile_missing_capability_is_soft(tmp_path):

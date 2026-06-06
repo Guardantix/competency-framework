@@ -372,7 +372,7 @@ def _fit(args) -> int:
                 return 2
             prof_path = profile_dir / f"{args.id}.yaml"
         else:
-            # Auto-discover: find the single non-report YAML in the profile dir.
+            # Auto-discover: the single profile YAML in the dir (skip any *-fit.* report artifact).
             candidates = [
                 p for p in (profile_dir.glob("*.yaml") if profile_dir.exists() else [])
                 if not p.stem.endswith("-fit")
@@ -450,7 +450,7 @@ def main(argv: list[str] | None = None) -> int:
     ft.add_argument("action", nargs="?", default="run", choices=["run", "init", "validate"])
     ft.add_argument("--profile", default=None, help="path to the private profile repo/dir")
     ft.add_argument("--name", default=None, help="fit init: display name for the profile")
-    ft.add_argument("--id", default=None, help="fit init: profile id (safe slug)")
+    ft.add_argument("--id", default=None, help="fit init / fit run: profile id (safe slug)")
     ft.add_argument("--render", action="store_true", help="fit run: also write the report")
     ft.add_argument("--include-incomplete", action="store_true",
                     help="fit run: fold incomplete seats into the ranking as a labelled rough read")
