@@ -372,11 +372,10 @@ def _fit(args) -> int:
                 return 2
             prof_path = profile_dir / f"{args.id}.yaml"
         else:
-            # Auto-discover: the single profile YAML in the dir (skip any *-fit.* report artifact).
-            candidates = [
-                p for p in (profile_dir.glob("*.yaml") if profile_dir.is_dir() else [])
-                if not p.stem.endswith("-fit")
-            ]
+            # Auto-discover: the single profile YAML in the dir. The report artifact is `{pid}-fit.md`,
+            # so the `*.yaml` glob already excludes it — no stem filter (a real `*-fit.yaml` profile,
+            # which `fit init --id team-fit` happily creates, must stay discoverable).
+            candidates = list(profile_dir.glob("*.yaml")) if profile_dir.is_dir() else []
             if len(candidates) == 1:
                 prof_path = candidates[0]
             elif len(candidates) > 1:

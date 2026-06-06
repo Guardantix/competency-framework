@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -8,12 +9,18 @@ from typing import Any
 
 import yaml
 
+from .capabilities import _load  # shared yaml.safe_load(...) or {} — single source, avoids drift
+
 _SLUG = re.compile(r"^[a-z0-9]([a-z0-9-]*[a-z0-9])?$")
 _ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
-def _load(path: Path) -> dict:
-    return yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+def _rows(x: Any) -> list[dict]:
+    """Mapping rows from a YAML sequence. A non-mapping row (or a non-list value) is dropped so a
+    hand-edited ladder/demand surfaces as a clean F-check failure (a missing level/role/capability)
+    rather than an AttributeError on `.get` before validate_public ever runs — the structural-error
+    hardening load_profile already gets, extended to the public artifacts."""
+    return [r for r in x if isinstance(r, dict)] if isinstance(x, list) else []
 
 
 INVALID_LEVEL = -1  # a rating that isn't a whole number 1..7; the F-checks reject it cleanly
@@ -61,9 +68,9 @@ def load_ladder(path: Path) -> Ladder:
     levels = [
         LadderLevel(level=_to_level(lvl.get("level")), name=lvl.get("name") or "",
                     descriptor=lvl.get("descriptor") or "")
-        for lvl in raw.get("ladder") or []
+        for lvl in _rows(raw.get("ladder"))
     ]
-    signal_rows = [(s.get("capability") or "", s.get("signal") or "") for s in raw.get("signals") or []]
+    signal_rows = [(s.get("capability") or "", s.get("signal") or "") for s in _rows(raw.get("signals"))]
     return Ladder(version=str(raw.get("version") or ""), levels=levels, signal_rows=signal_rows)
 
 
@@ -101,9 +108,9 @@ def load_demand(path: Path) -> DemandMatrix:
             role=r.get("role") or "",
             entries=[DemandEntry(capability=e.get("capability") or "", level=_to_level(e.get("level")),
                                  rationale=e.get("rationale") or "")
-                     for e in r.get("demand") or []],
+                     for e in _rows(r.get("demand"))],
         )
-        for r in raw.get("roles") or []
+        for r in _rows(raw.get("roles"))
     ]
     return DemandMatrix(version=str(raw.get("version") or ""), roles=roles)
 
@@ -132,7 +139,7 @@ def validate_public(ladder: Ladder, demand: DemandMatrix, *, active_caps: set[st
         fails.append(f"F2 signals: capability {cap} not an active library capability")
     # A doubled signal row last-wins in the derived dict above; the raw rows catch the duplicate.
     sig_cap_list = [c for c, _ in ladder.signal_rows]
-    for cap in sorted({c for c in sig_cap_list if sig_cap_list.count(c) > 1}):
+    for cap in sorted(c for c, n in Counter(sig_cap_list).items() if n > 1):
         fails.append(f"F2 signals: duplicate capability {cap}")
     # Coverage alone is not enough: the ladder must give one *non-empty* evidence signal per active
     # capability (mirrors F1's descriptor / F6's rationale gate), else `fit init` scaffolds blank guidance.
@@ -148,7 +155,7 @@ def validate_public(ladder: Ladder, demand: DemandMatrix, *, active_caps: set[st
         fails.append(f"F4 role-demand: unknown role {role}")
     # A doubled seat collapses in by_role/set; count raw ids so it can't pass and get ranked twice.
     role_ids = [r.role for r in demand.roles]
-    for role in sorted({r for r in role_ids if role_ids.count(r) > 1}):
+    for role in sorted(r for r, n in Counter(role_ids).items() if n > 1):
         fails.append(f"F4 role-demand: duplicate role {role}")
 
     for rd in demand.roles:
@@ -285,13 +292,9 @@ class SeatScore:
     gaps: list[CapGap]
 
     @property
-    def completeness(self) -> float:
-        return self.assessed / self.demanded if self.demanded else 0.0
-
-    @property
     def rankable(self) -> bool:
         # Every demanded capability rated (assessed == demanded), stated as an integer compare
-        # rather than `completeness == 1.0` so the intent is plain without float reasoning.
+        # rather than an assessed/demanded ratio so the intent is plain without float reasoning.
         return self.assessed > 0 and self.assessed == self.demanded
 
 
@@ -353,7 +356,7 @@ def compute_fit(demand: DemandMatrix, profile: Profile, *, include_incomplete: b
         return (s.raw, -s.coverage, s.role)
 
     ranked = sorted(eligible, key=fit_key)
-    pos_fit = _positions(eligible, fit_key)
+    pos_fit = {s.role: i for i, s in enumerate(ranked)}  # ranked is already the fit_key ordering
     pos_raw = _positions(eligible, raw_key)
     divergent = {r for r in pos_fit if pos_fit[r] != pos_raw[r]}
     return FitResult(ranked=ranked, insufficient=deferred, no_data=no_data,
