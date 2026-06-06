@@ -30,6 +30,33 @@ def test_load_profile_shapes():
     assert prof.by_cap["CAP-strategy-translation"].evidence == "Led roadmap X."
 
 
+def test_load_ladder_null_blocks_no_crash(tmp_path):
+    # `ladder:` / `signals:` as explicit YAML nulls parse to None; the loader must coerce to empty
+    # lists (not iterate None) so the validators, not a TypeError traceback, are the failure surface.
+    pf = tmp_path / "ladder.yaml"
+    pf.write_text("version: v1\nladder:\nsignals:\n", encoding="utf-8")
+    lad = load_ladder(pf)
+    assert lad.levels == [] and lad.signal_rows == []
+
+
+def test_load_demand_null_blocks_no_crash(tmp_path):
+    # `roles:` and a role's `demand:` as explicit nulls must not traceback.
+    pf = tmp_path / "demand.yaml"
+    pf.write_text("version: v1\nroles:\n  - role: cio\n    demand:\n", encoding="utf-8")
+    dm = load_demand(pf)
+    assert dm.roles[0].role == "cio" and dm.roles[0].entries == []
+
+
+def test_load_profile_null_blocks_no_crash(tmp_path):
+    # A hand-edited profile with `profile:` / `assessments:` left null must load to empties, not raise
+    # AttributeError (p.get on None) or TypeError (iterating None).
+    from competency_tools.fit import load_profile
+    pf = tmp_path / "profile.yaml"
+    pf.write_text("version: v1\nprofile:\nassessments:\n", encoding="utf-8")
+    prof = load_profile(pf)
+    assert prof.id == "" and prof.name == "" and prof.assessments == []
+
+
 def test_load_profile_skips_blank_level(tmp_path):
     from competency_tools.fit import load_profile
     pf = tmp_path / "p.yaml"

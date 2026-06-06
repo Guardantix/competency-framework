@@ -374,7 +374,7 @@ def _fit(args) -> int:
         else:
             # Auto-discover: the single profile YAML in the dir (skip any *-fit.* report artifact).
             candidates = [
-                p for p in (profile_dir.glob("*.yaml") if profile_dir.exists() else [])
+                p for p in (profile_dir.glob("*.yaml") if profile_dir.is_dir() else [])
                 if not p.stem.endswith("-fit")
             ]
             if len(candidates) == 1:

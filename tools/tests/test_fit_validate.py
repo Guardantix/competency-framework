@@ -112,6 +112,45 @@ def test_f2_rejects_duplicate_signal():
     assert any("F2" in p and "duplicate capability" in p and "CAP-ops-risk" in p for p in probs)
 
 
+def test_f2_rejects_blank_signal():
+    # Coverage isn't enough: an active cap whose signal text is blank passes the "covered" gate but
+    # leaves `fit init` scaffolding empty guidance. F2 must reject the empty signal (like F1/F6 prose).
+    lad, dm = _good()
+    lad.signal_rows = [(c, "" if c == "CAP-ops-risk" else s) for c, s in lad.signal_rows]
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    assert any("F2" in p and "CAP-ops-risk" in p and "empty evidence signal" in p for p in probs)
+
+
+def test_f3_rejects_inactive_demand_cap():
+    # A spine `maps_to` typo/retired id mirrored into demand: demand EQUALS the maps_to union (the F3
+    # set check passes) yet the cap is not active, so the seat would be permanently unrankable. The
+    # gate must reject the non-active demanded cap rather than validate "clean".
+    lad, dm = _good()
+    cio = dm.by_role["cio"]
+    cio.entries.append(type(cio.entries[0])(capability="CAP-retired", level=3, rationale="r"))
+    role_maps = {**ROLE_MAPS, "cio": ROLE_MAPS["cio"] | {"CAP-retired"}}
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=role_maps)
+    assert any("F3" in p and "cio" in p and "CAP-retired" in p and "not an active" in p for p in probs)
+
+
+def test_load_ladder_null_descriptor_clean_f1(tmp_path):
+    # `descriptor:` (explicit YAML null) must surface as a clean F1 message, not an AttributeError on
+    # None.strip() inside validate_public.
+    lad_path = tmp_path / "ladder.yaml"
+    lad_path.write_text(
+        "version: v\nladder:\n"
+        + "".join(f"  - {{ level: {i}, name: L{i}, descriptor: d }}\n" for i in range(1, 7))
+        + "  - { level: 7, name: L7, descriptor: }\n"
+        "signals:\n"
+        "  - { capability: CAP-ops-risk, signal: s }\n"
+        "  - { capability: CAP-strategy-translation, signal: s }\n",
+        encoding="utf-8")
+    lad = load_ladder(lad_path)            # no crash on the null descriptor
+    _, dm = _good()
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    assert any("F1" in p and "empty descriptor" in p for p in probs)
+
+
 def test_f1_rejects_non_whole_ladder_level(tmp_path):
     # A fractional level in the curated ladder must not truncate past F1 — load_ladder uses
     # _to_level, not int(), so 3.5 lands as the sentinel and F1 names it.

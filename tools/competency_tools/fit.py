@@ -59,11 +59,11 @@ class Ladder:
 def load_ladder(path: Path) -> Ladder:
     raw = _load(path)
     levels = [
-        LadderLevel(level=_to_level(lvl.get("level")), name=lvl.get("name", ""),
-                    descriptor=lvl.get("descriptor", ""))
-        for lvl in raw.get("ladder", [])
+        LadderLevel(level=_to_level(lvl.get("level")), name=lvl.get("name") or "",
+                    descriptor=lvl.get("descriptor") or "")
+        for lvl in raw.get("ladder") or []
     ]
-    signal_rows = [(s.get("capability") or "", s.get("signal") or "") for s in raw.get("signals", [])]
+    signal_rows = [(s.get("capability") or "", s.get("signal") or "") for s in raw.get("signals") or []]
     return Ladder(version=str(raw.get("version") or ""), levels=levels, signal_rows=signal_rows)
 
 
@@ -101,9 +101,9 @@ def load_demand(path: Path) -> DemandMatrix:
             role=r.get("role") or "",
             entries=[DemandEntry(capability=e.get("capability") or "", level=_to_level(e.get("level")),
                                  rationale=e.get("rationale") or "")
-                     for e in r.get("demand", [])],
+                     for e in r.get("demand") or []],
         )
-        for r in raw.get("roles", [])
+        for r in raw.get("roles") or []
     ]
     return DemandMatrix(version=str(raw.get("version") or ""), roles=roles)
 
@@ -134,6 +134,11 @@ def validate_public(ladder: Ladder, demand: DemandMatrix, *, active_caps: set[st
     sig_cap_list = [c for c, _ in ladder.signal_rows]
     for cap in sorted({c for c in sig_cap_list if sig_cap_list.count(c) > 1}):
         fails.append(f"F2 signals: duplicate capability {cap}")
+    # Coverage alone is not enough: the ladder must give one *non-empty* evidence signal per active
+    # capability (mirrors F1's descriptor / F6's rationale gate), else `fit init` scaffolds blank guidance.
+    for cap, sig in ladder.signal_rows:
+        if cap in active_caps and not sig.strip():
+            fails.append(f"F2 signals: capability {cap} has an empty evidence signal")
 
     # F4 (role set): demand roles must be exactly the migrated roles, each declared once.
     droles, mroles = set(demand.by_role), set(role_maps)
@@ -166,6 +171,13 @@ def validate_public(ladder: Ladder, demand: DemandMatrix, *, active_caps: set[st
             fails.append(f"F3 {rd.role}: missing demand for mapped capability {cap}")
         for cap in sorted(seen - want):
             fails.append(f"F3 {rd.role}: extra demand capability {cap} not in maps_to union")
+        # A demanded capability must also resolve to an ACTIVE library capability. A spine `maps_to`
+        # typo/retired id mirrored into demand passes the set-equality check above (demand == maps_to
+        # union) yet leaves the seat permanently unrankable, because validate_profile rejects every
+        # assessment for a non-active cap. Catch it here so the public model can't validate "clean"
+        # while quietly demanding a capability nobody can ever satisfy.
+        for cap in sorted(seen - active_caps):
+            fails.append(f"F3 {rd.role}: demand capability {cap} not an active library capability")
     return fails
 
 
@@ -192,10 +204,10 @@ class Profile:
 
 def load_profile(path: Path) -> Profile:
     raw = _load(path)
-    p = raw.get("profile", {})
+    p = raw.get("profile") or {}
     assessments = []
     malformed: list[int] = []
-    for i, a in enumerate(raw.get("assessments", [])):
+    for i, a in enumerate(raw.get("assessments") or []):
         if not isinstance(a, dict):
             malformed.append(i)  # a non-mapping row: F5 surfaces it instead of a silent drop
             continue
