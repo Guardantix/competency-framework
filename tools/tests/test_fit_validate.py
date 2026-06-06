@@ -252,6 +252,46 @@ def test_load_demand_nonmapping_row_clean_f(tmp_path):
     assert any("F3 cio" in p and "CAP-ops-risk" in p for p in probs)
 
 
+def test_load_ladder_nonstring_scalar_prose_no_crash(tmp_path):
+    # A non-string scalar in a public prose field (descriptor: 1, signal: true) must coerce to str at the
+    # loader, not reach the F1/F2 `.strip()` and AttributeError. A scalar that coerces to "" (false/0)
+    # still surfaces the clean empty-field F-check. (PR #62 review.)
+    lad_path = tmp_path / "ladder.yaml"
+    lad_path.write_text(
+        "version: v\nladder:\n"
+        + "".join(f"  - {{ level: {i}, name: L{i}, descriptor: d }}\n" for i in range(1, 7))
+        + "  - { level: 7, name: L7, descriptor: false }\n"   # falsy scalar -> "" -> F1 empty descriptor
+        + "signals:\n"
+        + "".join(f"  - {{ capability: {c}, signal: 1 }}\n" for c in sorted(ACTIVE)),  # truthy -> "1", ok
+        encoding="utf-8")
+    lad = load_ladder(lad_path)            # no AttributeError on the int/bool prose fields
+    _, dm = _good()
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)   # no .strip() crash
+    assert any("F1" in p and "descriptor" in p for p in probs)
+
+
+def test_load_demand_nonstring_scalar_rationale_no_crash(tmp_path):
+    # A non-string scalar rationale (rationale: 42) must coerce to str at the loader, not reach the F6
+    # `.strip()` and AttributeError; a falsy scalar (rationale: 0) coerces to "" and surfaces F6. (PR #62.)
+    dm_path = tmp_path / "demand.yaml"
+    dm_path.write_text(
+        "version: v\nroles:\n"
+        "  - role: cio\n"
+        "    demand:\n"
+        "      - { capability: CAP-strategy-translation, level: 7, rationale: 42 }\n"  # truthy -> '42', ok
+        "      - { capability: CAP-ops-risk, level: 5, rationale: 0 }\n"               # falsy -> '' -> F6
+        "  - role: ciso\n"
+        "    demand:\n"
+        "      - { capability: CAP-strategy-translation, level: 6, rationale: r }\n"
+        "      - { capability: CAP-ops-risk, level: 5, rationale: r }\n",
+        encoding="utf-8")
+    lad, _ = _good()
+    dm = load_demand(dm_path)              # no AttributeError on the int rationale
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)   # no .strip() crash
+    assert any("F6 cio" in p and "CAP-ops-risk" in p for p in probs)           # rationale: 0 -> empty
+    assert not any("F6 cio/CAP-strategy-translation" in p for p in probs)      # rationale: 42 -> '42', fine
+
+
 def test_f5_clean_profile_passes():
     from competency_tools.fit import load_profile, validate_profile
     prof = load_profile(FIX / "mini_profile.yaml")

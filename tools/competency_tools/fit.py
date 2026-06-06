@@ -66,11 +66,15 @@ class Ladder:
 def load_ladder(path: Path) -> Ladder:
     raw = _load(path)
     levels = [
-        LadderLevel(level=_to_level(lvl.get("level")), name=lvl.get("name") or "",
-                    descriptor=lvl.get("descriptor") or "")
+        LadderLevel(level=_to_level(lvl.get("level")), name=str(lvl.get("name") or ""),
+                    descriptor=str(lvl.get("descriptor") or ""))
         for lvl in _rows(raw.get("ladder"))
     ]
-    signal_rows = [(s.get("capability") or "", s.get("signal") or "") for s in _rows(raw.get("signals"))]
+    # str(... or "") (not a bare `or ""`): a non-string scalar (descriptor: 1, signal: true) would
+    # otherwise reach the F1/F2 `.strip()` and AttributeError instead of the advertised F-check —
+    # the same coercion load_profile already applies to evidence/date.
+    signal_rows = [(str(s.get("capability") or ""), str(s.get("signal") or ""))
+                   for s in _rows(raw.get("signals"))]
     return Ladder(version=str(raw.get("version") or ""), levels=levels, signal_rows=signal_rows)
 
 
@@ -105,9 +109,11 @@ def load_demand(path: Path) -> DemandMatrix:
     raw = _load(path)
     roles = [
         RoleDemand(
-            role=r.get("role") or "",
-            entries=[DemandEntry(capability=e.get("capability") or "", level=_to_level(e.get("level")),
-                                 rationale=e.get("rationale") or "")
+            # str(... or "") guards a non-string scalar (rationale: 42) from the F6 `.strip()` — parity
+            # with the ladder loader / load_profile; a bare `or ""` would leave the int and AttributeError.
+            role=str(r.get("role") or ""),
+            entries=[DemandEntry(capability=str(e.get("capability") or ""), level=_to_level(e.get("level")),
+                                 rationale=str(e.get("rationale") or ""))
                      for e in _rows(r.get("demand"))],
         )
         for r in _rows(raw.get("roles"))
