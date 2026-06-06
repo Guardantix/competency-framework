@@ -246,6 +246,7 @@ class Profile:
     assessments: list[Assessment]
     malformed_rows: list[int] = field(default_factory=list)  # non-mapping rows, by file index (F5)
     malformed_header: bool = False  # `profile:` present but not a mapping (e.g. a scalar/list) (F5)
+    malformed_assessments: bool = False  # `assessments:` present but not a list (scalar/mapping) (F5)
 
     @property
     def by_cap(self) -> dict[str, Assessment]:
@@ -261,9 +262,14 @@ def load_profile(path: Path) -> Profile:
     raw_p = raw.get("profile")
     malformed_header = raw_p is not None and not isinstance(raw_p, dict)
     p = raw_p if isinstance(raw_p, dict) else {}
+    # A non-list `assessments:` (`assessments: 1`, or a mapping) is truthy, so `or []` can't catch it
+    # and enumerate() would traceback on a non-iterable / walk a mapping as keys before F5 runs. Coerce
+    # + flag it so F5 names the structural problem cleanly (mirrors the header guard above).
+    raw_a = raw.get("assessments")
+    malformed_assessments = raw_a is not None and not isinstance(raw_a, list)
     assessments = []
     malformed: list[int] = []
-    for i, a in enumerate(raw.get("assessments") or []):
+    for i, a in enumerate(raw_a if isinstance(raw_a, list) else []):
         if not isinstance(a, dict):
             malformed.append(i)  # a non-mapping row: F5 surfaces it instead of a silent drop
             continue
@@ -281,7 +287,7 @@ def load_profile(path: Path) -> Profile:
         ))
     return Profile(id=str(p.get("id") or ""), name=str(p.get("name") or ""),
                    assessments=assessments, malformed_rows=malformed,
-                   malformed_header=malformed_header)
+                   malformed_header=malformed_header, malformed_assessments=malformed_assessments)
 
 
 def validate_profile(profile: Profile, *, active_caps: set[str]) -> list[str]:
@@ -296,6 +302,9 @@ def validate_profile(profile: Profile, *, active_caps: set[str]) -> list[str]:
         fails.append(
             f"F5 profile.id {profile.id!r}: must be slug ^[a-z0-9]([a-z0-9-]*[a-z0-9])?$ (becomes a filename)"
         )
+    if profile.malformed_assessments:
+        fails.append("F5 profile: assessments is not a list — expected a sequence of capability rows "
+                     "(fix the YAML structure)")
     for i in profile.malformed_rows:
         fails.append(f"F5 assessment row {i}: not a mapping (fix the YAML structure)")
     seen: set[str] = set()

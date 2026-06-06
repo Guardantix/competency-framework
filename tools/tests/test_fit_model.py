@@ -71,6 +71,21 @@ def test_load_profile_nonmapping_header_clean_f5(tmp_path):
     assert not any("must be slug" in p for p in probs)   # the precise message supersedes the slug one
 
 
+def test_load_profile_nonlist_assessments_clean_f5(tmp_path):
+    # A non-list `assessments:` block (`assessments: 1`, or a mapping) is truthy, so `or []` can't
+    # catch it; the loader must coerce + flag it so F5 names the structural problem instead of
+    # tracebacking on enumerate() (a scalar) or walking a mapping as keys. (PR #62 review.)
+    from competency_tools.fit import load_profile, validate_profile
+    for block in ("1", "{CAP-a: 5}"):
+        pf = tmp_path / "profile.yaml"
+        pf.write_text(f"version: v1\nprofile:\n  id: t\n  name: T\nassessments: {block}\n",
+                      encoding="utf-8")
+        prof = load_profile(pf)                          # no TypeError / key-walk
+        assert prof.malformed_assessments is True and prof.assessments == []
+        probs = validate_profile(prof, active_caps=set())
+        assert any("F5 profile" in p and "assessments is not a list" in p for p in probs)
+
+
 def test_load_profile_nonmapping_root_no_crash(tmp_path):
     # A profile file whose YAML *document root* is a list/scalar (not just the `profile:` header) must
     # not AttributeError on raw.get: _load coerces a non-mapping root to {}, so the profile loads empty
