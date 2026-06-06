@@ -1,0 +1,44 @@
+version: v1.0
+# Own-voice 1–7 responsibility ladder. The level NUMBERS are the only SFIA anchor; names and
+# descriptors are authored here and reproduce no licensed SFIA text (D2 / Crosswalk Integrity).
+ladder:
+  - { level: 1, name: "Assisted",     descriptor: "Applies the capability on well-scoped tasks with close guidance." }
+  - { level: 2, name: "Developing",   descriptor: "Works the capability semi-independently on familiar problems; escalates the unfamiliar." }
+  - { level: 3, name: "Independent",  descriptor: "Owns the capability for a team or workstream end-to-end under broad direction." }
+  - { level: 4, name: "Leading",      descriptor: "Leads the capability across a function; sets local standards and makes the trade-off calls." }
+  - { level: 5, name: "Accountable",  descriptor: "Accountable for the capability at org scale; advises executives and shapes policy." }
+  - { level: 6, name: "Shaping",      descriptor: "Drives the capability across the enterprise; influences peers and external direction." }
+  - { level: 7, name: "Defining",     descriptor: "Sets enterprise strategy for the capability and defines how it is practised here." }
+signals:
+  # One entry per active CAP-* below. See authoring guidance.
+  - { capability: CAP-strategy-roadmapping, signal: "Owned a multi-year roadmap that survived the board and reallocated real budget." }
+  - { capability: CAP-financial-value, signal: "Ran the function's P&L / unit economics and can show value realized against a stated case." }
+  - { capability: CAP-commercial-monetization, signal: "Designed a pricing or packaging model that demonstrably accelerated revenue or margin capture." }
+  - { capability: CAP-stakeholder-influence, signal: "Shifted a board or C-suite position on a contested decision through structured narrative and data." }
+  - { capability: CAP-talent-workforce, signal: "Built a leadership bench that outlasted the role — promoted from within, reduced regrettable attrition measurably." }
+  - { capability: CAP-operating-model-org, signal: "Redesigned a function's operating model and can trace the change to a measurable efficiency or velocity outcome." }
+  - { capability: CAP-governance-compliance, signal: "Stood up a governance framework that passed regulatory scrutiny or an external audit without material findings." }
+  - { capability: CAP-risk-internal-control, signal: "Ran a risk and internal-control regime that contained an enterprise risk before it became a reportable loss." }
+  - { capability: CAP-responsible-ai-ethics, signal: "Established an AI ethics or fairness review process that blocked or redesigned a deployment with material bias or harm exposure." }
+  - { capability: CAP-data-management, signal: "Delivered data pipelines and governance that turned a data-quality problem into a trusted, reusable asset at scale." }
+  - { capability: CAP-ai-ml-productization, signal: "Shipped a machine-learning or generative-AI capability into production that users depend on and that performs to its stated SLO." }
+  - { capability: CAP-analytics-experimentation, signal: "Ran an A/B or causal experiment that changed a product or operating decision backed by statistically credible results." }
+  - { capability: CAP-architecture, signal: "Authored or ratified an enterprise or solution architecture that governed a major platform choice and held up under delivery." }
+  - { capability: CAP-platform-infrastructure, signal: "Led a cloud migration or platform re-engineering that hit its cost, performance, and security targets." }
+  - { capability: CAP-software-delivery, signal: "Drove a sustained improvement in deployment frequency or lead time — and can show the before and after with DORA (DevOps, Four Keys) metrics." }
+  - { capability: CAP-quality-reliability, signal: "Reduced defect escape rate or improved availability to a named SLO target across a production service." }
+  - { capability: CAP-customer-market-insight, signal: "Identified an unmet market need through structured research that directly informed a funded product or strategy bet." }
+  - { capability: CAP-experience-design, signal: "Led a design initiative that measurably improved task completion, NPS, or error rate for a real user population." }
+  - { capability: CAP-discovery-validation, signal: "Killed or reshaped a significant initiative based on discovery evidence before build cost was committed." }
+  - { capability: CAP-portfolio-lifecycle, signal: "Rationalized a product or application portfolio — retired, consolidated, or modernized items — against a lifecycle and value framework." }
+  - { capability: CAP-roadmap-prioritization, signal: "Sequenced a contested backlog against outcome priorities under real resource constraint and defended the trade-offs to leadership." }
+  - { capability: CAP-operational-excellence, signal: "Re-engineered a core operational process that removed waste and can show the productivity or cost impact." }
+  - { capability: CAP-service-management, signal: "Ran an ITSM-anchored service operation that met agreed SLAs and closed the incident-to-problem loop on systemic issues." }
+  - { capability: CAP-digital-operations-automation, signal: "Automated a significant manual operations workflow and can quantify the capacity or error-rate improvement." }
+  - { capability: CAP-sourcing-vendor, signal: "Negotiated or restructured a major supplier contract and managed the vendor relationship through at least one performance or compliance dispute." }
+  - { capability: CAP-transformation-change, signal: "Led an enterprise transformation program that achieved adoption — not just deployment — and can show the adoption curve." }
+  - { capability: CAP-innovation-emerging-tech, signal: "Evaluated an emerging technology, piloted it under real conditions, and made a fund-or-pass recommendation that held up." }
+  - { capability: CAP-application-security, signal: "Embedded security into the SDLC and can point to a threat-model review or pentest finding cycle that caught issues before release." }
+  - { capability: CAP-data-security-privacy, signal: "Designed or operated a data-protection regime — classification, access controls, PII lifecycle — that satisfied a privacy audit or regulatory review." }
+  - { capability: CAP-threat-security-operations, signal: "Built or ran a detection-and-response capability that caught an active threat and contained it before material impact." }
+  - { capability: CAP-incident-resilience, signal: "Commanded or led the response to a significant incident or outage and restored service within the RTO, then drove the post-incident fixes." }

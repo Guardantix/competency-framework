@@ -294,6 +294,153 @@ def _capabilities(args) -> int:
     return 2
 
 
+def _role_maps_union() -> dict[str, set[str]]:
+    """Each migrated role -> the UNION of its competencies' maps_to (the demand domain, F3)."""
+    return {role: {t for ts in comp_map.values() for t in ts}
+            for role, comp_map in _role_maps().items()}
+
+
+def _fit(args) -> int:
+    import hashlib
+    import os
+
+    from .capabilities import load_library
+    from .fit import (
+        _SLUG,
+        assert_writable,
+        compute_fit,
+        load_demand,
+        load_ladder,
+        load_profile,
+        render_report,
+        resolve_profile_dir,
+        scaffold_profile,
+        validate_profile,
+        validate_public,
+    )
+
+    ladder_path = CAPS / "capability-ladder.yaml"
+    demand_path = CAPS / "role-demand.yaml"
+    lib_path = CAPS / "capability-library.yaml"
+    for p in (ladder_path, demand_path, lib_path):
+        if not p.exists():
+            print(f"fit {args.action}: {p} not found — author the Phase-A model first", file=sys.stderr)
+            return 2
+    active = {c.id for c in load_library(lib_path).active}
+    ladder = load_ladder(ladder_path)
+    demand = load_demand(demand_path)
+
+    if args.action == "validate":
+        problems = validate_public(ladder, demand, active_caps=active, role_maps=_role_maps_union())
+        if problems:
+            print("FIT VALIDATE FAIL:\n  - " + "\n  - ".join(problems))
+            return 1
+        print(f"FIT VALIDATE: PASS ({len(demand.roles)} roles, {len(active)} capabilities)")
+        return 0
+
+    profile_dir = resolve_profile_dir(REPO, args.profile, dict(os.environ))
+
+    if args.action == "init":
+        # The scaffold's guidance is DERIVED from the public model (active caps + ladder signals), so
+        # the model must be clean before we seed a profile from it — else a blank/stale signal or a
+        # broken demand seeds bad evidence guidance the user only discovers at `fit run`. Mirror run's
+        # D7 gate (same one frozen artifact): fail fast on F1–F4/F6 rather than scaffold a bad target.
+        problems = validate_public(ladder, demand, active_caps=active, role_maps=_role_maps_union())
+        if problems:
+            print("FIT INIT ABORTED (public model invalid):\n  - " + "\n  - ".join(problems),
+                  file=sys.stderr)
+            return 1
+        pid = args.id or "self"
+        if not _SLUG.match(pid):
+            print(f"fit init: id {pid!r} must be a slug (lowercase letters/digits/hyphens)", file=sys.stderr)
+            return 2
+        out = profile_dir / f"{pid}.yaml"
+        try:
+            assert_writable(out, profile_dir, REPO)
+        except ValueError as exc:
+            print(f"fit init: {exc}", file=sys.stderr)
+            return 2
+        if out.exists():
+            print(f"fit init: {out} already exists — refusing to overwrite", file=sys.stderr)
+            return 2
+        profile_dir.mkdir(parents=True, exist_ok=True)
+        out.write_text(scaffold_profile(active, ladder, pid, args.name or pid), encoding="utf-8")
+        print(f"fit init: scaffolded {out}")
+        return 0
+
+    if args.action == "run":
+        # Public model must be clean before any private run (D7 — no scoring against a broken target).
+        problems = validate_public(ladder, demand, active_caps=active, role_maps=_role_maps_union())
+        if problems:
+            print("FIT RUN ABORTED (public model invalid):\n  - " + "\n  - ".join(problems), file=sys.stderr)
+            return 1
+        if args.id:
+            if not _SLUG.match(args.id):
+                print(f"fit run: id {args.id!r} must be a slug (lowercase letters/digits/hyphens)",
+                      file=sys.stderr)
+                return 2
+            prof_path = profile_dir / f"{args.id}.yaml"
+        else:
+            # Auto-discover: the single profile YAML in the dir. The report artifact is `{pid}-fit.md`,
+            # so the `*.yaml` glob already excludes it — no stem filter (a real `*-fit.yaml` profile,
+            # which `fit init --id team-fit` happily creates, must stay discoverable).
+            candidates = list(profile_dir.glob("*.yaml")) if profile_dir.is_dir() else []
+            if len(candidates) == 1:
+                prof_path = candidates[0]
+            elif len(candidates) > 1:
+                print(
+                    f"fit run: multiple profiles in {profile_dir} — pass --id to select one: "
+                    + ", ".join(sorted(p.stem for p in candidates)),
+                    file=sys.stderr,
+                )
+                return 2
+            else:
+                prof_path = profile_dir / "self.yaml"
+        if not prof_path.exists():
+            print(f"fit run: no profile at {prof_path} — run `fit init` first", file=sys.stderr)
+            return 2
+        profile = load_profile(prof_path)
+        # A --id selection picks the file by stem; its declared profile.id must match. Otherwise a
+        # hand-edited mismatch (alice.yaml declaring `id: bob`) would render bob-fit.md — clobbering
+        # another profile's report while the CLI looked like it ran alice. Abort rather than silently
+        # redirect the output or mislabel it. (Auto-discover takes no --id and keeps profile.id
+        # authoritative over the filename by design — one profile in the dir, so no cross-clobber.)
+        if args.id and profile.id and profile.id != args.id:
+            print(f"fit run: {prof_path.name} declares profile.id {profile.id!r}, which does not match "
+                  f"the selected --id {args.id!r} — fix the profile's id: or select the right file",
+                  file=sys.stderr)
+            return 2
+        # Use the profile's declared id for output naming (authoritative over the filename).
+        pid = profile.id or prof_path.stem
+        pp = validate_profile(profile, active_caps=active)
+        if pp:
+            print("FIT RUN ABORTED (invalid profile):\n  - " + "\n  - ".join(pp), file=sys.stderr)
+            return 1
+        result = compute_fit(demand, profile, include_incomplete=args.include_incomplete)
+        for s in result.ranked:
+            print(f"{s.role}: fit={s.fit:.2f} raw={s.raw} coverage={s.coverage:.2f}"
+                  + (f"  [incomplete {s.assessed}/{s.demanded} assessed]" if not s.rankable else ""))
+        for s in result.insufficient:
+            print(f"{s.role}: insufficient ({s.demanded - s.assessed}/{s.demanded} unassessed)")
+        for s in result.no_data:
+            print(f"{s.role}: no data (none of its {s.demanded} demanded capabilities assessed)")
+        if args.render:
+            def _h(p):
+                return hashlib.sha256(p.read_bytes()).hexdigest()[:12]
+            prov = {"ladder": _h(ladder_path), "demand": _h(demand_path), "library": _h(lib_path)}
+            report = render_report(result, profile, prov)
+            report_path = profile_dir / f"{pid}-fit.md"
+            try:
+                assert_writable(report_path, profile_dir, REPO)
+            except ValueError as exc:
+                print(f"fit run: {exc}", file=sys.stderr)
+                return 2
+            report_path.write_text(report, encoding="utf-8")
+            print(f"fit run: wrote {report_path}")
+        return 0
+    return 2
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="competency")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -317,6 +464,14 @@ def main(argv: list[str] | None = None) -> int:
     cap.add_argument("--verified-by", default=None, help="verify-anchors: name recorded in the attestation")
     fa = sub.add_parser("facts")
     fa.add_argument("action", choices=["sync", "check"])
+    ft = sub.add_parser("fit")
+    ft.add_argument("action", nargs="?", default="run", choices=["run", "init", "validate"])
+    ft.add_argument("--profile", default=None, help="path to the private profile repo/dir")
+    ft.add_argument("--name", default=None, help="fit init: display name for the profile")
+    ft.add_argument("--id", default=None, help="fit init / fit run: profile id (safe slug)")
+    ft.add_argument("--render", action="store_true", help="fit run: also write the report")
+    ft.add_argument("--include-incomplete", action="store_true",
+                    help="fit run: fold incomplete seats into the ranking as a labelled rough read")
     args = parser.parse_args(argv)
 
     if args.cmd == "capabilities":
@@ -324,6 +479,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "facts":
         return _facts(args)
+
+    if args.cmd == "fit":
+        return _fit(args)
 
     role_yaml = _role_yaml(args.role)
     if args.cmd in ("render", "assemble"):
