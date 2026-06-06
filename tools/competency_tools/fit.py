@@ -195,6 +195,7 @@ class Profile:
     name: str
     assessments: list[Assessment]
     malformed_rows: list[int] = field(default_factory=list)  # non-mapping rows, by file index (F5)
+    malformed_header: bool = False  # `profile:` present but not a mapping (e.g. a scalar/list) (F5)
 
     @property
     def by_cap(self) -> dict[str, Assessment]:
@@ -204,7 +205,12 @@ class Profile:
 
 def load_profile(path: Path) -> Profile:
     raw = _load(path)
-    p = raw.get("profile") or {}
+    # A non-mapping `profile:` header (`profile: tester`, `profile: [tester]`) is truthy, so `or {}`
+    # would not catch it and `p.get(...)` would traceback before F5 runs. Coerce + flag it so F5 names
+    # the structural problem cleanly. An explicit null header (None) is the legit empty case, not malformed.
+    raw_p = raw.get("profile")
+    malformed_header = raw_p is not None and not isinstance(raw_p, dict)
+    p = raw_p if isinstance(raw_p, dict) else {}
     assessments = []
     malformed: list[int] = []
     for i, a in enumerate(raw.get("assessments") or []):
@@ -224,14 +230,19 @@ def load_profile(path: Path) -> Profile:
             evidence=str(a.get("evidence") or ""), date=str(a.get("date") or ""),
         ))
     return Profile(id=str(p.get("id") or ""), name=str(p.get("name") or ""),
-                   assessments=assessments, malformed_rows=malformed)
+                   assessments=assessments, malformed_rows=malformed,
+                   malformed_header=malformed_header)
 
 
 def validate_profile(profile: Profile, *, active_caps: set[str]) -> list[str]:
     """F5: id slug, capability resolution + uniqueness, level range, evidence present,
     date in YYYY-MM-DD format (calendar validity not checked)."""
     fails: list[str] = []
-    if not _SLUG.match(profile.id):
+    if profile.malformed_header:
+        # A coerced non-mapping header zeroes the id; report the structural problem, not a misleading
+        # "id '' must be slug" (the user wrote `profile: tester`, their id isn't what's wrong).
+        fails.append("F5 profile: header is not a mapping — expected id/name keys (fix the YAML structure)")
+    elif not _SLUG.match(profile.id):
         fails.append(
             f"F5 profile.id {profile.id!r}: must be slug ^[a-z0-9]([a-z0-9-]*[a-z0-9])?$ (becomes a filename)"
         )

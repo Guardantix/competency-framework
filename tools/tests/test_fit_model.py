@@ -55,6 +55,20 @@ def test_load_profile_null_blocks_no_crash(tmp_path):
     pf.write_text("version: v1\nprofile:\nassessments:\n", encoding="utf-8")
     prof = load_profile(pf)
     assert prof.id == "" and prof.name == "" and prof.assessments == []
+    assert prof.malformed_header is False   # a null header is the legit empty case, not malformed
+
+
+def test_load_profile_nonmapping_header_clean_f5(tmp_path):
+    # A non-mapping `profile:` header (`profile: tester`) is truthy, so `or {}` can't catch it; the
+    # loader must coerce + flag it so F5 names the structural problem instead of tracebacking on p.get.
+    from competency_tools.fit import load_profile, validate_profile
+    pf = tmp_path / "profile.yaml"
+    pf.write_text("version: v1\nprofile: tester\nassessments: []\n", encoding="utf-8")
+    prof = load_profile(pf)                 # no AttributeError
+    assert prof.malformed_header is True and prof.id == ""
+    probs = validate_profile(prof, active_caps=set())
+    assert any("F5 profile" in p and "not a mapping" in p for p in probs)
+    assert not any("must be slug" in p for p in probs)   # the precise message supersedes the slug one
 
 
 def test_load_profile_skips_blank_level(tmp_path):
