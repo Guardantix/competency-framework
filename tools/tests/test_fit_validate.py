@@ -210,6 +210,48 @@ def test_load_demand_missing_key_clean_f(tmp_path):
     assert probs   # surfaced cleanly (unknown/missing role, extra capability), not a traceback
 
 
+def test_load_ladder_nonmapping_row_clean_f(tmp_path):
+    # A stray non-mapping item under `ladder:` (a hand-edit like `- L7` where a mapping was meant) must
+    # be dropped by the loader, not AttributeError on `.get` before validate_public runs; the resulting
+    # gap surfaces as a clean F1 (a level goes missing) rather than a traceback. (PR #62 review.)
+    lad_path = tmp_path / "ladder.yaml"
+    lad_path.write_text(
+        "version: v\nladder:\n"
+        + "".join(f"  - {{ level: {i}, name: L{i}, descriptor: d }}\n" for i in range(1, 7))
+        + "  - L7\n"   # stray scalar in place of the level-7 mapping
+        + "signals:\n"
+        + "".join(f"  - {{ capability: {c}, signal: s }}\n" for c in sorted(ACTIVE)),
+        encoding="utf-8")
+    lad = load_ladder(lad_path)            # no AttributeError on the scalar row
+    _, dm = _good()
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    assert any("F1" in p for p in probs)   # levels [1..6], need exactly 1..7
+
+
+def test_load_demand_nonmapping_row_clean_f(tmp_path):
+    # A stray non-mapping item under `roles:` or a role's `demand:` (a bare scalar left while editing the
+    # matrix) must be dropped, not AttributeError on `.get`; the gap surfaces via F3/F4 cleanly, not a
+    # traceback before the public gate names the offending seat/capability. (PR #62 review.)
+    dm_path = tmp_path / "demand.yaml"
+    dm_path.write_text(
+        "version: v\nroles:\n"
+        "  - oops\n"                        # stray scalar role row
+        "  - role: cio\n"
+        "    demand:\n"
+        "      - { capability: CAP-strategy-translation, level: 7, rationale: r }\n"
+        "      - badentry\n"                # stray scalar demand entry (drops CAP-ops-risk)
+        "  - role: ciso\n"
+        "    demand:\n"
+        "      - { capability: CAP-strategy-translation, level: 6, rationale: r }\n"
+        "      - { capability: CAP-ops-risk, level: 5, rationale: r }\n",
+        encoding="utf-8")
+    lad, _ = _good()
+    dm = load_demand(dm_path)              # no AttributeError on the scalar rows
+    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
+    # The dropped scalar entry leaves cio short of its maps_to union, named cleanly by F3.
+    assert any("F3 cio" in p and "CAP-ops-risk" in p for p in probs)
+
+
 def test_f5_clean_profile_passes():
     from competency_tools.fit import load_profile, validate_profile
     prof = load_profile(FIX / "mini_profile.yaml")
