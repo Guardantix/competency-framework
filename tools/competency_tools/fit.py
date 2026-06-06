@@ -408,7 +408,9 @@ def render_report(result: FitResult, profile: Profile, provenance: dict[str, str
     for i, s in enumerate(result.ranked, 1):
         note = "⚠ raw/fit order diverges" if s.role in result.divergent_roles else ""
         if not s.rankable:
-            note = (note + " · incomplete rough read").strip(" ·")
+            # Surface completeness (comp_S = assessed/demanded) inline: a rough-read seat scored over
+            # 1 of many demanded caps must not read like an authoritative fit (design §4, legibility).
+            note = (note + f" · incomplete rough read ({s.assessed}/{s.demanded} assessed)").strip(" ·")
         out.append(f"| {i} | {s.role} | {_fmt(s.fit)} | {s.raw} | {_fmt(s.coverage)} | {note} |")
 
     if result.insufficient:
@@ -432,7 +434,11 @@ def render_report(result: FitResult, profile: Profile, provenance: dict[str, str
     if result.ranked or result.insufficient:
         out += ["", "## Per-seat gaps", ""]
         for s in result.ranked:
-            out += _seat_gap_lines(s, s.role)
+            # A rough-read seat folded into the ranking carries its completeness in the heading too,
+            # mirroring the insufficient-block headings — the gap table alone wouldn't show how partial it is.
+            heading = s.role if s.rankable else (
+                f"{s.role} (incomplete — {s.assessed} of {s.demanded} assessed)")
+            out += _seat_gap_lines(s, heading)
         for s in result.insufficient:
             out += _seat_gap_lines(
                 s, f"{s.role} (incomplete — {s.demanded - s.assessed} of {s.demanded} unassessed)")

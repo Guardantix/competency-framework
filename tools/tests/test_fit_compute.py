@@ -121,6 +121,19 @@ def test_render_report_shows_gaps_for_incomplete_seats():
     assert "| C |" in md                        # its unassessed cap C is shown in the gap table
 
 
+def test_render_report_rough_read_surfaces_completeness():
+    # --include-incomplete folds 'broad' (2 of 3 assessed) into the ranking; its row and gap heading
+    # must surface comp_S so a partial fit doesn't read as authoritative (design §4 legibility).
+    from competency_tools.fit import render_report
+    prof = _profile({"A": 5, "B": 5})   # broad needs A,B,C -> incomplete, narrow complete
+    res = compute_fit(_demand(), prof, include_incomplete=True)
+    assert "broad" in {s.role for s in res.ranked}      # folded into the ranking, not insufficient
+    assert res.insufficient == []
+    md = render_report(res, prof, {"ladder": "x", "demand": "y", "library": "z"})
+    assert "incomplete rough read (2/3 assessed)" in md         # completeness in the ranking note
+    assert "broad (incomplete — 2 of 3 assessed)" in md         # and in the per-seat gap heading
+
+
 def test_tie_break_raw_before_role_id():
     # identical fit (1.0) + coverage (0.0), different raw -> lower raw ranks first, beating role id.
     dm = DemandMatrix(version="t", roles=[

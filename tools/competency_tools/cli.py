@@ -401,7 +401,7 @@ def _fit(args) -> int:
         result = compute_fit(demand, profile, include_incomplete=args.include_incomplete)
         for s in result.ranked:
             print(f"{s.role}: fit={s.fit:.2f} raw={s.raw} coverage={s.coverage:.2f}"
-                  + ("  [incomplete]" if not s.rankable else ""))
+                  + (f"  [incomplete {s.assessed}/{s.demanded} assessed]" if not s.rankable else ""))
         for s in result.insufficient:
             print(f"{s.role}: insufficient ({s.demanded - s.assessed}/{s.demanded} unassessed)")
         for s in result.no_data:
