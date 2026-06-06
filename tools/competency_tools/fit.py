@@ -279,10 +279,14 @@ def load_profile(path: Path) -> Profile:
         # become assessments; F5 then validates them.
         if level is None or (isinstance(level, str) and not level.strip()):
             continue
-        # Soft-load the remaining fields (capability/evidence/date) so F5 reports a clean message
-        # rather than a KeyError traceback on a hand-edited profile.
+        # Soft-load the remaining fields so F5 reports a clean message rather than tracebacking on a
+        # hand-edited profile. str(... or "") (not a bare `or ""`) on every text field: a non-string
+        # capability is the sharp one — a list/dict value is UNHASHABLE, so the bare form would reach
+        # validate_profile's `capability in active_caps`/`in seen` and raise `TypeError: unhashable
+        # type` instead of the advertised F5. Coercing it to its str form makes it a clean
+        # "not an active library capability" (parity with evidence/date and the public loaders).
         assessments.append(Assessment(
-            capability=a.get("capability") or "", level=_to_level(level),
+            capability=str(a.get("capability") or ""), level=_to_level(level),
             evidence=str(a.get("evidence") or ""), date=str(a.get("date") or ""),
         ))
     return Profile(id=str(p.get("id") or ""), name=str(p.get("name") or ""),

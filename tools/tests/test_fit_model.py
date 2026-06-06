@@ -207,3 +207,20 @@ def test_load_profile_missing_capability_is_soft(tmp_path):
     prof = load_profile(pf)                       # no KeyError
     probs = validate_profile(prof, active_caps={"CAP-ops-risk"})
     assert any("F5" in p and "not an active" in p for p in probs)
+
+
+def test_load_profile_unhashable_capability_clean_f5(tmp_path):
+    # A hand-edited row whose `capability:` is an UNHASHABLE list/dict must not crash validate_profile
+    # on `capability in active_caps` / `in seen` (TypeError: unhashable type). str(... or "") coerces
+    # it to its str form so F5 reports a clean "not an active library capability". (PR #62 review.)
+    from competency_tools.fit import load_profile, validate_profile
+    for cap in ("[a, b]", "{x: 1}"):
+        pf = tmp_path / "p.yaml"
+        pf.write_text(
+            "version: v1\nprofile:\n  id: t\n  name: T\nassessments:\n"
+            f"  - {{ capability: {cap}, level: 5, evidence: e, date: 2026-06-05 }}\n",
+            encoding="utf-8")
+        prof = load_profile(pf)
+        assert isinstance(prof.assessments[0].capability, str)   # coerced, hashable
+        probs = validate_profile(prof, active_caps={"CAP-ops-risk"})   # no TypeError
+        assert any("F5" in p and "not an active" in p for p in probs)
