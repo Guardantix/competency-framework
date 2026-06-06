@@ -341,6 +341,15 @@ def _fit(args) -> int:
     profile_dir = resolve_profile_dir(REPO, args.profile, dict(os.environ))
 
     if args.action == "init":
+        # The scaffold's guidance is DERIVED from the public model (active caps + ladder signals), so
+        # the model must be clean before we seed a profile from it — else a blank/stale signal or a
+        # broken demand seeds bad evidence guidance the user only discovers at `fit run`. Mirror run's
+        # D7 gate (same one frozen artifact): fail fast on F1–F4/F6 rather than scaffold a bad target.
+        problems = validate_public(ladder, demand, active_caps=active, role_maps=_role_maps_union())
+        if problems:
+            print("FIT INIT ABORTED (public model invalid):\n  - " + "\n  - ".join(problems),
+                  file=sys.stderr)
+            return 1
         pid = args.id or "self"
         if not _SLUG.match(pid):
             print(f"fit init: id {pid!r} must be a slug (lowercase letters/digits/hyphens)", file=sys.stderr)

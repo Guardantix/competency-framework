@@ -95,6 +95,24 @@ def test_fit_run_aborts_on_invalid_profile(tmp_path, monkeypatch, capsys):
     assert "FIT RUN ABORTED (invalid profile)" in capsys.readouterr().err
 
 
+def test_fit_init_aborts_on_invalid_public_model(tmp_path, monkeypatch, capsys):
+    # `fit init` seeds a scaffold from the public model (active caps + ladder signals), so a malformed
+    # model must abort init the same way it aborts `fit run` — not silently write a profile seeded with
+    # blank/stale guidance. Here CAP-a's evidence signal is blanked (trips F2); init must refuse with
+    # rc 1 and leave no profile file behind.
+    import competency_tools.cli as cli
+    pdir = _synthetic_model(tmp_path, monkeypatch)
+    caps = tmp_path / "repo" / "capabilities"
+    (caps / "capability-ladder.yaml").write_text(
+        "version: v1\nladder:\n" + "".join(
+            f"  - {{level: {i}, name: L{i}, descriptor: d}}\n" for i in range(1, 8))
+        + 'signals:\n  - { capability: CAP-a, signal: "" }\n', encoding="utf-8")
+    rc = cli.main(["fit", "init", "--profile", str(pdir), "--id", "tester", "--name", "Test"])
+    assert rc == 1
+    assert "FIT INIT ABORTED (public model invalid)" in capsys.readouterr().err
+    assert not (pdir / "tester.yaml").exists()   # nothing seeded from the bad model
+
+
 def test_fit_init_refuses_overwrite(tmp_path, monkeypatch, capsys):
     # Re-running `fit init` must NOT clobber a user's filled-in self-assessment.
     import competency_tools.cli as cli

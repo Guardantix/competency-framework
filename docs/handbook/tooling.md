@@ -126,7 +126,9 @@ entry carries a non-empty `rationale`.
 
 **`fit init [--profile PATH] [--id ID] [--name NAME]`** — scaffolds a guided blank
 `<id>.yaml` in the profile repo, pre-seeded with all 31 capabilities and their evidence-signal
-comments. Refuses to overwrite an existing profile.
+comments. Validates the public model first (same F1–F4/F6 gate as `fit run`) — since the
+scaffold's guidance is derived from it, init aborts rather than seed a profile from a broken
+model. Refuses to overwrite an existing profile.
 
 **`fit run [--profile PATH] [--render] [--include-incomplete]`** — loads the public scoring
 model (ladder + demand) and the private profile, then ranks the six seats. Fully-assessed seats
