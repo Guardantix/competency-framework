@@ -44,8 +44,11 @@ than per-module:
    private `capabilities._load`. Fix: one public `load_yaml_mapping` in a tiny shared
    module.
 3. **The `ROLES` six-seat tuple has no single source of truth** — duplicated in
-   `facts.py` and `competency_sources.py`. A missed copy fails silently. Fix: define
-   once in `models.py`, import everywhere.
+   `facts.py:12`, `competency_sources.py:9`, and `cli.py:35` (the literal inside
+   `_role_maps()`, which feeds `capabilities validate`/`fit validate` via
+   `_role_maps_union()`). A missed copy fails silently. Fix: define once in
+   `models.py`, import everywhere — including `cli.py`, or the validator stays on a
+   stale role set after an add/remove-role.
 4. **"Monolithic validator bundling many independent checks into one function"** recurs
    in `audit.audit_role`, `qa.check_library`/`check_claim_class`,
    `capabilities._tier_a_inlib`/`_tier_a_external`, and `fit.validate_public`. Each
@@ -170,7 +173,7 @@ parts but forget `_shared`, the exact silent-leak the audit exists to prevent.
 
 ## Facts + sources — facts.py, competency_sources.py
 
-**[important] `facts.py:12 + competency_sources.py:9` — `ROLES` tuple has no single source of truth.** See cross-cutting theme #3. A missed copy fails silently (e.g. `check_library` never inspects the new role's drift). *Refactor:* define once in `models.py`, import in both.
+**[important] `facts.py:12 + competency_sources.py:9 + cli.py:35` — `ROLES` tuple has no single source of truth.** See cross-cutting theme #3. Three live copies: the two `ROLES` constants plus the literal in `cli.py`'s `_role_maps()` (feeds `capabilities validate`/`fit validate`). A missed copy fails silently (e.g. `check_library` never inspects the new role's drift; the CLI validator runs against a stale role set). *Refactor:* define once in `models.py`, import in all three.
 
 **[important] `facts.py:324-378` — `check_library` runs two independent drift passes plus orchestration in one function** (structural delegation → per-role source-presence/drift → per-role fact-token classification). *Refactor:* extract `_check_shared_sources(...)` and `_check_fact_tokens(...)`; each becomes testable with a minimal fixture.
 
