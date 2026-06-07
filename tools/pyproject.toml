@@ -9,7 +9,11 @@ requires-python = ">=3.11"
 dependencies = ["PyYAML>=6.0"]
 
 [tool.setuptools]
-packages = ["competency_tools"]
+# Explicitly list the package AND its subpackages: setuptools does not auto-include
+# subpackages of an explicitly-named package, so the qa/ subpackage (split out of the former
+# qa.py module) must be named here or it is dropped from an installed wheel — `from .qa import …`
+# (qa-prep/report/fix) would then ModuleNotFoundError post-install (PR #86 / Codex review).
+packages = ["competency_tools", "competency_tools.qa"]
 
 [tool.ruff]
 line-length = 110
