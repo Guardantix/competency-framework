@@ -92,7 +92,10 @@ files, no role argument.
 
 **`facts sync`** — stamps each shared source's four managed fields (`title`, `url`, `publisher`,
 `ref_note`) from the library into every `used_by` role's `spine/sources.yaml`, preserving
-comments and the role's own chrome. Fail-closed: aborts (writing nothing) if the library is
+comments and the role's own chrome. It only *fills* an entry that already exists — a missing
+source key is a silent no-op, so a role newly added to a source's `used_by` needs a `- key:` stub
+(carrying its own chrome) in its `sources.yaml` first, else `facts check` fails on the absent entry
+(see [[adding-a-role]]). Fail-closed: aborts (writing nothing) if the library is
 structurally invalid. Idempotent — a no-drift library prints `nothing to update`; otherwise it
 prints the per-role change log. Run it after editing a shared source, then re-render the
 affected roles.

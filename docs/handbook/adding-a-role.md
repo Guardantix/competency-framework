@@ -73,12 +73,17 @@ A new role registers in two places (a third — `facts.py` — only if it touche
 If the role cites a source or fact that's already shared (e.g. the EU AI Act, the NIST AI RMF),
 add it to the **`ROLES`** tuple in **`tools/competency_tools/facts.py`** as well — `facts check`
 validates every `used_by` value against that tuple and scans only those roles for fact tokens, so
-a role left out of it fails `facts check` (unknown role) or has its tokens skipped. Then add the
-role to that entry's `used_by` in **`facts/facts-library.yaml`** and run `competency facts sync`
-so the shared source metadata is stamped into the new role's `spine/sources.yaml`. (A *new*
-role-local source the role introduces alone stays in its own `sources.yaml`; promote it to the
-library only once a second role cites it.) `facts check` verifies the `used_by` ↔ token wiring.
-See [[data-model]] §7.
+a role left out of it fails `facts check` (unknown role) or has its tokens skipped. Then add a
+source **stub** — a `- key: <key>` entry carrying only the role-owned chrome (`confidence`, plus
+`sid`/`marker`/`claim_anchor` if the role uses them) — to the new role's `spine/sources.yaml`, add
+the role to that entry's `used_by` in **`facts/facts-library.yaml`**, and run `competency facts
+sync` to stamp the four managed fields (`title`/`url`/`publisher`/`ref_note`) into the stub.
+**`facts sync` only *fills* an existing entry — a missing key is a silent no-op**
+(`_write_source_fields` returns the file unchanged), so skipping the stub leaves the managed fields
+unwritten and `facts check` fails with `used_by lists <role> but <role>/sources.yaml has no such
+entry`. (A *new* role-local source the role introduces alone stays in its own `sources.yaml`;
+promote it to the library only once a second role cites it.) `facts check` verifies the `used_by` ↔
+token wiring. See [[data-model]] §7.
 
 ## 4. Map the capability layer
 
