@@ -31,6 +31,14 @@ _SID_RESIDUE = re.compile(r"\[S-?\d+\]")
 _FACT_TOKEN_RESIDUE = re.compile(r"\{\{fact:[^}]+\}\}")
 
 
+def texts_of(parts: list[tuple[str, str]]) -> list[str]:
+    """The rendered text of each ``(filename, text)`` part, in order. Lets callers
+    feed ``slice_section`` (and the §-resolution checks) without re-deriving
+    ``[t for _, t in parts]`` — or, for §14, ``texts_of(parts[-1:])`` instead of
+    ``[parts[-1][1]]`` — at every call site."""
+    return [t for _, t in parts]
+
+
 def slice_section(num: int, texts: list[str]) -> str:
     """Return the text of section ``num`` (e.g. 7 or 14), tolerant of role heading
     conventions: ``## Section 7.``, ``# 7)`` (H1), ``## 7)`` (H2), ``### Section 14``.
@@ -165,7 +173,7 @@ def audit_role(role_yaml: Path) -> list[str]:
     #    guard as the ref scan below, so an OMB memo "M-24-10" inside the §7 slice is not
     #    read as DEFINING M-24 (the table form already can't: it requires a closing "|").
     last = rc.kpi_last
-    sec7 = slice_section(rc.kpi_section, [t for _, t in parts])
+    sec7 = slice_section(rc.kpi_section, texts_of(parts))
     defined = {int(x) for x in re.findall(r"\*\*M-0*(\d+)(?![\d-])", sec7)}
     defined |= {int(x) for x in re.findall(r"(?m)^\|\s*M-0*(\d+)\s*\|", sec7)}
     defined |= {int(x) for x in re.findall(r"(?m)^#{1,6}\s+M-0*(\d+)\b(?![\d-])", sec7)}
@@ -202,7 +210,7 @@ def audit_role(role_yaml: Path) -> list[str]:
     entry_id_regex = rc.references.get("entry_id_regex", r"^(\d+)\.\s")
     fail += citation_failures(
         entry_id_regex, rc.source_count,
-        whole, slice_section(rc.references_section, [parts[-1][1]]),
+        whole, slice_section(rc.references_section, texts_of(parts[-1:])),
     )
 
     # 7. CAP-* containment (spec §3.8 guard 1): capability IDs must not leak into board docs
