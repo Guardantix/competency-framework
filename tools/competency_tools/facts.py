@@ -339,10 +339,10 @@ _ANY_FACT_TOKEN = re.compile(r"\{\{fact:[^}]+\}\}")
 _RESOLVABLE_FACT_TOKEN = re.compile(r"^\{\{fact:([a-z][a-z0-9-]*)(:tag)?\}\}$")
 
 
-def check_library(lib: FactsLibrary, repo: Path) -> list[str]:
-    """The drift gate (spec §6.1.3). Structural validity + every role's stamped shared fields
-    match master + bidirectional used_by ↔ (source presence / fact token). Mirrors capabilities A7."""
-    fails = list(validate_library(lib))
+def _check_shared_sources(lib: FactsLibrary, repo: Path, fails: list[str]) -> None:
+    """Per role: every shared source's stamped managed fields match master, and used_by ↔ presence
+    in the role's sources.yaml is bidirectional (a listed role missing the entry, or an unlisted
+    role carrying it, both fail). Caches each role's sources.yaml — only this pass reads them."""
     src_cache: dict[str, dict[str, Source]] = {}
 
     def sources_by_key(role: str) -> dict:
@@ -369,9 +369,11 @@ def check_library(lib: FactsLibrary, repo: Path) -> list[str]:
             elif s.key in by:
                 fails.append(f"source {s.key}: {role} carries this shared key but is not in used_by")
 
-    # Classify every {{fact:...}} token in each role's fact surface (prose + §4 crosswalks): a
-    # resolvable token adds its id to that role's present set; any non-resolvable token (malformed
-    # shape OR unknown id) is flagged, so `facts check` catches what render+audit would, without a render.
+
+def _check_fact_tokens(lib: FactsLibrary, repo: Path, fails: list[str]) -> None:
+    """Classify every {{fact:...}} token in each role's fact surface (prose + §4 crosswalks): a
+    resolvable value token adds its id to that role's present set; any non-resolvable token (malformed
+    shape OR unknown id) is flagged. Then check used_by ↔ value-token presence is bidirectional."""
     fact_ids = {f.id for f in lib.facts}
     present: dict[str, set[str]] = {}   # per role: ids whose VALUE token {{fact:ID}} is rendered
     for role in ROLES:
@@ -393,4 +395,12 @@ def check_library(lib: FactsLibrary, repo: Path) -> list[str]:
             elif role not in f.used_by and is_present:
                 fails.append(f"fact {f.id}: value token present in {role} prose/crosswalks "
                              f"but {role} not in used_by")
+
+
+def check_library(lib: FactsLibrary, repo: Path) -> list[str]:
+    """The drift gate (spec §6.1.3). Structural validity + every role's stamped shared fields
+    match master + bidirectional used_by ↔ (source presence / fact token). Mirrors capabilities A7."""
+    fails = list(validate_library(lib))
+    _check_shared_sources(lib, repo, fails)
+    _check_fact_tokens(lib, repo, fails)
     return fails
