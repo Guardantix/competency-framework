@@ -33,7 +33,9 @@ There is no build step and no app to run. Two operations matter:
 | `make fit-validate` | `cli fit validate` | validate the public assess→match scoring model |
 
 `ROLE` defaults to `cio`; `facts`, `fit`, and `fit-validate` take no `ROLE` (they are
-repo-wide). There is no `make validate` target — run `cli validate <role>` directly.
+repo-wide). Several commands have **no `make` wrapper** — run them via the bare CLI:
+`validate <role>`, `facts sync`, `capabilities build-anchors`, `capabilities verify-anchors`,
+and `fit init`. And `make facts` is **check-only** — it runs `facts check` and never `facts sync`.
 
 ## CLI reference
 
@@ -58,9 +60,11 @@ re-run this after editing the core or a delta fails the suite.
 **`audit <role>`** — the mechanical integrity audit over `output/` and `_shared/*.md`:
 forbidden dashes, banned bare terms (`term_rules`, e.g. DORA), KPI/competency ID resolution,
 citation resolution and §14 range, the tight KPI-phrase→`M-id` binding (driven by each
-metric's `binding_phrase`), legacy citation-token rejection, competency headings, and
-capability-token (`CAP-`) containment. Prints `AUDIT RESULT: PASS` or `AUDIT FAIL:` with the
-list. Part of `make check`.
+metric's `binding_phrase`), legacy citation-token rejection, competency headings,
+capability-token (`CAP-`) containment, and fact-token (`{{fact:…}}`) residue containment. The
+three residue guards — legacy citation token, `CAP-`, and `{{fact:…}}` — are scanned in both
+`output/` **and** `_shared/`; the rest scan `output/` only. Prints `AUDIT RESULT: PASS` or
+`AUDIT FAIL:` with the list. Part of `make check`.
 
 **`validate <role>`** — schema validation of the spine:
 
@@ -112,9 +116,9 @@ deterministic, content-hashed work-list from `spine/sources.yaml` + `prose/*.md`
 source/deep/prose-claim counts.
 
 **`qa-report <role>`** — validates the agent's `_qa-findings.yaml` (input-freshness,
-completeness/exactly-once, evidence incl. the deep tier, anchor uniqueness, date-consistency,
-status↔tag binding, `claim_class`) and renders `_qa-research-report.md`. Prints `PASS` or
-`QA-REPORT FAIL:` with the problems.
+completeness/exactly-once, no-fabrication of work-list ids, well-formed tags, evidence incl. the
+deep tier, anchor uniqueness, date-consistency, status↔tag binding, `claim_class`) and renders
+`_qa-research-report.md`. Prints `PASS` or `QA-REPORT FAIL:` with the problems.
 
 **`qa-fix <role>`** — opt-in, fail-closed, transactional: applies the proposed
 `[Volatile]`/`[UNVERIFIED]` tags into `prose/*.md` and re-renders, restoring prose + output on
@@ -129,21 +133,27 @@ provisional→stable gate). Prints `CAPABILITIES VALIDATE: PASS (<mode>); Tier B
 enforced|deferred`.
 
 **`capabilities build-anchors`** — regenerate `capabilities/anchors-onet.yaml`
-deterministically from the pinned public-domain O\*NET export.
+deterministically from the pinned public-domain O\*NET export. A no-op when the anchor manifest
+declares no O\*NET source (writes nothing, prints `no O*NET source; nothing to do`).
 
 **`capabilities verify-anchors [--refresh] [--sfia-export PATH] [--verified-by NAME]`** —
 **LICENSE-GATED, local only (never in CI).** Verifies the library's SFIA codes + the
-attestation against the licensed SFIA export in the gitignored `capabilities/_sfia-licensed/`;
-`--refresh` rewrites the attestation.
+attestation against the licensed SFIA export in the gitignored `capabilities/_sfia-licensed/`.
+The export path resolves `--sfia-export` > `$SFIA_EXPORT` > the single `*.ttl` in
+`_sfia-licensed/` (it warns and uses the first if several; no export found at all exits `2`).
+`--verified-by` defaults to `$USER`. `--refresh` rewrites the attestation — but fail-closed: it
+still verifies every library anchor against the export and refuses to rewrite if any fail.
 
 Full treatment of the capability layer is in [[capability-layer]].
 
 ### Fit (assess → match)
 
-Commands for the Goal-1 self-assessment and seat-fit engine. Profile-dir resolution order:
-`--profile` flag > `$COMPETENCY_PROFILE_DIR` > sibling `../competency-profile` (relative to the
-repo root). The profile YAML and rendered report live **only** in the separate private repo;
-the write guard prevents any `fit` command from writing inside this tree.
+Commands for the Goal-1 self-assessment and seat-fit engine. `fit` with no action defaults to
+`run` (it prints the ranking; add `--render` to also write the report), so bare `competency fit`
+≡ `fit run`. Profile-dir resolution order: `--profile` flag > `$COMPETENCY_PROFILE_DIR` >
+sibling `../competency-profile` (relative to the repo root). The profile YAML and rendered
+report live **only** in the separate private repo; the write guard prevents any `fit` command
+from writing inside this tree.
 
 **`fit validate`** — structural gate over the public scoring model only (validators F1–F4,
 F6). CI-safe: no profile present required. Checks the ladder has levels 1–7 with non-empty
@@ -153,10 +163,11 @@ capability resolves to an active library capability*; all levels are in range; a
 present; every demand entry carries a non-empty `rationale`.
 
 **`fit init [--profile PATH] [--id ID] [--name NAME]`** — scaffolds a guided blank
-`<id>.yaml` in the profile repo, pre-seeded with all 31 capabilities and their evidence-signal
-comments. Validates the public model first (same F1–F4/F6 gate as `fit run`) — since the
-scaffold's guidance is derived from it, init aborts rather than seed a profile from a broken
-model. Refuses to overwrite an existing profile.
+`<id>.yaml` in the profile repo, pre-seeded with all active capabilities (~31) and their
+evidence-signal comments. Without `--id` it scaffolds `self.yaml` (the default profile).
+Validates the public model first (same F1–F4/F6 gate as `fit run`) — since the scaffold's
+guidance is derived from it, init aborts rather than seed a profile from a broken model.
+Refuses to overwrite an existing profile.
 
 **`fit run [--profile PATH] [--id ID] [--render] [--include-incomplete]`** — loads the public
 scoring model (ladder + demand) and the private profile, then ranks the six seats. Fully-assessed
@@ -186,6 +197,23 @@ the profile leaves `id` blank.
 make fit                   # ≡ fit run --render (from the repo root)
 make fit-validate          # ≡ fit validate (public model gate, CI-safe)
 ```
+
+## Exit codes
+
+Every command returns one of three codes — a scriptable pass/fail/usage triage:
+
+| Code | Meaning | What to fix |
+|---|---|---|
+| `0` | pass | — |
+| `1` | the content failed the gate | the content (the printed `… FAIL:` list), then re-run |
+| `2` | invoked wrong, or a required file/migration is missing | the invocation or the file — not the content |
+
+Exit `1` is a **content verdict** — `AUDIT FAIL`, `VALIDATE FAIL`, `FACTS CHECK FAIL`,
+`QA-REPORT FAIL`, a capability Tier-A/B failure, or an invalid `fit` profile / public model. Exit
+`2` is a **precondition/usage refusal** — an unmigrated role (no authored `maps_to`), a missing
+capability library or Phase-A fit model, a bad `--id` slug, the `fit` write-guard tripping, or an
+ambiguous profile dir (more than one `*.yaml` and no `--id`). In short: `1` means "the framework
+content is wrong," `2` means "the command could not run."
 
 ## The verification path (and the CI caveat)
 

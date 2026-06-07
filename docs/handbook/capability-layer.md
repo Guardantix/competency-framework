@@ -109,10 +109,11 @@ python3 -m competency_tools.cli capabilities verify-anchors   # LICENSE-GATED, l
 - **`capabilities validate [role] [--promote]`** — Tier A always; Tier B per status/flag.
   CI-safe.
 - **`capabilities build-anchors`** — regenerate `anchors-onet.yaml` from the pinned O\*NET
-  export (deterministic; A8 checks it).
+  export (deterministic; A8 checks it). A no-op when the manifest declares no O\*NET source.
 - **`capabilities verify-anchors [--refresh]`** — **license-gated, never in CI**: verify the
   SFIA codes + attestation against the gitignored licensed export; `--refresh` rewrites the
-  attestation.
+  attestation, but fail-closed — it still verifies every library anchor and refuses to rewrite
+  if any fail.
 
 ## Assess → match (Goal 1)
 
