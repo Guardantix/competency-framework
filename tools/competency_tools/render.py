@@ -163,6 +163,18 @@ def apply_facts(text: str, fact_map: dict[str, tuple[str, str]]) -> str:
     return out
 
 
+def _resolve_tokens(text: str, number_map: dict[str, int], fact_map: dict[str, tuple[str, str]]) -> str:
+    """Resolve a rendered piece's inline tokens: citation keys, then fact tokens.
+
+    Order matters and is spelled once here so the §4 crosswalk renderer and the prose
+    loop cannot drift: citations resolve first so a `{cell.source_key}` baked into a §4
+    tag becomes its numeric `[n]` before fact injection runs. Both underlying calls keep
+    their no-silent-failure posture (issue #10); callers wrap this in their own
+    source-context ``ValueError`` (``crosswalks.yaml: …`` / ``<prose-file>: …``).
+    """
+    return apply_facts(apply_citations(text, number_map), fact_map)
+
+
 def normalize_section4(text: str) -> str:
     lines = text.split("\n")
     while lines and _SEC4_HDR.match(lines[0]):
@@ -285,8 +297,7 @@ def render_role(role_yaml: Path) -> list[Path]:
             # §4 crosswalk cell content (target/note/basis_note/tag) is author chrome rendered into
             # the board doc, so fact tokens resolve here too — parity with citations. §14 (the
             # generated reference list) stays citation-only.
-            rendered = apply_citations(render_crosswalks(cw, names, rc.crosswalks), number_map)
-            return apply_facts(rendered, fact_map)
+            return _resolve_tokens(render_crosswalks(cw, names, rc.crosswalks), number_map, fact_map)
         except ValueError as e:  # hardened apply_citations (issue #10); add source context
             raise ValueError(f"crosswalks.yaml: {e}") from e
 
@@ -303,8 +314,7 @@ def render_role(role_yaml: Path) -> list[Path]:
                 if prose_id in part.normalize:
                     piece = normalize_section4(piece)
                 try:
-                    piece = apply_citations(piece, number_map)
-                    piece = apply_facts(piece, fact_map)
+                    piece = _resolve_tokens(piece, number_map, fact_map)
                 except ValueError as e:
                     raise ValueError(f"{rc.prose_path(prose_id).name}: {e}") from e
             pieces.append(piece.rstrip() + "\n")  # body() semantics: uniform single trailing newline
