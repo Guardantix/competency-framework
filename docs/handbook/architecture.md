@@ -1,10 +1,10 @@
 # Architecture
 
-The whole system on one page. Four subsystems turn structured data into board-ready
-documents: the **render pipeline**, the **prompt engine**, the **capability layer**, and the
-**QA system**. This note is the living overview; for *why* each decision was made it links
-back to the design briefs under `docs/architecture/` and the specs under
-`docs/superpowers/specs/`.
+The whole system on one page. Five subsystems turn structured data into board-ready
+documents: the **render pipeline**, the **prompt engine**, the **capability layer**, the
+**shared facts layer**, and the **QA system**. This note is the living overview; for *why* each
+decision was made it links back to the design briefs under `docs/architecture/` and the specs
+under `docs/superpowers/specs/`.
 
 New to the vocabulary? Read [[glossary]] alongside this. For the field-level schema see
 [[data-model]].
@@ -48,6 +48,10 @@ flowchart TD
 
     spine -. "maps_to" .-> caps["capabilities/<br/>role-agnostic capability library<br/>(SFIA 9 / O*NET anchored)"]
 
+    facts["facts/facts-library.yaml<br/>shared cross-role facts + source metadata"]
+    facts -- "{{fact:id}} tokens" --> render
+    facts -. "facts sync (stamps shared source fields)" .-> spine
+
     subgraph qa["QA (two halves)"]
         audit["competency audit {role}<br/>(static integrity)"]
         qaprep["qa-prep → worklist"]
@@ -77,6 +81,11 @@ flowchart TD
   `sources.md`, `style.md`, and (per role) `archetypes.md` / `role-definition.md`. These are
   regenerated from the same spine plus `role.yaml`'s `contract_views` chrome, so the
   contracts can never drift from the YAML.
+
+As it assembles each part, render also resolves two kinds of token: source keys in prose
+become numeric `[n]` citations, and `{{fact:id}}` tokens (in prose *and* the generated Section
+4) become values from the [shared facts layer](#4-the-shared-facts-layer) — a single source of
+truth for cross-role facts (§4 below).
 
 Stable, non-positional IDs are canonical: competencies are `C-01…`, metrics `M-01…`,
 archetypes `A-01…`, and sources are keyed by slug. Numeric `[n]` citations are a *render-time*
@@ -130,14 +139,42 @@ library is the inverse (`seeded_by`). With every role mapped, the library is `st
 stable`. SFIA is license-restricted (only bare codes + a checksummed attestation are
 committed); O\*NET is public-domain and pinned. Full treatment in [[capability-layer]].
 
-## 4. The QA system (two halves)
+## 4. The shared facts layer
+
+`facts/facts-library.yaml` is the single source of truth for the handful of external facts and
+sources that **more than one role cites** — the EU AI Act, the NIST AI RMF, Korn Ferry's public
+structure. It exists so a cross-role fact is verified once, not six times, and so a shared
+source reads identically across every role's §14. It holds two kinds of entry, each carrying a
+`verification` block (`status` live/volatile/unverified + `verified_at` + `evidence`) and a
+`used_by` role list:
+
+- **Shared sources** — a publication cited by ≥2 roles. The library owns the four "what it is"
+  fields (`title`, `url`, `publisher`, `ref_note`); `competency facts sync` (`make facts` runs
+  the *check*, not sync) stamps those into each role's `spine/sources.yaml`, so a role keeps only
+  its own citation chrome (`marker`/`sid`/`confidence`/`claim_anchor`) and the §14 entry cannot
+  drift between roles.
+- **Facts** — a single shared value (e.g. an EU AI Act application date). Prose and the
+  generated Section 4 inject it with a **`{{fact:id}}`** token (the value) or **`{{fact:id:tag}}`**
+  (just the computed verification hedge, e.g. `[Volatile - verified June 2026, reverify before
+  use]`).
+
+Two enforcement points keep it honest. `render.apply_facts` resolves the tokens over prose and
+§4 and **raises on an unknown id**; the `audit`'s fact-token residue guard fails if any
+`{{fact:…}}` survives into `output/` or `_shared/`. The dedicated gate is **`competency facts
+check`** (`make facts`, and part of `make check`): it re-runs the library's structural
+validation, verifies no role's stamped source fields have drifted from master, confirms every
+`{{fact:…}}` token resolves, and checks `used_by` is consistent in both directions (a role in
+`used_by` has the source/value token, and vice-versa). The field-level schema is in
+[[data-model]] (§7).
+
+## 5. The QA system (two halves)
 
 Quality is enforced by two complementary checks:
 
 - **Static integrity — `audit`.** Mechanically checks the rendered output and `_shared/`
   views: forbidden dashes, banned bare terms (e.g. "DORA"), KPI/competency ID resolution,
-  citation resolution, the KPI-phrase→`M-id` binding, and capability-token containment. Part
-  of `make check`.
+  citation resolution, the KPI-phrase→`M-id` binding, fact-token residue, and capability-token
+  containment. Part of `make check`.
 - **Live re-verification — the research-QA agent.** `qa-prep <role>` builds a deterministic,
   hashed work-list from the sources and prose; the `/research-qa` skill dispatches a web
   subagent that re-verifies sources, regulations, and benchmarks live and writes findings;

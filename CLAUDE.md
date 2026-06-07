@@ -20,7 +20,7 @@ not duplicate its narrative here; when something changes, update the relevant no
 the staleness rule). Most relevant for working sessions:
 
 - [Architecture](docs/handbook/architecture.md) — the render pipeline, prompt engine,
-  capability layer, and QA, on one page.
+  capability layer, shared facts layer, and QA, on one page.
 - [Data model](docs/handbook/data-model.md) — every `role.yaml` field and spine schema.
 - [Tooling](docs/handbook/tooling.md) — the full `competency` CLI + `make` reference.
 - [Methodology](docs/handbook/methodology.md) — the research method + the integrity rules.
@@ -61,7 +61,14 @@ root** (the `Makefile` lives at root and each target `cd`s into `tools/`); run t
   `role.yaml`/`spine/*.yaml`/`prose/*.md` and re-render. Section 4 and Section 14 are generated
   from `spine/crosswalks.yaml` and `spine/sources.yaml`. `maps_to` (capability IDs) is never
   rendered into `output/` — `audit` fails if a `CAP-` token leaks into `output/` or `_shared/`.
-- **`make check ROLE=<role>` is the verification gate** (pytest + ruff + audit). **There is no
+- **Shared facts live in `facts/facts-library.yaml`** (cross-role facts + sources cited by ≥2
+  roles). `{{fact:id}}` tokens inject values into prose/§4 (render raises on an unknown id; the
+  audit fails on a leaked token). `facts sync` *owns* the four managed source fields (`title`,
+  `url`, `publisher`, `ref_note`) — **do not hand-edit those for a shared source in a role's
+  `spine/sources.yaml`**; edit the library and re-sync. `facts check` (part of `make check`)
+  fails on drift. See the [data-model note](docs/handbook/data-model.md) §7.
+- **`make check ROLE=<role>` is the verification gate** (pytest + ruff + audit + facts check +
+  fit validate). **There is no
   test CI** — the only Actions workflow is the `@claude` mention bot, though opened PRs also get
   an automated review from the Codex bot (`chatgpt-codex-connector`, a GitHub App, not in
   `.github/workflows/`). Run `make check` locally before every PR. After editing the prompt core/delta, re-run `prompt <role>` (a byte-oracle test

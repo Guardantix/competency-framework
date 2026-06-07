@@ -23,7 +23,7 @@ see [[data-model]].
 3. land the data     spine/*.yaml + prose/*.md + role.yaml
 4. wire the role     ROLES corpus + the capability gate
 5. map capabilities  maps_to on each competency + fold into the library
-6. render + QA        render → audit → validate → capabilities validate → research-qa
+6. render + QA        render → audit → validate → facts check → capabilities validate → research-qa
 7. staleness          CLAUDE.md + handbook + _RUN-SUMMARY in the same branch
 ```
 
@@ -70,6 +70,13 @@ A new role registers in two places:
 - **`tools/competency_tools/cli.py`** — add it to the `_role_maps` role list (so
   `capabilities validate` reads its `maps_to`).
 
+If the role cites a source or fact that's already shared (e.g. the EU AI Act, the NIST AI RMF),
+also add the role to that entry's `used_by` in **`facts/facts-library.yaml`**, then run
+`competency facts sync` so the shared source metadata is stamped into the new role's
+`spine/sources.yaml`. (A *new* role-local source the role introduces alone stays in its own
+`sources.yaml`; promote it to the library only once a second role cites it.) `facts check`
+verifies the `used_by` ↔ token wiring. See [[data-model]] §7.
+
 ## 4. Map the capability layer
 
 Every new competency carries `maps_to: [CAP-…]` into the existing capability library, and the
@@ -88,7 +95,8 @@ make prompt   ROLE=<role>     # assemble the master prompt
 make render   ROLE=<role>     # spine + prose → output/ + _shared/
 make audit    ROLE=<role>     # static integrity
 make capabilities ROLE=<role>                            # Tier A + B (stable)
-make check    ROLE=<role>     # pytest + ruff + audit (the gate)
+make facts                    # shared-facts library gate (if the role touches facts/)
+make check    ROLE=<role>     # pytest + ruff + audit + facts check + fit validate (the gate)
 cd tools && python3 -m competency_tools.cli validate <role>   # spine schema (from tools/)
 ```
 

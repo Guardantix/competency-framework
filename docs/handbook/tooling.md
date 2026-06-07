@@ -14,7 +14,7 @@ write, see [[data-model]]; for first-time setup, [[getting-started]].
 There is no build step and no app to run. Two operations matter:
 
 1. **Regenerate a framework** — `make render ROLE=<role>` (spine + prose → `output/` + `_shared/`).
-2. **Render + verify** — `make check ROLE=<role>` (pytest + ruff + audit).
+2. **Render + verify** — `make check ROLE=<role>` (pytest + ruff + audit + facts check + fit validate).
 
 ## `make` targets
 
@@ -23,14 +23,17 @@ There is no build step and no app to run. Two operations matter:
 | `make render ROLE=<role>` | `cli render <role>` | render the three parts + `_shared/` views |
 | `make prompt ROLE=<role>` | `cli prompt <role>` | assemble the master research prompt |
 | `make audit ROLE=<role>` | `cli audit <role>` | static integrity audit |
-| `make check ROLE=<role>` | `pytest -q && ruff check . && cli audit <role>` | **the verification gate** |
+| `make check ROLE=<role>` | `pytest -q && ruff check . && cli audit <role> && cli facts check && cli fit validate` | **the verification gate** |
+| `make facts` | `cli facts check` | validate shared facts, shared-source drift, and fact-token usage |
 | `make capabilities ROLE=<role>` | `cli capabilities validate <role>` | capability-layer validation |
 | `make qa-prep ROLE=<role>` | `cli qa-prep <role>` | build the live-QA work-list |
 | `make qa-report ROLE=<role>` | `cli qa-report <role>` | validate findings + render the QA report |
 | `make qa-fix ROLE=<role>` | `cli qa-fix <role>` | apply QA tags + re-render (opt-in) |
+| `make fit` | `cli fit run --render` | run the private profile fit engine and write the fit report |
+| `make fit-validate` | `cli fit validate` | validate the public assess→match scoring model |
 
-`ROLE` defaults to `cio`. There is no `make validate` target — run `cli validate <role>`
-directly.
+`ROLE` defaults to `cio`; `facts`, `fit`, and `fit-validate` take no `ROLE` (they are
+repo-wide). There is no `make validate` target — run `cli validate <role>` directly.
 
 ## CLI reference
 
@@ -72,6 +75,27 @@ list. Part of `make check`.
 
 It also prints a **NOTICE** for any source cited next to a claim-shaped figure but left
 `claim_anchor`-untagged (a possible missed external claim — see [[research-qa]]).
+
+### Shared facts
+
+Commands over `facts/facts-library.yaml`, the single source of truth for cross-role facts and
+shared source metadata (see [[data-model]] §7).
+
+**`facts check`** — the drift gate (part of `make check`, and `make facts`). Re-runs the
+library's structural validation (duplicate keys/ids, `used_by` ≥2 known roles, dash-lint, no
+table-breaking chars in a fact `value`, a valid `verification` status/date), then checks that no
+role's stamped source fields have drifted from master, that every `{{fact:…}}` token in each
+role's prose + `crosswalks.yaml` resolves to a library fact, and that `used_by` is consistent in
+both directions (a `used_by` role carries the source / value token, and no other role does).
+Prints `FACTS CHECK: PASS` or `FACTS CHECK FAIL:` with the list. CI-safe — reads only committed
+files, no role argument.
+
+**`facts sync`** — stamps each shared source's four managed fields (`title`, `url`, `publisher`,
+`ref_note`) from the library into every `used_by` role's `spine/sources.yaml`, preserving
+comments and the role's own chrome. Fail-closed: aborts (writing nothing) if the library is
+structurally invalid. Idempotent — a no-drift library prints `nothing to update`; otherwise it
+prints the per-role change log. Run it after editing a shared source, then re-render the
+affected roles.
 
 ### Live research QA
 
@@ -145,14 +169,15 @@ make fit-validate          # ≡ fit validate (public model gate, CI-safe)
 ## The verification path (and the CI caveat)
 
 **There is no test CI.** The only GitHub workflow is `.github/workflows/claude.yml` — the
-`@claude` mention bot. The test suite, `ruff`, and the `audit` run **locally** via
-`make check ROLE=<role>`; `pre-commit` runs **`ruff` only** (lint + format on `tools/`). So
-`make check` is the gate — run it before every PR. Where older notes or commit messages say a
-stale edit "fails CI," read that as **"fails `make check` locally"** (and the prompt byte-oracle
-in the test suite is what catches a forgotten `prompt` re-assembly).
+`@claude` mention bot. The test suite, `ruff`, the `audit`, the shared-`facts check`, and the
+public-model `fit validate` run **locally** via `make check ROLE=<role>`; `pre-commit` runs
+**`ruff` only** (lint + format on `tools/`). So `make check` is the gate — run it before every
+PR. Where older notes or commit messages say a stale edit "fails CI," read that as **"fails
+`make check` locally"** (and the prompt byte-oracle in the test suite is what catches a
+forgotten `prompt` re-assembly).
 
 ```bash
-make check ROLE=cio          # from the repo root: pytest + ruff + audit
+make check ROLE=cio          # from the repo root: pytest + ruff + audit + facts check + fit validate
 cd tools && python3 -m competency_tools.cli validate cio   # from tools/: spine schema (run separately)
 ```
 

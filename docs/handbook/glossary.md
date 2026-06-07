@@ -106,6 +106,15 @@ A locked integrity rule: never write the bare term "DORA". Always "DORA (DevOps,
 for the delivery metrics, or "EU DORA (Digital Operational Resilience Act)" for the
 regulation. Enforced by `audit` via `role.yaml` `term_rules`.
 
+### Fact / facts library (`{{fact:id}}`)
+
+A single cross-role external value (e.g. an EU AI Act application date) single-sourced in
+`facts/facts-library.yaml` and injected into prose and Section 4 with a `{{fact:id}}` token
+(value) or `{{fact:id:tag}}` (its verification hedge). The same library owns the metadata of any
+**shared source** (a publication cited by ≥2 roles), stamping `title`/`url`/`publisher`/`ref_note`
+into each role's `sources.yaml` via `facts sync`. `facts check` (part of `make check`) gates
+drift and token resolution. See [[data-model]] §7 and [[architecture]] §4.
+
 ### Fixpoint
 
 The prompt-engine substitution loop: `{{cfg.*}}`/`{{delta.*}}` placeholders are substituted

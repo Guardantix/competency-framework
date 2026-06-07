@@ -68,7 +68,7 @@ pre-commit install
 Before opening a PR, from the repository root (the `Makefile` `cd`s into `tools/`):
 
 ```bash
-make check ROLE=<role>     # pytest + ruff + audit  — must be green
+make check ROLE=<role>     # pytest + ruff + audit + facts check + fit validate  — must be green
 ```
 
 Run it for any role your change touches (and `cio` as the default proof slice). Where older

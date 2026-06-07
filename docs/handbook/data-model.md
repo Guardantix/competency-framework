@@ -106,6 +106,12 @@ groups:
         confidence: High
 ```
 
+> **Shared sources are owned by the facts library.** When a source is cited by ≥2 roles, its
+> `title` / `url` / `publisher` / `ref_note` are single-sourced in `facts/facts-library.yaml`
+> and stamped into each role's `sources.yaml` by `facts sync` — **do not hand-edit those four
+> fields here for a shared source** (the next `facts check` flags the drift). The role still
+> owns `key`, `confidence`, `verification_note`, `sid`, `marker`, and `claim_anchor`. See §7.
+
 ### 2.2 `kpi-registry.yaml`
 
 `{dora_note, metrics: [Metric], worked_example_suggestions?}`. Each **`Metric`**:
@@ -206,6 +212,9 @@ numeric `[n]` when assembling the parts (the `sid` field decouples that number f
 position where a role needs it). Section 4 is **not** prose — it renders from
 `crosswalks.yaml`.
 
+Prose (and the generated Section 4) may also carry **`{{fact:id}}`** tokens, which render
+resolves from the shared facts library to a single-sourced cross-role value — see §7.
+
 ## 4. Citation conventions
 
 All six roles render inline citations as **numeric `[n]`**. Two per-source variants exist:
@@ -277,6 +286,54 @@ in `capabilities/role-demand.yaml` (public, committed here). The rendered fit re
 
 For the computation and the fit CLI, see [[tooling]] (`fit` section) and
 [[capability-layer]] (Assess → match section).
+
+## 7. Shared facts library (repo-level)
+
+`facts/facts-library.yaml` is **repo-level, not per-role** — the single source of truth for the
+external facts and sources that more than one role cites. Loaded by `facts.load_facts_library`
+into a `FactsLibrary` (`sources`, `facts`). For *why* it exists and the two enforcement points
+(render resolution + the `facts check` gate), see [[architecture]] (§4); the commands are in
+[[tooling]] (Shared facts).
+
+Top-level: `{version, sources: [SharedSource], facts: [Fact]}`.
+
+A **`SharedSource`** is a publication cited by ≥2 roles whose metadata is single-sourced here:
+
+| Field | Req | Purpose |
+|---|---|---|
+| `key` | ✓ | the source slug, matching the `key` in each role's `sources.yaml` |
+| `title`, `url` | ✓ | managed fields stamped into every `used_by` role by `facts sync` |
+| `publisher`, `ref_note` | | the other two managed fields (stamped, blank-clears a stale role value) |
+| `used_by` | ✓ | the roles this source is stamped into (must be ≥2, all valid role slugs) |
+| `verification` | | `{status, verified_at, evidence, fetched_at}` — the verify-once record |
+
+The four **managed fields** (`title`, `url`, `publisher`, `ref_note`) are owned here; a role's
+`sources.yaml` keeps only its own chrome (`confidence`, `sid`, `marker`, `claim_anchor`). `facts
+sync` writes the managed fields into each `used_by` role; `facts check` fails if any have drifted.
+
+A **`Fact`** is a single shared value injected into prose/§4 by token:
+
+| Field | Req | Purpose |
+|---|---|---|
+| `id` | ✓ | the token id — `{{fact:id}}` renders the value, `{{fact:id:tag}}` the verification hedge |
+| `label` | ✓ | human description (not rendered) |
+| `value` | ✓ | the injected text (no `|`/newline — it lands in §4 tables; no exotic/em dashes) |
+| `source` | ✓ | the `SharedSource` key this fact derives from |
+| `used_by` | ✓ | the roles whose prose/§4 carry the value token (≥2; ⊆ the source's `used_by`) |
+| `verification` | | `status` drives the rendered tag: `live` → none, `volatile` → dated hedge (needs `verified_at`), `unverified` → `[UNVERIFIED - confirm before use]` |
+
+```yaml
+facts:
+  - id: eu-ai-act-annex3-date
+    label: "EU AI Act high-risk (Annex III) application date (Digital Omnibus deferral)"
+    value: "2 December 2027"
+    source: eu-ai-act-digital-omnibus
+    used_by: [cio, cto, cpo, ciso, coo, caio]
+    verification:
+      status: volatile
+      verified_at: 2026-06-04
+      evidence: "Digital Omnibus political agreement defers Annex III to 2 December 2027; pending OJ publication."
+```
 
 ## Related
 
