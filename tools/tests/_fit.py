@@ -26,11 +26,11 @@ def signal_rows(pairs) -> str:
     return "".join(f"  - {{ capability: {c}, signal: {s} }}\n" for c, s in pairs)
 
 
-def write_ladder(path: Path, *, levels=_DEFAULT_LEVELS, signals, version: str = "v1") -> Path:
-    """Write a complete ladder YAML (version + valid levels + signals) to `path`; return it. For the
-    valid-baseline integration fixtures; the malformed-ladder unit tests build their text inline."""
+def write_ladder(path: Path, *, levels=_DEFAULT_LEVELS, signals) -> Path:
+    """Write a complete valid ladder YAML (version `v1` + levels + signals) to `path`; return it. For
+    the valid-baseline integration fixtures; the malformed-ladder unit tests build their text inline."""
     path.write_text(
-        f"version: {version}\nladder:\n{ladder_levels(levels)}signals:\n{signal_rows(signals)}",
+        f"version: v1\nladder:\n{ladder_levels(levels)}signals:\n{signal_rows(signals)}",
         encoding="utf-8",
     )
     return path

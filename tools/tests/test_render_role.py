@@ -74,68 +74,45 @@ def test_rendered_parts_have_no_unconverted_citation_keys():
 
 def test_load_role_reads_crosswalks_block(tmp_path):
     """The optional crosswalks: format block loads as a dict; absent -> {}."""
-    import yaml
-
     from competency_tools.config import load_role
-    base = {
-        "id": "r", "title": "R", "version": "v1", "date": "2026-05-29",
-        "anchor": "sfia-9",
-        "kpi_range": {"prefix": "M", "first": 1, "last": 1},
-        "competency_range": {"prefix": "C", "first": 1, "last": 1},
-        "source_count": 0, "forbidden_dashes": ["—"],
-        "parts": [{"file": "p.md", "banner_id": "bn", "prose": ["a"], "normalize": []}],
-        "banners": {"bn": "# R"},
-    }
-    rd = tmp_path / "r-framework"
-    rd.mkdir()
-    (rd / "role.yaml").write_text(yaml.safe_dump(base), encoding="utf-8")
-    assert load_role(rd / "role.yaml").crosswalks == {}
 
-    base["crosswalks"] = {"section_heading": "## 4) Crosswalk Tables", "competency_cell": "{id}"}
-    (rd / "role.yaml").write_text(yaml.safe_dump(base), encoding="utf-8")
-    assert load_role(rd / "role.yaml").crosswalks["competency_cell"] == "{id}"
+    rd = tmp_path / "r-framework"
+    role_yaml = make_role(rd, id="r", title="R")
+    assert load_role(role_yaml).crosswalks == {}
+
+    role_yaml = make_role(
+        rd, id="r", title="R",
+        crosswalks={"section_heading": "## 4) Crosswalk Tables", "competency_cell": "{id}"})
+    assert load_role(role_yaml).crosswalks["competency_cell"] == "{id}"
 
 
 def test_part_tokens_match_any_section_number(tmp_path):
     # A role using §5:crosswalks / §15:generated must dispatch to the crosswalk and
     # references renderers, not be treated as a prose filename.
-    import yaml
-
-    from competency_tools.render import render_role
     role_dir = tmp_path / "x-framework"
-    (role_dir / "spine").mkdir(parents=True)
-    (role_dir / "prose").mkdir()
-    (role_dir / "spine" / "sources.yaml").write_text(
-        "access_date: 2026-06-01\nintro: intro line\n"
-        "groups:\n  - name: G\n    sources:\n"
-        "      - {key: s1, title: T1, publisher: P, url: https://e.com/1}\n",
-        encoding="utf-8",
+    role_yaml = make_role(
+        role_dir,
+        prose={},  # empty prose dir; the part uses §-tokens, not prose filenames
+        spine={
+            "sources.yaml": "access_date: 2026-06-01\nintro: intro line\n"
+            "groups:\n  - name: G\n    sources:\n"
+            "      - {key: s1, title: T1, publisher: P, url: https://e.com/1}\n",
+            "competencies.yaml": "domains:\n  - {id: A, name: D, blurb: b}\n"
+            "competencies:\n"
+            "  - {id: C-01, name: Alpha, domain: A, definition: d, primary_kpi_refs: [M-01]}\n",
+            "crosswalks.yaml": "intro: cw intro\nintegrity_protocol: ''\nclosing: ''\n"
+            "tables:\n  - id: D\n    title: 'Table D'\n    target_header: Std\n"
+            "    preamble: ''\n    load_bearing: ''\n    note_column: false\n"
+            "    cells:\n"
+            "      - {competency: C-01, target: NIST, confidence: High, basis: public-documented}\n",
+        },
+        id="x", title="X", date="2026-06-01", source_count=1,
+        crosswalks={"section_heading": "## Section 5. Crosswalk Tables"},
+        references={"section_heading": "## 15) References"},
+        parts=[{"file": "p1.md", "banner_id": "b", "prose": ["§5:crosswalks", "§15:generated"]}],
+        banners={"b": "BANNER"},
     )
-    (role_dir / "spine" / "competencies.yaml").write_text(
-        "domains:\n  - {id: A, name: D, blurb: b}\n"
-        "competencies:\n  - {id: C-01, name: Alpha, domain: A, definition: d, primary_kpi_refs: [M-01]}\n",
-        encoding="utf-8",
-    )
-    (role_dir / "spine" / "crosswalks.yaml").write_text(
-        "intro: cw intro\nintegrity_protocol: ''\nclosing: ''\n"
-        "tables:\n  - id: D\n    title: 'Table D'\n    target_header: Std\n"
-        "    preamble: ''\n    load_bearing: ''\n    note_column: false\n"
-        "    cells:\n      - {competency: C-01, target: NIST, confidence: High, basis: public-documented}\n",
-        encoding="utf-8",
-    )
-    role = {
-        "id": "x", "title": "X", "version": "v1", "date": "2026-06-01",
-        "anchor": "sfia-9",
-        "kpi_range": {"prefix": "M", "first": 1, "last": 1},
-        "competency_range": {"prefix": "C", "first": 1, "last": 1},
-        "source_count": 1, "forbidden_dashes": ["—"],
-        "crosswalks": {"section_heading": "## Section 5. Crosswalk Tables"},
-        "references": {"section_heading": "## 15) References"},
-        "parts": [{"file": "p1.md", "banner_id": "b", "prose": ["§5:crosswalks", "§15:generated"]}],
-        "banners": {"b": "BANNER"},
-    }
-    (role_dir / "role.yaml").write_text(yaml.safe_dump(role), encoding="utf-8")
-    render_role(role_dir / "role.yaml")
+    render_role(role_yaml)
     out = (role_dir / "output" / "p1.md").read_text(encoding="utf-8")
     assert "## Section 5. Crosswalk Tables" in out  # crosswalk token dispatched
     assert "## 15) References" in out               # references token dispatched
