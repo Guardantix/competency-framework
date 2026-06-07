@@ -1,10 +1,9 @@
 import re
-from pathlib import Path
 
 from competency_tools.render import render_role
-from tests.conftest import make_role
+from tests.conftest import REPO, make_role
 
-CIO = Path(__file__).resolve().parents[2] / "cio-framework"
+CIO = REPO / "cio-framework"
 
 # A citation key that survived rendering: lowercase slug, >=2 chars (mirrors the
 # audit's _UNRESOLVED_CITE; the single-char "[n]" convention placeholder and the
@@ -150,7 +149,7 @@ def test_cto_section14_preserves_primary_secondary_markers():
     # (x37: the EU AI Act Digital Omnibus proposal was added as a primary [P] source.)
     from competency_tools.audit import slice_section
 
-    cto = Path(__file__).resolve().parents[2] / "cto-framework"
+    cto = REPO / "cto-framework"
     written = render_role(cto / "role.yaml")
     part3 = next(p for p in written if "part3" in p.name).read_text(encoding="utf-8")
     sec14 = slice_section(14, [part3])

@@ -7,13 +7,11 @@ seed rows, and the same attestation / O*NET / role-map mini-loaders. This is the
 from __future__ import annotations
 
 from dataclasses import dataclass
-from pathlib import Path
 
 import yaml
 
 from competency_tools.capabilities import SfiaAttestation, load_onet_registry
-
-FIXTURES = Path(__file__).parent / "fixtures"
+from tests.conftest import FIXTURES
 
 
 @dataclass
