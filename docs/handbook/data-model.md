@@ -28,6 +28,14 @@ Loaded by `config.load_role` into `RoleConfig`. Required fields configure identi
 layout; optional fields are per-role rendering knobs that default to cio's house style, so a
 **new role sets almost nothing**.
 
+**Prefer omitting an optional field to blanking it.** Only *some* loaders deliberately coalesce
+an **explicit YAML null** to the typed default — `crosswalks`, the section-number knobs
+(`kpi_section` / `references_section` / `failure_modes_section`), a source's `ref_note`, and
+`qa.run_window_hours` map a present-null to their default. The rest use a plain
+`raw.get(key, default)`, which fills the default only for a *missing* key — a blank value parses
+to `None` and can fault downstream (`term_rules`, `references`, `contract_views`, and a `Part`'s
+`normalize` / `piece_blanks` / `post_banner_blanks`). Omitting the key is always safe.
+
 ### Required
 
 | Field | Type | Purpose |
@@ -37,8 +45,8 @@ layout; optional fields are per-role rendering knobs that default to cio's house
 | `version` | str | e.g. `v1.0` |
 | `date` | str | ISO date, rendered into banners |
 | `anchor` | str | the capability anchor (`sfia-9`) |
-| `kpi_range` | `{prefix, first, last}` | the contiguous KPI ID band (e.g. `{M, 1, 31}`) |
-| `competency_range` | `{prefix, first, last}` | the competency ID band (e.g. `{C, 1, 14}`) |
+| `kpi_range` | `{prefix, first, last}` | the contiguous KPI ID band (e.g. `{M, 1, 31}`); flattens to `kpi_prefix`/`kpi_first`/`kpi_last` on `RoleConfig` |
+| `competency_range` | `{prefix, first, last}` | the competency ID band (e.g. `{C, 1, 14}`); flattens to `comp_prefix`/`comp_first`/`comp_last` |
 | `source_count` | int | number of sources (audit cross-checks the §14 range) |
 | `forbidden_dashes` | list[str] | exotic dash codepoints the audit bans — every role bans horizontal bar `U+2015`, figure dash `U+2012`, minus sign `U+2212`; the plain hyphen, em-dash, and en-dash are allowed |
 | `parts` | list[Part] | the three output parts (see below) |
@@ -48,7 +56,11 @@ Each **`Part`** is `{file, banner_id, prose: [...], normalize: [...]}` plus opti
 `piece_blanks` (blank lines between rendered pieces; default 2, cto uses 1) and
 `post_banner_blanks` (default 1, coo uses 2). The `prose` list names the prose IDs joined
 into the part, in order; a `§N:crosswalks` or `§N:generated` token splices the generated
-Section N (crosswalks / References) at that position. Example (cio Part 1):
+Section N (crosswalks / References) at that position. The `normalize` list names any prose IDs
+whose leading `## Section 4 …` heading `render` rewrites to the canonical
+`## Section 4. Crosswalk Tables` form — a **dormant** affordance for a role that authored §4 as
+prose rather than via the `§N:crosswalks` token. All six roles generate §4 from
+`crosswalks.yaml` and leave `normalize: []`. Example (cio Part 1):
 
 ```yaml
 parts:
@@ -70,12 +82,21 @@ parts:
 | `kpi_section` | int | 7 | section the audit slices for KPI definitions (caio: 8) |
 | `references_section` | int | 14 | References section (caio: 15) |
 | `failure_modes_section` | int | 12 | failure-modes cross-ref in the prompt core (caio: 13) |
+| `qa` | `{volatility_patterns, run_window_hours}` | none / 48 | live research-QA tiering (`qa-prep`/`qa-report`); see [[research-qa]] |
 
 The `references`, `crosswalks`, and the section-number knobs are a **bounded legacy-override
 bridge** frozen by the six committed outputs — they exist so the migrated roles render
 byte-exact; role #7 inherits the cio shape and sets none of them. The knobs table above is the
 human summary; the authoritative semantics live in the code (`config.py` and the renderers
 under `tools/competency_tools/`). See [[roles]] for which role sets what.
+
+The optional **`qa`** block is the one knob that does **not** feed `render` — it tunes the live
+research-QA pass (read by `qa.py`, not `config.load_role`). `qa.volatility_patterns` is a list of
+`{class, match}` regex rules that *extends* the six built-in volatility classes and is tried
+**first**, deciding which sources earn a deep re-verification tier; `qa.run_window_hours` (default
+48) is the date-consistency window `qa-report` enforces. Both are optional — ciso sets
+`volatility_patterns` (PCI DSS / NIST / ISO/IEC version drift); every other role inherits the
+defaults. See [[research-qa]].
 
 ## 2. The spine
 
@@ -183,7 +204,11 @@ Each **`CrosswalkCell`**:
 | `tag` | "" | a literal author-written tag that overrides the generated builder (coo/cpo) |
 
 A `basis: none` cell is the honest empty mapping — it renders the `n/a` / "no public basis"
-trio and must carry no target/confidence/source_key/tag (`validate` enforces this). The
+trio and must carry no target/confidence/source_key/tag (`validate` enforces this). Conversely,
+a **mapped** cell that overrides the generated label with a literal `tag:` must **lead** with the
+bracket label matching its `basis` — `[Public-documented]` for `basis: public-documented`,
+`[Inferred]` for `inferred` (`validate` checks the *leading* clause, so a tag may legitimately
+carry both labels as long as the dominant one agrees with `basis`). The
 Crosswalk Integrity Protocol behind these tags lives in [[methodology]].
 
 ```yaml
@@ -274,7 +299,7 @@ The **`profile`** entity (`<id>.yaml`):
 
 | Field | Purpose |
 |---|---|
-| `id` | safe slug `^[a-z0-9][a-z0-9-]*$` — becomes the filename |
+| `id` | safe slug `^[a-z0-9]([a-z0-9-]*[a-z0-9])?$` (no leading or trailing hyphen) — becomes the filename |
 | `name` | display name |
 | `assessments` | list of `{capability, level, evidence, date}` |
 
@@ -308,14 +333,15 @@ A **`SharedSource`** is a publication cited by ≥2 roles whose metadata is sing
 | `verification` | | `{status, verified_at, evidence, fetched_at}` — the verify-once record |
 
 The four **managed fields** (`title`, `url`, `publisher`, `ref_note`) are owned here; a role's
-`sources.yaml` keeps only its own chrome (`confidence`, `sid`, `marker`, `claim_anchor`). `facts
-sync` writes the managed fields into each `used_by` role; `facts check` fails if any have drifted.
+`sources.yaml` keeps only its own chrome (`confidence`, `verification_note`, `sid`, `marker`,
+`claim_anchor`). `facts sync` writes the managed fields into each `used_by` role; `facts check`
+fails if any have drifted.
 
 A **`Fact`** is a single shared value injected into prose/§4 by token:
 
 | Field | Req | Purpose |
 |---|---|---|
-| `id` | ✓ | the token id — `{{fact:id}}` renders the value, `{{fact:id:tag}}` the verification hedge |
+| `id` | ✓ | the token id — a **lowercase slug** (`[a-z][a-z0-9-]*`; no underscores or caps, matching render's `_FACT_TOKEN`). `{{fact:id}}` renders the value, `{{fact:id:tag}}` the verification hedge. `validate_library` does **not** shape-check the id, so a non-slug id silently fails to render (no token ever matches it) |
 | `label` | ✓ | human description (not rendered) |
 | `value` | ✓ | the injected text. No pipe or newline char (it lands in §4 tables); no em-dash or exotic dashes — **stricter than the §1 `forbidden_dashes` rule** because a value can also inject into Part 2, whose legacy oracle bans the em-dash (`facts.py` `_VALUE_DASHES`; shared-source `title`/`ref_note` render only into §14, so they keep the em-dash) |
 | `source` | ✓ | the `SharedSource` key this fact derives from |
