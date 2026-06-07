@@ -202,6 +202,19 @@ def test_write_source_fields_rejects_multiline_block_scalar():
         _write_source_fields(text, "eu-ai-act", {"ref_note": "new note"})
 
 
+def test_write_source_fields_rejects_block_scalar_with_leading_blank_line():
+    # A block scalar that opens with a blank line must still fail closed: checking only the
+    # immediate next line saw the blank and slipped the guard (gemini-code-assist, PR #92).
+    text = (
+        "groups:\n  - name: S\n    sources:\n"
+        "      - key: eu-ai-act\n        title: T\n"
+        "        ref_note: >\n\n          a long multi-line\n          note that wraps\n"
+        "        url: https://x.example/eu-ai-act\n"
+    )
+    with pytest.raises(ValueError, match="multi-line scalar"):
+        _write_source_fields(text, "eu-ai-act", {"ref_note": "new note"})
+
+
 def test_encode_field_rejects_newline():
     with pytest.raises(ValueError):
         _encode_field("ref_note", "line1\nline2")

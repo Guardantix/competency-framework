@@ -256,13 +256,19 @@ def _entry_bounds(lines: list[str], key: str) -> tuple[int, int, int] | None:
 def _assert_single_line_scalar(
     lines: list[str], found: int, end: int, field_indent: int, label: str
 ) -> None:
-    """Fail closed if the field at `found` is a multi-line (block) scalar: a continuation line
-    (non-blank, indented past `field_indent`, before the entry's `end`) would be orphaned by the
-    single-line rewrite, silently corrupting the file. A plain single-line scalar passes."""
-    if found + 1 < end:
-        nxt = lines[found + 1]
-        if nxt.strip() and (len(nxt) - len(nxt.lstrip(" "))) > field_indent:
+    """Fail closed if the field at `found` is a multi-line (block) scalar. Scan to the first
+    non-blank line within the entry's `end`: indented past `field_indent` it is a continuation (a
+    single-line rewrite would orphan it, silently corrupting the file); at or below `field_indent`
+    it is the next sibling field, so the scalar was single-line. Leading blank lines are skipped —
+    a block scalar may open with them, and checking only `found + 1` let such a scalar slip the
+    guard."""
+    for idx in range(found + 1, end):
+        nxt = lines[idx]
+        if not nxt.strip():
+            continue
+        if (len(nxt) - len(nxt.lstrip(" "))) > field_indent:
             raise ValueError(f"{label}: multi-line scalar not supported by sync")
+        break
 
 
 def _write_source_fields(text: str, key: str, fields: dict[str, str]) -> tuple[str, int]:
