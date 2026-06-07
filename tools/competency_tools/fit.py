@@ -493,11 +493,15 @@ def _fmt(x: float | None) -> str:
     return "—" if x is None else f"{x:.2f}"
 
 
-def _completeness_phrase(seat: SeatScore) -> str:
-    """One framing for a seat's partial coverage — '{assessed} of {demanded} assessed' — shared by
-    the ranking note, the insufficient bullet, and both incomplete gap headings (the four spots that
-    used to hand-build this two ways, half 'assessed' and half 'unassessed'). Higher = more complete,
-    matching the `rankable` (assessed == demanded) ratio."""
+def _completeness_phrase(seat: SeatScore, *, framing: str = "assessed") -> str:
+    """One builder for a seat's partial-coverage phrase, shared by all four spots that used to
+    hand-build it (ranking note, insufficient bullet, both incomplete gap headings). The default
+    `framing="assessed"` ("{assessed} of {demanded} assessed") states the partial basis a rough-read
+    fit was scored over; `framing="unassessed"` ("{unassessed} of {demanded} unassessed") foregrounds
+    the blocking gap for a seat held out of the ranking. Same assessed/unassessed split the inline
+    strings made — now in one place, and matching the `fit run` console summary's framing per case."""
+    if framing == "unassessed":
+        return f"{seat.demanded - seat.assessed} of {seat.demanded} unassessed"
     return f"{seat.assessed} of {seat.demanded} assessed"
 
 
@@ -529,7 +533,7 @@ def _insufficient_block(result: FitResult) -> list[str]:
         return []
     out = ["", "## Insufficient data (held out of ranking)", ""]
     for s in result.insufficient:
-        out.append(f"- **{s.role}** — {_completeness_phrase(s)}")
+        out.append(f"- **{s.role}** — {_completeness_phrase(s, framing='unassessed')}")
     return out
 
 
@@ -558,5 +562,6 @@ def render_report(result: FitResult, profile: Profile, provenance: dict[str, str
             heading = s.role if s.rankable else f"{s.role} (incomplete — {_completeness_phrase(s)})"
             out += _seat_gap_lines(s, heading)
         for s in result.insufficient:
-            out += _seat_gap_lines(s, f"{s.role} (incomplete — {_completeness_phrase(s)})")
+            out += _seat_gap_lines(
+                s, f"{s.role} (incomplete — {_completeness_phrase(s, framing='unassessed')})")
     return "\n".join(out) + "\n"

@@ -95,6 +95,8 @@ def test_render_report_marks_insufficient_data():
     res = compute_fit(_demand(), prof)
     md = render_report(res, prof, {"ladder": "x", "demand": "y", "library": "z"})
     assert "Insufficient data" in md and "broad" in md
+    # held-out seats are framed by what's MISSING (the blocking gap), not what's assessed.
+    assert "**broad** — 1 of 3 unassessed" in md
 
 
 def test_render_report_flags_divergence():
@@ -117,7 +119,7 @@ def test_render_report_shows_gaps_for_incomplete_seats():
     res = compute_fit(_demand(), prof)
     md = render_report(res, prof, {"ladder": "x", "demand": "y", "library": "z"})
     assert "## Per-seat gaps" in md
-    assert "broad (incomplete" in md           # incomplete seat gets a gap table
+    assert "broad (incomplete — 1 of 3 unassessed)" in md   # held-out heading foregrounds the gap
     assert "| C |" in md                        # its unassessed cap C is shown in the gap table
 
 
@@ -160,7 +162,10 @@ def test_fit_and_raw_keys_express_the_sort_policy_directly():
     assert sorted(pair, key=_raw_key)[0].role == "y"   # raw 14 < 30
 
 
-def test_completeness_phrase_is_one_assessed_framing():
+def test_completeness_phrase_assessed_and_unassessed_framings():
+    # One helper, two framings: the ranked rough-read states the basis it scored over ("assessed"),
+    # the held-out seat foregrounds the blocking gap ("unassessed"). Same split, one place.
     from competency_tools.fit import SeatScore, _completeness_phrase
     s = SeatScore("broad", demanded=3, assessed=2, raw=0, fit=None, coverage=None, gaps=[])
     assert _completeness_phrase(s) == "2 of 3 assessed"
+    assert _completeness_phrase(s, framing="unassessed") == "1 of 3 unassessed"
