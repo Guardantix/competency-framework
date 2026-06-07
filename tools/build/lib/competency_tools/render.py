@@ -1,0 +1,325 @@
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+from ._yamlio import merge_cfg
+from .models import CrosswalkCell, Crosswalks, Sources
+
+# The canonical crosswalk format (issue #42: all roles use "## N)" h2 section
+# headings), used as the per-role default so a role that sets no `crosswalks:` block
+# inherits the house style. A role overrides `section_heading` only when its crosswalk
+# section number differs from 4 (e.g. caio's "## 5) Crosswalk Tables").
+_DEFAULT_CROSSWALKS = {
+    "section_heading": "## 4) Crosswalk Tables",
+    "table_heading_prefix": "###",
+    "competency_header": "Competency",
+    "tag_header": "Tag",
+    "competency_cell": "{id} {name}",
+    # Medium abbreviates to Med in the rendered Confidence column; the spine stores the enum.
+    "confidence_display": {"High": "High", "Medium": "Med", "Low": "Low"},
+    # separator_style: "compact" (default, cio/coo/cto) → |---|---|---|---|
+    #                  "padded" → dash run per column = len(header) + 2, for cpo/ciso legacy outputs.
+    "separator_style": "compact",
+}
+
+_MANIFEST = re.compile(r"^\s*===\s*MANIFEST\s*===\s*$", re.M)
+_SEC4_HDR = re.compile(r"^\s*#{2,4}\s*(Section\s+)?4[.:]?\s*Crosswalk Tables\s*$")
+# Any lowercase-slug bracket token is treated as a citation key (uppercase tags
+# like [Inferred]/[UNVERIFIED] and numeric [n] refs are not matched).
+_CITE_KEY = re.compile(r"\[([a-z][a-z0-9-]*)\]")
+# The only lowercase-slug token that is NOT a citation key: "[n]" is the
+# documented citation-style placeholder (the Section 7 convention note). Every
+# other unresolved slug — including a truncated single-char key — must fail
+# fast. audit's _UNRESOLVED_CITE applies the same exemption as a backstop.
+_CITE_PLACEHOLDERS = frozenset({"n"})
+# A positional citation token — a plain numeric [7] or a now-invalid legacy [S-07]/[S7]
+# form (only numeric [n] is produced; any s-id form in canonical prose is an un-migrated
+# or invalid citation). These are the forms _CITE_KEY does NOT match.
+_POSITIONAL_CITE = re.compile(r"\[(?:S-?)?\d+\]")
+
+
+def format_citation(n: int) -> str:
+    """Render a 1-based citation number as the inline token, e.g. 7 -> "[7]"."""
+    return f"[{n}]"
+
+
+_DEFAULT_REF = {
+    "grouped": True,
+    "entry_template": "{n}. {title}, {publisher}. {url} (accessed {date}).",
+    # §14 chrome: the canonical section heading is "## 14) References" (issue #42).
+    # The per-group label still varies across roles (cto bold "**{name}**", cpo bold
+    # butted, cio/ciso "### {name}"), so it stays per-role config; the default group
+    # form reproduces cio. A role overrides `section_heading` only when its References
+    # section number differs from 14 (e.g. caio's "## 15) References").
+    "section_heading": "## 14) References",
+    "group_heading": "### {name}",
+    # Blank lines after each group heading before its entries (cio 1; coo butts entries
+    # directly against the heading -> 0).
+    "group_heading_blanks": 1,
+}
+
+
+def _terminate_title(title: str) -> str:
+    """Ensure a §14 title ends with terminal punctuation, for templates that place
+    ``{title}`` directly before the URL with only a space (cpo/ciso/coo's ``{title} {url}``).
+    Those templates assume the title carries its own trailing period — true for locally
+    authored titles, but NOT for the bare canonical titles synced from the shared facts
+    library (e.g. "... January 2023", "... (Regulation (EU) 2024/1689)"), which would
+    otherwise run straight into the URL. A no-op when the title already ends in sentence
+    punctuation, including a period tucked inside a closing quote/paren ("... Six Sigma.").
+    Templates that own their own separator (cto's ``{title}.``, cio/caio's ``{title},
+    {publisher}.``) keep using ``{title}`` and are unaffected."""
+    s = title.rstrip()
+    if not s or s[-1] in ".!?":
+        return title
+    if len(s) >= 2 and s[-1] in '")\']' and s[-2] in ".!?":
+        return title
+    return s + "."
+
+
+def render_references(sources: Sources, ref_cfg: dict | None = None) -> str:
+    # merge_cfg drops the role block's nulls so e.g. a `group_heading_blanks: null` falls back to
+    # the typed default rather than reaching `[""] * None`. (.get(k, default) would not help — the
+    # key is still present with value None after the role's block is supplied.)
+    cfg = merge_cfg(_DEFAULT_REF, ref_cfg)
+    tmpl, grouped = cfg["entry_template"], cfg["grouped"]
+    lines = [cfg["section_heading"], "", sources.intro]
+    n = 0
+    for group in sources.groups:
+        if grouped:
+            lines += ["", cfg["group_heading"].format(name=group.name)]
+            lines += [""] * cfg["group_heading_blanks"]
+        for src in group.sources:
+            n += 1
+            # {n} is the positional §14 list numeral; {sid} is the source's explicit
+            # citation id (decoupled from position; defaults to {n}); {marker} is the
+            # source's per-entry label ([P]/[S] for cto). A role whose entry_template
+            # omits {sid}/{marker} renders byte-identically to before.
+            entry = tmpl.format(
+                n=n, sid=src.sid if src.sid is not None else n,
+                title=src.title, title_terminated=_terminate_title(src.title),
+                publisher=src.publisher,
+                url=src.url, date=sources.access_date, marker=src.marker,
+            )
+            if src.ref_note:
+                entry += f" {src.ref_note}"
+            lines.append(entry)
+    return "\n".join(lines)
+
+
+def apply_citations(text: str, number_map: dict[str, int]) -> str:
+    """Rewrite ``[source-key]`` tokens to their numeric ``[n]`` citations.
+
+    A lowercase-slug bracket token (see ``_CITE_KEY``) that is neither a known
+    source key nor a documented placeholder (``_CITE_PLACEHOLDERS``) is a
+    misspelled or stale citation; we raise rather than silently passing it
+    through as literal text into the board document (issue #10 — the repo's
+    no-silent-failure posture). ``apply_citations`` is therefore the primary
+    guard; ``audit``'s unresolved-key check remains a backstop.
+    """
+    positional = sorted(set(_POSITIONAL_CITE.findall(text)))
+    if positional:
+        raise ValueError(
+            f"positional citation token(s) must be source keys, not numbers: {positional}"
+        )
+    unknown: set[str] = set()
+
+    def repl(m: re.Match) -> str:
+        key = m.group(1)
+        if key in number_map:
+            return format_citation(number_map[key])
+        if key not in _CITE_PLACEHOLDERS:
+            unknown.add(key)
+        return m.group(0)
+
+    out = _CITE_KEY.sub(repl, text)
+    if unknown:
+        raise ValueError(f"unknown citation key(s) not in sources: {', '.join(sorted(unknown))}")
+    return out
+
+
+# A fact-injection token: {{fact:KEY}} -> the canonical value, {{fact:KEY:tag}} -> the computed
+# status tag (spec §4). Double-brace delimiter is disjoint from [slug] citations and Obsidian
+# [[links]]. Mirrors apply_citations' no-silent-failure posture; audit's _FACT_TOKEN_RESIDUE is the backstop.
+_FACT_TOKEN = re.compile(r"\{\{fact:([a-z][a-z0-9-]*)(?::(tag))?\}\}")
+
+
+def apply_facts(text: str, fact_map: dict[str, tuple[str, str]]) -> str:
+    """Resolve {{fact:KEY}} / {{fact:KEY:tag}} tokens. ``fact_map`` maps id -> (value, tag)."""
+    unknown: set[str] = set()
+
+    def repl(m: re.Match) -> str:
+        fid, mode = m.group(1), m.group(2)
+        if fid not in fact_map:
+            unknown.add(fid)
+            return m.group(0)
+        value, tag = fact_map[fid]
+        return tag if mode == "tag" else value
+
+    out = _FACT_TOKEN.sub(repl, text)
+    if unknown:
+        raise ValueError(f"unknown fact id(s) not in facts-library: {', '.join(sorted(unknown))}")
+    return out
+
+
+def normalize_section4(text: str) -> str:
+    lines = text.split("\n")
+    while lines and _SEC4_HDR.match(lines[0]):
+        lines.pop(0)
+    while lines and lines[0].strip() == "":
+        lines.pop(0)
+    while lines and lines[-1].strip() == "":
+        lines.pop()
+    return "## Section 4. Crosswalk Tables\n\n" + "\n".join(lines)
+
+
+def _crosswalk_tag(cell: CrosswalkCell) -> str:
+    if cell.tag:                       # literal author-written tag (coo/cpo) wins
+        return cell.tag
+    if not cell.mapped:
+        return "no public basis"
+    label = "Public-documented" if cell.basis == "public-documented" else "Inferred"
+    parts = [f"[{label}]"]
+    if cell.source_key:
+        parts.append(f"[{cell.source_key}]")  # -> [n] after apply_citations
+    if cell.basis_note:
+        parts.append(cell.basis_note)
+    return " ".join(parts)
+
+
+def _cell(text: str) -> str:
+    # Cell values are author-editable YAML now, so render owns row integrity: escape the
+    # column delimiter and flatten any embedded newline so a stray "|" (e.g. a target like
+    # "Run | Grow | Transform") or a multi-line value cannot silently corrupt the table.
+    return text.replace("\n", " ").replace("|", "\\|")
+
+
+def _crosswalk_row(cell: CrosswalkCell, comp_names: dict[str, str], note_column: bool, cfg: dict) -> str:
+    """Render one crosswalk table row. cfg keys used: competency_cell, confidence_display."""
+    # Labels are looked up from the competency spine so they cannot drift; an id that
+    # is NOT in the spine is a fail-fast (a silent "" name would ship a blank-named row
+    # when `render` runs without `validate`, which is a separate command). render_role
+    # wraps this in ValueError -> "crosswalks.yaml: ..." context.
+    if cell.competency not in comp_names:
+        raise ValueError(f"crosswalk cell references unknown competency {cell.competency!r}")
+    competency = cfg["competency_cell"].format(id=cell.competency, name=comp_names[cell.competency])
+    target = cell.target if cell.mapped else "no public basis"
+    confidence = cfg["confidence_display"].get(cell.confidence, cell.confidence) if cell.mapped else "n/a"
+    tag = _crosswalk_tag(cell)
+    cols = [competency, target, cell.note, confidence, tag] if note_column else [
+        competency, target, confidence, tag
+    ]
+    return "| " + " | ".join(_cell(c) for c in cols) + " |"
+
+
+def render_crosswalks(cw: Crosswalks, comp_names: dict[str, str], cfg: dict | None = None) -> str:
+    """Render Section 4 from the structured crosswalk spine (keys, not numbers).
+
+    Competency labels are looked up from the competency spine so they cannot drift.
+    `cfg` is the role's `crosswalks:` block; absent -> cio defaults. Empty chrome blocks
+    are dropped so they add no blank lines; the literal `tag` (coo/cpo) overrides the
+    generated builder. Citation keys are mapped to numbers by the caller (apply_citations).
+    """
+    # Top-level keys are a shallow merge over the cio defaults (merge_cfg drops the role block's
+    # nulls so an explicit `key: null` falls back to the default rather than overriding it).
+    cfg = merge_cfg(_DEFAULT_CROSSWALKS, cfg)
+    # confidence_display is merged PER KEY over the default (via merge_cfg, so a `High: null`
+    # override falls back to the default label rather than rendering "None"), so a role overriding
+    # just one confidence label (or none) keeps the others' display rather than dropping omitted
+    # keys to the raw enum. The full-map roles (cto/cpo/ciso) are unaffected — they supply all
+    # three keys, which win identically.
+    cfg["confidence_display"] = merge_cfg(
+        _DEFAULT_CROSSWALKS["confidence_display"], cfg["confidence_display"])
+    blocks: list[str] = [cfg["section_heading"], cw.intro, cw.integrity_protocol]
+    for table in cw.tables:
+        # Note and Confidence column headers are fixed by default; note_header is per-table configurable.
+        if table.note_column:
+            header_cells = [cfg["competency_header"], table.target_header,
+                            table.note_header, "Confidence", cfg["tag_header"]]
+        else:
+            header_cells = [cfg["competency_header"], table.target_header,
+                            "Confidence", cfg["tag_header"]]
+        header = "| " + " | ".join(header_cells) + " |"
+        if cfg["separator_style"] == "padded":
+            # +2: one space padding each side of header text; max(3, …) keeps a short/empty
+            # header from producing fewer than the 3 dashes GFM requires for a valid table.
+            sep = "|" + "|".join("-" * max(3, len(h) + 2) for h in header_cells) + "|"
+        else:
+            sep = "|" + "|".join("---" for _ in header_cells) + "|"
+        rows = [_crosswalk_row(c, comp_names, table.note_column, cfg) for c in table.cells]
+        table_md = "\n".join([header, sep, *rows])
+        blocks += [f"{cfg['table_heading_prefix']} {table.title}", table.preamble, table_md,
+                   table.postamble, table.load_bearing]
+    blocks.append(cw.closing)
+    # Drop empty chrome (integrity_protocol/closing/postamble a role omits) so the join
+    # never emits a stray blank block; table rows and headings are always non-empty.
+    return "\n\n".join(b.strip() for b in blocks if b and b.strip())
+
+
+def read_prose(path: Path) -> str:
+    txt = Path(path).read_text(encoding="utf-8")
+    m = _MANIFEST.search(txt)
+    if m:
+        txt = txt[: m.start()]
+    return txt.rstrip() + "\n"
+
+
+def render_role(role_yaml: Path) -> list[Path]:
+    from .config import load_role
+    from .models import load_competencies, load_crosswalks, load_sources
+    from .shared_views import write_shared_views
+
+    rc = load_role(role_yaml)
+    sources = load_sources(rc.spine_path("sources.yaml"))
+    number_map = sources.number_map()
+
+    from .facts import fact_render_map, load_facts_library
+    lib_path = role_yaml.parents[1] / "facts" / "facts-library.yaml"
+    fact_map = fact_render_map(load_facts_library(lib_path)) if lib_path.exists() else {}
+
+    def render_section4() -> str:
+        cw = load_crosswalks(rc.spine_path("crosswalks.yaml"))
+        names = {c.id: c.name for c in load_competencies(rc.spine_path("competencies.yaml")).competencies}
+        try:
+            # §4 crosswalk cell content (target/note/basis_note/tag) is author chrome rendered into
+            # the board doc, so fact tokens resolve here too — parity with citations. §14 (the
+            # generated reference list) stays citation-only.
+            rendered = apply_citations(render_crosswalks(cw, names, rc.crosswalks), number_map)
+            return apply_facts(rendered, fact_map)
+        except ValueError as e:  # hardened apply_citations (issue #10); add source context
+            raise ValueError(f"crosswalks.yaml: {e}") from e
+
+    written: list[Path] = []
+    for part in rc.parts:
+        pieces: list[str] = []
+        for prose_id in part.prose:
+            if prose_id.startswith("§") and prose_id.endswith(":generated"):
+                piece = render_references(sources, rc.references)
+            elif prose_id.startswith("§") and prose_id.endswith(":crosswalks"):
+                piece = render_section4()
+            else:
+                piece = read_prose(rc.prose_path(prose_id))
+                if prose_id in part.normalize:
+                    piece = normalize_section4(piece)
+                try:
+                    piece = apply_citations(piece, number_map)
+                    piece = apply_facts(piece, fact_map)
+                except ValueError as e:
+                    raise ValueError(f"{rc.prose_path(prose_id).name}: {e}") from e
+            pieces.append(piece.rstrip() + "\n")  # body() semantics: uniform single trailing newline
+        # Spacing is config-driven, defaulting to cio. Each piece already ends with one
+        # "\n", so N blank lines between pieces is a join separator of N "\n"s; N blank
+        # lines after the (rstripped) banner is "\n" * (N + 1).
+        sep = "\n" * part.piece_blanks
+        banner_sep = "\n" * (part.post_banner_blanks + 1)
+        doc = rc.banners[part.banner_id].rstrip("\n") + banner_sep + sep.join(pieces)
+        out = rc.output_path(part.file)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(doc.rstrip() + "\n", encoding="utf-8")
+        written.append(out)
+    # The _shared/*.md contract views are rendered VIEWS of the same spine, so a
+    # single `render` keeps them from drifting (spec §4). The board parts remain
+    # the hard oracle and the sole return value.
+    write_shared_views(rc)
+    return written

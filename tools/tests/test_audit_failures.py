@@ -8,9 +8,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import yaml
-
 from competency_tools.audit import _FACT_TOKEN_RESIDUE, audit_role
+from tests.conftest import make_role
 
 _BASE_ROLE = {
     "id": "t",
@@ -44,12 +43,10 @@ _VALID = """# T
 
 
 def _role(tmp_path: Path, body: str, **overrides) -> Path:
-    cfg = {**_BASE_ROLE, **overrides}
-    (tmp_path / "output").mkdir(parents=True, exist_ok=True)
-    (tmp_path / "output" / "part1.md").write_text(body, encoding="utf-8")
-    role_yaml = tmp_path / "role.yaml"
-    role_yaml.write_text(yaml.safe_dump(cfg), encoding="utf-8")
-    return role_yaml
+    # The audit fixtures are pre-rendered: one output part + a role.yaml, no spine/prose. The
+    # shared factory writes both; _BASE_ROLE carries this suite's distinct shape (two metrics,
+    # both em-dashes forbidden, a DORA term rule, a single `part1.md` part).
+    return make_role(tmp_path, output={"part1.md": body}, **{**_BASE_ROLE, **overrides})
 
 
 def test_baseline_valid_document_passes(tmp_path):

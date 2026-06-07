@@ -1,0 +1,246 @@
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+from .config import load_role
+from .render import _CITE_PLACEHOLDERS
+
+# A citation key that survived rendering (any lowercase slug). Any match did not
+# resolve to a source in sources.yaml and would leak into the board document.
+# The single documented exception is the "[n]" citation-convention placeholder
+# (_CITE_PLACEHOLDERS); every other slug — including a truncated single-char key
+# — is flagged. Mirrors render.apply_citations so the two guards stay in lockstep.
+_UNRESOLVED_CITE = re.compile(r"\[([a-z][a-z0-9-]*)\]")
+
+# A legacy S-ID citation token ([S-07] s-id-padded, [S7] s-id-bare). Every role now
+# renders numeric [n]; any uppercase-S id form in a board document or contract view is
+# an un-migrated or hand-edited stale citation. _UNRESOLVED_CITE covers the lowercase
+# [s-07] form; this is the uppercase-S complement. render.apply_citations rejects the
+# same shape (_POSITIONAL_CITE) but only on re-render — not on a stale committed file
+# or a manual edit, which is exactly what the audit gate reads. The digit is required,
+# so cto's bare [P]/[S] §14 markers and valid numeric [n] are not matched.
+_SID_RESIDUE = re.compile(r"\[S-?\d+\]")
+
+# An unresolved fact token surviving into a rendered part or contract view (render.apply_facts
+# substitutes them; a residue means render did not run or was hand-edited). DELIBERATELY broader
+# than render._FACT_TOKEN (`[^}]+`, not `[a-z…]`): a mixed-case/malformed typo like {{fact:Foo}}
+# won't match render's strict token (render neither resolves nor raises on it) and would otherwise
+# ship silently — the backstop must catch ANY {{fact:...}} residue. Same posture as the CAP-*/S-ID guards.
+_FACT_TOKEN_RESIDUE = re.compile(r"\{\{fact:[^}]+\}\}")
+
+
+def slice_section(num: int, texts: list[str]) -> str:
+    """Return the text of section ``num`` (e.g. 7 or 14), tolerant of role heading
+    conventions: ``## Section 7.``, ``# 7)`` (H1), ``## 7)`` (H2), ``### Section 14``.
+    The slice ends at the next heading of the SAME-OR-SHALLOWER level, so ``### 7.1``
+    subsections stay inside §7 while the next sibling (``# 8)`` / ``## 8)`` /
+    ``## Section 8.``) ends it. §14, being the last section, runs to end-of-text.
+
+    Section 14 is sliced before counting reference entries so numbered lists elsewhere
+    (the §8 action plan, the §11 deck outline, ...) are not miscounted; Section 7 is
+    sliced so a metric counts as 'defined' only when bolded in §7 itself.
+    """
+    head = re.compile(rf"(?m)^(#{{1,4}})[ \t]*(?:Section[ \t]+)?0*{num}\b[.):]?")
+    for txt in texts:
+        m = head.search(txt)
+        if not m:
+            continue
+        level = len(m.group(1))
+        rest = txt[m.end():]
+        nxt = re.compile(rf"(?m)^#{{1,{level}}}[ \t]").search(rest)
+        return txt[m.start():] if nxt is None else txt[m.start():m.end() + nxt.start()]
+    return ""
+
+
+def term_rule_failures(rules: list[dict], parts: list[tuple[str, str]]) -> list[str]:
+    """A banned bare term is a failure unless that occurrence is *contained within*
+    an allowed disambiguated form. Generalizes the cio-only DORA check (spec §3.3).
+
+    Containment (the match's span lies inside an actual occurrence span of an
+    ``allow_when`` form) replaces a fixed proximity window, which was exact only
+    for the cio DORA forms: too small a window false-FAILS a long prefixed form
+    (``Operational Excellence (OpEx)``, the bare term at the end), while widening
+    it false-PASSES a genuinely bare term that merely sits near a disambiguated
+    one. Containment is correct for any prefix length and never excuses a separate
+    bare occurrence. ``allow_when`` forms are matched literally (they contain regex
+    metacharacters like ``(``); ``banned`` stays a raw regex.
+    """
+    fails: list[str] = []
+    for rule in rules:
+        pattern, allow = rule["banned"], rule.get("allow_when", [])
+        label = rule.get("label", pattern)
+        for fn, txt in parts:
+            allowed_spans = [
+                (am.start(), am.end())
+                for a in allow
+                for am in re.finditer(re.escape(a), txt)
+            ]
+            for m in re.finditer(pattern, txt):
+                if any(s <= m.start() and m.end() <= e for s, e in allowed_spans):
+                    continue
+                snippet = txt[max(0, m.start() - 15):m.end() + 10].strip()
+                fails.append(f"{fn}: banned term {label!r} near '...{snippet}...'")
+    return fails
+
+
+def citation_failures(entry_id_regex: str, source_count: int,
+                      whole: str, sec14_text: str) -> list[str]:
+    """Width-safe citation resolution (spec §3.3). All roles now use numeric [n]
+    inline tokens; entry_id_regex extracts the id from each §14 entry (supports
+    decoupled sids, e.g. coo's bold-labeled entries)."""
+    fails: list[str] = []
+    inline_re = r"\[(\d+)\]"
+    cites = {int(x) for x in re.findall(inline_re, whole)}
+    refs14 = {int(x) for x in re.findall(entry_id_regex, sec14_text, re.M)}
+    dangling = sorted(cites - refs14)
+    if dangling:
+        fails.append(f"citations not in Section 14: {dangling}")
+    if len(refs14) != source_count:
+        fails.append(f"Section 14 has {len(refs14)} entries, expected {source_count}")
+    # The valid id range is the set actually DEFINED in §14 (refs14), not 1..count:
+    # a role can number §14 by a decoupled sid — coo uses `{sid}` labels that are
+    # non-contiguous (e.g. a label of 53 while source_count is smaller), so bounding
+    # at source_count would false-fail such a label. `dangling` already catches any
+    # unresolved id; the range arm keeps a distinct message for an id below 1 or above
+    # the highest §14 label. For a dense positional role max(refs14) == source_count,
+    # so cio is unchanged.
+    max_id = max(refs14) if refs14 else source_count
+    oor = sorted(n for n in cites if n < 1 or n > max_id)
+    if oor:
+        fails.append(f"citations out of range: {oor}")
+    return fails
+
+
+def kpi_binding_failures(phrases: dict[int, str], whole: str) -> tuple[int, list[str]]:
+    """Tight KPI phrase->M-id binding check (ports legacy _kpicheck.py).
+
+    For each metric, its distinctive phrase must bind only to its own M-id in the
+    two DIRECT forms ``M-NN <phrase>`` and ``<phrase> (M-NN)``. ``phrases`` maps
+    the numeric id to a phrase regex (sourced from the spine's ``binding_phrase``).
+    Returns (bindings_tested, failure_messages). Deliberately omits _audit.py's
+    +/-22-char swap heuristic, which false-positives on in-sequence M-id lists.
+    """
+    checked = 0
+    fails: list[str] = []
+    for cid, ph in phrases.items():
+        # form 1: M-NN [optional short connector word] <phrase>
+        for m in re.finditer(rf"M-0*(?P<id>\d+)\s+(?:[a-zA-Z][\w/&%.\- ]{{0,4}} )?(?:{ph})", whole, re.I):
+            checked += 1
+            got = int(m.group("id"))
+            if got != cid:
+                ctx = whole[m.start():m.start() + 50].strip()
+                fails.append(f"KPI mislabel: phrase for M-{cid:02d} bound to M-{got:02d}: ...{ctx}...")
+        # form 2: <phrase> (M-NN)
+        for m in re.finditer(rf"(?:{ph})[\w/&%.\- ]{{0,3}}\(M-0*(?P<id>\d+)\)", whole, re.I):
+            checked += 1
+            got = int(m.group("id"))
+            if got != cid:
+                ctx = whole[max(0, m.start()):m.start() + 50].strip()
+                fails.append(f"KPI mislabel: phrase for M-{cid:02d} bound to (M-{got:02d}): ...{ctx}...")
+    return checked, fails
+
+
+def audit_role(role_yaml: Path) -> list[str]:
+    rc = load_role(role_yaml)
+    parts = [(p.file, rc.output_path(p.file).read_text(encoding="utf-8")) for p in rc.parts]
+    whole = "\n".join(t for _, t in parts)
+    fail: list[str] = []
+
+    # 1. forbidden dashes
+    for fn, txt in parts:
+        for ch in rc.forbidden_dashes:
+            if ch in txt:
+                fail.append(f"{fn}: contains forbidden dash {ch!r} ({txt.count(ch)}x)")
+
+    # 2. role-configured term rules (banned bare terms; e.g. DORA, "PM", OpEx)
+    fail += term_rule_failures(rc.term_rules, parts)
+
+    # 3. every metric defined in Section 7; 4. refs in range. A metric counts as
+    #    "defined" when it appears in §7 in any of the role conventions: bolded
+    #    (**M-NN ...**, cio), a leading registry-table cell (| M-NN | ..., cto), or a
+    #    heading (#### M-NN ..., coo). Each is a single-definition-in-§7 signal; none is
+    #    matched outside the §7 slice. The bold/heading forms carry the same (?![\d-]) memo
+    #    guard as the ref scan below, so an OMB memo "M-24-10" inside the §7 slice is not
+    #    read as DEFINING M-24 (the table form already can't: it requires a closing "|").
+    last = rc.kpi_last
+    sec7 = slice_section(rc.kpi_section, [t for _, t in parts])
+    defined = {int(x) for x in re.findall(r"\*\*M-0*(\d+)(?![\d-])", sec7)}
+    defined |= {int(x) for x in re.findall(r"(?m)^\|\s*M-0*(\d+)\s*\|", sec7)}
+    defined |= {int(x) for x in re.findall(r"(?m)^#{1,6}\s+M-0*(\d+)\b(?![\d-])", sec7)}
+    for i in range(rc.kpi_first, last + 1):
+        if i not in defined:
+            fail.append(f"M-{i:02d} not defined in Section {rc.kpi_section}")
+    # (?![\d-]) so a memorandum identifier like "OMB M-25-21" / "M-24-10" (M-YY-NN) is not
+    # read as a KPI ref "M-25"/"M-24": a metric id is M-NN not followed by another digit or
+    # a "-digit" continuation. caio is the first role to cite the federal OMB AI memos.
+    refs = {int(x) for x in re.findall(r"M-0*(\d+)(?![\d-])", whole)}
+    oor = sorted(n for n in refs if n < rc.kpi_first or n > last)
+    if oor:
+        fail.append(f"KPI refs out of range: {oor}")
+    undef = sorted(n for n in refs if rc.kpi_first <= n <= last and n not in defined)
+    if undef:
+        fail.append(f"KPI referenced but not defined: {undef}")
+
+    # 5. competency headings present
+    comps = {int(x) for x in re.findall(r"#{3,4} C-0*(\d+)", whole)}
+    miss = [n for n in range(rc.comp_first, rc.comp_last + 1) if n not in comps]
+    if miss:
+        fail.append(f"missing competency headings: {miss}")
+
+    # 6. citation resolution. Unresolved lowercase keys must not leak (style-independent),
+    #    legacy S-ID tokens must not survive the migration, then width-safe numeric
+    #    resolution of the role's inline tokens to §14.
+    unresolved = sorted(set(_UNRESOLVED_CITE.findall(whole)) - _CITE_PLACEHOLDERS)
+    if unresolved:
+        fail.append(f"unresolved citation keys in output: {unresolved}")
+    for fn, txt in parts:
+        sids = sorted(set(_SID_RESIDUE.findall(txt)))
+        if sids:
+            fail.append(f"{fn}: legacy S-ID citation token(s) leaked into output: {sids}")
+    entry_id_regex = rc.references.get("entry_id_regex", r"^(\d+)\.\s")
+    fail += citation_failures(
+        entry_id_regex, rc.source_count,
+        whole, slice_section(rc.references_section, [parts[-1][1]]),
+    )
+
+    # 7. CAP-* containment (spec §3.8 guard 1): capability IDs must not leak into board docs
+    #    OR into the _shared contract views.
+    for fn, txt in parts:
+        if "CAP-" in txt:
+            fail.append(f"{fn}: CAP-* token leaked into rendered output")
+        leaked = sorted(set(_FACT_TOKEN_RESIDUE.findall(txt)))
+        if leaked:
+            fail.append(f"{fn}: unresolved fact token(s) leaked into output: {leaked}")
+    shared = rc.role_dir / "_shared"
+    if shared.is_dir():
+        for md in sorted(shared.glob("*.md")):
+            txt = md.read_text(encoding="utf-8")
+            if "CAP-" in txt:
+                fail.append(f"_shared/{md.name}: CAP-* token leaked into contract view")
+            sids = sorted(set(_SID_RESIDUE.findall(txt)))
+            if sids:
+                fail.append(
+                    f"_shared/{md.name}: legacy S-ID citation token(s) "
+                    f"leaked into contract view: {sids}"
+                )
+            leaked = sorted(set(_FACT_TOKEN_RESIDUE.findall(txt)))
+            if leaked:
+                fail.append(
+                    f"_shared/{md.name}: unresolved fact token(s) leaked into contract view: {leaked}"
+                )
+
+    # 8. tight KPI phrase->M-id binding (issue #7). Spine-driven: each metric's
+    #    distinctive `binding_phrase` must bind only to its own M-id. Roles whose
+    #    spine has not been authored yet (or synthetic test roles) carry no
+    #    registry file, so the check no-ops rather than erroring.
+    kpi_yaml = rc.spine_path("kpi-registry.yaml")
+    if kpi_yaml.exists():
+        from .models import load_kpis
+
+        kr = load_kpis(kpi_yaml)
+        phrases = {int(m.id.split("-")[1]): m.binding_phrase for m in kr.metrics if m.binding_phrase}
+        _, binding_fails = kpi_binding_failures(phrases, whole)
+        fail.extend(binding_fails)
+
+    return fail

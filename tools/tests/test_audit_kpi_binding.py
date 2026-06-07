@@ -10,10 +10,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import yaml
-
 from competency_tools.audit import audit_role, kpi_binding_failures
 from competency_tools.models import load_kpis
+from tests.conftest import make_role
 
 CIO = Path(__file__).resolve().parents[2] / "cio-framework"
 
@@ -86,15 +85,8 @@ _BASE_ROLE = {
 
 
 def _role_with_spine(tmp_path: Path, body: str) -> Path:
-    (tmp_path / "output").mkdir(parents=True, exist_ok=True)
-    (tmp_path / "output" / "part1.md").write_text(body, encoding="utf-8")
-    (tmp_path / "spine").mkdir(parents=True, exist_ok=True)
-    (tmp_path / "spine" / "kpi-registry.yaml").write_text(
-        yaml.safe_dump({"metrics": _SPINE_METRICS}), encoding="utf-8"
-    )
-    role_yaml = tmp_path / "role.yaml"
-    role_yaml.write_text(yaml.safe_dump(_BASE_ROLE), encoding="utf-8")
-    return role_yaml
+    return make_role(tmp_path, output={"part1.md": body},
+                     spine={"kpi-registry.yaml": {"metrics": _SPINE_METRICS}}, **_BASE_ROLE)
 
 
 # A document that passes every OTHER audit check, so a binding failure is attributable.
@@ -126,8 +118,5 @@ def test_audit_role_catches_mislabeled_binding(tmp_path):
 
 def test_audit_role_without_spine_skips_binding_check(tmp_path):
     # Synthetic roles in test_audit_failures.py carry no spine; the check must no-op.
-    (tmp_path / "output").mkdir(parents=True, exist_ok=True)
-    (tmp_path / "output" / "part1.md").write_text(_CLEAN_BODY, encoding="utf-8")
-    role_yaml = tmp_path / "role.yaml"
-    role_yaml.write_text(yaml.safe_dump(_BASE_ROLE), encoding="utf-8")
+    role_yaml = make_role(tmp_path, output={"part1.md": _CLEAN_BODY}, **_BASE_ROLE)
     assert audit_role(role_yaml) == []  # no spine dir -> no crash, no binding failure

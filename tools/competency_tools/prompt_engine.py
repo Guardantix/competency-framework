@@ -4,9 +4,11 @@ A role prompt = `_engine/core.md` (role-agnostic methodology: pipeline, integrit
 rules, dispatch preamble, the 14-section OUTPUT SPEC frame) + `_deltas/<role>.md`
 (role-specific seeds: persona, competency candidates, regulatory landscape,
 benchmark sources, role integrity rules). Run-config numbers are substituted from
-`role.yaml`. The engine proof is structural (the assembled prompt is equivalent in
-intent to the prior monolithic prompt), not a byte oracle — prompts are not
-diff-tested; outputs are.
+`role.yaml`. Equivalence to the prior monolithic prompt was proven structurally, and
+every role's assembled prompt is additionally pinned byte-for-byte to its committed
+`prompts/<role>-framework.md` by `tests/test_prompt_engine.py` (all six, caio included)
+— so a stale core/delta edit that forgets to re-run `competency prompt <role>` fails
+the suite.
 """
 
 from __future__ import annotations
