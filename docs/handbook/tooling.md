@@ -150,7 +150,7 @@ Full treatment of the capability layer is in [[capability-layer]].
 
 Commands for the Goal-1 self-assessment and seat-fit engine. `fit` with no action defaults to
 `run` (it prints the ranking; add `--render` to also write the report), so bare `competency fit`
-≡ `fit run`. Profile-dir resolution order: `--profile` flag > `$COMPETENCY_PROFILE_DIR` >
+≡ `competency fit run`. Profile-dir resolution order: `--profile` flag > `$COMPETENCY_PROFILE_DIR` >
 sibling `../competency-profile` (relative to the repo root). The profile YAML and rendered
 report live **only** in the separate private repo; the write guard prevents any `fit` command
 from writing inside this tree.
@@ -205,8 +205,8 @@ Every command returns one of three codes — a scriptable pass/fail/usage triage
 | Code | Meaning | What to fix |
 |---|---|---|
 | `0` | pass | — |
-| `1` | a verification gate rejected its input | the reported problems (the printed `… FAIL:` list), then re-run |
-| `2` | the command could not run — bad invocation, or a missing required file/migration | the invocation or the missing precondition |
+| `1` | a verification gate rejected its input (or an uncaught error — see below) | the reported problems (the printed `… FAIL:` list), then re-run |
+| `2` | a **checked** precondition/usage refusal | the invocation or the missing precondition |
 
 Exit `1` (the `_fail` path) is a **gate verdict** — `AUDIT FAIL`, `VALIDATE FAIL`, `FACTS CHECK
 FAIL`, `QA-REPORT FAIL`, a capability Tier-A/B failure, or an invalid `fit` profile / public
@@ -216,6 +216,13 @@ authored `maps_to`), a missing capability library or Phase-A fit model, a bad `-
 One wrinkle: `qa-report` folds its own missing-input preconditions (no work-list, no findings)
 into exit `1` rather than `2`, so a `QA-REPORT FAIL` means "re-run `qa-prep` or fix the findings
 YAML" — never "edit the board document."
+
+The clean `2` (and the printed `… FAIL:` messages) cover only the **handled** paths — the `_err`
+validators in `capabilities`, `facts`, `fit`, and `verify-anchors`. The role-taking
+generation/check commands (`render`, `prompt`, `audit`, `validate`, `qa-*`) do **not**
+pre-validate the role argument: an unknown role, or one missing its `role.yaml`/spine, raises an
+uncaught exception — a Python traceback, exit `1` — not a clean `2`. In a script, treat a bare
+exit `1` with a traceback (no `… FAIL:` line) as a usage error too.
 
 ## The verification path (and the CI caveat)
 
