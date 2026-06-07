@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 
 from .config import load_role
+from .models import load_kpis
 from .render import _CITE_PLACEHOLDERS
 
 # A citation key that survived rendering (any lowercase slug). Any match did not
@@ -236,8 +237,6 @@ def audit_role(role_yaml: Path) -> list[str]:
     #    registry file, so the check no-ops rather than erroring.
     kpi_yaml = rc.spine_path("kpi-registry.yaml")
     if kpi_yaml.exists():
-        from .models import load_kpis
-
         kr = load_kpis(kpi_yaml)
         phrases = {int(m.id.split("-")[1]): m.binding_phrase for m in kr.metrics if m.binding_phrase}
         _, binding_fails = kpi_binding_failures(phrases, whole)
