@@ -277,53 +277,79 @@ def read_prose(path: Path) -> str:
     return txt.rstrip() + "\n"
 
 
+def _render_section4(rc, number_map: dict[str, int], fact_map: dict[str, tuple[str, str]]) -> str:
+    """Render §4 (Crosswalk Tables) from the structured spine, tokens resolved.
+
+    §4 crosswalk cell content (target/note/basis_note/tag) is author chrome rendered into
+    the board doc, so fact tokens resolve here too — parity with citations. §14 (the
+    generated reference list) stays citation-only.
+    """
+    from .models import load_competencies, load_crosswalks
+    cw = load_crosswalks(rc.spine_path("crosswalks.yaml"))
+    names = {c.id: c.name for c in load_competencies(rc.spine_path("competencies.yaml")).competencies}
+    try:
+        return _resolve_tokens(render_crosswalks(cw, names, rc.crosswalks), number_map, fact_map)
+    except ValueError as e:  # hardened apply_citations (issue #10); add source context
+        raise ValueError(f"crosswalks.yaml: {e}") from e
+
+
+# A part-piece whose id is a "§N:<kind>" token is generated, not read from a prose file: the
+# kind (the segment after the last ":") selects its renderer here. The handler signature is
+# uniform (rc, sources, number_map, fact_map) so the dispatch site stays branch-free; any
+# prose_id that is not a known generated token is treated as a prose filename.
+_GENERATED_PIECES = {
+    "generated": lambda rc, sources, number_map, fact_map: render_references(sources, rc.references),
+    "crosswalks": lambda rc, sources, number_map, fact_map: _render_section4(rc, number_map, fact_map),
+}
+
+
+def _render_piece(rc, part, prose_id: str, sources, number_map, fact_map) -> str:
+    """Render one part-piece: a §N:generated / §N:crosswalks token dispatches to its
+    renderer (``_GENERATED_PIECES``); anything else is a prose file, normalized if the part
+    asks and token-resolved with its filename as the error context."""
+    if prose_id.startswith("§"):
+        generate = _GENERATED_PIECES.get(prose_id.split(":")[-1])
+        if generate is not None:
+            return generate(rc, sources, number_map, fact_map)
+    piece = read_prose(rc.prose_path(prose_id))
+    if prose_id in part.normalize:
+        piece = normalize_section4(piece)
+    try:
+        return _resolve_tokens(piece, number_map, fact_map)
+    except ValueError as e:
+        raise ValueError(f"{rc.prose_path(prose_id).name}: {e}") from e
+
+
+def assemble_part(rc, part, sources, number_map, fact_map) -> str:
+    """Assemble one board part's full text from its pieces (pure: no disk I/O). The thin
+    ``render_role`` wrapper writes the returned text."""
+    # Each piece is rstripped to a single trailing "\n" (body() semantics). Spacing is then
+    # config-driven, defaulting to cio: N blank lines between pieces is a join separator of N
+    # "\n"s; N blank lines after the (rstripped) banner is "\n" * (N + 1).
+    pieces = [
+        _render_piece(rc, part, prose_id, sources, number_map, fact_map).rstrip() + "\n"
+        for prose_id in part.prose
+    ]
+    sep = "\n" * part.piece_blanks
+    banner_sep = "\n" * (part.post_banner_blanks + 1)
+    return rc.banners[part.banner_id].rstrip("\n") + banner_sep + sep.join(pieces)
+
+
 def render_role(role_yaml: Path) -> list[Path]:
     from .config import load_role
-    from .models import load_competencies, load_crosswalks, load_sources
+    from .facts import fact_render_map, load_facts_library
+    from .models import load_sources
     from .shared_views import write_shared_views
 
     rc = load_role(role_yaml)
     sources = load_sources(rc.spine_path("sources.yaml"))
     number_map = sources.number_map()
-
-    from .facts import fact_render_map, load_facts_library
     lib_path = rc.facts_library_path()
     fact_map = fact_render_map(load_facts_library(lib_path)) if lib_path.exists() else {}
 
-    def render_section4() -> str:
-        cw = load_crosswalks(rc.spine_path("crosswalks.yaml"))
-        names = {c.id: c.name for c in load_competencies(rc.spine_path("competencies.yaml")).competencies}
-        try:
-            # §4 crosswalk cell content (target/note/basis_note/tag) is author chrome rendered into
-            # the board doc, so fact tokens resolve here too — parity with citations. §14 (the
-            # generated reference list) stays citation-only.
-            return _resolve_tokens(render_crosswalks(cw, names, rc.crosswalks), number_map, fact_map)
-        except ValueError as e:  # hardened apply_citations (issue #10); add source context
-            raise ValueError(f"crosswalks.yaml: {e}") from e
-
     written: list[Path] = []
     for part in rc.parts:
-        pieces: list[str] = []
-        for prose_id in part.prose:
-            if prose_id.startswith("§") and prose_id.endswith(":generated"):
-                piece = render_references(sources, rc.references)
-            elif prose_id.startswith("§") and prose_id.endswith(":crosswalks"):
-                piece = render_section4()
-            else:
-                piece = read_prose(rc.prose_path(prose_id))
-                if prose_id in part.normalize:
-                    piece = normalize_section4(piece)
-                try:
-                    piece = _resolve_tokens(piece, number_map, fact_map)
-                except ValueError as e:
-                    raise ValueError(f"{rc.prose_path(prose_id).name}: {e}") from e
-            pieces.append(piece.rstrip() + "\n")  # body() semantics: uniform single trailing newline
-        # Spacing is config-driven, defaulting to cio. Each piece already ends with one
-        # "\n", so N blank lines between pieces is a join separator of N "\n"s; N blank
-        # lines after the (rstripped) banner is "\n" * (N + 1).
-        sep = "\n" * part.piece_blanks
-        banner_sep = "\n" * (part.post_banner_blanks + 1)
-        doc = rc.banners[part.banner_id].rstrip("\n") + banner_sep + sep.join(pieces)
+        doc = assemble_part(rc, part, sources, number_map, fact_map)
         out = rc.output_path(part.file)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(doc.rstrip() + "\n", encoding="utf-8")

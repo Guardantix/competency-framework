@@ -198,7 +198,7 @@ def validate_library(lib: FactsLibrary) -> list[str]:
             fails.append(f"fact {f.id}: used_by lists <2 roles")
         _lint_dashes(f"fact {f.id} value", f.value, _VALUE_DASHES, fails)
         # Fact values inject into prose AND §4 crosswalk tables; a `|` or newline (post-`_cell()`
-        # escaping in render_section4) would corrupt the generated Markdown table.
+        # escaping in _render_section4) would corrupt the generated Markdown table.
         if "|" in f.value or "\n" in f.value:
             fails.append(f"fact {f.id}: value has a table-breaking char (| or newline) — "
                          f"fact values inject into §4 tables and prose")
@@ -310,7 +310,7 @@ def sync_library(lib: FactsLibrary, repo: Path) -> list[str]:
 
 def _read_fact_surface(repo: Path, role: str) -> str:
     """All text render runs apply_facts over for a role: prose/*.md PLUS spine/crosswalks.yaml —
-    render_section4 resolves fact tokens in §4 crosswalk cell/chrome content too (parity with citations)."""
+    _render_section4 resolves fact tokens in §4 crosswalk cell/chrome content too (parity with citations)."""
     parts: list[str] = []
     prose_dir = repo / f"{role}-framework" / "prose"
     if prose_dir.is_dir():
