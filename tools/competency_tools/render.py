@@ -207,22 +207,39 @@ def _cell(text: str) -> str:
     return text.replace("\n", " ").replace("|", "\\|")
 
 
-def _crosswalk_row(cell: CrosswalkCell, comp_names: dict[str, str], note_column: bool, cfg: dict) -> str:
-    """Render one crosswalk table row. cfg keys used: competency_cell, confidence_display."""
-    # Labels are looked up from the competency spine so they cannot drift; an id that
-    # is NOT in the spine is a fail-fast (a silent "" name would ship a blank-named row
-    # when `render` runs without `validate`, which is a separate command). render_role
-    # wraps this in ValueError -> "crosswalks.yaml: ..." context.
+def _crosswalk_columns(table, comp_names: dict[str, str], cfg: dict):
+    """The ordered (header, cell_fn) schema for one crosswalk table — the single source
+    that the header row and every body row derive from, so the two cannot desync. Each
+    cell_fn maps a CrosswalkCell to its rendered text. Competency/tag headers are fixed by
+    default (cfg); the Note column is present only when the table opts in (note_header is
+    per-table configurable); the Confidence column is fixed.
+    """
+    disp = cfg["confidence_display"]
+    columns = [
+        (cfg["competency_header"],
+         lambda cell: cfg["competency_cell"].format(id=cell.competency, name=comp_names[cell.competency])),
+        (table.target_header,
+         lambda cell: cell.target if cell.mapped else "no public basis"),
+    ]
+    if table.note_column:
+        columns.append((table.note_header, lambda cell: cell.note))
+    columns += [
+        ("Confidence",
+         lambda cell: disp.get(cell.confidence, cell.confidence) if cell.mapped else "n/a"),
+        (cfg["tag_header"], lambda cell: _crosswalk_tag(cell)),
+    ]
+    return columns
+
+
+def _crosswalk_row(cell: CrosswalkCell, comp_names: dict[str, str], columns) -> str:
+    """Render one crosswalk table row from the column schema. Labels are looked up from the
+    competency spine so they cannot drift; an id that is NOT in the spine is a fail-fast (a
+    silent "" name would ship a blank-named row when `render` runs without `validate`, which
+    is a separate command). render_role wraps this in ValueError -> "crosswalks.yaml: ...".
+    """
     if cell.competency not in comp_names:
         raise ValueError(f"crosswalk cell references unknown competency {cell.competency!r}")
-    competency = cfg["competency_cell"].format(id=cell.competency, name=comp_names[cell.competency])
-    target = cell.target if cell.mapped else "no public basis"
-    confidence = cfg["confidence_display"].get(cell.confidence, cell.confidence) if cell.mapped else "n/a"
-    tag = _crosswalk_tag(cell)
-    cols = [competency, target, cell.note, confidence, tag] if note_column else [
-        competency, target, confidence, tag
-    ]
-    return "| " + " | ".join(_cell(c) for c in cols) + " |"
+    return "| " + " | ".join(_cell(cell_fn(cell)) for _, cell_fn in columns) + " |"
 
 
 def render_crosswalks(cw: Crosswalks, comp_names: dict[str, str], cfg: dict | None = None) -> str:
@@ -245,13 +262,8 @@ def render_crosswalks(cw: Crosswalks, comp_names: dict[str, str], cfg: dict | No
         _DEFAULT_CROSSWALKS["confidence_display"], cfg["confidence_display"])
     blocks: list[str] = [cfg["section_heading"], cw.intro, cw.integrity_protocol]
     for table in cw.tables:
-        # Note and Confidence column headers are fixed by default; note_header is per-table configurable.
-        if table.note_column:
-            header_cells = [cfg["competency_header"], table.target_header,
-                            table.note_header, "Confidence", cfg["tag_header"]]
-        else:
-            header_cells = [cfg["competency_header"], table.target_header,
-                            "Confidence", cfg["tag_header"]]
+        columns = _crosswalk_columns(table, comp_names, cfg)
+        header_cells = [h for h, _ in columns]
         header = "| " + " | ".join(header_cells) + " |"
         if cfg["separator_style"] == "padded":
             # +2: one space padding each side of header text; max(3, …) keeps a short/empty
@@ -259,7 +271,7 @@ def render_crosswalks(cw: Crosswalks, comp_names: dict[str, str], cfg: dict | No
             sep = "|" + "|".join("-" * max(3, len(h) + 2) for h in header_cells) + "|"
         else:
             sep = "|" + "|".join("---" for _ in header_cells) + "|"
-        rows = [_crosswalk_row(c, comp_names, table.note_column, cfg) for c in table.cells]
+        rows = [_crosswalk_row(c, comp_names, columns) for c in table.cells]
         table_md = "\n".join([header, sep, *rows])
         blocks += [f"{cfg['table_heading_prefix']} {table.title}", table.preamble, table_md,
                    table.postamble, table.load_bearing]
