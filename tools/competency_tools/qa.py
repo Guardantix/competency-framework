@@ -11,6 +11,7 @@ from typing import Any
 
 import yaml
 
+from ._yamlio import load_yaml_mapping
 from .config import RoleConfig, load_role
 from .models import load_sources
 from .render import format_citation, render_role
@@ -141,7 +142,7 @@ def _ts(v: Any) -> str:
 
 
 def load_worklist(path: str | Path) -> WorkList:
-    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    raw = load_yaml_mapping(path)
     return WorkList(
         role=raw["role"],
         access_date=_ts(raw["access_date"]),
@@ -159,7 +160,7 @@ def _evidence(items: list[dict] | None) -> list[Evidence]:
 
 
 def load_findings(path: str | Path) -> Findings:
-    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    raw = load_yaml_mapping(path)
     return Findings(
         role=raw["role"],
         verified_at=_ts(raw["verified_at"]),
@@ -229,7 +230,7 @@ def classify_volatility(text: str, extra: list[dict] | None = None) -> str | Non
 
 
 def load_qa_config(role_yaml: Path) -> dict:
-    raw = yaml.safe_load(Path(role_yaml).read_text(encoding="utf-8")) or {}
+    raw = load_yaml_mapping(role_yaml)
     qa_block = raw.get("qa") or {}
     window = qa_block.get("run_window_hours")  # explicit null -> default (else timedelta TypeErrors)
     return {

@@ -7,6 +7,7 @@ from pathlib import Path
 
 import yaml
 
+from ._yamlio import load_yaml_mapping
 from .models import Source, load_sources
 
 ROLES = ("cio", "cto", "cpo", "ciso", "coo", "caio")
@@ -17,10 +18,6 @@ ROLES = ("cio", "cto", "cpo", "ciso", "coo", "caio")
 _VALUE_DASHES = {"—", "―", "‒", "−"}
 # Source title/ref_note render only into §14 (Part 3), where em-dash is allowed; ban only the exotics.
 _REF_DASHES = {"―", "‒", "−"}
-
-
-def _load(path: Path) -> dict:
-    return yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
 
 
 @dataclass
@@ -86,7 +83,7 @@ def _verification(raw: dict | None) -> Verification | None:
 
 
 def load_facts_library(path: Path) -> FactsLibrary:
-    raw = _load(path)
+    raw = load_yaml_mapping(path)
     sources = [
         SharedSource(
             key=_safe_str(s["key"]), title=_safe_str(s["title"]), url=_safe_str(s["url"]),

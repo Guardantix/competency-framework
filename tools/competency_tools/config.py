@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import yaml
+from ._yamlio import drop_nulls, load_yaml_mapping
 
 
 @dataclass
@@ -11,7 +11,7 @@ class Part:
     file: str
     banner_id: str
     prose: list[str]
-    normalize: list[str]
+    normalize: list[str] = field(default_factory=list)
     # Section spacing, per part, defaulting to cio's convention so every existing role is
     # byte-identical. piece_blanks: blank lines BETWEEN rendered pieces (cio 2; cto's
     # "---"-ruled parts 1). post_banner_blanks: blank lines AFTER the part banner before
@@ -78,22 +78,17 @@ class RoleConfig:
 
 def load_role(role_yaml: Path) -> RoleConfig:
     role_yaml = Path(role_yaml)
-    raw = yaml.safe_load(role_yaml.read_text(encoding="utf-8"))
+    raw = load_yaml_mapping(role_yaml)
     kr, cr = raw["kpi_range"], raw["competency_range"]
-    parts = [
-        Part(
-            file=p["file"], banner_id=p["banner_id"], prose=p["prose"],
-            normalize=p.get("normalize", []),
-            piece_blanks=p.get("piece_blanks", 2),
-            post_banner_blanks=p.get("post_banner_blanks", 1),
-        )
-        for p in raw["parts"]
-    ]
-    # Map an explicit YAML null (`kpi_section:` with no value) to the default, same as
-    # `crosswalks` below: `raw.get(k, default)` only covers a missing key, not a present
-    # null, which would leave None on the non-nullable int hint the audit slices.
-    ksec, rsec = raw.get("kpi_section"), raw.get("references_section")
-    fsec = raw.get("failure_modes_section")
+    parts = [Part(**drop_nulls(p)) for p in raw["parts"]]
+    # Pass only the present, non-null optional keys so each RoleConfig default is declared once,
+    # on the field. drop_nulls maps an explicit YAML null — `crosswalks:` / `kpi_section:` with no
+    # value — to "absent" so the typed default applies rather than None overriding a non-nullable
+    # hint (the int sections the audit slices; the dict/list chrome fields).
+    optional = drop_nulls({k: raw.get(k) for k in (
+        "term_rules", "contract_views", "references", "archetypes", "crosswalks",
+        "kpi_section", "references_section", "failure_modes_section",
+    )})
     return RoleConfig(
         role_dir=role_yaml.parent,
         id=raw["id"],
@@ -111,14 +106,5 @@ def load_role(role_yaml: Path) -> RoleConfig:
         forbidden_dashes=raw["forbidden_dashes"],
         parts=parts,
         banners=raw["banners"],
-        term_rules=raw.get("term_rules", []),
-        contract_views=raw.get("contract_views", {}),
-        references=raw.get("references", {}),
-        archetypes=raw.get("archetypes"),
-        # `... or {}`: an explicit `crosswalks:` (null) in role.yaml parses to None, which
-        # would violate the non-nullable `crosswalks: dict` hint; map it to {} at the loader.
-        crosswalks=raw.get("crosswalks") or {},
-        kpi_section=ksec if ksec is not None else 7,
-        references_section=rsec if rsec is not None else 14,
-        failure_modes_section=fsec if fsec is not None else 12,
+        **optional,
     )
