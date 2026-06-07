@@ -118,7 +118,7 @@ groups:
         title: "Colorado SB 26-189, Automated Decision-Making Technology Act"
         publisher: Colorado General Assembly
         url: https://leg.colorado.gov/bills/sb26-189
-        ref_note: "Signed 14 May 2026; effective 1 Jan 2027; repeals and replaces the original Colorado AI Act (SB 24-205) with a narrower notice-and-transparency framework. [Volatile - verified June 2026, reverify before use: AG rulemaking pending; cite SB 26-189, not the superseded SB 24-205.]"
+        ref_note: "Signed 14 May 2026; ADMT obligations apply from 1 Jan 2027 (replacing the original Act's 30 June 2026 date); repeals and reenacts the original Colorado AI Act (SB 24-205) as a narrower notice-and-transparency framework. [Volatile - verified June 2026, reverify before use: effective date reported variously (the act takes effect Aug 2026, the obligations 1 Jan 2027); AG rulemaking pending; cite SB 26-189, not the superseded SB 24-205.]"
         confidence: High
         claim_anchor: true
       - key: nyc-ll144
@@ -131,7 +131,7 @@ groups:
       - key: us-federal-enforcement-posture
         title: "US federal enforcement-by-reference (FTC/EEOC and the NIST AI RMF)"
         publisher: FTC / EEOC / NIST
-        url: https://www.ftc.gov/business-guidance/blog/2024/09/operation-ai-comply-continuing-crackdown-overpromises-ai-use-deception
+        url: https://www.ftc.gov/business-guidance/blog/2024/09/operation-ai-comply-continuing-crackdown-overpromises-ai-related-lies
         ref_note: "FTC, EEOC, CFPB and others reference NIST AI RMF principles; FTC's Operation AI Comply (Sept 2024) brought five actions against deceptive AI claims; underlying Title VII / ADA protections remain in force. [Volatile - verified June 2026, reverify before use: US enforcement posture is shifting.]"
         confidence: Medium
         claim_anchor: true
@@ -154,14 +154,14 @@ groups:
       - key: omb-m-25-21
         title: "OMB Memorandum M-25-21, Accelerating Federal Use of AI"
         publisher: US Office of Management and Budget
-        url: https://www.whitehouse.gov/wp-content/uploads/2025/04/M-25-21-Accelerating-Federal-Use-of-Artificial-Intelligence-through-Innovation-Governance-and-Public-Trust.pdf
+        url: https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf
         ref_note: "3 April 2025; rescinds M-24-10; requires agency Chief AI Officers within 60 days, AI Governance Boards within 90 days, public AI use-case inventories, and minimum practices for high-impact AI; establishes the CAIO Council. The operative federal CAIO authority."
         confidence: High
         claim_anchor: true
       - key: omb-m-25-22
         title: "OMB Memorandum M-25-22, Driving Efficient Acquisition of AI in Government"
         publisher: US Office of Management and Budget
-        url: https://www.whitehouse.gov/wp-content/uploads/2025/04/M-25-22-Driving-Efficient-Acquisition-of-Artificial-Intelligence-in-Government.pdf
+        url: https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-22-Driving-Efficient-Acquisition-of-Artificial-Intelligence-in-Government.pdf
         ref_note: "3 April 2025; companion to M-25-21 governing how agencies acquire AI (competition, performance tracking, cross-functional procurement)."
         confidence: High
         claim_anchor: true
@@ -175,7 +175,7 @@ groups:
       - key: federal-caio-council
         title: "Federal Chief AI Officer (CAIO) Council"
         publisher: US Office of Management and Budget
-        url: https://www.cio.gov/
+        url: https://www.councils.gov/caioc/
         ref_note: "Established by M-25-21 as the primary interagency AI coordination body, with all CFO Act agencies represented. [Volatile - verified June 2026, reverify before use: membership and agency CAIO appointments change; cite M-25-21 for the mandate.]"
         confidence: Medium
         claim_anchor: true
@@ -225,10 +225,10 @@ groups:
         confidence: High
         claim_anchor: true
       - key: deloitte-state-of-genai
-        title: "Deloitte, State of Generative AI in the Enterprise (7th edition)"
+        title: "Deloitte, State of AI in the Enterprise, 2026 (The Untapped Edge)"
         publisher: Deloitte
-        url: https://www.deloitte.com/us/en/what-we-do/capabilities/applied-artificial-intelligence/content/state-of-ai-in-the-enterprise.html
-        ref_note: "January 2026 (n=3,235, 24 countries); only about 25% of organizations have moved 40%+ of AI pilots into production; sanctioned-AI workforce access roughly rose from under 40% to about 60% in a year. [Volatile - verified June 2026, reverify before use.]"
+        url: https://www.deloitte.com/us/en/about/press-room/state-of-ai-report-2026.html
+        ref_note: "January 2026 (n=3,235 across 24 countries; fielded August to September 2025); only about 25% of organizations have moved 40%+ of their AI pilots into production, with about 54% expecting to within three to six months; sanctioned-AI workforce access roughly rose from under 40% to about 60% in a year. [Volatile - verified June 2026, reverify before use.]"
         confidence: High
         claim_anchor: true
       - key: ibm-ibv-caio

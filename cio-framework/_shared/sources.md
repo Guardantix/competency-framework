@@ -35,7 +35,7 @@ DORA disambiguation: source [9] is **DORA (DevOps, Four Keys)**; source [25] is 
 
 ## Group 2 — Governance and board
 
-19. **NACD Director's Handbook on Cyber-Risk Oversight** — National Association of Corporate Directors. https://www.nacdonline.org/all-governance/governance-resources/principles-and-frameworks/ — Fifth edition (2026), with the Internet Security Alliance. Confidence: High.
+19. **NACD Director's Handbook on Cyber-Risk Oversight** — National Association of Corporate Directors. https://www.nacdonline.org/all-governance/governance-resources/governance-research/director-handbooks/2026-cyber-risk-oversight/ — Fifth edition (2026), with the Internet Security Alliance. Confidence: High.
 20. **MIT CISR, operating-model archetypes and Future Ready research** — MIT Sloan Center for Information Systems Research. https://cisr.mit.edu/ — The four operating-model archetypes and four transformation pathways. Confidence: High.
 21. **MIT CISR, digitally savvy boards and executives** — MIT Sloan CISR. https://cisr.mit.edu/publication — Research linking board digital savvy to performance. Confidence: High.
 22. **WEF Future of Jobs Report 2025** — World Economic Forum. https://www.weforum.org/publications/the-future-of-jobs-report-2025/ — Skills and technology outlook. Confidence: High.
@@ -55,7 +55,7 @@ DORA disambiguation: source [9] is **DORA (DevOps, Four Keys)**; source [25] is 
 33. **US Section 508** — US GSA. https://www.section508.gov/ — Federal ICT accessibility, aligned to WCAG. Confidence: High.
 34. **ADA Title II web rule (2024)** — US Department of Justice. https://www.ada.gov/resources/2024-03-08-web-rule/ — State and local government web and app accessibility. Confidence: High.
 35. **FedRAMP** — US GSA. https://www.fedramp.gov/ — Federal cloud authorization; FedRAMP 20x modernization underway. Confidence: High.
-36. **Data residency and sovereignty (EU data strategy)** — European Commission. https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/europe-fit-digital-age/european-data-strategy_en — Orientation source on a multi-jurisdiction topic. Confidence: High.
+36. **Data residency and sovereignty (EU data strategy)** — European Commission. https://digital-strategy.ec.europa.eu/en/policies/data-act — Orientation source on a multi-jurisdiction topic. Confidence: High.
 
 ## Group 4 — Research and analyst
 
@@ -69,13 +69,13 @@ DORA disambiguation: source [9] is **DORA (DevOps, Four Keys)**; source [25] is 
 
 ## Group 5 — Executive-search insights (public only)
 
-44. **Korn Ferry Leadership Architect (public structure)** — Korn Ferry. https://www.kornferry.com/capabilities/talent-acquisition/leadership-architect — Public structure described as four factors, twelve clusters, plus stallers and derailers. Confidence: High.
+44. **Korn Ferry Leadership Architect (public structure)** — Korn Ferry. https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect — Public structure described as four factors, twelve clusters, plus stallers and derailers. Confidence: High.
 45. **Spencer Stuart, CIO role and board readiness** — Spencer Stuart. https://www.spencerstuart.com/research-and-insight — Public insight articles on the CIO role and the route to the boardroom. Confidence: High.
 
 ## Group 6 — Industry surveys
 
 46. **Foundry State of the CIO 2026** — Foundry (an IDG company). https://www.foundryco.com/tools-for-marketers/state-of-the-cio/ — CIO role and priorities survey. Confidence: High.
-47. **Deloitte Global Technology Leadership Study** — Deloitte. https://www2.deloitte.com/us/en/insights/topics/leadership/global-technology-leadership-study.html — Formerly the Global CIO Survey. Confidence: High.
+47. **Deloitte Global Technology Leadership Study** — Deloitte. https://www.deloitte.com/us/en/insights/topics/leadership/global-technology-leadership-study.html — Formerly the Global CIO Survey. Confidence: High.
 48. **TBM Council State of TBM** — TBM Council. https://www.tbmcouncil.org/ — Annual TBM adoption benchmark. Confidence: High.
 49. **FinOps Foundation State of FinOps 2025** — FinOps Foundation. https://data.finops.org/2025-report/ — FinOps priorities and waste-reduction focus. Confidence: High.
 

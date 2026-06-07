@@ -318,7 +318,7 @@ Numbered endnotes grouped by source type. Inline citations throughout this repor
 33. GDPR (Regulation (EU) 2016/679). https://gdpr.eu/ [P] Accessed 2026-05-29.
 34. Sector software-safety regimes: IEC 62304 (medical device SW); ISO 26262 (automotive functional safety); ISO/SAE 21434 (automotive cybersecurity). https://www.iso.org/standard/68383.html [P] Accessed 2026-05-29.
 35. Digital accessibility: WCAG (W3C); EU Accessibility Act; US Section 508/ADA. https://www.w3.org/WAI/standards-guidelines/wcag/ [P] Accessed 2026-05-29.
-36. Export controls: US EAR / ITAR. https://www.bis.doc.gov/ [P] Accessed 2026-05-29.
+36. Export controls: US EAR / ITAR. https://www.bis.gov/ [P] Accessed 2026-05-29.
 
 **Skills, workforce, market benchmarks**
 
@@ -340,7 +340,7 @@ Numbered endnotes grouped by source type. Inline citations throughout this repor
 43. Korn Ferry Leadership Architect (public structure). https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect [S] Accessed 2026-05-29.
 44. Spencer Stuart - Chief Technology Officer practice (public). https://www.spencerstuart.com/what-we-do/functional-roles/technology-officer/chief-technology-officer [S] Accessed 2026-05-29.
 45. Spencer Stuart 2025 U.S. Technology Board Index. https://www.spencerstuart.com/research-and-insight/tech-board-index [P] Accessed 2026-05-29.
-46. Heidrick & Struggles - Technology & AI Officers practice (public). https://www.heidrick.com/en/expertise/technology-officers [S] Accessed 2026-05-29.
+46. Heidrick & Struggles - Technology & AI Officers practice (public). https://www.heidrick.com/en/services/executive-search/technology-ai-officers [S] Accessed 2026-05-29.
 47. McKinsey - CTO archetypes & "A new dawn for the technology officer". https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/a-new-dawn-for-the-technology-officer [S] Accessed 2026-05-29.
 48. Gartner - public CTO & engineering-leadership research/press. https://www.gartner.com/en/information-technology [S] Accessed 2026-05-29.
 49. Common editorial CTO archetype groupings (Visionary / Product / Infrastructure-Operational / Big-Thinker). https://www.codemotion.com/magazine/dev-life/cto/different-types-cto/ [S] Accessed 2026-05-29.

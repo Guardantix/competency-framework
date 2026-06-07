@@ -40,7 +40,7 @@ DORA disambiguation: the DORA (DevOps, Four Keys) delivery source and the EU DOR
 
 ## Group 4 — Engineering and delivery partnership
 
-20. **DORA (DevOps Research and Assessment). Four Keys; State of DevOps Report 2024.** — DORA (DevOps Research and Assessment). https://dora.dev/guides/dora-metrics/ Confidence: High.
+20. **DORA (DevOps Research and Assessment). The four software-delivery keys.** — DORA (DevOps Research and Assessment). https://dora.dev/guides/dora-metrics/ — Public guide as of June 2026: the four keys (deployment frequency, lead time for changes, change failure rate, failed-deployment recovery time) are now presented within a five-metric model that adds deployment rework rate; the page no longer names a specific State of DevOps Report year. This framework's M-27 tracks the four keys. Confidence: High.
 21. **Nicole Forsgren, Jez Humble, Gene Kim. Accelerate: The Science of Lean Software and DevOps. IT Revolution, 2018.** — IT Revolution. https://itrevolution.com/ Confidence: High.
 
 ## Group 5 — AI and data governance

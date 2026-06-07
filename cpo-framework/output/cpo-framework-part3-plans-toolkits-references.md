@@ -216,7 +216,7 @@ Numbered endnotes, grouped by type. All URLs accessed 2026-05-29. Volatile regul
 19. Paddle / ProfitWell. Monetization and pricing research. https://www.paddle.com/
 
 **Engineering and delivery partnership**
-20. DORA (DevOps Research and Assessment). Four Keys; State of DevOps Report 2024. https://dora.dev/guides/dora-metrics/
+20. DORA (DevOps Research and Assessment). The four software-delivery keys. https://dora.dev/guides/dora-metrics/ Public guide as of June 2026: the four keys (deployment frequency, lead time for changes, change failure rate, failed-deployment recovery time) are now presented within a five-metric model that adds deployment rework rate; the page no longer names a specific State of DevOps Report year. This framework's M-27 tracks the four keys.
 21. Nicole Forsgren, Jez Humble, Gene Kim. Accelerate: The Science of Lean Software and DevOps. IT Revolution, 2018. https://itrevolution.com/
 
 **AI and data governance**

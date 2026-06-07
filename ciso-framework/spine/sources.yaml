@@ -119,9 +119,9 @@ groups:
   - name: "Governance and board"
     sources:
       - key: nacd-cyber-handbook
-        title: "NACD / ISA Director's Handbook on Cyber-Risk Oversight, 2023 edition (six principles)."
+        title: "NACD / ISA Director's Handbook on Cyber-Risk Oversight, 2026 edition (fifth edition; six principles)."
         publisher: ""
-        url: https://www.nacdonline.org/all-governance/governance-resources/governance-research/director-handbooks/nacd-directors-handbook-on-cyber-risk-oversight/
+        url: https://www.nacdonline.org/all-governance/governance-resources/governance-research/director-handbooks/2026-cyber-risk-oversight/
       - key: mit-cisr
         title: "MIT CISR / Cybersecurity at MIT Sloan (CAMS), board cyber-governance research."
         publisher: ""
