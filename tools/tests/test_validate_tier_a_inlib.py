@@ -1,14 +1,9 @@
 from pathlib import Path
 
-import yaml
-
 from competency_tools.capabilities import _norm, _tier_a_inlib, load_library
+from tests._capabilities import mini_role_maps as _maps
 
 FIX = Path(__file__).parent / "fixtures"
-
-
-def _maps():
-    return yaml.safe_load((FIX / "mini_role_maps.yaml").read_text())
 
 
 def test_clean_library_only_trips_count_and_cio_size():

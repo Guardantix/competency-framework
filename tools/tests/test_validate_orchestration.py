@@ -1,38 +1,18 @@
 from pathlib import Path
 
-import yaml
-
 from competency_tools.capabilities import load_library, validate_capabilities
+from tests._capabilities import (
+    mini_attestation,
+    mini_onet,
+    mini_role_maps,
+    sources_covering_library,
+)
 
 FIX = Path(__file__).parent / "fixtures"
 
 
-class _Src:
-    def __init__(self, rows):
-        self._rows = rows
-
-    def competency(self, role, c_id):
-        from types import SimpleNamespace
-        n = self._rows.get((role, c_id))
-        return SimpleNamespace(role=role, id=c_id, name=n) if n else None
-
-    def all_competencies(self):
-        from types import SimpleNamespace
-        return [SimpleNamespace(role=r, id=c, name=n) for (r, c), n in self._rows.items()]
-
-
 def _ctx():
-    from competency_tools.capabilities import SfiaAttestation, load_onet_registry
-    sources = _Src({
-        ("cio", "C-01"): "Enterprise Technology Strategy and Roadmapping",
-        ("cto", "C-01"): "Technology Vision, Strategy and Bets",
-        ("ciso", "C-13"): "Governance, Risk, Compliance and Regulatory Fluency",
-        ("coo", "C-09"): "Operational Risk Management and Internal Control",
-    })
-    att = SfiaAttestation("9", "x.ttl", "abc", "2026-05-30", skill_codes={"ITSP"})
-    onet = load_onet_registry(FIX / "mini_onet_registry.yaml")
-    maps = yaml.safe_load((FIX / "mini_role_maps.yaml").read_text())
-    return sources, att, onet, maps
+    return sources_covering_library(), mini_attestation(), mini_onet(), mini_role_maps()
 
 
 def test_provisional_lists_deferred_tier_b():

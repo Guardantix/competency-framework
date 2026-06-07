@@ -143,6 +143,18 @@ def test_assembled_caio_prompt_cross_refs_use_caio_section_numbers():
     assert "Section 14 (References)" not in txt
 
 
+def test_assemble_prompt_caio_is_byte_identical_to_committed():
+    # caio is the 15-section variant (it overrides the output_spec DEFAULT region), so it
+    # cannot join the MIGRATED parametrize list (those keep the standard 14-section frame) —
+    # a dedicated oracle, like cio's, is the clean shape. Pinning the assembled artifact
+    # byte-for-byte means a stale caio core/delta edit that forgets `competency prompt caio`
+    # fails the suite, closing the 5-of-6 coverage gap (issue #66).
+    caio = ROOT / "caio-framework"
+    committed = (ROOT / "prompts" / "caio-framework.md").read_text(encoding="utf-8")
+    out = assemble_prompt(caio / "role.yaml").read_text(encoding="utf-8")
+    assert out == committed
+
+
 # --- migrated roles: cto/cpo/coo/ciso prompt-engine deltas -----------------
 # Each of these four was migrated from a frozen monolithic prompt to core + delta.
 # The engine proof is structural (equivalent in intent), not a byte oracle of the

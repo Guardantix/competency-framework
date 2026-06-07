@@ -2,6 +2,7 @@ import re
 from pathlib import Path
 
 from competency_tools.render import render_role
+from tests.conftest import make_role
 
 CIO = Path(__file__).resolve().parents[2] / "cio-framework"
 
@@ -27,29 +28,16 @@ def test_render_role_writes_three_parts():
 def _render_one_part(tmp_path, *, piece_blanks=2, post_banner_blanks=1):
     """Render a minimal one-part, two-piece role; return the output text. Pins the
     config-driven section spacing (cio defaults; tighter for cto, wider banner for coo)."""
-    import yaml
-
-    role_dir = tmp_path / "r-framework"
-    (role_dir / "spine").mkdir(parents=True)
-    (role_dir / "prose").mkdir()
-    (role_dir / "spine" / "sources.yaml").write_text(
-        "access_date: 2026-05-29\nintro: x\ngroups: []\n", encoding="utf-8"
+    role_yaml = make_role(
+        tmp_path / "r-framework",
+        prose={"a": "# A\n\nbody A", "b": "# B\n\nbody B"},
+        spine={"sources.yaml": "access_date: 2026-05-29\nintro: x\ngroups: []\n"},
+        id="r", title="R",
+        parts=[{"file": "p.md", "banner_id": "bn", "prose": ["a", "b"], "normalize": [],
+                "piece_blanks": piece_blanks, "post_banner_blanks": post_banner_blanks}],
+        banners={"bn": "# R Banner"},
     )
-    (role_dir / "prose" / "a.md").write_text("# A\n\nbody A", encoding="utf-8")
-    (role_dir / "prose" / "b.md").write_text("# B\n\nbody B", encoding="utf-8")
-    role = {
-        "id": "r", "title": "R", "version": "v1", "date": "2026-05-29",
-        "anchor": "sfia-9",
-        "kpi_range": {"prefix": "M", "first": 1, "last": 1},
-        "competency_range": {"prefix": "C", "first": 1, "last": 1},
-        "source_count": 0, "forbidden_dashes": ["—"],
-        "parts": [{"file": "p.md", "banner_id": "bn", "prose": ["a", "b"],
-                   "normalize": [], "piece_blanks": piece_blanks,
-                   "post_banner_blanks": post_banner_blanks}],
-        "banners": {"bn": "# R Banner"},
-    }
-    (role_dir / "role.yaml").write_text(yaml.safe_dump(role), encoding="utf-8")
-    return render_role(role_dir / "role.yaml")[0].read_text(encoding="utf-8")
+    return render_role(role_yaml)[0].read_text(encoding="utf-8")
 
 
 def test_piece_blanks_default_two_blank_lines_between_pieces(tmp_path):
