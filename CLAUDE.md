@@ -32,10 +32,11 @@ the staleness rule). Most relevant for working sessions:
 ## Version control
 
 Private remote `Guardantix/competency-framework` (SSH `origin`), default branch `main`.
-`.gitignore` excludes only `.obsidian/workspace.json` and Python caches; the rest of
-`.obsidian/` and the `_scratch/` working dirs are intentionally tracked. **No Claude
-attribution in commits/PRs** — not in messages, titles, bodies, trailers, or footers (see
-global settings).
+`.gitignore` excludes machine-local/volatile state — `.obsidian/workspace.json`, Python caches,
+and the setuptools `tools/build/` + `*.egg-info/` output (unmaintained artifacts, never a source
+of truth; the source package + run target is `tools/competency_tools/`); the rest of `.obsidian/`
+and the `_scratch/` working dirs are intentionally tracked. **No Claude attribution in
+commits/PRs** — not in messages, titles, bodies, trailers, or footers (see global settings).
 
 ## Staleness is the branch's job
 
