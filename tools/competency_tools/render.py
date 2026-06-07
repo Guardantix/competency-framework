@@ -224,11 +224,13 @@ def render_crosswalks(cw: Crosswalks, comp_names: dict[str, str], cfg: dict | No
     # Top-level keys are a shallow merge over the cio defaults (merge_cfg drops the role block's
     # nulls so an explicit `key: null` falls back to the default rather than overriding it).
     cfg = merge_cfg(_DEFAULT_CROSSWALKS, cfg)
-    # confidence_display is merged PER KEY over the default, so a role overriding just one
-    # confidence label (or none) keeps the others' display rather than dropping omitted
-    # keys to the raw enum. The full-map roles (cto/cpo/ciso) are unaffected — they supply
-    # all three keys, which win identically.
-    cfg["confidence_display"] = {**_DEFAULT_CROSSWALKS["confidence_display"], **cfg["confidence_display"]}
+    # confidence_display is merged PER KEY over the default (via merge_cfg, so a `High: null`
+    # override falls back to the default label rather than rendering "None"), so a role overriding
+    # just one confidence label (or none) keeps the others' display rather than dropping omitted
+    # keys to the raw enum. The full-map roles (cto/cpo/ciso) are unaffected — they supply all
+    # three keys, which win identically.
+    cfg["confidence_display"] = merge_cfg(
+        _DEFAULT_CROSSWALKS["confidence_display"], cfg["confidence_display"])
     blocks: list[str] = [cfg["section_heading"], cw.intro, cw.integrity_protocol]
     for table in cw.tables:
         # Note and Confidence column headers are fixed by default; note_header is per-table configurable.

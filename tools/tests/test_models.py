@@ -61,3 +61,34 @@ def test_load_archetypes_explicit_null_falls_back_to_default(tmp_path):
     a = load_archetypes(p)
     assert a.archetypes[0].definition == ""   # explicit null -> filtered to default
     assert a.archetypes[0].source_key == ""
+
+
+def test_load_crosswalks_explicit_null_table_opts_fall_back_to_default(tmp_path):
+    # An explicit YAML null on an optional CrosswalkTable field must filter to the dataclass
+    # default rather than overriding it with None. Guards load_crosswalks' optional-key
+    # consolidation — the render oracle only exercises the non-null path.
+    from competency_tools.models import load_crosswalks
+
+    p = tmp_path / "crosswalks.yaml"
+    p.write_text(
+        "intro: i\n"
+        "integrity_protocol: ip\n"
+        "closing: c\n"
+        "tables:\n"
+        "  - id: A\n"
+        "    title: Table A\n"
+        "    target_header: KF\n"
+        "    preamble: pre\n"
+        "    load_bearing: lb\n"
+        "    note_column: null\n"
+        "    note_header: null\n"
+        "    full_coverage: null\n"
+        "    postamble: null\n"
+        "    cells: []\n",
+        encoding="utf-8",
+    )
+    t = load_crosswalks(p).tables[0]
+    assert t.note_column is True       # explicit null -> default
+    assert t.note_header == "Note"
+    assert t.full_coverage is True
+    assert t.postamble == ""
