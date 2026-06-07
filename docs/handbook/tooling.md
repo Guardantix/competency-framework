@@ -154,12 +154,28 @@ comments. Validates the public model first (same F1–F4/F6 gate as `fit run`) �
 scaffold's guidance is derived from it, init aborts rather than seed a profile from a broken
 model. Refuses to overwrite an existing profile.
 
-**`fit run [--profile PATH] [--render] [--include-incomplete]`** — loads the public scoring
-model (ladder + demand) and the private profile, then ranks the six seats. Fully-assessed seats
-are ranked ascending by the normalized demand-weighted mean gap (`fit_S`); seats with unassessed
-demanded capabilities go to a separate "insufficient data" block. `--render` writes
+**`fit run [--profile PATH] [--id ID] [--render] [--include-incomplete]`** — loads the public
+scoring model (ladder + demand) and the private profile, then ranks the six seats. Fully-assessed
+seats are ranked ascending by the normalized demand-weighted mean gap (`fit_S`); seats with
+unassessed demanded capabilities go to a separate "insufficient data" block. `--render` writes
 `<id>-fit.md` into the profile repo. `--include-incomplete` folds incomplete seats into the
 ordering as a labelled rough read.
+
+**Selecting the profile.** `--id ID` picks `<ID>.yaml` from the profile dir (`ID` must be a safe
+slug). Without `--id`, `fit run` auto-discovers — but **only** when the dir holds exactly one
+`*.yaml`, which it then uses. If it holds more than one, `fit run` aborts and asks for `--id`
+(the error lists the available stems) rather than guess which profile you meant. If none is
+present it looks for the default `self.yaml`, and tells you to run `fit init` first when that is
+missing too. (The `*.yaml` glob already excludes the `*-fit.md` report, so a profile authored as
+`team-fit.yaml` stays discoverable.)
+
+**`--id` must match the profile's own `id`.** When you select with `--id`, the file's declared
+`profile.id` must equal it; otherwise `fit run` aborts rather than write a mislabeled or
+clobbering report — e.g. `alice.yaml` declaring `id: bob` would otherwise render `bob-fit.md`,
+overwriting Bob's report while the command looked like it ran Alice. Auto-discovery takes no
+`--id` and keeps `profile.id` authoritative (one profile in the dir, so nothing to cross-clobber).
+Either way the report basename is the profile's declared `id`, falling back to the file stem when
+the profile leaves `id` blank.
 
 ```bash
 make fit                   # ≡ fit run --render (from the repo root)
