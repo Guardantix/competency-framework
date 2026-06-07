@@ -171,6 +171,16 @@ def _check_duplicates(ids: list[str], label: str, fails: list[str]) -> None:
         fails.append(f"duplicate {label} {dup!r}")
 
 
+def _check_used_by(label: str, used_by: list[str], roleset: set[str], fails: list[str]) -> None:
+    """A used_by list must name only real seats and ≥2 of them — a fact/source cited by a single
+    role belongs in that role's own spine, not the cross-role library. Shared by sources and facts."""
+    unknown = sorted(set(used_by) - roleset)
+    if unknown:
+        fails.append(f"{label}: used_by has unknown role(s) {unknown}")
+    if len(set(used_by)) < 2:
+        fails.append(f"{label}: used_by lists <2 roles")
+
+
 def validate_library(lib: FactsLibrary) -> list[str]:
     fails: list[str] = []
     skeys = [s.key for s in lib.sources]
@@ -178,12 +188,9 @@ def validate_library(lib: FactsLibrary) -> list[str]:
     _check_duplicates([f.id for f in lib.facts], "fact id", fails)
     skset = set(skeys)
     src_by_key = lib.source_by_key
-    roleset = set(ROLES)
+    roleset: set[str] = set(ROLES)
     for s in lib.sources:
-        if not set(s.used_by) <= roleset:
-            fails.append(f"source {s.key}: used_by has unknown role(s) {sorted(set(s.used_by) - roleset)}")
-        if len(set(s.used_by)) < 2:
-            fails.append(f"source {s.key}: used_by lists <2 roles")
+        _check_used_by(f"source {s.key}", s.used_by, roleset, fails)
         _lint_dashes(f"source {s.key} title", s.title, _REF_DASHES, fails)
         _lint_dashes(f"source {s.key} ref_note", s.ref_note, _REF_DASHES, fails)
         _check_verification(f"source {s.key}", s.verification, fails)
@@ -197,10 +204,7 @@ def validate_library(lib: FactsLibrary) -> list[str]:
             if uncovered:
                 fails.append(f"fact {f.id}: used_by role(s) {uncovered} not in source {f.source!r} "
                              f"used_by (sync would not stamp the source into them)")
-        if not set(f.used_by) <= roleset:
-            fails.append(f"fact {f.id}: used_by has unknown role(s) {sorted(set(f.used_by) - roleset)}")
-        if len(set(f.used_by)) < 2:
-            fails.append(f"fact {f.id}: used_by lists <2 roles")
+        _check_used_by(f"fact {f.id}", f.used_by, roleset, fails)
         _lint_dashes(f"fact {f.id} value", f.value, _VALUE_DASHES, fails)
         # Fact values inject into prose AND §4 crosswalk tables; a `|` or newline (post-`_cell()`
         # escaping in _render_section4) would corrupt the generated Markdown table.
