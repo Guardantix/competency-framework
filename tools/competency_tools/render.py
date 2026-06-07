@@ -333,8 +333,9 @@ def _render_piece(rc, part, prose_id: str, sources, number_map, fact_map) -> str
 
 
 def assemble_part(rc, part, sources, number_map, fact_map) -> str:
-    """Assemble one board part's full text from its pieces (pure: no disk I/O). The thin
-    ``render_role`` wrapper writes the returned text."""
+    """Assemble one board part's full text from its pieces and return it: it reads prose/spine
+    but performs no disk WRITES (those stay in the thin ``render_role`` wrapper, which writes
+    the returned text), which is the testable seam this split exists to create."""
     # Each piece is rstripped to a single trailing "\n" (body() semantics). Spacing is then
     # config-driven, defaulting to cio: N blank lines between pieces is a join separator of N
     # "\n"s; N blank lines after the (rstripped) banner is "\n" * (N + 1).

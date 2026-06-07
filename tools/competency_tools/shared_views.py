@@ -135,20 +135,28 @@ def _archetype_block(a) -> str:
 
 
 def _archetype_roster(arch) -> str:
-    """The full A-id roster: every archetype block, blank-line separated. Shared by the
-    standalone/embedded archetypes view and the caio role-definition view so the per-entry
-    format lives in exactly one place."""
+    """The full A-id roster: every archetype block, blank-line separated."""
     return "\n\n".join(_archetype_block(a) for a in arch.archetypes)
+
+
+def _archetype_section(arch) -> list[str]:
+    """The shared archetype-roster section: the optional model line, the intro, a rule, then
+    the roster. Returned as _doc() sections (empty ones are dropped) so the standalone/embedded
+    archetypes view and the caio role-definition view render the locked roster identically and
+    a layout change lands in exactly one place."""
+    return [
+        f"Model: {arch.model_name}." if arch.model_name else "",
+        arch.intro.strip(),
+        "---",
+        _archetype_roster(arch),
+    ]
 
 
 def render_archetypes_view(arch, chrome: dict[str, str]) -> str:
     return _doc(
         "# _shared/archetypes.md — Locked Archetype Model",
         chrome.get("preamble", "").strip(),
-        f"Model: {arch.model_name}." if arch.model_name else "",
-        arch.intro.strip(),
-        "---",
-        _archetype_roster(arch),
+        *_archetype_section(arch),
     )
 
 
@@ -161,12 +169,7 @@ def render_role_definition_view(arch, chrome: dict[str, str]) -> str:
         chrome.get("scope", "").strip(),
     ]
     if arch is not None:
-        parts += [
-            f"Model: {arch.model_name}." if arch.model_name else "",
-            arch.intro.strip(),
-            "---",
-            _archetype_roster(arch),
-        ]
+        parts += _archetype_section(arch)
     parts.append(chrome.get("notes", "").strip())
     return _doc(*parts)
 
@@ -185,10 +188,11 @@ def _require_chrome(cv: dict, role_id: str) -> None:
 
 
 def _compute_views(rc) -> dict[str, str]:
-    """The {filename: rendered_text} map for a role's _shared/ contract views (pure: no disk
-    I/O). Empty for a role that carries no contract_views chrome. Archetype-view routing
-    (embedded/separate/role_definition + the chrome escape hatch) is resolved here so the
-    write loop stays trivial."""
+    """The {filename: rendered_text} map for a role's _shared/ contract views, returned rather
+    than written: it reads the spine but performs no disk WRITES (those stay in the
+    write_shared_views wrapper), which is the testable seam. Empty for a role that carries no
+    contract_views chrome. Archetype-view routing (embedded/separate/role_definition + the
+    chrome escape hatch) is resolved here so the write loop stays trivial."""
     from .models import load_archetypes, load_competencies, load_kpis, load_sources
 
     cv = rc.contract_views
