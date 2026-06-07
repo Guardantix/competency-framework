@@ -12,6 +12,16 @@ def test_role_config_fields():
     assert rc.banners["part1"].startswith("# Mini")
 
 
+def test_path_helpers_derive_from_role_dir():
+    rc = load_role(FIXTURES / "mini_role.yaml")
+    assert rc.spine_path("sources.yaml") == FIXTURES / "spine" / "sources.yaml"
+    assert rc.prose_path("sectionA") == FIXTURES / "prose" / "sectionA.md"
+    assert rc.output_path("part1.md") == FIXTURES / "output" / "part1.md"
+    # The shared facts library is repo-level: a sibling of the <role>-framework dir,
+    # so it resolves off role_dir's parent, not the role.yaml path.
+    assert rc.facts_library_path() == FIXTURES.parent / "facts" / "facts-library.yaml"
+
+
 def test_role_config_section_numbers_default_and_override(tmp_path):
     # DECISION (issue #87): built as raw YAML *text*, not via make_role/role_dict. This pins how
     # load_role derives the section numbers across three YAML shapes — field absent (defaults),

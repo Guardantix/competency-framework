@@ -275,7 +275,7 @@ def render_role(role_yaml: Path) -> list[Path]:
     number_map = sources.number_map()
 
     from .facts import fact_render_map, load_facts_library
-    lib_path = role_yaml.parents[1] / "facts" / "facts-library.yaml"
+    lib_path = rc.facts_library_path()
     fact_map = fact_render_map(load_facts_library(lib_path)) if lib_path.exists() else {}
 
     def render_section4() -> str:
