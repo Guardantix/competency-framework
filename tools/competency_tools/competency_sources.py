@@ -6,7 +6,11 @@ from pathlib import Path
 
 import yaml
 
-ROLES = ("cio", "cto", "cpo", "ciso", "coo", "caio")
+from .models import ROLES  # shared six-seat tuple (single source of truth; issue #68)
+
+# Every role carries exactly C-01..C-14 — the locked competency-ID invariant. Named so the parse
+# guard reads one constant instead of a bare literal (issue #68).
+EXPECTED_COMPETENCIES = 14
 
 _CID = re.compile(r"\bC-(\d{2})\b")
 # ciso bullet: "- **C-01 Name Of Competency** — definition starts..."  (em dash or hyphen)
@@ -96,8 +100,10 @@ class CompetencySources:
         else:
             rows = _parse_table(text)
         comps = [SourceCompetency(role, cid, name, dfn) for cid, name, dfn in rows]
-        if len(comps) != 14:
-            raise ValueError(f"{role}: expected 14 competencies, parsed {len(comps)}")
+        if len(comps) != EXPECTED_COMPETENCIES:
+            raise ValueError(
+                f"{role}: expected {EXPECTED_COMPETENCIES} competencies, parsed {len(comps)}"
+            )
         self._cache[role] = comps
         return comps
 

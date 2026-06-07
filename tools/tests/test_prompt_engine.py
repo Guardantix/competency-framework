@@ -22,6 +22,14 @@ def test_render_prompt_raises_on_unknown_placeholder():
     assert "cfg.nope" in msg and "delta.missing" in msg
 
 
+def test_render_prompt_raises_distinct_error_on_non_convergence():
+    # A delta block that re-emits its own token expands forever (each pass re-injects {{delta.a}}),
+    # so the fixpoint loop exhausts its pass cap. That must raise a DISTINCT non-convergence error,
+    # not the generic unresolved-placeholder error (issue #68 nit).
+    with pytest.raises(ValueError, match="did not converge"):
+        render_prompt("{{delta.a}}", {"a": "{{delta.a}} x"}, {})
+
+
 # --- DEFAULT-region override + fixpoint substitution -----------------------
 
 def test_render_prompt_default_region_kept_when_no_override():

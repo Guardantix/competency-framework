@@ -26,6 +26,10 @@ _LEFTOVER = re.compile(r"\{\{[^{}]*\}\}")
 _DEFAULT_REGION = re.compile(
     r"<!--\s*DEFAULT:\s*(\w+)\s*-->\n?(.*?)\n?<!--\s*END DEFAULT\s*-->", re.S
 )
+# Fixpoint cap for token substitution: an injected block/region may itself embed more cfg/delta
+# tokens, so we re-substitute until stable. Real prompts converge in one or two passes; the cap is a
+# guard against a pathological self-referential block expanding forever (issue #68 nit).
+_MAX_EXPANSION_PASSES = 10
 
 
 def parse_delta_blocks(text: str) -> dict[str, str]:
@@ -44,11 +48,19 @@ def render_prompt(core: str, blocks: dict[str, str], cfg: dict[str, str]) -> str
 
     text = _DEFAULT_REGION.sub(region, core)
     tables = {"cfg": cfg, "delta": blocks}
-    for _ in range(10):  # fixpoint: an injected block/region may embed more tokens
+    for _ in range(_MAX_EXPANSION_PASSES):  # fixpoint: an injected block/region may embed more tokens
         new = _TOKEN.sub(lambda m: tables[m.group(1)].get(m.group(2), m.group(0)), text)
         if new == text:
             break
         text = new
+    else:
+        # Ran the full cap without reaching a fixpoint: tokens keep expanding into new tokens (a
+        # self-referential block). Distinct from the unresolved-placeholder error below so the
+        # failure mode is unambiguous rather than surfacing as whatever tokens happen to remain.
+        raise ValueError(
+            f"token expansion did not converge after {_MAX_EXPANSION_PASSES} passes "
+            "(a delta block/region likely re-emits its own {{...}} token)"
+        )
     leftover = sorted(set(_LEFTOVER.findall(text)))
     if leftover:
         raise ValueError("unresolved prompt placeholders: " + ", ".join(leftover))

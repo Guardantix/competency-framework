@@ -43,3 +43,31 @@ def test_role_maps_excludes_spine_with_no_authored_maps(tmp_path, monkeypatch):
     assert "cto" not in out, "empty-maps spine must not count as migrated"
     assert "coo" in out
     assert out["coo"]["C-01"] == ["CAP-x"]
+
+
+def test_roles_is_single_source_of_truth():
+    """One definition in models, re-exported everywhere: every consumer is the SAME tuple object.
+    Guards issue #68's core fix — a missed copy (the old private literal in cli._role_maps) would
+    no longer be `is` models.ROLES."""
+    import competency_tools.competency_sources as csrc
+    import competency_tools.facts as facts
+    import competency_tools.models as models
+
+    assert cli.ROLES is models.ROLES
+    assert facts.ROLES is models.ROLES
+    assert csrc.ROLES is models.ROLES
+
+
+def test_role_maps_follows_shared_roles_constant(tmp_path, monkeypatch):
+    """The CLI validator's role set IS the shared ROLES — change the one constant and _role_maps
+    follows. Regression for issue #68: the private six-seat literal inside _role_maps fed
+    capabilities/fit validate against a stale set after an add/remove-role. Narrow ROLES to a single
+    fake role and confirm _role_maps scans exactly it, ignoring a real role now outside the set."""
+    monkeypatch.setattr(cli, "REPO", tmp_path)
+    monkeypatch.setattr(cli, "ROLES", ("zzz",))
+    _write_spine(tmp_path, "zzz", {"C-01": ["CAP-x"]})
+    _write_spine(tmp_path, "cio", {"C-01": ["CAP-y"]})  # real role, now outside the set
+
+    out = _role_maps()
+
+    assert set(out) == {"zzz"}, "_role_maps must iterate the shared ROLES, not a private literal"
