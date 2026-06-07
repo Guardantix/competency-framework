@@ -38,6 +38,14 @@ def _fail(header: str, items: list[str], *, code: int = 1, stream=None) -> int:
     return code
 
 
+def _err(msg: str, *, code: int = 2) -> int:
+    """Emit a single-line error to stderr and return `code` — the single-line sibling of `_fail`,
+    so the stderr target and the rc-2 usage/setup-refusal convention (distinct from `_fail`'s rc-1
+    validation failures) live in one place (issue #74)."""
+    print(msg, file=sys.stderr)
+    return code
+
+
 def _role_maps() -> dict[str, dict[str, list[str]]]:
     """maps_to for every role whose spine exists AND has at least one authored maps_to
     target (cio always; cto and the rest as they migrate). A5 reads cio's; Tier-B B1
@@ -241,8 +249,7 @@ def _facts(args) -> int:
 
     lib_path = REPO / "facts" / "facts-library.yaml"
     if not lib_path.exists():
-        print(f"facts {args.action}: {lib_path} not found", file=sys.stderr)
-        return 2
+        return _err(f"facts {args.action}: {lib_path} not found")
     lib = load_facts_library(lib_path)
     if args.action == "sync":
         # Fail closed: never stamp role files from a structurally-invalid master.
@@ -289,15 +296,11 @@ def _capabilities(args) -> int:
     # args.action == "validate" — argparse choices leave no other value here.
     role_maps = _role_maps()
     if args.role not in role_maps:
-        print(f"capabilities validate: role {args.role!r} has no authored maps_to yet "
-              f"(have {sorted(role_maps)}); migrate its spine first (Phase 2, #9)",
-              file=sys.stderr)
-        return 2
+        return _err(f"capabilities validate: role {args.role!r} has no authored maps_to yet "
+                    f"(have {sorted(role_maps)}); migrate its spine first (Phase 2, #9)")
     lib_path = CAPS / "capability-library.yaml"
     if not lib_path.exists():
-        print(f"capabilities validate: {lib_path} not found — build the library first (Task 11)",
-              file=sys.stderr)
-        return 2
+        return _err(f"capabilities validate: {lib_path} not found — build the library first (Task 11)")
     library = load_library(lib_path)
     attestation = load_attestation(CAPS / "anchors-attestation.yaml")
     onet = load_onet_registry(CAPS / "anchors-onet.yaml")
@@ -346,8 +349,7 @@ def _check_slug(action: str, pid: str) -> int | None:
     from .fit import _SLUG
 
     if not _SLUG.match(pid):
-        print(f"{action}: id {pid!r} must be a slug (lowercase letters/digits/hyphens)", file=sys.stderr)
-        return 2
+        return _err(f"{action}: id {pid!r} must be a slug (lowercase letters/digits/hyphens)")
     return None
 
 
@@ -359,8 +361,7 @@ def _guard_writable(path: Path, profile_dir: Path, action: str) -> int | None:
     try:
         assert_writable(path, profile_dir, REPO)
     except ValueError as exc:
-        print(f"{action}: {exc}", file=sys.stderr)
-        return 2
+        return _err(f"{action}: {exc}")
     return None
 
 
@@ -394,8 +395,7 @@ def _fit_init(args, model: _FitModel) -> int:
     if rc is not None:
         return rc
     if out.exists():
-        print(f"fit init: {out} already exists — refusing to overwrite", file=sys.stderr)
-        return 2
+        return _err(f"fit init: {out} already exists — refusing to overwrite")
     profile_dir.mkdir(parents=True, exist_ok=True)
     out.write_text(scaffold_profile(model.active, model.ladder, pid, args.name or pid), encoding="utf-8")
     print(f"fit init: scaffolded {out}")
@@ -426,17 +426,12 @@ def _fit_run(args, model: _FitModel) -> int:
         if len(candidates) == 1:
             prof_path = candidates[0]
         elif len(candidates) > 1:
-            print(
-                f"fit run: multiple profiles in {profile_dir} — pass --id to select one: "
-                + ", ".join(sorted(p.stem for p in candidates)),
-                file=sys.stderr,
-            )
-            return 2
+            return _err(f"fit run: multiple profiles in {profile_dir} — pass --id to select one: "
+                        + ", ".join(sorted(p.stem for p in candidates)))
         else:
             prof_path = profile_dir / "self.yaml"
     if not prof_path.exists():
-        print(f"fit run: no profile at {prof_path} — run `fit init` first", file=sys.stderr)
-        return 2
+        return _err(f"fit run: no profile at {prof_path} — run `fit init` first")
     profile = load_profile(prof_path)
     # A --id selection picks the file by stem; its declared profile.id must match. Otherwise a
     # hand-edited mismatch (alice.yaml declaring `id: bob`) would render bob-fit.md — clobbering
@@ -444,10 +439,8 @@ def _fit_run(args, model: _FitModel) -> int:
     # redirect the output or mislabel it. (Auto-discover takes no --id and keeps profile.id
     # authoritative over the filename by design — one profile in the dir, so no cross-clobber.)
     if args.id and profile.id and profile.id != args.id:
-        print(f"fit run: {prof_path.name} declares profile.id {profile.id!r}, which does not match "
-              f"the selected --id {args.id!r} — fix the profile's id: or select the right file",
-              file=sys.stderr)
-        return 2
+        return _err(f"fit run: {prof_path.name} declares profile.id {profile.id!r}, which does not match "
+                    f"the selected --id {args.id!r} — fix the profile's id: or select the right file")
     # Use the profile's declared id for output naming (authoritative over the filename).
     pid = profile.id or prof_path.stem
     pp = validate_profile(profile, active_caps=model.active)
@@ -485,8 +478,7 @@ def _fit(args) -> int:
     lib_path = CAPS / "capability-library.yaml"
     for p in (ladder_path, demand_path, lib_path):
         if not p.exists():
-            print(f"fit {args.action}: {p} not found — author the Phase-A model first", file=sys.stderr)
-            return 2
+            return _err(f"fit {args.action}: {p} not found — author the Phase-A model first")
     model = _FitModel(
         ladder=load_ladder(ladder_path),
         demand=load_demand(demand_path),
@@ -563,8 +555,10 @@ def _collect_validate(role_yaml: Path, role: str) -> _ValidateReport:
             lib_note = (f"validate {role}: capability library is '{lib.status}' "
                         "-> role is NOT certified publishable/stable")
 
-    # Pure diagnostic (no side effects): computed unconditionally, printed only when problems is empty.
-    claim_notices = claim_anchor_notices(rc)
+    # Pure diagnostic, printed only when problems is empty — and computed only then, because
+    # claim_anchor_notices loads sources.yaml UNGUARDED; a failing role may lack it (validate
+    # tolerates a missing sources.yaml above), so computing it on the failure path could crash.
+    claim_notices = claim_anchor_notices(rc) if not problems else []
 
     cw_path = rc_dir / "spine" / "crosswalks.yaml"
     cw_note = f", {len(load_crosswalks(cw_path).tables)} crosswalk tables" if cw_path.exists() else ""
