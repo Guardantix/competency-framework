@@ -26,6 +26,10 @@ _LEFTOVER = re.compile(r"\{\{[^{}]*\}\}")
 _DEFAULT_REGION = re.compile(
     r"<!--\s*DEFAULT:\s*(\w+)\s*-->\n?(.*?)\n?<!--\s*END DEFAULT\s*-->", re.S
 )
+# Fixpoint cap for token substitution: an injected block/region may itself embed more cfg/delta
+# tokens, so we re-substitute until stable. Real prompts converge in one or two passes; the cap is a
+# guard against a pathological self-referential block expanding forever (issue #68 nit).
+_MAX_EXPANSION_PASSES = 10
 
 
 def parse_delta_blocks(text: str) -> dict[str, str]:
@@ -44,11 +48,26 @@ def render_prompt(core: str, blocks: dict[str, str], cfg: dict[str, str]) -> str
 
     text = _DEFAULT_REGION.sub(region, core)
     tables = {"cfg": cfg, "delta": blocks}
-    for _ in range(10):  # fixpoint: an injected block/region may embed more tokens
-        new = _TOKEN.sub(lambda m: tables[m.group(1)].get(m.group(2), m.group(0)), text)
+
+    def expand(s: str) -> str:
+        return _TOKEN.sub(lambda m: tables[m.group(1)].get(m.group(2), m.group(0)), s)
+
+    for _ in range(_MAX_EXPANSION_PASSES):  # fixpoint: an injected block/region may embed more tokens
+        new = expand(text)
         if new == text:
             break
         text = new
+    else:
+        # Exhausted the cap without an observed no-op pass. Only a STILL-expanding pass means
+        # genuine non-convergence (a self-referential or pathologically deep block); a chain that
+        # resolved fully on the very last pass is fine — fall through to the leftover check so the
+        # max nesting depth stays N, not N-1. Distinct from the unresolved-placeholder error below
+        # so a runaway expansion is reported unambiguously rather than as leftover tokens.
+        if expand(text) != text:
+            raise ValueError(
+                f"token expansion did not converge after {_MAX_EXPANSION_PASSES} passes "
+                "(likely a self-referential or excessively nested delta block/region)"
+            )
     leftover = sorted(set(_LEFTOVER.findall(text)))
     if leftover:
         raise ValueError("unresolved prompt placeholders: " + ", ".join(leftover))

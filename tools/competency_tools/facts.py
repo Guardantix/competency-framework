@@ -8,9 +8,9 @@ from pathlib import Path
 import yaml
 
 from ._yamlio import load_yaml_mapping
-from .models import Source, load_sources
+from .models import ROLES, Source, load_sources
 
-ROLES = ("cio", "cto", "cpo", "ciso", "coo", "caio")
+# ROLES is the shared six-seat tuple (single source of truth in models; issue #68).
 # The library owns the four shared "what it is" fields (see _MANAGED in the sync section); the
 # role keeps marker/sid/confidence/claim_anchor.
 # Em-dash (U+2014) + the always-forbidden exotic dashes (every role bans U+2015/U+2012/U+2212).
@@ -18,6 +18,13 @@ ROLES = ("cio", "cto", "cpo", "ciso", "coo", "caio")
 _VALUE_DASHES = {"—", "―", "‒", "−"}
 # Source title/ref_note render only into §14 (Part 3), where em-dash is allowed; ban only the exotics.
 _REF_DASHES = {"―", "‒", "−"}
+
+# The legal verification statuses + the subset whose rendered hedge embeds a date (so verified_at is
+# mandatory). SINGLE SOURCE OF TRUTH (issue #68): both gates — status_tag (render-time) and
+# _check_verification (the facts-check library gate) — read these, so the legal set and the
+# volatile-needs-date rule can no longer drift apart and pass a library that status_tag then raises on.
+_STATUSES = ("live", "volatile", "unverified")
+_STATUS_REQUIRES_DATE = frozenset({"volatile"})
 
 
 @dataclass
@@ -112,13 +119,17 @@ def status_tag(v: Verification | None) -> str:
     """Compute the rendered hedge from verification status (spec §3.2). Plain hyphens only."""
     if v is None or v.status == "live":
         return ""
+    if v.status not in _STATUSES:
+        raise ValueError(f"unknown verification status {v.status!r}")
+    if v.status in _STATUS_REQUIRES_DATE and not v.verified_at:
+        raise ValueError(f"{v.status} verification requires a verified_at date")
     if v.status == "volatile":
-        if not v.verified_at:
-            raise ValueError("volatile verification requires a verified_at date")
         return f"[Volatile - verified {_month_year(v.verified_at)}, reverify before use]"
     if v.status == "unverified":
         return "[UNVERIFIED - confirm before use]"
-    raise ValueError(f"unknown verification status {v.status!r}")
+    # In _STATUSES but with no hedge mapping here: a status was added to the shared set without a
+    # render branch. Fail loud rather than emit a wrong/blank tag (the drift this fix prevents).
+    raise ValueError(f"status {v.status!r} has no rendered hedge — add a branch to status_tag")
 
 
 def fact_render_map(lib: FactsLibrary) -> dict[str, tuple[str, str]]:
@@ -136,12 +147,13 @@ def _lint_dashes(label: str, text: str, banned: set[str], fails: list[str]) -> N
 def _check_verification(label: str, v: Verification | None, fails: list[str]) -> None:
     if v is None:
         return
-    if v.status not in ("live", "volatile", "unverified"):
+    if v.status not in _STATUSES:
         fails.append(f"{label}: unknown verification status {v.status!r}")
-    # Only `volatile` requires verified_at: status_tag reads it to render the dated hedge (and
-    # raises without it). `unverified` renders a static tag and needs no date (spec §3.3).
-    if v.status == "volatile" and not v.verified_at:
-        fails.append(f"{label}: status 'volatile' requires verified_at")
+    # Only date-embedding statuses (_STATUS_REQUIRES_DATE = volatile) need verified_at: status_tag
+    # reads it to render the dated hedge (and raises without it). `unverified` renders a static tag
+    # and needs no date (spec §3.3). Both rules read the shared constants so they cannot drift.
+    if v.status in _STATUS_REQUIRES_DATE and not v.verified_at:
+        fails.append(f"{label}: status {v.status!r} requires verified_at")
     # Any present verified_at must be a parseable ISO date, so the gate certifies the library is
     # renderable: status_tag -> _month_year would otherwise raise at render on "June 2026"/"2026-13-01".
     if v.verified_at:

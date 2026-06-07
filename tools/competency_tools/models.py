@@ -5,6 +5,12 @@ from pathlib import Path
 
 from ._yamlio import drop_nulls, load_yaml_mapping
 
+# The six executive seats, in canonical order. SINGLE SOURCE OF TRUTH (issue #68):
+# facts.py, competency_sources.py, and cli._role_maps all `from .models import ROLES`.
+# Never re-declare the literal — an add/remove-role edits this tuple once and every
+# consumer (the facts drift gate AND the CLI capabilities/fit validators) follows.
+ROLES = ("cio", "cto", "cpo", "ciso", "coo", "caio")
+
 
 @dataclass
 class Source:

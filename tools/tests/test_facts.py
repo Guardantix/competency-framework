@@ -52,6 +52,28 @@ def test_roles_constant():
     assert ROLES == ("cio", "cto", "cpo", "ciso", "coo", "caio")
 
 
+def test_status_constants_single_source():
+    from competency_tools.facts import _STATUS_REQUIRES_DATE, _STATUSES
+
+    assert _STATUSES == ("live", "volatile", "unverified")
+    assert _STATUS_REQUIRES_DATE == frozenset({"volatile"})
+
+
+def test_status_tag_and_check_verification_agree_on_legal_statuses():
+    # Both gates read the same _STATUSES / _STATUS_REQUIRES_DATE, so every legal status renders
+    # without status_tag raising "unknown" and without _check_verification flagging it. Issue #68:
+    # the legal set + the volatile-needs-date rule used to be duplicated and could silently drift.
+    from competency_tools.facts import _STATUS_REQUIRES_DATE, _STATUSES, _check_verification
+
+    for status in _STATUSES:
+        v = Verification(status=status,
+                         verified_at="2026-06-01" if status in _STATUS_REQUIRES_DATE else "")
+        status_tag(v)  # must not raise on a legal status
+        fails: list[str] = []
+        _check_verification("x", v, fails)
+        assert not any("unknown verification status" in f for f in fails), status
+
+
 def test_status_tag_none_and_live_return_empty():
     assert status_tag(None) == ""
     assert status_tag(Verification(status="live")) == ""

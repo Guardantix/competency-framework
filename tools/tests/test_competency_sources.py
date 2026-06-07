@@ -32,3 +32,19 @@ def test_known_names_parse_per_format():
 def test_unknown_role_raises():
     with pytest.raises(ValueError):
         CompetencySources(REPO).iter_competencies("cmo")
+
+
+def test_expected_competencies_constant():
+    from competency_tools.competency_sources import EXPECTED_COMPETENCIES
+
+    assert EXPECTED_COMPETENCIES == 14
+
+
+def test_competency_count_guard_reads_the_constant(monkeypatch):
+    # The C-01..C-14 invariant lives in EXPECTED_COMPETENCIES; the guard must reference it, not a
+    # re-inlined literal (issue #68). Bump the constant and a real 14-competency role must now fail.
+    import competency_tools.competency_sources as csrc
+
+    monkeypatch.setattr(csrc, "EXPECTED_COMPETENCIES", 99)
+    with pytest.raises(ValueError, match="expected 99 competencies"):
+        csrc.CompetencySources(REPO).iter_competencies("cio")

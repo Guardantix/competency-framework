@@ -22,6 +22,27 @@ def test_render_prompt_raises_on_unknown_placeholder():
     assert "cfg.nope" in msg and "delta.missing" in msg
 
 
+def test_render_prompt_raises_distinct_error_on_non_convergence():
+    # A delta block that re-emits its own token expands forever (each pass re-injects {{delta.a}}),
+    # so the fixpoint loop exhausts its pass cap. That must raise a DISTINCT non-convergence error,
+    # not the generic unresolved-placeholder error (issue #68 nit).
+    with pytest.raises(ValueError, match="did not converge"):
+        render_prompt("{{delta.a}}", {"a": "{{delta.a}} x"}, {})
+
+
+def test_render_prompt_converges_exactly_at_pass_cap():
+    # A FINITE nesting chain that fully resolves on exactly the last allowed pass must SUCCEED, not
+    # be misreported as non-convergence. Guards the convergence-by-exhaustion boundary: a naive
+    # for/else that raises whenever the loop runs to completion drops the max nesting depth N -> N-1.
+    from competency_tools.prompt_engine import _MAX_EXPANSION_PASSES
+
+    n = _MAX_EXPANSION_PASSES
+    # k0 -> k1 -> ... -> k{n-1} -> "FINAL": exactly n substitution passes to fully resolve.
+    blocks = {f"k{i}": "{{delta.k" + str(i + 1) + "}}" for i in range(n - 1)}
+    blocks[f"k{n - 1}"] = "FINAL"
+    assert render_prompt("{{delta.k0}}", blocks, {}) == "FINAL"
+
+
 # --- DEFAULT-region override + fixpoint substitution -----------------------
 
 def test_render_prompt_default_region_kept_when_no_override():

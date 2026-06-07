@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from .audit import audit_role
+from .models import ROLES  # shared six-seat tuple (single source of truth; issue #68)
 from .render import _CITE_KEY, _CITE_PLACEHOLDERS, _POSITIONAL_CITE, render_role
 
 if TYPE_CHECKING:
@@ -32,7 +33,7 @@ def _role_maps() -> dict[str, dict[str, list[str]]]:
     from .models import load_competencies
 
     out: dict[str, dict[str, list[str]]] = {}
-    for role in ("cio", "cto", "cpo", "ciso", "coo", "caio"):
+    for role in ROLES:
         spine = REPO / f"{role}-framework" / "spine" / "competencies.yaml"
         if not spine.exists():
             continue

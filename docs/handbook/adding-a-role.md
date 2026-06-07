@@ -63,18 +63,20 @@ placeholder; the result is pinned byte-for-byte by `tests/test_prompt_engine.py`
 
 ## 3. Wire the role into the tooling
 
-A new role registers in two places (a third — `facts.py` — only if it touches shared facts):
+The six-seat roster is a **single tuple — `ROLES` in `tools/competency_tools/models.py`**. Add the
+new role there (in canonical order) and every consumer follows automatically; there is no second
+copy to keep in sync (the single-source-of-truth fix, issue #68 — never re-declare the literal
+elsewhere):
 
-- **`tools/competency_tools/competency_sources.py`** — add it to the `ROLES` corpus (used by
-  the capability layer's seed-source verification).
-- **`tools/competency_tools/cli.py`** — add it to the `_role_maps` role list (so
-  `capabilities validate` reads its `maps_to`).
+- **`competency_sources.py`** imports it as the capability layer's seed-source verification corpus.
+- **`facts.py`** imports it — `facts check` validates every `used_by` value against the tuple and
+  scans only those roles for fact tokens, so a role missing from the roster would fail `facts check`
+  (unknown role) or have its tokens silently skipped.
+- **`cli._role_maps`** imports it, so `capabilities validate` / `fit validate` read the new role's
+  `maps_to` against the same roster.
 
 If the role cites a source or fact that's already shared (e.g. the EU AI Act, the NIST AI RMF),
-add it to the **`ROLES`** tuple in **`tools/competency_tools/facts.py`** as well — `facts check`
-validates every `used_by` value against that tuple and scans only those roles for fact tokens, so
-a role left out of it fails `facts check` (unknown role) or has its tokens skipped. Then add a
-source **stub** — a `- key: <key>` entry carrying only the role-owned chrome (`confidence`, plus
+add a source **stub** — a `- key: <key>` entry carrying only the role-owned chrome (`confidence`, plus
 `sid`/`marker`/`claim_anchor` if the role uses them) — to the new role's `spine/sources.yaml`, add
 the role to that entry's `used_by` in **`facts/facts-library.yaml`**, and run `competency facts
 sync` to stamp the four managed fields (`title`/`url`/`publisher`/`ref_note`) into the stub.
