@@ -21,6 +21,26 @@ def test_metric_maturity_defaults_empty_and_loads(tmp_path):
     assert kr.metrics[2].maturity == ""       # explicit null -> filtered to default
 
 
+def test_load_kpis_explicit_null_falls_back_to_default(tmp_path):
+    # Explicit YAML nulls on the registry's optional scalar/list fields must filter to the
+    # dataclass defaults ("" / []), not leak None: a str field would render the literal "None",
+    # and a None list breaks `for ... in`. `.get(k, default)` fills only a *missing* key, so it
+    # misses the explicit-null case (issue #83).
+    from competency_tools.models import load_kpis
+
+    p = tmp_path / "kpi.yaml"
+    p.write_text(
+        "dora_note:\n"
+        "worked_example_suggestions:\n"
+        "metrics:\n"
+        "  - {id: M-01, name: One, definition: d, unit: u, lead_lag: L, primary_competency: C-01}\n",
+        encoding="utf-8",
+    )
+    kr = load_kpis(p)
+    assert kr.dora_note == ""                  # explicit null -> default, not None
+    assert kr.worked_example_suggestions == []  # explicit null -> [], not None
+
+
 def test_sources_order_and_number_map():
     s = load_sources(FIXTURES / "mini_sources.yaml")
     keys = [src.key for src in s.iter_sources()]
@@ -58,6 +78,25 @@ def test_load_archetypes_explicit_null_falls_back_to_default(tmp_path):
     a = load_archetypes(p)
     assert a.archetypes[0].definition == ""   # explicit null -> filtered to default
     assert a.archetypes[0].source_key == ""
+
+
+def test_load_archetypes_explicit_null_top_level_fields(tmp_path):
+    # The test above covers the nested archetype fields (drop_nulls on the constructor splat);
+    # this guards the top-level model_name/intro reads, which used `.get(k, "")` and so leaked
+    # None on an explicit null (issue #83).
+    from competency_tools.models import load_archetypes
+
+    p = tmp_path / "archetypes.yaml"
+    p.write_text(
+        "model_name:\n"
+        "intro:\n"
+        "archetypes:\n"
+        "  - {id: A-01, name: One}\n",
+        encoding="utf-8",
+    )
+    a = load_archetypes(p)
+    assert a.model_name == ""   # explicit null -> default, not None
+    assert a.intro == ""
 
 
 def test_load_crosswalks_explicit_null_table_opts_fall_back_to_default(tmp_path):

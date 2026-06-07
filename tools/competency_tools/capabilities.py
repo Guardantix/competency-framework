@@ -73,6 +73,9 @@ def _anchor(raw: dict | None) -> Anchor:
     return Anchor(
         sfia9=list(raw.get("sfia9") or []),
         onet=list(raw.get("onet") or []),
+        # NOT `or "anchored"`: anchor.status is a validated enum (A3 `unknown anchor.status`) and
+        # is never rendered, so a non-null falsy / null value must reach the validator and fail
+        # loud rather than be silently coerced to a valid default (out of #83's scope; per review).
         status=raw.get("status", "anchored"),
         note=raw.get("note") or "",
     )
@@ -80,28 +83,32 @@ def _anchor(raw: dict | None) -> Anchor:
 
 def load_library(path: Path) -> CapabilityLibrary:
     raw = load_yaml_mapping(path)
+    # `or <default>` (not `.get(k, default)`): `.get` fills only a *missing* key, so a present
+    # `key:` (explicit YAML null) leaks None — into a str field (renders "None") or a list
+    # comprehension (`for ... in None` raises). The `or` idiom coerces both; see issue #83.
+    # EXCEPTION: `state` (like `anchor.status`) is a validated enum matched with `== "active"` /
+    # `== "superseded"`, so it keeps `.get(k, default)` — a non-null falsy ("" / false) must be
+    # preserved (and excluded from `.active`), not coerced to "active" where it would slip past
+    # the active/Tier gates with no enum guard to catch it (per Codex review).
     caps = [
         Capability(
             id=c["id"],
             state=c.get("state", "active"),
             name=c["name"],
-            definition=c.get("definition", ""),
+            definition=c.get("definition") or "",
             anchor=_anchor(c.get("anchor")),
             seeded_by=[Seed(role=s["role"], competency=s["competency"], name=s["name"])
-                       for s in c.get("seeded_by", [])],
+                       for s in c.get("seeded_by") or []],
             superseded_by=list(c.get("superseded_by") or []),
         )
-        for c in raw.get("capabilities", [])
+        for c in raw.get("capabilities") or []
     ]
     migrations = [Migration(superseded=m["superseded"], replacement=list(m.get("replacement") or []))
-                  for m in raw.get("migrations", [])]
+                  for m in raw.get("migrations") or []]
     exclusions = [CoverageExclusion(role=e["role"], competency=e["competency"], reason=e["reason"])
-                  for e in raw.get("coverage_exclusions", [])]
+                  for e in raw.get("coverage_exclusions") or []]
     return CapabilityLibrary(
-        # `or` (not a .get default) so an explicit YAML null `status:` coerces to the default
-        # too, keeping the str-typed .status from ever leaking None — same idiom as the
-        # `... or []`/`... or ""` null-coercions above.
-        status=raw.get("status") or "provisional",
+        status=raw.get("status") or "provisional",   # null -> default too (see note above)
         capabilities=caps, migrations=migrations, coverage_exclusions=exclusions,
     )
 
@@ -121,13 +128,14 @@ def load_attestation(path: Path) -> SfiaAttestation:
     if "sfia" not in raw:
         raise ValueError(f"missing top-level 'sfia' key in {path}")
     s = raw["sfia"]
+    # null -> default (see load_library); version/verified_on go through _str for the same reason.
     return SfiaAttestation(
         version=_str(s.get("version")),
-        export=s.get("export", ""),
-        export_sha256=s.get("export_sha256", ""),
+        export=s.get("export") or "",
+        export_sha256=s.get("export_sha256") or "",
         verified_on=_str(s.get("verified_on")),
         skill_codes=set(s.get("skill_codes") or []),
-        verified_by=s.get("verified_by", ""),
+        verified_by=s.get("verified_by") or "",
     )
 
 
@@ -140,7 +148,8 @@ def load_onet_registry(path: Path) -> OnetRegistry:
     if not Path(path).exists():
         return OnetRegistry()
     raw = load_yaml_mapping(path)
-    return OnetRegistry(elements={e["id"]: e["title"] for e in raw.get("elements", [])})
+    # `or []` so a null `elements:` reads as empty rather than crashing `for e in None` (#83).
+    return OnetRegistry(elements={e["id"]: e["title"] for e in raw.get("elements") or []})
 
 
 @dataclass
@@ -160,14 +169,16 @@ def load_anchor_manifest(path: Path) -> list[AnchorManifestSource]:
     if not Path(path).exists():
         return []
     raw = load_yaml_mapping(path)
+    # null -> default (see load_library); `_str` for the str()-coerced scalars since str(None) is
+    # the truthy "None", `or <default>` for the plain reads (incl. the non-empty id_col/name_col).
     return [
         AnchorManifestSource(
-            id=s["id"], source_url=s.get("source_url", ""), version=str(s.get("version", "")),
-            accessed=str(s.get("accessed", "")), raw=s.get("raw", ""), sha256=s.get("sha256", ""),
-            generated=s.get("generated", ""),
-            id_col=s.get("id_col", "Element ID"), name_col=s.get("name_col", "Element Name"),
+            id=s["id"], source_url=s.get("source_url") or "", version=_str(s.get("version")),
+            accessed=_str(s.get("accessed")), raw=s.get("raw") or "", sha256=s.get("sha256") or "",
+            generated=s.get("generated") or "",
+            id_col=s.get("id_col") or "Element ID", name_col=s.get("name_col") or "Element Name",
         )
-        for s in raw.get("sources", [])
+        for s in raw.get("sources") or []
     ]
 
 

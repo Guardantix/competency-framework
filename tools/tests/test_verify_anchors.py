@@ -28,6 +28,19 @@ def test_load_attestation_null_version_is_empty_not_string_none(tmp_path):
     assert att.version == "" and att.verified_on == ""
 
 
+def test_load_attestation_null_string_fields_are_empty_not_none(tmp_path):
+    # export/export_sha256/verified_by used `.get(k, "")`, which leaks None on an explicit null
+    # (version/verified_on already go through _str). An explicit null must read as "" so the str-
+    # typed fields never hold None — and the A8 `not attestation.export*` guard still fires. (#83)
+    p = tmp_path / "att.yaml"
+    p.write_text(yaml.safe_dump({"sfia": {"version": "9", "verified_on": "2026-05-30",
+                                          "export": None, "export_sha256": None,
+                                          "verified_by": None, "skill_codes": []}}),
+                 encoding="utf-8")
+    att = load_attestation(p)
+    assert att.export == "" and att.export_sha256 == "" and att.verified_by == ""
+
+
 def test_parse_handles_multitype_and_excludes_decoys():
     ttl = (
         'skills:ITSP a sfia:Skill ;\n    skos:notation "ITSP" .\n'
