@@ -1,5 +1,9 @@
+import pytest
+import yaml
+
 from competency_tools.capabilities import (
     load_anchor_manifest,
+    load_attestation,
     load_library,
     load_onet_registry,
 )
@@ -9,8 +13,9 @@ from tests.conftest import FIXTURES
 def test_load_library_null_status_defaults_provisional(tmp_path):
     # An explicit YAML null status (`status:`) parses to Python None; load_library must coerce
     # it to the "provisional" default so the str-typed .status never leaks None — matching the
-    # loader's own `... or <default>` idiom for sfia9/note/superseded_by. (A *missing* key is
-    # already covered by the .get default; this is the explicit-null case the .get default misses.)
+    # loader's own `... or <default>` idiom for sfia9/note/superseded_by. (A *missing* status now
+    # fails loud — see test_load_library_missing_required_keys_fail_loud; this is the present-but-
+    # null case the `or` idiom still coerces.)
     p = tmp_path / "lib.yaml"
     p.write_text("status:\ncapabilities: []\n", encoding="utf-8")
     assert load_library(p).status == "provisional"
@@ -45,9 +50,9 @@ def test_load_library_state_falsy_is_preserved_not_coerced(tmp_path):
     p.write_text(
         "status: provisional\n"
         "capabilities:\n"
-        '  - {id: CAP-blank, name: A, state: ""}\n'
-        "  - {id: CAP-null, name: B, state: null}\n"
-        "  - {id: CAP-ok, name: C}\n",   # state omitted -> default "active"
+        '  - {id: CAP-blank, name: A, state: "", seeded_by: []}\n'
+        "  - {id: CAP-null, name: B, state: null, seeded_by: []}\n"
+        "  - {id: CAP-ok, name: C, seeded_by: []}\n",   # state omitted -> default "active"
         encoding="utf-8",
     )
     lib = load_library(p)
@@ -126,3 +131,51 @@ def test_load_library_shapes():
     assert cap.seeded_by[0].name == "Enterprise Technology Strategy and Roadmapping"
     assert lib.by_id["CAP-ops-risk"].anchor.onet == ["4.A.4.b.4"]
     assert lib.migrations == [] and lib.coverage_exclusions == []
+
+
+def test_load_library_missing_required_keys_fail_loud(tmp_path):
+    # Required fields (no dataclass default) fail loud on a *missing* key (issue #98): the top-level
+    # `status`/`capabilities`, and each capability's `id`/`name`/`seeded_by`. (`id`/`name` already
+    # read direct pre-#98; pinned here so the whole required-field contract is covered.) `.get` is
+    # reserved for optional fields (definition, superseded_by, migrations, coverage_exclusions, ...).
+    # The trailing `or default` still coerces an explicit YAML null — see the explicit-null tests.
+    cases = {
+        "status": "capabilities: []\n",                                              # top-level
+        "capabilities": "status: provisional\n",                                     # top-level
+        "id": "status: provisional\ncapabilities:\n  - {name: X, seeded_by: []}\n",      # per-cap
+        "name": "status: provisional\ncapabilities:\n  - {id: CAP-x, seeded_by: []}\n",  # per-cap
+        "seeded_by": "status: provisional\ncapabilities:\n  - {id: CAP-x, name: X}\n",   # per-cap
+    }
+    for missing, body in cases.items():
+        p = tmp_path / "lib.yaml"
+        p.write_text(body, encoding="utf-8")
+        with pytest.raises(KeyError, match=missing):
+            load_library(p)
+
+
+def test_load_attestation_missing_required_keys_fail_loud(tmp_path):
+    # Required fields (no dataclass default) fail loud on a *missing* key (issue #98):
+    # version/export/export_sha256/verified_on/skill_codes. `verified_by` (dataclass default) and
+    # the `or default` / `_str` null-coercion of present-but-null values are unaffected.
+    base = {"version": "9", "export": "x", "export_sha256": "y",
+            "verified_on": "2026-05-30", "skill_codes": []}
+    for missing in ("version", "export", "export_sha256", "verified_on", "skill_codes"):
+        incomplete = {k: v for k, v in base.items() if k != missing}
+        p = tmp_path / "att.yaml"
+        p.write_text(yaml.safe_dump({"sfia": incomplete}), encoding="utf-8")
+        with pytest.raises(KeyError, match=missing):
+            load_attestation(p)
+
+
+def test_load_anchor_manifest_missing_required_field_fails_loud(tmp_path):
+    # Each per-source required field (no dataclass default) fails loud on a *missing* key (#98):
+    # id/source_url/version/accessed/raw/sha256/generated. (`id` already read direct pre-#98; pinned
+    # here for the same contract.) `id_col`/`name_col` (dataclass defaults) stay optional.
+    base = {"id": "onet", "source_url": "u", "version": "1", "accessed": "2026-05-30",
+            "raw": "r", "sha256": "s", "generated": "g"}
+    for missing in ("id", "source_url", "version", "accessed", "raw", "sha256", "generated"):
+        incomplete = {k: v for k, v in base.items() if k != missing}
+        p = tmp_path / "manifest.yaml"
+        p.write_text(yaml.safe_dump({"sources": [incomplete]}), encoding="utf-8")
+        with pytest.raises(KeyError, match=missing):
+            load_anchor_manifest(p)

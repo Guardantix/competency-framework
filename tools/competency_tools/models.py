@@ -129,11 +129,13 @@ class KpiRegistry:
 
 def load_kpis(path: Path) -> KpiRegistry:
     raw = load_yaml_mapping(path)
-    # `or <default>` (not `.get(k, default)`) so an explicit YAML null coerces to the default
-    # too: `.get` fills only a *missing* key, leaving a present `key:` as None — which would
-    # render the literal "None" (dora_note) or break `for ... in` (suggestions). See issue #83.
+    # Required fields (no dataclass default) read with direct `raw["k"]` so a *missing* key fails
+    # loud (issue #98) — matching load_sources/load_competencies' `raw["groups"]` etc.; the trailing
+    # `or ""` still coerces an explicit YAML null (a present `key:` -> None) to the default, so it
+    # neither renders the literal "None" nor breaks `for ... in None` (issue #83).
+    # `worked_example_suggestions` has a dataclass default, so it stays `.get` (genuinely optional).
     return KpiRegistry(
-        dora_note=raw.get("dora_note") or "",
+        dora_note=raw["dora_note"] or "",
         metrics=[Metric(**drop_nulls(m)) for m in raw["metrics"]],
         worked_example_suggestions=raw.get("worked_example_suggestions") or [],
     )
@@ -252,9 +254,10 @@ class Archetypes:
 
 def load_archetypes(path: Path) -> Archetypes:
     raw = load_yaml_mapping(path)
-    # `or ""` so a null model_name/intro coerces to the default, not None (see load_kpis / #83).
+    # `model_name`/`intro` are required (no dataclass default): direct `raw["k"]` fails loud on a
+    # *missing* key (issue #98); `or ""` still coerces an explicit null to "" (not None) per #83.
     return Archetypes(
-        model_name=raw.get("model_name") or "",
-        intro=raw.get("intro") or "",
+        model_name=raw["model_name"] or "",
+        intro=raw["intro"] or "",
         archetypes=[Archetype(**drop_nulls(a)) for a in raw["archetypes"]],
     )
