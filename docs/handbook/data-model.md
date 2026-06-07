@@ -28,9 +28,13 @@ Loaded by `config.load_role` into `RoleConfig`. Required fields configure identi
 layout; optional fields are per-role rendering knobs that default to cio's house style, so a
 **new role sets almost nothing**.
 
-Across role.yaml *and* the spine, an optional field written as an **explicit YAML null** (e.g.
-`kpi_section:` with no value, a blank `ref_note:`) falls back to its typed default exactly as
-omitting the key does — the loaders treat a present-null and a missing key identically.
+**Prefer omitting an optional field to blanking it.** Only *some* loaders deliberately coalesce
+an **explicit YAML null** to the typed default — `crosswalks`, the section-number knobs
+(`kpi_section` / `references_section` / `failure_modes_section`), a source's `ref_note`, and
+`qa.run_window_hours` map a present-null to their default. The rest use a plain
+`raw.get(key, default)`, which fills the default only for a *missing* key — a blank value parses
+to `None` and can fault downstream (`term_rules`, `references`, `contract_views`, and a `Part`'s
+`normalize` / `piece_blanks` / `post_banner_blanks`). Omitting the key is always safe.
 
 ### Required
 
