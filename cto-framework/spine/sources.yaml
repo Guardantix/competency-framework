@@ -232,7 +232,7 @@ groups:
         marker: "[P]"
         title: "Export controls: US EAR / ITAR"
         publisher: ""
-        url: https://www.bis.doc.gov/
+        url: https://www.bis.gov/
         ref_note: ""
   - name: "Skills, workforce, market benchmarks"
     sources:
@@ -300,7 +300,7 @@ groups:
         marker: "[S]"
         title: Heidrick & Struggles - Technology & AI Officers practice (public)
         publisher: ""
-        url: https://www.heidrick.com/en/expertise/technology-officers
+        url: https://www.heidrick.com/en/services/executive-search/technology-ai-officers
         ref_note: ""
       - key: mckinsey-cto
         marker: "[S]"

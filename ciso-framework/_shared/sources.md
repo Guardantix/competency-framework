@@ -44,7 +44,7 @@ Type tags: STD = standard/framework; REG = regulator/authority; GOV = governance
 
 ## Group 3 — Governance and board
 
-27. **NACD / ISA Director's Handbook on Cyber-Risk Oversight, 2023 edition (six principles).** https://www.nacdonline.org/all-governance/governance-resources/governance-research/director-handbooks/nacd-directors-handbook-on-cyber-risk-oversight/
+27. **NACD / ISA Director's Handbook on Cyber-Risk Oversight, 2026 edition (fifth edition; six principles).** https://www.nacdonline.org/all-governance/governance-resources/governance-research/director-handbooks/2026-cyber-risk-oversight/
 28. **MIT CISR / Cybersecurity at MIT Sloan (CAMS), board cyber-governance research.** https://cisr.mit.edu/
 29. **WEF Global Cybersecurity Outlook 2026 (with Accenture), Jan 2026.** https://www.weforum.org/publications/global-cybersecurity-outlook-2026/
 

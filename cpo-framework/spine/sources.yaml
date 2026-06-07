@@ -113,9 +113,10 @@ groups:
 - name: Engineering and delivery partnership
   sources:
   - key: dora-dev
-    title: DORA (DevOps Research and Assessment). Four Keys; State of DevOps Report 2024.
+    title: DORA (DevOps Research and Assessment). The four software-delivery keys.
     publisher: DORA (DevOps Research and Assessment)
     url: https://dora.dev/guides/dora-metrics/
+    ref_note: "Public guide as of June 2026: the four keys (deployment frequency, lead time for changes, change failure rate, failed-deployment recovery time) are now presented within a five-metric model that adds deployment rework rate; the page no longer names a specific State of DevOps Report year. This framework's M-27 tracks the four keys."
     confidence: High
   - key: accelerate
     title: 'Nicole Forsgren, Jez Humble, Gene Kim. Accelerate: The Science of Lean Software and DevOps. IT Revolution, 2018.'

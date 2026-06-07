@@ -186,7 +186,7 @@ and the one number that supports it; build the deck backward from that.
 message and surface objections before the room does.
 
 Most load-bearing citations: [26] UK NCSC Cyber Security Toolkit for Boards; [27] NACD/ISA
-Director's Handbook on Cyber-Risk Oversight (2023); [36] Gartner CISO effectiveness (2023).
+Director's Handbook on Cyber-Risk Oversight (2026); [36] Gartner CISO effectiveness (2023).
 
 ---
 

@@ -230,7 +230,7 @@ Numbered endnotes, grouped by type. Every citation used in this report resolves 
 
 ### Governance and board
 
-19. NACD Director's Handbook on Cyber-Risk Oversight, National Association of Corporate Directors. https://www.nacdonline.org/all-governance/governance-resources/principles-and-frameworks/ (accessed 2026-05-29). Fifth edition (2026), with the Internet Security Alliance.
+19. NACD Director's Handbook on Cyber-Risk Oversight, National Association of Corporate Directors. https://www.nacdonline.org/all-governance/governance-resources/governance-research/director-handbooks/2026-cyber-risk-oversight/ (accessed 2026-05-29). Fifth edition (2026), with the Internet Security Alliance.
 20. MIT CISR, operating-model archetypes and Future Ready research, MIT Sloan Center for Information Systems Research. https://cisr.mit.edu/ (accessed 2026-05-29). The four operating-model archetypes and four transformation pathways.
 21. MIT CISR, digitally savvy boards and executives, MIT Sloan CISR. https://cisr.mit.edu/publication (accessed 2026-05-29). Research linking board digital savvy to performance.
 22. WEF Future of Jobs Report 2025, World Economic Forum. https://www.weforum.org/publications/the-future-of-jobs-report-2025/ (accessed 2026-05-29). Skills and technology outlook.
@@ -250,7 +250,7 @@ Numbered endnotes, grouped by type. Every citation used in this report resolves 
 33. US Section 508, US GSA. https://www.section508.gov/ (accessed 2026-05-29). Federal ICT accessibility, aligned to WCAG.
 34. ADA Title II web rule (2024), US Department of Justice. https://www.ada.gov/resources/2024-03-08-web-rule/ (accessed 2026-05-29). State and local government web and app accessibility.
 35. FedRAMP, US GSA. https://www.fedramp.gov/ (accessed 2026-05-29). Federal cloud authorization; FedRAMP 20x modernization underway.
-36. Data residency and sovereignty (EU data strategy), European Commission. https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/europe-fit-digital-age/european-data-strategy_en (accessed 2026-05-29). Orientation source on a multi-jurisdiction topic.
+36. Data residency and sovereignty (EU data strategy), European Commission. https://digital-strategy.ec.europa.eu/en/policies/data-act (accessed 2026-05-29). Orientation source on a multi-jurisdiction topic.
 
 ### Research and analyst
 
@@ -264,13 +264,13 @@ Numbered endnotes, grouped by type. Every citation used in this report resolves 
 
 ### Executive-search insights (public only)
 
-44. Korn Ferry Leadership Architect (public structure), Korn Ferry. https://www.kornferry.com/capabilities/talent-acquisition/leadership-architect (accessed 2026-05-29). Public structure described as four factors, twelve clusters, plus stallers and derailers.
+44. Korn Ferry Leadership Architect (public structure), Korn Ferry. https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect (accessed 2026-05-29). Public structure described as four factors, twelve clusters, plus stallers and derailers.
 45. Spencer Stuart, CIO role and board readiness, Spencer Stuart. https://www.spencerstuart.com/research-and-insight (accessed 2026-05-29). Public insight articles on the CIO role and the route to the boardroom.
 
 ### Industry surveys
 
 46. Foundry State of the CIO 2026, Foundry (an IDG company). https://www.foundryco.com/tools-for-marketers/state-of-the-cio/ (accessed 2026-05-29). CIO role and priorities survey.
-47. Deloitte Global Technology Leadership Study, Deloitte. https://www2.deloitte.com/us/en/insights/topics/leadership/global-technology-leadership-study.html (accessed 2026-05-29). Formerly the Global CIO Survey.
+47. Deloitte Global Technology Leadership Study, Deloitte. https://www.deloitte.com/us/en/insights/topics/leadership/global-technology-leadership-study.html (accessed 2026-05-29). Formerly the Global CIO Survey.
 48. TBM Council State of TBM, TBM Council. https://www.tbmcouncil.org/ (accessed 2026-05-29). Annual TBM adoption benchmark.
 49. FinOps Foundation State of FinOps 2025, FinOps Foundation. https://data.finops.org/2025-report/ (accessed 2026-05-29). FinOps priorities and waste-reduction focus.
 

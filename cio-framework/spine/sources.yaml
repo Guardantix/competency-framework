@@ -122,7 +122,7 @@ groups:
       - key: nacd-cyber
         title: NACD Director's Handbook on Cyber-Risk Oversight
         publisher: National Association of Corporate Directors
-        url: https://www.nacdonline.org/all-governance/governance-resources/principles-and-frameworks/
+        url: https://www.nacdonline.org/all-governance/governance-resources/governance-research/director-handbooks/2026-cyber-risk-oversight/
         ref_note: Fifth edition (2026), with the Internet Security Alliance.
         confidence: High
       - key: mit-cisr-archetypes
@@ -226,7 +226,7 @@ groups:
       - key: data-residency-eu
         title: Data residency and sovereignty (EU data strategy)
         publisher: European Commission
-        url: https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/europe-fit-digital-age/european-data-strategy_en
+        url: https://digital-strategy.ec.europa.eu/en/policies/data-act
         ref_note: Orientation source on a multi-jurisdiction topic.
         confidence: High
   - name: Research and analyst
@@ -279,7 +279,7 @@ groups:
       - key: korn-ferry-architect
         title: Korn Ferry Leadership Architect (public structure)
         publisher: Korn Ferry
-        url: https://www.kornferry.com/capabilities/talent-acquisition/leadership-architect
+        url: https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
         ref_note: "Public structure described as four factors, twelve clusters, plus stallers and derailers."
         confidence: High
       - key: spencer-stuart-cio
@@ -299,7 +299,7 @@ groups:
       - key: deloitte-tech-leadership
         title: Deloitte Global Technology Leadership Study
         publisher: Deloitte
-        url: https://www2.deloitte.com/us/en/insights/topics/leadership/global-technology-leadership-study.html
+        url: https://www.deloitte.com/us/en/insights/topics/leadership/global-technology-leadership-study.html
         ref_note: Formerly the Global CIO Survey.
         confidence: High
       - key: tbm-state-2025
