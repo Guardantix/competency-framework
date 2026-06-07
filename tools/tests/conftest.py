@@ -10,6 +10,7 @@ make_role`); `frozen_now` is a pytest fixture.
 from __future__ import annotations
 
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -21,11 +22,13 @@ FIXTURES = Path(__file__).parent / "fixtures"
 
 
 def cli_run(*args: str) -> subprocess.CompletedProcess:
-    """Run `python3 -m competency_tools.cli <args>` from the tools dir as a subprocess and return
-    the CompletedProcess (stdout/stderr captured as text). The single copy of the subprocess
-    incantation the CLI integration tests share — `test_cli_fit.py` and `test_cli_capabilities.py`
-    each re-declared an identical `_run` (issue #87)."""
-    return subprocess.run(["python3", "-m", "competency_tools.cli", *args],
+    """Run `competency_tools.cli <args>` from the tools dir as a subprocess and return the
+    CompletedProcess (stdout/stderr captured as text). Invokes `sys.executable` (the same
+    interpreter/venv running the tests) so the child can import the package, rather than a PATH
+    `python3` that might resolve elsewhere. The single copy of the subprocess incantation the CLI
+    integration tests share — `test_cli_fit.py` and `test_cli_capabilities.py` each re-declared an
+    identical `_run` (issue #87)."""
+    return subprocess.run([sys.executable, "-m", "competency_tools.cli", *args],
                           cwd=TOOLS, capture_output=True, text=True)
 
 
