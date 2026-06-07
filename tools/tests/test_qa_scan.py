@@ -9,9 +9,11 @@ from tests._qa import write_fixture_role
 
 @pytest.fixture(autouse=True)
 def _frozen_clock(frozen_now):
-    """Freeze qa's clock for every test in this module (issue #77). The ~28 byte-identical inline
-    `monkeypatch.setattr(qa.checks, "_now", ...)` patches collapse to one autouse opt-in on the
-    shared `frozen_now` fixture; it is a no-op for the scan/loader tests that never call _now."""
+    """Freeze qa's clock (the shared conftest `frozen_now`) for every test in this module.
+    Originally one autouse opt-in atop the monolithic test_qa.py (issue #77); re-declared
+    verbatim in each file by the #89 split. Inert for tests that never resolve qa.checks._now;
+    load-bearing wherever a test drives validate_run / apply_fix, since the date-window,
+    future-date, and verified-month checks all read the frozen 2026-06-02."""
 
 
 def test_findings_loader_roundtrip(tmp_path):
