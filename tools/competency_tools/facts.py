@@ -252,6 +252,18 @@ def _entry_bounds(lines: list[str], key: str) -> tuple[int, int, int] | None:
     return None
 
 
+def _assert_single_line_scalar(
+    lines: list[str], found: int, end: int, field_indent: int, label: str
+) -> None:
+    """Fail closed if the field at `found` is a multi-line (block) scalar: a continuation line
+    (non-blank, indented past `field_indent`, before the entry's `end`) would be orphaned by the
+    single-line rewrite, silently corrupting the file. A plain single-line scalar passes."""
+    if found + 1 < end:
+        nxt = lines[found + 1]
+        if nxt.strip() and (len(nxt) - len(nxt.lstrip(" "))) > field_indent:
+            raise ValueError(f"{label}: multi-line scalar not supported by sync")
+
+
 def _write_source_fields(text: str, key: str, fields: dict[str, str]) -> tuple[str, int]:
     """Replace (or insert after the key line) each managed field for the entry `key`, preserving
     every other line incl. comments. Returns (new_text, n_changed). Absent key -> unchanged.
@@ -274,10 +286,7 @@ def _write_source_fields(text: str, key: str, fields: dict[str, str]) -> tuple[s
             continue  # nothing to clear; never insert an empty field
         new_line = pad + _encode_field(name, value)
         if found is not None:
-            if found + 1 < j:
-                nxt = lines[found + 1]
-                if nxt.strip() and (len(nxt) - len(nxt.lstrip(" "))) > fi:
-                    raise ValueError(f"{key}/{name}: multi-line scalar not supported by sync")
+            _assert_single_line_scalar(lines, found, j, fi, f"{key}/{name}")
             if lines[found] != new_line:
                 lines[found] = new_line
                 changed += 1

@@ -189,6 +189,19 @@ def test_write_source_fields_clears_stale_when_master_empty():
     assert "https://example/keep\n        ref_note:" not in out2  # no empty ref_note inserted
 
 
+def test_write_source_fields_rejects_multiline_block_scalar():
+    # A managed field stored as a multi-line (block) scalar must fail closed: the single-line
+    # rewrite would orphan its continuation lines and silently corrupt the file.
+    text = (
+        "groups:\n  - name: S\n    sources:\n"
+        "      - key: eu-ai-act\n        title: T\n"
+        "        ref_note: >\n          a long multi-line\n          note that wraps\n"
+        "        url: https://x.example/eu-ai-act\n"
+    )
+    with pytest.raises(ValueError, match="multi-line scalar"):
+        _write_source_fields(text, "eu-ai-act", {"ref_note": "new note"})
+
+
 def test_encode_field_rejects_newline():
     with pytest.raises(ValueError):
         _encode_field("ref_note", "line1\nline2")
