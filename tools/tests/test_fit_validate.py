@@ -1,6 +1,11 @@
 from competency_tools.fit import (
     Assessment,
     Profile,
+    _check_seat_demand,
+    _f1_ladder,
+    _f2_signals,
+    _f4_roleset,
+    _flag_malformed,
     load_demand,
     load_ladder,
     load_profile,
@@ -22,123 +27,142 @@ def _good():
     return load_ladder(FIXTURES / "mini_ladder.yaml"), load_demand(FIXTURES / "mini_role_demand.yaml")
 
 
+# --- aggregate: the per-rule checks concatenate to no failures on the clean fixture -----------------
+
 def test_public_clean_passes():
     lad, dm = _good()
     assert validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS) == []
 
 
+# --- the shared malformed-row helper (F1/F2/F4/F5 all surface held-out rows through it) -------------
+
+def test_flag_malformed_names_each_held_out_row():
+    assert _flag_malformed("F1 ladder", [2, 5]) == [
+        "F1 ladder: row 2 is not a mapping (fix the YAML structure)",
+        "F1 ladder: row 5 is not a mapping (fix the YAML structure)",
+    ]
+    # the per-seat caller swaps the noun so the message reads "demand row" (tested verbatim elsewhere)
+    assert _flag_malformed("F4 cio", [0], noun="demand row") == [
+        "F4 cio: demand row 0 is not a mapping (fix the YAML structure)"]
+    assert _flag_malformed("F1 ladder", []) == []   # nothing held out -> no failures
+
+
+# --- F1 (ladder), in isolation ----------------------------------------------------------------------
+
 def test_f1_ladder_must_be_1_to_7():
-    lad, dm = _good()
+    lad, _ = _good()
     lad.levels = lad.levels[:6]  # drop level 7
-    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
-    assert any("F1" in p for p in probs)
-
-
-def test_f2_signals_cover_every_active_cap_once():
-    lad, dm = _good()
-    lad.signal_rows = [r for r in lad.signal_rows if r[0] != "CAP-ops-risk"]
-    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
-    assert any("F2" in p and "CAP-ops-risk" in p for p in probs)
-
-
-def test_f3_demand_must_equal_maps_to_union():
-    lad, dm = _good()
-    dm.by_role["cio"].entries.pop()  # cio now missing CAP-ops-risk
-    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
-    assert any("F3" in p and "cio" in p and "missing" in p for p in probs)
-
-
-def test_f3_flags_extra_capability():
-    lad, dm = _good()
-    dm.by_role["cio"].entries.append(
-        type(dm.by_role["cio"].entries[0])(capability="CAP-bogus", level=3, rationale="x"))
-    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
-    assert any("F3" in p and "extra" in p for p in probs)
-
-
-def test_f4_level_out_of_range_and_role_set():
-    lad, dm = _good()
-    dm.by_role["cio"].entries[0].level = 9
-    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
-    assert any("F4" in p for p in probs)
-
-
-def test_f6_rationale_required():
-    lad, dm = _good()
-    dm.by_role["ciso"].entries[0].rationale = ""
-    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
-    assert any("F6" in p for p in probs)
-
-
-def test_f4_unknown_role():
-    lad, dm = _good()
-    probs = validate_public(lad, dm, active_caps=ACTIVE,
-                            role_maps={k: v for k, v in ROLE_MAPS.items() if k != "ciso"})
-    assert any("F4" in p and "unknown role" in p for p in probs)
-
-
-def test_f2_signals_no_orphan_cap():
-    lad, dm = _good()
-    lad.signal_rows.append(("CAP-retired", "some signal"))
-    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
-    assert any("F2" in p and "CAP-retired" in p and "not an active" in p for p in probs)
+    assert any("F1" in p for p in _f1_ladder(lad))
 
 
 def test_f1_empty_descriptor_flagged():
-    lad, dm = _good()
+    lad, _ = _good()
     lad.levels[2].descriptor = "   "
-    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
-    assert any("F1" in p and "empty descriptor" in p for p in probs)
+    assert any("F1" in p and "empty descriptor" in p for p in _f1_ladder(lad))
 
 
-def test_f4_rejects_duplicate_role():
-    # A doubled seat collapses in by_role/set, so the role-set check alone can't see it;
-    # the gate must count raw role ids and reject the duplicate (else fit run ranks it twice).
-    lad, dm = _good()
-    dm.roles.append(dm.roles[0])  # 'cio' appears twice
-    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
-    assert any("F4" in p and "duplicate role" in p and "cio" in p for p in probs)
+# --- F2 (signals), in isolation ---------------------------------------------------------------------
+
+def test_f2_signals_cover_every_active_cap_once():
+    lad, _ = _good()
+    lad.signal_rows = [r for r in lad.signal_rows if r[0] != "CAP-ops-risk"]
+    assert any("F2" in p and "CAP-ops-risk" in p for p in _f2_signals(lad, ACTIVE))
 
 
-def test_f4_rejects_in_seat_duplicate_capability():
-    # A capability listed twice INSIDE one seat would double-count in score_seat (its loop has no
-    # de-dup), skewing the fit ratio. F4 must reject it before scoring ever runs.
-    lad, dm = _good()
-    cio = dm.by_role["cio"]
-    cio.entries.append(type(cio.entries[0])(capability="CAP-ops-risk", level=5, rationale="dup"))
-    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
-    assert any("F4" in p and "duplicate capability" in p and "CAP-ops-risk" in p for p in probs)
+def test_f2_signals_no_orphan_cap():
+    lad, _ = _good()
+    lad.signal_rows.append(("CAP-retired", "some signal"))
+    assert any("F2" in p and "CAP-retired" in p and "not an active" in p for p in _f2_signals(lad, ACTIVE))
 
 
 def test_f2_rejects_duplicate_signal():
     # A doubled signal row last-wins in the derived dict; F2's "exactly once" gate inspects the raw
     # signal_rows to catch it.
-    lad, dm = _good()
+    lad, _ = _good()
     lad.signal_rows.append(("CAP-ops-risk", "second signal for the same capability"))
-    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
-    assert any("F2" in p and "duplicate capability" in p and "CAP-ops-risk" in p for p in probs)
+    fails = _f2_signals(lad, ACTIVE)
+    assert any("F2" in p and "duplicate capability" in p and "CAP-ops-risk" in p for p in fails)
 
 
 def test_f2_rejects_blank_signal():
     # Coverage isn't enough: an active cap whose signal text is blank passes the "covered" gate but
     # leaves `fit init` scaffolding empty guidance. F2 must reject the empty signal (like F1/F6 prose).
-    lad, dm = _good()
+    lad, _ = _good()
     lad.signal_rows = [(c, "" if c == "CAP-ops-risk" else s) for c, s in lad.signal_rows]
-    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=ROLE_MAPS)
-    assert any("F2" in p and "CAP-ops-risk" in p and "empty evidence signal" in p for p in probs)
+    fails = _f2_signals(lad, ACTIVE)
+    assert any("F2" in p and "CAP-ops-risk" in p and "empty evidence signal" in p for p in fails)
+
+
+# --- F4 role set, in isolation ----------------------------------------------------------------------
+
+def test_f4_unknown_role():
+    _, dm = _good()
+    role_maps = {k: v for k, v in ROLE_MAPS.items() if k != "ciso"}
+    assert any("F4" in p and "unknown role" in p for p in _f4_roleset(dm, role_maps))
+
+
+def test_f4_rejects_duplicate_role():
+    # A doubled seat collapses in by_role/set, so the role-set check alone can't see it;
+    # the gate must count raw role ids and reject the duplicate (else fit run ranks it twice).
+    _, dm = _good()
+    dm.roles.append(dm.roles[0])  # 'cio' appears twice
+    assert any("F4" in p and "duplicate role" in p and "cio" in p for p in _f4_roleset(dm, ROLE_MAPS))
+
+
+# --- per-seat F3 / F4 / F6, in isolation ------------------------------------------------------------
+
+def test_f3_demand_must_equal_maps_to_union():
+    _, dm = _good()
+    cio = dm.by_role["cio"]
+    cio.entries.pop()  # cio now missing CAP-ops-risk
+    fails = _check_seat_demand(cio, ROLE_MAPS, ACTIVE)
+    assert any("F3" in p and "cio" in p and "missing" in p for p in fails)
+
+
+def test_f3_flags_extra_capability():
+    _, dm = _good()
+    cio = dm.by_role["cio"]
+    cio.entries.append(type(cio.entries[0])(capability="CAP-bogus", level=3, rationale="x"))
+    assert any("F3" in p and "extra" in p for p in _check_seat_demand(cio, ROLE_MAPS, ACTIVE))
+
+
+def test_f4_level_out_of_range():
+    _, dm = _good()
+    cio = dm.by_role["cio"]
+    cio.entries[0].level = 9
+    assert any("F4" in p and "out of 1..7" in p for p in _check_seat_demand(cio, ROLE_MAPS, ACTIVE))
+
+
+def test_f6_rationale_required():
+    _, dm = _good()
+    ciso = dm.by_role["ciso"]
+    ciso.entries[0].rationale = ""
+    assert any("F6" in p for p in _check_seat_demand(ciso, ROLE_MAPS, ACTIVE))
+
+
+def test_f4_rejects_in_seat_duplicate_capability():
+    # A capability listed twice INSIDE one seat would double-count in score_seat (its loop has no
+    # de-dup), skewing the fit ratio. F4 must reject it before scoring ever runs.
+    _, dm = _good()
+    cio = dm.by_role["cio"]
+    cio.entries.append(type(cio.entries[0])(capability="CAP-ops-risk", level=5, rationale="dup"))
+    fails = _check_seat_demand(cio, ROLE_MAPS, ACTIVE)
+    assert any("F4" in p and "duplicate capability" in p and "CAP-ops-risk" in p for p in fails)
 
 
 def test_f3_rejects_inactive_demand_cap():
     # A spine `maps_to` typo/retired id mirrored into demand: demand EQUALS the maps_to union (the F3
     # set check passes) yet the cap is not active, so the seat would be permanently unrankable. The
     # gate must reject the non-active demanded cap rather than validate "clean".
-    lad, dm = _good()
+    _, dm = _good()
     cio = dm.by_role["cio"]
     cio.entries.append(type(cio.entries[0])(capability="CAP-retired", level=3, rationale="r"))
     role_maps = {**ROLE_MAPS, "cio": ROLE_MAPS["cio"] | {"CAP-retired"}}
-    probs = validate_public(lad, dm, active_caps=ACTIVE, role_maps=role_maps)
-    assert any("F3" in p and "cio" in p and "CAP-retired" in p and "not an active" in p for p in probs)
+    fails = _check_seat_demand(cio, role_maps, ACTIVE)
+    assert any("F3" in p and "cio" in p and "CAP-retired" in p and "not an active" in p for p in fails)
 
+
+# --- loader → validate_public integration (the soft-load / record-and-surface contract) -------------
 
 def test_load_ladder_null_descriptor_clean_f1(tmp_path):
     # `descriptor:` (explicit YAML null) must surface as a clean F1 message, not an AttributeError on
@@ -360,6 +384,8 @@ def test_load_public_model_nonmapping_root_no_crash(tmp_path):
     assert any("F1" in p for p in probs)  # empty ladder -> levels [], need exactly 1..7
     assert any("F4" in p for p in probs)  # empty demand -> missing roles
 
+
+# --- F5 (profile), via validate_profile -------------------------------------------------------------
 
 def test_f5_clean_profile_passes():
     prof = load_profile(FIXTURES / "mini_profile.yaml")

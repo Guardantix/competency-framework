@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 import yaml
 
-from competency_tools.capabilities import SfiaAttestation, load_onet_registry
+from competency_tools.capabilities import ExternalEvidence, SfiaAttestation, load_onet_registry
 from tests.conftest import FIXTURES
 
 
@@ -68,3 +68,15 @@ def mini_onet():
 
 def mini_role_maps() -> dict:
     return yaml.safe_load((FIXTURES / "mini_role_maps.yaml").read_text())
+
+
+def mini_evidence(*, sources=None, attestation=None, onet=None, onet_provenance=None) -> ExternalEvidence:
+    """A clean ExternalEvidence over the mini library's fakes; override one field per test to inject a
+    defect. The aggregate _tier_a_external / validate_capabilities take this bundle (the four external
+    inputs travel together); the per-rule A3/A7/A8/A9 functions take only their own slice."""
+    return ExternalEvidence(
+        sources=sources_covering_library() if sources is None else sources,
+        attestation=mini_attestation() if attestation is None else attestation,
+        onet=mini_onet() if onet is None else onet,
+        onet_provenance=[] if onet_provenance is None else onet_provenance,
+    )

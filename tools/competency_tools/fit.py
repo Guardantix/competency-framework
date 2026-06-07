@@ -35,6 +35,14 @@ def _rows(x: Any) -> tuple[list[dict], list[int]]:
     return rows, malformed
 
 
+def _flag_malformed(prefix: str, indices: list[int], *, noun: str = "row") -> list[str]:
+    """One phrasing for the non-mapping rows a loader held out (record-and-surface): the gate names
+    each by index so a complete artifact plus a stray scalar is REJECTED, not silently dropped (the
+    drop leaves no structural gap the F-checks would otherwise see). `noun` distinguishes a seat's
+    'demand row' from a top-level 'row'; F1/F2/F4/F5 all share this builder."""
+    return [f"{prefix}: {noun} {i} is not a mapping (fix the YAML structure)" for i in indices]
+
+
 INVALID_LEVEL = -1  # a rating that isn't a whole number 1..7; the F-checks reject it cleanly
 
 
@@ -142,13 +150,9 @@ def load_demand(path: Path) -> DemandMatrix:
     return DemandMatrix(version=str(raw.get("version") or ""), roles=roles, malformed_roles=mal_roles)
 
 
-def validate_public(ladder: Ladder, demand: DemandMatrix, *, active_caps: set[str],
-                    role_maps: dict[str, set[str]]) -> list[str]:
-    """F1–F4 + F6 (public, CI-safe; no profile needed). `role_maps` maps each migrated role
-    to its maps_to UNION — demand must EQUAL it per role (F3)."""
+def _f1_ladder(ladder: Ladder) -> list[str]:
+    """F1: ladder is exactly levels 1..7, each with a non-empty descriptor."""
     fails: list[str] = []
-
-    # F1: ladder is exactly levels 1..7, each with a non-empty descriptor.
     levels = sorted(lvl.level for lvl in ladder.levels)
     if levels != list(range(1, 8)):
         fails.append(f"F1 ladder: levels {levels}, need exactly 1..7")
@@ -159,10 +163,12 @@ def validate_public(ladder: Ladder, demand: DemandMatrix, *, active_caps: set[st
             fails.append(f"F1 ladder: level {lvl.level} has an empty descriptor")
     # A non-mapping ladder row is held out of `levels` by the loader; name it so a complete 1..7 set
     # plus a stray item is rejected, not silently accepted (the no-gap case `_rows` dropping alone misses).
-    for i in ladder.malformed_levels:
-        fails.append(f"F1 ladder: row {i} is not a mapping (fix the YAML structure)")
+    return fails + _flag_malformed("F1 ladder", ladder.malformed_levels)
 
-    # F2: signals cover every active capability exactly once.
+
+def _f2_signals(ladder: Ladder, active_caps: set[str]) -> list[str]:
+    """F2: signals cover every active capability exactly once, each with a non-empty evidence signal."""
+    fails: list[str] = []
     sig_caps = set(ladder.signals)
     for cap in sorted(active_caps - sig_caps):
         fails.append(f"F2 signals: missing capability {cap}")
@@ -179,10 +185,12 @@ def validate_public(ladder: Ladder, demand: DemandMatrix, *, active_caps: set[st
             fails.append(f"F2 signals: capability {cap} has an empty evidence signal")
     # A non-mapping signal row is held out of signal_rows by the loader; name it so full coverage plus
     # a stray item is rejected rather than silently accepted.
-    for i in ladder.malformed_signals:
-        fails.append(f"F2 signals: row {i} is not a mapping (fix the YAML structure)")
+    return fails + _flag_malformed("F2 signals", ladder.malformed_signals)
 
-    # F4 (role set): demand roles must be exactly the migrated roles, each declared once.
+
+def _f4_roleset(demand: DemandMatrix, role_maps: dict[str, set[str]]) -> list[str]:
+    """F4 (role set): demand roles must be exactly the migrated roles, each declared once."""
+    fails: list[str] = []
     droles, mroles = set(demand.by_role), set(role_maps)
     for role in sorted(mroles - droles):
         fails.append(f"F4 role-demand: missing role {role}")
@@ -194,40 +202,53 @@ def validate_public(ladder: Ladder, demand: DemandMatrix, *, active_caps: set[st
         fails.append(f"F4 role-demand: duplicate role {role}")
     # A non-mapping role row is held out of demand.roles by the loader; name it so the full six seats
     # plus a stray item is rejected rather than silently accepted.
-    for i in demand.malformed_roles:
-        fails.append(f"F4 role-demand: row {i} is not a mapping (fix the YAML structure)")
+    return fails + _flag_malformed("F4 role-demand", demand.malformed_roles)
 
+
+def _check_seat_demand(rd: RoleDemand, role_maps: dict[str, set[str]],
+                       active_caps: set[str]) -> list[str]:
+    """Per-seat F4 (level range, in-seat duplicate), F6 (rationale), and F3 (demand set EQUALS this
+    seat's maps_to union, and every demanded cap is an active library capability)."""
+    # A non-mapping demand row is held out of rd.entries; name it (by seat + index) so a complete
+    # demand set plus a stray item is rejected rather than silently accepted.
+    fails = _flag_malformed(f"F4 {rd.role}", rd.malformed_entries, noun="demand row")
+    seen: set[str] = set()
+    for e in rd.entries:
+        # F4: level range; no duplicate capability within a seat.
+        if e.level == INVALID_LEVEL:
+            fails.append(f"F4 {rd.role}/{e.capability}: level rating must be a whole number 1..7")
+        elif not (1 <= e.level <= 7):
+            fails.append(f"F4 {rd.role}/{e.capability}: level {e.level} out of 1..7")
+        if e.capability in seen:
+            fails.append(f"F4 {rd.role}: duplicate capability {e.capability}")
+        seen.add(e.capability)
+        # F6: rationale present (D7 provenance gate).
+        if not e.rationale.strip():
+            fails.append(f"F6 {rd.role}/{e.capability}: empty rationale")
+    # F3: demand set EQUALS this seat's maps_to union (missing AND extra named).
+    want = role_maps.get(rd.role, set())
+    for cap in sorted(want - seen):
+        fails.append(f"F3 {rd.role}: missing demand for mapped capability {cap}")
+    for cap in sorted(seen - want):
+        fails.append(f"F3 {rd.role}: extra demand capability {cap} not in maps_to union")
+    # A demanded capability must also resolve to an ACTIVE library capability. A spine `maps_to`
+    # typo/retired id mirrored into demand passes the set-equality check above (demand == maps_to
+    # union) yet leaves the seat permanently unrankable, because validate_profile rejects every
+    # assessment for a non-active cap. Catch it here so the public model can't validate "clean"
+    # while quietly demanding a capability nobody can ever satisfy.
+    for cap in sorted(seen - active_caps):
+        fails.append(f"F3 {rd.role}: demand capability {cap} not an active library capability")
+    return fails
+
+
+def validate_public(ladder: Ladder, demand: DemandMatrix, *, active_caps: set[str],
+                    role_maps: dict[str, set[str]]) -> list[str]:
+    """F1–F4 + F6 (public, CI-safe; no profile needed), as a flat concatenation of the per-rule
+    checks plus one per-seat pass. `role_maps` maps each migrated role to its maps_to UNION — demand
+    must EQUAL it per role (F3)."""
+    fails = _f1_ladder(ladder) + _f2_signals(ladder, active_caps) + _f4_roleset(demand, role_maps)
     for rd in demand.roles:
-        seen: set[str] = set()
-        # A non-mapping demand row is held out of rd.entries; name it (by seat + index) so a complete
-        # demand set plus a stray item is rejected rather than silently accepted.
-        for i in rd.malformed_entries:
-            fails.append(f"F4 {rd.role}: demand row {i} is not a mapping (fix the YAML structure)")
-        for e in rd.entries:
-            # F4: level range; no duplicate capability within a seat.
-            if e.level == INVALID_LEVEL:
-                fails.append(f"F4 {rd.role}/{e.capability}: level rating must be a whole number 1..7")
-            elif not (1 <= e.level <= 7):
-                fails.append(f"F4 {rd.role}/{e.capability}: level {e.level} out of 1..7")
-            if e.capability in seen:
-                fails.append(f"F4 {rd.role}: duplicate capability {e.capability}")
-            seen.add(e.capability)
-            # F6: rationale present (D7 provenance gate).
-            if not e.rationale.strip():
-                fails.append(f"F6 {rd.role}/{e.capability}: empty rationale")
-        # F3: demand set EQUALS this seat's maps_to union (missing AND extra named).
-        want = role_maps.get(rd.role, set())
-        for cap in sorted(want - seen):
-            fails.append(f"F3 {rd.role}: missing demand for mapped capability {cap}")
-        for cap in sorted(seen - want):
-            fails.append(f"F3 {rd.role}: extra demand capability {cap} not in maps_to union")
-        # A demanded capability must also resolve to an ACTIVE library capability. A spine `maps_to`
-        # typo/retired id mirrored into demand passes the set-equality check above (demand == maps_to
-        # union) yet leaves the seat permanently unrankable, because validate_profile rejects every
-        # assessment for a non-active cap. Catch it here so the public model can't validate "clean"
-        # while quietly demanding a capability nobody can ever satisfy.
-        for cap in sorted(seen - active_caps):
-            fails.append(f"F3 {rd.role}: demand capability {cap} not an active library capability")
+        fails += _check_seat_demand(rd, role_maps, active_caps)
     return fails
 
 
@@ -309,8 +330,7 @@ def validate_profile(profile: Profile, *, active_caps: set[str]) -> list[str]:
     if profile.malformed_assessments:
         fails.append("F5 profile: assessments is not a list — expected a sequence of capability rows "
                      "(fix the YAML structure)")
-    for i in profile.malformed_rows:
-        fails.append(f"F5 assessment row {i}: not a mapping (fix the YAML structure)")
+    fails += _flag_malformed("F5 assessment", profile.malformed_rows)
     seen: set[str] = set()
     for a in profile.assessments:
         if a.capability not in active_caps:
@@ -393,6 +413,20 @@ def _positions(scores: list[SeatScore], key: Callable[[SeatScore], Any]) -> dict
     return {s.role: i for i, s in enumerate(sorted(scores, key=key))}
 
 
+def _fit_key(s: SeatScore) -> tuple:
+    """Primary ranking key: lower fit, then higher coverage, then lower raw, then role id. Both keys
+    are module-level so the tie-break / raw-vs-fit divergence policy is directly testable. An eligible
+    seat always has assessed>0, so fit/coverage are floats here; `or 0.0` only keeps the unary-minus
+    total for the type-checker (None never reaches a key in practice)."""
+    return (s.fit, -(s.coverage or 0.0), s.raw, s.role)
+
+
+def _raw_key(s: SeatScore) -> tuple:
+    """Alternate ordering by raw levels-to-close; where it disagrees with _fit_key the seat is flagged
+    divergent (the report surfaces that the two readings rank it differently)."""
+    return (s.raw, -(s.coverage or 0.0), s.role)
+
+
 def compute_fit(demand: DemandMatrix, profile: Profile, *, include_incomplete: bool = False) -> FitResult:
     """Rank seats by fit. Assumes validate_public + validate_profile have already passed; scoring
     does NOT re-validate, so an unvalidated profile (e.g. an INVALID_LEVEL rating) scores garbage."""
@@ -405,15 +439,9 @@ def compute_fit(demand: DemandMatrix, profile: Profile, *, include_incomplete: b
         eligible = [s for s in scored if s.rankable]
         deferred = [s for s in scored if not s.rankable]
 
-    def fit_key(s):   # lower fit, then higher coverage, then lower raw, then role id
-        return (s.fit, -s.coverage, s.raw, s.role)
-
-    def raw_key(s):
-        return (s.raw, -s.coverage, s.role)
-
-    ranked = sorted(eligible, key=fit_key)
-    pos_fit = {s.role: i for i, s in enumerate(ranked)}  # ranked is already the fit_key ordering
-    pos_raw = _positions(eligible, raw_key)
+    ranked = sorted(eligible, key=_fit_key)
+    pos_fit = {s.role: i for i, s in enumerate(ranked)}  # ranked is already the _fit_key ordering
+    pos_raw = _positions(eligible, _raw_key)
     divergent = {r for r in pos_fit if pos_fit[r] != pos_raw[r]}
     return FitResult(ranked=ranked, insufficient=deferred, no_data=no_data,
                      divergent_roles=divergent, included_incomplete=include_incomplete)
@@ -465,6 +493,55 @@ def _fmt(x: float | None) -> str:
     return "—" if x is None else f"{x:.2f}"
 
 
+def _completeness_phrase(seat: SeatScore) -> str:
+    """One framing for a seat's partial coverage — '{assessed} of {demanded} assessed' — shared by
+    the ranking note, the insufficient bullet, and both incomplete gap headings (the four spots that
+    used to hand-build this two ways, half 'assessed' and half 'unassessed'). Higher = more complete,
+    matching the `rankable` (assessed == demanded) ratio."""
+    return f"{seat.assessed} of {seat.demanded} assessed"
+
+
+def _seat_gap_lines(seat: SeatScore, heading: str) -> list[str]:
+    lines = [f"### {heading}", "", "| Capability | required | yours | gap |", "|---|---|---|---|"]
+    for g in sorted(seat.gaps, key=lambda g: (-g.gap, g.capability)):
+        yours = "—" if g.yours is None else str(g.yours)
+        lines.append(f"| {g.capability} | {g.required} | {yours} | {g.gap} |")
+    lines.append("")
+    return lines
+
+
+def _ranking_table(result: FitResult) -> list[str]:
+    header = "| # | Seat | fit (mean gap) | raw (levels to close) | coverage | note |"
+    out = ["", "## Seat ranking", "", header,
+           "|---|------|----------------|-----------------------|----------|------|"]
+    for i, s in enumerate(result.ranked, 1):
+        note = "⚠ raw/fit order diverges" if s.role in result.divergent_roles else ""
+        if not s.rankable:
+            # Surface completeness (comp_S = assessed/demanded) inline: a rough-read seat scored over
+            # 1 of many demanded caps must not read like an authoritative fit (design §4, legibility).
+            note = (note + f" · incomplete rough read ({_completeness_phrase(s)})").strip(" ·")
+        out.append(f"| {i} | {s.role} | {_fmt(s.fit)} | {s.raw} | {_fmt(s.coverage)} | {note} |")
+    return out
+
+
+def _insufficient_block(result: FitResult) -> list[str]:
+    if not result.insufficient:
+        return []
+    out = ["", "## Insufficient data (held out of ranking)", ""]
+    for s in result.insufficient:
+        out.append(f"- **{s.role}** — {_completeness_phrase(s)}")
+    return out
+
+
+def _no_data_block(result: FitResult) -> list[str]:
+    if not result.no_data:
+        return []
+    out = ["", "## No data", ""]
+    for s in result.no_data:
+        out.append(f"- **{s.role}** — none of its {s.demanded} demanded capabilities assessed")
+    return out
+
+
 def render_report(result: FitResult, profile: Profile, provenance: dict[str, str]) -> str:
     out: list[str] = [f"# Fit report — {profile.name}", ""]
     out.append(f"- Profile: `{profile.id}` · {len(profile.assessments)} capabilities assessed")
@@ -472,44 +549,14 @@ def render_report(result: FitResult, profile: Profile, provenance: dict[str, str
                f"demand `{provenance['demand']}` · library `{provenance['library']}`")
     if result.included_incomplete:
         out.append("- ⚠ `--include-incomplete`: incomplete seats are folded in as a rough read.")
-    header = "| # | Seat | fit (mean gap) | raw (levels to close) | coverage | note |"
-    out += ["", "## Seat ranking", "", header,
-            "|---|------|----------------|-----------------------|----------|------|"]
-    for i, s in enumerate(result.ranked, 1):
-        note = "⚠ raw/fit order diverges" if s.role in result.divergent_roles else ""
-        if not s.rankable:
-            # Surface completeness (comp_S = assessed/demanded) inline: a rough-read seat scored over
-            # 1 of many demanded caps must not read like an authoritative fit (design §4, legibility).
-            note = (note + f" · incomplete rough read ({s.assessed}/{s.demanded} assessed)").strip(" ·")
-        out.append(f"| {i} | {s.role} | {_fmt(s.fit)} | {s.raw} | {_fmt(s.coverage)} | {note} |")
-
-    if result.insufficient:
-        out += ["", "## Insufficient data (held out of ranking)", ""]
-        for s in result.insufficient:
-            unassessed = s.demanded - s.assessed
-            out.append(f"- **{s.role}** — {unassessed} of {s.demanded} demanded capabilities unassessed")
-    if result.no_data:
-        out += ["", "## No data", ""]
-        for s in result.no_data:
-            out.append(f"- **{s.role}** — none of its {s.demanded} demanded capabilities assessed")
-
-    def _seat_gap_lines(seat, heading):
-        lines = [f"### {heading}", "", "| Capability | required | yours | gap |", "|---|---|---|---|"]
-        for g in sorted(seat.gaps, key=lambda g: (-g.gap, g.capability)):
-            yours = "—" if g.yours is None else str(g.yours)
-            lines.append(f"| {g.capability} | {g.required} | {yours} | {g.gap} |")
-        lines.append("")
-        return lines
-
+    out += _ranking_table(result) + _insufficient_block(result) + _no_data_block(result)
     if result.ranked or result.insufficient:
         out += ["", "## Per-seat gaps", ""]
         for s in result.ranked:
             # A rough-read seat folded into the ranking carries its completeness in the heading too,
             # mirroring the insufficient-block headings — the gap table alone wouldn't show how partial it is.
-            heading = s.role if s.rankable else (
-                f"{s.role} (incomplete — {s.assessed} of {s.demanded} assessed)")
+            heading = s.role if s.rankable else f"{s.role} (incomplete — {_completeness_phrase(s)})"
             out += _seat_gap_lines(s, heading)
         for s in result.insufficient:
-            out += _seat_gap_lines(
-                s, f"{s.role} (incomplete — {s.demanded - s.assessed} of {s.demanded} unassessed)")
+            out += _seat_gap_lines(s, f"{s.role} (incomplete — {_completeness_phrase(s)})")
     return "\n".join(out) + "\n"
