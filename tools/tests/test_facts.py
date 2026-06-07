@@ -1,5 +1,3 @@
-from pathlib import Path
-
 import pytest
 
 from competency_tools.facts import (
@@ -17,12 +15,11 @@ from competency_tools.facts import (
     sync_library,
     validate_library,
 )
-
-FIX = Path(__file__).parent / "fixtures"
+from tests.conftest import FIXTURES
 
 
 def test_load_library_parses_sources_and_facts():
-    lib = load_facts_library(FIX / "mini_facts_library.yaml")
+    lib = load_facts_library(FIXTURES / "mini_facts_library.yaml")
     assert lib.version == "v1.0"
     assert [s.key for s in lib.sources] == ["eu-ai-act"]
     src = lib.source_by_key["eu-ai-act"]
@@ -34,14 +31,14 @@ def test_load_library_parses_sources_and_facts():
 
 
 def test_status_tag_computed_from_verification():
-    lib = load_facts_library(FIX / "mini_facts_library.yaml")
+    lib = load_facts_library(FIXTURES / "mini_facts_library.yaml")
     fact = lib.fact_by_id["eu-ai-act-annex3-date"]
     assert status_tag(fact.verification) == "[Volatile - verified June 2026, reverify before use]"
     assert status_tag(lib.source_by_key["eu-ai-act"].verification) == ""  # status: live -> no tag
 
 
 def test_fact_render_map_maps_id_to_value_and_tag():
-    lib = load_facts_library(FIX / "mini_facts_library.yaml")
+    lib = load_facts_library(FIXTURES / "mini_facts_library.yaml")
     m = fact_render_map(lib)
     assert m["eu-ai-act-annex3-date"] == (
         "2 December 2027", "[Volatile - verified June 2026, reverify before use]"
@@ -90,7 +87,7 @@ def test_status_tag_volatile_missing_verified_at_raises():
 
 
 def test_validate_library_clean_passes():
-    lib = load_facts_library(FIX / "mini_facts_library.yaml")
+    lib = load_facts_library(FIXTURES / "mini_facts_library.yaml")
     assert validate_library(lib) == []
 
 
@@ -137,7 +134,7 @@ def test_encode_field_quotes_like_pyyaml():
 
 
 def test_write_source_fields_replaces_inserts_and_preserves_comment(tmp_path):
-    text = (FIX / "mini_sources_sync.yaml").read_text(encoding="utf-8")
+    text = (FIXTURES / "mini_sources_sync.yaml").read_text(encoding="utf-8")
     out, changed = _write_source_fields(
         text, "eu-ai-act",
         {"title": "NEW TITLE", "url": "https://new.example/eu-ai-act",
@@ -157,7 +154,7 @@ def test_write_source_fields_replaces_inserts_and_preserves_comment(tmp_path):
 
 
 def test_write_source_fields_absent_key_is_noop():
-    text = (FIX / "mini_sources_sync.yaml").read_text(encoding="utf-8")
+    text = (FIXTURES / "mini_sources_sync.yaml").read_text(encoding="utf-8")
     out, changed = _write_source_fields(text, "not-here", {"title": "x"})
     assert (out, changed) == (text, 0)
 
@@ -165,7 +162,7 @@ def test_write_source_fields_absent_key_is_noop():
 def test_write_source_fields_clears_stale_when_master_empty():
     # Master blanks ref_note -> a stale role ref_note must be CLEARED (not left to render into §14),
     # but an already-absent empty field must NOT be inserted (no churn).
-    text = (FIX / "mini_sources_sync.yaml").read_text(encoding="utf-8").replace(
+    text = (FIXTURES / "mini_sources_sync.yaml").read_text(encoding="utf-8").replace(
         "        url: https://old.example/eu-ai-act",
         "        url: https://old.example/eu-ai-act\n        ref_note: STALE", 1)
     out, changed = _write_source_fields(

@@ -1,20 +1,35 @@
-import subprocess
-from pathlib import Path
+from tests._fit import write_ladder
+from tests.conftest import REPO, cli_run
 
-TOOLS = Path(__file__).resolve().parents[1]
-LADDER = TOOLS.parent / "capabilities" / "capability-ladder.yaml"
+LADDER = REPO / "capabilities" / "capability-ladder.yaml"
 
 
-def _run(*args):
-    return subprocess.run(["python3", "-m", "competency_tools.cli", *args],
-                          cwd=TOOLS, capture_output=True, text=True)
+def test_fit_run_rejects_non_slug_id(tmp_path, capsys):
+    # `fit run --id ../escape` must be refused before it builds a path outside the profile dir
+    # (mirrors `fit init`'s slug gate; the public model is valid, so the guard is what stops it).
+    from competency_tools.cli import main
+    rc = main(["fit", "run", "--id", "../escape", "--profile", str(tmp_path)])
+    assert rc == 2
+    # The guard's own message — not the generic "no profile" path (which would also exit 2).
+    assert "must be a slug" in capsys.readouterr().err
+
+
+def test_fit_run_profile_dir_is_a_file_no_crash(tmp_path, capsys):
+    # When --profile points at a FILE (not a directory), auto-discovery must not raise on glob:
+    # is_dir() guards the glob so it falls through to the clean "no profile" exit, not a traceback.
+    from competency_tools.cli import main
+    f = tmp_path / "notadir"
+    f.write_text("x", encoding="utf-8")
+    rc = main(["fit", "run", "--profile", str(f)])
+    assert rc == 2
+    assert "no profile" in capsys.readouterr().err
 
 
 def test_fit_validate_runs_when_model_present():
     if not LADDER.exists():
         import pytest
         pytest.skip("ladder not authored yet (Task 4)")
-    r = _run("fit", "validate")
+    r = cli_run("fit", "validate")
     assert r.returncode == 0, r.stdout + r.stderr
     assert "FIT VALIDATE" in (r.stdout + r.stderr)
 
@@ -24,7 +39,7 @@ def test_fit_validate_missing_model_is_clean_error():
     if LADDER.exists():
         import pytest
         pytest.skip("ladder present; missing-model path not exercised here")
-    r = _run("fit", "validate")
+    r = cli_run("fit", "validate")
     assert r.returncode == 2
     assert "not found" in (r.stdout + r.stderr)
 
@@ -52,10 +67,7 @@ def _synthetic_model(tmp_path, monkeypatch):
         "  - { id: CAP-a, state: active, name: A, definition: d, anchor: {sfia9: [X], status: anchored}, "
         "seeded_by: [{role: cio, competency: C-01, name: n}, {role: ciso, competency: C-01, name: n}] }\n",
         encoding="utf-8")
-    (caps / "capability-ladder.yaml").write_text(
-        "version: v1\nladder:\n" + "".join(
-            f"  - {{level: {i}, name: L{i}, descriptor: d}}\n" for i in range(1, 8))
-        + "signals:\n  - { capability: CAP-a, signal: s }\n", encoding="utf-8")
+    write_ladder(caps / "capability-ladder.yaml", signals=[("CAP-a", "s")])
     (caps / "role-demand.yaml").write_text(
         "version: v1\nroles:\n"
         "  - { role: cio, demand: [{capability: CAP-a, level: 6, rationale: r}] }\n"
@@ -103,10 +115,7 @@ def test_fit_init_aborts_on_invalid_public_model(tmp_path, monkeypatch, capsys):
     import competency_tools.cli as cli
     pdir = _synthetic_model(tmp_path, monkeypatch)
     caps = tmp_path / "repo" / "capabilities"
-    (caps / "capability-ladder.yaml").write_text(
-        "version: v1\nladder:\n" + "".join(
-            f"  - {{level: {i}, name: L{i}, descriptor: d}}\n" for i in range(1, 8))
-        + 'signals:\n  - { capability: CAP-a, signal: "" }\n', encoding="utf-8")
+    write_ladder(caps / "capability-ladder.yaml", signals=[("CAP-a", '""')])  # blank signal trips F2
     rc = cli.main(["fit", "init", "--profile", str(pdir), "--id", "tester", "--name", "Test"])
     assert rc == 1
     assert "FIT INIT ABORTED (public model invalid)" in capsys.readouterr().err

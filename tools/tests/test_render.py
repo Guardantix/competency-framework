@@ -1,15 +1,12 @@
-from pathlib import Path
-
 import pytest
 
 from competency_tools.models import load_sources
 from competency_tools.render import apply_citations, normalize_section4, render_references
-
-FIX = Path(__file__).parent / "fixtures"
+from tests.conftest import FIXTURES
 
 
 def test_render_references_format():
-    s = load_sources(FIX / "mini_sources.yaml")
+    s = load_sources(FIXTURES / "mini_sources.yaml")
     out = render_references(s)
     assert out.startswith("## 14) References\n\nNumbered endnotes, grouped by type.\n")
     assert (
@@ -63,7 +60,7 @@ def test_format_citation_numeric():
 
 
 def test_render_references_default_matches_cio_shape():
-    s = load_sources(FIX / "mini_sources.yaml")
+    s = load_sources(FIXTURES / "mini_sources.yaml")
     out = render_references(s)  # no ref_cfg -> default numbered grouped
     assert (
         "### Group One\n\n1. ITIL 4, PeopleCert (Axelos). https://www.peoplecert.org/itil-4"
@@ -72,7 +69,7 @@ def test_render_references_default_matches_cio_shape():
 
 
 def test_render_references_s_id_template():
-    s = load_sources(FIX / "mini_sources.yaml")
+    s = load_sources(FIXTURES / "mini_sources.yaml")
     cfg = {"grouped": True, "entry_template": "{n}. (S-{n}) {title}. {url} [S] Accessed {date}."}
     out = render_references(s, cfg)
     expected = (
@@ -85,7 +82,7 @@ def test_render_references_s_id_template():
 def test_render_references_configurable_section_and_group_chrome():
     # cto/cpo shape: "# 14) References" (or "## 14) References") + bold group labels,
     # not cio's "## Section 14. References" + "### {name}". Both are config now.
-    s = load_sources(FIX / "mini_sources.yaml")
+    s = load_sources(FIXTURES / "mini_sources.yaml")
     cfg = {
         "section_heading": "# 14) References",
         "group_heading": "**{name}**",
@@ -99,14 +96,14 @@ def test_render_references_configurable_section_and_group_chrome():
 
 def test_render_references_chrome_defaults_reproduce_cio():
     # No references block -> the canonical "## 14)" section heading and ### group label.
-    s = load_sources(FIX / "mini_sources.yaml")
+    s = load_sources(FIXTURES / "mini_sources.yaml")
     out = render_references(s)
     assert out.startswith("## 14) References\n")
     assert "### Group One" in out
 
 
 def test_render_references_bulleted_ungrouped_template():
-    s = load_sources(FIX / "mini_sources.yaml")
+    s = load_sources(FIXTURES / "mini_sources.yaml")
     cfg = {"grouped": False, "entry_template": "- **[S{n}]** {title}, {publisher}. {url}"}
     out = render_references(s, cfg)
     expected = (
@@ -143,7 +140,7 @@ def test_terminate_title_appends_period_only_when_missing():
 def test_render_references_title_terminated_template():
     # cpo/ciso/coo shape: "{title_terminated} {url}" — the template owns no separator, so the
     # title must end in punctuation. A bare title gains a period; a period-ending one does not.
-    s = load_sources(FIX / "mini_sources.yaml")
+    s = load_sources(FIXTURES / "mini_sources.yaml")
     cfg = {"grouped": True, "entry_template": "{n}. {title_terminated} {url}"}
     out = render_references(s, cfg)
     # Both fixture titles are bare (no trailing punctuation) -> each gains a single period.
@@ -155,7 +152,7 @@ def test_render_references_title_terminated_template():
 def test_render_references_marker_template():
     # cto oracle shape: each source carries a per-entry marker ([P] primary / [S] secondary)
     # threaded into the §14 entry. The marker is a per-source datum, not a fixed literal.
-    s = load_sources(FIX / "mini_sources_marker.yaml")
+    s = load_sources(FIXTURES / "mini_sources_marker.yaml")
     cfg = {
         "grouped": True,
         "section_heading": "# 14) References",
@@ -170,7 +167,7 @@ def test_render_references_marker_template():
 def test_render_references_marker_defaults_empty_for_cio():
     # cio-safe: a source with no marker field + a template that omits {marker} renders
     # byte-identically to before (default empty marker, never interpolated).
-    s = load_sources(FIX / "mini_sources.yaml")
+    s = load_sources(FIXTURES / "mini_sources.yaml")
     out = render_references(s)
     assert (
         "1. ITIL 4, PeopleCert (Axelos). https://www.peoplecert.org/itil-4"
@@ -181,13 +178,13 @@ def test_render_references_marker_defaults_empty_for_cio():
 
 def test_render_references_group_heading_blanks_default_one():
     # cio default: one blank line after each §14 group heading before its entries.
-    s = load_sources(FIX / "mini_sources.yaml")
+    s = load_sources(FIXTURES / "mini_sources.yaml")
     assert "### Group One\n\n1. ITIL 4" in render_references(s)
 
 
 def test_render_references_group_heading_blanks_zero():
     # coo convention: §14 entries butt directly against the group heading (0 blanks).
-    out = render_references(load_sources(FIX / "mini_sources.yaml"), {"group_heading_blanks": 0})
+    out = render_references(load_sources(FIXTURES / "mini_sources.yaml"), {"group_heading_blanks": 0})
     assert "### Group One\n1. ITIL 4" in out
 
 
@@ -195,7 +192,7 @@ def test_load_sources_blank_or_missing_ref_note():
     # A migrating role may write `ref_note:` (explicit null) or omit it. load_sources' null
     # filter drops the key; ref_note's "" default must absorb that without a TypeError, and
     # the renderer must emit no trailing note (entry ends at the access-date parenthetical).
-    s = load_sources(FIX / "mini_sources_null_refnote.yaml")
+    s = load_sources(FIXTURES / "mini_sources_null_refnote.yaml")
     assert all(src.ref_note == "" for src in s.iter_sources())
     out = render_references(s)
     assert "1. Alpha, Pub A. https://example.org/a (accessed 2026-05-29).\n" in out + "\n"
@@ -204,10 +201,10 @@ def test_load_sources_blank_or_missing_ref_note():
 
 def test_number_map_uses_explicit_sid_when_present():
     # Decoupled sid (coo-style path): key -> sid, not list position.
-    s = load_sources(FIX / "mini_sources_sid.yaml")
+    s = load_sources(FIXTURES / "mini_sources_sid.yaml")
     assert s.number_map() == {"alpha": 3, "bravo": 1, "charlie": 2}
     # No sid anywhere -> unchanged key -> position.
-    plain = load_sources(FIX / "mini_sources.yaml")
+    plain = load_sources(FIXTURES / "mini_sources.yaml")
     assert plain.number_map() == {"itil-4": 1, "togaf-10th": 2}
 
 
@@ -215,7 +212,7 @@ def test_decoupled_sid_renders_and_cites_consistently():
     # coo path: the number is decoupled from list position (sid), rendered as numeric.
     # list numeral can stay positional while the citation number is the sid; the inline
     # token and the §14 label agree end-to-end.
-    s = load_sources(FIX / "mini_sources_sid.yaml")  # alpha sid3, bravo sid1, charlie sid2
+    s = load_sources(FIXTURES / "mini_sources_sid.yaml")  # alpha sid3, bravo sid1, charlie sid2
     cfg = {"grouped": False, "entry_template": "- **{sid}.** {title}, {publisher}. {url}"}
     refs = render_references(s, cfg)
     assert "- **3.** Alpha, Pub A. https://example.org/a" in refs  # sid 3

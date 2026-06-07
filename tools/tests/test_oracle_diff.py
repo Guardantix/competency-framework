@@ -1,11 +1,9 @@
 import subprocess
-from pathlib import Path
 
 import pytest
 
 from competency_tools.render import render_role
-
-ROOT = Path(__file__).resolve().parents[2]
+from tests.conftest import REPO
 
 # The oracle checks only the three rendered part files per role — not _RUN-SUMMARY.md,
 # which is hand-maintained and may be updated within the same branch.
@@ -20,9 +18,9 @@ ROLE_PART_FILES = {
 
 @pytest.mark.parametrize("role", list(ROLE_PART_FILES))
 def test_rendered_output_matches_committed_head(role):
-    render_role(ROOT / f"{role}-framework" / "role.yaml")
+    render_role(REPO / f"{role}-framework" / "role.yaml")
     r = subprocess.run(
         ["git", "diff", "--exit-code", "--"] + ROLE_PART_FILES[role],
-        cwd=ROOT, capture_output=True, text=True,
+        cwd=REPO, capture_output=True, text=True,
     )
     assert r.returncode == 0, f"{role} output diff not empty:\n{r.stdout}"

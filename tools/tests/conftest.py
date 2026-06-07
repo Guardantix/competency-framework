@@ -9,13 +9,24 @@ make_role`); `frozen_now` is a pytest fixture.
 """
 from __future__ import annotations
 
+import subprocess
 from pathlib import Path
 
 import pytest
 import yaml
 
 REPO = Path(__file__).resolve().parents[2]  # repo root (…/competency-framework)
+TOOLS = REPO / "tools"                       # the package dir the CLI runs from
 FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def cli_run(*args: str, cwd: Path = TOOLS) -> subprocess.CompletedProcess:
+    """Run `python3 -m competency_tools.cli <args>` as a subprocess and return the
+    CompletedProcess (stdout/stderr captured as text). The single copy of the subprocess
+    incantation the CLI integration tests share — `test_cli_fit.py` and
+    `test_cli_capabilities.py` each re-declared an identical `_run` (issue #87)."""
+    return subprocess.run(["python3", "-m", "competency_tools.cli", *args],
+                          cwd=cwd, capture_output=True, text=True)
 
 
 def role_dict(**overrides) -> dict:

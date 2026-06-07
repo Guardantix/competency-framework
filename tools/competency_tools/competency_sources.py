@@ -4,7 +4,6 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from ._yamlio import load_yaml_mapping
-
 from .models import ROLES  # shared six-seat tuple (single source of truth; issue #68)
 
 # Every role carries exactly C-01..C-14 — the locked competency-ID invariant. Named so the parse

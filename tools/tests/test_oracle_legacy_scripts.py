@@ -1,11 +1,11 @@
 import subprocess
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-SCR = ROOT / "cio-framework" / "_scratch"
+from tests.conftest import REPO
+
+SCR = REPO / "cio-framework" / "_scratch"
 
 def _run(script: str) -> str:
-    r = subprocess.run(["python3", str(SCR / script)], cwd=ROOT, capture_output=True, text=True)
+    r = subprocess.run(["python3", str(SCR / script)], cwd=REPO, capture_output=True, text=True)
     return r.stdout + r.stderr
 
 def test_legacy_kpicheck_tight_binding_passes():

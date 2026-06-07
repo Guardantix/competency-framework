@@ -1,8 +1,7 @@
-from pathlib import Path
-
 from competency_tools.models import load_competencies, load_kpis
+from tests.conftest import REPO
 
-CIO = Path(__file__).resolve().parents[2] / "cio-framework"
+CIO = REPO / "cio-framework"
 
 
 def test_kpi_registry_contiguous_31():

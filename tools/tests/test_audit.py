@@ -1,8 +1,16 @@
-from pathlib import Path
-
 from competency_tools.audit import audit_role
+from tests.conftest import REPO
 
-CIO = Path(__file__).resolve().parents[2] / "cio-framework"
+CIO = REPO / "cio-framework"
+
+# DECISION (issue #87): the tmp_path tests below build role.yaml as raw YAML *text* on purpose and
+# edit it with `.replace()`. They pin the audit's section-slicing across the role's default-vs-
+# override section numbers — the first uses explicit `kpi_section: 8`/`references_section: 15`, the
+# second strips those exact lines to prove the 7/14 defaults engage. The shared `make_role`/
+# `role_dict` factory always serializes a fully-populated mapping, so it can model neither a
+# *field-absent* role nor the `.replace()` surgery; a dict factory is the wrong abstraction here,
+# so these deliberately stay text (the same call recorded in test_config.py / tests/_fit.py).
+
 
 def test_cio_audit_passes_on_rendered_output():
     failures = audit_role(CIO / "role.yaml")

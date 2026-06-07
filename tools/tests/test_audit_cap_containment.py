@@ -1,8 +1,7 @@
-from pathlib import Path
-
 from competency_tools.audit import audit_role
+from tests.conftest import REPO
 
-CIO = Path(__file__).resolve().parents[2] / "cio-framework"
+CIO = REPO / "cio-framework"
 
 
 def test_cap_token_in_shared_is_flagged():

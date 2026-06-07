@@ -1,10 +1,8 @@
-from pathlib import Path
-
 from competency_tools.models import load_sources
 from competency_tools.render import render_references
+from tests.conftest import REPO
 
-ROOT = Path(__file__).resolve().parents[2]
-CIO = ROOT / "cio-framework"
+CIO = REPO / "cio-framework"
 
 def test_cio_sources_round_trip_section14():
     s = load_sources(CIO / "spine" / "sources.yaml")

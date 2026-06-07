@@ -5,6 +5,7 @@ import pytest
 import yaml
 
 from competency_tools import qa
+from competency_tools.config import load_role
 from tests.conftest import make_role
 
 
@@ -76,7 +77,6 @@ def test_findings_loader_roundtrip(tmp_path):
 
 def test_build_manifest_hashes_all_inputs(tmp_path):
     role_yaml = write_fixture_role(tmp_path)
-    from competency_tools.config import load_role
     rc = load_role(role_yaml)
     m = qa.build_manifest(rc)
     assert m["qa_prep_version"] == qa.QA_PREP_VERSION
@@ -96,7 +96,6 @@ def test_manifest_hashes_crosswalks_for_prose_scopes(tmp_path):
     # (which renders/scans no §4), mirroring the prose glob; and it is hashed only when present
     # (a role/fixture without a crosswalks file must not crash — see the all-inputs test, which
     # writes none and still asserts the 3-file set).
-    from competency_tools.config import load_role
     role_yaml = write_fixture_role(tmp_path)
     (tmp_path / "spine" / "crosswalks.yaml").write_text("tables: []\n", encoding="utf-8")
     rc = load_role(role_yaml)
@@ -141,7 +140,6 @@ def test_load_qa_config_defaults_and_override(tmp_path):
 
 
 def test_scan_prose_claims_finds_stat_and_tag_with_unique_anchors(tmp_path):
-    from competency_tools.config import load_role
     rc = load_role(write_fixture_role(tmp_path))
     claims = qa.scan_prose_claims(rc)
     kinds = {c.kind for c in claims}
@@ -162,7 +160,6 @@ def test_scan_suppresses_stat_adjacent_to_tag(tmp_path):
     # Repeat-cycle case (Codex PR #30 review): a stat that already carries a freshness
     # tag must yield ONLY the tag claim, not a separate `stat` claim — otherwise qa-fix
     # would append a second tag in front of the existing one.
-    from competency_tools.config import load_role
     prose = "Adoption hit 30% [Volatile - verified March 2026, reverify before use] in 2025.\n"
     rc = load_role(write_fixture_role(tmp_path, prose=prose))
     assert [c.kind for c in qa.scan_prose_claims(rc)] == ["volatile-tag"]
@@ -175,7 +172,6 @@ def test_scan_excludes_inline_arithmetic_stats(tmp_path):
     # Codex PR #30 review: a % that is an inline-arithmetic result (worked example / KPI
     # formula calc) is internal, not a live web claim — qa-fix must never stamp [UNVERIFIED]
     # onto illustrative arithmetic. Only the externally cited benchmark % survives.
-    from competency_tools.config import load_role
     prose = (
         "- Calculation: Compliance % = (230 / 250) x 100 = 92%.\n"
         "- Result: SLA compliance = 92%. Interpretation: compare against a local target.\n"
@@ -196,7 +192,6 @@ def test_scan_excludes_table_cell_stats(tmp_path):
     # table cell is an internal framework value (domain weight, crosswalk scoring cell), not
     # an external web claim. Exclude it so qa-fix never tags a table cell (which also breaks
     # the row's column structure). A % in running prose is unaffected.
-    from competency_tools.config import load_role
     prose = (
         "| Domain | Competencies | Weight |\n"
         "| A. Business and Leadership | C-01 to C-04 | 30% |\n\n"
@@ -214,7 +209,6 @@ def test_scan_finds_cited_dated_numbered_claims(tmp_path):
     # SEC "four business days", IBM "241 days", the spelled-out IANS "N percent" — must
     # become verifiable `kind: claim` prose claims. Each shares the stat insertion path
     # (insert_at set), so qa-fix splices the tag at the claim's clause end.
-    from competency_tools.config import load_role
     prose = (
         "Filers must report within four business days of the determination [pci-dss].\n\n"
         "The mean breach lifecycle was 241 days last year [pci-dss].\n\n"
@@ -242,7 +236,6 @@ def test_scan_excludes_uncited_and_internal_numbered(tmp_path):
     # internal methodology cadences ("60/90-day plan") and worked-example day-counts have no
     # source citation in their clause, so they must NOT become claims. The citation-adjacency
     # gate is the external-attribution signal.
-    from competency_tools.config import load_role
     prose = (
         "The 90-day onboarding plan sets a 60-day checkpoint and a 30-day baseline.\n\n"
         "Worked example: detection averaged 1.5 days for the quarter.\n\n"
@@ -258,7 +251,6 @@ def test_scan_claim_requires_citation_in_clause(tmp_path):
     # the externally-attributed figure in the next sentence ("241-day ... [src]") fires —
     # even though both share the line. The discriminator is the terminating citation, not
     # mere proximity.
-    from competency_tools.config import load_role
     prose = (
         "Interpretation: detection averages 1.5 days for the quarter. "
         "Context: IBM reports a 241-day mean breach lifecycle on monitored surfaces [pci-dss].\n"
@@ -274,7 +266,6 @@ def test_scan_claim_gated_on_claim_anchor_source(tmp_path):
     # requires the cited source to be a claim_anchor benchmark. Same prose, two source taggings:
     # the day-count cadence citing the UNtagged nist-csf is suppressed; flip nist-csf to a
     # claim_anchor and it fires — proving the discriminator is the source, not the number shape.
-    from competency_tools.config import load_role
     prose = (
         "Practice drill (30 to 60 days): map the controls to the framework [nist-csf].\n\n"
         "The mean breach lifecycle was 241 days last year [pci-dss].\n"
@@ -294,7 +285,6 @@ def test_scan_claim_hyphenated_spelled_number_not_suffix_matched(tmp_path):
     # gemini PR #33 review: a spelled-out day-count must not match as the suffix of a larger
     # hyphenated number — "twenty-four days" must NOT fire as "four days". The (?<![\w-])
     # lookbehind enforces this even though the cited source is an anchored benchmark.
-    from competency_tools.config import load_role
     prose = "The outage lasted twenty-four days last quarter [pci-dss].\n"
     rc = load_role(write_fixture_role(tmp_path, prose=prose))  # pci-dss anchored
     assert [c for c in qa.scan_prose_claims(rc) if c.kind == "claim"] == []
@@ -304,7 +294,6 @@ def test_claim_anchor_notice_flags_untagged_candidate(tmp_path):
     # validate's fail-closed safety net: a claim-shaped figure citing a source with NO
     # claim_anchor setting is surfaced as a possible missed external claim, so a benchmark left
     # untagged does not drift silently. The same figure citing an anchored source is silent.
-    from competency_tools.config import load_role
     prose = "Spend fell to 10.9 percent of the IT budget [nist-csf].\n"
     rc = load_role(write_fixture_role(tmp_path / "untagged", prose=prose, claim_anchors=set()))
     notices = qa.claim_anchor_notices(rc)

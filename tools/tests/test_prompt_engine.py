@@ -3,9 +3,9 @@ from pathlib import Path
 import pytest
 
 from competency_tools.prompt_engine import assemble_prompt, parse_delta_blocks, render_prompt
+from tests.conftest import REPO
 
-ROOT = Path(__file__).resolve().parents[2]
-CIO = ROOT / "cio-framework"
+CIO = REPO / "cio-framework"
 
 
 # --- pure substitution unit ------------------------------------------------
@@ -83,7 +83,7 @@ def test_parse_delta_blocks_reads_named_blocks():
 
 def test_assemble_prompt_writes_cio_prompt_with_no_unresolved_placeholders():
     out = assemble_prompt(CIO / "role.yaml")
-    assert out == ROOT / "prompts" / "cio-framework.md"
+    assert out == REPO / "prompts" / "cio-framework.md"
     txt = out.read_text(encoding="utf-8")
     assert "{{" not in txt and "}}" not in txt
 
@@ -122,7 +122,7 @@ def test_assemble_prompt_is_idempotent():
 
 
 def test_assemble_prompt_cio_is_byte_identical_to_committed():
-    committed = (ROOT / "prompts" / "cio-framework.md").read_text(encoding="utf-8")
+    committed = (REPO / "prompts" / "cio-framework.md").read_text(encoding="utf-8")
     out = assemble_prompt(CIO / "role.yaml").read_text(encoding="utf-8")
     assert out == committed
 
@@ -133,7 +133,7 @@ def test_assembled_caio_prompt_cross_refs_use_caio_section_numbers():
     # reflect caio's section numbers (KPI §8, References §15, failure modes §13), not
     # cio's literal 7/14/12 — else the assembled caio prompt contradicts its own
     # overridden 15-section OUTPUT SPEC.
-    caio = ROOT / "caio-framework"
+    caio = REPO / "caio-framework"
     txt = assemble_prompt(caio / "role.yaml").read_text(encoding="utf-8")
     assert "definition in Part 2, Section 8" in txt
     assert "Section 15 (References) is built" in txt
@@ -149,8 +149,8 @@ def test_assemble_prompt_caio_is_byte_identical_to_committed():
     # a dedicated oracle, like cio's, is the clean shape. Pinning the assembled artifact
     # byte-for-byte means a stale caio core/delta edit that forgets `competency prompt caio`
     # fails the suite, closing the 5-of-6 coverage gap (issue #66).
-    caio = ROOT / "caio-framework"
-    committed = (ROOT / "prompts" / "caio-framework.md").read_text(encoding="utf-8")
+    caio = REPO / "caio-framework"
+    committed = (REPO / "prompts" / "caio-framework.md").read_text(encoding="utf-8")
     out = assemble_prompt(caio / "role.yaml").read_text(encoding="utf-8")
     assert out == committed
 
@@ -168,13 +168,13 @@ MIGRATED = ["cto", "cpo", "coo", "ciso"]
 
 
 def _role_yaml(role: str) -> Path:
-    return ROOT / f"{role}-framework" / "role.yaml"
+    return REPO / f"{role}-framework" / "role.yaml"
 
 
 @pytest.mark.parametrize("role", MIGRATED)
 def test_assemble_prompt_migrated_role_has_no_unresolved_markers(role):
     out = assemble_prompt(_role_yaml(role))
-    assert out == ROOT / "prompts" / f"{role}-framework.md"
+    assert out == REPO / "prompts" / f"{role}-framework.md"
     txt = out.read_text(encoding="utf-8")
     assert "{{" not in txt and "}}" not in txt  # every cfg/delta token resolved
     assert "<!--" not in txt  # every DEFAULT region / delta BLOCK marker consumed
@@ -182,7 +182,7 @@ def test_assemble_prompt_migrated_role_has_no_unresolved_markers(role):
 
 @pytest.mark.parametrize("role", MIGRATED)
 def test_assemble_prompt_migrated_role_is_byte_identical_to_committed(role):
-    committed = (ROOT / "prompts" / f"{role}-framework.md").read_text(encoding="utf-8")
+    committed = (REPO / "prompts" / f"{role}-framework.md").read_text(encoding="utf-8")
     out = assemble_prompt(_role_yaml(role)).read_text(encoding="utf-8")
     assert out == committed
 
@@ -254,7 +254,7 @@ def test_assembled_migrated_prompt_keeps_standard_14_section_cross_refs(role):
 def test_assembled_cto_prompt_locks_five_contracts_with_archetypes_first():
     # cto is the one migrated role with a shared_contracts override: it locks FIVE
     # contracts (archetypes.md first) and weaves the four archetypes through Section 3.
-    txt = assemble_prompt(ROOT / "cto-framework" / "role.yaml").read_text(encoding="utf-8")
+    txt = assemble_prompt(REPO / "cto-framework" / "role.yaml").read_text(encoding="utf-8")
     assert "FIVE contracts" in txt
     assert "archetypes.md" in txt
     for a in ("A-01", "A-02", "A-03", "A-04"):
