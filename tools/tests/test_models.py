@@ -1,3 +1,5 @@
+import pytest
+
 from competency_tools.models import load_sources
 from tests.conftest import FIXTURES
 
@@ -7,6 +9,7 @@ def test_metric_maturity_defaults_empty_and_loads(tmp_path):
 
     p = tmp_path / "kpi.yaml"
     p.write_text(
+        "dora_note: d\n"
         "metrics:\n"
         "  - {id: M-01, name: One, definition: d, unit: u, lead_lag: L, primary_competency: C-01}\n"
         "  - {id: M-02, name: Two, definition: d, unit: u, lead_lag: L, primary_competency: C-01,"
@@ -128,3 +131,31 @@ def test_load_crosswalks_explicit_null_table_opts_fall_back_to_default(tmp_path)
     assert t.note_header == "Note"
     assert t.full_coverage is True
     assert t.postamble == ""
+
+
+def test_load_kpis_missing_dora_note_fails_loud(tmp_path):
+    # `dora_note` is required (no dataclass default): a *missing* key must fail loud (KeyError),
+    # not silently default via `.get`. `.get` is reserved for genuinely optional fields — those
+    # WITH a dataclass default (e.g. worked_example_suggestions). (issue #98)
+    from competency_tools.models import load_kpis
+
+    p = tmp_path / "kpi.yaml"
+    p.write_text(
+        "metrics:\n"   # dora_note omitted
+        "  - {id: M-01, name: One, definition: d, unit: u, lead_lag: L, primary_competency: C-01}\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(KeyError):
+        load_kpis(p)
+
+
+def test_load_archetypes_missing_required_top_level_fails_loud(tmp_path):
+    # `model_name`/`intro` are required (no dataclass default): a *missing* key fails loud. (#98)
+    from competency_tools.models import load_archetypes
+
+    for omit in ("model_name", "intro"):
+        present = "intro: i\n" if omit == "model_name" else "model_name: M\n"
+        p = tmp_path / "archetypes.yaml"
+        p.write_text(present + "archetypes:\n  - {id: A-01, name: One}\n", encoding="utf-8")
+        with pytest.raises(KeyError):
+            load_archetypes(p)

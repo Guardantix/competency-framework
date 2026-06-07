@@ -91,7 +91,8 @@ _BASE_ROLE = {
 
 def _role_with_spine(tmp_path: Path, body: str) -> Path:
     return make_role(tmp_path, output={"part1.md": body},
-                     spine={"kpi-registry.yaml": {"metrics": _SPINE_METRICS}}, **_BASE_ROLE)
+                     spine={"kpi-registry.yaml": {"dora_note": "d", "metrics": _SPINE_METRICS}},
+                     **_BASE_ROLE)
 
 
 # A document that passes every OTHER audit check, so a binding failure is attributable.

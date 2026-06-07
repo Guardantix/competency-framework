@@ -149,8 +149,8 @@ def _write_archetype_role(root: Path, view: str) -> Path:
             "competencies.yaml": "domains:\n  - {id: A, name: First, blurb: first domain}\n"
             "competencies:\n  - {id: C-01, name: Alpha, domain: A, definition: does alpha,"
             " primary_kpi_refs: [M-01]}\n",
-            "kpi-registry.yaml": "metrics:\n  - {id: M-01, name: One, definition: counts, unit: count,"
-            " lead_lag: Lag, primary_competency: C-01}\n",
+            "kpi-registry.yaml": "dora_note: dora note\nmetrics:\n  - {id: M-01, name: One,"
+            " definition: counts, unit: count, lead_lag: Lag, primary_competency: C-01}\n",
             "sources.yaml": "access_date: 2026-05-31\nintro: test sources\n"
             "groups:\n  - name: Group One\n    sources:\n"
             "      - {key: src-1, title: One, publisher: Pub, url: https://example.com, ref_note: note}\n",
@@ -232,8 +232,8 @@ def _write_role_definition_role(root, with_chrome=True):
             "competencies.yaml": "domains:\n  - {id: A, name: First, blurb: first}\n"
             "competencies:\n"
             "  - {id: C-01, name: Alpha, domain: A, definition: d, primary_kpi_refs: [M-01]}\n",
-            "kpi-registry.yaml": "metrics:\n  - {id: M-01, name: One, definition: d, unit: u, "
-            "lead_lag: L, primary_competency: C-01}\n",
+            "kpi-registry.yaml": "dora_note: d\nmetrics:\n  - {id: M-01, name: One, definition: d, "
+            "unit: u, lead_lag: L, primary_competency: C-01}\n",
             "sources.yaml": "access_date: 2026-06-01\nintro: i\ngroups:\n  - name: G\n    sources:\n"
             "      - {key: s1, title: T, publisher: P, url: https://e.com}\n",
             "archetypes.yaml": (FIXTURES / "mini_archetypes.yaml").read_text(encoding="utf-8"),

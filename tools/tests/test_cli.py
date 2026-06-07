@@ -43,7 +43,7 @@ def test_collect_validate_tolerates_missing_sources_on_failure(tmp_path, monkeyp
                 "competencies:\n  - id: C-01\n    name: N\n    domain: A\n"
                 "    definition: d\n    primary_kpi_refs: []\n    maps_to: []\n"
             ),
-            "kpi-registry.yaml": "metrics: []\n",
+            "kpi-registry.yaml": "dora_note: d\nmetrics: []\n",
         },
         parts=[{"file": "p.md", "banner_id": "b", "prose": ["sec"], "normalize": []}],
     )

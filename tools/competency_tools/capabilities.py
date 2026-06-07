@@ -83,13 +83,18 @@ def _anchor(raw: dict | None) -> Anchor:
 
 def load_library(path: Path) -> CapabilityLibrary:
     raw = load_yaml_mapping(path)
-    # `or <default>` (not `.get(k, default)`): `.get` fills only a *missing* key, so a present
-    # `key:` (explicit YAML null) leaks None — into a str field (renders "None") or a list
-    # comprehension (`for ... in None` raises). The `or` idiom coerces both; see issue #83.
+    # Required fields (no dataclass default) read with direct `raw["k"]` so a *missing* key fails
+    # loud (issue #98) — matching load_sources/load_competencies' `raw["groups"]` etc.: the top-level
+    # `status`/`capabilities` and each capability's `seeded_by`. The trailing `or <default>` still
+    # coerces an explicit YAML null (a present `key:` -> None) so it neither renders "None" nor
+    # crashes `for ... in None` (issue #83).
+    # `.get(k) or default` stays for genuinely optional reads: fields WITH a dataclass default
+    # (migrations/coverage_exclusions/superseded_by), `definition` (a capability may carry none yet),
+    # and the `anchor` block (a missing/null anchor degrades to an empty Anchor via `_anchor`).
     # EXCEPTION: `state` (like `anchor.status`) is a validated enum matched with `== "active"` /
     # `== "superseded"`, so it keeps `.get(k, default)` — a non-null falsy ("" / false) must be
-    # preserved (and excluded from `.active`), not coerced to "active" where it would slip past
-    # the active/Tier gates with no enum guard to catch it (per Codex review).
+    # PRESERVED (and excluded from `.active`), not coerced to "active" where it would slip past the
+    # active/Tier gates with no enum guard to catch it (per Codex review).
     caps = [
         Capability(
             id=c["id"],
@@ -98,17 +103,17 @@ def load_library(path: Path) -> CapabilityLibrary:
             definition=c.get("definition") or "",
             anchor=_anchor(c.get("anchor")),
             seeded_by=[Seed(role=s["role"], competency=s["competency"], name=s["name"])
-                       for s in c.get("seeded_by") or []],
+                       for s in c["seeded_by"] or []],
             superseded_by=list(c.get("superseded_by") or []),
         )
-        for c in raw.get("capabilities") or []
+        for c in raw["capabilities"] or []
     ]
     migrations = [Migration(superseded=m["superseded"], replacement=list(m.get("replacement") or []))
                   for m in raw.get("migrations") or []]
     exclusions = [CoverageExclusion(role=e["role"], competency=e["competency"], reason=e["reason"])
                   for e in raw.get("coverage_exclusions") or []]
     return CapabilityLibrary(
-        status=raw.get("status") or "provisional",   # null -> default too (see note above)
+        status=raw["status"] or "provisional",   # required; null still coerces to the default
         capabilities=caps, migrations=migrations, coverage_exclusions=exclusions,
     )
 
@@ -128,13 +133,16 @@ def load_attestation(path: Path) -> SfiaAttestation:
     if "sfia" not in raw:
         raise ValueError(f"missing top-level 'sfia' key in {path}")
     s = raw["sfia"]
-    # null -> default (see load_library); version/verified_on go through _str for the same reason.
+    # Required fields (no dataclass default) read with direct `s["k"]` so a *missing* key fails loud
+    # (issue #98): version/verified_on through _str (str(None) == "None" is truthy, so a present
+    # null still coerces to ""), export/export_sha256 via `or ""`, and the skill_codes set via
+    # `or []`. `verified_by` has a dataclass default, so it stays `.get` (genuinely optional).
     return SfiaAttestation(
-        version=_str(s.get("version")),
-        export=s.get("export") or "",
-        export_sha256=s.get("export_sha256") or "",
-        verified_on=_str(s.get("verified_on")),
-        skill_codes=set(s.get("skill_codes") or []),
+        version=_str(s["version"]),
+        export=s["export"] or "",
+        export_sha256=s["export_sha256"] or "",
+        verified_on=_str(s["verified_on"]),
+        skill_codes=set(s["skill_codes"] or []),
         verified_by=s.get("verified_by") or "",
     )
 
@@ -169,13 +177,15 @@ def load_anchor_manifest(path: Path) -> list[AnchorManifestSource]:
     if not Path(path).exists():
         return []
     raw = load_yaml_mapping(path)
-    # null -> default (see load_library); `_str` for the str()-coerced scalars since str(None) is
-    # the truthy "None", `or <default>` for the plain reads (incl. the non-empty id_col/name_col).
+    # Required per-source fields (no dataclass default) read with direct `s["k"]` so a *missing* key
+    # fails loud (issue #98): `_str` for the str()-coerced scalars (version/accessed) since str(None)
+    # is the truthy "None", `or ""` for the plain strings. A present null still coerces to the
+    # default. `id_col`/`name_col` have dataclass defaults, so they stay `.get` (genuinely optional).
     return [
         AnchorManifestSource(
-            id=s["id"], source_url=s.get("source_url") or "", version=_str(s.get("version")),
-            accessed=_str(s.get("accessed")), raw=s.get("raw") or "", sha256=s.get("sha256") or "",
-            generated=s.get("generated") or "",
+            id=s["id"], source_url=s["source_url"] or "", version=_str(s["version"]),
+            accessed=_str(s["accessed"]), raw=s["raw"] or "", sha256=s["sha256"] or "",
+            generated=s["generated"] or "",
             id_col=s.get("id_col") or "Element ID", name_col=s.get("name_col") or "Element Name",
         )
         for s in raw.get("sources") or []
