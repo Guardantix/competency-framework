@@ -192,10 +192,10 @@ def containment_failures(parts: list[tuple[str, str]], role_dir: Path) -> list[s
     out: list[str] = []
     for fn, txt in parts:
         out += _residue_failures(fn, txt, "output")
-    shared = role_dir / "_shared"
-    if shared.is_dir():
-        for md in sorted(shared.glob("*.md")):
-            out += _residue_failures(f"_shared/{md.name}", md.read_text(encoding="utf-8"), "contract view")
+    # glob() yields nothing for a role without a _shared dir, so no is_dir() guard is
+    # needed (matches the unguarded _shared/prose globs in qa/fix.py and qa/scan.py).
+    for md in sorted((role_dir / "_shared").glob("*.md")):
+        out += _residue_failures(f"_shared/{md.name}", md.read_text(encoding="utf-8"), "contract view")
     return out
 
 
