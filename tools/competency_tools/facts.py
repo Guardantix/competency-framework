@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -163,22 +164,34 @@ def _check_verification(label: str, v: Verification | None, fails: list[str]) ->
             fails.append(f"{label}: verified_at {v.verified_at!r} is not a valid ISO date (YYYY-MM-DD)")
 
 
+def _check_duplicates(ids: list[str], label: str, fails: list[str]) -> None:
+    """Flag any id that appears more than once. Counter is one O(n) pass; the prior
+    `ids.count(x) for x in ids` idiom rescanned the list per element (O(n²))."""
+    for dup in sorted(k for k, n in Counter(ids).items() if n > 1):
+        fails.append(f"duplicate {label} {dup!r}")
+
+
+def _check_used_by(label: str, used_by: list[str], roleset: set[str], fails: list[str]) -> None:
+    """A used_by list must name only real seats and ≥2 of them — a fact/source cited by a single
+    role belongs in that role's own spine, not the cross-role library. Shared by sources and facts."""
+    used_set = set(used_by)
+    unknown = sorted(used_set - roleset)
+    if unknown:
+        fails.append(f"{label}: used_by has unknown role(s) {unknown}")
+    if len(used_set) < 2:
+        fails.append(f"{label}: used_by lists <2 roles")
+
+
 def validate_library(lib: FactsLibrary) -> list[str]:
     fails: list[str] = []
     skeys = [s.key for s in lib.sources]
-    for k in sorted({k for k in skeys if skeys.count(k) > 1}):
-        fails.append(f"duplicate source key {k!r}")
-    fids = [f.id for f in lib.facts]
-    for i in sorted({i for i in fids if fids.count(i) > 1}):
-        fails.append(f"duplicate fact id {i!r}")
+    _check_duplicates(skeys, "source key", fails)
+    _check_duplicates([f.id for f in lib.facts], "fact id", fails)
     skset = set(skeys)
     src_by_key = lib.source_by_key
-    roleset = set(ROLES)
+    roleset: set[str] = set(ROLES)
     for s in lib.sources:
-        if not set(s.used_by) <= roleset:
-            fails.append(f"source {s.key}: used_by has unknown role(s) {sorted(set(s.used_by) - roleset)}")
-        if len(set(s.used_by)) < 2:
-            fails.append(f"source {s.key}: used_by lists <2 roles")
+        _check_used_by(f"source {s.key}", s.used_by, roleset, fails)
         _lint_dashes(f"source {s.key} title", s.title, _REF_DASHES, fails)
         _lint_dashes(f"source {s.key} ref_note", s.ref_note, _REF_DASHES, fails)
         _check_verification(f"source {s.key}", s.verification, fails)
@@ -192,10 +205,7 @@ def validate_library(lib: FactsLibrary) -> list[str]:
             if uncovered:
                 fails.append(f"fact {f.id}: used_by role(s) {uncovered} not in source {f.source!r} "
                              f"used_by (sync would not stamp the source into them)")
-        if not set(f.used_by) <= roleset:
-            fails.append(f"fact {f.id}: used_by has unknown role(s) {sorted(set(f.used_by) - roleset)}")
-        if len(set(f.used_by)) < 2:
-            fails.append(f"fact {f.id}: used_by lists <2 roles")
+        _check_used_by(f"fact {f.id}", f.used_by, roleset, fails)
         _lint_dashes(f"fact {f.id} value", f.value, _VALUE_DASHES, fails)
         # Fact values inject into prose AND §4 crosswalk tables; a `|` or newline (post-`_cell()`
         # escaping in _render_section4) would corrupt the generated Markdown table.
@@ -243,6 +253,24 @@ def _entry_bounds(lines: list[str], key: str) -> tuple[int, int, int] | None:
     return None
 
 
+def _assert_single_line_scalar(
+    lines: list[str], found: int, end: int, field_indent: int, label: str
+) -> None:
+    """Fail closed if the field at `found` is a multi-line (block) scalar. Scan to the first
+    non-blank line within the entry's `end`: indented past `field_indent` it is a continuation (a
+    single-line rewrite would orphan it, silently corrupting the file); at or below `field_indent`
+    it is the next sibling field, so the scalar was single-line. Leading blank lines are skipped —
+    a block scalar may open with them, and checking only `found + 1` let such a scalar slip the
+    guard."""
+    for idx in range(found + 1, end):
+        nxt = lines[idx]
+        if not nxt.strip():
+            continue
+        if (len(nxt) - len(nxt.lstrip(" "))) > field_indent:
+            raise ValueError(f"{label}: multi-line scalar not supported by sync")
+        break
+
+
 def _write_source_fields(text: str, key: str, fields: dict[str, str]) -> tuple[str, int]:
     """Replace (or insert after the key line) each managed field for the entry `key`, preserving
     every other line incl. comments. Returns (new_text, n_changed). Absent key -> unchanged.
@@ -265,10 +293,7 @@ def _write_source_fields(text: str, key: str, fields: dict[str, str]) -> tuple[s
             continue  # nothing to clear; never insert an empty field
         new_line = pad + _encode_field(name, value)
         if found is not None:
-            if found + 1 < j:
-                nxt = lines[found + 1]
-                if nxt.strip() and (len(nxt) - len(nxt.lstrip(" "))) > fi:
-                    raise ValueError(f"{key}/{name}: multi-line scalar not supported by sync")
+            _assert_single_line_scalar(lines, found, j, fi, f"{key}/{name}")
             if lines[found] != new_line:
                 lines[found] = new_line
                 changed += 1
@@ -330,10 +355,10 @@ _ANY_FACT_TOKEN = re.compile(r"\{\{fact:[^}]+\}\}")
 _RESOLVABLE_FACT_TOKEN = re.compile(r"^\{\{fact:([a-z][a-z0-9-]*)(:tag)?\}\}$")
 
 
-def check_library(lib: FactsLibrary, repo: Path) -> list[str]:
-    """The drift gate (spec §6.1.3). Structural validity + every role's stamped shared fields
-    match master + bidirectional used_by ↔ (source presence / fact token). Mirrors capabilities A7."""
-    fails = list(validate_library(lib))
+def _check_shared_sources(lib: FactsLibrary, repo: Path, fails: list[str]) -> None:
+    """Per role: every shared source's stamped managed fields match master, and used_by ↔ presence
+    in the role's sources.yaml is bidirectional (a listed role missing the entry, or an unlisted
+    role carrying it, both fail). Caches each role's sources.yaml — only this pass reads them."""
     src_cache: dict[str, dict[str, Source]] = {}
 
     def sources_by_key(role: str) -> dict:
@@ -360,9 +385,11 @@ def check_library(lib: FactsLibrary, repo: Path) -> list[str]:
             elif s.key in by:
                 fails.append(f"source {s.key}: {role} carries this shared key but is not in used_by")
 
-    # Classify every {{fact:...}} token in each role's fact surface (prose + §4 crosswalks): a
-    # resolvable token adds its id to that role's present set; any non-resolvable token (malformed
-    # shape OR unknown id) is flagged, so `facts check` catches what render+audit would, without a render.
+
+def _check_fact_tokens(lib: FactsLibrary, repo: Path, fails: list[str]) -> None:
+    """Classify every {{fact:...}} token in each role's fact surface (prose + §4 crosswalks): a
+    resolvable value token adds its id to that role's present set; any non-resolvable token (malformed
+    shape OR unknown id) is flagged. Then check used_by ↔ value-token presence is bidirectional."""
     fact_ids = {f.id for f in lib.facts}
     present: dict[str, set[str]] = {}   # per role: ids whose VALUE token {{fact:ID}} is rendered
     for role in ROLES:
@@ -384,4 +411,12 @@ def check_library(lib: FactsLibrary, repo: Path) -> list[str]:
             elif role not in f.used_by and is_present:
                 fails.append(f"fact {f.id}: value token present in {role} prose/crosswalks "
                              f"but {role} not in used_by")
+
+
+def check_library(lib: FactsLibrary, repo: Path) -> list[str]:
+    """The drift gate (spec §6.1.3). Structural validity + every role's stamped shared fields
+    match master + bidirectional used_by ↔ (source presence / fact token). Mirrors capabilities A7."""
+    fails = list(validate_library(lib))
+    _check_shared_sources(lib, repo, fails)
+    _check_fact_tokens(lib, repo, fails)
     return fails

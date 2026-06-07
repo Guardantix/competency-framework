@@ -107,6 +107,18 @@ def test_validate_library_flags_bad_fk_dup_used_by_and_dash():
     assert any("forbidden dash" in f for f in fails)
 
 
+def test_validate_library_flags_duplicate_source_key():
+    # The fact-id dup path is covered above; this locks the source-key path of the shared
+    # _check_duplicates helper (same Counter pass, different label).
+    lib = FactsLibrary(
+        version="v1.0",
+        sources=[SharedSource(key="dup", title="T", url="u", used_by=["cio", "cto"]),
+                 SharedSource(key="dup", title="T2", url="u2", used_by=["cio", "cto"])],
+        facts=[],
+    )
+    assert any("duplicate source key 'dup'" in f for f in validate_library(lib))
+
+
 def test_validate_library_verification_and_role_branches():
     lib = FactsLibrary(
         version="v1.0",
@@ -175,6 +187,32 @@ def test_write_source_fields_clears_stale_when_master_empty():
     out2, _ = _write_source_fields(out, "keep-me",
         {"title": "Untouched", "url": "https://example/keep", "publisher": "Acme", "ref_note": ""})
     assert "https://example/keep\n        ref_note:" not in out2  # no empty ref_note inserted
+
+
+def test_write_source_fields_rejects_multiline_block_scalar():
+    # A managed field stored as a multi-line (block) scalar must fail closed: the single-line
+    # rewrite would orphan its continuation lines and silently corrupt the file.
+    text = (
+        "groups:\n  - name: S\n    sources:\n"
+        "      - key: eu-ai-act\n        title: T\n"
+        "        ref_note: >\n          a long multi-line\n          note that wraps\n"
+        "        url: https://x.example/eu-ai-act\n"
+    )
+    with pytest.raises(ValueError, match="multi-line scalar"):
+        _write_source_fields(text, "eu-ai-act", {"ref_note": "new note"})
+
+
+def test_write_source_fields_rejects_block_scalar_with_leading_blank_line():
+    # A block scalar that opens with a blank line must still fail closed: checking only the
+    # immediate next line saw the blank and slipped the guard (gemini-code-assist, PR #92).
+    text = (
+        "groups:\n  - name: S\n    sources:\n"
+        "      - key: eu-ai-act\n        title: T\n"
+        "        ref_note: >\n\n          a long multi-line\n          note that wraps\n"
+        "        url: https://x.example/eu-ai-act\n"
+    )
+    with pytest.raises(ValueError, match="multi-line scalar"):
+        _write_source_fields(text, "eu-ai-act", {"ref_note": "new note"})
 
 
 def test_encode_field_rejects_newline():
