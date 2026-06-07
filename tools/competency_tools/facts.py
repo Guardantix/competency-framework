@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -163,14 +164,18 @@ def _check_verification(label: str, v: Verification | None, fails: list[str]) ->
             fails.append(f"{label}: verified_at {v.verified_at!r} is not a valid ISO date (YYYY-MM-DD)")
 
 
+def _check_duplicates(ids: list[str], label: str, fails: list[str]) -> None:
+    """Flag any id that appears more than once. Counter is one O(n) pass; the prior
+    `ids.count(x) for x in ids` idiom rescanned the list per element (O(n²))."""
+    for dup in sorted(k for k, n in Counter(ids).items() if n > 1):
+        fails.append(f"duplicate {label} {dup!r}")
+
+
 def validate_library(lib: FactsLibrary) -> list[str]:
     fails: list[str] = []
     skeys = [s.key for s in lib.sources]
-    for k in sorted({k for k in skeys if skeys.count(k) > 1}):
-        fails.append(f"duplicate source key {k!r}")
-    fids = [f.id for f in lib.facts]
-    for i in sorted({i for i in fids if fids.count(i) > 1}):
-        fails.append(f"duplicate fact id {i!r}")
+    _check_duplicates(skeys, "source key", fails)
+    _check_duplicates([f.id for f in lib.facts], "fact id", fails)
     skset = set(skeys)
     src_by_key = lib.source_by_key
     roleset = set(ROLES)

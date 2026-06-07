@@ -107,6 +107,18 @@ def test_validate_library_flags_bad_fk_dup_used_by_and_dash():
     assert any("forbidden dash" in f for f in fails)
 
 
+def test_validate_library_flags_duplicate_source_key():
+    # The fact-id dup path is covered above; this locks the source-key path of the shared
+    # _check_duplicates helper (same Counter pass, different label).
+    lib = FactsLibrary(
+        version="v1.0",
+        sources=[SharedSource(key="dup", title="T", url="u", used_by=["cio", "cto"]),
+                 SharedSource(key="dup", title="T2", url="u2", used_by=["cio", "cto"])],
+        facts=[],
+    )
+    assert any("duplicate source key 'dup'" in f for f in validate_library(lib))
+
+
 def test_validate_library_verification_and_role_branches():
     lib = FactsLibrary(
         version="v1.0",
