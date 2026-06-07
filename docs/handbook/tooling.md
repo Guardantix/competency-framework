@@ -205,15 +205,17 @@ Every command returns one of three codes — a scriptable pass/fail/usage triage
 | Code | Meaning | What to fix |
 |---|---|---|
 | `0` | pass | — |
-| `1` | the content failed the gate | the content (the printed `… FAIL:` list), then re-run |
-| `2` | invoked wrong, or a required file/migration is missing | the invocation or the file — not the content |
+| `1` | a verification gate rejected its input | the reported problems (the printed `… FAIL:` list), then re-run |
+| `2` | the command could not run — bad invocation, or a missing required file/migration | the invocation or the missing precondition |
 
-Exit `1` is a **content verdict** — `AUDIT FAIL`, `VALIDATE FAIL`, `FACTS CHECK FAIL`,
-`QA-REPORT FAIL`, a capability Tier-A/B failure, or an invalid `fit` profile / public model. Exit
-`2` is a **precondition/usage refusal** — an unmigrated role (no authored `maps_to`), a missing
-capability library or Phase-A fit model, a bad `--id` slug, the `fit` write-guard tripping, or an
-ambiguous profile dir (more than one `*.yaml` and no `--id`). In short: `1` means "the framework
-content is wrong," `2` means "the command could not run."
+Exit `1` (the `_fail` path) is a **gate verdict** — `AUDIT FAIL`, `VALIDATE FAIL`, `FACTS CHECK
+FAIL`, `QA-REPORT FAIL`, a capability Tier-A/B failure, or an invalid `fit` profile / public
+model. Exit `2` (the `_err` path) is a **usage/precondition refusal** — an unmigrated role (no
+authored `maps_to`), a missing capability library or Phase-A fit model, a bad `--id` slug, the
+`fit` write-guard tripping, or an ambiguous profile dir (more than one `*.yaml` and no `--id`).
+One wrinkle: `qa-report` folds its own missing-input preconditions (no work-list, no findings)
+into exit `1` rather than `2`, so a `QA-REPORT FAIL` means "re-run `qa-prep` or fix the findings
+YAML" — never "edit the board document."
 
 ## The verification path (and the CI caveat)
 
