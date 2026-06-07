@@ -150,6 +150,40 @@ def kpi_binding_failures(phrases: dict[int, str], whole: str) -> tuple[int, list
     return checked, fails
 
 
+def _residue_failures(label: str, txt: str, context: str) -> list[str]:
+    """Scan one rendered text for the three residue patterns the audit must never let
+    survive: a CAP-* capability id, a legacy ``[S-NN]``/``[S7]`` citation token, or an
+    unresolved ``{{fact:...}}`` token. ``label`` prefixes each message (a part filename
+    or ``_shared/<name>``); ``context`` is the destination noun ("output" for a board
+    part, "contract view" for a ``_shared`` view). One scanner over all three patterns
+    keeps them in lockstep across both collections — the divergence this replaces
+    applied S-ID to one parts loop and CAP-/fact to another while ``_shared`` did all
+    three, so a pattern added to parts could be silently forgotten for ``_shared``: the
+    exact leak the audit exists to prevent."""
+    out: list[str] = []
+    if "CAP-" in txt:
+        out.append(f"{label}: CAP-* token leaked into {context}")
+    if sids := sorted(set(_SID_RESIDUE.findall(txt))):
+        out.append(f"{label}: legacy S-ID citation token(s) leaked into {context}: {sids}")
+    if facts := sorted(set(_FACT_TOKEN_RESIDUE.findall(txt))):
+        out.append(f"{label}: unresolved fact token(s) leaked into {context}: {facts}")
+    return out
+
+
+def containment_failures(parts: list[tuple[str, str]], role_dir: Path) -> list[str]:
+    """Spec §3.8 containment guard: no CAP-* id, legacy S-ID token, or unresolved fact
+    token may leak into a rendered board part OR a ``_shared`` contract view. Both
+    collections are scanned through the single :func:`_residue_failures` scanner."""
+    out: list[str] = []
+    for fn, txt in parts:
+        out += _residue_failures(fn, txt, "output")
+    shared = role_dir / "_shared"
+    if shared.is_dir():
+        for md in sorted(shared.glob("*.md")):
+            out += _residue_failures(f"_shared/{md.name}", md.read_text(encoding="utf-8"), "contract view")
+    return out
+
+
 def audit_role(role_yaml: Path) -> list[str]:
     rc = load_role(role_yaml)
     parts = [(p.file, rc.output_path(p.file).read_text(encoding="utf-8")) for p in rc.parts]
@@ -198,46 +232,20 @@ def audit_role(role_yaml: Path) -> list[str]:
         fail.append(f"missing competency headings: {miss}")
 
     # 6. citation resolution. Unresolved lowercase keys must not leak (style-independent),
-    #    legacy S-ID tokens must not survive the migration, then width-safe numeric
-    #    resolution of the role's inline tokens to §14.
+    #    then width-safe numeric resolution of the role's inline tokens to §14. (Legacy
+    #    S-ID residue is caught by containment_failures below, with CAP-*/fact tokens.)
     unresolved = sorted(set(_UNRESOLVED_CITE.findall(whole)) - _CITE_PLACEHOLDERS)
     if unresolved:
         fail.append(f"unresolved citation keys in output: {unresolved}")
-    for fn, txt in parts:
-        sids = sorted(set(_SID_RESIDUE.findall(txt)))
-        if sids:
-            fail.append(f"{fn}: legacy S-ID citation token(s) leaked into output: {sids}")
     entry_id_regex = rc.references.get("entry_id_regex", r"^(\d+)\.\s")
     fail += citation_failures(
         entry_id_regex, rc.source_count,
         whole, slice_section(rc.references_section, texts_of(parts[-1:])),
     )
 
-    # 7. CAP-* containment (spec §3.8 guard 1): capability IDs must not leak into board docs
-    #    OR into the _shared contract views.
-    for fn, txt in parts:
-        if "CAP-" in txt:
-            fail.append(f"{fn}: CAP-* token leaked into rendered output")
-        leaked = sorted(set(_FACT_TOKEN_RESIDUE.findall(txt)))
-        if leaked:
-            fail.append(f"{fn}: unresolved fact token(s) leaked into output: {leaked}")
-    shared = rc.role_dir / "_shared"
-    if shared.is_dir():
-        for md in sorted(shared.glob("*.md")):
-            txt = md.read_text(encoding="utf-8")
-            if "CAP-" in txt:
-                fail.append(f"_shared/{md.name}: CAP-* token leaked into contract view")
-            sids = sorted(set(_SID_RESIDUE.findall(txt)))
-            if sids:
-                fail.append(
-                    f"_shared/{md.name}: legacy S-ID citation token(s) "
-                    f"leaked into contract view: {sids}"
-                )
-            leaked = sorted(set(_FACT_TOKEN_RESIDUE.findall(txt)))
-            if leaked:
-                fail.append(
-                    f"_shared/{md.name}: unresolved fact token(s) leaked into contract view: {leaked}"
-                )
+    # 7. CAP-*/S-ID/fact-token containment (spec §3.8 guard 1): none may leak into a
+    #    board part or a _shared contract view.
+    fail += containment_failures(parts, rc.role_dir)
 
     # 8. tight KPI phrase->M-id binding (issue #7). Spine-driven: each metric's
     #    distinctive `binding_phrase` must bind only to its own M-id. Roles whose
