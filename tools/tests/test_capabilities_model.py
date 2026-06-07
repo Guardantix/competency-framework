@@ -1,4 +1,8 @@
-from competency_tools.capabilities import load_library
+from competency_tools.capabilities import (
+    load_anchor_manifest,
+    load_library,
+    load_onet_registry,
+)
 from tests.conftest import FIXTURES
 
 
@@ -10,6 +14,85 @@ def test_load_library_null_status_defaults_provisional(tmp_path):
     p = tmp_path / "lib.yaml"
     p.write_text("status:\ncapabilities: []\n", encoding="utf-8")
     assert load_library(p).status == "provisional"
+
+
+def test_load_library_explicit_null_scalar_and_anchor_fields(tmp_path):
+    # A capability's scalar `state`/`definition` and the nested `anchor.status` used
+    # `.get(k, default)`, which leaks None on an explicit null (issue #83). They must fall back
+    # to their non-None defaults; null `seeded_by` must read as [], not crash `for ... in None`.
+    p = tmp_path / "lib.yaml"
+    p.write_text(
+        "status: provisional\n"
+        "capabilities:\n"
+        "  - id: CAP-x\n"
+        "    name: X\n"
+        "    state:\n"
+        "    definition:\n"
+        "    anchor:\n"
+        "      status:\n"
+        "    seeded_by:\n",
+        encoding="utf-8",
+    )
+    cap = load_library(p).capabilities[0]
+    assert cap.state == "active"           # explicit null -> default, not None
+    assert cap.definition == ""
+    assert cap.anchor.status == "anchored"
+    assert cap.seeded_by == []             # explicit null -> [], not None
+
+
+def test_load_library_explicit_null_top_level_lists(tmp_path):
+    # The top-level `capabilities`/`migrations`/`coverage_exclusions` reads used `.get(k, [])`,
+    # which returns None on an explicit null and crashes the comprehension's `for ... in None`
+    # (issue #83). Each must read as [].
+    p = tmp_path / "lib.yaml"
+    p.write_text(
+        "status: provisional\ncapabilities:\nmigrations:\ncoverage_exclusions:\n",
+        encoding="utf-8",
+    )
+    lib = load_library(p)
+    assert lib.capabilities == []
+    assert lib.migrations == []
+    assert lib.coverage_exclusions == []
+
+
+def test_load_onet_registry_explicit_null_elements(tmp_path):
+    # `elements:` as an explicit null used `.get("elements", [])`, returning None and crashing
+    # the dict comprehension's `for e in None` (issue #83). It must read as an empty registry.
+    p = tmp_path / "onet.yaml"
+    p.write_text("elements:\n", encoding="utf-8")
+    assert load_onet_registry(p).elements == {}
+
+
+def test_load_anchor_manifest_explicit_null_fields(tmp_path):
+    # Every per-source scalar read must fall back to its default on an explicit null: the
+    # str()-coerced version/accessed via _str (str(None) == "None" is truthy), the plain strings
+    # via `or ""`, and the non-empty id_col/name_col defaults via `or <default>` (issue #83).
+    p = tmp_path / "manifest.yaml"
+    p.write_text(
+        "sources:\n"
+        "  - id: onet\n"
+        "    source_url:\n"
+        "    version:\n"
+        "    accessed:\n"
+        "    raw:\n"
+        "    sha256:\n"
+        "    generated:\n"
+        "    id_col:\n"
+        "    name_col:\n",
+        encoding="utf-8",
+    )
+    src = load_anchor_manifest(p)[0]
+    assert src.source_url == "" and src.raw == "" and src.sha256 == "" and src.generated == ""
+    assert src.version == "" and src.accessed == ""   # _str: null -> "", not "None"
+    assert src.id_col == "Element ID" and src.name_col == "Element Name"
+
+
+def test_load_anchor_manifest_explicit_null_sources_list(tmp_path):
+    # `sources:` as an explicit null must read as [] (not crash `for s in None`) — the same
+    # list-read class as load_onet_registry's `elements` and load_library's top-level lists.
+    p = tmp_path / "manifest.yaml"
+    p.write_text("sources:\n", encoding="utf-8")
+    assert load_anchor_manifest(p) == []
 
 
 def test_load_library_shapes():

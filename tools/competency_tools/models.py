@@ -129,10 +129,13 @@ class KpiRegistry:
 
 def load_kpis(path: Path) -> KpiRegistry:
     raw = load_yaml_mapping(path)
+    # `or <default>` (not `.get(k, default)`) so an explicit YAML null coerces to the default
+    # too: `.get` fills only a *missing* key, leaving a present `key:` as None — which would
+    # render the literal "None" (dora_note) or break `for ... in` (suggestions). See issue #83.
     return KpiRegistry(
-        dora_note=raw.get("dora_note", ""),
+        dora_note=raw.get("dora_note") or "",
         metrics=[Metric(**drop_nulls(m)) for m in raw["metrics"]],
-        worked_example_suggestions=raw.get("worked_example_suggestions", []),
+        worked_example_suggestions=raw.get("worked_example_suggestions") or [],
     )
 
 
@@ -249,8 +252,9 @@ class Archetypes:
 
 def load_archetypes(path: Path) -> Archetypes:
     raw = load_yaml_mapping(path)
+    # `or ""` so a null model_name/intro coerces to the default, not None (see load_kpis / #83).
     return Archetypes(
-        model_name=raw.get("model_name", ""),
-        intro=raw.get("intro", ""),
+        model_name=raw.get("model_name") or "",
+        intro=raw.get("intro") or "",
         archetypes=[Archetype(**drop_nulls(a)) for a in raw["archetypes"]],
     )
