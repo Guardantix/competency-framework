@@ -129,15 +129,26 @@ def render_sources_view(sources: Sources, chrome: dict[str, str]) -> str:
     )
 
 
+def _archetype_block(a) -> str:
+    """One archetype's locked roster entry: '### A-NN Name' followed by its definition."""
+    return f"### {a.id} {a.name}\n{a.definition}".rstrip()
+
+
+def _archetype_roster(arch) -> str:
+    """The full A-id roster: every archetype block, blank-line separated. Shared by the
+    standalone/embedded archetypes view and the caio role-definition view so the per-entry
+    format lives in exactly one place."""
+    return "\n\n".join(_archetype_block(a) for a in arch.archetypes)
+
+
 def render_archetypes_view(arch, chrome: dict[str, str]) -> str:
-    rows = [f"### {a.id} {a.name}\n{a.definition}".rstrip() for a in arch.archetypes]
     return _doc(
         "# _shared/archetypes.md — Locked Archetype Model",
         chrome.get("preamble", "").strip(),
         f"Model: {arch.model_name}." if arch.model_name else "",
         arch.intro.strip(),
         "---",
-        "\n\n".join(rows),
+        _archetype_roster(arch),
     )
 
 
@@ -150,12 +161,11 @@ def render_role_definition_view(arch, chrome: dict[str, str]) -> str:
         chrome.get("scope", "").strip(),
     ]
     if arch is not None:
-        roster = "\n\n".join(f"### {a.id} {a.name}\n{a.definition}".rstrip() for a in arch.archetypes)
         parts += [
             f"Model: {arch.model_name}." if arch.model_name else "",
             arch.intro.strip(),
             "---",
-            roster,
+            _archetype_roster(arch),
         ]
     parts.append(chrome.get("notes", "").strip())
     return _doc(*parts)
