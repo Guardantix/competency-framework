@@ -52,15 +52,18 @@ These are the stale/missing docs most likely to cause a wrong action — fix the
 
 **[important] STALE / INLINE-COMMENT — `prompt_engine.py:6-9` docstring claims prompts are not byte-tested.**
 The docstring says *"…not a byte oracle — prompts are not diff-tested; outputs are."* False:
-`tests/test_prompt_engine.py:103-106` and `:150-154` (parametrized cto/cpo/coo/ciso) pin every
-assembled prompt byte-for-byte; the test's own comment (`:128-132`) confirms it. The wording is
+`tests/test_prompt_engine.py:103-106` (cio) and `:150-154` (parametrized cto/cpo/coo/ciso) pin
+those five assembled prompts byte-for-byte; the test's own comment (`:128-132`) confirms it.
+(CAIO is the exception — `:109-122` checks its cross-references, not byte identity.) The wording is
 lifted from the now-stale design spec, and `CLAUDE.md:74`, `architecture.md:124-125`,
 `tooling.md:53-54`, `adding-a-role.md:62` all say the assembled prompt IS pinned. A contributor
 would wrongly conclude they needn't re-run `prompt <role>` after editing core/delta.
 *Update (prompt_engine.py:6-9):* replace the final sentence with — *"Equivalence to the prior
-monolithic prompt was proven structurally, but each assembled prompt is additionally pinned
-byte-for-byte to its committed copy by `tests/test_prompt_engine.py` — so a stale core/delta edit
-that forgets to re-run `competency prompt <role>` fails the suite."*
+monolithic prompt was proven structurally, but the five non-CAIO assembled prompts (cio, cto,
+cpo, coo, ciso) are additionally pinned byte-for-byte to their committed copies by
+`tests/test_prompt_engine.py` — so a stale core/delta edit that forgets to re-run
+`competency prompt <role>` fails the suite. (CAIO's assembled prompt is checked for
+cross-reference correctness, not yet byte-pinned.)"*
 
 **[suggestion] README/BUILD — `$SFIA_EXPORT`, TTL auto-discovery, and the `$USER` default are undocumented.**
 `verify_anchors.py:27-41` (`_default_export`) resolves the export `--sfia-export` > `$SFIA_EXPORT`
