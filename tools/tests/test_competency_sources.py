@@ -13,7 +13,7 @@ def test_each_role_has_14_competencies():
         assert [c.id for c in comps] == [f"C-{i:02d}" for i in range(1, 15)]
 
 
-def test_known_names_parse_per_format():
+def test_known_competency_names():
     cs = CompetencySources(REPO)
 
     def name(role: str, c_id: str) -> str:
