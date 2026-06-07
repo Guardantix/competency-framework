@@ -145,7 +145,7 @@ def test_load_kpis_missing_dora_note_fails_loud(tmp_path):
         "  - {id: M-01, name: One, definition: d, unit: u, lead_lag: L, primary_competency: C-01}\n",
         encoding="utf-8",
     )
-    with pytest.raises(KeyError):
+    with pytest.raises(KeyError, match="dora_note"):
         load_kpis(p)
 
 
@@ -157,5 +157,5 @@ def test_load_archetypes_missing_required_top_level_fails_loud(tmp_path):
         present = "intro: i\n" if omit == "model_name" else "model_name: M\n"
         p = tmp_path / "archetypes.yaml"
         p.write_text(present + "archetypes:\n  - {id: A-01, name: One}\n", encoding="utf-8")
-        with pytest.raises(KeyError):
+        with pytest.raises(KeyError, match=omit):
             load_archetypes(p)
