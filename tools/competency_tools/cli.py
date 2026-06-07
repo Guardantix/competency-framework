@@ -252,7 +252,13 @@ def _facts(args) -> int:
 
 def _capabilities(args) -> int:
     from .build_anchors import generate, regenerate_matches, verify_manifest
-    from .capabilities import load_attestation, load_library, load_onet_registry, validate_capabilities
+    from .capabilities import (
+        ExternalEvidence,
+        load_attestation,
+        load_library,
+        load_onet_registry,
+        validate_capabilities,
+    )
     from .competency_sources import CompetencySources
 
     if args.action == "build-anchors":
@@ -286,11 +292,9 @@ def _capabilities(args) -> int:
         onet = load_onet_registry(CAPS / "anchors-onet.yaml")
         onet_prov = verify_manifest(CAPS) + regenerate_matches(CAPS)
         mode, label = _capabilities_mode(args.promote, library.status)
-        res = validate_capabilities(
-            library, mode=mode,
-            sources=CompetencySources(REPO), attestation=attestation, onet=onet,
-            onet_provenance=onet_prov, role_maps=role_maps,
-        )
+        evidence = ExternalEvidence(sources=CompetencySources(REPO), attestation=attestation,
+                                    onet=onet, onet_provenance=onet_prov)
+        res = validate_capabilities(library, mode=mode, evidence=evidence, role_maps=role_maps)
         return _print_capabilities_result(res, label)
     return 2
 

@@ -173,6 +173,7 @@ def load_anchor_manifest(path: Path) -> list[AnchorManifestSource]:
 
 _CAP_ID = _re.compile(r"^CAP-[a-z0-9-]+$")
 _COUNT_MIN, _COUNT_MAX = 30, 60
+_MIN_CAPS_PER_ROLE = 5  # A5 (cio) and B1 (every other migrated role) share this distinct-target floor
 
 
 def _norm(s: str) -> str:
@@ -183,29 +184,60 @@ def _norm(s: str) -> str:
     return _re.sub(r"\s+", " ", cleaned).strip()
 
 
-def _tier_a_inlib(library: CapabilityLibrary, role_maps: dict[str, dict[str, list[str]]]) -> list[str]:
-    fails: list[str] = []
-    active = library.active
-    by_id = library.by_id
+def _distinct_active_targets(comp_map: dict[str, list[str]],
+                             by_id: dict[str, Capability]) -> set[str]:
+    """The distinct maps_to targets in a role's competency->[CAP] map that resolve to an *active*
+    capability. A5 (cio) and B1 (every other migrated role) both gate on `len(...) >= _MIN_CAPS_PER_ROLE`;
+    this is the one expression of "distinct active targets" they share."""
+    return {t for targets in comp_map.values() for t in targets
+            if (cap := by_id.get(t)) is not None and cap.state == "active"}
 
-    # A1: every active capability seeded by >=2 distinct roles
+
+@dataclass(frozen=True)
+class ExternalEvidence:
+    """The external inputs the Tier-A external checks (A3/A7/A8/A9) read, bundled so they travel as
+    one value through validate_capabilities -> _tier_a_external instead of four parallel parameters.
+    Built once in the CLI: the live spine `sources` (A7 seed re-verify, A9 coverage), the SFIA
+    `attestation` (A3 anchor resolution, A8 well-formedness), the O*NET `onet` registry (A3), and the
+    `onet_provenance` failures build_anchors computed (surfaced under A8)."""
+    sources: object  # CompetencySources (or a competency()/all_competencies() compatible double)
+    attestation: SfiaAttestation
+    onet: OnetRegistry
+    onet_provenance: list[str]
+
+
+def _a1_seed_diversity(active: list[Capability]) -> list[str]:
+    """A1: every active capability seeded by >=2 distinct roles."""
+    fails: list[str] = []
     for cap in active:
         roles = {s.role for s in cap.seeded_by}
         if len(roles) < 2:
             fails.append(f"A1 {cap.id}: seeded by {len(roles)} distinct role(s), need >=2")
+    return fails
 
-    # A2: total active in [30, 60]
+
+def _a2_count(active: list[Capability]) -> list[str]:
+    """A2: total active capabilities in [_COUNT_MIN, _COUNT_MAX]."""
     if not (_COUNT_MIN <= len(active) <= _COUNT_MAX):
-        fails.append(f"A2: {len(active)} active capabilities, need [{_COUNT_MIN}, {_COUNT_MAX}]")
+        return [f"A2: {len(active)} active capabilities, need [{_COUNT_MIN}, {_COUNT_MAX}]"]
+    return []
 
-    # A4: no 1:1 rename (name != any single seed's name, normalized)
+
+def _a4_no_rename(active: list[Capability]) -> list[str]:
+    """A4: no 1:1 rename (name != any single seed's name, normalized)."""
+    fails: list[str] = []
     for cap in active:
         if any(_norm(cap.name) == _norm(s.name) for s in cap.seeded_by):
             fails.append(f"A4 {cap.id}: name is a normalized rename of a single seed competency")
+    return fails
 
-    # A5: cio maps_to: targets active, >=5 distinct, every cio competency maps to >=1
+
+def _a5_cio_maps(by_id: dict[str, Capability],
+                 role_maps: dict[str, dict[str, list[str]]]) -> list[str]:
+    """A5: cio maps_to — every cio competency maps to >=1 capability, each target resolves to an
+    active capability, and the distinct active targets number >= _MIN_CAPS_PER_ROLE."""
+    fails: list[str] = []
     cio = role_maps.get("cio", {})
-    cio_targets: set[str] = set()
     for c_id, targets in cio.items():
         if not targets:
             fails.append(f"A5 cio {c_id}: maps to no capability (need >=1)")
@@ -213,12 +245,17 @@ def _tier_a_inlib(library: CapabilityLibrary, role_maps: dict[str, dict[str, lis
             cap = by_id.get(t)
             if cap is None or cap.state != "active":
                 fails.append(f"A5 cio {c_id}: maps_to {t} does not resolve to an active capability")
-            else:
-                cio_targets.add(t)
-    if len(cio_targets) < 5:
-        fails.append(f"A5 cio: maps to {len(cio_targets)} distinct active capabilities, need >=5")
+    distinct = _distinct_active_targets(cio, by_id)
+    if len(distinct) < _MIN_CAPS_PER_ROLE:
+        fails.append(f"A5 cio: maps to {len(distinct)} distinct active capabilities, "
+                     f"need >={_MIN_CAPS_PER_ROLE}")
+    return fails
 
-    # A6: id format + uniqueness; superseded integrity; no dangling superseded_by
+
+def _a6_ids_and_supersede(library: CapabilityLibrary) -> list[str]:
+    """A6: id format + uniqueness; superseded integrity; no dangling superseded_by."""
+    fails: list[str] = []
+    by_id = library.by_id
     seen: set[str] = set()
     migrated = {m.superseded for m in library.migrations}
     for cap in library.capabilities:
@@ -238,14 +275,22 @@ def _tier_a_inlib(library: CapabilityLibrary, role_maps: dict[str, dict[str, lis
     return fails
 
 
-def _tier_a_external(library, *, sources, attestation, onet, onet_provenance):
-    """A3 (anchor resolution + status), A7 (seed-source), A8 (onet provenance passthrough +
-    attestation well-formedness), A9 (full-corpus coverage). `sources` is a CompetencySources
-    (or compatible) object; `onet_provenance` is the list of A8 O*NET failures from build_anchors."""
-    fails: list[str] = []
+def _tier_a_inlib(library: CapabilityLibrary,
+                  role_maps: dict[str, dict[str, list[str]]]) -> list[str]:
+    """A1/A2/A4/A5/A6 — the in-library Tier-A checks, as a flat concatenation of per-rule functions
+    (each independently unit-testable; mirrors how _TIER_B_NAMES enumerates the B-rules)."""
     active = library.active
+    return (_a1_seed_diversity(active)
+            + _a2_count(active)
+            + _a4_no_rename(active)
+            + _a5_cio_maps(library.by_id, role_maps)
+            + _a6_ids_and_supersede(library))
 
-    # A3: every anchor code resolves to committed evidence; status consistency; notes
+
+def _a3_anchors(active: list[Capability], attestation: SfiaAttestation,
+                onet: OnetRegistry) -> list[str]:
+    """A3: every anchor code resolves to committed evidence; status consistency; notes."""
+    fails: list[str] = []
     for cap in active:
         resolved = 0
         for code in cap.anchor.sfia9:
@@ -269,8 +314,12 @@ def _tier_a_external(library, *, sources, attestation, onet, onet_provenance):
             fails.append(f"A3 {cap.id}: O*NET-backed anchor requires a note")
         if cap.anchor.status not in ("anchored", "unverified"):
             fails.append(f"A3 {cap.id}: unknown anchor.status {cap.anchor.status!r}")
+    return fails
 
-    # A7: every seed re-verified against the live source file
+
+def _a7_seed_sources(active: list[Capability], sources) -> list[str]:
+    """A7: every seed re-verified against the live source file; no duplicate seed in seeded_by."""
+    fails: list[str] = []
     for cap in active:
         for s in cap.seeded_by:
             try:
@@ -286,9 +335,14 @@ def _tier_a_external(library, *, sources, attestation, onet, onet_provenance):
         seed_keys = [(s.role, s.competency) for s in cap.seeded_by]
         if len(seed_keys) != len(set(seed_keys)):
             fails.append(f"A7 {cap.id}: duplicate seed in seeded_by")
+    return fails
 
-    # A8: O*NET provenance failures (computed by build_anchors) surface here, tagged
-    fails.extend(f"A8 {f}" for f in onet_provenance)
+
+def _a8_attestation(active: list[Capability], attestation: SfiaAttestation,
+                    onet_provenance: list[str]) -> list[str]:
+    """A8: O*NET provenance failures (computed by build_anchors) surface here, tagged; attestation
+    well-formedness; no SFIA code anchored ahead of the attestation."""
+    fails: list[str] = [f"A8 {f}" for f in onet_provenance]
     if (not attestation.version or not attestation.export
             or not attestation.export_sha256 or not attestation.verified_on):
         fails.append("A8 attestation: missing version/export/export_sha256/verified_on")
@@ -296,15 +350,29 @@ def _tier_a_external(library, *, sources, attestation, onet, onet_provenance):
     outpacing = sorted(seeded_sfia - attestation.skill_codes)
     if outpacing:
         fails.append(f"A8 attestation: SFIA codes anchored but not attested: {outpacing}")
+    return fails
 
-    # A9: every source (role, C-id) appears in some active seeded_by or coverage_exclusions
-    seeded = {(s.role, s.competency) for cap in active for s in cap.seeded_by}
+
+def _a9_coverage(library: CapabilityLibrary, sources) -> list[str]:
+    """A9: every source (role, C-id) appears in some active seeded_by or coverage_exclusions."""
+    fails: list[str] = []
+    seeded = {(s.role, s.competency) for cap in library.active for s in cap.seeded_by}
     excluded = {(e.role, e.competency) for e in library.coverage_exclusions}
     for src in sources.all_competencies():
         key = (src.role, src.id)
         if key not in seeded and key not in excluded:
             fails.append(f"A9: source competency {src.role}/{src.id} not covered by any capability")
     return fails
+
+
+def _tier_a_external(library: CapabilityLibrary, evidence: ExternalEvidence) -> list[str]:
+    """A3/A7/A8/A9 — the Tier-A checks against external evidence, as a flat concatenation of per-rule
+    functions, each handed only the slice of `evidence` it reads."""
+    active = library.active
+    return (_a3_anchors(active, evidence.attestation, evidence.onet)
+            + _a7_seed_sources(active, evidence.sources)
+            + _a8_attestation(active, evidence.attestation, evidence.onet_provenance)
+            + _a9_coverage(library, evidence.sources))
 
 
 _TIER_B_NAMES = [
@@ -332,13 +400,13 @@ def _tier_b(library, role_maps) -> list[str]:
     fails: list[str] = []
     active = library.active
     by_id = library.by_id
-    # B1: every non-cio role present in role_maps maps to >=5 distinct active capabilities
+    # B1: every non-cio role present in role_maps maps to >=_MIN_CAPS_PER_ROLE distinct active caps
     for role, comp_map in role_maps.items():
         if role == "cio":
             continue
-        targets = {t for ts in comp_map.values() for t in ts if by_id.get(t) and by_id[t].state == "active"}
-        if len(targets) < 5:
-            fails.append(f"B1 {role}: maps to {len(targets)} capabilities, need >=5")
+        targets = _distinct_active_targets(comp_map, by_id)
+        if len(targets) < _MIN_CAPS_PER_ROLE:
+            fails.append(f"B1 {role}: maps to {len(targets)} capabilities, need >={_MIN_CAPS_PER_ROLE}")
     # B2: every active capability reachable from >=2 roles' authored maps_to
     reach: dict[str, set[str]] = {}
     for role, comp_map in role_maps.items():
@@ -361,14 +429,12 @@ def _tier_b(library, role_maps) -> list[str]:
     return fails
 
 
-def validate_capabilities(library, *, mode="provisional", sources, attestation, onet,
-                          onet_provenance, role_maps) -> ValidationResult:
+def validate_capabilities(library, *, mode="provisional", evidence: ExternalEvidence,
+                          role_maps) -> ValidationResult:
     if mode not in ("provisional", "promote"):
         raise ValueError(f"unknown mode {mode!r} (expected 'provisional' or 'promote')")
     res = ValidationResult()
-    res.tier_a_failures = (_tier_a_inlib(library, role_maps)
-                           + _tier_a_external(library, sources=sources, attestation=attestation,
-                                              onet=onet, onet_provenance=onet_provenance))
+    res.tier_a_failures = _tier_a_inlib(library, role_maps) + _tier_a_external(library, evidence)
     res.unverified = [f"{c.id}: {c.anchor.note}" for c in library.active
                       if c.anchor.status == "unverified"]
     res.exclusions = [f"{e.role}/{e.competency}: {e.reason}" for e in library.coverage_exclusions]

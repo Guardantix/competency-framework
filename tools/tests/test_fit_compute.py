@@ -95,6 +95,8 @@ def test_render_report_marks_insufficient_data():
     res = compute_fit(_demand(), prof)
     md = render_report(res, prof, {"ladder": "x", "demand": "y", "library": "z"})
     assert "Insufficient data" in md and "broad" in md
+    # held-out seats are framed by what's MISSING (the blocking gap), not what's assessed.
+    assert "**broad** — 1 of 3 unassessed" in md
 
 
 def test_render_report_flags_divergence():
@@ -117,7 +119,7 @@ def test_render_report_shows_gaps_for_incomplete_seats():
     res = compute_fit(_demand(), prof)
     md = render_report(res, prof, {"ladder": "x", "demand": "y", "library": "z"})
     assert "## Per-seat gaps" in md
-    assert "broad (incomplete" in md           # incomplete seat gets a gap table
+    assert "broad (incomplete — 1 of 3 unassessed)" in md   # held-out heading foregrounds the gap
     assert "| C |" in md                        # its unassessed cap C is shown in the gap table
 
 
@@ -130,7 +132,7 @@ def test_render_report_rough_read_surfaces_completeness():
     assert "broad" in {s.role for s in res.ranked}      # folded into the ranking, not insufficient
     assert res.insufficient == []
     md = render_report(res, prof, {"ladder": "x", "demand": "y", "library": "z"})
-    assert "incomplete rough read (2/3 assessed)" in md         # completeness in the ranking note
+    assert "incomplete rough read (2 of 3 assessed)" in md       # completeness in the ranking note
     assert "broad (incomplete — 2 of 3 assessed)" in md         # and in the per-seat gap heading
 
 
@@ -142,3 +144,28 @@ def test_tie_break_raw_before_role_id():
     ])
     res = compute_fit(dm, _profile({"A": 5, "B": 5}))
     assert [s.role for s in res.ranked] == ["zzz", "aaa"]   # zzz (raw 6) before aaa (raw 12)
+
+
+def test_fit_and_raw_keys_express_the_sort_policy_directly():
+    # The two ranking keys are module-level so the tie-break / divergence policy is testable without
+    # routing a whole demand+profile through compute_fit (issue #73, finding 6).
+    from competency_tools.fit import SeatScore, _fit_key, _raw_key
+    # _fit_key: lower fit first, then HIGHER coverage (negated), then lower raw, then role id.
+    lo_cov = SeatScore("a", demanded=2, assessed=2, raw=4, fit=1.0, coverage=0.5, gaps=[])
+    hi_cov = SeatScore("b", demanded=2, assessed=2, raw=4, fit=1.0, coverage=1.0, gaps=[])
+    assert [s.role for s in sorted([lo_cov, hi_cov], key=_fit_key)] == ["b", "a"]
+    # _fit_key orders by fit first, _raw_key by raw first -> the two readings can disagree (divergence).
+    lowfit_highraw = SeatScore("x", 5, 5, 30, fit=1.0, coverage=0.0, gaps=[])
+    highfit_lowraw = SeatScore("y", 1, 1, 14, fit=2.0, coverage=0.0, gaps=[])
+    pair = [lowfit_highraw, highfit_lowraw]
+    assert sorted(pair, key=_fit_key)[0].role == "x"   # fit 1.0 < 2.0
+    assert sorted(pair, key=_raw_key)[0].role == "y"   # raw 14 < 30
+
+
+def test_completeness_phrase_assessed_and_unassessed_framings():
+    # One helper, two framings: the ranked rough-read states the basis it scored over ("assessed"),
+    # the held-out seat foregrounds the blocking gap ("unassessed"). Same split, one place.
+    from competency_tools.fit import SeatScore, _completeness_phrase
+    s = SeatScore("broad", demanded=3, assessed=2, raw=0, fit=None, coverage=None, gaps=[])
+    assert _completeness_phrase(s) == "2 of 3 assessed"
+    assert _completeness_phrase(s, framing="unassessed") == "1 of 3 unassessed"
