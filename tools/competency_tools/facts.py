@@ -174,10 +174,11 @@ def _check_duplicates(ids: list[str], label: str, fails: list[str]) -> None:
 def _check_used_by(label: str, used_by: list[str], roleset: set[str], fails: list[str]) -> None:
     """A used_by list must name only real seats and ≥2 of them — a fact/source cited by a single
     role belongs in that role's own spine, not the cross-role library. Shared by sources and facts."""
-    unknown = sorted(set(used_by) - roleset)
+    used_set = set(used_by)
+    unknown = sorted(used_set - roleset)
     if unknown:
         fails.append(f"{label}: used_by has unknown role(s) {unknown}")
-    if len(set(used_by)) < 2:
+    if len(used_set) < 2:
         fails.append(f"{label}: used_by lists <2 roles")
 
 
