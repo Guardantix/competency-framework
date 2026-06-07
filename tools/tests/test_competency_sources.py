@@ -48,3 +48,13 @@ def test_competency_count_guard_reads_the_constant(monkeypatch):
     monkeypatch.setattr(csrc, "EXPECTED_COMPETENCIES", 99)
     with pytest.raises(ValueError, match="expected 99 competencies"):
         csrc.CompetencySources(REPO).iter_competencies("cio")
+
+
+def test_null_competencies_key_raises_clean_error(tmp_path):
+    # An explicit `competencies: null` in the spine must surface the clean
+    # "expected 14" ValueError (via the count guard), not a raw TypeError.
+    spine = tmp_path / "cio-framework" / "spine"
+    spine.mkdir(parents=True)
+    (spine / "competencies.yaml").write_text("competencies: null\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="expected 14"):
+        CompetencySources(tmp_path).iter_competencies("cio")

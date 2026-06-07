@@ -39,7 +39,7 @@ class CompetencySources:
         # `or ""` not `.get(..., "")`: an explicit `definition: null` in YAML makes
         # the key present with value None, which would violate SourceCompetency's str
         # field; map that (and a missing key) to "".
-        rows = [(c["id"], c["name"], c.get("definition") or "") for c in raw["competencies"]]
+        rows = [(c["id"], c["name"], c.get("definition") or "") for c in (raw["competencies"] or [])]
         comps = [SourceCompetency(role, cid, name, dfn) for cid, name, dfn in rows]
         if len(comps) != EXPECTED_COMPETENCIES:
             raise ValueError(
