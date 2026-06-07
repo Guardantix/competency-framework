@@ -421,8 +421,10 @@ def _fit_run(args, model: _FitModel) -> int:
     else:
         # Auto-discover: the single profile YAML in the dir. The report artifact is `{pid}-fit.md`,
         # so the `*.yaml` glob already excludes it — no stem filter (a real `*-fit.yaml` profile,
-        # which `fit init --id team-fit` happily creates, must stay discoverable).
-        candidates = list(profile_dir.glob("*.yaml")) if profile_dir.is_dir() else []
+        # which `fit init --id team-fit` happily creates, must stay discoverable). No is_dir() guard:
+        # Path.glob yields an empty iterator on a missing/non-directory path (so a --profile pointing
+        # at a file falls through to the clean "no profile" exit, covered by a test).
+        candidates = list(profile_dir.glob("*.yaml"))
         if len(candidates) == 1:
             prof_path = candidates[0]
         elif len(candidates) > 1:
