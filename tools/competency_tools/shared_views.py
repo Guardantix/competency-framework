@@ -171,16 +171,30 @@ def render_role_definition_view(arch, chrome: dict[str, str]) -> str:
     return _doc(*parts)
 
 
-def write_shared_views(rc) -> list[Path]:
-    """Regenerate _shared/*.md from an already-loaded RoleConfig. Returns the
-    written paths, or [] for a role that carries no contract_views chrome."""
+# The three core views are mandatory and their chrome is accessed by index (cv[key]); the
+# archetype/role-definition chrome is optional and stays .get(..., {})-tolerant.
+_REQUIRED_CHROME = ("competencies", "kpi_registry", "sources")
+
+
+def _require_chrome(cv: dict, role_id: str) -> None:
+    """Validate the mandatory contract_views chrome up front, with a contextual error, rather
+    than letting a missing block surface as a bare KeyError deep inside a view renderer."""
+    missing = [k for k in _REQUIRED_CHROME if k not in cv]
+    if missing:
+        raise ValueError(f"{role_id}: contract_views missing required chrome: {', '.join(missing)}")
+
+
+def _compute_views(rc) -> dict[str, str]:
+    """The {filename: rendered_text} map for a role's _shared/ contract views (pure: no disk
+    I/O). Empty for a role that carries no contract_views chrome. Archetype-view routing
+    (embedded/separate/role_definition + the chrome escape hatch) is resolved here so the
+    write loop stays trivial."""
     from .models import load_archetypes, load_competencies, load_kpis, load_sources
 
     cv = rc.contract_views
     if not cv:
-        return []
-    shared = rc.role_dir / "_shared"
-    shared.mkdir(parents=True, exist_ok=True)
+        return {}
+    _require_chrome(cv, rc.id)
     views = {
         "competencies.md": render_competencies_view(
             load_competencies(rc.spine_path("competencies.yaml")), cv["competencies"]
@@ -192,26 +206,35 @@ def write_shared_views(rc) -> list[Path]:
             load_sources(rc.spine_path("sources.yaml")), cv["sources"]
         ),
     }
-    # Render whenever the role declares an archetypes spine — NOT gated on the
-    # optional contract_views.archetypes chrome. A role with archetypes: but a
-    # missing/misspelled chrome block would otherwise silently drop the roster
-    # (and its locked A-ids) from _shared with no error or audit coverage.
-    arch = None
+    # Render whenever the role declares an archetypes spine — NOT gated on the optional
+    # contract_views.archetypes chrome. A role with archetypes: but a missing/misspelled
+    # chrome block would otherwise silently drop the roster (and its locked A-ids) from
+    # _shared with no error or audit coverage.
     view = rc.archetypes.get("view") if rc.archetypes else None
-    if rc.archetypes:
-        arch = load_archetypes(rc.spine_path("archetypes.yaml"))
+    arch = load_archetypes(rc.spine_path("archetypes.yaml")) if rc.archetypes else None
+    if arch is not None:
         if view == "embedded":
             rendered = render_archetypes_view(arch, cv.get("archetypes", {}))
             views["competencies.md"] = views["competencies.md"].rstrip() + "\n\n" + rendered
         elif view != "role_definition":   # "separate" (default) -> standalone file
             views["archetypes.md"] = render_archetypes_view(arch, cv.get("archetypes", {}))
         # view == "role_definition": roster folds into role-definition.md below
-    # Emit when archetypes route here (view: role_definition) OR the role declares the
-    # chrome directly. The former skips archetypes.md above, so a missing/misspelled
-    # role_definition chrome would otherwise silently drop the roster (same guard as the
-    # archetypes branch). `view` is computed once above so the discriminator isn't re-spelled.
+    # Emit when archetypes route here (view: role_definition) OR the role declares the chrome
+    # directly. The former skips archetypes.md above, so a missing/misspelled role_definition
+    # chrome would otherwise silently drop the roster (same guard as the archetypes branch).
     if view == "role_definition" or "role_definition" in cv:
         views["role-definition.md"] = render_role_definition_view(arch, cv.get("role_definition", {}))
+    return views
+
+
+def write_shared_views(rc) -> list[Path]:
+    """Regenerate _shared/*.md from an already-loaded RoleConfig. Returns the written paths,
+    or [] for a role that carries no contract_views chrome."""
+    views = _compute_views(rc)
+    if not views:
+        return []
+    shared = rc.role_dir / "_shared"
+    shared.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
     for name, text in views.items():
         out = shared / name
