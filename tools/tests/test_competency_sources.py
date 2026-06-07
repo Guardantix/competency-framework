@@ -13,7 +13,7 @@ def test_each_role_has_14_competencies():
         assert [c.id for c in comps] == [f"C-{i:02d}" for i in range(1, 15)]
 
 
-def test_known_names_parse_per_format():
+def test_known_competency_names():
     cs = CompetencySources(REPO)
 
     def name(role: str, c_id: str) -> str:
@@ -48,3 +48,13 @@ def test_competency_count_guard_reads_the_constant(monkeypatch):
     monkeypatch.setattr(csrc, "EXPECTED_COMPETENCIES", 99)
     with pytest.raises(ValueError, match="expected 99 competencies"):
         csrc.CompetencySources(REPO).iter_competencies("cio")
+
+
+def test_null_competencies_key_raises_clean_error(tmp_path):
+    # An explicit `competencies: null` in the spine must surface the clean
+    # "expected 14" ValueError (via the count guard), not a raw TypeError.
+    spine = tmp_path / "cio-framework" / "spine"
+    spine.mkdir(parents=True)
+    (spine / "competencies.yaml").write_text("competencies: null\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="expected 14"):
+        CompetencySources(tmp_path).iter_competencies("cio")
