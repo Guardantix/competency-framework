@@ -26,6 +26,32 @@ def test_validate_prose_citations_flags_positional_and_unknown(tmp_path):
     assert not any("itil-4" in p for p in problems)
 
 
+def test_collect_validate_tolerates_missing_sources_on_failure(tmp_path, monkeypatch):
+    # Regression (#74 review): `validate` must not crash when a role that already has problems
+    # lacks spine/sources.yaml. claim_anchor_notices loads sources.yaml UNGUARDED, so it must stay
+    # gated to the no-problems path — the original ran it only after the FAIL early-return. Here the
+    # prose cites a missing key (a problem) and there is no sources.yaml; collecting must return the
+    # problem cleanly, not FileNotFoundError, and surface no claim notices.
+    import competency_tools.cli as cli
+    monkeypatch.setattr(cli, "CAPS", tmp_path / "no-caps")  # skip the capability-library block
+    role_yaml = make_role(
+        tmp_path / "r",
+        prose={"sec": "Cites a missing-source key [ghost]."},
+        spine={
+            "competencies.yaml": (
+                "domains:\n  - id: A\n    name: A\n    blurb: b\n"
+                "competencies:\n  - id: C-01\n    name: N\n    domain: A\n"
+                "    definition: d\n    primary_kpi_refs: []\n    maps_to: []\n"
+            ),
+            "kpi-registry.yaml": "metrics: []\n",
+        },
+        parts=[{"file": "p.md", "banner_id": "b", "prose": ["sec"], "normalize": []}],
+    )
+    report = cli._collect_validate(role_yaml, "r")
+    assert any("ghost" in p and "unknown source" in p for p in report.problems)
+    assert report.claim_notices == []   # gated off (problems present) -> no sources.yaml load
+
+
 def test_kpi_maturity_problems_flags_unknown_and_accepts_valid():
     from competency_tools.cli import kpi_maturity_problems
     from competency_tools.models import Metric

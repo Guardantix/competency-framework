@@ -15,8 +15,9 @@ def test_fit_run_rejects_non_slug_id(tmp_path, capsys):
 
 
 def test_fit_run_profile_dir_is_a_file_no_crash(tmp_path, capsys):
-    # When --profile points at a FILE (not a directory), auto-discovery must not raise on glob:
-    # is_dir() guards the glob so it falls through to the clean "no profile" exit, not a traceback.
+    # When --profile points at a FILE (not a directory), auto-discovery must not raise: Path.glob
+    # yields an empty iterator on a non-directory path (verified on the project's min Python, 3.11+),
+    # so it falls through to the clean "no profile" exit rather than a traceback.
     from competency_tools.cli import main
     f = tmp_path / "notadir"
     f.write_text("x", encoding="utf-8")
