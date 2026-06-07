@@ -1,21 +1,19 @@
 import shutil
-from pathlib import Path
 
 import yaml
 
 from competency_tools.capabilities import load_attestation
 from competency_tools.verify_anchors import parse_sfia_skill_codes, verify
-
-FIX = Path(__file__).parent / "fixtures"
+from tests.conftest import FIXTURES
 
 
 def test_parse_extracts_only_skill_subjects():
-    codes = parse_sfia_skill_codes((FIX / "mini_sfia.ttl").read_text(encoding="utf-8"))
+    codes = parse_sfia_skill_codes((FIXTURES / "mini_sfia.ttl").read_text(encoding="utf-8"))
     assert codes == {"ITSP", "ARCH"}   # SkillLevel ARCH-3 and attribute ADAP excluded
 
 
 def test_load_attestation_parses_codes_as_set():
-    att = load_attestation(FIX / "mini_attestation.yaml")
+    att = load_attestation(FIXTURES / "mini_attestation.yaml")
     assert att.skill_codes == {"ITSP", "ARCH"} and att.version == "9"
 
 
@@ -43,7 +41,7 @@ def test_parse_handles_multitype_and_excludes_decoys():
 def _caps(tmp_path, *, lib_codes, att_codes, att_sha=""):
     caps = tmp_path / "capabilities"
     caps.mkdir()
-    shutil.copy(FIX / "mini_sfia.ttl", caps / "sfia.ttl")
+    shutil.copy(FIXTURES / "mini_sfia.ttl", caps / "sfia.ttl")
     lib = {"status": "provisional", "capabilities": [{
         "id": "CAP-x", "state": "active", "name": "X", "definition": "d",
         "anchor": {"sfia9": lib_codes, "onet": None, "status": "anchored", "note": ""},

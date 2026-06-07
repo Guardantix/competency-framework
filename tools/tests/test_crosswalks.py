@@ -1,5 +1,4 @@
 import textwrap
-from pathlib import Path
 
 import pytest
 
@@ -14,16 +13,16 @@ from competency_tools.models import (
     load_sources,
 )
 from competency_tools.render import apply_citations, render_crosswalks
+from tests.conftest import REPO
 
-ROOT = Path(__file__).resolve().parents[2]
-CIO = ROOT / "cio-framework"
+CIO = REPO / "cio-framework"
 
 
 @pytest.mark.parametrize("role", ["cio", "coo", "cto", "cpo", "ciso"])
 def test_rendered_crosswalks_match_committed_section4(role):
     """Each role's structured spine reproduces its committed Section 4 byte-for-byte
     (after key->styled-token transform). Skips roles not yet structured."""
-    rc = load_role(ROOT / f"{role}-framework" / "role.yaml")
+    rc = load_role(REPO / f"{role}-framework" / "role.yaml")
     cw_path = rc.spine_path("crosswalks.yaml")
     if not cw_path.exists():
         pytest.skip(f"{role} has no crosswalks.yaml yet")
@@ -211,8 +210,6 @@ def test_validate_crosswalks_flags_positional_tokens_in_rendered_fields(tmp_path
 
 def test_load_crosswalks_drops_explicit_null_fields(tmp_path):
     """An explicit YAML null must fall back to the typed default, not propagate as None."""
-    from competency_tools.models import load_crosswalks
-
     spine = tmp_path / "spine"
     spine.mkdir()
     (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
@@ -238,9 +235,6 @@ def test_load_crosswalks_drops_explicit_null_fields(tmp_path):
 
 def test_load_crosswalks_new_fields(tmp_path):
     """Cell `tag`, table `full_coverage`/`postamble` load with correct defaults."""
-    import textwrap
-
-    from competency_tools.models import load_crosswalks
     spine = tmp_path / "spine"
     spine.mkdir()
     (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
@@ -325,7 +319,6 @@ def test_render_crosswalks_partial_confidence_display_merges_over_default():
 def test_validate_crosswalks_checks_title_and_postamble_citations(tmp_path):
     """Codex finding: cited table titles render into §4, so a stale title key must fail
     validate (cio omitted this; coo/cto put citations in titles). Same for postamble."""
-    import textwrap
     spine = tmp_path / "spine"
     spine.mkdir()
     (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
@@ -353,7 +346,6 @@ def test_validate_crosswalks_checks_title_and_postamble_citations(tmp_path):
 
 
 def test_validate_crosswalks_literal_tag_must_match_basis(tmp_path):
-    import textwrap
     spine = tmp_path / "spine"
     spine.mkdir()
     (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
@@ -382,7 +374,6 @@ def test_validate_crosswalks_literal_tag_leading_label_catches_dual_label(tmp_pa
     """A coo-shaped tag carries BOTH labels; the basis must match the LEADING one. A tag
     that leads with [Public-documented] but whose basis is inferred is flagged even though
     [Inferred] appears later in the tag (a substring check would have passed it)."""
-    import textwrap
     spine = tmp_path / "spine"
     spine.mkdir()
     (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
@@ -411,7 +402,6 @@ def test_validate_crosswalks_no_basis_cell_rejects_literal_tag(tmp_path):
     """A basis:none cell with a literal tag would render a provenance claim contradicting
     'no public basis' (render returns the tag before the unmapped branch), so validate
     rejects it."""
-    import textwrap
     spine = tmp_path / "spine"
     spine.mkdir()
     (spine / "crosswalks.yaml").write_text(textwrap.dedent("""
@@ -437,7 +427,6 @@ def test_validate_crosswalks_no_basis_cell_rejects_literal_tag(tmp_path):
 def test_validate_crosswalks_full_coverage_false_allows_subset(tmp_path):
     """full_coverage:false allows a subset (cpo Table C); a duplicate still fails;
     a full_coverage:true table still requires every competency."""
-    import textwrap
 
     def run(table_yaml: str, comp_ids: list[str]) -> list[str]:
         spine = tmp_path / "spine"

@@ -12,9 +12,9 @@ from pathlib import Path
 
 from competency_tools.audit import audit_role, kpi_binding_failures
 from competency_tools.models import load_kpis
-from tests.conftest import make_role
+from tests.conftest import REPO, make_role
 
-CIO = Path(__file__).resolve().parents[2] / "cio-framework"
+CIO = REPO / "cio-framework"
 
 
 # --- the matcher in isolation -------------------------------------------------

@@ -1,8 +1,15 @@
-from pathlib import Path
+from competency_tools.fit import (
+    Assessment,
+    Profile,
+    load_demand,
+    load_ladder,
+    load_profile,
+    validate_profile,
+    validate_public,
+)
+from tests._fit import ladder_levels, signal_rows
+from tests.conftest import FIXTURES
 
-from competency_tools.fit import load_demand, load_ladder, validate_public
-
-FIX = Path(__file__).parent / "fixtures"
 ACTIVE = {"CAP-strategy-translation", "CAP-ops-risk"}
 # role -> set(maps_to union); demand must EQUAL this per role (F3)
 ROLE_MAPS = {
@@ -12,7 +19,7 @@ ROLE_MAPS = {
 
 
 def _good():
-    return load_ladder(FIX / "mini_ladder.yaml"), load_demand(FIX / "mini_role_demand.yaml")
+    return load_ladder(FIXTURES / "mini_ladder.yaml"), load_demand(FIXTURES / "mini_role_demand.yaml")
 
 
 def test_public_clean_passes():
@@ -139,7 +146,7 @@ def test_load_ladder_null_descriptor_clean_f1(tmp_path):
     lad_path = tmp_path / "ladder.yaml"
     lad_path.write_text(
         "version: v\nladder:\n"
-        + "".join(f"  - {{ level: {i}, name: L{i}, descriptor: d }}\n" for i in range(1, 7))
+        + ladder_levels(range(1, 7))
         + "  - { level: 7, name: L7, descriptor: }\n"
         "signals:\n"
         "  - { capability: CAP-ops-risk, signal: s }\n"
@@ -187,7 +194,7 @@ def test_load_ladder_missing_key_clean_f(tmp_path):
     lad_path = tmp_path / "ladder.yaml"
     lad_path.write_text(
         "version: v\nladder:\n"
-        + "".join(f"  - {{ level: {i}, name: L{i}, descriptor: d }}\n" for i in range(1, 8))
+        + ladder_levels(range(1, 8))
         + "signals:\n  - { signal: orphan row with no capability key }\n",
         encoding="utf-8")
     lad = load_ladder(lad_path)            # no KeyError
@@ -217,10 +224,10 @@ def test_load_ladder_nonmapping_row_clean_f(tmp_path):
     lad_path = tmp_path / "ladder.yaml"
     lad_path.write_text(
         "version: v\nladder:\n"
-        + "".join(f"  - {{ level: {i}, name: L{i}, descriptor: d }}\n" for i in range(1, 7))
+        + ladder_levels(range(1, 7))
         + "  - L7\n"   # stray scalar in place of the level-7 mapping
         + "signals:\n"
-        + "".join(f"  - {{ capability: {c}, signal: s }}\n" for c in sorted(ACTIVE)),
+        + signal_rows((c, "s") for c in sorted(ACTIVE)),
         encoding="utf-8")
     lad = load_ladder(lad_path)            # no AttributeError on the scalar row
     _, dm = _good()
@@ -260,10 +267,10 @@ def test_complete_ladder_with_stray_row_is_rejected_not_silently_dropped(tmp_pat
     lad_path = tmp_path / "ladder.yaml"
     lad_path.write_text(
         "version: v\nladder:\n"
-        + "".join(f"  - {{ level: {i}, name: L{i}, descriptor: d }}\n" for i in range(1, 8))  # complete 1..7
+        + ladder_levels(range(1, 8))  # complete 1..7
         + "  - L8\n"                                  # stray scalar — no gap left, passed silently before
         + "signals:\n"
-        + "".join(f"  - {{ capability: {c}, signal: s }}\n" for c in sorted(ACTIVE))  # full coverage
+        + signal_rows((c, "s") for c in sorted(ACTIVE))  # full coverage
         + "  - stray-signal\n",                       # stray scalar — coverage complete, passed silently
         encoding="utf-8")
     lad = load_ladder(lad_path)
@@ -305,10 +312,10 @@ def test_load_ladder_nonstring_scalar_prose_no_crash(tmp_path):
     lad_path = tmp_path / "ladder.yaml"
     lad_path.write_text(
         "version: v\nladder:\n"
-        + "".join(f"  - {{ level: {i}, name: L{i}, descriptor: d }}\n" for i in range(1, 7))
+        + ladder_levels(range(1, 7))
         + "  - { level: 7, name: L7, descriptor: false }\n"   # falsy scalar -> "" -> F1 empty descriptor
         + "signals:\n"
-        + "".join(f"  - {{ capability: {c}, signal: 1 }}\n" for c in sorted(ACTIVE)),  # truthy -> "1", ok
+        + signal_rows((c, 1) for c in sorted(ACTIVE)),  # truthy -> "1", ok
         encoding="utf-8")
     lad = load_ladder(lad_path)            # no AttributeError on the int/bool prose fields
     _, dm = _good()
@@ -355,13 +362,11 @@ def test_load_public_model_nonmapping_root_no_crash(tmp_path):
 
 
 def test_f5_clean_profile_passes():
-    from competency_tools.fit import load_profile, validate_profile
-    prof = load_profile(FIX / "mini_profile.yaml")
+    prof = load_profile(FIXTURES / "mini_profile.yaml")
     assert validate_profile(prof, active_caps=ACTIVE) == []
 
 
 def test_f5_rejects_trailing_dash_id():
-    from competency_tools.fit import Assessment, Profile, validate_profile
     prof = Profile(id="trailing-", name="x",
                    assessments=[Assessment("CAP-ops-risk", 4, "e", "2026-06-05")])
     probs = validate_profile(prof, active_caps=ACTIVE)
@@ -369,7 +374,6 @@ def test_f5_rejects_trailing_dash_id():
 
 
 def test_f5_rejects_bad_date_format():
-    from competency_tools.fit import Assessment, Profile, validate_profile
     prof = Profile(id="tester", name="x",
                    assessments=[Assessment("CAP-ops-risk", 4, "e", "06/05/2026")])
     probs = validate_profile(prof, active_caps=ACTIVE)
@@ -377,7 +381,6 @@ def test_f5_rejects_bad_date_format():
 
 
 def test_f5_rejects_bad_id_duplicate_and_empty_evidence():
-    from competency_tools.fit import Assessment, Profile, validate_profile
     prof = Profile(id="../escape", name="x", assessments=[
         Assessment("CAP-ops-risk", 4, "e", "2026-06-05"),
         Assessment("CAP-ops-risk", 5, "", "2026-06-05"),   # duplicate + empty evidence

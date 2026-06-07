@@ -3,9 +3,9 @@ from pathlib import Path
 import pytest
 
 from competency_tools.shared_views import render_shared_views
+from tests.conftest import FIXTURES, REPO, make_role
 
-CIO = Path(__file__).resolve().parents[2] / "cio-framework"
-FIX = Path(__file__).parent / "fixtures"
+CIO = REPO / "cio-framework"
 
 
 def test_render_shared_views_writes_three_contract_files():
@@ -115,8 +115,7 @@ def test_render_archetypes_view_lists_every_id_and_model():
     from competency_tools.models import load_archetypes
     from competency_tools.shared_views import render_archetypes_view
 
-    fix = Path(__file__).parent / "fixtures"
-    arch = load_archetypes(fix / "mini_archetypes.yaml")
+    arch = load_archetypes(FIXTURES / "mini_archetypes.yaml")
     out = render_archetypes_view(arch, {"preamble": "Two archetypes."})
     assert "Two archetypes." in out
     assert "Mini Archetypes" in out
@@ -128,44 +127,29 @@ def test_render_archetypes_view_lists_every_id_and_model():
 def _write_archetype_role(root: Path, view: str) -> Path:
     """Build a minimal role tree that declares an archetypes spine but OMITS the
     optional contract_views.archetypes chrome — the gating case the fix guards."""
-    spine = root / "spine"
-    spine.mkdir()
-    (spine / "competencies.yaml").write_text(
-        "domains:\n  - {id: A, name: First, blurb: first domain}\n"
-        "competencies:\n  - {id: C-01, name: Alpha, domain: A, definition: does alpha,"
-        " primary_kpi_refs: [M-01]}\n",
-        encoding="utf-8",
+    return make_role(
+        root,
+        spine={
+            "competencies.yaml": "domains:\n  - {id: A, name: First, blurb: first domain}\n"
+            "competencies:\n  - {id: C-01, name: Alpha, domain: A, definition: does alpha,"
+            " primary_kpi_refs: [M-01]}\n",
+            "kpi-registry.yaml": "metrics:\n  - {id: M-01, name: One, definition: counts, unit: count,"
+            " lead_lag: Lag, primary_competency: C-01}\n",
+            "sources.yaml": "access_date: 2026-05-31\nintro: test sources\n"
+            "groups:\n  - name: Group One\n    sources:\n"
+            "      - {key: src-1, title: One, publisher: Pub, url: https://example.com, ref_note: note}\n",
+            "archetypes.yaml": (FIXTURES / "mini_archetypes.yaml").read_text(encoding="utf-8"),
+        },
+        id="minit", title="Mini Tmp", version="v1.0", date="2026-05-31", source_count=1,
+        parts=[{"file": "part1.md", "banner_id": "part1", "prose": ["a"]}],
+        banners={"part1": "X"},
+        archetypes={"view": view},
+        contract_views={
+            "competencies": {"preamble": "comp-pre", "orchestration": "comp-orch"},
+            "kpi_registry": {"preamble": "kpi-pre", "notes": "kpi-notes"},
+            "sources": {"preamble": "src-pre", "notes": "src-notes"},
+        },
     )
-    (spine / "kpi-registry.yaml").write_text(
-        "metrics:\n  - {id: M-01, name: One, definition: counts, unit: count,"
-        " lead_lag: Lag, primary_competency: C-01}\n",
-        encoding="utf-8",
-    )
-    (spine / "sources.yaml").write_text(
-        "access_date: 2026-05-31\nintro: test sources\n"
-        "groups:\n  - name: Group One\n    sources:\n"
-        "      - {key: src-1, title: One, publisher: Pub, url: https://example.com, ref_note: note}\n",
-        encoding="utf-8",
-    )
-    (spine / "archetypes.yaml").write_text(
-        (FIX / "mini_archetypes.yaml").read_text(encoding="utf-8"), encoding="utf-8"
-    )
-    (root / "role.yaml").write_text(
-        f"id: minit\ntitle: Mini Tmp\nversion: v1.0\ndate: 2026-05-31\n"
-        f"anchor: sfia-9\n"
-        f"kpi_range: {{prefix: M, first: 1, last: 1}}\n"
-        f"competency_range: {{prefix: C, first: 1, last: 1}}\n"
-        f"source_count: 1\nforbidden_dashes: ['—']\n"
-        f"parts:\n  - {{file: part1.md, banner_id: part1, prose: [a]}}\n"
-        f"banners: {{part1: 'X'}}\n"
-        f"archetypes: {{view: {view}}}\n"
-        f"contract_views:\n"
-        f"  competencies: {{preamble: comp-pre, orchestration: comp-orch}}\n"
-        f"  kpi_registry: {{preamble: kpi-pre, notes: kpi-notes}}\n"
-        f"  sources: {{preamble: src-pre, notes: src-notes}}\n",
-        encoding="utf-8",
-    )
-    return root / "role.yaml"
 
 
 def test_kpi_view_adds_maturity_column_only_when_present():
@@ -218,37 +202,32 @@ def test_role_definition_renders_even_without_contract_views_chrome(tmp_path):
 def _write_role_definition_role(root, with_chrome=True):
     # Mirror _write_archetype_role, but add contract_views.role_definition and
     # archetypes:{view: role_definition}.
-    from pathlib import Path
-    spine = root / "spine"
-    spine.mkdir()
-    (spine / "competencies.yaml").write_text(
-        "domains:\n  - {id: A, name: First, blurb: first}\n"
-        "competencies:\n  - {id: C-01, name: Alpha, domain: A, definition: d, primary_kpi_refs: [M-01]}\n",
-        encoding="utf-8")
-    (spine / "kpi-registry.yaml").write_text(
-        "metrics:\n  - {id: M-01, name: One, definition: d, unit: u, "
-        "lead_lag: L, primary_competency: C-01}\n",
-        encoding="utf-8")
-    (spine / "sources.yaml").write_text(
-        "access_date: 2026-06-01\nintro: i\ngroups:\n  - name: G\n    sources:\n"
-        "      - {key: s1, title: T, publisher: P, url: https://e.com}\n", encoding="utf-8")
-    (spine / "archetypes.yaml").write_text(
-        (Path(__file__).parent / "fixtures" / "mini_archetypes.yaml").read_text(encoding="utf-8"),
-        encoding="utf-8")
-    (root / "role.yaml").write_text(
-        "id: minrd\ntitle: Mini RD\nversion: v1.0\ndate: 2026-06-01\n"
-        "anchor: sfia-9\nkpi_range: {prefix: M, first: 1, last: 1}\n"
-        "competency_range: {prefix: C, first: 1, last: 1}\nsource_count: 1\nforbidden_dashes: ['—']\n"
-        "parts:\n  - {file: p1.md, banner_id: b, prose: [a]}\nbanners: {b: X}\n"
-        "archetypes: {view: role_definition}\n"
-        "contract_views:\n"
-        "  competencies: {preamble: cp, orchestration: co}\n"
-        "  kpi_registry: {preamble: kp, notes: kn}\n"
-        "  sources: {preamble: sp, notes: sn}\n"
-        + ("  role_definition: {definition: 'the CAIO is the senior-most AI leader', notes: ''}\n"
-           if with_chrome else ""),
-        encoding="utf-8")
-    return root / "role.yaml"
+    contract_views = {
+        "competencies": {"preamble": "cp", "orchestration": "co"},
+        "kpi_registry": {"preamble": "kp", "notes": "kn"},
+        "sources": {"preamble": "sp", "notes": "sn"},
+    }
+    if with_chrome:
+        contract_views["role_definition"] = {
+            "definition": "the CAIO is the senior-most AI leader", "notes": ""}
+    return make_role(
+        root,
+        spine={
+            "competencies.yaml": "domains:\n  - {id: A, name: First, blurb: first}\n"
+            "competencies:\n"
+            "  - {id: C-01, name: Alpha, domain: A, definition: d, primary_kpi_refs: [M-01]}\n",
+            "kpi-registry.yaml": "metrics:\n  - {id: M-01, name: One, definition: d, unit: u, "
+            "lead_lag: L, primary_competency: C-01}\n",
+            "sources.yaml": "access_date: 2026-06-01\nintro: i\ngroups:\n  - name: G\n    sources:\n"
+            "      - {key: s1, title: T, publisher: P, url: https://e.com}\n",
+            "archetypes.yaml": (FIXTURES / "mini_archetypes.yaml").read_text(encoding="utf-8"),
+        },
+        id="minrd", title="Mini RD", version="v1.0", date="2026-06-01", source_count=1,
+        parts=[{"file": "p1.md", "banner_id": "b", "prose": ["a"]}],
+        banners={"b": "X"},
+        archetypes={"view": "role_definition"},
+        contract_views=contract_views,
+    )
 
 
 @pytest.mark.parametrize("view", ["separate", "embedded"])

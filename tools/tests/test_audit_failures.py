@@ -9,7 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from competency_tools.audit import _FACT_TOKEN_RESIDUE, audit_role
-from tests.conftest import make_role
+from tests.conftest import REPO, make_role
 
 _BASE_ROLE = {
     "id": "t",
@@ -304,11 +304,9 @@ def test_slice_section_heading_formats():
 
 
 def test_slice_section_matches_committed_role_outputs():
-    from pathlib import Path
-
     from competency_tools.audit import slice_section
 
-    root = Path(__file__).resolve().parents[2]
+    root = REPO
     for role in ("cto", "cpo", "ciso", "cio"):
         parts = sorted((root / f"{role}-framework" / "output").glob(f"{role}-framework-part*.md"))
         assert parts, f"{role}: no output parts found"

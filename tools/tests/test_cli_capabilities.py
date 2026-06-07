@@ -1,20 +1,13 @@
-import subprocess
-from pathlib import Path
-
 import pytest
 
-TOOLS = Path(__file__).resolve().parents[1]
-LIB = TOOLS.parent / "capabilities" / "capability-library.yaml"
+from tests.conftest import REPO, cli_run
 
-
-def _run(*args):
-    return subprocess.run(["python3", "-m", "competency_tools.cli", *args],
-                          cwd=TOOLS, capture_output=True, text=True)
+LIB = REPO / "capabilities" / "capability-library.yaml"
 
 
 @pytest.mark.skipif(not LIB.exists(), reason="capability library not built yet (Task 11)")
 def test_capabilities_validate_cio_runs_and_lists_tier_b():
-    r = _run("capabilities", "validate", "cio")
+    r = cli_run("capabilities", "validate", "cio")
     # Exit code may be 0 (clean) or 1 (Tier-A/B failures); either way it must name the
     # Tier-B invariants — deferred on a provisional library, enforced on a stable one —
     # and never crash.
@@ -43,7 +36,7 @@ def test_stable_library_default_run_enforces_tier_b():
     status = yaml.safe_load(LIB.read_text(encoding="utf-8"))["status"]
     if status != "stable":
         pytest.skip("library not stable; continuous-enforcement path not exercised")
-    r = _run("capabilities", "validate", "cio")
+    r = cli_run("capabilities", "validate", "cio")
     out = r.stdout + r.stderr
     assert r.returncode == 0, out
     assert "PASS (stable); Tier B enforced" in out

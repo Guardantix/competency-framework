@@ -1,5 +1,4 @@
 import shutil
-from pathlib import Path
 
 import yaml
 
@@ -11,13 +10,12 @@ from competency_tools.build_anchors import (
     sha256_file,
     verify_manifest,
 )
-
-FIX = Path(__file__).parent / "fixtures"
+from tests.conftest import FIXTURES
 
 
 def test_build_onet_elements_filters_to_used_ids():
     elements = build_onet_elements(
-        FIX / "mini_onet.tsv", used_ids={"4.A.4.b.4", "4.A.4.c.1"},
+        FIXTURES / "mini_onet.tsv", used_ids={"4.A.4.b.4", "4.A.4.c.1"},
         id_col="Element ID", name_col="Element Name",
     )
     assert elements == {
@@ -34,7 +32,7 @@ def test_render_onet_registry_is_sorted_and_round_trips():
 
 
 def test_sha256_file_is_hex():
-    h = sha256_file(FIX / "mini_onet.tsv")
+    h = sha256_file(FIXTURES / "mini_onet.tsv")
     assert len(h) == 64 and all(ch in "0123456789abcdef" for ch in h)
 
 
@@ -42,7 +40,7 @@ def _make_caps(tmp_path):
     caps = tmp_path / "capabilities"
     (caps / "_sources" / "onet").mkdir(parents=True)
     src = caps / "_sources" / "onet" / "onet.tsv"
-    shutil.copy(FIX / "mini_onet.tsv", src)
+    shutil.copy(FIXTURES / "mini_onet.tsv", src)
     (caps / "capability-library.yaml").write_text(
         "status: provisional\n"
         "capabilities:\n"

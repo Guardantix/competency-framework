@@ -1,8 +1,7 @@
 import pytest
 
 from competency_tools.competency_sources import ROLES, CompetencySources
-
-REPO = __import__("pathlib").Path(__file__).resolve().parents[2]
+from tests.conftest import REPO
 
 
 def test_each_role_has_14_competencies():

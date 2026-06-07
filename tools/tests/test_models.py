@@ -1,8 +1,5 @@
-from pathlib import Path
-
 from competency_tools.models import load_sources
-
-FIX = Path(__file__).parent / "fixtures"
+from tests.conftest import FIXTURES
 
 
 def test_metric_maturity_defaults_empty_and_loads(tmp_path):
@@ -25,7 +22,7 @@ def test_metric_maturity_defaults_empty_and_loads(tmp_path):
 
 
 def test_sources_order_and_number_map():
-    s = load_sources(FIX / "mini_sources.yaml")
+    s = load_sources(FIXTURES / "mini_sources.yaml")
     keys = [src.key for src in s.iter_sources()]
     assert keys == ["itil-4", "togaf-10th"]
     assert s.number_map() == {"itil-4": 1, "togaf-10th": 2}
@@ -36,7 +33,7 @@ def test_sources_order_and_number_map():
 def test_load_archetypes():
     from competency_tools.models import load_archetypes
 
-    a = load_archetypes(FIX / "mini_archetypes.yaml")
+    a = load_archetypes(FIXTURES / "mini_archetypes.yaml")
     assert a.model_name == "Mini Archetypes"
     assert [x.id for x in a.archetypes] == ["A-01", "A-02"]
     assert a.archetypes[0].name == "The Builder"

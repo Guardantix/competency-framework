@@ -1,11 +1,9 @@
-from pathlib import Path
-
 from competency_tools.config import load_role
+from tests.conftest import FIXTURES
 
-FIX = Path(__file__).parent / "fixtures"
 
 def test_role_config_fields():
-    rc = load_role(FIX / "mini_role.yaml")
+    rc = load_role(FIXTURES / "mini_role.yaml")
     assert rc.id == "mini"
     assert rc.kpi_first == 1 and rc.kpi_last == 2 and rc.kpi_prefix == "M"
     assert rc.source_count == 2
@@ -15,7 +13,11 @@ def test_role_config_fields():
 
 
 def test_role_config_section_numbers_default_and_override(tmp_path):
-    from competency_tools.config import load_role
+    # DECISION (issue #87): built as raw YAML *text*, not via make_role/role_dict. This pins how
+    # load_role derives the section numbers across three YAML shapes — field absent (defaults),
+    # explicit override, and explicit null (`kpi_section:` with no value, case d3). The dict factory
+    # always serializes a populated mapping and can express none of those parse-edge inputs, so the
+    # text form is intentional here (mirrors the call recorded in test_audit.py / tests/_fit.py).
     base = ("id: r\ntitle: R\nversion: v1\ndate: 2026-06-01\n"
             "anchor: sfia-9\nkpi_range: {prefix: M, first: 1, last: 1}\n"
             "competency_range: {prefix: C, first: 1, last: 1}\nsource_count: 1\n"

@@ -1,8 +1,5 @@
-from pathlib import Path
-
 from competency_tools.capabilities import load_library
-
-FIX = Path(__file__).parent / "fixtures"
+from tests.conftest import FIXTURES
 
 
 def test_load_library_null_status_defaults_provisional(tmp_path):
@@ -16,7 +13,7 @@ def test_load_library_null_status_defaults_provisional(tmp_path):
 
 
 def test_load_library_shapes():
-    lib = load_library(FIX / "mini_library.yaml")
+    lib = load_library(FIXTURES / "mini_library.yaml")
     assert lib.status == "provisional"
     assert [c.id for c in lib.capabilities] == ["CAP-strategy-translation", "CAP-ops-risk"]
     assert [c.id for c in lib.active] == ["CAP-strategy-translation", "CAP-ops-risk"]
