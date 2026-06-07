@@ -16,10 +16,11 @@ def test_load_library_null_status_defaults_provisional(tmp_path):
     assert load_library(p).status == "provisional"
 
 
-def test_load_library_explicit_null_scalar_and_anchor_fields(tmp_path):
-    # A capability's scalar `state`/`definition` and the nested `anchor.status` used
-    # `.get(k, default)`, which leaks None on an explicit null (issue #83). They must fall back
-    # to their non-None defaults; null `seeded_by` must read as [], not crash `for ... in None`.
+def test_load_library_explicit_null_scalar_fields(tmp_path):
+    # A capability's scalar `state`/`definition` used `.get(k, default)`, which leaks None on an
+    # explicit null (issue #83); they must fall back to their non-None defaults, and null
+    # `seeded_by` must read as [], not crash `for ... in None`. (anchor.status is deliberately
+    # NOT coerced here — it's a validated enum that must reach A3; see _anchor.)
     p = tmp_path / "lib.yaml"
     p.write_text(
         "status: provisional\n"
@@ -28,15 +29,12 @@ def test_load_library_explicit_null_scalar_and_anchor_fields(tmp_path):
         "    name: X\n"
         "    state:\n"
         "    definition:\n"
-        "    anchor:\n"
-        "      status:\n"
         "    seeded_by:\n",
         encoding="utf-8",
     )
     cap = load_library(p).capabilities[0]
     assert cap.state == "active"           # explicit null -> default, not None
     assert cap.definition == ""
-    assert cap.anchor.status == "anchored"
     assert cap.seeded_by == []             # explicit null -> [], not None
 
 

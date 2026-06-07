@@ -73,7 +73,10 @@ def _anchor(raw: dict | None) -> Anchor:
     return Anchor(
         sfia9=list(raw.get("sfia9") or []),
         onet=list(raw.get("onet") or []),
-        status=raw.get("status") or "anchored",   # null -> default, like sfia9/onet/note (#83)
+        # NOT `or "anchored"`: anchor.status is a validated enum (A3 `unknown anchor.status`) and
+        # is never rendered, so a non-null falsy / null value must reach the validator and fail
+        # loud rather than be silently coerced to a valid default (out of #83's scope; per review).
+        status=raw.get("status", "anchored"),
         note=raw.get("note") or "",
     )
 
