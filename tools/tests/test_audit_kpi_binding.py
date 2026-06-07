@@ -10,7 +10,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from competency_tools.audit import audit_role, kpi_binding_failures
+from competency_tools.audit import (
+    audit_role,
+    kpi_binding_failures,
+    kpi_binding_failures_for_role,
+)
+from competency_tools.config import load_role
 from competency_tools.models import load_kpis
 from tests.conftest import REPO, make_role
 
@@ -120,3 +125,20 @@ def test_audit_role_without_spine_skips_binding_check(tmp_path):
     # Synthetic roles in test_audit_failures.py carry no spine; the check must no-op.
     role_yaml = make_role(tmp_path, output={"part1.md": _CLEAN_BODY}, **_BASE_ROLE)
     assert audit_role(role_yaml) == []  # no spine dir -> no crash, no binding failure
+
+
+# --- the spine-driven adapter in isolation ------------------------------------
+
+def test_kpi_binding_failures_for_role_loads_spine_and_runs(tmp_path):
+    # The adapter does the registry-exists guard + load + {M-id: phrase} build itself.
+    # "alpha metric" is M-01 but bound to (M-02) -> the adapter surfaces the mislabel.
+    body = _CLEAN_BODY.replace("the alpha metric (M-01)", "the alpha metric (M-02)")
+    rc = load_role(_role_with_spine(tmp_path, body))
+    fails = kpi_binding_failures_for_role(rc, body)
+    assert any("M-01" in f and "M-02" in f for f in fails), fails
+
+
+def test_kpi_binding_failures_for_role_no_registry_noops(tmp_path):
+    # No kpi-registry.yaml in the spine -> the adapter returns [] rather than erroring.
+    rc = load_role(make_role(tmp_path, output={"part1.md": _CLEAN_BODY}, **_BASE_ROLE))
+    assert kpi_binding_failures_for_role(rc, _CLEAN_BODY) == []

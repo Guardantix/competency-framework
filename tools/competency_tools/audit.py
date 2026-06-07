@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from .config import load_role
+from .config import RoleConfig, load_role
 from .models import load_kpis
 from .render import _CITE_PLACEHOLDERS
 
@@ -150,6 +150,21 @@ def kpi_binding_failures(phrases: dict[int, str], whole: str) -> tuple[int, list
     return checked, fails
 
 
+def kpi_binding_failures_for_role(rc: RoleConfig, whole: str) -> list[str]:
+    """Spine-driven adapter for :func:`kpi_binding_failures` (issue #7): load the role's
+    KPI registry, build the ``{M-id: binding_phrase}`` map, and run the tight binding
+    check so each metric's distinctive phrase binds only to its own M-id. Roles whose
+    spine isn't authored yet (or synthetic test roles) carry no registry file, so the
+    check no-ops rather than erroring."""
+    kpi_yaml = rc.spine_path("kpi-registry.yaml")
+    if not kpi_yaml.exists():
+        return []
+    kr = load_kpis(kpi_yaml)
+    phrases = {int(m.id.split("-")[1]): m.binding_phrase for m in kr.metrics if m.binding_phrase}
+    _, fails = kpi_binding_failures(phrases, whole)
+    return fails
+
+
 def _residue_failures(label: str, txt: str, context: str) -> list[str]:
     """Scan one rendered text for the three residue patterns the audit must never let
     survive: a CAP-* capability id, a legacy ``[S-NN]``/``[S7]`` citation token, or an
@@ -171,9 +186,9 @@ def _residue_failures(label: str, txt: str, context: str) -> list[str]:
 
 
 def containment_failures(parts: list[tuple[str, str]], role_dir: Path) -> list[str]:
-    """Spec §3.8 containment guard: no CAP-* id, legacy S-ID token, or unresolved fact
-    token may leak into a rendered board part OR a ``_shared`` contract view. Both
-    collections are scanned through the single :func:`_residue_failures` scanner."""
+    """Spec §3.8 containment guard: scan every rendered board part (context "output") and
+    every ``_shared`` contract view (context "contract view") through the single
+    :func:`_residue_failures` scanner, which defines the residue patterns guarded."""
     out: list[str] = []
     for fn, txt in parts:
         out += _residue_failures(fn, txt, "output")
@@ -245,14 +260,11 @@ def unresolved_citation_failures(whole: str) -> list[str]:
 
 def audit_role(role_yaml: Path) -> list[str]:
     """Static cross-file integrity gate for a role's rendered framework. Each check is a
-    pure ``(...) -> list[str]`` function; audit_role only loads the role, assembles the
-    parts, and accumulates their failures. The checks, in order: forbidden dashes (1),
-    role term rules (2), KPI definition + ref range (3-4), competency headings (5),
-    citation resolution — unresolved keys (6a) then §14 numeric resolution (6b), CAP-*/
-    S-ID/fact containment across parts and _shared (7), and tight KPI binding (8)."""
+    pure ``(...) -> list[str]`` function; audit_role loads the role, assembles the parts,
+    and accumulates their failures in order."""
     rc = load_role(role_yaml)
     parts = [(p.file, rc.output_path(p.file).read_text(encoding="utf-8")) for p in rc.parts]
-    whole = "\n".join(t for _, t in parts)
+    whole = "\n".join(texts_of(parts))
 
     fail: list[str] = []
     fail += dash_failures(rc.forbidden_dashes, parts)
@@ -266,15 +278,5 @@ def audit_role(role_yaml: Path) -> list[str]:
         slice_section(rc.references_section, texts_of(parts[-1:])),
     )
     fail += containment_failures(parts, rc.role_dir)
-
-    # Tight KPI phrase->M-id binding (issue #7): each metric's distinctive `binding_phrase`
-    # must bind only to its own M-id. Roles whose spine isn't authored yet (or synthetic
-    # test roles) carry no registry file, so the check no-ops rather than erroring.
-    kpi_yaml = rc.spine_path("kpi-registry.yaml")
-    if kpi_yaml.exists():
-        kr = load_kpis(kpi_yaml)
-        phrases = {int(m.id.split("-")[1]): m.binding_phrase for m in kr.metrics if m.binding_phrase}
-        _, binding_fails = kpi_binding_failures(phrases, whole)
-        fail += binding_fails
-
+    fail += kpi_binding_failures_for_role(rc, whole)
     return fail
