@@ -3,7 +3,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from .config import load_role
+from .config import RoleConfig, load_role
+from .models import load_kpis
 from .render import _CITE_PLACEHOLDERS
 
 # A citation key that survived rendering (any lowercase slug). Any match did not
@@ -28,6 +29,14 @@ _SID_RESIDUE = re.compile(r"\[S-?\d+\]")
 # won't match render's strict token (render neither resolves nor raises on it) and would otherwise
 # ship silently — the backstop must catch ANY {{fact:...}} residue. Same posture as the CAP-*/S-ID guards.
 _FACT_TOKEN_RESIDUE = re.compile(r"\{\{fact:[^}]+\}\}")
+
+
+def texts_of(parts: list[tuple[str, str]]) -> list[str]:
+    """The rendered text of each ``(filename, text)`` part, in order. Lets callers
+    feed ``slice_section`` (and the §-resolution checks) without re-deriving
+    ``[t for _, t in parts]`` — or, for §14, ``texts_of(parts[-1:])`` instead of
+    ``[parts[-1][1]]`` — at every call site."""
+    return [t for _, t in parts]
 
 
 def slice_section(num: int, texts: list[str]) -> str:
@@ -141,106 +150,133 @@ def kpi_binding_failures(phrases: dict[int, str], whole: str) -> tuple[int, list
     return checked, fails
 
 
-def audit_role(role_yaml: Path) -> list[str]:
-    rc = load_role(role_yaml)
-    parts = [(p.file, rc.output_path(p.file).read_text(encoding="utf-8")) for p in rc.parts]
-    whole = "\n".join(t for _, t in parts)
-    fail: list[str] = []
+def kpi_binding_failures_for_role(rc: RoleConfig, whole: str) -> list[str]:
+    """Spine-driven adapter for :func:`kpi_binding_failures` (issue #7): load the role's
+    KPI registry, build the ``{M-id: binding_phrase}`` map, and run the tight binding
+    check so each metric's distinctive phrase binds only to its own M-id. Roles whose
+    spine isn't authored yet (or synthetic test roles) carry no registry file, so the
+    check no-ops rather than erroring."""
+    kpi_yaml = rc.spine_path("kpi-registry.yaml")
+    if not kpi_yaml.exists():
+        return []
+    kr = load_kpis(kpi_yaml)
+    phrases = {int(m.id.split("-")[1]): m.binding_phrase for m in kr.metrics if m.binding_phrase}
+    _, fails = kpi_binding_failures(phrases, whole)
+    return fails
 
-    # 1. forbidden dashes
+
+def _residue_failures(label: str, txt: str, context: str) -> list[str]:
+    """Scan one rendered text for the three residue patterns the audit must never let
+    survive: a CAP-* capability id, a legacy ``[S-NN]``/``[S7]`` citation token, or an
+    unresolved ``{{fact:...}}`` token. ``label`` prefixes each message (a part filename
+    or ``_shared/<name>``); ``context`` is the destination noun ("output" for a board
+    part, "contract view" for a ``_shared`` view). One scanner over all three patterns
+    keeps them in lockstep across both collections — the divergence this replaces
+    applied S-ID to one parts loop and CAP-/fact to another while ``_shared`` did all
+    three, so a pattern added to parts could be silently forgotten for ``_shared``: the
+    exact leak the audit exists to prevent."""
+    out: list[str] = []
+    if "CAP-" in txt:
+        out.append(f"{label}: CAP-* token leaked into {context}")
+    if sids := sorted(set(_SID_RESIDUE.findall(txt))):
+        out.append(f"{label}: legacy S-ID citation token(s) leaked into {context}: {sids}")
+    if facts := sorted(set(_FACT_TOKEN_RESIDUE.findall(txt))):
+        out.append(f"{label}: unresolved fact token(s) leaked into {context}: {facts}")
+    return out
+
+
+def containment_failures(parts: list[tuple[str, str]], role_dir: Path) -> list[str]:
+    """Spec §3.8 containment guard: scan every rendered board part (context "output") and
+    every ``_shared`` contract view (context "contract view") through the single
+    :func:`_residue_failures` scanner, which defines the residue patterns guarded."""
+    out: list[str] = []
     for fn, txt in parts:
-        for ch in rc.forbidden_dashes:
+        out += _residue_failures(fn, txt, "output")
+    # glob() yields nothing for a role without a _shared dir, so no is_dir() guard is
+    # needed (matches the unguarded _shared/prose globs in qa/fix.py and qa/scan.py).
+    for md in sorted((role_dir / "_shared").glob("*.md")):
+        out += _residue_failures(f"_shared/{md.name}", md.read_text(encoding="utf-8"), "contract view")
+    return out
+
+
+def dash_failures(dashes: list[str], parts: list[tuple[str, str]]) -> list[str]:
+    """Each forbidden dash character (e.g. em/en dash) is a failure wherever it appears
+    in a rendered part — the board-document house style bans them."""
+    out: list[str] = []
+    for fn, txt in parts:
+        for ch in dashes:
             if ch in txt:
-                fail.append(f"{fn}: contains forbidden dash {ch!r} ({txt.count(ch)}x)")
+                out.append(f"{fn}: contains forbidden dash {ch!r} ({txt.count(ch)}x)")
+    return out
 
-    # 2. role-configured term rules (banned bare terms; e.g. DORA, "PM", OpEx)
-    fail += term_rule_failures(rc.term_rules, parts)
 
-    # 3. every metric defined in Section 7; 4. refs in range. A metric counts as
-    #    "defined" when it appears in §7 in any of the role conventions: bolded
-    #    (**M-NN ...**, cio), a leading registry-table cell (| M-NN | ..., cto), or a
-    #    heading (#### M-NN ..., coo). Each is a single-definition-in-§7 signal; none is
-    #    matched outside the §7 slice. The bold/heading forms carry the same (?![\d-]) memo
-    #    guard as the ref scan below, so an OMB memo "M-24-10" inside the §7 slice is not
-    #    read as DEFINING M-24 (the table form already can't: it requires a closing "|").
-    last = rc.kpi_last
-    sec7 = slice_section(rc.kpi_section, [t for _, t in parts])
-    defined = {int(x) for x in re.findall(r"\*\*M-0*(\d+)(?![\d-])", sec7)}
-    defined |= {int(x) for x in re.findall(r"(?m)^\|\s*M-0*(\d+)\s*\|", sec7)}
-    defined |= {int(x) for x in re.findall(r"(?m)^#{1,6}\s+M-0*(\d+)\b(?![\d-])", sec7)}
-    for i in range(rc.kpi_first, last + 1):
+def kpi_definition_failures(first: int, last: int, section: int,
+                            parts: list[tuple[str, str]], whole: str) -> list[str]:
+    """Every metric M-`first`..M-`last` is defined in §`section`, and every M-id
+    referenced anywhere resolves within range and to one of those definitions."""
+    out: list[str] = []
+    # A metric counts as "defined" when it appears in the §`section` slice in any of the
+    # role conventions: bolded (**M-NN ...**, cio), a leading registry-table cell
+    # (| M-NN | ..., cto), or a heading (#### M-NN ..., coo). Each is a single-definition
+    # signal; none is matched outside the slice. The bold/heading forms carry the same
+    # (?![\d-]) memo guard as the ref scan below, so an OMB memo "M-24-10" inside the
+    # slice is not read as DEFINING M-24 (the table form already can't: needs a closing "|").
+    sec = slice_section(section, texts_of(parts))
+    defined = {int(x) for x in re.findall(r"\*\*M-0*(\d+)(?![\d-])", sec)}
+    defined |= {int(x) for x in re.findall(r"(?m)^\|\s*M-0*(\d+)\s*\|", sec)}
+    defined |= {int(x) for x in re.findall(r"(?m)^#{1,6}\s+M-0*(\d+)\b(?![\d-])", sec)}
+    for i in range(first, last + 1):
         if i not in defined:
-            fail.append(f"M-{i:02d} not defined in Section {rc.kpi_section}")
+            out.append(f"M-{i:02d} not defined in Section {section}")
     # (?![\d-]) so a memorandum identifier like "OMB M-25-21" / "M-24-10" (M-YY-NN) is not
     # read as a KPI ref "M-25"/"M-24": a metric id is M-NN not followed by another digit or
     # a "-digit" continuation. caio is the first role to cite the federal OMB AI memos.
     refs = {int(x) for x in re.findall(r"M-0*(\d+)(?![\d-])", whole)}
-    oor = sorted(n for n in refs if n < rc.kpi_first or n > last)
+    oor = sorted(n for n in refs if n < first or n > last)
     if oor:
-        fail.append(f"KPI refs out of range: {oor}")
-    undef = sorted(n for n in refs if rc.kpi_first <= n <= last and n not in defined)
+        out.append(f"KPI refs out of range: {oor}")
+    undef = sorted(n for n in refs if first <= n <= last and n not in defined)
     if undef:
-        fail.append(f"KPI referenced but not defined: {undef}")
+        out.append(f"KPI referenced but not defined: {undef}")
+    return out
 
-    # 5. competency headings present
+
+def competency_heading_failures(first: int, last: int, whole: str) -> list[str]:
+    """Every competency C-`first`..C-`last` must carry an H3/H4 heading somewhere in the
+    document; a missing heading means a competency section was dropped."""
     comps = {int(x) for x in re.findall(r"#{3,4} C-0*(\d+)", whole)}
-    miss = [n for n in range(rc.comp_first, rc.comp_last + 1) if n not in comps]
-    if miss:
-        fail.append(f"missing competency headings: {miss}")
+    miss = [n for n in range(first, last + 1) if n not in comps]
+    return [f"missing competency headings: {miss}"] if miss else []
 
-    # 6. citation resolution. Unresolved lowercase keys must not leak (style-independent),
-    #    legacy S-ID tokens must not survive the migration, then width-safe numeric
-    #    resolution of the role's inline tokens to §14.
+
+def unresolved_citation_failures(whole: str) -> list[str]:
+    """Any lowercase citation key that survived rendering — other than the documented
+    "[n]" convention placeholder — did not resolve to a source and would leak into the
+    board document (style-independent). The width-safe numeric [n]->§14 resolution is a
+    separate check (:func:`citation_failures`)."""
     unresolved = sorted(set(_UNRESOLVED_CITE.findall(whole)) - _CITE_PLACEHOLDERS)
-    if unresolved:
-        fail.append(f"unresolved citation keys in output: {unresolved}")
-    for fn, txt in parts:
-        sids = sorted(set(_SID_RESIDUE.findall(txt)))
-        if sids:
-            fail.append(f"{fn}: legacy S-ID citation token(s) leaked into output: {sids}")
+    return [f"unresolved citation keys in output: {unresolved}"] if unresolved else []
+
+
+def audit_role(role_yaml: Path) -> list[str]:
+    """Static cross-file integrity gate for a role's rendered framework. Each check is a
+    pure ``(...) -> list[str]`` function; audit_role loads the role, assembles the parts,
+    and accumulates their failures in order."""
+    rc = load_role(role_yaml)
+    parts = [(p.file, rc.output_path(p.file).read_text(encoding="utf-8")) for p in rc.parts]
+    whole = "\n".join(texts_of(parts))
+
+    fail: list[str] = []
+    fail += dash_failures(rc.forbidden_dashes, parts)
+    fail += term_rule_failures(rc.term_rules, parts)
+    fail += kpi_definition_failures(rc.kpi_first, rc.kpi_last, rc.kpi_section, parts, whole)
+    fail += competency_heading_failures(rc.comp_first, rc.comp_last, whole)
+    fail += unresolved_citation_failures(whole)
     entry_id_regex = rc.references.get("entry_id_regex", r"^(\d+)\.\s")
     fail += citation_failures(
-        entry_id_regex, rc.source_count,
-        whole, slice_section(rc.references_section, [parts[-1][1]]),
+        entry_id_regex, rc.source_count, whole,
+        slice_section(rc.references_section, texts_of(parts[-1:])),
     )
-
-    # 7. CAP-* containment (spec §3.8 guard 1): capability IDs must not leak into board docs
-    #    OR into the _shared contract views.
-    for fn, txt in parts:
-        if "CAP-" in txt:
-            fail.append(f"{fn}: CAP-* token leaked into rendered output")
-        leaked = sorted(set(_FACT_TOKEN_RESIDUE.findall(txt)))
-        if leaked:
-            fail.append(f"{fn}: unresolved fact token(s) leaked into output: {leaked}")
-    shared = rc.role_dir / "_shared"
-    if shared.is_dir():
-        for md in sorted(shared.glob("*.md")):
-            txt = md.read_text(encoding="utf-8")
-            if "CAP-" in txt:
-                fail.append(f"_shared/{md.name}: CAP-* token leaked into contract view")
-            sids = sorted(set(_SID_RESIDUE.findall(txt)))
-            if sids:
-                fail.append(
-                    f"_shared/{md.name}: legacy S-ID citation token(s) "
-                    f"leaked into contract view: {sids}"
-                )
-            leaked = sorted(set(_FACT_TOKEN_RESIDUE.findall(txt)))
-            if leaked:
-                fail.append(
-                    f"_shared/{md.name}: unresolved fact token(s) leaked into contract view: {leaked}"
-                )
-
-    # 8. tight KPI phrase->M-id binding (issue #7). Spine-driven: each metric's
-    #    distinctive `binding_phrase` must bind only to its own M-id. Roles whose
-    #    spine has not been authored yet (or synthetic test roles) carry no
-    #    registry file, so the check no-ops rather than erroring.
-    kpi_yaml = rc.spine_path("kpi-registry.yaml")
-    if kpi_yaml.exists():
-        from .models import load_kpis
-
-        kr = load_kpis(kpi_yaml)
-        phrases = {int(m.id.split("-")[1]): m.binding_phrase for m in kr.metrics if m.binding_phrase}
-        _, binding_fails = kpi_binding_failures(phrases, whole)
-        fail.extend(binding_fails)
-
+    fail += containment_failures(parts, rc.role_dir)
+    fail += kpi_binding_failures_for_role(rc, whole)
     return fail

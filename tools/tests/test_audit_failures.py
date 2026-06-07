@@ -275,6 +275,16 @@ def test_citation_failures_resolves_decoupled_numeric_ids():
     assert any("not in Section 14" in f for f in fails)
 
 
+def test_texts_of_extracts_part_text_in_order():
+    from competency_tools.audit import texts_of
+
+    parts = [("part1.md", "alpha"), ("part2.md", "beta"), ("part3.md", "gamma")]
+    assert texts_of(parts) == ["alpha", "beta", "gamma"]
+    # the §14 idiom: last part only, still wrapped as the list slice_section expects
+    assert texts_of(parts[-1:]) == ["gamma"]
+    assert texts_of([]) == []
+
+
 def test_slice_section_heading_formats():
     from competency_tools.audit import slice_section
 
