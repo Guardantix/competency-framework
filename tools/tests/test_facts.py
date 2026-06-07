@@ -348,7 +348,7 @@ def test_validate_library_flags_table_breaking_value():
 
 
 def test_read_fact_surface_includes_crosswalks(tmp_path):
-    # check_library must scan crosswalks.yaml too (render_section4 resolves facts there now).
+    # check_library must scan crosswalks.yaml too (_render_section4 resolves facts there now).
     from competency_tools.facts import _read_fact_surface
     role = tmp_path / "cto-framework"
     (role / "prose").mkdir(parents=True)

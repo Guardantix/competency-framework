@@ -163,6 +163,18 @@ def apply_facts(text: str, fact_map: dict[str, tuple[str, str]]) -> str:
     return out
 
 
+def _resolve_tokens(text: str, number_map: dict[str, int], fact_map: dict[str, tuple[str, str]]) -> str:
+    """Resolve a rendered piece's inline tokens: citation keys, then fact tokens.
+
+    Order matters and is spelled once here so the §4 crosswalk renderer and the prose
+    loop cannot drift: citations resolve first so a `{cell.source_key}` baked into a §4
+    tag becomes its numeric `[n]` before fact injection runs. Both underlying calls keep
+    their no-silent-failure posture (issue #10); callers wrap this in their own
+    source-context ``ValueError`` (``crosswalks.yaml: …`` / ``<prose-file>: …``).
+    """
+    return apply_facts(apply_citations(text, number_map), fact_map)
+
+
 def normalize_section4(text: str) -> str:
     lines = text.split("\n")
     while lines and _SEC4_HDR.match(lines[0]):
@@ -195,22 +207,39 @@ def _cell(text: str) -> str:
     return text.replace("\n", " ").replace("|", "\\|")
 
 
-def _crosswalk_row(cell: CrosswalkCell, comp_names: dict[str, str], note_column: bool, cfg: dict) -> str:
-    """Render one crosswalk table row. cfg keys used: competency_cell, confidence_display."""
-    # Labels are looked up from the competency spine so they cannot drift; an id that
-    # is NOT in the spine is a fail-fast (a silent "" name would ship a blank-named row
-    # when `render` runs without `validate`, which is a separate command). render_role
-    # wraps this in ValueError -> "crosswalks.yaml: ..." context.
+def _crosswalk_columns(table, comp_names: dict[str, str], cfg: dict):
+    """The ordered (header, cell_fn) schema for one crosswalk table — the single source
+    that the header row and every body row derive from, so the two cannot desync. Each
+    cell_fn maps a CrosswalkCell to its rendered text. Competency/tag headers are fixed by
+    default (cfg); the Note column is present only when the table opts in (note_header is
+    per-table configurable); the Confidence column is fixed.
+    """
+    disp = cfg["confidence_display"]
+    columns = [
+        (cfg["competency_header"],
+         lambda cell: cfg["competency_cell"].format(id=cell.competency, name=comp_names[cell.competency])),
+        (table.target_header,
+         lambda cell: cell.target if cell.mapped else "no public basis"),
+    ]
+    if table.note_column:
+        columns.append((table.note_header, lambda cell: cell.note))
+    columns += [
+        ("Confidence",
+         lambda cell: disp.get(cell.confidence, cell.confidence) if cell.mapped else "n/a"),
+        (cfg["tag_header"], lambda cell: _crosswalk_tag(cell)),
+    ]
+    return columns
+
+
+def _crosswalk_row(cell: CrosswalkCell, comp_names: dict[str, str], columns) -> str:
+    """Render one crosswalk table row from the column schema. Labels are looked up from the
+    competency spine so they cannot drift; an id that is NOT in the spine is a fail-fast (a
+    silent "" name would ship a blank-named row when `render` runs without `validate`, which
+    is a separate command). render_role wraps this in ValueError -> "crosswalks.yaml: ...".
+    """
     if cell.competency not in comp_names:
         raise ValueError(f"crosswalk cell references unknown competency {cell.competency!r}")
-    competency = cfg["competency_cell"].format(id=cell.competency, name=comp_names[cell.competency])
-    target = cell.target if cell.mapped else "no public basis"
-    confidence = cfg["confidence_display"].get(cell.confidence, cell.confidence) if cell.mapped else "n/a"
-    tag = _crosswalk_tag(cell)
-    cols = [competency, target, cell.note, confidence, tag] if note_column else [
-        competency, target, confidence, tag
-    ]
-    return "| " + " | ".join(_cell(c) for c in cols) + " |"
+    return "| " + " | ".join(_cell(cell_fn(cell)) for _, cell_fn in columns) + " |"
 
 
 def render_crosswalks(cw: Crosswalks, comp_names: dict[str, str], cfg: dict | None = None) -> str:
@@ -233,13 +262,8 @@ def render_crosswalks(cw: Crosswalks, comp_names: dict[str, str], cfg: dict | No
         _DEFAULT_CROSSWALKS["confidence_display"], cfg["confidence_display"])
     blocks: list[str] = [cfg["section_heading"], cw.intro, cw.integrity_protocol]
     for table in cw.tables:
-        # Note and Confidence column headers are fixed by default; note_header is per-table configurable.
-        if table.note_column:
-            header_cells = [cfg["competency_header"], table.target_header,
-                            table.note_header, "Confidence", cfg["tag_header"]]
-        else:
-            header_cells = [cfg["competency_header"], table.target_header,
-                            "Confidence", cfg["tag_header"]]
+        columns = _crosswalk_columns(table, comp_names, cfg)
+        header_cells = [h for h, _ in columns]
         header = "| " + " | ".join(header_cells) + " |"
         if cfg["separator_style"] == "padded":
             # +2: one space padding each side of header text; max(3, …) keeps a short/empty
@@ -247,7 +271,7 @@ def render_crosswalks(cw: Crosswalks, comp_names: dict[str, str], cfg: dict | No
             sep = "|" + "|".join("-" * max(3, len(h) + 2) for h in header_cells) + "|"
         else:
             sep = "|" + "|".join("---" for _ in header_cells) + "|"
-        rows = [_crosswalk_row(c, comp_names, table.note_column, cfg) for c in table.cells]
+        rows = [_crosswalk_row(c, comp_names, columns) for c in table.cells]
         table_md = "\n".join([header, sep, *rows])
         blocks += [f"{cfg['table_heading_prefix']} {table.title}", table.preamble, table_md,
                    table.postamble, table.load_bearing]
@@ -265,55 +289,80 @@ def read_prose(path: Path) -> str:
     return txt.rstrip() + "\n"
 
 
+def _render_section4(rc, number_map: dict[str, int], fact_map: dict[str, tuple[str, str]]) -> str:
+    """Render §4 (Crosswalk Tables) from the structured spine, tokens resolved.
+
+    §4 crosswalk cell content (target/note/basis_note/tag) is author chrome rendered into
+    the board doc, so fact tokens resolve here too — parity with citations. §14 (the
+    generated reference list) stays citation-only.
+    """
+    from .models import load_competencies, load_crosswalks
+    cw = load_crosswalks(rc.spine_path("crosswalks.yaml"))
+    names = {c.id: c.name for c in load_competencies(rc.spine_path("competencies.yaml")).competencies}
+    try:
+        return _resolve_tokens(render_crosswalks(cw, names, rc.crosswalks), number_map, fact_map)
+    except ValueError as e:  # hardened apply_citations (issue #10); add source context
+        raise ValueError(f"crosswalks.yaml: {e}") from e
+
+
+# A part-piece whose id is a "§N:<kind>" token is generated, not read from a prose file: the
+# kind (the segment after the last ":") selects its renderer here. The handler signature is
+# uniform (rc, sources, number_map, fact_map) so the dispatch site stays branch-free; any
+# prose_id that is not a known generated token is treated as a prose filename.
+_GENERATED_PIECES = {
+    "generated": lambda rc, sources, number_map, fact_map: render_references(sources, rc.references),
+    "crosswalks": lambda rc, sources, number_map, fact_map: _render_section4(rc, number_map, fact_map),
+}
+
+
+def _render_piece(rc, part, prose_id: str, sources, number_map, fact_map) -> str:
+    """Render one part-piece: a §N:generated / §N:crosswalks token dispatches to its
+    renderer (``_GENERATED_PIECES``); anything else is a prose file, normalized if the part
+    asks and token-resolved with its filename as the error context."""
+    if prose_id.startswith("§"):
+        generate = _GENERATED_PIECES.get(prose_id.split(":")[-1])
+        if generate is not None:
+            return generate(rc, sources, number_map, fact_map)
+    piece = read_prose(rc.prose_path(prose_id))
+    if prose_id in part.normalize:
+        piece = normalize_section4(piece)
+    try:
+        return _resolve_tokens(piece, number_map, fact_map)
+    except ValueError as e:
+        raise ValueError(f"{rc.prose_path(prose_id).name}: {e}") from e
+
+
+def assemble_part(rc, part, sources, number_map, fact_map) -> str:
+    """Assemble one board part's full text from its pieces and return it: it reads prose/spine
+    but performs no disk WRITES (those stay in the thin ``render_role`` wrapper, which writes
+    the returned text), which is the testable seam this split exists to create."""
+    # Each piece is rstripped to a single trailing "\n" (body() semantics). Spacing is then
+    # config-driven, defaulting to cio: N blank lines between pieces is a join separator of N
+    # "\n"s; N blank lines after the (rstripped) banner is "\n" * (N + 1).
+    pieces = [
+        _render_piece(rc, part, prose_id, sources, number_map, fact_map).rstrip() + "\n"
+        for prose_id in part.prose
+    ]
+    sep = "\n" * part.piece_blanks
+    banner_sep = "\n" * (part.post_banner_blanks + 1)
+    return rc.banners[part.banner_id].rstrip("\n") + banner_sep + sep.join(pieces)
+
+
 def render_role(role_yaml: Path) -> list[Path]:
     from .config import load_role
-    from .models import load_competencies, load_crosswalks, load_sources
+    from .facts import fact_render_map, load_facts_library
+    from .models import load_sources
     from .shared_views import write_shared_views
 
     rc = load_role(role_yaml)
     sources = load_sources(rc.spine_path("sources.yaml"))
     number_map = sources.number_map()
-
-    from .facts import fact_render_map, load_facts_library
-    lib_path = role_yaml.parents[1] / "facts" / "facts-library.yaml"
+    lib_path = rc.facts_library_path()
     fact_map = fact_render_map(load_facts_library(lib_path)) if lib_path.exists() else {}
-
-    def render_section4() -> str:
-        cw = load_crosswalks(rc.spine_path("crosswalks.yaml"))
-        names = {c.id: c.name for c in load_competencies(rc.spine_path("competencies.yaml")).competencies}
-        try:
-            # §4 crosswalk cell content (target/note/basis_note/tag) is author chrome rendered into
-            # the board doc, so fact tokens resolve here too — parity with citations. §14 (the
-            # generated reference list) stays citation-only.
-            rendered = apply_citations(render_crosswalks(cw, names, rc.crosswalks), number_map)
-            return apply_facts(rendered, fact_map)
-        except ValueError as e:  # hardened apply_citations (issue #10); add source context
-            raise ValueError(f"crosswalks.yaml: {e}") from e
 
     written: list[Path] = []
     for part in rc.parts:
-        pieces: list[str] = []
-        for prose_id in part.prose:
-            if prose_id.startswith("§") and prose_id.endswith(":generated"):
-                piece = render_references(sources, rc.references)
-            elif prose_id.startswith("§") and prose_id.endswith(":crosswalks"):
-                piece = render_section4()
-            else:
-                piece = read_prose(rc.prose_path(prose_id))
-                if prose_id in part.normalize:
-                    piece = normalize_section4(piece)
-                try:
-                    piece = apply_citations(piece, number_map)
-                    piece = apply_facts(piece, fact_map)
-                except ValueError as e:
-                    raise ValueError(f"{rc.prose_path(prose_id).name}: {e}") from e
-            pieces.append(piece.rstrip() + "\n")  # body() semantics: uniform single trailing newline
-        # Spacing is config-driven, defaulting to cio. Each piece already ends with one
-        # "\n", so N blank lines between pieces is a join separator of N "\n"s; N blank
-        # lines after the (rstripped) banner is "\n" * (N + 1).
-        sep = "\n" * part.piece_blanks
-        banner_sep = "\n" * (part.post_banner_blanks + 1)
-        doc = rc.banners[part.banner_id].rstrip("\n") + banner_sep + sep.join(pieces)
+        doc = assemble_part(rc, part, sources, number_map, fact_map)
         out = rc.output_path(part.file)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(doc.rstrip() + "\n", encoding="utf-8")

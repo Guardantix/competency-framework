@@ -13,6 +13,22 @@ def test_render_shared_views_writes_three_contract_files():
     assert {p.name for p in written} == {"competencies.md", "kpi-registry.md", "sources.md"}
 
 
+def test_missing_required_chrome_fails_up_front(tmp_path):
+    # A role with contract_views present but missing a mandatory (competencies/kpi_registry/
+    # sources) block fails with a contextual error before any spine load, not a bare KeyError
+    # from inside a view renderer. The optional archetype chrome stays tolerant.
+    role_yaml = make_role(
+        tmp_path / "r-framework",
+        id="rchrome", title="R",
+        contract_views={
+            "kpi_registry": {"preamble": "k", "notes": "n"},
+            "sources": {"preamble": "s", "notes": "n"},
+        },  # competencies block omitted
+    )
+    with pytest.raises(ValueError, match="rchrome: contract_views missing required chrome: competencies"):
+        render_shared_views(role_yaml)
+
+
 def test_competencies_view_has_every_id_and_orchestration_metadata():
     render_shared_views(CIO / "role.yaml")
     txt = (CIO / "_shared" / "competencies.md").read_text(encoding="utf-8")

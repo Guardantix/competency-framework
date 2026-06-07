@@ -75,6 +75,11 @@ class RoleConfig:
     def output_path(self, file: str) -> Path:
         return self.role_dir / "output" / file
 
+    def facts_library_path(self) -> Path:
+        # The shared facts library is repo-level (a sibling of every <role>-framework dir),
+        # so it derives from role_dir's parent rather than being re-indexed off role.yaml.
+        return self.role_dir.parent / "facts" / "facts-library.yaml"
+
 
 def load_role(role_yaml: Path) -> RoleConfig:
     role_yaml = Path(role_yaml)
