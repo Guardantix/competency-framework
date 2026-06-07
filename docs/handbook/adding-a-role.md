@@ -63,7 +63,7 @@ placeholder; the result is pinned byte-for-byte by `tests/test_prompt_engine.py`
 
 ## 3. Wire the role into the tooling
 
-A new role registers in two places:
+A new role registers in two places (a third — `facts.py` — only if it touches shared facts):
 
 - **`tools/competency_tools/competency_sources.py`** — add it to the `ROLES` corpus (used by
   the capability layer's seed-source verification).
@@ -71,11 +71,14 @@ A new role registers in two places:
   `capabilities validate` reads its `maps_to`).
 
 If the role cites a source or fact that's already shared (e.g. the EU AI Act, the NIST AI RMF),
-also add the role to that entry's `used_by` in **`facts/facts-library.yaml`**, then run
-`competency facts sync` so the shared source metadata is stamped into the new role's
-`spine/sources.yaml`. (A *new* role-local source the role introduces alone stays in its own
-`sources.yaml`; promote it to the library only once a second role cites it.) `facts check`
-verifies the `used_by` ↔ token wiring. See [[data-model]] §7.
+add it to the **`ROLES`** tuple in **`tools/competency_tools/facts.py`** as well — `facts check`
+validates every `used_by` value against that tuple and scans only those roles for fact tokens, so
+a role left out of it fails `facts check` (unknown role) or has its tokens skipped. Then add the
+role to that entry's `used_by` in **`facts/facts-library.yaml`** and run `competency facts sync`
+so the shared source metadata is stamped into the new role's `spine/sources.yaml`. (A *new*
+role-local source the role introduces alone stays in its own `sources.yaml`; promote it to the
+library only once a second role cites it.) `facts check` verifies the `used_by` ↔ token wiring.
+See [[data-model]] §7.
 
 ## 4. Map the capability layer
 

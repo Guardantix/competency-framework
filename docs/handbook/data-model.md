@@ -317,7 +317,7 @@ A **`Fact`** is a single shared value injected into prose/§4 by token:
 |---|---|---|
 | `id` | ✓ | the token id — `{{fact:id}}` renders the value, `{{fact:id:tag}}` the verification hedge |
 | `label` | ✓ | human description (not rendered) |
-| `value` | ✓ | the injected text (no `|`/newline — it lands in §4 tables; no exotic/em dashes) |
+| `value` | ✓ | the injected text. No pipe or newline char (it lands in §4 tables); no em-dash or exotic dashes — **stricter than the §1 `forbidden_dashes` rule** because a value can also inject into Part 2, whose legacy oracle bans the em-dash (`facts.py` `_VALUE_DASHES`; shared-source `title`/`ref_note` render only into §14, so they keep the em-dash) |
 | `source` | ✓ | the `SharedSource` key this fact derives from |
 | `used_by` | ✓ | the roles whose prose/§4 carry the value token (≥2; ⊆ the source's `used_by`) |
 | `verification` | | `status` drives the rendered tag: `live` → none, `volatile` → dated hedge (needs `verified_at`), `unverified` → `[UNVERIFIED - confirm before use]` |
