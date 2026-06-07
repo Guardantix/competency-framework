@@ -184,78 +184,97 @@ def containment_failures(parts: list[tuple[str, str]], role_dir: Path) -> list[s
     return out
 
 
-def audit_role(role_yaml: Path) -> list[str]:
-    rc = load_role(role_yaml)
-    parts = [(p.file, rc.output_path(p.file).read_text(encoding="utf-8")) for p in rc.parts]
-    whole = "\n".join(t for _, t in parts)
-    fail: list[str] = []
-
-    # 1. forbidden dashes
+def dash_failures(dashes: list[str], parts: list[tuple[str, str]]) -> list[str]:
+    """Each forbidden dash character (e.g. em/en dash) is a failure wherever it appears
+    in a rendered part — the board-document house style bans them."""
+    out: list[str] = []
     for fn, txt in parts:
-        for ch in rc.forbidden_dashes:
+        for ch in dashes:
             if ch in txt:
-                fail.append(f"{fn}: contains forbidden dash {ch!r} ({txt.count(ch)}x)")
+                out.append(f"{fn}: contains forbidden dash {ch!r} ({txt.count(ch)}x)")
+    return out
 
-    # 2. role-configured term rules (banned bare terms; e.g. DORA, "PM", OpEx)
-    fail += term_rule_failures(rc.term_rules, parts)
 
-    # 3. every metric defined in Section 7; 4. refs in range. A metric counts as
-    #    "defined" when it appears in §7 in any of the role conventions: bolded
-    #    (**M-NN ...**, cio), a leading registry-table cell (| M-NN | ..., cto), or a
-    #    heading (#### M-NN ..., coo). Each is a single-definition-in-§7 signal; none is
-    #    matched outside the §7 slice. The bold/heading forms carry the same (?![\d-]) memo
-    #    guard as the ref scan below, so an OMB memo "M-24-10" inside the §7 slice is not
-    #    read as DEFINING M-24 (the table form already can't: it requires a closing "|").
-    last = rc.kpi_last
-    sec7 = slice_section(rc.kpi_section, texts_of(parts))
-    defined = {int(x) for x in re.findall(r"\*\*M-0*(\d+)(?![\d-])", sec7)}
-    defined |= {int(x) for x in re.findall(r"(?m)^\|\s*M-0*(\d+)\s*\|", sec7)}
-    defined |= {int(x) for x in re.findall(r"(?m)^#{1,6}\s+M-0*(\d+)\b(?![\d-])", sec7)}
-    for i in range(rc.kpi_first, last + 1):
+def kpi_definition_failures(first: int, last: int, section: int,
+                            parts: list[tuple[str, str]], whole: str) -> list[str]:
+    """Every metric M-`first`..M-`last` is defined in §`section`, and every M-id
+    referenced anywhere resolves within range and to one of those definitions."""
+    out: list[str] = []
+    # A metric counts as "defined" when it appears in the §`section` slice in any of the
+    # role conventions: bolded (**M-NN ...**, cio), a leading registry-table cell
+    # (| M-NN | ..., cto), or a heading (#### M-NN ..., coo). Each is a single-definition
+    # signal; none is matched outside the slice. The bold/heading forms carry the same
+    # (?![\d-]) memo guard as the ref scan below, so an OMB memo "M-24-10" inside the
+    # slice is not read as DEFINING M-24 (the table form already can't: needs a closing "|").
+    sec = slice_section(section, texts_of(parts))
+    defined = {int(x) for x in re.findall(r"\*\*M-0*(\d+)(?![\d-])", sec)}
+    defined |= {int(x) for x in re.findall(r"(?m)^\|\s*M-0*(\d+)\s*\|", sec)}
+    defined |= {int(x) for x in re.findall(r"(?m)^#{1,6}\s+M-0*(\d+)\b(?![\d-])", sec)}
+    for i in range(first, last + 1):
         if i not in defined:
-            fail.append(f"M-{i:02d} not defined in Section {rc.kpi_section}")
+            out.append(f"M-{i:02d} not defined in Section {section}")
     # (?![\d-]) so a memorandum identifier like "OMB M-25-21" / "M-24-10" (M-YY-NN) is not
     # read as a KPI ref "M-25"/"M-24": a metric id is M-NN not followed by another digit or
     # a "-digit" continuation. caio is the first role to cite the federal OMB AI memos.
     refs = {int(x) for x in re.findall(r"M-0*(\d+)(?![\d-])", whole)}
-    oor = sorted(n for n in refs if n < rc.kpi_first or n > last)
+    oor = sorted(n for n in refs if n < first or n > last)
     if oor:
-        fail.append(f"KPI refs out of range: {oor}")
-    undef = sorted(n for n in refs if rc.kpi_first <= n <= last and n not in defined)
+        out.append(f"KPI refs out of range: {oor}")
+    undef = sorted(n for n in refs if first <= n <= last and n not in defined)
     if undef:
-        fail.append(f"KPI referenced but not defined: {undef}")
+        out.append(f"KPI referenced but not defined: {undef}")
+    return out
 
-    # 5. competency headings present
+
+def competency_heading_failures(first: int, last: int, whole: str) -> list[str]:
+    """Every competency C-`first`..C-`last` must carry an H3/H4 heading somewhere in the
+    document; a missing heading means a competency section was dropped."""
     comps = {int(x) for x in re.findall(r"#{3,4} C-0*(\d+)", whole)}
-    miss = [n for n in range(rc.comp_first, rc.comp_last + 1) if n not in comps]
-    if miss:
-        fail.append(f"missing competency headings: {miss}")
+    miss = [n for n in range(first, last + 1) if n not in comps]
+    return [f"missing competency headings: {miss}"] if miss else []
 
-    # 6. citation resolution. Unresolved lowercase keys must not leak (style-independent),
-    #    then width-safe numeric resolution of the role's inline tokens to §14. (Legacy
-    #    S-ID residue is caught by containment_failures below, with CAP-*/fact tokens.)
+
+def unresolved_citation_failures(whole: str) -> list[str]:
+    """Any lowercase citation key that survived rendering — other than the documented
+    "[n]" convention placeholder — did not resolve to a source and would leak into the
+    board document (style-independent). The width-safe numeric [n]->§14 resolution is a
+    separate check (:func:`citation_failures`)."""
     unresolved = sorted(set(_UNRESOLVED_CITE.findall(whole)) - _CITE_PLACEHOLDERS)
-    if unresolved:
-        fail.append(f"unresolved citation keys in output: {unresolved}")
+    return [f"unresolved citation keys in output: {unresolved}"] if unresolved else []
+
+
+def audit_role(role_yaml: Path) -> list[str]:
+    """Static cross-file integrity gate for a role's rendered framework. Each check is a
+    pure ``(...) -> list[str]`` function; audit_role only loads the role, assembles the
+    parts, and accumulates their failures. The checks, in order: forbidden dashes (1),
+    role term rules (2), KPI definition + ref range (3-4), competency headings (5),
+    citation resolution — unresolved keys (6a) then §14 numeric resolution (6b), CAP-*/
+    S-ID/fact containment across parts and _shared (7), and tight KPI binding (8)."""
+    rc = load_role(role_yaml)
+    parts = [(p.file, rc.output_path(p.file).read_text(encoding="utf-8")) for p in rc.parts]
+    whole = "\n".join(t for _, t in parts)
+
+    fail: list[str] = []
+    fail += dash_failures(rc.forbidden_dashes, parts)
+    fail += term_rule_failures(rc.term_rules, parts)
+    fail += kpi_definition_failures(rc.kpi_first, rc.kpi_last, rc.kpi_section, parts, whole)
+    fail += competency_heading_failures(rc.comp_first, rc.comp_last, whole)
+    fail += unresolved_citation_failures(whole)
     entry_id_regex = rc.references.get("entry_id_regex", r"^(\d+)\.\s")
     fail += citation_failures(
-        entry_id_regex, rc.source_count,
-        whole, slice_section(rc.references_section, texts_of(parts[-1:])),
+        entry_id_regex, rc.source_count, whole,
+        slice_section(rc.references_section, texts_of(parts[-1:])),
     )
-
-    # 7. CAP-*/S-ID/fact-token containment (spec §3.8 guard 1): none may leak into a
-    #    board part or a _shared contract view.
     fail += containment_failures(parts, rc.role_dir)
 
-    # 8. tight KPI phrase->M-id binding (issue #7). Spine-driven: each metric's
-    #    distinctive `binding_phrase` must bind only to its own M-id. Roles whose
-    #    spine has not been authored yet (or synthetic test roles) carry no
-    #    registry file, so the check no-ops rather than erroring.
+    # Tight KPI phrase->M-id binding (issue #7): each metric's distinctive `binding_phrase`
+    # must bind only to its own M-id. Roles whose spine isn't authored yet (or synthetic
+    # test roles) carry no registry file, so the check no-ops rather than erroring.
     kpi_yaml = rc.spine_path("kpi-registry.yaml")
     if kpi_yaml.exists():
         kr = load_kpis(kpi_yaml)
         phrases = {int(m.id.split("-")[1]): m.binding_phrase for m in kr.metrics if m.binding_phrase}
         _, binding_fails = kpi_binding_failures(phrases, whole)
-        fail.extend(binding_fails)
+        fail += binding_fails
 
     return fail
