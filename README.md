@@ -60,6 +60,26 @@ The master research prompt that *generates* a role is itself assembled from a sh
 methodology core (`prompts/_engine/core.md`) plus a per-role delta
 (`prompts/_deltas/<role>.md`). See [architecture](docs/handbook/architecture.md).
 
+## The shared facts layer
+
+A few external facts and sources are cited by more than one role — the EU AI Act, the NIST AI
+RMF, Korn Ferry's public structure. Rather than copy (and re-verify) them in every role,
+`facts/facts-library.yaml` is the **single source of truth** for those cross-role facts and the
+shared source metadata:
+
+- A **shared source** is the same publication cited by ≥2 roles. The library owns its
+  `title` / `url` / `publisher` / `ref_note`; `competency facts sync` stamps those four fields
+  into each role's `spine/sources.yaml`, so the §14 reference can never drift between roles.
+- A **fact** is a single shared value (e.g. an EU AI Act application date). Prose and the
+  Section 4 crosswalk tables inject it with a `{{fact:id}}` token; `render` resolves the token to
+  the value (or, as `{{fact:id:tag}}`, to a verification hedge), and the `audit` fails if any
+  token leaks unresolved.
+
+`make check` runs `competency facts check` to gate the library (structural validity, shared-source
+drift, token resolution, and `used_by` consistency). The field-level schema is in the
+[data model](docs/handbook/data-model.md); the subsystem overview is in
+[architecture](docs/handbook/architecture.md).
+
 ## The two real commands
 
 There is no build step and no application to run. Two operations matter, both via `make`
@@ -68,13 +88,15 @@ from the **repository root** (the `Makefile` `cd`s into `tools/` for you), or th
 
 ```bash
 make render ROLE=cio    # spine + prose  ->  output/ three parts + _shared/ views
-make check  ROLE=cio    # pytest + ruff + audit  (the local verification path)
+make check  ROLE=cio    # pytest + ruff + audit + facts + fit  (the local verification path)
 ```
 
 - **`make render ROLE=<role>`** regenerates a role's `output/` (and the `_shared/` contract
-  views) from its spine and prose.
+  views) from its spine and prose, resolving the `{{fact:…}}` tokens from the shared
+  [facts library](#the-shared-facts-layer) on the way.
 - **`make check ROLE=<role>`** runs the full local verification: the pytest suite, `ruff`,
-  and the integrity `audit`. **There is no test CI** — `make check` is the gate.
+  the integrity `audit`, the shared-`facts check`, and the public scoring-model `fit validate`.
+  **There is no test CI** — `make check` is the gate.
 
 See [getting started](docs/handbook/getting-started.md) for setup and
 [tooling](docs/handbook/tooling.md) for the full command reference.
@@ -89,6 +111,8 @@ See [getting started](docs/handbook/getting-started.md) for setup and
   _shared/*.md           rendered locked contracts (competencies, kpi-registry, sources, style, …)
   output/*.md            the three rendered board parts + _RUN-SUMMARY.md
 capabilities/            the role-agnostic capability library (SFIA 9 / O*NET anchored)
+facts/
+  facts-library.yaml     shared cross-role facts + shared source metadata ({{fact:…}} tokens)
 prompts/
   _engine/core.md        shared research methodology (role-agnostic)
   _deltas/<role>.md      per-role seeds
@@ -100,7 +124,7 @@ docs/
   architecture/          point-in-time design briefs (history)
   superpowers/           specs + plans (history)
 CLAUDE.md                rules + pointers for AI coding sessions
-Makefile                 render / prompt / audit / check / capabilities / qa-*
+Makefile                 render / prompt / audit / check / capabilities / facts / qa-* / fit / fit-validate
 ```
 
 ## Documentation
@@ -111,7 +135,7 @@ graph-browsable). Highlights:
 - **[Getting started](docs/handbook/getting-started.md)** — clone, open in Obsidian, set up
   the Python tooling, run your first `make check`.
 - **[Architecture](docs/handbook/architecture.md)** — the render pipeline, prompt engine,
-  capability layer, and QA system, with a diagram.
+  capability layer, shared facts layer, and QA system, with a diagram.
 - **[Glossary](docs/handbook/glossary.md)** — every domain term (spine, crosswalk,
   competency, capability, KPI registry, archetype, …).
 

@@ -14,7 +14,7 @@ write, see [[data-model]]; for first-time setup, [[getting-started]].
 There is no build step and no app to run. Two operations matter:
 
 1. **Regenerate a framework** — `make render ROLE=<role>` (spine + prose → `output/` + `_shared/`).
-2. **Render + verify** — `make check ROLE=<role>` (pytest + ruff + audit).
+2. **Render + verify** — `make check ROLE=<role>` (pytest + ruff + audit + facts check + fit validate).
 
 ## `make` targets
 
@@ -23,14 +23,17 @@ There is no build step and no app to run. Two operations matter:
 | `make render ROLE=<role>` | `cli render <role>` | render the three parts + `_shared/` views |
 | `make prompt ROLE=<role>` | `cli prompt <role>` | assemble the master research prompt |
 | `make audit ROLE=<role>` | `cli audit <role>` | static integrity audit |
-| `make check ROLE=<role>` | `pytest -q && ruff check . && cli audit <role>` | **the verification gate** |
+| `make check ROLE=<role>` | `pytest -q && ruff check . && cli audit <role> && cli facts check && cli fit validate` | **the verification gate** |
+| `make facts` | `cli facts check` | validate shared facts, shared-source drift, and fact-token usage |
 | `make capabilities ROLE=<role>` | `cli capabilities validate <role>` | capability-layer validation |
 | `make qa-prep ROLE=<role>` | `cli qa-prep <role>` | build the live-QA work-list |
 | `make qa-report ROLE=<role>` | `cli qa-report <role>` | validate findings + render the QA report |
 | `make qa-fix ROLE=<role>` | `cli qa-fix <role>` | apply QA tags + re-render (opt-in) |
+| `make fit` | `cli fit run --render` | run the private profile fit engine and write the fit report |
+| `make fit-validate` | `cli fit validate` | validate the public assess→match scoring model |
 
-`ROLE` defaults to `cio`. There is no `make validate` target — run `cli validate <role>`
-directly.
+`ROLE` defaults to `cio`; `facts`, `fit`, and `fit-validate` take no `ROLE` (they are
+repo-wide). There is no `make validate` target — run `cli validate <role>` directly.
 
 ## CLI reference
 
@@ -72,6 +75,30 @@ list. Part of `make check`.
 
 It also prints a **NOTICE** for any source cited next to a claim-shaped figure but left
 `claim_anchor`-untagged (a possible missed external claim — see [[research-qa]]).
+
+### Shared facts
+
+Commands over `facts/facts-library.yaml`, the single source of truth for cross-role facts and
+shared source metadata (see [[data-model]] §7).
+
+**`facts check`** — the drift gate (part of `make check`, and `make facts`). Re-runs the
+library's structural validation (duplicate keys/ids, `used_by` ≥2 known roles, dash-lint, no
+table-breaking chars in a fact `value`, a valid `verification` status/date), then checks that no
+role's stamped source fields have drifted from master, that every `{{fact:…}}` token in each
+role's prose + `crosswalks.yaml` resolves to a library fact, and that `used_by` is consistent in
+both directions (a `used_by` role carries the source / value token, and no other role does).
+Prints `FACTS CHECK: PASS` or `FACTS CHECK FAIL:` with the list. CI-safe — reads only committed
+files, no role argument.
+
+**`facts sync`** — stamps each shared source's four managed fields (`title`, `url`, `publisher`,
+`ref_note`) from the library into every `used_by` role's `spine/sources.yaml`, preserving
+comments and the role's own chrome. It only *fills* an entry that already exists — a missing
+source key is a silent no-op, so a role newly added to a source's `used_by` needs a `- key:` stub
+(carrying its own chrome) in its `sources.yaml` first, else `facts check` fails on the absent entry
+(see [[adding-a-role]]). Fail-closed: aborts (writing nothing) if the library is
+structurally invalid. Idempotent — a no-drift library prints `nothing to update`; otherwise it
+prints the per-role change log. Run it after editing a shared source, then re-render the
+affected roles.
 
 ### Live research QA
 
@@ -130,12 +157,28 @@ comments. Validates the public model first (same F1–F4/F6 gate as `fit run`) �
 scaffold's guidance is derived from it, init aborts rather than seed a profile from a broken
 model. Refuses to overwrite an existing profile.
 
-**`fit run [--profile PATH] [--render] [--include-incomplete]`** — loads the public scoring
-model (ladder + demand) and the private profile, then ranks the six seats. Fully-assessed seats
-are ranked ascending by the normalized demand-weighted mean gap (`fit_S`); seats with unassessed
-demanded capabilities go to a separate "insufficient data" block. `--render` writes
+**`fit run [--profile PATH] [--id ID] [--render] [--include-incomplete]`** — loads the public
+scoring model (ladder + demand) and the private profile, then ranks the six seats. Fully-assessed
+seats are ranked ascending by the normalized demand-weighted mean gap (`fit_S`); seats with
+unassessed demanded capabilities go to a separate "insufficient data" block. `--render` writes
 `<id>-fit.md` into the profile repo. `--include-incomplete` folds incomplete seats into the
 ordering as a labelled rough read.
+
+**Selecting the profile.** `--id ID` picks `<ID>.yaml` from the profile dir (`ID` must be a safe
+slug). Without `--id`, `fit run` auto-discovers — but **only** when the dir holds exactly one
+`*.yaml`, which it then uses. If it holds more than one, `fit run` aborts and asks for `--id`
+(the error lists the available stems) rather than guess which profile you meant. If none is
+present it looks for the default `self.yaml`, and tells you to run `fit init` first when that is
+missing too. (The `*.yaml` glob already excludes the `*-fit.md` report, so a profile authored as
+`team-fit.yaml` stays discoverable.)
+
+**`--id` must match the profile's own `id`.** When you select with `--id`, the file's declared
+`profile.id` must equal it; otherwise `fit run` aborts rather than write a mislabeled or
+clobbering report — e.g. `alice.yaml` declaring `id: bob` would otherwise render `bob-fit.md`,
+overwriting Bob's report while the command looked like it ran Alice. Auto-discovery takes no
+`--id` and keeps `profile.id` authoritative (one profile in the dir, so nothing to cross-clobber).
+Either way the report basename is the profile's declared `id`, falling back to the file stem when
+the profile leaves `id` blank.
 
 ```bash
 make fit                   # ≡ fit run --render (from the repo root)
@@ -145,14 +188,15 @@ make fit-validate          # ≡ fit validate (public model gate, CI-safe)
 ## The verification path (and the CI caveat)
 
 **There is no test CI.** The only GitHub workflow is `.github/workflows/claude.yml` — the
-`@claude` mention bot. The test suite, `ruff`, and the `audit` run **locally** via
-`make check ROLE=<role>`; `pre-commit` runs **`ruff` only** (lint + format on `tools/`). So
-`make check` is the gate — run it before every PR. Where older notes or commit messages say a
-stale edit "fails CI," read that as **"fails `make check` locally"** (and the prompt byte-oracle
-in the test suite is what catches a forgotten `prompt` re-assembly).
+`@claude` mention bot. The test suite, `ruff`, the `audit`, the shared-`facts check`, and the
+public-model `fit validate` run **locally** via `make check ROLE=<role>`; `pre-commit` runs
+**`ruff` only** (lint + format on `tools/`). So `make check` is the gate — run it before every
+PR. Where older notes or commit messages say a stale edit "fails CI," read that as **"fails
+`make check` locally"** (and the prompt byte-oracle in the test suite is what catches a
+forgotten `prompt` re-assembly).
 
 ```bash
-make check ROLE=cio          # from the repo root: pytest + ruff + audit
+make check ROLE=cio          # from the repo root: pytest + ruff + audit + facts check + fit validate
 cd tools && python3 -m competency_tools.cli validate cio   # from tools/: spine schema (run separately)
 ```
 

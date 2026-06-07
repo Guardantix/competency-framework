@@ -61,11 +61,14 @@ make check ROLE=cio
 
 1. `python3 -m pytest -q` — the full test suite,
 2. `ruff check .` — lint,
-3. `python3 -m competency_tools.cli audit cio` — the integrity audit for the role.
+3. `python3 -m competency_tools.cli audit cio` — the integrity audit for the role,
+4. `python3 -m competency_tools.cli facts check` — the shared-facts library gate,
+5. `python3 -m competency_tools.cli fit validate` — the public assess→match scoring model.
 
-A green run ends with the test suite passing, `All checks passed!` from ruff, and
-`AUDIT RESULT: PASS`. **There is no test CI** — this command is the gate, run locally before
-every PR. (The only GitHub workflow is the `@claude` mention bot; see [[contributing]].)
+A green run ends with the test suite passing, `All checks passed!` from ruff, `AUDIT RESULT:
+PASS`, `FACTS CHECK: PASS`, and `FIT VALIDATE: PASS`. **There is no test CI** — this command is
+the gate, run locally before every PR. (The only GitHub workflow is the `@claude` mention bot;
+see [[contributing]].)
 
 ## 5. Render a framework
 
@@ -89,10 +92,12 @@ any of `cio cto cpo ciso coo caio`.
 | Command | What it does |
 |---|---|
 | `make render ROLE=<role>` | spine + prose → `output/` three parts + `_shared/` views |
-| `make check ROLE=<role>` | pytest + ruff + audit (the verification gate) |
+| `make check ROLE=<role>` | pytest + ruff + audit + facts check + fit validate (the verification gate) |
 | `make audit ROLE=<role>` | integrity audit only |
+| `make facts` | validate the shared-facts library (repo-wide) |
 | `make prompt ROLE=<role>` | assemble the master prompt from core + delta |
 | `make capabilities ROLE=<role>` | validate the capability layer for the role |
+| `make fit-validate` | validate the public assess→match scoring model (repo-wide) |
 
 The full reference — including `validate`, the `qa-*` family, and every CLI flag — is in
 [[tooling]].

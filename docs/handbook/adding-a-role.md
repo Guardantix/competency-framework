@@ -23,7 +23,7 @@ see [[data-model]].
 3. land the data     spine/*.yaml + prose/*.md + role.yaml
 4. wire the role     ROLES corpus + the capability gate
 5. map capabilities  maps_to on each competency + fold into the library
-6. render + QA        render → audit → validate → capabilities validate → research-qa
+6. render + QA        render → audit → validate → facts check → capabilities validate → research-qa
 7. staleness          CLAUDE.md + handbook + _RUN-SUMMARY in the same branch
 ```
 
@@ -63,12 +63,27 @@ placeholder; the result is pinned byte-for-byte by `tests/test_prompt_engine.py`
 
 ## 3. Wire the role into the tooling
 
-A new role registers in two places:
+A new role registers in two places (a third — `facts.py` — only if it touches shared facts):
 
 - **`tools/competency_tools/competency_sources.py`** — add it to the `ROLES` corpus (used by
   the capability layer's seed-source verification).
 - **`tools/competency_tools/cli.py`** — add it to the `_role_maps` role list (so
   `capabilities validate` reads its `maps_to`).
+
+If the role cites a source or fact that's already shared (e.g. the EU AI Act, the NIST AI RMF),
+add it to the **`ROLES`** tuple in **`tools/competency_tools/facts.py`** as well — `facts check`
+validates every `used_by` value against that tuple and scans only those roles for fact tokens, so
+a role left out of it fails `facts check` (unknown role) or has its tokens skipped. Then add a
+source **stub** — a `- key: <key>` entry carrying only the role-owned chrome (`confidence`, plus
+`sid`/`marker`/`claim_anchor` if the role uses them) — to the new role's `spine/sources.yaml`, add
+the role to that entry's `used_by` in **`facts/facts-library.yaml`**, and run `competency facts
+sync` to stamp the four managed fields (`title`/`url`/`publisher`/`ref_note`) into the stub.
+**`facts sync` only *fills* an existing entry — a missing key is a silent no-op**
+(`_write_source_fields` returns the file unchanged), so skipping the stub leaves the managed fields
+unwritten and `facts check` fails with `used_by lists <role> but <role>/sources.yaml has no such
+entry`. (A *new* role-local source the role introduces alone stays in its own `sources.yaml`;
+promote it to the library only once a second role cites it.) `facts check` verifies the `used_by` ↔
+token wiring. See [[data-model]] §7.
 
 ## 4. Map the capability layer
 
@@ -88,7 +103,8 @@ make prompt   ROLE=<role>     # assemble the master prompt
 make render   ROLE=<role>     # spine + prose → output/ + _shared/
 make audit    ROLE=<role>     # static integrity
 make capabilities ROLE=<role>                            # Tier A + B (stable)
-make check    ROLE=<role>     # pytest + ruff + audit (the gate)
+make facts                    # shared-facts library gate (if the role touches facts/)
+make check    ROLE=<role>     # pytest + ruff + audit + facts check + fit validate (the gate)
 cd tools && python3 -m competency_tools.cli validate <role>   # spine schema (from tools/)
 ```
 
