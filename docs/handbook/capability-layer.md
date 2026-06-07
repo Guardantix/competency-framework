@@ -52,7 +52,7 @@ invention — but the two anchors have different licenses, handled differently:
 | `_sfia-licensed/` | **gitignored** | the licensed SFIA export (local only) |
 | `_scratch/build_library.py` | ✓ | the authoring aid that first generated the library — **do not re-run casually** (it overwrites the curated library) |
 | `capability-ladder.yaml` | ✓ | the 1–7 own-voice responsibility ladder (levels Assisted → Defining) + one evidence-signal line per active capability (31 signals) |
-| `role-demand.yaml` | ✓ | required capability level per seat for all six roles, each entry with a spine-grounded `rationale`; each seat's demand set equals its `maps_to` union (validator F3) |
+| `role-demand.yaml` | ✓ | required capability level per seat for all six roles, each entry with a spine-grounded `rationale`; each seat's demand set equals its `maps_to` union *and every demanded capability resolves to an active library capability* (validator F3) |
 
 These two files are the **pre-registered, versioned scoring model** for the Goal-1 assess→match
 capability (decision D7). They are frozen and version-controlled before any private personal
@@ -140,9 +140,12 @@ capabilities:
 from its ordering by `fit_S`, surfacing the breadth effect rather than hiding it.
 
 **No imputation.** Unassessed demanded capabilities are excluded entirely; a seat is
-rankable only when all its demanded capabilities are assessed. Incomplete seats appear in a
-separate "insufficient data" block (or are folded in with `fit run --include-incomplete` as a
-labelled rough read).
+rankable only when all its demanded capabilities are assessed. The report therefore has **three
+blocks**: the ranked seats; an **"Insufficient data (held out of ranking)"** block for seats with
+*some* but not all of their demanded capabilities assessed; and a **"No data"** block for seats
+with *none* assessed. `fit run --include-incomplete` folds **only** the partially-assessed
+(insufficient) seats into the ranking as a labelled rough read — the no-data seats always stay in
+their own block, since there is nothing to score.
 
 **Pre-registration (D7).** The public scoring model — library, ladder, and `role-demand` —
 is frozen and versioned *before* any profile run. Each rendered report pins the SHA-256[:12]

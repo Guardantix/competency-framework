@@ -50,10 +50,17 @@ never drift from the scanner that produced them.
 
 ### Scope
 
-`qa-prep --scope` picks how much is verified: **`tiered`** (default — sources get a deep tier
-only when volatility- or tag-matched; prose included), **`all`** (every source deep),
-**`volatile`** (only volatile-matched sources + tagged prose), **`sources`** (skip prose
-scanning entirely — unrelated prose edits won't stale the run).
+`qa-prep --scope` picks how much is verified. The **prose scan runs in full for every scope
+except `sources`** — there is no tag-based selection of prose, and no tag-based source tiering.
+The scopes differ only in how *sources* are tiered and filtered:
+
+- **`tiered`** (default) — a source earns a **deep** tier only when its title/URL matches a
+  volatility pattern; every other source gets a cheap liveness check. Prose scanned in full.
+- **`all`** — every source is deep. Prose scanned in full.
+- **`volatile`** — only volatility-matched sources are included at all (the rest are dropped),
+  each deep. Prose still scanned in full.
+- **`sources`** — sources tiered as in `tiered`, but prose scanning is skipped entirely, so
+  unrelated prose edits won't stale the run.
 
 ## What the scanner extracts
 
@@ -124,8 +131,10 @@ into a canonical internal value and the agent never improvises a supporting quot
 **input freshness** (the findings' input hashes + `qa_prep_version` match the work-list — any
 added/removed/changed input fails the run and tells you to re-`qa-prep`), **completeness /
 exactly-once** (every work-list item appears once, nothing fabricated), **well-formed tags**,
-**evidence present** (deep-tier findings — including `ok` — carry real `url`+`quote`+`fetched_at`;
-a deep `ok` with no support fails), **anchor uniqueness** (each prose anchor matches once),
+**evidence present** (every finding carries a real `url`+`fetched_at` — including an `ok`; a
+deep-tier finding additionally needs a real `quote`, so a deep `ok` with no support fails; an
+`internal` value is exempt, carrying none per `claim_class` above), **anchor uniqueness** (each
+prose anchor matches once),
 **date consistency** (tz-aware `verified_at`/`fetched_at` within the run window; a `[Volatile -
 verified <Month YYYY>]` tag's month matches), **status↔tag binding** (a `dead`/`unverifiable`
 must carry `[UNVERIFIED]`; a `changed`/`redirected` a canonical Volatile/UNVERIFIED tag), and
