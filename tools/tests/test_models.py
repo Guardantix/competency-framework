@@ -150,12 +150,18 @@ def test_load_kpis_missing_dora_note_fails_loud(tmp_path):
 
 
 def test_load_archetypes_missing_required_top_level_fails_loud(tmp_path):
-    # `model_name`/`intro` are required (no dataclass default): a *missing* key fails loud. (#98)
+    # `model_name`/`intro`/`archetypes` are required (no dataclass default): a *missing* key fails
+    # loud (#98). (`archetypes` already read direct pre-#98; pinned here for the same contract.)
     from competency_tools.models import load_archetypes
 
-    for omit in ("model_name", "intro"):
-        present = "intro: i\n" if omit == "model_name" else "model_name: M\n"
+    parts = {
+        "model_name": "model_name: M\n",
+        "intro": "intro: i\n",
+        "archetypes": "archetypes:\n  - {id: A-01, name: One}\n",
+    }
+    for omit in parts:
+        body = "".join(v for k, v in parts.items() if k != omit)
         p = tmp_path / "archetypes.yaml"
-        p.write_text(present + "archetypes:\n  - {id: A-01, name: One}\n", encoding="utf-8")
+        p.write_text(body, encoding="utf-8")
         with pytest.raises(KeyError, match=omit):
             load_archetypes(p)

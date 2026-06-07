@@ -135,13 +135,16 @@ def test_load_library_shapes():
 
 def test_load_library_missing_required_keys_fail_loud(tmp_path):
     # Required fields (no dataclass default) fail loud on a *missing* key (issue #98): the top-level
-    # `status`/`capabilities`, and each capability's `seeded_by`. `.get` is reserved for optional
-    # fields (definition, superseded_by, migrations, coverage_exclusions, ...). The trailing
-    # `or default` still coerces an explicit YAML null — see the explicit-null tests above.
+    # `status`/`capabilities`, and each capability's `id`/`name`/`seeded_by`. (`id`/`name` already
+    # read direct pre-#98; pinned here so the whole required-field contract is covered.) `.get` is
+    # reserved for optional fields (definition, superseded_by, migrations, coverage_exclusions, ...).
+    # The trailing `or default` still coerces an explicit YAML null — see the explicit-null tests.
     cases = {
-        "status": "capabilities: []\n",                                   # status omitted
-        "capabilities": "status: provisional\n",                          # capabilities omitted
-        "seeded_by": "status: provisional\ncapabilities:\n  - {id: CAP-x, name: X}\n",  # per-cap
+        "status": "capabilities: []\n",                                              # top-level
+        "capabilities": "status: provisional\n",                                     # top-level
+        "id": "status: provisional\ncapabilities:\n  - {name: X, seeded_by: []}\n",      # per-cap
+        "name": "status: provisional\ncapabilities:\n  - {id: CAP-x, seeded_by: []}\n",  # per-cap
+        "seeded_by": "status: provisional\ncapabilities:\n  - {id: CAP-x, name: X}\n",   # per-cap
     }
     for missing, body in cases.items():
         p = tmp_path / "lib.yaml"
@@ -166,11 +169,11 @@ def test_load_attestation_missing_required_keys_fail_loud(tmp_path):
 
 def test_load_anchor_manifest_missing_required_field_fails_loud(tmp_path):
     # Each per-source required field (no dataclass default) fails loud on a *missing* key (#98):
-    # source_url/version/accessed/raw/sha256/generated. `id_col`/`name_col` (dataclass defaults)
-    # stay optional.
+    # id/source_url/version/accessed/raw/sha256/generated. (`id` already read direct pre-#98; pinned
+    # here for the same contract.) `id_col`/`name_col` (dataclass defaults) stay optional.
     base = {"id": "onet", "source_url": "u", "version": "1", "accessed": "2026-05-30",
             "raw": "r", "sha256": "s", "generated": "g"}
-    for missing in ("source_url", "version", "accessed", "raw", "sha256", "generated"):
+    for missing in ("id", "source_url", "version", "accessed", "raw", "sha256", "generated"):
         incomplete = {k: v for k, v in base.items() if k != missing}
         p = tmp_path / "manifest.yaml"
         p.write_text(yaml.safe_dump({"sources": [incomplete]}), encoding="utf-8")
