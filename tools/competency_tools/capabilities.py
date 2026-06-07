@@ -83,13 +83,17 @@ def _anchor(raw: dict | None) -> Anchor:
 
 def load_library(path: Path) -> CapabilityLibrary:
     raw = load_yaml_mapping(path)
-    # `or <default>` throughout (not `.get(k, default)`): `.get` fills only a *missing* key, so a
-    # present `key:` (explicit YAML null) leaks None — into a str field (renders "None") or a list
-    # comprehension (`for ... in None` raises). The `or` idiom coerces both cases; see issue #83.
+    # `or <default>` (not `.get(k, default)`): `.get` fills only a *missing* key, so a present
+    # `key:` (explicit YAML null) leaks None — into a str field (renders "None") or a list
+    # comprehension (`for ... in None` raises). The `or` idiom coerces both; see issue #83.
+    # EXCEPTION: `state` (like `anchor.status`) is a validated enum matched with `== "active"` /
+    # `== "superseded"`, so it keeps `.get(k, default)` — a non-null falsy ("" / false) must be
+    # preserved (and excluded from `.active`), not coerced to "active" where it would slip past
+    # the active/Tier gates with no enum guard to catch it (per Codex review).
     caps = [
         Capability(
             id=c["id"],
-            state=c.get("state") or "active",
+            state=c.get("state", "active"),
             name=c["name"],
             definition=c.get("definition") or "",
             anchor=_anchor(c.get("anchor")),

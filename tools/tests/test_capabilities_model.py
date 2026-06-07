@@ -17,25 +17,45 @@ def test_load_library_null_status_defaults_provisional(tmp_path):
 
 
 def test_load_library_explicit_null_scalar_fields(tmp_path):
-    # A capability's scalar `state`/`definition` used `.get(k, default)`, which leaks None on an
-    # explicit null (issue #83); they must fall back to their non-None defaults, and null
-    # `seeded_by` must read as [], not crash `for ... in None`. (anchor.status is deliberately
-    # NOT coerced here — it's a validated enum that must reach A3; see _anchor.)
+    # A capability's display `definition` used `.get(k, default)`, which leaks None on an explicit
+    # null (issue #83); it must fall back to "" (not None), and null `seeded_by` must read as [],
+    # not crash `for ... in None`. (`state`/`anchor.status` are deliberately excluded — see
+    # test_load_library_state_falsy_is_preserved_not_coerced.)
     p = tmp_path / "lib.yaml"
     p.write_text(
         "status: provisional\n"
         "capabilities:\n"
         "  - id: CAP-x\n"
         "    name: X\n"
-        "    state:\n"
         "    definition:\n"
         "    seeded_by:\n",
         encoding="utf-8",
     )
     cap = load_library(p).capabilities[0]
-    assert cap.state == "active"           # explicit null -> default, not None
-    assert cap.definition == ""
+    assert cap.definition == ""            # explicit null -> default, not None
     assert cap.seeded_by == []             # explicit null -> [], not None
+
+
+def test_load_library_state_falsy_is_preserved_not_coerced(tmp_path):
+    # `state` is a validated enum matched with `== "active"` / `== "superseded"` and has NO enum
+    # guard, so a non-null falsy ("" / false) must be PRESERVED (and stay out of `.active`) rather
+    # than coerced to "active" — otherwise a malformed capability would slip past the active/Tier
+    # gates (Codex review). Only display strings/lists get the `or default` null-coercion.
+    p = tmp_path / "lib.yaml"
+    p.write_text(
+        "status: provisional\n"
+        "capabilities:\n"
+        '  - {id: CAP-blank, name: A, state: ""}\n'
+        "  - {id: CAP-null, name: B, state: null}\n"
+        "  - {id: CAP-ok, name: C}\n",   # state omitted -> default "active"
+        encoding="utf-8",
+    )
+    lib = load_library(p)
+    by_id = {c.id: c for c in lib.capabilities}
+    assert by_id["CAP-blank"].state == ""      # non-null falsy preserved, NOT "active"
+    assert by_id["CAP-null"].state is None     # explicit null preserved, NOT "active"
+    assert by_id["CAP-ok"].state == "active"   # missing key -> default
+    assert [c.id for c in lib.active] == ["CAP-ok"]  # malformed states excluded from .active
 
 
 def test_load_library_explicit_null_top_level_lists(tmp_path):
