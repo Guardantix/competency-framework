@@ -4,16 +4,7 @@ import re as _re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import yaml
-
-
-def _load(path: Path) -> dict:
-    # Honor the -> dict contract for every root shape. A bare `or {}` only coerces an empty/None doc;
-    # a YAML root that is a list or scalar (a hand-edit like a file starting `- ...`) is truthy and
-    # would pass through, so callers' `raw.get(...)` AttributeError before any validator runs. Coercing
-    # a non-mapping root to {} makes the loaders surface a clean validation failure instead.
-    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
-    return raw if isinstance(raw, dict) else {}
+from ._yamlio import load_yaml_mapping
 
 
 def _str(v) -> str:
@@ -88,7 +79,7 @@ def _anchor(raw: dict | None) -> Anchor:
 
 
 def load_library(path: Path) -> CapabilityLibrary:
-    raw = _load(path)
+    raw = load_yaml_mapping(path)
     caps = [
         Capability(
             id=c["id"],
@@ -126,7 +117,7 @@ class SfiaAttestation:
 
 
 def load_attestation(path: Path) -> SfiaAttestation:
-    raw = _load(path)
+    raw = load_yaml_mapping(path)
     if "sfia" not in raw:
         raise ValueError(f"missing top-level 'sfia' key in {path}")
     s = raw["sfia"]
@@ -148,7 +139,7 @@ class OnetRegistry:
 def load_onet_registry(path: Path) -> OnetRegistry:
     if not Path(path).exists():
         return OnetRegistry()
-    raw = _load(path)
+    raw = load_yaml_mapping(path)
     return OnetRegistry(elements={e["id"]: e["title"] for e in raw.get("elements", [])})
 
 
@@ -168,7 +159,7 @@ class AnchorManifestSource:
 def load_anchor_manifest(path: Path) -> list[AnchorManifestSource]:
     if not Path(path).exists():
         return []
-    raw = _load(path)
+    raw = load_yaml_mapping(path)
     return [
         AnchorManifestSource(
             id=s["id"], source_url=s.get("source_url", ""), version=str(s.get("version", "")),

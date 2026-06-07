@@ -42,3 +42,22 @@ def test_load_archetypes():
     assert a.archetypes[0].name == "The Builder"
     assert a.archetypes[0].source_key == "itil-4"
     assert a.archetypes[1].source_key == ""  # optional, defaults empty
+
+
+def test_load_archetypes_explicit_null_falls_back_to_default(tmp_path):
+    # An explicit YAML null on an optional string field must filter to the dataclass default
+    # ("") rather than overriding it with None (which would render the literal "None"). Mirrors
+    # load_kpis' maturity-null handling; guards load_archetypes' formerly-missing null drop.
+    from competency_tools.models import load_archetypes
+
+    p = tmp_path / "archetypes.yaml"
+    p.write_text(
+        "model_name: M\n"
+        "intro: i\n"
+        "archetypes:\n"
+        "  - {id: A-01, name: One, definition: null, source_key: null}\n",
+        encoding="utf-8",
+    )
+    a = load_archetypes(p)
+    assert a.archetypes[0].definition == ""   # explicit null -> filtered to default
+    assert a.archetypes[0].source_key == ""

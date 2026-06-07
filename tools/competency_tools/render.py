@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from ._yamlio import merge_cfg
 from .models import CrosswalkCell, Crosswalks, Sources
 
 # The canonical crosswalk format (issue #42: all roles use "## N)" h2 section
@@ -78,11 +79,10 @@ def _terminate_title(title: str) -> str:
 
 
 def render_references(sources: Sources, ref_cfg: dict | None = None) -> str:
-    # Drop explicit YAML nulls from the role's references block so they fall back to the
-    # typed defaults above rather than overriding them with None (e.g. a `group_heading_blanks:
-    # null` would otherwise reach `[""] * None`). A `.get(key, default)` would NOT help here:
-    # the key is still present (value None) after the merge. Mirrors load_crosswalks.
-    cfg = {**_DEFAULT_REF, **{k: v for k, v in (ref_cfg or {}).items() if v is not None}}
+    # merge_cfg drops the role block's nulls so e.g. a `group_heading_blanks: null` falls back to
+    # the typed default rather than reaching `[""] * None`. (.get(k, default) would not help — the
+    # key is still present with value None after the role's block is supplied.)
+    cfg = merge_cfg(_DEFAULT_REF, ref_cfg)
     tmpl, grouped = cfg["entry_template"], cfg["grouped"]
     lines = [cfg["section_heading"], "", sources.intro]
     n = 0
@@ -221,9 +221,9 @@ def render_crosswalks(cw: Crosswalks, comp_names: dict[str, str], cfg: dict | No
     are dropped so they add no blank lines; the literal `tag` (coo/cpo) overrides the
     generated builder. Citation keys are mapped to numbers by the caller (apply_citations).
     """
-    # Top-level keys are a shallow merge over the cio defaults (drop YAML nulls so an
-    # explicit `key: null` falls back to the default rather than overriding it with None).
-    cfg = {**_DEFAULT_CROSSWALKS, **{k: v for k, v in (cfg or {}).items() if v is not None}}
+    # Top-level keys are a shallow merge over the cio defaults (merge_cfg drops the role block's
+    # nulls so an explicit `key: null` falls back to the default rather than overriding it).
+    cfg = merge_cfg(_DEFAULT_CROSSWALKS, cfg)
     # confidence_display is merged PER KEY over the default, so a role overriding just one
     # confidence label (or none) keeps the others' display rather than dropping omitted
     # keys to the raw enum. The full-map roles (cto/cpo/ciso) are unaffected — they supply

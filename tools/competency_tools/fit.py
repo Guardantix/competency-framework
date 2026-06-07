@@ -9,7 +9,7 @@ from typing import Any
 
 import yaml
 
-from .capabilities import _load  # shared yaml.safe_load(...) or {} — single source, avoids drift
+from ._yamlio import load_yaml_mapping
 
 _SLUG = re.compile(r"^[a-z0-9]([a-z0-9-]*[a-z0-9])?$")
 _ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -78,7 +78,7 @@ class Ladder:
 
 
 def load_ladder(path: Path) -> Ladder:
-    raw = _load(path)
+    raw = load_yaml_mapping(path)
     level_rows, mal_levels = _rows(raw.get("ladder"))
     levels = [
         LadderLevel(level=_to_level(lvl.get("level")), name=str(lvl.get("name") or ""),
@@ -125,7 +125,7 @@ class DemandMatrix:
 
 
 def load_demand(path: Path) -> DemandMatrix:
-    raw = _load(path)
+    raw = load_yaml_mapping(path)
     role_rows, mal_roles = _rows(raw.get("roles"))
     roles = []
     for r in role_rows:
@@ -255,7 +255,7 @@ class Profile:
 
 
 def load_profile(path: Path) -> Profile:
-    raw = _load(path)
+    raw = load_yaml_mapping(path)
     # A non-mapping `profile:` header (`profile: tester`, `profile: [tester]`) is truthy, so `or {}`
     # would not catch it and `p.get(...)` would traceback before F5 runs. Coerce + flag it so F5 names
     # the structural problem cleanly. An explicit null header (None) is the legit empty case, not malformed.

@@ -3,11 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import yaml
-
-
-def _load(path: Path) -> dict:
-    return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+from ._yamlio import drop_nulls, load_yaml_mapping
 
 
 @dataclass
@@ -84,14 +80,11 @@ class Sources:
 
 
 def load_sources(path: Path) -> Sources:
-    raw = _load(path)
+    raw = load_yaml_mapping(path)
     groups = [
         SourceGroup(
             name=g["name"],
-            # Drop explicit YAML nulls so an e.g. `marker: null` falls back to the typed
-            # default ("") instead of overriding it with None (which would render the
-            # literal "None" via the §14 entry template). Mirrors load_crosswalks.
-            sources=[Source(**{k: v for k, v in src.items() if v is not None}) for src in g["sources"]],
+            sources=[Source(**drop_nulls(src)) for src in g["sources"]],
         )
         for g in raw["groups"]
     ]
@@ -129,10 +122,10 @@ class KpiRegistry:
 
 
 def load_kpis(path: Path) -> KpiRegistry:
-    raw = _load(path)
+    raw = load_yaml_mapping(path)
     return KpiRegistry(
         dora_note=raw.get("dora_note", ""),
-        metrics=[Metric(**{k: v for k, v in m.items() if v is not None}) for m in raw["metrics"]],
+        metrics=[Metric(**drop_nulls(m)) for m in raw["metrics"]],
         worked_example_suggestions=raw.get("worked_example_suggestions", []),
     )
 
@@ -163,16 +156,10 @@ class Competencies:
 
 
 def load_competencies(path: Path) -> Competencies:
-    raw = _load(path)
-    # Drop explicit YAML nulls so an e.g. `maps_to: null` falls back to the typed default
-    # (empty list) instead of overriding it with None — `list(c.maps_to)` at the usage
-    # sites would otherwise crash. Mirrors load_crosswalks.
+    raw = load_yaml_mapping(path)
     return Competencies(
-        domains=[Domain(**{k: v for k, v in d.items() if v is not None}) for d in raw["domains"]],
-        competencies=[
-            Competency(**{k: v for k, v in c.items() if v is not None})
-            for c in raw["competencies"]
-        ],
+        domains=[Domain(**drop_nulls(d)) for d in raw["domains"]],
+        competencies=[Competency(**drop_nulls(c)) for c in raw["competencies"]],
     )
 
 
@@ -215,7 +202,9 @@ class Crosswalks:
 
 
 def load_crosswalks(path: Path) -> Crosswalks:
-    raw = _load(path)
+    raw = load_yaml_mapping(path)
+    # Pass only the present, non-null optional keys so each CrosswalkTable default
+    # (note_column/note_header/full_coverage/postamble) is declared once, on the dataclass.
     tables = [
         CrosswalkTable(
             id=t["id"],
@@ -223,13 +212,9 @@ def load_crosswalks(path: Path) -> Crosswalks:
             target_header=t["target_header"],
             preamble=t["preamble"],
             load_bearing=t["load_bearing"],
-            note_column=t.get("note_column", True),
-            note_header=t.get("note_header", "Note"),
-            full_coverage=t.get("full_coverage", True),
-            postamble=t.get("postamble", ""),
-            # Drop explicit YAML nulls so they fall back to the typed default ("")
-            # instead of a None overriding it and crashing render/validate.
-            cells=[CrosswalkCell(**{k: v for k, v in c.items() if v is not None}) for c in t["cells"]],
+            cells=[CrosswalkCell(**drop_nulls(c)) for c in t["cells"]],
+            **drop_nulls({k: t.get(k) for k in
+                          ("note_column", "note_header", "full_coverage", "postamble")}),
         )
         for t in raw["tables"]
     ]
@@ -257,9 +242,9 @@ class Archetypes:
 
 
 def load_archetypes(path: Path) -> Archetypes:
-    raw = _load(path)
+    raw = load_yaml_mapping(path)
     return Archetypes(
         model_name=raw.get("model_name", ""),
         intro=raw.get("intro", ""),
-        archetypes=[Archetype(**a) for a in raw["archetypes"]],
+        archetypes=[Archetype(**drop_nulls(a)) for a in raw["archetypes"]],
     )
