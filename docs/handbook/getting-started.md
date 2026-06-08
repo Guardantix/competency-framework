@@ -31,18 +31,20 @@ renders on github.com too (where wiki-links do not work — that is why the root
 ## 3. Set up the Python toolchain
 
 The toolchain lives in `tools/` as the `competency_tools` package. It targets **Python
-3.11+** and has one runtime dependency (PyYAML); `make check` additionally needs `pytest`
-and `ruff`.
+3.11+** and has two runtime dependencies — PyYAML and `markdown-it-py` (the renderer behind
+`competency publish`); `make check` additionally needs `pytest` and `ruff`.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate   # optional but recommended
-pip install pyyaml pytest ruff
+pip install pyyaml 'markdown-it-py==4.2.0' pytest ruff
 ```
 
 No build or install step is required — the CLI runs as a module from the `tools/` directory
 (`python3 -m competency_tools.cli …`), and pytest is configured to find the package via
-`pythonpath = ["."]`. (An editable install, `pip install -e tools`, is optional and pulls in
-PyYAML for you.)
+`pythonpath = ["."]`. `markdown-it-py` is pinned to `==4.2.0` to match the byte-exact published
+HTML — the oracle test asserts the renderer version, so an unpinned install can fail `make check`.
+(An editable install, `pip install -e tools`, is optional and pulls in both runtime dependencies
+at their pinned versions for you.)
 
 > **Where to run things.** Run `make` targets from the **repository root** — the `Makefile`
 > lives there and each target `cd`s into `tools/` for you. Run the bare CLI
@@ -92,6 +94,7 @@ any of `cio cto cpo ciso coo caio`.
 | Command | What it does |
 |---|---|
 | `make render ROLE=<role>` | spine + prose → `output/` three parts + `_shared/` views |
+| `make publish ROLE=<role>` | `output/` three parts → one board-ready themed HTML at `published/<role>-framework.html` |
 | `make check ROLE=<role>` | pytest + ruff + audit + facts check + fit validate (the verification gate) |
 | `make audit ROLE=<role>` | integrity audit only |
 | `make facts` | validate the shared-facts library (repo-wide) |
