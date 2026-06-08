@@ -25,6 +25,9 @@ branch:
   `output/` (and the `_shared/*.md` views) so `output/` never lags its inputs. For roles that
   carry them, also update `_scratch/_orchestrator-notes.md`, `_dispatch-prompts.md`, and
   `output/_RUN-SUMMARY.md`.
+- After any **`output/`** or **`assets/theme.css`** change → re-publish (`competency publish
+  <role>` / `make publish ROLE=<role>`) so the committed board HTML (`published/*.html`) never
+  lags its inputs (the publish byte-oracle in `make check` fails on un-republished drift).
 - Edit the **prompt** core or a delta → re-run `competency prompt <role>` so the assembled
   `prompts/<role>-framework.md` matches (the byte-oracle test enforces this).
 - Change **behavior, commands, or architecture** → update `CLAUDE.md` and the affected

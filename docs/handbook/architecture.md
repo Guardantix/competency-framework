@@ -46,6 +46,11 @@ flowchart TD
     render --> parts["output/ — 3 parts<br/>Part 1 §1-4 · Part 2 §5-7 · Part 3 §8-14 + Limitations"]
     render --> shared["_shared/*.md<br/>locked contract views (regenerated)"]
 
+    theme["assets/theme.css<br/>(swappable brand seam)"]
+    parts --> pub["competency publish {role}"]
+    theme --> pub
+    pub --> html["published/{role}-framework.html<br/>(self-contained themed HTML)"]
+
     spine -. "maps_to" .-> caps["capabilities/<br/>role-agnostic capability library<br/>(SFIA 9 / O*NET anchored)"]
 
     facts["facts/facts-library.yaml<br/>shared cross-role facts + source metadata"]
@@ -105,6 +110,31 @@ The audit exists because the parts hold together by cross-file referential integ
 The integrity rules behind these invariants — never fabricate a source, cite only from the
 locked list, never rename a locked ID, the DORA disambiguation, the Crosswalk Integrity
 Protocol — are covered in [[methodology]].
+
+## The publish layer (presentation)
+
+`competency publish <role>` (a.k.a. `make publish ROLE=<role>`, or `publish all` /
+`make publish-all` for all six) reads the role's already-rendered `output/*.md` parts and
+`tools/competency_tools/assets/theme.css`, and writes
+`<role>-framework/published/<role>-framework.html` — one self-contained, themed, printable
+HTML5 document per seat. **Packaging only** — no framework content is generated or changed.
+
+The render oracle (`inputs → output/`) and the publish oracle (`output/ → published/`) compose
+to certify the full pipeline: `inputs → published/`.
+
+Key properties:
+
+- **Byte-deterministic.** No wall-clock; `markdown-it-py==4.2.0` exact-pinned. The
+  `test_publish_oracle.py` test re-runs `publish_role` for all six roles and asserts
+  byte-equality with the committed `published/*.html` via `git diff --exit-code`. This oracle
+  runs inside `make check`'s pytest — no separate gate wiring.
+- **Stitch boundary.** Each part's legacy banner is stripped at the first `## N)` heading
+  (issue-#42 convention); the banner type is validated against a chrome allowlist and the
+  exact discarded text is pinned per role/part in `tools/tests/fixtures/published_prefixes/`.
+- **Theme seam.** `assets/theme.css` is the single swappable brand file, inlined at publish;
+  nothing in `publish.py` hardcodes presentation.
+
+Full treatment in [[publishing]].
 
 ## 2. The prompt engine
 

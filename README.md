@@ -54,6 +54,9 @@ prose/*.md         long-form section drafts, cited by source key
         ▼  render
 output/*.md        the three board-ready parts        ← deliverable
 _shared/*.md       the locked contract views          ← regenerated, never drift
+        │
+        ▼  publish
+published/*.html   one self-contained, themed HTML per role   ← packaged deliverable
 ```
 
 The master research prompt that *generates* a role is itself assembled from a shared
@@ -80,23 +83,29 @@ drift, token resolution, and `used_by` consistency). The field-level schema is i
 [data model](docs/handbook/data-model.md); the subsystem overview is in
 [architecture](docs/handbook/architecture.md).
 
-## The two real commands
+## The key commands
 
-There is no build step and no application to run. Two operations matter, both via `make`
-from the **repository root** (the `Makefile` `cd`s into `tools/` for you), or the
-`competency` CLI run directly from `tools/`:
+There is no build step and no application to run. The key operations, all via `make` from the
+**repository root** (the `Makefile` `cd`s into `tools/` for you), or the `competency` CLI run
+directly from `tools/`:
 
 ```bash
-make render ROLE=cio    # spine + prose  ->  output/ three parts + _shared/ views
-make check  ROLE=cio    # pytest + ruff + audit + facts + fit  (the local verification path)
+make render  ROLE=cio    # spine + prose  ->  output/ three parts + _shared/ views
+make check   ROLE=cio    # pytest + ruff + audit + facts + fit  (the local verification path)
+make publish ROLE=cio    # output/*.md  ->  published/<role>-framework.html
+make publish-all         # publish all six roles
 ```
 
 - **`make render ROLE=<role>`** regenerates a role's `output/` (and the `_shared/` contract
   views) from its spine and prose, resolving the `{{fact:…}}` tokens from the shared
   [facts library](#the-shared-facts-layer) on the way.
-- **`make check ROLE=<role>`** runs the full local verification: the pytest suite, `ruff`,
-  the integrity `audit`, the shared-`facts check`, and the public scoring-model `fit validate`.
-  **There is no test CI** — `make check` is the gate.
+- **`make check ROLE=<role>`** runs the full local verification: the pytest suite (including
+  the publish byte-oracle), `ruff`, the integrity `audit`, the shared-`facts check`, and the
+  public scoring-model `fit validate`. **There is no test CI** — `make check` is the gate.
+- **`make publish ROLE=<role>`** (or `make publish-all`) packages the committed `output/*.md`
+  into one self-contained, themed HTML at `<role>-framework/published/<role>-framework.html`.
+  Packaging only — no framework content is changed. After editing and re-rendering, re-publish
+  in the same branch before opening a PR.
 
 See [getting started](docs/handbook/getting-started.md) for setup and
 [tooling](docs/handbook/tooling.md) for the full command reference.
@@ -110,6 +119,7 @@ See [getting started](docs/handbook/getting-started.md) for setup and
   prose/*.md             long-form section drafts
   _shared/*.md           rendered locked contracts (competencies, kpi-registry, sources, style, …)
   output/*.md            the three rendered board parts + _RUN-SUMMARY.md
+  published/*.html       the self-contained themed HTML (generated; do not hand-edit)
 capabilities/            the role-agnostic capability library (SFIA 9 / O*NET anchored)
 facts/
   facts-library.yaml     shared cross-role facts + shared source metadata ({{fact:…}} tokens)

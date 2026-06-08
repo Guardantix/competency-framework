@@ -107,8 +107,12 @@ make audit    ROLE=<role>     # static integrity
 make capabilities ROLE=<role>                            # Tier A + B (stable)
 make facts                    # shared-facts library gate (if the role touches facts/)
 make check    ROLE=<role>     # pytest + ruff + audit + facts check + fit validate (the gate)
+make publish  ROLE=<role>     # produce published/<role>-framework.html
 cd tools && python3 -m competency_tools.cli validate <role>   # spine schema (from tools/)
 ```
+
+Commit the generated `published/<role>-framework.html` — the publish byte-oracle is
+parametrised over `ROLES`, so a new role without a committed published file fails `make check`.
 
 Then run the live half ([[research-qa]]) to re-verify the new role's external claims. Per
 the staleness rule (see [[contributing]]), update `CLAUDE.md`, the relevant handbook notes,
