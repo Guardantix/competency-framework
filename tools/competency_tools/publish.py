@@ -6,10 +6,10 @@ and writes are confined to publish_role, the same read/assemble/write seam rende
 """
 from __future__ import annotations
 
-import hashlib  # noqa: F401
+import hashlib
 import re
 from dataclasses import dataclass
-from html import escape  # noqa: F401
+from html import escape
 from pathlib import Path
 
 from markdown_it import MarkdownIt
@@ -176,3 +176,35 @@ def prepare_part(markdown: str, *, index: int, total: int, filename: str,
     nums = [n for n, _, _ in sections]
     return PreparedPart(index, total, _label_from_filename(filename),
                         min(nums), max(nums), f"part-{index}", tokens, env, sections, prefix)
+
+
+# The note the heterogeneous part banners already state — authored once here (never parsed from a
+# banner). The C-…/M-…/[n] glyphs use … and a literal "n" (not digits) so the M2 cross-ref linker
+# and the anchor audit never mistake them for real C-NN/M-NN/[n] reference tokens.
+_COVER_NOTE = ("This framework is delivered as three parts that form one document. "
+               "Competency IDs (C-…), KPI IDs (M-…), and citations ([n]) are consistent across "
+               "all three parts.")
+
+
+def _pin(data: bytes) -> str:
+    """SHA-256[:12] of bytes — the exact provenance idiom fit run already uses."""
+    return hashlib.sha256(data).hexdigest()[:12]
+
+
+def build_cover(rc: RoleConfig, pins: list[tuple[str, str]]) -> str:
+    """The deterministic cover: role.yaml's title/version/date + the provenance pins. The sole
+    <h1>. No wall-clock — the date is the framework's authored date (spec §3.2/D8)."""
+    items = "\n".join(
+        f'    <li><code>{escape(name)}</code> <span class="pin">{escape(h)}</span></li>'
+        for name, h in pins
+    )
+    return (
+        '<header class="cover">\n'
+        f'  <h1>{escape(rc.title)}</h1>\n'
+        f'  <p class="version">{escape(rc.version)} · {escape(rc.date)}</p>\n'
+        f'  <p class="note">{escape(_COVER_NOTE)}</p>\n'
+        '  <ul class="provenance">\n'
+        f'{items}\n'
+        '  </ul>\n'
+        '</header>'
+    )

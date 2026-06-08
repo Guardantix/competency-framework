@@ -1,9 +1,14 @@
+import hashlib
+
 import markdown_it
 import pytest
 
+from competency_tools.config import load_role
 from competency_tools.publish import (
     _MD_VERSION,
+    _pin,
     _unique,
+    build_cover,
     md_to_tokens,
     prepare_part,
     render_tokens,
@@ -11,6 +16,7 @@ from competency_tools.publish import (
     split_banner,
     validate_prefix,
 )
+from tests.conftest import make_role
 
 
 def test_renderer_version_is_pinned():
@@ -140,3 +146,28 @@ def test_prepare_part_demotion_levels():
 
 def tokens_text(prepared, open_index):
     return prepared.body_tokens[open_index + 1].content
+
+
+def test_build_cover_is_deterministic_and_uses_role_date(tmp_path):
+    role_yaml = make_role(tmp_path, id="t", title="The T Framework", version="v2.0", date="2026-01-15")
+    rc = load_role(role_yaml)
+    pins = [("part1.md", "aaaaaaaaaaaa"), ("theme.css", "bbbbbbbbbbbb")]
+    a = build_cover(rc, pins)
+    b = build_cover(rc, pins)
+    assert a == b                                   # same inputs -> same bytes
+    assert "<h1>The T Framework</h1>" in a
+    assert "v2.0 · 2026-01-15" in a                 # role.yaml's authored date, never "today"
+    assert "aaaaaaaaaaaa" in a and "bbbbbbbbbbbb" in a  # provenance pins present
+    assert "<header class=\"cover\">" in a
+
+
+def test_build_cover_escapes_html_special_chars(tmp_path):
+    # Cover fields are escaped (defense-in-depth; acceptance #2): a title with &/<> must not leak raw.
+    rc = load_role(make_role(tmp_path, id="s", title="CTO & <CISO>", version="v1", date="2026-01-01"))
+    out = build_cover(rc, [("p1.md", "a" * 12)])
+    assert "CTO &amp; &lt;CISO&gt;" in out
+    assert "CTO & <CISO>" not in out
+
+
+def test_pin_is_sha256_first12():
+    assert _pin(b"hello") == hashlib.sha256(b"hello").hexdigest()[:12]
