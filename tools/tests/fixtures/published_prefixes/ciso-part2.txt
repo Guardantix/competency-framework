@@ -1,0 +1,10 @@
+# World-Class CISO Competency Framework
+
+**Version:** v1.0  |  **Date:** 2026-05-29
+
+**Part 2 of 3: Assessment and Metrics (Sections 5 to 7)**
+
+Part 2 of three. Section 7 is the single source of truth for all metric IDs (M-01 to M-29) referenced throughout Parts 1 and 3.
+
+---
+

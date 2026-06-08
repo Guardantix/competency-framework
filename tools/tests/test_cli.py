@@ -65,3 +65,16 @@ def test_kpi_maturity_problems_flags_unknown_and_accepts_valid():
     assert "Bogus" in probs[0]
     assert "maturity" in probs[0]
     assert kpi_maturity_problems([m_emerging, m_empty]) == []
+
+
+def test_cli_publish_single_role_writes_file():
+    r = cli_run("publish", "cio")
+    assert r.returncode == 0, r.stderr
+    assert "published cio-framework/published/cio-framework.html" in r.stdout
+
+
+def test_cli_publish_all_publishes_six():
+    r = cli_run("publish", "all")
+    assert r.returncode == 0, r.stderr
+    for role in ("cio", "cto", "cpo", "ciso", "coo", "caio"):
+        assert f"{role}-framework.html" in r.stdout

@@ -31,6 +31,8 @@ This handbook serves three audiences with cross-linked notes:
   the Part 1/2/3 cross-file invariants.
 - [[tooling]] — the full `competency` CLI + `make` command reference; the real verification
   path. Supersedes `tools/README.md`.
+- [[publishing]] — the `publish` presentation layer: `output/*.md → published/*.html`,
+  document anatomy, the stitch boundary, determinism, and the drift gate.
 - [[contributing]] — branch/PR discipline, the "staleness is the branch's job" rule, git
   conventions, `ruff` + pre-commit, the CI caveat.
 

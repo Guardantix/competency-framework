@@ -23,6 +23,7 @@ term_rules: []
 parts:
   - file: caio-framework-part1-role-framework-and-crosswalks.md
     banner_id: part1
+    label: "Role, Framework and Crosswalks"
     prose: [sections1-3, section4-domainsAB, section4-domainsCD, "§5:crosswalks"]
     normalize: []
   - file: caio-framework-part2-assessment-and-metrics.md
@@ -31,6 +32,7 @@ parts:
     normalize: []
   - file: caio-framework-part3-plans-toolkits-references.md
     banner_id: part3
+    label: "Plans, Toolkits and References"
     prose: [sections9-14, "§15:generated", limitations]
     normalize: []
 banners:

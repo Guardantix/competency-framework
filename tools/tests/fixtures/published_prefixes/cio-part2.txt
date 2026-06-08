@@ -1,0 +1,7 @@
+# The World-Class CIO Competency Framework
+## Part 2 of 3: Assessment and Metrics (Sections 5 to 7)
+
+Version v1.0. Date 2026-05-29. Section 7 is the single source of truth for every metric (M-01 to M-31) referenced by ID elsewhere in the report.
+
+---
+

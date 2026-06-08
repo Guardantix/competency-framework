@@ -1,0 +1,10 @@
+# World-Class CISO Competency Framework
+
+**Version:** v1.0  |  **Date:** 2026-05-29
+
+**Part 3 of 3: Plans, Toolkits and References (Sections 8 to 14, plus the Limitations note)**
+
+Part 3 of three. Section 14 lists every source cited across all three parts; the closing Limitations and Confidence note states what to verify before board use.
+
+---
+

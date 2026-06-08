@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World-Class Chief Product Officer (CPO) Competency Framework — v1.0</title>
+<style>
+/* Restrained, print-aware board theme. Inlined at publish; the single file a future brand layer
+   replaces. System font stacks only (no web-font fetch -> self-contained + deterministic).
+   Keep this file free of literal C-NN / M-NN / [n] patterns so the anchor audit never mistakes a
+   selector for a reference token. */
+:root {
+  --ink: #1a1a1a;
+  --muted: #555;
+  --rule: #d0d0d0;
+  --accent: #2a4d69;
+  --measure: 50rem;
+}
+* { box-sizing: border-box; }
+body {
+  color: var(--ink);
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+}
+main, .cover, .toc { max-width: var(--measure); margin: 0 auto; padding: 0 1.5rem; }
+h1, h2, h3, h4, h5, h6 {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.25;
+  color: var(--accent);
+}
+.cover { text-align: center; padding-top: 4rem; padding-bottom: 3rem; border-bottom: 2px solid var(--rule); }
+.cover h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+.cover .version { color: var(--muted); font-size: 1.1rem; }
+.cover .note { color: var(--muted); font-size: 0.95rem; max-width: 36rem; margin: 1.5rem auto; }
+.cover .provenance { list-style: none; padding: 0; font-size: 0.75rem; color: var(--muted); }
+.cover .provenance code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.cover .provenance .pin { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.toc { padding-top: 2rem; padding-bottom: 1rem; }
+.toc .toc-title {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em;
+  font-size: 0.9rem;
+}
+.toc ul { list-style: none; padding-left: 1rem; }
+.toc a { color: var(--ink); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.part-title { border-bottom: 1px solid var(--rule); padding-bottom: 0.3rem; margin-top: 2.5rem; }
+.part-title .sec-span { color: var(--muted); font-weight: 400; font-size: 0.8em; }
+table { border-collapse: collapse; width: 100%; font-size: 0.85rem; margin: 1rem 0; }
+th, td { border: 1px solid var(--rule); padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+th { background: #f0f3f5; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+a { color: var(--accent); }
+@page { size: A4; margin: 2cm 1.8cm; }
+@media print {
+  .part { break-before: page; }
+  tr, h1, h2, h3 { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  .toc a, main a { text-decoration: none; color: var(--ink); }
+}
+</style>
+</head>
+<body>
+<header class="cover">
+  <h1>World-Class Chief Product Officer (CPO) Competency Framework</h1>
+  <p class="version">v1.0 · 2026-05-29</p>
+  <p class="note">This framework is delivered as three parts that form one document. Competency IDs (C-…), KPI IDs (M-…), and citations ([n]) are consistent across all three parts.</p>
+  <ul class="provenance">
+    <li><code>cpo-framework-part1-framework-and-crosswalks.md</code> <span class="pin">b918142d7eb9</span></li>
+    <li><code>cpo-framework-part2-assessment-and-metrics.md</code> <span class="pin">3557fd232a41</span></li>
+    <li><code>cpo-framework-part3-plans-toolkits-references.md</code> <span class="pin">66b5297cb76f</span></li>
+    <li><code>theme.css</code> <span class="pin">2e699594b196</span></li>
+  </ul>
+</header>
+<nav class="toc">
+  <p class="toc-title">Contents</p>
+  <ul>
+    <li><a href="#part-1">Part 1 of 3 — Framework and Crosswalks</a>
+      <ul>
+        <li><a href="#1-cover-and-snapshot">1) Cover and Snapshot</a></li>
+        <li><a href="#2-executive-summary">2) Executive Summary</a></li>
+        <li><a href="#3-cpo-competency-framework">3) CPO Competency Framework</a></li>
+        <li><a href="#4-crosswalk-tables">4) Crosswalk Tables</a></li>
+      </ul>
+    </li>
+    <li><a href="#part-2">Part 2 of 3 — Assessment and Metrics</a>
+      <ul>
+        <li><a href="#5-assessment-rubric-and-self-diagnostics">5) Assessment Rubric and Self-Diagnostics</a></li>
+        <li><a href="#6-interview-reflection-question-bank">6) Interview / Reflection Question Bank</a></li>
+        <li><a href="#7-kpi-okr-and-formulas-library">7) KPI/OKR and Formulas Library</a></li>
+      </ul>
+    </li>
+    <li><a href="#part-3">Part 3 of 3 — Plans, Toolkits and References</a>
+      <ul>
+        <li><a href="#8-90-180-day-capability-plan">8) 90/180-Day Capability Plan</a></li>
+        <li><a href="#9-operating-model-patterns-and-benchmarks">9) Operating Model Patterns and Benchmarks</a></li>
+        <li><a href="#10-sector-and-geography-modifiers">10) Sector and Geography Modifiers</a></li>
+        <li><a href="#11-board-and-executive-engagement-toolkit">11) Board and Executive Engagement Toolkit</a></li>
+        <li><a href="#12-failure-modes-and-anti-patterns">12) Failure Modes and Anti-Patterns</a></li>
+        <li><a href="#13-glossary-and-abbreviations">13) Glossary and Abbreviations</a></li>
+        <li><a href="#14-references">14) References</a></li>
+        <li><a href="#limitations-and-confidence-note">Limitations and Confidence Note</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+<main>
+<section class="part" id="part-1">
+<h2 class="part-title">Part 1 of 3 — Framework and Crosswalks <span class="sec-span">Sections 1–4</span></h2>
+<h3 id="1-cover-and-snapshot">1) Cover and Snapshot</h3>
+<h4 id="world-class-chief-product-officer-cpo-competency-framework">World-Class Chief Product Officer (CPO) Competency Framework</h4>
+<p><strong>Version:</strong> v1.0
+<strong>Date:</strong> 2026-05-29</p>
+<p>A structured self-assessment instrument for a sitting Chief Product Officer, built on 14 competencies (C-01 to C-14) and a 30-metric registry (M-01 to M-30). &quot;CPO&quot; throughout means Chief Product Officer.</p>
+<h4 id="what-world-class-means-for-a-chief-product-officer">What &quot;world-class&quot; means for a Chief Product Officer</h4>
+<ul>
+<li>Owns a customer-grounded product vision and a where-to-play / how-to-win strategy that the CEO, CRO, and CFO can each restate accurately from memory (C-01).</li>
+<li>Runs the product function as a value-creation engine, not a delivery shop: bets are funded against outcomes and killed on evidence (C-04, C-05, C-08).</li>
+<li>Operates a durable product operating model of empowered teams and product trios that survives a leadership transition intact (C-11, C-12) [1].</li>
+<li>Earns standing trust in the C-suite and boardroom, sought out on company strategy rather than feature status (C-13) [39].</li>
+<li>Treats product quality, accessibility, and honest design as trust assets and competitive moats, not compliance afterthoughts (C-06, C-14).</li>
+<li>Makes monetization a deliberate design choice, owning pricing, packaging, and unit economics rather than ceding them to sales (C-03).</li>
+<li>Builds a talent engine: coaching is the manager's primary job and the bench outperforms any single individual (C-12).</li>
+</ul>
+<h4 id="differentiators-great-vs-median-as-observable-outcomes">Differentiators (great vs median, as observable outcomes)</h4>
+<p>Differentiators are stated as observable outcomes, not adjectives. Metric IDs reference the registry; formulas live in Section 7.</p>
+<ol>
+<li><strong>Product-driven revenue.</strong> Revenue traces to product-led motions (M-07); the median product leader cannot attribute revenue to product choices.</li>
+<li><strong>Net revenue retention.</strong> Cohorts expand net of churn at top-quartile NRR (M-01) [44]; median organizations leak churn they do not instrument.</li>
+<li><strong>Activation and time-to-value.</strong> New users reach first value fast and reliably (M-18, M-19); median products celebrate signups while activation stalls.</li>
+<li><strong>Discovery rigor and bet hit-rate.</strong> Risky assumptions die cheap in discovery, so funded bets meet their pre-stated metric (M-10, M-12); median roadmaps ship and hope.</li>
+<li><strong>Retention shape.</strong> The cohort curve flattens (M-20) and stickiness holds (M-21); median teams chase acquisition over a leaking bucket.</li>
+<li><strong>Product quality and trust.</strong> Accessibility conformance is high and trust/quality incidents are rare (M-30); median products retrofit accessibility and absorb escaped defects.</li>
+<li><strong>Pricing ownership.</strong> Packaging changes lift expansion (M-08) and ARPA (M-05) without raising churn; median organizations let sales discount margin away (M-06).</li>
+<li><strong>Experimentation muscle.</strong> Powered experiments run steadily across teams (M-11, M-17); median teams ship on the loudest voice.</li>
+<li><strong>Outcome framing.</strong> Roadmap items are expressed as measurable outcomes and attained (M-13, M-14); median roadmaps are dated feature lists.</li>
+<li><strong>Operating-model maturity.</strong> Flow is fast and stable, measured by cycle time and DORA (DevOps, Four Keys) (M-26, M-27), at healthy team ratios (M-29); median delivery is output-measured handoffs.</li>
+<li><strong>Stakeholder trust.</strong> Product bets convert into board-level investment; median product leaders report activity and are managed reactively.</li>
+</ol>
+<hr />
+<h3 id="2-executive-summary">2) Executive Summary</h3>
+<p>This framework equips a sitting Chief Product Officer to self-assess across 14 competencies, score against a 30-metric registry, and build a development plan. The findings below orient the reader; full treatment lives in the named sections.</p>
+<h4 id="key-findings">Key findings</h4>
+<ul>
+<li><strong>Outcomes, not output, separate world-class from median.</strong> The recurring differentiator is whether funded work moves a pre-stated outcome (M-10, M-13) rather than whether features shipped. This thread runs through C-05, C-08, and C-09.</li>
+<li><strong>The Chief Product Officer is a business leader, not a delivery lead.</strong> Top performers own product economics (C-03), portfolio investment (C-04), and the enterprise-value narrative (C-13), not just the backlog.</li>
+<li><strong>Discovery is the cheapest risk insurance.</strong> Killing weak bets in discovery before build is the highest-leverage habit, and it shows up directly in bet hit-rate (M-10) and risky-assumption coverage (M-12) [6].</li>
+<li><strong>Monetization is a product discipline, not a sales concession.</strong> Pricing, packaging, and unit economics owned by product (C-03) protect margin (M-06) and drive expansion (M-08); abdicating them to sales is a named failure mode.</li>
+<li><strong>The operating model is the multiplier.</strong> Empowered teams, product trios, and a durable product operating model (C-11) [1] determine whether competence scales beyond the individual leader.</li>
+<li><strong>Trust is now a measurable product asset.</strong> Accessibility, privacy-by-design, and honest design (C-14) carry both customer-trust value and regulatory exposure; they belong in the definition of done, with sector and geography detail in Section 10.</li>
+<li><strong>People work compounds.</strong> A coaching culture and a deep bench (C-12) are what let a product organization outperform any single individual and survive transitions.</li>
+<li><strong>Genuine debates must be navigated, not flattened.</strong> Where authorities disagree (empowered vs feature teams, output vs outcome roadmaps, when a North Star metric helps vs misleads, product-led vs sales-led economics, definitions of product-market fit), this framework presents both views and the practical implication for a Chief Product Officer (see Section 3 competency notes).</li>
+</ul>
+<h4 id="what-changes-by-context">What changes by context</h4>
+<ul>
+<li><strong>Scale.</strong> Weightings shift across seed/early-stage (zero-to-one bias toward discovery and product-market fit), growth-stage (operating model, growth lifecycle, monetization), and public-company (portfolio governance, board communication, regulatory fluency). Earlier stages favor leading metrics; later stages add structural benchmarks (M-28, M-29).</li>
+<li><strong>Business model.</strong> Emphasis differs across B2B SaaS, B2C, marketplace and platform, fintech, healthtech, and hardware/IoT. Marketplaces weight liquidity and both-sides retention; fintech and healthtech weight governance and regulatory fluency (C-14); hardware/IoT lengthens discovery and lifecycle cycles.</li>
+<li><strong>Go-to-market motion.</strong> Product-led, sales-led, and hybrid motions [5] change which lifecycle metrics dominate: product-led emphasizes activation, time-to-value, and product-qualified-lead conversion (M-18, M-19, M-24); sales-led emphasizes expansion and account economics (M-08, M-03, M-04). Detail lives in C-10.</li>
+<li><strong>Mandate.</strong> Zero-to-one, scale-and-optimize, and turnaround/transformation mandates [1] demand different competency profiles: zero-to-one leans on C-01 and C-05; scale-and-optimize on C-09, C-10, C-11; turnaround on C-04 (portfolio surgery) and C-13 (stakeholder trust under pressure).</li>
+</ul>
+<h4 id="assumptions-explicit">Assumptions (explicit)</h4>
+<p><strong>Assumption.</strong> Absent specific inputs about the reader's company, this framework assumes a global, general-enterprise, industry-agnostic context that spans the scales, business models, and go-to-market motions listed above. The reader should localize the sector and stage weightings to their own situation: re-weight competencies and metrics for their stage, model, and motion, and consult Section 10 for sector and geography regulatory modifiers. Treat the default weightings as a starting point, not a verdict.</p>
+<h4 id="failure-modes-one-line-preview-full-treatment-in-section-12">Failure modes (one-line preview; full treatment in Section 12)</h4>
+<p>The seven recurring failure modes are: build trap / feature factory; output over outcome; HiPPO and stakeholder-driven roadmap; vanity metrics; dark patterns eroding trust; pricing abdicated to sales; and a weak Product-Manager organization [2].</p>
+<hr />
+<h3 id="3-cpo-competency-framework">3) CPO Competency Framework</h3>
+<p>Fourteen competencies span four domains: A (Product Strategy and Business Leadership), B (Discovery, Design and Customer Insight), C (Delivery, Growth and Operating Model), and D (Governance, Trust and People). Each competency carries a definition, four proficiency levels (Practitioner, Advanced, Expert, World-Class) with observable behaviors, evidence signals, referenced KPIs (by M-ID, defined in Part 2 Section 7), anti-patterns, a practice drill, and a &quot;Try this next week&quot; callout. Domains A and B appear first; Domains C and D continue below.</p>
+<h4 id="c-01-product-vision-and-strategy">C-01 Product Vision and Strategy</h4>
+<p><strong>Definition.</strong> Sets a customer-centric, insight-driven product vision and a coherent where-to-play / how-to-win strategy, including portfolio bets and a defensible path to product-market fit [1].</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Practitioner</strong></td>
+<td>Writes a vision tied to a named customer segment; states 3-5 explicit strategic bets; can name the one metric the strategy moves.</td>
+</tr>
+<tr>
+<td><strong>Advanced</strong></td>
+<td>Connects each bet to a where-to-play / how-to-win choice and an input in the metric tree (M-15); kills a bet in writing when evidence turns.</td>
+</tr>
+<tr>
+<td><strong>Expert</strong></td>
+<td>Reallocates investment across the portfolio mid-year on evidence; defends the strategy unscripted to the Board against a competing narrative.</td>
+</tr>
+<tr>
+<td><strong>World-Class</strong></td>
+<td>Strategy moves a category, not just the roadmap; competitors reposition in response; the vision survives a leadership transition intact.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> A one-page strategy the CEO and CRO repeat back accurately; a portfolio map showing funded vs starved bets; documented bet kills with rationale; product-led revenue contribution (M-07) traceable to specific strategic choices; Board minutes citing the product narrative.</p>
+<p><strong>KPIs/OKRs.</strong> M-07 product-led revenue contribution (lagging); M-01 net revenue retention (lagging); M-15 North Star and inputs (bridge); M-10 bet hit-rate (lagging).</p>
+<p><strong>Conflict to navigate.</strong> Product-market fit has no agreed definition: some treat it as a retention-curve flattening (a measurable threshold), others as a qualitative &quot;would be very disappointed&quot; survey signal or a leading indicator that is felt before it is measured. Practical implication: a Chief Product Officer should state which definition the company is using and instrument it, so &quot;we have fit&quot; is not a matter of opinion. Likewise a North Star metric clarifies focus when it captures delivered customer value, but misleads when it proxies engagement that can be gamed against retention [12]; pair it with a guardrail.</p>
+<p><strong>Anti-patterns.</strong> Vision that is a slogan with no where-to-play choice; strategy that lists everything as a priority (so nothing is); confusing a roadmap for a strategy. (Full failure-mode treatment in Section 12.)</p>
+<p><strong>Practice drill (30-60 days).</strong> Write the strategy on one page using where-to-play / how-to-win, name the bets you are explicitly not funding, and pressure-test it with the CRO and CFO; revise until they can restate it without the document.</p>
+<p><strong>Try this next week.</strong> Ask three executives to describe your product strategy from memory. Where their accounts diverge, your strategy is not yet a strategy; it is a wish.</p>
+<h4 id="c-02-market-customer-and-competitive-insight">C-02 Market, Customer and Competitive Insight</h4>
+<p><strong>Definition.</strong> Senses market shifts and reads customers through Jobs-to-be-Done, segmentation, voice-of-customer, and competitive analysis to ground strategy in evidence [7].</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Practitioner</strong></td>
+<td>Maintains a current segmentation; can state the top job-to-be-done per segment [7]; reviews win/loss notes monthly.</td>
+</tr>
+<tr>
+<td><strong>Advanced</strong></td>
+<td>Runs JTBD switch interviews and traces a roadmap item to a documented job [11]; maintains a live competitive teardown.</td>
+</tr>
+<tr>
+<td><strong>Expert</strong></td>
+<td>Predicts a competitor or category move and pre-positions the portfolio; reframes a market by an unmet job rivals have missed [8].</td>
+</tr>
+<tr>
+<td><strong>World-Class</strong></td>
+<td>Defines the category language the market and analysts adopt; insight cadence is institutional, not personality-dependent.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> Segmentation and JTBD maps referenced in roadmap decisions; win/loss analysis that changed a bet; NPS verbatims (M-25) feeding discovery; expansion revenue (M-08) tied to a newly served segment; analyst and customer language echoing the company's framing.</p>
+<p><strong>KPIs/OKRs.</strong> M-10 bet hit-rate (lagging); M-25 net promoter score (lagging, with stated limitations); M-08 expansion revenue share (lagging); M-15 North Star and inputs (bridge).</p>
+<p><strong>Anti-patterns.</strong> Treating a persona deck as customer truth without fresh contact; competitive feature-matching that erases differentiation; equating the loudest customer with the most representative one. (See Section 12.)</p>
+<p><strong>Practice drill (30-60 days).</strong> Personally run six switch interviews across two segments, write each as a job statement (situation, motivation, desired outcome), and map your top three roadmap items to a verified job; cut any item that maps to none.</p>
+<p><strong>Try this next week.</strong> Pull last quarter's lost deals and read the reasons in the customer's words, not the sales summary. Name the one unmet job hiding in the pattern.</p>
+<h4 id="c-03-product-economics-pricing-and-monetization">C-03 Product Economics, Pricing and Monetization</h4>
+<p><strong>Definition.</strong> Owns the product business case: pricing and packaging design, unit economics, P&amp;L and margin awareness, and monetization-model choice. (Growth execution is C-10.) [18], [19]</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Practitioner</strong></td>
+<td>Reads the product P&amp;L and states gross margin (M-06); knows the list-to-net discount pattern; can explain the packaging tiers.</td>
+</tr>
+<tr>
+<td><strong>Advanced</strong></td>
+<td>Runs value-based pricing research (Van Westendorp, willingness-to-pay) [18]; ties a packaging change to LTV:CAC (M-03) movement.</td>
+</tr>
+<tr>
+<td><strong>Expert</strong></td>
+<td>Redesigns the monetization model (seat vs usage vs outcome) and defends the margin case to the CFO; sequences price changes by cohort.</td>
+</tr>
+<tr>
+<td><strong>World-Class</strong></td>
+<td>Pricing architecture becomes a durable moat and expansion engine; monetization changes lift NRR without raising churn.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> A pricing rationale the CFO co-signs; packaging tied to willingness-to-pay data, not competitor copying; LTV:CAC (M-03) and CAC payback (M-04) trending to target; expansion share (M-08) rising after a packaging change; margin (M-06) protected through a model shift.</p>
+<p><strong>KPIs/OKRs.</strong> M-03 LTV:CAC ratio (lagging); M-04 CAC payback period (lagging); M-05 ARPA/ARPU (lagging); M-06 product gross margin (lagging); M-08 expansion revenue share (lagging).</p>
+<p><strong>Conflict to navigate.</strong> Product-led and sales-led motions carry different economics: product-led growth can lower CAC and shorten payback but often shows lower ARPA and seat-led expansion, while sales-led raises CAC and payback but lands larger contracts [5]. Practical implication: a Chief Product Officer chooses the monetization model to fit the motion (execution detail lives in C-10), and does not assume product-led is always cheaper once fully loaded support and self-serve infrastructure are counted [19].</p>
+<p><strong>Anti-patterns.</strong> Cost-plus pricing that ignores customer value; discounting to close that quietly destroys gross margin; adding tiers without testing willingness-to-pay. (See Section 12.)</p>
+<p><strong>Practice drill (30-60 days).</strong> Run a Van Westendorp study on one segment, model the gross-margin impact of two packaging options with the CFO, and ship one price or packaging change with a pre-stated NRR and churn guardrail.</p>
+<p><strong>Try this next week.</strong> Open your product P&amp;L and find the single largest margin leak (discount creep, a loss-leading tier, an unbilled usage). Bring it to the CFO with one fix.</p>
+<h4 id="c-04-portfolio-and-lifecycle-governance">C-04 Portfolio and Lifecycle Governance</h4>
+<p><strong>Definition.</strong> Allocates investment across the portfolio, governs build / buy / partner choices, and makes disciplined end-of-life and sunset decisions [1].</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Practitioner</strong></td>
+<td>Maintains a portfolio inventory with spend per line; can state which products are growth, mature, or declining.</td>
+</tr>
+<tr>
+<td><strong>Advanced</strong></td>
+<td>Runs a build / buy / partner decision with a written rationale; sets and defends a product/R&amp;D spend benchmark (M-28).</td>
+</tr>
+<tr>
+<td><strong>Expert</strong></td>
+<td>Reallocates investment from declining to emerging lines against internal resistance; executes a clean sunset with a migration path.</td>
+</tr>
+<tr>
+<td><strong>World-Class</strong></td>
+<td>Portfolio compounds: cash from mature lines funds the next bet on cadence; sunsets are routine and trust-preserving, not crises.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> A portfolio map with explicit invest/maintain/harvest/sunset labels; documented build/buy/partner decisions (referenced by C-11 and Section 9, not redefined here); product-led revenue mix (M-07) shifting toward newer lines; spend intensity (M-28) held to benchmark; a sunset executed without a retention shock.</p>
+<p><strong>KPIs/OKRs.</strong> M-07 product-led revenue contribution (lagging); M-28 product/R&amp;D spend as % of revenue (structural benchmark); M-06 product gross margin (lagging); M-13 roadmap outcome attainment (lagging).</p>
+<p><strong>Anti-patterns.</strong> Funding every line equally (peanut-buttering investment); keeping a beloved but declining product alive on sentiment; sunsetting without a migration path, eroding trust. (See Section 12.)</p>
+<p><strong>Practice drill (30-60 days).</strong> Label every product line invest / maintain / harvest / sunset with a spend figure, identify one line to defund or sunset, and write the migration and communication plan before announcing it.</p>
+<p><strong>Try this next week.</strong> List your products by revenue and by investment side by side. Circle any product taking more investment than its strategic role justifies, and name what you would move that money to.</p>
+<h4 id="c-05-product-discovery-and-validation">C-05 Product Discovery and Validation</h4>
+<p><strong>Definition.</strong> Runs continuous discovery (opportunity solution trees, assumption and risk testing, experimentation) and dual-track discovery alongside delivery to de-risk bets before build [6].</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Practitioner</strong></td>
+<td>Product trio talks to customers weekly (M-09); maintains an opportunity solution tree per outcome [6].</td>
+</tr>
+<tr>
+<td><strong>Advanced</strong></td>
+<td>Lists an initiative's riskiest assumptions and tests them before build (M-12); runs structured experiments, not just opinion debates [9].</td>
+</tr>
+<tr>
+<td><strong>Expert</strong></td>
+<td>Discovery rhythm is continuous and self-sustaining across teams; kill/pivot decisions are made on evidence weekly, not quarterly.</td>
+</tr>
+<tr>
+<td><strong>World-Class</strong></td>
+<td>Bet hit-rate (M-10) is durably high because risky bets die cheap in discovery; discovery practice is taught and copied across the org.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> Interview cadence (M-09) sustained per team per week; opportunity solution trees in use; an assumption-test log showing what was killed before build; risky-assumption coverage (M-12) high on funded bets; experiment velocity (M-11) and bet hit-rate (M-10) rising together.</p>
+<p><strong>KPIs/OKRs.</strong> M-09 discovery cadence (leading); M-12 risky-assumption test coverage (leading); M-10 bet hit-rate (lagging); M-11 experiment velocity (leading).</p>
+<p><strong>Conflict to navigate.</strong> Authorities differ on how much to validate before building: the Lean approach favors shipping a minimum viable product fast to learn from real usage [9], while continuous discovery favors de-risking the riskiest assumptions through interviews and tests first [6]. Practical implication: a Chief Product Officer should match validation depth to reversibility and blast radius, validate cheaply and heavily before expensive or hard-to-reverse bets, and ship to learn when the cost of being wrong is low.</p>
+<p><strong>Anti-patterns.</strong> Discovery theater (interviews held but decisions unchanged); validating only the solution you already chose; treating quarterly planning as a substitute for continuous evidence. (See Section 12.)</p>
+<p><strong>Practice drill (30-60 days).</strong> Stand up one product trio on a weekly interview cadence, require a written riskiest-assumptions list per funded initiative, and hold one explicit kill-or-continue review on evidence before the build gate.</p>
+<p><strong>Try this next week.</strong> Take your most-funded initiative and write its three riskiest assumptions. If you cannot point to a test for each, you are building on faith, not evidence.</p>
+<h4 id="c-06-ux-design-and-product-craft">C-06 UX, Design and Product Craft</h4>
+<p><strong>Definition.</strong> Partners with design and research to set the bar for quality, usability, accessibility, and design systems, and defines what &quot;good&quot; means for the product [10].</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Practitioner</strong></td>
+<td>Uses a design system; runs usability tests before launch [10]; tracks activation (M-18) as a craft signal.</td>
+</tr>
+<tr>
+<td><strong>Advanced</strong></td>
+<td>Sets explicit quality and accessibility bars (WCAG 2.1 AA) [32]; ties feature adoption (M-23) to usability fixes, not just shipping.</td>
+</tr>
+<tr>
+<td><strong>Expert</strong></td>
+<td>Defends craft and accessibility investment to the Board as a trust and risk lever (cross-ref C-14, Section 10); raises the bar across the portfolio.</td>
+</tr>
+<tr>
+<td><strong>World-Class</strong></td>
+<td>Product quality is a recognized market differentiator; accessibility is designed in by default, not retrofitted; design attracts talent.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> A published definition of &quot;good&quot; the org uses; usability findings that changed a release; WCAG conformance tracked (M-30) [31], [32]; activation (M-18) and feature adoption (M-23) improving after craft work; NPS verbatims (M-25) citing ease of use; design-system coverage rising.</p>
+<p><strong>KPIs/OKRs.</strong> M-30 accessibility conformance and trust/quality incident rate (lagging); M-18 activation rate (leading); M-25 net promoter score (lagging, with limitations); M-23 feature adoption rate (leading).</p>
+<p><strong>Anti-patterns.</strong> Treating accessibility as a late-stage checklist rather than a design input [31]; shipping volume over usability (&quot;we launched it&quot; as success); a design system that exists but is not adopted. (See Section 12.)</p>
+<p><strong>Practice drill (30-60 days).</strong> Publish a one-page &quot;definition of good&quot; including a WCAG 2.1 AA baseline [32], run usability tests on your top flow, and fix the two issues that most depress activation (M-18) before adding any new feature.</p>
+<p><strong>Try this next week.</strong> Run your primary user flow against WCAG 2.1 AA and on a screen reader. The defects you find are shipping today; they are a trust and (under the EAA, see Section 10) compliance exposure, not a backlog nicety [31].</p>
+<h4 id="c-07-ai-and-data-product-strategy">C-07 AI and Data Product Strategy</h4>
+<p><strong>Definition.</strong> Shapes AI-enabled products and data/model strategy, and governs responsible-AI and AI-product risk, partnering with CTO / CAIO / CDO. (Regulatory detail cross-references C-14 and Section 10.) [22]</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Practitioner</strong></td>
+<td>Names which products use AI and for what job; can state the data assets that feed them; runs offline evaluation before launch.</td>
+</tr>
+<tr>
+<td><strong>Advanced</strong></td>
+<td>Applies a recognized AI risk framework (NIST AI RMF Govern/Map/Measure/Manage) [22] to a launch; tracks model quality with M-16 and adoption with M-23.</td>
+</tr>
+<tr>
+<td><strong>Expert</strong></td>
+<td>Sets a build-vs-buy-vs-fine-tune model strategy with margin and risk tradeoffs; stands up GenAI-specific risk controls [23] and an AIMS-style process [24].</td>
+</tr>
+<tr>
+<td><strong>World-Class</strong></td>
+<td>AI is a durable product moat (proprietary data, evaluation, and trust loop); responsible-AI governance is embedded, audited, and a market trust asset.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> A data and model strategy document; pre-launch model evaluations and A/B results (M-16); AI feature adoption (M-23) and bet hit-rate (M-10) on AI bets; a risk register mapped to NIST AI RMF functions [22], [23]; trust/quality incident rate (M-30) for AI outputs trending down.</p>
+<p><strong>KPIs/OKRs.</strong> M-16 A/B test MDE and observed lift (leading); M-23 feature adoption rate (leading); M-10 bet hit-rate (lagging); M-30 accessibility conformance and trust/quality incident rate (lagging).</p>
+<p><strong>Conflict to navigate.</strong> Teams trade speed against responsible-AI governance, and build against buy: foundation-model APIs ship fast but commoditize the experience and expose margin and data-control risk, while owned or fine-tuned models cost more and slow launch but build a moat. Practical implication: a Chief Product Officer ties the model choice to where proprietary data and evaluation create defensibility, and treats governance as a launch gate, not a brake (NIST AI RMF Govern function) [22].</p>
+<p><strong>Regulatory note.</strong> The EU AI Act prohibits manipulative and deceptive techniques (Art. 5, applied 2 Feb 2025) and sets GPAI obligations (2 Aug 2025) [25]; high-risk (Annex III) timing is in flux pending the Digital Omnibus and is <strong>[UNVERIFIED - confirm before use]</strong>. Full regulatory map lives in C-14 and Section 10.</p>
+<p><strong>Anti-patterns.</strong> Shipping AI features with no offline evaluation or guardrail; treating model accuracy as the product when the job is user trust; adding AI for novelty without a measured outcome. (See Section 12.)</p>
+<p><strong>Practice drill (30-60 days).</strong> Map one AI product to the NIST AI RMF functions (Govern/Map/Measure/Manage) [22], add a pre-launch evaluation and a guardrail metric (M-30), and decide build vs buy vs fine-tune with the CTO on margin and defensibility grounds.</p>
+<p><strong>Try this next week.</strong> Pick one AI feature in production and ask: what is its offline evaluation, its failure mode, and its guardrail? If any answer is &quot;none,&quot; you have an ungoverned bet, not a product.</p>
+<p><strong>Domains C and D (Delivery, Growth and Operating Model; Governance, Trust and People).</strong></p>
+<h4 id="c-08-outcome-based-roadmapping-and-prioritization">C-08 Outcome-Based Roadmapping and Prioritization</h4>
+<p>Frames the roadmap as outcome intent rather than feature promises, and prioritizes with explicit, defensible methods including sequencing and tradeoffs.</p>
+<p><strong>Proficiency levels</strong></p>
+<ul>
+<li><strong>Practitioner:</strong> Maintains a feature roadmap with dates; applies a single prioritization method (often RICE [17]) inconsistently; outcomes are implied, not stated.</li>
+<li><strong>Advanced:</strong> Reframes most roadmap items as measurable outcomes tied to OKR key results [15]; uses RICE [17] plus Kano for differentiation; publishes a now/next/later view with explicit confidence.</li>
+<li><strong>Expert:</strong> Runs an outcome-first portfolio of bets with stated success metrics and kill criteria; sequences for learning and dependency, not stakeholder volume; tradeoffs are transparent and traceable to strategy.</li>
+<li><strong>World-Class:</strong> Roadmap is a living hypothesis system: every bet has a target outcome, a leading signal, and a pre-committed pivot/persevere rule; the org defaults to outcome language without prompting.</li>
+</ul>
+<p><strong>Evidence signals:</strong> Now/next/later roadmap with outcome statements and confidence bands; prioritization scorecards with assumptions; quarterly OKR scorecard showing key-result attainment; documented kill/continue decisions.</p>
+<p><strong>KPIs/OKRs:</strong> M-13 Roadmap outcome attainment (lagging); M-14 Outcome-framing ratio (leading); M-26 Cycle time / time-to-market (leading); M-10 Bet hit-rate (lagging).</p>
+<p><strong>Conflict (output vs outcome roadmaps):</strong> Output roadmaps give sales and customers concrete dates; outcome roadmaps protect optionality and learning. Practical implication: commit to outcomes internally and to a small set of dated, high-confidence deliverables externally, never the full backlog.</p>
+<p><strong>Anti-patterns:</strong> Date-driven feature factory where &quot;done&quot; means shipped, not value realized; prioritization by HiPPO or loudest stakeholder; reframing features as &quot;outcomes&quot; cosmetically without a metric. (Section 12 owns full treatment.)</p>
+<p><strong>Practice drill (30-60 days):</strong> For one quarter, rewrite every roadmap line as &quot;we believe X outcome, measured by Y,&quot; and refuse any item without a metric and a confidence level.</p>
+<p><strong>Try this next week:</strong> Take your three biggest roadmap items into the next leadership review and replace each title with the outcome and the leading signal you expect to move.</p>
+<hr />
+<h4 id="c-09-product-analytics-metrics-and-experimentation">C-09 Product Analytics, Metrics and Experimentation</h4>
+<p>Builds the metric tree (North Star plus inputs), instrumentation, and rigorous experimentation, applying data literacy and judgment to product decisions.</p>
+<p><strong>Proficiency levels</strong></p>
+<ul>
+<li><strong>Practitioner:</strong> Tracks vanity totals and dashboards; runs occasional A/B tests without power analysis; conflates correlation with causation.</li>
+<li><strong>Advanced:</strong> Maintains a North Star metric with 3-5 input metrics [12] and a HEART or Goals-Signals-Metrics frame for UX [14]; sets minimum detectable effect and sample before tests; reads cohort retention, not just averages.</li>
+<li><strong>Expert:</strong> Operates an instrumented metric tree linking inputs to value capture; runs a steady experiment program with guardrail metrics and pre-registered hypotheses; calls out when a North Star misleads (gaming, local maxima) and adjusts.</li>
+<li><strong>World-Class:</strong> Experimentation is a default operating muscle across teams with trustworthy data, sequential-test discipline, and honest negative results; metric trees drive resource allocation at the portfolio level.</li>
+</ul>
+<p><strong>Evidence signals:</strong> Documented North Star and input tree [12]; experiment registry with MDE, sample, and significance; instrumentation/tracking plan; decision logs citing analytics over opinion. Stage-appropriate &quot;one metric that matters&quot; framing [16].</p>
+<p><strong>KPIs/OKRs:</strong> M-15 North Star Metric and inputs (bridge/composite); M-16 A/B test MDE and observed lift (leading); M-17 Experiment win rate (lagging); M-11 Experiment velocity (leading).</p>
+<p><strong>Anti-patterns:</strong> Dashboard theater with no decision attached; peeking and stopping tests on first significance; a single North Star optimized into a local maximum while the business erodes. (Section 12 owns full treatment.)</p>
+<p><strong>Practice drill (30-60 days):</strong> Pick one team; require every shipped change for 60 days to state its hypothesis, MDE, and post-result read, win or lose.</p>
+<p><strong>Try this next week:</strong> Draw your product's metric tree on one page and find the input metric no team currently owns.</p>
+<hr />
+<h4 id="c-10-growth-lifecycle-and-commercial-alignment">C-10 Growth, Lifecycle and Commercial Alignment</h4>
+<p>Manages the acquisition, activation, retention, referral, and expansion lifecycle [13] and aligns product-led versus sales-led motions with product marketing, launch, and sales enablement. (Pricing strategy is C-03.)</p>
+<p><strong>Proficiency levels</strong></p>
+<ul>
+<li><strong>Practitioner:</strong> Owns features but not the funnel; activation and retention are someone else's metrics; launches are date events, not adoption plays.</li>
+<li><strong>Advanced:</strong> Maps the full AARRR lifecycle [13]; instruments activation and time-to-value; runs onboarding and retention experiments; coordinates launches with product marketing and sales enablement.</li>
+<li><strong>Expert:</strong> Runs the lifecycle as a system, closing activation-to-retention loops, and chooses product-led versus sales-led motions by segment [5] with shared definitions of a qualified lead; expansion is engineered into the product.</li>
+<li><strong>World-Class:</strong> Product is the primary growth engine where economics warrant: self-serve and expansion compound, the PLG-to-sales handoff is seamless, and growth, product, and go-to-market share one model.</li>
+</ul>
+<p><strong>Evidence signals:</strong> Lifecycle funnel with stage conversion; activation definition and TTV instrumentation; onboarding experiment results; launch plans with adoption targets; PQL definition agreed with sales.</p>
+<p><strong>KPIs/OKRs:</strong> M-18 Activation rate (leading); M-19 Time-to-Value (leading); M-20 Retention rate / curve (lagging); M-22 Churn rate (lagging); M-24 PQL conversion (leading).</p>
+<p><strong>Conflict (PLG vs sales-led):</strong> Product-led lowers CAC and scales self-serve but caps deal size; sales-led wins enterprise but is expensive. Practical implication: segment the motion; do not force one model across all buyers.</p>
+<p><strong>Anti-patterns:</strong> Optimizing top-of-funnel acquisition over a leaky retention curve; &quot;launch and leave&quot; with no adoption follow-through; product and sales disputing what a qualified lead is. (Section 12 owns full treatment.)</p>
+<p><strong>Practice drill (30-60 days):</strong> Define one activation event, instrument it, and run two onboarding experiments aimed at moving time-to-value down.</p>
+<p><strong>Try this next week:</strong> Pull your cohort retention curve and ask whether it flattens; if it never flattens, fix retention before spending another dollar on acquisition.</p>
+<hr />
+<h4 id="c-11-product-delivery-operating-model-and-technology-partnership">C-11 Product Delivery, Operating Model and Technology Partnership</h4>
+<p>Stands up empowered product teams and trios, dual-track delivery, and product operations; partners with engineering on platform, build/buy, and technical-debt and reliability tradeoffs. (Operating-model patterns, topologies, and benchmarks live in Section 9.)</p>
+<p><strong>Proficiency levels</strong></p>
+<ul>
+<li><strong>Practitioner:</strong> Runs feature teams fed by a backlog; product, design, engineering coordinate by handoff; delivery measured by output and velocity.</li>
+<li><strong>Advanced:</strong> Forms product trios and adopts dual-track delivery [1]; tracks flow with cycle time and DORA (DevOps, Four Keys) [20][21]; partners with engineering on a managed technical-debt budget.</li>
+<li><strong>Expert:</strong> Operates empowered teams against problems-to-solve, not features-to-build [1]; uses Team Topologies to manage cognitive load and platform/stream-aligned boundaries [4]; build/buy/partner choices trace to C-04 governance.</li>
+<li><strong>World-Class:</strong> A durable product operating model [1] where empowered teams, platform leverage, and reliability compound; delivery and discovery run as one system and the model survives leadership change.</li>
+</ul>
+<p><strong>Evidence signals:</strong> Team topology and trio staffing; dual-track cadence; DORA (DevOps, Four Keys) trend [20]; technical-debt and reliability budget; product-ops runbook. (Detailed patterns and benchmarks: see Section 9.)</p>
+<p><strong>KPIs/OKRs:</strong> M-26 Cycle time / time-to-market (leading); M-27 DORA (DevOps, Four Keys) (bridge/composite); M-29 Product team ratios (structural benchmark); M-13 Roadmap outcome attainment (lagging).</p>
+<p><strong>Conflicts:</strong> Empowered product teams own outcomes and discovery; feature teams execute a predetermined backlog [1]. Practical implication: empowerment needs senior, trusted teams and strategic context, so transition deliberately. Central versus embedded product ops: central drives consistency and tooling; embedded drives team velocity. Practical implication: centralize standards and instrumentation, embed coaching and cadence.</p>
+<p><strong>Anti-patterns:</strong> Cargo-culting agile rituals while teams stay output-driven feature factories; treating product ops as process police; deferring technical debt until reliability fails. (Section 12 owns full treatment.)</p>
+<p><strong>Practice drill (30-60 days):</strong> Convert one feature team to a trio with a single outcome objective and the autonomy to discover its own solution.</p>
+<p><strong>Try this next week:</strong> Ask each team whether they are given problems to solve or features to build, and count how many answer &quot;features.&quot;</p>
+<hr />
+<h4 id="c-12-product-organization-talent-and-coaching">C-12 Product Organization, Talent and Coaching</h4>
+<p>Designs the product org and team topology, hires and levels, coaches Product Managers, plans succession, and builds product culture. (Benchmarks and topology patterns live in Section 9.)</p>
+<p><strong>Proficiency levels</strong></p>
+<ul>
+<li><strong>Practitioner:</strong> Hires reactively to fill seats; levels are informal; coaching is ad hoc; culture is inherited, not designed.</li>
+<li><strong>Advanced:</strong> Uses a leveling framework and structured hiring bar; runs regular one-on-ones and coaching; staffs teams to deliberate ratios [4] (detail in Section 9).</li>
+<li><strong>Expert:</strong> Designs org topology to strategy and cognitive load [4]; builds Product Manager career paths and a coaching culture that develops product judgment, not task management [1]; plans succession for key roles.</li>
+<li><strong>World-Class:</strong> A talent engine that produces strong product leaders, where coaching is the manager's primary job and the bench is deep enough that the org outperforms any individual.</li>
+</ul>
+<p><strong>Evidence signals:</strong> Leveling matrix and calibration records; hiring scorecards; coaching/one-on-one cadence; succession plan; engagement and internal-promotion data. (Ratios and topology benchmarks: see Section 9.)</p>
+<p><strong>KPIs/OKRs:</strong> M-29 Product team ratios (structural benchmark); M-28 Product/R&amp;D spend as % of revenue (structural benchmark); M-13 Roadmap outcome attainment (lagging); M-10 Bet hit-rate (lagging).</p>
+<p><strong>Anti-patterns:</strong> Promoting the best Product Manager into management with no coaching skill; hiring for pedigree over product judgment; tolerating a single point of failure with no succession. (Section 12 owns full treatment.)</p>
+<p><strong>Practice drill (30-60 days):</strong> Run a weekly coaching one-on-one with one Product Manager focused on their decisions and reasoning, not status updates.</p>
+<p><strong>Try this next week:</strong> Name the successor for each of your top three roles; where you cannot, start a development plan now.</p>
+<hr />
+<h4 id="c-13-stakeholder-influence-and-executive-communication">C-13 Stakeholder Influence and Executive Communication</h4>
+<p>Earns trust with the CEO, Board, CFO, CRO, and CTO through narrative and storytelling, with disciplined demand and expectation management.</p>
+<p><strong>Proficiency levels</strong></p>
+<ul>
+<li><strong>Practitioner:</strong> Reports activity and feature lists; reacts to executive requests; surprises stakeholders with bad news late.</li>
+<li><strong>Advanced:</strong> Frames updates as outcomes and strategy; tailors the message to CFO economics, CRO pipeline, and CTO feasibility; manages expectations with explicit tradeoffs.</li>
+<li><strong>Expert:</strong> Leads with a clear product narrative that connects strategy to numbers; says no with a defensible rationale; builds board-ready materials linking product bets to enterprise value [39].</li>
+<li><strong>World-Class:</strong> A trusted, influential voice in the C-suite and boardroom: shapes the company narrative, secures investment for hard bets, and is sought out by the CEO and Board on strategy, not just product status [39][41].</li>
+</ul>
+<p><strong>Evidence signals:</strong> Board deck connecting product to value [39]; one-page strategy narrative; documented tradeoff decisions communicated upward; stakeholder map with managed expectations; CRO/CFO alignment artifacts.</p>
+<p><strong>KPIs/OKRs:</strong> M-13 Roadmap outcome attainment (lagging); M-07 Product-led / product-driven revenue contribution (lagging); M-01 Net Revenue Retention (lagging); M-25 Net Promoter Score (lagging, limitations noted).</p>
+<p><strong>Anti-patterns:</strong> Drowning the Board in feature detail instead of outcomes and value; saying yes to every executive ask, eroding focus; surfacing risks too late to act. (Section 12 owns full treatment.)</p>
+<p><strong>Practice drill (30-60 days):</strong> Open every executive update for 60 days with a single sentence of outcome and value before any feature detail.</p>
+<p><strong>Try this next week:</strong> Rewrite your next board update so the first slide states the product strategy and the enterprise-value thesis, not the roadmap.</p>
+<hr />
+<h4 id="c-14-product-governance-trust-and-regulatory-fluency">C-14 Product Governance, Trust and Regulatory Fluency</h4>
+<p>Builds privacy-by-design, safety, accessibility, and avoidance of dark patterns and addictive design into the product, and maintains fluency in the regulatory map. (Sector and geography modifiers live in Section 10; failure modes in Section 12.)</p>
+<p><strong>Proficiency levels</strong></p>
+<ul>
+<li><strong>Practitioner:</strong> Treats compliance as a late legal gate; accessibility and privacy are retrofits; unaware of current regulatory deadlines.</li>
+<li><strong>Advanced:</strong> Embeds privacy-by-design and by-default [26] and WCAG 2.1 AA targets [32] into definition of done; knows the live obligations and avoids deceptive design patterns [27][28].</li>
+<li><strong>Expert:</strong> Runs governance as a product capability: accessibility, safety, and trust have owners, metrics, and reviews; maps the product's exposure across the regulatory landscape and designs for the strictest applicable regime.</li>
+<li><strong>World-Class:</strong> Trust is a differentiator: the product is accessible, safe, and honest by construction, governance scales with the portfolio, and the org anticipates regulation rather than reacting to it.</li>
+</ul>
+<p><strong>Regulatory one-liners (current status; sector breakdown in Section 10):</strong> European Accessibility Act applies since 28 June 2025, WCAG 2.1 AA baseline via EN 301 549 [31][32]; EU DSA Art. 25 dark-patterns prohibition applicable since 17 Feb 2024 [28]; EU AI Act Art. 5 manipulative-technique prohibitions applied 2 Feb 2025, high-risk timing [UNVERIFIED - confirm before use] per Digital Omnibus [25]; FTC &quot;click-to-cancel&quot; rule was VACATED in July 2025 and is NOT in force, ROSCA and state laws still apply [33]; COPPA 2025 amendments in force, full compliance by 22 Apr 2026 [34]; California AADC is enjoined and contested, largely not enforceable [37].</p>
+<p><strong>Evidence signals:</strong> Privacy-by-design and accessibility in definition of done; WCAG conformance report [32]; dark-pattern design review; regulatory exposure map; trust/safety incident log.</p>
+<p><strong>KPIs/OKRs:</strong> M-30 Accessibility conformance and trust/quality incident rate (lagging); M-25 Net Promoter Score (lagging, limitations noted); M-08 Expansion revenue share (lagging).</p>
+<p><strong>Anti-patterns:</strong> Compliance as a last-minute legal sign-off; growth metrics propped up by dark patterns and addictive loops; accessibility deferred as a backlog item. (Section 12 owns full treatment.)</p>
+<p><strong>Practice drill (30-60 days):</strong> Add a privacy, accessibility, and dark-pattern check to your definition of done and block release on any failure for one quarter.</p>
+<p><strong>Try this next week:</strong> Run one core flow against WCAG 2.1 AA [32] and against the deceptive-design-pattern checklist [27], and log what fails.</p>
+<h3 id="4-crosswalk-tables">4) Crosswalk Tables</h3>
+<p>These tables map all 14 competencies (C-01 to C-14) to four external reference frameworks, following the Crosswalk Integrity Protocol: map only to publicly documented structure, paraphrase rather than reproduce proprietary content, and tag every row with a confidence level and exactly one of [Public-documented] or [Inferred]. Where public structure is not verifiable, rows are skipped with a stated reason rather than guessed.</p>
+<h4 id="table-a-competencies-to-korn-ferry-leadership-architect-public-structure">Table A: Competencies to Korn Ferry Leadership Architect public structure</h4>
+<p>The public Korn Ferry Leadership Architect structure comprises 38 competencies in 12 clusters across 4 factors (Thought, Results, People, Self), plus career &quot;stallers and stoppers&quot; [40]. Mapping is to the factor level (and, where confident, the factor's general theme), not to proprietary competency definitions or the 38-item list.</p>
+<table>
+<thead>
+<tr>
+<th>Competency</th>
+<th>KF factor (public)</th>
+<th>Confidence</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01 Product Vision and Strategy</td>
+<td>Thought</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-02 Market, Customer and Competitive Insight</td>
+<td>Thought</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-03 Product Economics, Pricing and Monetization</td>
+<td>Results</td>
+<td>Medium</td>
+<td>[Inferred]: business/financial acumen sits in Results; no single public KF competency named for product pricing.</td>
+</tr>
+<tr>
+<td>C-04 Portfolio and Lifecycle Governance</td>
+<td>Results (with Thought)</td>
+<td>Medium</td>
+<td>[Inferred]: investment-allocation judgment spans strategic Thought and Results delivery.</td>
+</tr>
+<tr>
+<td>C-05 Product Discovery and Validation</td>
+<td>Thought</td>
+<td>Medium</td>
+<td>[Inferred]: curiosity/learning agility is publicly a Thought-factor theme; discovery is not a named KF competency.</td>
+</tr>
+<tr>
+<td>C-06 UX, Design and Product Craft</td>
+<td>Results</td>
+<td>Medium</td>
+<td>[Inferred]: quality and standards-setting map to Results execution; design craft is not a named KF competency.</td>
+</tr>
+<tr>
+<td>C-07 AI and Data Product Strategy</td>
+<td>Thought</td>
+<td>Medium</td>
+<td>[Inferred]: technology and strategic-foresight themes sit in Thought; no public AI-specific KF competency.</td>
+</tr>
+<tr>
+<td>C-08 Outcome-Based Roadmapping and Prioritization</td>
+<td>Results</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-09 Product Analytics, Metrics and Experimentation</td>
+<td>Results (with Thought)</td>
+<td>Medium</td>
+<td>[Inferred]: decision-quality and data judgment span Thought and Results.</td>
+</tr>
+<tr>
+<td>C-10 Growth, Lifecycle and Commercial Alignment</td>
+<td>Results</td>
+<td>Medium</td>
+<td>[Inferred]: drives-results/commercial-outcome theme sits in Results; no named PLG competency.</td>
+</tr>
+<tr>
+<td>C-11 Product Delivery, Operating Model and Technology Partnership</td>
+<td>Results</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-12 Product Organization, Talent and Coaching</td>
+<td>People</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-13 Stakeholder Influence and Executive Communication</td>
+<td>People</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-14 Product Governance, Trust and Regulatory Fluency</td>
+<td>Self (with Results)</td>
+<td>Medium</td>
+<td>[Inferred]: integrity, courage, and ethics are publicly Self-factor themes; the operational delivery of governance sits in Results.</td>
+</tr>
+</tbody>
+</table>
+<p>Career derailers and self-awareness gaps map to the KF Self factor and the &quot;stallers and stoppers&quot; list [40]; these are treated as failure modes in Section 12 rather than as positive competencies here.</p>
+<p>Most load-bearing source: [40].</p>
+<h4 id="table-b-competencies-to-spencer-stuart-product-leadership-archetypes-and-board-readiness-traits">Table B: Competencies to Spencer Stuart product-leadership archetypes and board-readiness traits</h4>
+<p>Spencer Stuart's public product-leadership material (selection of the right product leader; anatomy of a product leader; product-organization-structure series) is thin on codified structure [41]. The mapping below is therefore mostly [Inferred] with stated rationale, at Low to Medium confidence. The board-readiness rows draw on public board-oversight and product-leadership commentary [39], [43].</p>
+<table>
+<thead>
+<tr>
+<th>Competency</th>
+<th>Spencer Stuart public theme (paraphrased)</th>
+<th>Confidence</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01 Product Vision and Strategy</td>
+<td>Visionary/strategic product-leader archetype</td>
+<td>Medium</td>
+<td>[Inferred]: vision and strategy are emphasized in public product-leader profiles; no codified rubric published.</td>
+</tr>
+<tr>
+<td>C-02 Market, Customer and Competitive Insight</td>
+<td>Customer-obsessed leader trait</td>
+<td>Low</td>
+<td>[Inferred]: customer focus appears in commentary, not a defined construct.</td>
+</tr>
+<tr>
+<td>C-03 Product Economics, Pricing and Monetization</td>
+<td>Commercial/business-builder archetype</td>
+<td>Low</td>
+<td>[Inferred]: commercial acumen is referenced for senior product roles; not codified.</td>
+</tr>
+<tr>
+<td>C-04 Portfolio and Lifecycle Governance</td>
+<td>Portfolio/scale-leadership trait</td>
+<td>Low</td>
+<td>[Inferred]: scaling and portfolio judgment implied in archetypes; not codified.</td>
+</tr>
+<tr>
+<td>C-05 Product Discovery and Validation</td>
+<td>Customer-and-evidence-led leadership</td>
+<td>Low</td>
+<td>[Inferred]: discovery rigor is implied by customer-obsession theme; not a named construct.</td>
+</tr>
+<tr>
+<td>C-06 UX, Design and Product Craft</td>
+<td>Product-craft/quality-bar trait</td>
+<td>Low</td>
+<td>[Inferred]: craft is referenced as a leader quality; not codified.</td>
+</tr>
+<tr>
+<td>C-07 AI and Data Product Strategy</td>
+<td>Technology-fluency trait</td>
+<td>Low</td>
+<td>[Inferred]: technical fluency is a noted product-leader quality; no AI-specific public construct.</td>
+</tr>
+<tr>
+<td>C-08 Outcome-Based Roadmapping and Prioritization</td>
+<td>Execution/results-orientation trait</td>
+<td>Low</td>
+<td>[Inferred]: outcome orientation implied; not codified.</td>
+</tr>
+<tr>
+<td>C-09 Product Analytics, Metrics and Experimentation</td>
+<td>Data-driven-leader trait</td>
+<td>Low</td>
+<td>[Inferred]: data orientation referenced in commentary; not codified.</td>
+</tr>
+<tr>
+<td>C-10 Growth, Lifecycle and Commercial Alignment</td>
+<td>Growth/commercial-leader archetype</td>
+<td>Low</td>
+<td>[Inferred]: growth leadership implied in commercial archetype; not codified.</td>
+</tr>
+<tr>
+<td>C-11 Product Delivery, Operating Model and Technology Partnership</td>
+<td>Organization-builder / scaling-leader theme</td>
+<td>Medium</td>
+<td>[Inferred]: the product-organization-structure series publicly addresses scaling the function; specifics gated.</td>
+</tr>
+<tr>
+<td>C-12 Product Organization, Talent and Coaching</td>
+<td>Team-builder / talent-multiplier trait</td>
+<td>Medium</td>
+<td>[Inferred]: building and scaling product teams is a recurring public theme; no codified rubric.</td>
+</tr>
+<tr>
+<td>C-13 Stakeholder Influence and Executive Communication</td>
+<td>Board-ready executive presence; C-suite credibility</td>
+<td>Medium</td>
+<td>[Inferred]: board-readiness and executive influence are emphasized for senior product leaders [39], [43]; not codified.</td>
+</tr>
+<tr>
+<td>C-14 Product Governance, Trust and Regulatory Fluency</td>
+<td>Trust/judgment leadership trait</td>
+<td>Low</td>
+<td>[Inferred]: judgment and integrity implied for board-level roles; no product-governance construct published.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Weakness note.</strong> Spencer Stuart's publicly available product-leadership structure is genuinely thin: it offers archetypes and qualitative traits rather than a codified competency model with definitions or scoring. Every row above is [Inferred], most at Low confidence. These mappings are directional context, not authoritative validation, and should not be cited as if Spencer Stuart had published a matching framework.</p>
+<p>Most load-bearing sources: [41], [39], [43].</p>
+<h4 id="table-c-competencies-to-gartner-product-management-product-leadership-constructs">Table C: Competencies to Gartner product-management / product-leadership constructs</h4>
+<p>Gartner's public product-management material is thin and largely gated behind client access [42]. Per the Crosswalk Integrity Protocol, rows are mapped only where a public Gartner topic area or construct is genuinely inferable, and the remaining competencies are skipped rather than matched to invented names or codes.</p>
+<table>
+<thead>
+<tr>
+<th>Competency</th>
+<th>Gartner public topic area (paraphrased)</th>
+<th>Confidence</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-08 Outcome-Based Roadmapping and Prioritization</td>
+<td>Product-management discipline and roadmapping topic area</td>
+<td>Medium</td>
+<td>[Inferred]: roadmapping and prioritization are public Gartner product-management topics; no codified competency model is publicly verifiable.</td>
+</tr>
+<tr>
+<td>C-09 Product Analytics, Metrics and Experimentation</td>
+<td>Product analytics / metrics topic area</td>
+<td>Low</td>
+<td>[Inferred]: product analytics appears as a Gartner topic; specific constructs gated.</td>
+</tr>
+<tr>
+<td>C-10 Growth, Lifecycle and Commercial Alignment</td>
+<td>Product-led growth topic area</td>
+<td>Medium</td>
+<td>[Inferred]: product-led growth is a public Gartner topic; the codified model is gated.</td>
+</tr>
+<tr>
+<td>C-11 Product Delivery, Operating Model and Technology Partnership</td>
+<td>Product operating model topic area</td>
+<td>Medium</td>
+<td>[Inferred]: the product operating model appears as a public Gartner topic; specifics gated.</td>
+</tr>
+<tr>
+<td>C-12 Product Organization, Talent and Coaching</td>
+<td>Product-management organization / maturity topic area</td>
+<td>Low</td>
+<td>[Inferred]: product-org maturity is referenced publicly; no verifiable codified rubric.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Skipped competencies (no publicly verifiable Gartner construct):</strong> C-01, C-02, C-03, C-04, C-05, C-06, C-07, C-13, C-14. Public Gartner structure for product vision, customer insight, pricing, portfolio, discovery, design craft, AI product strategy, stakeholder communication, and product governance is not verifiable without client access, so these are deliberately not mapped rather than guessed.</p>
+<p><strong>Weakness note.</strong> Gartner's publicly codified product-leadership structure is thin and gated. The rows above rest on Gartner's public topic taxonomy, not on a published competency model; treat them as orientation only.</p>
+<p>Most load-bearing source: [42].</p>
+<h4 id="table-d-competencies-to-product-craft-frameworks">Table D: Competencies to product-craft frameworks</h4>
+<p>This crosswalk rests on published, citable product-craft frameworks and is therefore mostly [Public-documented] at High to Medium confidence. Where no craft framework cleanly covers a competency (notably C-03, C-13, C-14), the row says so rather than forcing a fit.</p>
+<table>
+<thead>
+<tr>
+<th>Competency</th>
+<th>Product-craft framework(s)</th>
+<th>Confidence</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01 Product Vision and Strategy</td>
+<td>SVPG product operating model (product/strategy dimension) [1]; Pragmatic Framework (Market, Focus) [3]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-02 Market, Customer and Competitive Insight</td>
+<td>Jobs-to-be-Done [7]; Pragmatic Framework (Market) [3]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-03 Product Economics, Pricing and Monetization</td>
+<td>Pragmatic Framework (Business, Planning) [3]</td>
+<td>Medium</td>
+<td>[Public-documented]: Pragmatic covers business case and pricing as named boxes; pricing-specific craft method sits outside these seven sources.</td>
+</tr>
+<tr>
+<td>C-04 Portfolio and Lifecycle Governance</td>
+<td>SVPG product operating model (product/portfolio) [1]; Pragmatic Framework (Planning) [3]</td>
+<td>Medium</td>
+<td>[Inferred]: portfolio and lifecycle governance map to operating-model and planning dimensions but are not their primary focus.</td>
+</tr>
+<tr>
+<td>C-05 Product Discovery and Validation</td>
+<td>Teresa Torres outcome-opportunity-solution discovery [6]; Jobs-to-be-Done [7]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-06 UX, Design and Product Craft</td>
+<td>Google HEART with Goals-Signals-Metrics [14]; SVPG (people/process craft) [1]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-07 AI and Data Product Strategy</td>
+<td>(no clean craft-framework fit)</td>
+<td>Low</td>
+<td>[Inferred]: none of the seven craft frameworks addresses AI/data product strategy; AI governance maps to C-14 and Section 10 sources instead.</td>
+</tr>
+<tr>
+<td>C-08 Outcome-Based Roadmapping and Prioritization</td>
+<td>OKR practice [15]; Google HEART Goals-Signals-Metrics [14]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-09 Product Analytics, Metrics and Experimentation</td>
+<td>Google HEART [14]; OKR practice [15]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-10 Growth, Lifecycle and Commercial Alignment</td>
+<td>Pragmatic Framework (Programs, Enablement) [3]</td>
+<td>Medium</td>
+<td>[Inferred]: growth-lifecycle craft sits primarily in AARRR/PLG sources (C-10's own); Pragmatic covers the go-to-market and enablement adjacency.</td>
+</tr>
+<tr>
+<td>C-11 Product Delivery, Operating Model and Technology Partnership</td>
+<td>SVPG product operating model (process/people) [1]; Team Topologies team types [4]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-12 Product Organization, Talent and Coaching</td>
+<td>SVPG (people dimension) [1]; Team Topologies team types [4]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-13 Stakeholder Influence and Executive Communication</td>
+<td>(no clean craft-framework fit)</td>
+<td>Low</td>
+<td>[Inferred]: none of the seven craft frameworks codifies executive communication; Pragmatic touches stakeholder enablement only adjacently.</td>
+</tr>
+<tr>
+<td>C-14 Product Governance, Trust and Regulatory Fluency</td>
+<td>(no clean craft-framework fit)</td>
+<td>Low</td>
+<td>[Inferred]: product-craft frameworks do not cover governance or regulatory fluency; mapped instead to C-14's own governance sources and Section 10.</td>
+</tr>
+</tbody>
+</table>
+<p>Most load-bearing sources: [1], [3], [6], [7], [14], [15], [4].</p>
+</section>
+<section class="part" id="part-2">
+<h2 class="part-title">Part 2 of 3 — Assessment and Metrics <span class="sec-span">Sections 5–7</span></h2>
+<h3 id="5-assessment-rubric-and-self-diagnostics">5) Assessment Rubric and Self-Diagnostics</h3>
+<p>Score every competency on a 0-to-4 behavioral scale. Levels 2, 3, and 4 map onto the named tiers used in the Section 3 tables. Because levels 0 and 1 sit below Section 3's floor (its lowest named tier is Practitioner) and the endpoints are fixed, the four Section 3 tiers compress into three numeric levels: <strong>Expert shares level 3 with Advanced</strong>, at the top of that band as the bridge to World-Class at level 4. Score what you can evidence, not what you intend.</p>
+<h4 id="generic-0-4-anchor-table">Generic 0-4 anchor table</h4>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Label</th>
+<th>Maps to Section 3</th>
+<th>What it looks like behaviorally</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0</strong></td>
+<td>Absent</td>
+<td>(below floor)</td>
+<td>No practice, no language, no artifact. The competency is not on your operating agenda.</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>Aware</td>
+<td>(below floor)</td>
+<td>Can describe the concept and name the right method, but it is not yet running. No durable artifact or cadence.</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Practitioner</td>
+<td>Practitioner</td>
+<td>The practice runs and produces artifacts, but inconsistently and below the bar. You apply one method, often unevenly.</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Advanced (to Expert)</td>
+<td>Advanced; Expert at the top of the band</td>
+<td>Method is consistent, evidence-driven, and tied to metrics; tradeoffs are explicit. At the Expert edge, you reshape the portfolio or org on evidence against resistance, and the practice is self-sustaining across teams.</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>World-Class</td>
+<td>World-Class</td>
+<td>The practice is a market-recognized differentiator, institutional rather than personality-dependent, and survives a leadership transition intact.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="weighted-scoring-by-mandate-and-stage">Weighted scoring by mandate and stage</h4>
+<p>Not all 14 competencies matter equally; the mandate sets the weights. Distribute weights across C-01 through C-14 so they sum to 1.00. Three archetypes:</p>
+<table>
+<thead>
+<tr>
+<th>Mandate</th>
+<th>Heaviest-weighted competencies</th>
+<th>Lightened competencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Zero-to-one</strong> (find fit)</td>
+<td>C-01, C-02, C-05, C-09</td>
+<td>C-04, C-12, C-14</td>
+</tr>
+<tr>
+<td><strong>Scale-and-optimize</strong> (grow fit)</td>
+<td>C-03, C-08, C-10, C-11, C-12</td>
+<td>C-05 (still vital, relatively lighter)</td>
+</tr>
+<tr>
+<td><strong>Turnaround</strong> (restore trust)</td>
+<td>C-04, C-11, C-13, C-14</td>
+<td>C-07, C-10</td>
+</tr>
+</tbody>
+</table>
+<p>Adjust by stage: earlier-stage tilts toward discovery and strategy (C-01, C-02, C-05); later-stage and regulated contexts tilt toward governance and economics (C-03, C-04, C-14).</p>
+<p><strong>Worked illustration (zero-to-one mandate, five weighted competencies summing to 1.00):</strong> C-01 weight 0.30, score 3; C-02 weight 0.25, score 2; C-05 weight 0.25, score 3; C-09 weight 0.10, score 2; C-03 weight 0.10, score 1. Weighted score = (3 x 0.30) + (2 x 0.25) + (3 x 0.25) + (2 x 0.10) + (1 x 0.10) = 0.90 + 0.50 + 0.75 + 0.20 + 0.10 = <strong>2.45 out of 4</strong>. Interpretation: a practitioner-to-advanced profile, with C-03 the clearest drag relative to mandate.</p>
+<h4 id="heatmap-template">Heatmap template</h4>
+<table>
+<thead>
+<tr>
+<th>Competency</th>
+<th>Current (0-4)</th>
+<th>Target (0-4)</th>
+<th>Gap</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01 Product Vision and Strategy</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C-02 Market, Customer and Competitive Insight</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C-03 Product Economics, Pricing and Monetization</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C-04 Portfolio and Lifecycle Governance</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C-05 Product Discovery and Validation</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C-06 UX, Design and Product Craft</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C-07 AI and Data Product Strategy</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C-08 Outcome-Based Roadmapping and Prioritization</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C-09 Product Analytics, Metrics and Experimentation</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C-10 Growth, Lifecycle and Commercial Alignment</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C-11 Product Delivery, Operating Model and Technology Partnership</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C-12 Product Organization, Talent and Coaching</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C-13 Stakeholder Influence and Executive Communication</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C-14 Product Governance, Trust and Regulatory Fluency</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="gap-to-goal-plan-template-illustrative-rows">Gap-to-goal plan template (illustrative rows)</h4>
+<table>
+<thead>
+<tr>
+<th>Competency</th>
+<th>Current</th>
+<th>Target</th>
+<th>Top behavior to build</th>
+<th>Drill (Section 3)</th>
+<th>KPI to move (M-ID)</th>
+<th>Review date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-05 Product Discovery and Validation</td>
+<td>2</td>
+<td>3</td>
+<td>Weekly trio interviews with a written riskiest-assumptions list per funded bet</td>
+<td>Stand up one trio on a weekly interview cadence with a kill-or-continue gate</td>
+<td>M-09, M-12</td>
+<td>(set +90d)</td>
+</tr>
+<tr>
+<td>C-03 Product Economics, Pricing and Monetization</td>
+<td>1</td>
+<td>3</td>
+<td>Value-based pricing tied to a margin case the CFO co-signs</td>
+<td>Run a Van Westendorp study and ship one guarded packaging change</td>
+<td>M-03, M-04</td>
+<td>(set +90d)</td>
+</tr>
+<tr>
+<td>C-13 Stakeholder Influence and Executive Communication</td>
+<td>2</td>
+<td>4</td>
+<td>Lead with outcome and enterprise-value thesis before feature detail</td>
+<td>Open every executive update with one sentence of outcome and value for 60 days</td>
+<td>M-13</td>
+<td>(set +60d)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="artifacts-to-review-checklist">Artifacts-to-review checklist</h4>
+<ul>
+<li>Product strategy and vision narrative (one page; where-to-play / how-to-win)</li>
+<li>Opportunity solution trees and discovery records [6]</li>
+<li>The roadmap and prioritization model [17]</li>
+<li>The North Star / metrics dashboard [12]</li>
+<li>The experiment backlog and results</li>
+<li>Pricing and packaging documents</li>
+<li>Go-to-market and launch plans</li>
+<li>The org / leveling / competency matrix</li>
+<li>Board and CEO/CFO product decks</li>
+</ul>
+<h3 id="6-interview-reflection-question-bank">6) Interview / Reflection Question Bank</h3>
+<p>Use these as self-reflection prompts and as interview questions for hiring product leaders. Each block carries 5-7 questions plus three short evaluation lines, with KPIs referenced by M-ID under evidence.</p>
+<h4 id="c-01-product-vision-and-strategy-1">C-01 Product Vision and Strategy</h4>
+<ol>
+<li>State your product vision in two sentences: which customer, and what changes for them.</li>
+<li>Tell me about a strategic bet you funded and the where-to-play / how-to-win choice behind it.</li>
+<li>Describe a time you killed a bet in writing when evidence turned. What was the trigger?</li>
+<li>How would you reallocate investment mid-year if a starved bet started outperforming a funded one?</li>
+<li>Which product-market-fit definition does your company use, and how is it instrumented?</li>
+<li>When did your strategy last survive an unscripted challenge from the Board or CEO?</li>
+</ol>
+<ul>
+<li><strong>What a great answer includes:</strong> an explicit where-to-play / how-to-win frame, named bets not funded, and a metric the strategy moves.</li>
+<li><strong>Red-flag answers:</strong> a slogan with no choice; &quot;everything is a priority&quot;; confusing a roadmap for a strategy.</li>
+<li><strong>Evidence to request:</strong> the one-page strategy, a portfolio map of funded versus starved bets, documented bet kills, M-07 and M-10 traceable to choices.</li>
+</ul>
+<h4 id="c-02-market-customer-and-competitive-insight-1">C-02 Market, Customer and Competitive Insight</h4>
+<ol>
+<li>Walk me through your current segmentation and the top job-to-be-done per segment.</li>
+<li>Describe a Jobs-to-be-Done switch interview you ran personally and what it changed.</li>
+<li>Tell me about a competitor or category move you predicted and how you pre-positioned.</li>
+<li>How do you keep customer contact institutional rather than dependent on one person?</li>
+<li>Describe a time win/loss analysis changed a funded bet.</li>
+<li>When did the loudest customer mislead you, and how did you catch it?</li>
+</ol>
+<ul>
+<li><strong>What a great answer includes:</strong> fresh first-hand customer contact, a roadmap item traced to a verified job, and a live competitive view.</li>
+<li><strong>Red-flag answers:</strong> treating a persona deck as truth; competitive feature-matching that erases differentiation.</li>
+<li><strong>Evidence to request:</strong> segmentation and JTBD maps, win/loss analysis, NPS verbatims (M-25), expansion tied to a newly served segment (M-08).</li>
+</ul>
+<h4 id="c-03-product-economics-pricing-and-monetization-1">C-03 Product Economics, Pricing and Monetization</h4>
+<ol>
+<li>Read me your product P&amp;L: what is gross margin, and where is the largest margin leak?</li>
+<li>Describe a pricing or packaging change you shipped against willingness-to-pay data.</li>
+<li>How do you decide between seat, usage, and outcome-based monetization?</li>
+<li>Tell me about a packaging change you tied to a movement in unit economics.</li>
+<li>How do the economics differ when you ship a price change product-led versus sales-led?</li>
+<li>When did discounting to close quietly destroy margin, and how did you stop it?</li>
+</ol>
+<ul>
+<li><strong>What a great answer includes:</strong> value-based reasoning, a CFO-co-signed margin case, and motion-aware economics.</li>
+<li><strong>Red-flag answers:</strong> cost-plus or competitor-copy pricing; adding tiers without testing willingness-to-pay.</li>
+<li><strong>Evidence to request:</strong> a CFO-co-signed pricing rationale, willingness-to-pay study, M-03, M-04, M-05, M-06, M-08 trends.</li>
+</ul>
+<h4 id="c-04-portfolio-and-lifecycle-governance-1">C-04 Portfolio and Lifecycle Governance</h4>
+<ol>
+<li>Show me how you label each product line: invest, maintain, harvest, or sunset.</li>
+<li>Describe a build / buy / partner decision you made and the written rationale.</li>
+<li>Tell me about a time you reallocated investment from a declining to an emerging line against resistance.</li>
+<li>How did you execute a sunset without a retention shock?</li>
+<li>What product/R&amp;D spend benchmark do you hold the portfolio to, and why?</li>
+<li>When did sentiment keep a declining product alive too long, and what did it cost?</li>
+</ol>
+<ul>
+<li><strong>What a great answer includes:</strong> explicit investment labels with spend figures, a clean sunset with a migration path, spend held to benchmark.</li>
+<li><strong>Red-flag answers:</strong> peanut-buttering investment equally; sunsetting without a migration path.</li>
+<li><strong>Evidence to request:</strong> a portfolio map with invest/maintain/harvest/sunset labels, build/buy/partner decisions, M-28, M-07, M-06.</li>
+</ul>
+<h4 id="c-05-product-discovery-and-validation-1">C-05 Product Discovery and Validation</h4>
+<ol>
+<li>How often does each product trio talk to customers, and who runs it?</li>
+<li>Take your most-funded initiative: what are its three riskiest assumptions and the test for each?</li>
+<li>Describe a bet that died cheaply in discovery before any build.</li>
+<li>How do you match validation depth to a bet's reversibility and blast radius?</li>
+<li>When have you shipped to learn rather than validate first, and why was that right?</li>
+<li>How do you tell real discovery from discovery theater where decisions never change?</li>
+</ol>
+<ul>
+<li><strong>What a great answer includes:</strong> a sustained weekly interview cadence, written riskiest-assumptions lists, evidence-based kills before build.</li>
+<li><strong>Red-flag answers:</strong> interviews held but decisions unchanged; validating only the chosen solution.</li>
+<li><strong>Evidence to request:</strong> opportunity solution trees [6], an assumption-test/kill log, M-09, M-12, M-10, M-11.</li>
+</ul>
+<h4 id="c-06-ux-design-and-product-craft-1">C-06 UX, Design and Product Craft</h4>
+<ol>
+<li>What is your published definition of &quot;good&quot; for this product?</li>
+<li>Describe usability findings that changed a release.</li>
+<li>How do you set and enforce a WCAG 2.1 AA accessibility bar?</li>
+<li>Tell me about craft work that moved activation or feature adoption, not just shipping volume.</li>
+<li>How do you defend craft and accessibility investment to the Board?</li>
+<li>When has a design system existed but gone unadopted, and how did you fix it?</li>
+</ol>
+<ul>
+<li><strong>What a great answer includes:</strong> an org-used definition of good, accessibility designed in by default, craft tied to measurable outcomes.</li>
+<li><strong>Red-flag answers:</strong> accessibility as a late checklist; &quot;we launched it&quot; as the success criterion.</li>
+<li><strong>Evidence to request:</strong> the definition of good, usability findings, WCAG conformance (M-30), activation (M-18) and adoption (M-23) movement.</li>
+</ul>
+<h4 id="c-07-ai-and-data-product-strategy-1">C-07 AI and Data Product Strategy</h4>
+<ol>
+<li>Which products use AI, for what job, and on what data assets?</li>
+<li>How do you apply an AI risk framework (NIST AI RMF Govern/Map/Measure/Manage) to a launch?</li>
+<li>Describe a build-versus-buy-versus-fine-tune model decision and its margin and risk tradeoffs.</li>
+<li>Pick one AI feature in production: what is its offline evaluation, failure mode, and guardrail?</li>
+<li>How do you treat responsible-AI governance as a launch gate without making it a brake?</li>
+<li>Where does proprietary data and evaluation create durable AI defensibility for you?</li>
+</ol>
+<ul>
+<li><strong>What a great answer includes:</strong> a model strategy tied to defensibility, governance as a gate, pre-launch evaluation and guardrails.</li>
+<li><strong>Red-flag answers:</strong> shipping AI with no evaluation; treating model accuracy as the product when the job is trust.</li>
+<li><strong>Evidence to request:</strong> a data and model strategy doc, a risk register mapped to NIST AI RMF, M-16, M-23, M-30.</li>
+</ul>
+<h4 id="c-08-outcome-based-roadmapping-and-prioritization-1">C-08 Outcome-Based Roadmapping and Prioritization</h4>
+<ol>
+<li>Show me a roadmap line rewritten as &quot;we believe X outcome, measured by Y.&quot;</li>
+<li>Which prioritization methods do you use, and how do you combine them?</li>
+<li>How do you sequence for learning and dependency rather than stakeholder volume?</li>
+<li>What do you commit externally versus internally, and why the difference?</li>
+<li>Describe a roadmap item you refused because it had no metric or confidence level.</li>
+<li>How do you keep &quot;outcomes&quot; from becoming cosmetically relabeled features?</li>
+</ol>
+<ul>
+<li><strong>What a great answer includes:</strong> measurable outcomes with confidence and kill criteria, internal-outcome / external-deliverable discipline.</li>
+<li><strong>Red-flag answers:</strong> date-driven feature factory; prioritization by the loudest stakeholder.</li>
+<li><strong>Evidence to request:</strong> a now/next/later outcome roadmap, prioritization scorecards, M-13, M-14, M-26.</li>
+</ul>
+<h4 id="c-09-product-analytics-metrics-and-experimentation-1">C-09 Product Analytics, Metrics and Experimentation</h4>
+<ol>
+<li>Draw your metric tree: the North Star and its 3-5 inputs. Which input has no owner?</li>
+<li>How do you set minimum detectable effect and sample size before a test?</li>
+<li>Describe an experiment program with guardrail metrics and pre-registered hypotheses.</li>
+<li>When did your North Star mislead you (gaming or a local maximum), and what did you change?</li>
+<li>How do you read cohort retention rather than averages?</li>
+<li>Tell me about an honest negative result you acted on.</li>
+</ol>
+<ul>
+<li><strong>What a great answer includes:</strong> an instrumented metric tree, pre-registered hypotheses with minimum detectable effect, honest negative results.</li>
+<li><strong>Red-flag answers:</strong> dashboard theater with no decision attached; peeking and stopping on first significance.</li>
+<li><strong>Evidence to request:</strong> a North Star and input tree, an experiment registry, decision logs, M-15, M-16, M-17, M-11.</li>
+</ul>
+<h4 id="c-10-growth-lifecycle-and-commercial-alignment-1">C-10 Growth, Lifecycle and Commercial Alignment</h4>
+<ol>
+<li>Define your activation event and how time-to-value is instrumented.</li>
+<li>Walk me through your acquisition-to-expansion lifecycle and its stage conversions.</li>
+<li>Describe two onboarding experiments aimed at lowering time-to-value.</li>
+<li>How do you choose product-led versus sales-led motions by segment?</li>
+<li>How is a product-qualified lead defined, and does sales agree?</li>
+<li>When did you fix a leaky retention curve before spending more on acquisition?</li>
+</ol>
+<ul>
+<li><strong>What a great answer includes:</strong> the lifecycle run as a system, motion segmented by buyer, expansion engineered in.</li>
+<li><strong>Red-flag answers:</strong> optimizing top-of-funnel over a leaky curve; &quot;launch and leave&quot;; disputed qualified-lead definitions.</li>
+<li><strong>Evidence to request:</strong> a lifecycle funnel, activation and TTV instrumentation, an agreed PQL definition, M-18, M-19, M-20, M-22, M-24.</li>
+</ul>
+<h4 id="c-11-product-delivery-operating-model-and-technology-partnership-1">C-11 Product Delivery, Operating Model and Technology Partnership</h4>
+<ol>
+<li>Are your teams given problems to solve or features to build? How many of each?</li>
+<li>Describe converting a feature team into an empowered trio with one outcome objective.</li>
+<li>How do you run dual-track delivery and track flow, including DORA (DevOps, Four Keys)?</li>
+<li>How do you manage a technical-debt and reliability budget with engineering?</li>
+<li>When have you used team topology to manage cognitive load and platform boundaries?</li>
+<li>How do build/buy/partner choices trace back to portfolio governance?</li>
+</ol>
+<ul>
+<li><strong>What a great answer includes:</strong> empowered teams against problems, dual-track delivery, a managed technical-debt budget.</li>
+<li><strong>Red-flag answers:</strong> cargo-culting agile rituals; product operations acting as process police; deferring debt until reliability fails.</li>
+<li><strong>Evidence to request:</strong> team topology and trio staffing, a DORA (DevOps, Four Keys) trend, a product-ops runbook, M-26, M-27, M-29, M-13.</li>
+</ul>
+<h4 id="c-12-product-organization-talent-and-coaching-1">C-12 Product Organization, Talent and Coaching</h4>
+<ol>
+<li>How do you level Product Managers and calibrate the hiring bar?</li>
+<li>Describe a coaching one-on-one focused on a Product Manager's decisions, not status.</li>
+<li>How do you design org topology to strategy and cognitive load?</li>
+<li>Name the successor for each of your top three roles.</li>
+<li>How do you develop product judgment rather than task management?</li>
+<li>Tell me about promoting a strong Product Manager into management and how you built their coaching skill.</li>
+</ol>
+<ul>
+<li><strong>What a great answer includes:</strong> a leveling framework, coaching as the manager's primary job, planned succession with a deep bench.</li>
+<li><strong>Red-flag answers:</strong> hiring for pedigree over judgment; a single point of failure with no succession.</li>
+<li><strong>Evidence to request:</strong> a leveling matrix and calibration records, hiring scorecards, a succession plan, M-29, M-13, M-10.</li>
+</ul>
+<h4 id="c-13-stakeholder-influence-and-executive-communication-1">C-13 Stakeholder Influence and Executive Communication</h4>
+<ol>
+<li>Open your next board update: what is the first sentence of outcome and enterprise value?</li>
+<li>How do you tailor a message to CFO economics, CRO pipeline, and CTO feasibility?</li>
+<li>Describe a time you said no to an executive ask with a defensible rationale.</li>
+<li>How do you connect product bets to enterprise value for the Board?</li>
+<li>When did you surface a product risk early enough to act, and how?</li>
+<li>Tell me about a moment the CEO or Board sought you out on strategy, not status.</li>
+</ol>
+<ul>
+<li><strong>What a great answer includes:</strong> an outcome-and-value-led narrative, audience-tailored framing, disciplined expectation management.</li>
+<li><strong>Red-flag answers:</strong> drowning the Board in feature detail; saying yes to every ask; surfacing risk too late.</li>
+<li><strong>Evidence to request:</strong> a board deck linking product to value [39], a one-page narrative, documented tradeoffs, M-13, M-07, M-01.</li>
+</ul>
+<h4 id="c-14-product-governance-trust-and-regulatory-fluency-1">C-14 Product Governance, Trust and Regulatory Fluency</h4>
+<ol>
+<li>How are privacy-by-design and WCAG 2.1 AA embedded in your definition of done?</li>
+<li>Which current regulatory obligations apply to your product, and what are their live dates?</li>
+<li>Describe a dark-pattern or deceptive-design review you ran and what it caught.</li>
+<li>How do you map regulatory exposure and design for the strictest applicable regime?</li>
+<li>Who owns accessibility, safety, and trust, and what metrics do they carry?</li>
+<li>When did you anticipate a regulation rather than react to it?</li>
+</ol>
+<ul>
+<li><strong>What a great answer includes:</strong> governance run as a product capability with owners and metrics, designing for the strictest regime, trust as a differentiator.</li>
+<li><strong>Red-flag answers:</strong> compliance as a last-minute legal gate; growth propped up by dark patterns; accessibility deferred.</li>
+<li><strong>Evidence to request:</strong> privacy and accessibility in the definition of done, a WCAG conformance report, a regulatory exposure map, M-30, M-25, M-08.</li>
+</ul>
+<h3 id="7-kpi-okr-and-formulas-library">7) KPI/OKR and Formulas Library</h3>
+<p>This section is the single source of truth for every metric the framework references. Section 3 and the competency tables cite these by ID only (<code>M-03</code>); the full definition, formula, unit, system of record, leading-vs-lagging tag, and typical range live here and nowhere else. Tags are copied verbatim from <code>kpi-registry.md</code> (L = leading, Lg = lagging, B = bridge/composite, S = structural benchmark) and must not be relabeled downstream.</p>
+<p>A note on ranges before you read the table. Only one metric below has a numeric range tied to a verified benchmark source: Net Revenue Retention [44]. Every other &quot;typical range&quot; cell is an illustrative planning anchor, not a measured benchmark drawn from this report's cited sources (Section 14). Each such cell is tagged <code>[UNVERIFIED - confirm before use]</code>. Do not present those numbers to a Board as benchmarks; treat them as starting hypotheses to confirm against a current, named survey. Worked-example inputs further down are explicit assumptions, so their arithmetic stands on its own and carries no citation.</p>
+<h4 id="7-1-master-metric-table">7.1 Master metric table</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Definition (one line)</th>
+<th>Formula (numerator / denominator)</th>
+<th>Unit</th>
+<th>Data source (system of record)</th>
+<th>Tag</th>
+<th>Typical range + source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M-01</td>
+<td>Net Revenue Retention (NRR)</td>
+<td>Revenue retained and expanded from an existing cohort over a period, including upgrades, downgrades, churn.</td>
+<td>NRR = (Starting ARR + Expansion - Contraction - Churn) / Starting ARR</td>
+<td>%</td>
+<td>Billing / RevOps</td>
+<td>Lg</td>
+<td>Public SaaS median near 110-120%, private SaaS near 100-105% (treat as approximate, confirm current edition) [44]</td>
+</tr>
+<tr>
+<td>M-02</td>
+<td>Gross Revenue Retention (GRR)</td>
+<td>Revenue retained from an existing cohort excluding expansion (caps at 100%).</td>
+<td>GRR = (Starting ARR - Contraction - Churn) / Starting ARR</td>
+<td>%</td>
+<td>Billing / RevOps</td>
+<td>Lg</td>
+<td>Illustrative 85-95%; healthy SaaS often &gt;90% [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-03</td>
+<td>LTV:CAC ratio</td>
+<td>Lifetime gross-margin value of a customer divided by fully loaded acquisition cost.</td>
+<td>LTV:CAC = LTV / CAC, where LTV = (ARPA x gross-margin %) / churn rate and CAC = fully loaded sales+marketing spend / new customers acquired</td>
+<td>ratio</td>
+<td>Billing + CRM + finance (S&amp;M spend)</td>
+<td>Lg</td>
+<td>Illustrative target near 3:1; below 1:1 unsustainable [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-04</td>
+<td>CAC Payback Period</td>
+<td>Months of gross margin needed to recover customer acquisition cost.</td>
+<td>CAC Payback = CAC / (ARPA per month x gross-margin %)</td>
+<td>months</td>
+<td>Billing + CRM + finance</td>
+<td>Lg</td>
+<td>Illustrative under 12 months for efficient SaaS [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-05</td>
+<td>ARPA / ARPU</td>
+<td>Average recurring revenue per account or per user in a period.</td>
+<td>ARPA = Total recurring revenue in period / Number of accounts (ARPU uses active users in the denominator)</td>
+<td>currency</td>
+<td>Billing / RevOps</td>
+<td>Lg</td>
+<td>Product- and segment-specific; no single norm [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-06</td>
+<td>Product Gross Margin</td>
+<td>Revenue minus cost of delivering the product, over revenue.</td>
+<td>Gross Margin = (Revenue - COGS) / Revenue, where COGS = hosting, support, third-party delivery cost</td>
+<td>%</td>
+<td>Finance / GL + billing</td>
+<td>Lg</td>
+<td>Illustrative 70-85% for software [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-07</td>
+<td>Product-led / product-driven revenue contribution</td>
+<td>Share of new and expansion revenue attributable to product-led motions or self-serve.</td>
+<td>PLG contribution = (New + expansion ARR from self-serve or product-qualified motion) / (Total new + expansion ARR)</td>
+<td>% of ARR</td>
+<td>Billing + product analytics + CRM attribution</td>
+<td>Lg</td>
+<td>Motion-dependent; no universal norm [UNVERIFIED - confirm before use]; PLG/SaaS context [45]</td>
+</tr>
+<tr>
+<td>M-08</td>
+<td>Expansion revenue share</td>
+<td>Share of new ARR sourced from existing customers (upsell, cross-sell, seat expansion).</td>
+<td>Expansion share = Expansion ARR from existing customers / Total new ARR (new logo + expansion)</td>
+<td>% of new ARR</td>
+<td>Billing / RevOps</td>
+<td>Lg</td>
+<td>Illustrative; mature SaaS often &gt;30% [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-09</td>
+<td>Discovery cadence</td>
+<td>Customer/user touchpoints (interviews) per product team per week.</td>
+<td>Discovery cadence = Customer interviews completed / (Product teams x Weeks)</td>
+<td>interviews/team/week</td>
+<td>CRM / discovery tooling / research repo</td>
+<td>L</td>
+<td>Continuous-discovery practice points to roughly weekly contact per trio [6]; numeric norm [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-10</td>
+<td>Bet hit-rate</td>
+<td>Share of funded initiatives that meet their pre-stated success metric.</td>
+<td>Bet hit-rate = Initiatives meeting pre-stated success metric / Funded initiatives evaluated</td>
+<td>%</td>
+<td>Roadmap/PPM tool + product analytics</td>
+<td>Lg</td>
+<td>Illustrative; many bets fail by design in discovery-driven portfolios [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-11</td>
+<td>Experiment velocity</td>
+<td>Experiments designed and shipped per product team per quarter.</td>
+<td>Experiment velocity = Experiments shipped / (Product teams x Quarters)</td>
+<td>experiments/team/qtr</td>
+<td>Experimentation platform</td>
+<td>L</td>
+<td>Illustrative; varies by surface traffic [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-12</td>
+<td>Risky-assumption test coverage</td>
+<td>Share of an initiative's highest-risk assumptions validated before build.</td>
+<td>Coverage = Highest-risk assumptions tested before build / Highest-risk assumptions identified</td>
+<td>%</td>
+<td>Discovery tooling / assumption log</td>
+<td>L</td>
+<td>Illustrative target high (most riskiest assumptions tested) [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-13</td>
+<td>Roadmap outcome attainment</td>
+<td>Share of committed product outcomes (OKR key results) achieved in a period.</td>
+<td>Attainment = (Outcomes or key results achieved) / (Total committed outcomes or key results)</td>
+<td>%</td>
+<td>OKR tool + product analytics</td>
+<td>Lg</td>
+<td>OKR practice [15]; the ~70%-on-stretch-KRs convention is illustrative [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-14</td>
+<td>Outcome-framing ratio</td>
+<td>Share of roadmap items expressed as measurable outcomes rather than features.</td>
+<td>Outcome-framing ratio = Roadmap items framed as measurable outcomes / Total roadmap items</td>
+<td>%</td>
+<td>Roadmap/PPM tool</td>
+<td>L</td>
+<td>Illustrative; higher is better, no fixed norm [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-15</td>
+<td>North Star Metric and inputs</td>
+<td>The single value-capturing metric plus its 3-5 input metrics (a metric tree).</td>
+<td>Composite: one North Star value-capturing metric decomposed into 3-5 input metrics (a metric tree)</td>
+<td>composite</td>
+<td>Product analytics (North Star), warehouse</td>
+<td>B</td>
+<td>Structure not a single number; 3-5 inputs per the playbook [12]</td>
+</tr>
+<tr>
+<td>M-16</td>
+<td>A/B test MDE and observed lift</td>
+<td>Minimum detectable effect, required sample, and observed lift at a stated significance.</td>
+<td>n per arm = (z_alpha/2 + z_beta)^2 x 2 x p x (1 - p) / MDE^2; observed lift = (treatment rate - control rate) / control rate</td>
+<td>% (and n)</td>
+<td>Experimentation platform</td>
+<td>L</td>
+<td>Common defaults alpha 0.05, power 0.80; MDE set by team [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-17</td>
+<td>Experiment win rate</td>
+<td>Share of experiments producing a positive, statistically significant result.</td>
+<td>Win rate = Experiments with positive, statistically significant result / Total experiments concluded</td>
+<td>%</td>
+<td>Experimentation platform</td>
+<td>Lg</td>
+<td>Industry lore puts winners in the minority; numeric norm [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-18</td>
+<td>Activation rate</td>
+<td>Share of new users/accounts reaching the defined activation (first-value) event.</td>
+<td>Activation rate = New users/accounts reaching activation event / New users/accounts in cohort</td>
+<td>%</td>
+<td>Product analytics</td>
+<td>L</td>
+<td>Activation-event definition is product-specific; norm [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-19</td>
+<td>Time-to-Value (TTV)</td>
+<td>Elapsed time from signup/onboarding to first realized value (aha moment).</td>
+<td>TTV = Timestamp(first-value event) - Timestamp(signup/onboarding start), reported as cohort median</td>
+<td>time (hours/days)</td>
+<td>Product analytics</td>
+<td>L</td>
+<td>Product-specific; shorter is better, no fixed norm [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-20</td>
+<td>Retention rate / retention curve</td>
+<td>Share of a cohort still active at N days/months; the shape of the curve.</td>
+<td>Retention(N) = Cohort members active at period N / Cohort members at period 0; the curve is Retention(N) plotted over N</td>
+<td>%</td>
+<td>Product analytics</td>
+<td>Lg</td>
+<td>Curve flattening signals fit; numeric norm [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-21</td>
+<td>DAU/MAU stickiness</td>
+<td>Daily active over monthly active users, a frequency/habit proxy.</td>
+<td>Stickiness = Daily active users (avg over month) / Monthly active users</td>
+<td>% (ratio)</td>
+<td>Product analytics</td>
+<td>L</td>
+<td>Illustrative ~20% for many products; daily-use products higher [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-22</td>
+<td>Churn rate</td>
+<td>Customer logo churn and revenue churn over a period.</td>
+<td>Logo churn = Customers lost in period / Customers at period start; Revenue churn = Churned ARR / Starting ARR</td>
+<td>%</td>
+<td>Billing + CRM</td>
+<td>Lg</td>
+<td>Illustrative; lower-better, segment-dependent [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-23</td>
+<td>Feature adoption rate</td>
+<td>Share of target users adopting a specific feature within a window.</td>
+<td>Feature adoption = Target users who used the feature in window / Total target users (eligible)</td>
+<td>%</td>
+<td>Product analytics</td>
+<td>L</td>
+<td>Feature- and window-specific; no universal norm [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-24</td>
+<td>Product-Qualified Lead (PQL) conversion</td>
+<td>Share of product-qualified leads converting to paid (or to sales-accepted).</td>
+<td>PQL conversion = PQLs converting to paid (or sales-accepted) / Total PQLs in period</td>
+<td>%</td>
+<td>Product analytics + CRM</td>
+<td>L</td>
+<td>PLG context; numeric norm varies by PQL definition [UNVERIFIED - confirm before use] [45]</td>
+</tr>
+<tr>
+<td>M-25</td>
+<td>Net Promoter Score (NPS)</td>
+<td>Promoters minus detractors from the likelihood-to-recommend question (CSAT noted as companion; both have stated limitations).</td>
+<td>NPS = (% Promoters, score 9-10) - (% Detractors, score 0-6); passives (7-8) excluded; range -100 to +100</td>
+<td>index (-100 to 100)</td>
+<td>Survey tool / VoC platform</td>
+<td>Lg</td>
+<td>Cross-segment comparison unsafe (see limitations); numeric norm [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-26</td>
+<td>Cycle time / time-to-market</td>
+<td>Time from idea committed to value in users' hands (product view of flow).</td>
+<td>Cycle time = Timestamp(value live to users) - Timestamp(idea committed/work started)</td>
+<td>days</td>
+<td>Delivery tool (issue tracker) + release data</td>
+<td>L</td>
+<td>Shorter-better; product-flow view, see M-27 [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-27</td>
+<td>DORA (DevOps, Four Keys)</td>
+<td>Deployment frequency, lead time for changes, change failure rate, failed-deployment recovery time; the delivery-partnership view (cross-ref C-11).</td>
+<td>Composite of four keys: deployment frequency (deploys/period); lead time for changes (commit to production); change failure rate (failed changes / total changes); failed-deployment recovery time (incident to restore)</td>
+<td>composite</td>
+<td>CI/CD + incident tooling (engineering-owned)</td>
+<td>B</td>
+<td>Four keys per [20]; research basis [21]; cluster thresholds [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-28</td>
+<td>Product/R&amp;D spend as % of revenue</td>
+<td>Product and R&amp;D investment as a share of revenue (investment-intensity benchmark).</td>
+<td>R&amp;D intensity = Product + R&amp;D spend in period / Revenue in period</td>
+<td>%</td>
+<td>Finance / GL</td>
+<td>S</td>
+<td>Stage- and sector-dependent; benchmark [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-29</td>
+<td>Product team ratios</td>
+<td>Product-Manager-to-engineer, designer-to-Product-Manager, researcher-to-Product-Manager ratios (org-design benchmark).</td>
+<td>Ratios = Engineers / Product Managers; Designers / Product Managers; Researchers / Product Managers (each as a ratio)</td>
+<td>ratio</td>
+<td>HRIS / org chart</td>
+<td>S</td>
+<td>Often cited near 1 Product Manager per 6-10 engineers as a rule of thumb [UNVERIFIED - confirm before use]</td>
+</tr>
+<tr>
+<td>M-30</td>
+<td>Accessibility conformance and trust/quality incident rate</td>
+<td>WCAG 2.1 AA success-criteria conformance, plus escaped critical-defect or trust-incident rate (a product-trust signal).</td>
+<td>Conformance = WCAG 2.1 AA success criteria met / Total applicable AA criteria; Incident rate = escaped critical defects or trust incidents / period (or / release)</td>
+<td>% / count</td>
+<td>Accessibility audit + QA/incident tracker</td>
+<td>Lg</td>
+<td>WCAG 2.1 AA is the operative EAA baseline [32]; incident-rate norm [UNVERIFIED - confirm before use]</td>
+</tr>
+</tbody>
+</table>
+<p>Most load-bearing sources for this table: [44], [45], [12], [6], [15], [20], [21], [32].</p>
+<h4 id="7-2-worked-examples">7.2 Worked examples</h4>
+<p>Each example states its inputs as explicit assumptions, shows the arithmetic, gives the result with units, and ends with one interpretation caveat. Inputs are illustrative; the arithmetic is what matters.</p>
+<p><strong>Example 1: NRR and GRR (M-01, M-02).</strong>
+Inputs (assumed): a cohort starts the year at 10,000,000 in ARR. Over the year the cohort adds 1,800,000 in expansion (upsell and seat growth), loses 400,000 to downgrades (contraction), and loses 600,000 to full churn.</p>
+<ul>
+<li>NRR = (10,000,000 + 1,800,000 - 400,000 - 600,000) / 10,000,000 = 10,800,000 / 10,000,000 = 1.08 = 108%.</li>
+<li>GRR = (10,000,000 - 400,000 - 600,000) / 10,000,000 = 9,000,000 / 10,000,000 = 0.90 = 90%.
+Result: NRR 108%, GRR 90%. Caveat: NRR above 100% can mask weak gross retention because heavy expansion from a few large accounts hides churn in the long tail. Always read NRR and GRR together; a 108% NRR sitting on a 90% GRR is a different business from 108% on 98%. The 108% sits inside the public-SaaS reference band; confirm against the current benchmark edition before claiming it is healthy [44].</li>
+</ul>
+<p><strong>Example 2: LTV:CAC and CAC payback (M-03, M-04).</strong>
+Inputs (assumed): ARPA is 1,200 per month (14,400 per year). Gross margin is 80%. Annual customer churn is 20%. Fully loaded sales and marketing spend last quarter was 900,000 and acquired 250 new customers.</p>
+<ul>
+<li>CAC = 900,000 / 250 = 3,600 per customer.</li>
+<li>LTV = (annual ARPA x gross-margin %) / churn = (14,400 x 0.80) / 0.20 = 11,520 / 0.20 = 57,600.</li>
+<li>LTV:CAC = 57,600 / 3,600 = 16:1.</li>
+<li>CAC payback = CAC / (monthly ARPA x gross-margin %) = 3,600 / (1,200 x 0.80) = 3,600 / 960 = 3.75 months.
+Result: LTV:CAC 16:1; CAC payback 3.75 months. Caveat: the headline LTV:CAC is extremely sensitive to the churn assumption in the denominator. Dropping retention so churn rises from 20% to 33% cuts LTV by roughly 40% and the ratio falls near 9.6:1 on the same CAC. The illustrative 3:1 planning anchor is a floor, not a target [UNVERIFIED - confirm before use]; never optimize the ratio by starving acquisition.</li>
+</ul>
+<p><strong>Example 3: Activation rate and time-to-value (M-18, M-19).</strong>
+Inputs (assumed): a weekly signup cohort of 4,000 accounts. The activation event is &quot;created first project and invited one teammate.&quot; 1,560 accounts reached it. Of those, signup-to-activation timestamps give a median elapsed time of 26 hours (the distribution is right-skewed by a few accounts that activate weeks later).</p>
+<ul>
+<li>Activation rate = 1,560 / 4,000 = 0.39 = 39%.</li>
+<li>TTV (cohort median) = 26 hours.
+Result: activation 39%; TTV 26 hours. Caveat: report the median TTV, not the mean. A long right tail pulls the mean well above the typical experience and hides that most activators get value in about a day. Also confirm the activation event is a real value moment, not a vanity step; a poorly chosen event makes activation look healthy while retention (M-20) stays weak.</li>
+</ul>
+<p><strong>Example 4: Retention curve and DAU/MAU stickiness (M-20, M-21).</strong>
+Inputs (assumed): a 1,000-user cohort. Active counts: day 1 = 1,000, day 7 = 520, day 30 = 410, day 90 = 380. Separately, in a representative month the product averages 95,000 daily active users against 450,000 monthly active users.</p>
+<ul>
+<li>Retention(7) = 520 / 1,000 = 52%; Retention(30) = 410 / 1,000 = 41%; Retention(90) = 380 / 1,000 = 38%.</li>
+<li>The curve flattens between day 30 (41%) and day 90 (38%), a 3-point drop versus the 11-point drop from day 7 to day 30, which is the signal that a stable core has formed.</li>
+<li>DAU/MAU stickiness = 95,000 / 450,000 = 0.211 = 21.1%.
+Result: retention flattens near 38-41% after day 30; stickiness 21.1%. Caveat: a flattening curve is the stronger product-market-fit signal; the asymptote (not the day-1 number) tells you whether value persists. Stickiness near 21% means a typical monthly user shows up about one day in five; judge it against the natural use frequency of the job, since a tax-filing product and a chat product should not share a stickiness target [UNVERIFIED - confirm before use].</li>
+</ul>
+<p><strong>Example 5: A/B test MDE, sample size, and observed lift with significance (M-16).</strong>
+Inputs (assumed): baseline conversion (control) p = 10%. The team wants to detect a relative lift of 10% (so MDE = 1 absolute point, from 10% to 11%). Significance alpha = 0.05 (two-sided, z = 1.96) and power = 0.80 (z = 0.84).</p>
+<ul>
+<li>Sample size per arm: n = (z_alpha/2 + z_beta)^2 x 2 x p x (1 - p) / MDE^2.</li>
+<li>n = (1.96 + 0.84)^2 x 2 x 0.10 x 0.90 / (0.01)^2 = (2.80)^2 x 0.18 / 0.0001 = 7.84 x 0.18 / 0.0001 = 1.4112 / 0.0001 = 14,112 per arm (about 28,224 total).</li>
+<li>Now the observed result: control converts 1,000 / 14,112 = 7.09% and treatment converts 1,180 / 14,112 = 8.36%. (Here the realized baseline ran below the 10% planning assumption.)</li>
+<li>Observed absolute lift = 8.36% - 7.09% = 1.27 points. Observed relative lift = 1.27 / 7.09 = 17.9%.</li>
+<li>Significance check: pooled p = (1,000 + 1,180) / 28,224 = 2,180 / 28,224 = 7.72%. Standard error = sqrt(0.0772 x 0.9228 x (1/14,112 + 1/14,112)) = sqrt(0.07125 x 0.0001417) = sqrt(0.0000101) = 0.003176. z = (0.0836 - 0.0709) / 0.003176 = 0.0127 / 0.003176 = 4.00. A z of 4.00 is well beyond 1.96, so the result is statistically significant at alpha = 0.05 (p well under 0.01).
+Result: required n about 14,112 per arm; observed relative lift 17.9%, significant (z = 4.0). Caveat: statistical significance is not practical significance, and peeking at results before the planned sample is reached inflates false positives. Pre-register the sample size and the stopping rule, and decide in advance what absolute lift is worth shipping [UNVERIFIED - confirm before use for default alpha/power conventions].</li>
+</ul>
+<p><strong>Example 6: NPS with its limitations (M-25).</strong>
+Inputs (assumed): 800 survey responses on the 0-10 &quot;likelihood to recommend&quot; question. 360 are promoters (9-10), 280 are passives (7-8), 160 are detractors (0-6).</p>
+<ul>
+<li>% Promoters = 360 / 800 = 45%. % Detractors = 160 / 800 = 20%. Passives are excluded.</li>
+<li>NPS = 45 - 20 = +25.
+Result: NPS +25 (index, range -100 to +100). Limitations to state every time this number is shown: (1) sampling bias: only 800 of the base responded and respondents skew toward the most and least satisfied, so the score may not represent silent majority users; (2) single-question framing: one likelihood-to-recommend item collapses many distinct drivers (price, support, reliability) into one number and tells you nothing about why; (3) cross-segment incomparability: NPS norms differ by industry, region, and survey mode, so comparing your +25 to another company's, or even across your own segments, is unsafe without identical methodology. Pair NPS with CSAT and verbatim analysis; treat the trend within one methodology as more trustworthy than the absolute level.</li>
+</ul>
+<p><strong>Example 7: Feature adoption (M-23).</strong>
+Inputs (assumed): a new &quot;shared workspaces&quot; feature is targeted at the 12,000 accounts on paid team plans (the eligible population, not all accounts). In the first 30 days, 3,360 of those accounts used the feature at least once.</p>
+<ul>
+<li>Feature adoption = 3,360 / 12,000 = 0.28 = 28% in the 30-day window.
+Result: 28% adoption among eligible accounts in 30 days. Caveat: define the denominator as eligible target users, not the whole base, or adoption looks artificially low; and &quot;used at least once&quot; measures trial, not habit. Pair the one-time adoption number with a repeat-use cut (for example, used in 2+ of 4 weeks) to separate curiosity from real adoption.</li>
+</ul>
+<p><strong>Example 8: PQL conversion (M-24).</strong>
+Inputs (assumed): in the quarter, the product generated 1,500 product-qualified leads (accounts that crossed a defined in-product value threshold, for example hit the usage cap on the free tier). Of those, 270 converted to a paid plan within the quarter.</p>
+<ul>
+<li>PQL conversion = 270 / 1,500 = 0.18 = 18%.
+Result: 18% PQL-to-paid conversion. Caveat: the number is only as meaningful as the PQL definition. A loose threshold inflates the PQL count and depresses conversion; a tight threshold does the reverse. Hold the definition stable across periods before reading the trend, and confirm the conversion window matches the natural buying cycle [45].</li>
+</ul>
+<p><strong>Example 9: Roadmap outcome attainment (M-13).</strong>
+Inputs (assumed): the product org committed to 10 outcome-framed key results for the quarter. At review, 6 were fully achieved, 2 were partially achieved (counted as 0.5 each by the org's grading rule), and 2 missed.</p>
+<ul>
+<li>Attainment = (6 + 0.5 + 0.5) / 10 = 7 / 10 = 0.70 = 70%.
+Result: 70% outcome attainment. Caveat: this is a lagging measure (note the registry tag Lg, not leading) and the score depends entirely on how partial credit is graded. With OKRs, hitting 100% can mean the targets were sandbagged; roughly 70% on genuine stretch key results is often treated as the healthy zone [15]. Grade against the pre-stated success metric, not a post-hoc redefinition [UNVERIFIED - confirm before use for the 70% convention].</li>
+</ul>
+<p><strong>Example 10: Cycle time and time-to-market cross-referencing DORA (DevOps, Four Keys) (M-26, M-27).</strong>
+Inputs (assumed): for a representative set of shipped items, the median time from &quot;idea committed / work started&quot; to &quot;value live to users&quot; was 18 days (M-26, the product view of flow). On the engineering-owned delivery side, the team's DORA (DevOps, Four Keys) readings for the same period were: deployment frequency = 14 deploys per week; lead time for changes (commit to production) = 1.5 days median; change failure rate = 8%; failed-deployment recovery time = 3 hours median.</p>
+<ul>
+<li>Cycle time (M-26) = 18 days median, idea-committed to value-live.</li>
+<li>DORA (DevOps, Four Keys) composite (M-27): deployment frequency 14/week; lead time for changes 1.5 days; change failure rate 8%; failed-deployment recovery time 3 hours.
+Result: product cycle time 18 days sitting on a delivery system with 1.5-day lead time and 14 deploys/week. The gap between the 18-day product cycle time and the 1.5-day engineering lead time is the discovery, decision, and queue time before code starts, which is where a Chief Product Officer can act. Caveat: M-26 is the product-flow view (idea to value) and M-27 is the delivery-partnership view, owned by engineering and cross-referenced from competency C-11 [20][21]. The official DORA (DevOps, Four Keys) elite/high/medium/low clusters are directional and their boundaries shift year to year, so do not assert which cluster these readings fall into without the current DORA report [20] [UNVERIFIED - confirm before use]. Keep the four keys as the engineering team's measure of delivery health and use M-26 as the product team's measure of end-to-end flow; do not conflate the two or claim ownership of the keys.</li>
+</ul>
+<h4 id="7-3-how-section-3-uses-this-library">7.3 How Section 3 uses this library</h4>
+<p>Section 3 competency tables cite these metrics by ID only and never redefine a formula. When a competency lists a KPI (for example C-11 referencing M-26, M-27, M-29, M-13), the reader returns here for the formula, unit, system of record, and tag. If a metric's typical range carries <code>[UNVERIFIED - confirm before use]</code>, that flag travels with the citation: the number is an illustrative planning anchor until confirmed against a current, named benchmark source.</p>
+</section>
+<section class="part" id="part-3">
+<h2 class="part-title">Part 3 of 3 — Plans, Toolkits and References <span class="sec-span">Sections 8–14</span></h2>
+<h3 id="8-90-180-day-capability-plan">8) 90/180-Day Capability Plan</h3>
+<p>A new or newly-assessed Chief Product Officer earns the right to systemic change by first proving operating discipline. Sequence the work so credibility compounds: visible wins, then enablers, then structural change.</p>
+<p><strong>First 30 days (quick wins, build credibility).</strong> Listen and instrument before you reorganize. Complete a one-on-one tour of the stakeholder map below and a structured listening pass with customers. Stand up a single shared product scorecard anchored on the North Star Metric and its 3-5 input metrics (M-15) [12] so every later argument rests on one set of numbers. Publish a now/next/later view that replaces any date-and-feature roadmap you inherited. Name the two or three outcomes you will move this quarter, expressed as measurable results, not features. Start a weekly customer-contact habit for yourself to model the discovery cadence (M-09) [6]. Quick wins are about trust and signal, not transformation: pick one visibly broken thing (a stalled launch, a missing metric, an unowned input) and fix it in public.</p>
+<p><strong>By 60 days (foundational enablers).</strong> Install the operating rhythm and the language. Calibrate outcomes and OKRs with the leadership team so key results are ambitious, measurable, and owned, not a renamed feature list (M-13, M-14) [15]. Establish the discovery cadence as an expectation for every team, weekly customer touchpoints run by the product trio, not a quarterly research project [6]. Define activation and time-to-value (M-18, M-19) if they are not yet instrumented, since most later growth arguments depend on them. Agree a single prioritization method and a tradeoff protocol so prioritization stops being a popularity contest. Run a talent calibration: map your Product Managers against a leveling framework, identify the coaching gaps, and find any single points of failure (see Section 12, weak Product-Manager organization).</p>
+<p><strong>Stakeholder map and operating rhythm.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Stakeholder</th>
+<th>What they need from you</th>
+<th>Primary cadence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CEO</td>
+<td>Strategy alignment, enterprise-value thesis, early risk signals</td>
+<td>Weekly 1:1 + strategy review</td>
+</tr>
+<tr>
+<td>Board</td>
+<td>Outcomes vs strategy, portfolio bets, product risk and trust</td>
+<td>Quarterly board deck (Section 11)</td>
+</tr>
+<tr>
+<td>CFO</td>
+<td>Unit economics, product/R&amp;D spend (M-28), investment case</td>
+<td>Monthly + planning cycle</td>
+</tr>
+<tr>
+<td>CRO (Chief Revenue Officer)</td>
+<td>Pipeline impact, launch readiness, PQL definition (M-24)</td>
+<td>Bi-weekly go-to-market sync</td>
+</tr>
+<tr>
+<td>CTO (Chief Technology Officer)</td>
+<td>Delivery flow, platform and technical-debt tradeoffs, build/buy</td>
+<td>Weekly product-engineering sync</td>
+</tr>
+<tr>
+<td>Head of Design</td>
+<td>Quality bar, research cadence, design-system investment</td>
+<td>Weekly trio leadership review</td>
+</tr>
+<tr>
+<td>CHRO (Chief People Officer)</td>
+<td>Leveling, succession, org design, engagement</td>
+<td>Monthly talent review</td>
+</tr>
+<tr>
+<td>Customers</td>
+<td>Continuous discovery contact, value realized</td>
+<td>Weekly interviews per team (M-09) [6]</td>
+</tr>
+</tbody>
+</table>
+<p>Operating rhythm: weekly team-level metric and discovery review; bi-weekly product-leadership review of outcomes against OKRs; monthly business and investment review with CFO and CRO; quarterly product review and board reporting (deck outline in Section 11). Discovery runs continuously and in parallel with delivery, not on a separate clock [6].</p>
+<p><strong>Systemic changes (90 and 180 days), numbered action plan.</strong></p>
+<ol>
+<li><strong>Convert feature teams to empowered, outcome-owning teams.</strong> Over 90 to 180 days, transition teams from a fed backlog to assigned problems-to-solve with clear strategic context [1]. Move deliberately: empowerment requires senior, trusted teams (see Section 9 for the operating-model tradeoffs).</li>
+<li><strong>Re-platform the roadmap as an outcome and bet portfolio.</strong> By day 90, every funded initiative carries a target outcome, a leading signal, and explicit kill or continue criteria (M-13, M-10).</li>
+<li><strong>Stand up product operations.</strong> Centralize instrumentation, tooling, and metric definitions; embed coaching and cadence in teams. Decide the central-versus-embedded balance explicitly (Section 9).</li>
+<li><strong>Install the talent engine.</strong> By day 180, publish leveling and career paths, make coaching the manager's primary job, and close the succession gaps surfaced at day 60.</li>
+<li><strong>Make trust and governance a product capability, not a legal gate.</strong> Add privacy, accessibility, and dark-pattern checks to definition of done; build the regulatory exposure map (Section 10) and assign owners and metrics (M-30).</li>
+<li><strong>Lock the board and executive operating cadence.</strong> By day 180, the quarterly product review, the outcome and portfolio dashboard pack, and the investment narrative (Section 11) run as durable rhythm, not a scramble.</li>
+<li><strong>Calibrate the portfolio.</strong> Run a deliberate build/buy/partner and sunset review (cross-ref C-04), reallocating investment from low-yield bets toward the highest-leverage outcomes.</li>
+</ol>
+<p>Track the transition itself: outcome-framing ratio (M-14), discovery cadence (M-09), and roadmap outcome attainment (M-13) are the leading signals that the model is actually changing, not just the vocabulary.</p>
+<hr />
+<h3 id="9-operating-model-patterns-and-benchmarks">9) Operating Model Patterns and Benchmarks</h3>
+<p>There is no single correct product operating model. The right design is a function of company stage, business model, regulatory load, and the seniority of your teams. Present tradeoffs, not a prescription.</p>
+<p><strong>Team types: empowered, feature, delivery.</strong> Empowered product teams are given problems to solve and outcomes to own, and they discover their own solutions; feature teams are given a roadmap to build; delivery or project teams execute predefined specifications on a schedule [1]. The gradient is real and consequential. Empowered teams produce better outcomes and stronger talent but require senior people, genuine strategic context, and leadership willing to cede solution authority. Feature and delivery teams are predictable and easier to staff but reproduce the build trap (Section 12). Most organizations run a mix; the Chief Product Officer's job is to know which model each team is actually operating under and to move teams up the gradient deliberately, not all at once.</p>
+<p><strong>The product trio.</strong> The durable unit is the trio of Product Manager, product designer, and a tech lead or engineer, sharing the discovery work and the weekly customer-contact cadence rather than handing off between functions [6]. The trio is where discovery and delivery fuse; without it, &quot;empowerment&quot; is a slogan.</p>
+<p><strong>Product-led versus sales-led implications.</strong> A product-led organization invests in self-serve onboarding, activation, and in-product expansion, and the product itself drives acquisition and growth [5]. A sales-led organization invests in field motion, solution engineering, and enterprise deal mechanics. The organizational implications differ sharply: product-led pushes headcount and instrumentation into growth, lifecycle, and product operations; sales-led pushes it into sales enablement and post-sales. Most companies are hybrid by segment. Do not force one model across all buyers (cross-ref C-10); match the operating model to where the economics actually are.</p>
+<p><strong>Product operations.</strong> Product operations supports teams with instrumentation, tooling, experimentation infrastructure, insight aggregation, and operating cadence. Central product ops drives consistency, shared metrics, and leverage; embedded product ops drives team velocity and context. The common synthesis is to centralize standards, data, and tooling while embedding coaching and cadence.</p>
+<p><strong>Team Topologies.</strong> Stream-aligned teams own a flow of value to a customer or business outcome and are the default; platform teams reduce the cognitive load of stream-aligned teams by providing self-service internal capabilities; enabling and complicated-subsystem teams are specialized supports [4]. The Chief Product Officer uses topology to manage cognitive load and to draw clean platform-versus-stream boundaries, applying Conway's Law deliberately rather than suffering it.</p>
+<p><strong>RACI, spans and layers.</strong> Clarify decision rights with a light RACI on the load-bearing decisions: roadmap and prioritization (Product accountable), technical approach (Engineering accountable), design quality (Design accountable), pricing (cross-ref C-03). Keep layers shallow; excessive management layers between the Chief Product Officer and the teams slow discovery and dilute outcome ownership.</p>
+<p><strong>Benchmarks (treat as directional; confirm against your latest source).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Typical directional range</th>
+<th>KPI / note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product-Manager-to-engineer ratio</td>
+<td>~1 Product Manager to 6-10 engineers [UNVERIFIED - confirm before use]</td>
+<td>M-29</td>
+</tr>
+<tr>
+<td>Designer-to-Product-Manager ratio</td>
+<td>~1 designer to 1-3 Product Managers [UNVERIFIED - confirm before use]</td>
+<td>M-29</td>
+</tr>
+<tr>
+<td>Researcher-to-Product-Manager ratio</td>
+<td>~1 researcher to 4-8 Product Managers [UNVERIFIED - confirm before use]</td>
+<td>M-29</td>
+</tr>
+<tr>
+<td>Product / R&amp;D spend as % of revenue</td>
+<td>Varies widely by stage and sector [UNVERIFIED - confirm before use]</td>
+<td>M-28</td>
+</tr>
+<tr>
+<td>Build / buy / partner mix</td>
+<td>Decision governed by portfolio policy</td>
+<td>cross-ref C-04</td>
+</tr>
+</tbody>
+</table>
+<p>Ratios are starting points, not targets: a regulated or AI-heavy product, a hardware/IoT product, and a self-serve consumer product will rationally staff very differently. Set ratios from cognitive load and outcome ownership, not from a benchmark table.</p>
+<p>Most load-bearing sources: [1], [6], [5], [4].</p>
+<hr />
+<h3 id="10-sector-and-geography-modifiers">10) Sector and Geography Modifiers</h3>
+<p>The competency set is constant; what tightens or loosens is the weighting and the constraints. Below, the practical modifier by sector, then the regulatory map by geography (current status as of 2026-05-29).</p>
+<p><strong>By sector.</strong></p>
+<ul>
+<li><strong>B2B SaaS:</strong> Net revenue retention and expansion dominate (M-01, M-08); sales-led and hybrid motions are common; security, procurement, and admin/governance features are table stakes. Discovery skews to economic buyers plus end users.</li>
+<li><strong>Consumer / B2C:</strong> Activation, retention curves, and habit (M-18, M-20, M-21) dominate; growth loops and craft matter intensely; addictive-design and children's-safety risk is high (see regulatory map and Section 12).</li>
+<li><strong>Marketplaces and platforms:</strong> Two-sided liquidity, balance, and trust/safety are the core problems; cold-start and supply/demand matching outweigh single-user metrics; platform governance and gatekeeper rules (EU DMA) may apply [29].</li>
+<li><strong>Fintech:</strong> Regulatory load is heaviest; trust, fraud, and operational resilience are product concerns, not just compliance. EU DORA (Digital Operational Resilience Act), which applies since 17 January 2025, governs operational-resilience and ICT-risk obligations for financial entities [38]; do not confuse it with DORA (DevOps, Four Keys), the delivery metric set (M-27).</li>
+<li><strong>Healthtech:</strong> Privacy, safety, clinical validity, and evidence standards tighten everything; discovery and release move under stricter governance; accessibility is non-negotiable.</li>
+<li><strong>Hardware / IoT:</strong> Long lead times and irreversible decisions raise the cost of weak discovery; build/buy/partner and supply chain dominate the portfolio (cross-ref C-04); software and firmware update governance becomes a trust issue.</li>
+<li><strong>Public sector:</strong> Procurement cycles, accessibility mandates, and transparency requirements dominate; outcomes are defined by public value and equity, not revenue.</li>
+</ul>
+<p><strong>Regulatory modifiers (current status).</strong></p>
+<ul>
+<li><strong>EU AI Act [25]:</strong> Article 5 prohibitions (including manipulative and deceptive techniques) have applied since 2 February 2025; general-purpose AI (GPAI) obligations since 2 August 2025; high-risk (Annex III) obligations were scheduled from 2 August 2026 under the base Regulation, which the Digital Omnibus (political agreement 7 May 2026, not yet adopted in the Official Journal) would defer to 2 December 2027 [Volatile - verified June 2026, reverify before use] [46].</li>
+<li><strong>GDPR [26]:</strong> Privacy by design and by default (Art. 25) is a standing obligation; bake it into definition of done, not a late legal gate.</li>
+<li><strong>EU DSA [28]:</strong> The Art. 25 prohibition on deceptive or manipulative interface design has been applicable since the DSA became fully applicable on 17 February 2024.</li>
+<li><strong>EU DMA [29]:</strong> Gatekeeper obligations (consent, anti-circumvention) have applied since 7 March 2024; relevant to large platforms and their ecosystem partners.</li>
+<li><strong>European Accessibility Act [31][32]:</strong> Applies since 28 June 2025. The operative baseline via EN 301 549 is WCAG 2.1 AA; WCAG 2.2 AA is recommended best practice. Products already on the market have grace until 28 June 2030.</li>
+<li><strong>Children's safety:</strong> COPPA 2025 amendments are in force (effective 23 June 2025; full compliance by 22 April 2026), limiting monetization of children's data [34]; the UK Children's Code has been in force since 2021 with active enforcement through 2025-2026 [36]; the California Age-Appropriate Design Code is enjoined and contested, largely not enforceable as of 2026 [37].</li>
+<li><strong>FTC dark-pattern posture [33]:</strong> The FTC maintains an active dark-patterns posture, but the 2024 &quot;click-to-cancel&quot; Negative Option Rule was VACATED in full in July 2025 and is NOT in force; ROSCA remains the operative federal statute and state auto-renewal laws still apply. Do not design to, or claim compliance with, a rule that is not in force.</li>
+<li><strong>EU Digital Fairness Act [30]:</strong> As of 2026 the DFA is NOT yet tabled (in Commission preparation, indicative proposal around Q4 2026). Do not describe it as enacted; track it.</li>
+<li><strong>Data residency and sovereignty:</strong> Localization and sovereignty requirements (EU, and several APAC and other jurisdictions) shape architecture and vendor choice; treat residency as a product and portfolio constraint, not only an infrastructure detail.</li>
+<li><strong>UK and APAC highlights:</strong> The UK Online Safety Act 2023 (Ofcom-enforced) [35] adds children's-access and risk-assessment duties, and the UK Children's Code applies [36]; APAC adds varied privacy and localization regimes. Design for the strictest applicable regime across your footprint rather than per-market patchwork.</li>
+</ul>
+<p>Cross-ref C-14 for the governance competency and Section 12 for the related failure modes.</p>
+<hr />
+<h3 id="11-board-and-executive-engagement-toolkit">11) Board and Executive Engagement Toolkit</h3>
+<p>Boards and executives buy outcomes, value, and managed risk, not feature lists. The toolkit below standardizes how the Chief Product Officer shows up.</p>
+<p><strong>Quarterly board / product-review deck outline.</strong></p>
+<ol>
+<li>Strategy on a page: where-to-play / how-to-win and the enterprise-value thesis.</li>
+<li>Outcomes against OKRs this quarter (M-13), with honest reds and the response.</li>
+<li>North Star Metric and input tree (M-15): trend and what is moving it [12].</li>
+<li>Portfolio view: the funded bets, their target outcomes, and kill/continue decisions.</li>
+<li>Investment and build/buy/partner narrative (below).</li>
+<li>Product risk and customer trust (below).</li>
+<li>Next-quarter focus and the two or three decisions you need from the Board.</li>
+</ol>
+<p><strong>Product strategy and vision narrative.</strong> Lead with the customer problem and the insight, then the where-to-play / how-to-win choice, then the proof points (discovery evidence, leading signals). Make it a narrative the CEO can retell verbatim, not a slide of bullet points.</p>
+<p><strong>Outcome and portfolio dashboard pack.</strong> A standing one-pager: Net Revenue Retention (M-01) and roadmap outcome attainment (M-13) as the headline lagging and bridge measures; North Star and inputs (M-15) as the leading tree; activation and time-to-value (M-19) as the early-value signals; with the portfolio of bets and their status beneath. Keep the metric definitions constant quarter to quarter so the trend is trustworthy.</p>
+<p><strong>Investment and build-buy-partner narrative.</strong> Tie product/R&amp;D investment to the bets it funds and the outcomes expected; present build, buy, and partner as a governed portfolio choice with explicit rationale and reversibility, not a one-off ask (cross-ref C-04). Show what you would stop or sunset to fund a new bet, so the Board sees discipline, not only appetite.</p>
+<p><strong>Product-risk and customer-trust narrative.</strong> Summarize the regulatory exposure map and the trust posture: accessibility conformance and trust/quality incidents (M-30), the live obligations that bind the product (cross-ref Section 10), and where the product designs for the strictest applicable regime. Frame trust as a differentiator and a downside-protection story, connecting it to the governance competency (cross-ref C-14). Surface risks early and with a response attached; never let the Board learn of a material product risk late (see Section 12).</p>
+<p><strong>Scenario outlines.</strong></p>
+<ul>
+<li><strong>Major launch go / no-go.</strong> Present the readiness picture on one page: discovery evidence and risky-assumption coverage; activation and time-to-value instrumentation in place; go-to-market and sales enablement readiness; trust, accessibility, and regulatory checks cleared; the leading signals you will watch post-launch and the rollback or hold criteria. Make the recommendation explicit and state the single condition that would flip it. Frame the decision as oversight-grade, consistent with board guidance on technology and growth oversight [39].</li>
+<li><strong>Product-market-fit or growth-stall review.</strong> When growth stalls, separate the diagnosis cleanly: is it acquisition, activation, retention, or monetization that is failing (the lifecycle, cross-ref C-10)? Show the cohort retention curve and whether it flattens; present the PMF evidence honestly rather than defending a thesis; lay out the two or three options (re-segment, re-position, re-platform the growth model, or sunset) with the bet and the kill criteria for each, and the decision you are asking the Board to endorse [39].</li>
+</ul>
+<hr />
+<h3 id="12-failure-modes-and-anti-patterns">12) Failure Modes and Anti-Patterns</h3>
+<p>Each failure mode below gets the full treatment owned here; other sections only preview them. Format: the tell, then the corrective.</p>
+<ul>
+<li><strong>The build trap / feature factory.</strong> Tell: success is measured by features shipped and velocity, not value realized [2]. Corrective: measure outcomes (M-13), tie every bet to a target result, and reward problems solved, not output.</li>
+<li><strong>Roadmaps as date-and-feature promises.</strong> Tell: the roadmap is a dated backlog committed externally. Corrective: now/next/later by outcome internally; commit only a small set of high-confidence dated deliverables externally.</li>
+<li><strong>Output over outcome.</strong> Tell: teams report what they built, not what changed for customers. Corrective: require an outcome statement and a leading signal on every initiative (M-14).</li>
+<li><strong>Stakeholder-driven / HiPPO roadmap with no strategy.</strong> Tell: prioritization tracks the loudest voice or highest-paid opinion. Corrective: a published strategy and an explicit prioritization and tradeoff protocol that anyone can challenge on the merits.</li>
+<li><strong>Solution-first delivery with no discovery.</strong> Tell: teams build specified solutions without testing risky assumptions [6]. Corrective: continuous discovery and dual-track delivery; validate the highest-risk assumptions before build (M-12).</li>
+<li><strong>Vanity metrics and dashboard theater.</strong> Tell: dashboards proliferate but no decision is attached to them. Corrective: every metric has an owner and a decision; favor input metrics in a tree over cumulative totals.</li>
+<li><strong>Local optimization absent a North Star.</strong> Tell: teams optimize their own metric while the business erodes [12]. Corrective: a shared North Star and input tree (M-15) that aligns local work to value capture.</li>
+<li><strong>Ungoverned or p-hacked experimentation.</strong> Tell: tests are stopped on first significance, peeked at, or run without power. Corrective: pre-registered hypotheses, set minimum detectable effect and sample, guardrail metrics, and honest negative results (M-16).</li>
+<li><strong>Growth via dark patterns or addictive design.</strong> Tell: activation or retention is propped up by deceptive interface design or compulsion loops [27][28]. Corrective: a deceptive-design-pattern review in definition of done; grow on realized value (Section 10).</li>
+<li><strong>Neglecting accessibility and product quality.</strong> Tell: accessibility is a deferred backlog item and escaped critical defects recur [31]. Corrective: WCAG conformance targets and a quality bar in definition of done (M-30); block release on failure.</li>
+<li><strong>Pricing abdicated to sales.</strong> Tell: discounting and packaging drift case by case with no product ownership of monetization. Corrective: product owns pricing and packaging design as a deliberate capability (cross-ref C-03).</li>
+<li><strong>Product-engineering-design misalignment.</strong> Tell: the trio operates as serial handoffs with conflicting priorities. Corrective: a real product trio sharing discovery and one outcome (Section 9).</li>
+<li><strong>Unmanaged platform and technical debt.</strong> Tell: debt is deferred until reliability fails. Corrective: a managed technical-debt and reliability budget owned jointly with engineering.</li>
+<li><strong>AI feature theater with no realized value.</strong> Tell: AI features ship for the narrative but move no customer or business metric. Corrective: hold AI bets to the same outcome and evidence bar as any other; govern AI-product risk (cross-ref C-07).</li>
+<li><strong>Weak Product-Manager organization with no leveling or coaching.</strong> Tell: no leveling framework, coaching is ad hoc, and single points of failure persist. Corrective: publish leveling and career paths, make coaching the manager's primary job (cross-ref C-12).</li>
+</ul>
+<hr />
+<h3 id="13-glossary-and-abbreviations">13) Glossary and Abbreviations</h3>
+<p>One line each; grouped by theme.</p>
+<p><strong>Roles and disciplines</strong></p>
+<ul>
+<li><strong>CPO (Chief Product Officer):</strong> The senior product executive accountable for product strategy, organization, and outcomes (always the product role in this document).</li>
+<li><strong>Product management:</strong> The discipline of deciding what to build and why, owned by Product Managers; distinct from project management (delivery coordination and scheduling) and product marketing (positioning, messaging, launch, and sales enablement, led by a Product Marketing Manager (PMM)).</li>
+<li><strong>Product trio:</strong> The collaborating unit of Product Manager, product designer, and tech lead/engineer that shares discovery and delivery.</li>
+</ul>
+<p><strong>Operating model</strong></p>
+<ul>
+<li><strong>Product operating model:</strong> The durable system of empowered teams, principles, people, and process by which a company builds products [1].</li>
+<li><strong>Team Topologies team types:</strong> Stream-aligned, platform, enabling, and complicated-subsystem teams, with defined interaction modes [4].</li>
+</ul>
+<p><strong>Strategy, discovery, prioritization</strong></p>
+<ul>
+<li><strong>JTBD (Jobs-to-be-Done):</strong> Framing customers by the progress they are trying to make, not by demographics.</li>
+<li><strong>OST (Opportunity Solution Tree):</strong> A visual map from a desired outcome through opportunities to candidate solutions, used in continuous discovery [6].</li>
+<li><strong>RICE:</strong> A prioritization score of Reach times Impact times Confidence divided by Effort.</li>
+<li><strong>OKR (Objectives and Key Results):</strong> A goal-setting method pairing an objective with measurable key results [15].</li>
+</ul>
+<p><strong>Growth, metrics, value</strong></p>
+<ul>
+<li><strong>PLG (Product-Led Growth):</strong> A motion where the product itself drives acquisition, activation, and expansion [5].</li>
+<li><strong>PMF (Product-Market Fit):</strong> The state where a product satisfies strong market demand, evidenced by retention and pull.</li>
+<li><strong>North Star Metric:</strong> The single value-capturing metric, supported by 3-5 input metrics in a metric tree [12].</li>
+<li><strong>NRR / GRR (Net / Gross Revenue Retention):</strong> Revenue retained from an existing cohort, with (NRR) and without (GRR) expansion.</li>
+<li><strong>HEART / GSM:</strong> A UX-metrics framework (Happiness, Engagement, Adoption, Retention, Task success) paired with Goals-Signals-Metrics [14].</li>
+<li><strong>PQL (Product-Qualified Lead):</strong> A lead that has reached a product-usage threshold signaling readiness to buy.</li>
+<li><strong>Activation:</strong> A new user or account reaching the defined first-value event.</li>
+<li><strong>Time-to-value (TTV):</strong> Elapsed time from signup or onboarding to first realized value.</li>
+</ul>
+<p><strong>Trust, governance, regulation</strong></p>
+<ul>
+<li><strong>Dark patterns:</strong> Deceptive or manipulative interface designs that steer users against their interest [27][28].</li>
+<li><strong>WCAG / EAA:</strong> Web Content Accessibility Guidelines; the European Accessibility Act requires WCAG 2.1 AA as the EN 301 549 baseline [31][32].</li>
+<li><strong>NIST AI RMF:</strong> The NIST AI Risk Management Framework (Govern, Map, Measure, Manage) [22].</li>
+<li><strong>ISO/IEC 42001:</strong> The certifiable AI management-system standard [24].</li>
+<li><strong>EU AI Act:</strong> The EU regulation governing AI by risk tier; Art. 5 prohibitions in force, high-risk timing under review [25].</li>
+<li><strong>DORA (DevOps, Four Keys):</strong> The delivery metrics (deployment frequency, lead time for changes, change failure rate, failed-deployment recovery time) [20]; distinct from <strong>EU DORA (Digital Operational Resilience Act)</strong>, the EU financial-sector operational-resilience regulation.</li>
+</ul>
+<hr />
+<h3 id="14-references">14) References</h3>
+<p>Numbered endnotes, grouped by type. All URLs accessed 2026-05-29. Volatile regulatory and version facts were verified live against the official source on that date; foundational author works are cited to the author's own book or site. Of the 45 sources, more than half are primary or official (regulators, standards bodies, and the originating authors' own works).</p>
+<p><strong>Product authorities and frameworks</strong></p>
+<ol>
+<li>Silicon Valley Product Group (Marty Cagan and partners). INSPIRED (2nd ed., 2017), EMPOWERED (2020), TRANSFORMED: Moving to the Product Operating Model (2024). https://www.svpg.com/books/</li>
+<li>Melissa Perri. Escaping the Build Trap. O'Reilly, 2018. https://melissaperri.com/book</li>
+<li>Pragmatic Institute. The Pragmatic Framework (37 boxes across 7 categories). https://www.pragmaticinstitute.com/product/framework/</li>
+<li>Matthew Skelton and Manuel Pais. Team Topologies. IT Revolution, 2019. https://teamtopologies.com/key-concepts</li>
+<li>Wes Bush. Product-Led Growth. ProductLed, 2019. https://productled.com/</li>
+</ol>
+<p><strong>Discovery and design</strong>
+6. Teresa Torres. Continuous Discovery Habits. Product Talk Press, 2021 (Opportunity Solution Trees). https://www.producttalk.org/opportunity-solution-trees/
+7. Clayton Christensen, Taddy Hall, Karen Dillon, David Duncan. &quot;Know Your Customers' Jobs to Be Done.&quot; Harvard Business Review, September 2016. https://hbr.org/2016/09/know-your-customers-jobs-to-be-done
+8. Tony Ulwick. Outcome-Driven Innovation. Strategyn. https://strategyn.com/outcome-driven-innovation-process/
+9. Eric Ries. The Lean Startup. Crown Business, 2011. https://theleanstartup.com/
+10. Nielsen Norman Group. Usability and UX research. https://www.nngroup.com/
+11. Bob Moesta. Demand-Side Sales and Jobs-to-be-Done interviewing, Re-Wired Group. https://www.therewiredgroup.com/</p>
+<p><strong>Metrics and growth</strong>
+12. Amplitude. The North Star Playbook. https://amplitude.com/resources/north-star-playbook
+13. Dave McClure. &quot;Startup Metrics for Pirates&quot; (AARRR), 500 Global, 2007. https://500.co/
+14. Kerry Rodden, Hilary Hutchinson, Xin Fu. &quot;Measuring the User Experience on a Large Scale&quot; (HEART with Goals-Signals-Metrics), Google, CHI 2010. https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/
+15. John Doerr. Measure What Matters (OKRs). Portfolio, 2018. https://www.whatmatters.com/
+16. Alistair Croll and Benjamin Yoskovitz. Lean Analytics. O'Reilly, 2013. https://leananalyticsbook.com/
+17. Intercom. RICE prioritization (Reach, Impact, Confidence, Effort). https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/
+18. Van Westendorp Price Sensitivity Meter and value-based pricing. https://en.wikipedia.org/wiki/Van_Westendorp%27s_Price_Sensitivity_Meter
+19. Paddle / ProfitWell. Monetization and pricing research. https://www.paddle.com/</p>
+<p><strong>Engineering and delivery partnership</strong>
+20. DORA (DevOps Research and Assessment). The four software-delivery keys. https://dora.dev/guides/dora-metrics/ Public guide as of June 2026: the four keys (deployment frequency, lead time for changes, change failure rate, failed-deployment recovery time) are now presented within a five-metric model that adds deployment rework rate; the page no longer names a specific State of DevOps Report year. This framework's M-27 tracks the four keys.
+21. Nicole Forsgren, Jez Humble, Gene Kim. Accelerate: The Science of Lean Software and DevOps. IT Revolution, 2018. https://itrevolution.com/</p>
+<p><strong>AI and data governance</strong>
+22. NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023. https://www.nist.gov/itl/ai-risk-management-framework Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference.
+23. NIST. Generative AI Profile (NIST AI 600-1), July 2024. https://www.nist.gov/itl/ai-risk-management-framework
+24. ISO/IEC 42001:2023, Artificial intelligence management system. https://www.iso.org/standard/81230.html
+25. EU AI Act (Regulation (EU) 2024/1689). https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates would be deferred by the pending Digital Omnibus; see separate entry.</p>
+<p><strong>Regulators: consumer protection, privacy, accessibility, children</strong>
+26. GDPR, Regulation (EU) 2016/679, Article 25 (data protection by design and by default). https://eur-lex.europa.eu/eli/reg/2016/679/oj
+27. EDPB. Guidelines 03/2022 on deceptive design patterns, v2.0 (adopted 14 February 2023). https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-032022-deceptive-design-patterns-social-media_en
+28. EU Digital Services Act (DSA), Regulation (EU) 2022/2065, Article 25(1) (applicable since 17 February 2024). https://digital-strategy.ec.europa.eu/en/policies/digital-services-act
+29. EU Digital Markets Act (DMA), Regulation (EU) 2022/1925, Article 5(2), Article 13. https://digital-markets-act.ec.europa.eu/index_en
+30. EU Digital Fairness Act (DFA), planned Commission consumer-protection initiative (not yet tabled as of 2026). https://commission.europa.eu/law/law-topic/consumer-protection-law_en
+31. European Accessibility Act (EAA), Directive (EU) 2019/882 (applies since 28 June 2025). https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-accessibility-act-eaa_en
+32. W3C. Web Content Accessibility Guidelines: WCAG 2.1 (2018) and WCAG 2.2 (5 October 2023). https://www.w3.org/TR/WCAG22/
+33. FTC. Negative Option / &quot;click-to-cancel&quot; Rule (vacated by the 8th Circuit, July 2025; rulemaking reopened). https://www.ftc.gov/legal-library/browse/rules/negative-option-rule
+34. FTC. COPPA, 16 CFR Part 312; 2025 Final Rule amendments. https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-finalizes-changes-childrens-privacy-rule-limiting-companies-ability-monetize-kids-data
+35. UK Online Safety Act 2023 (enforced by Ofcom). https://www.gov.uk/government/publications/online-safety-act-explainer
+36. UK ICO. Age Appropriate Design Code (Children's Code). https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/
+37. California Age-Appropriate Design Code Act (AB 2273); NetChoice v. Bonta (enforcement enjoined, March 2025). https://netchoice.org/netchoice-v-bonta/
+38. EU DORA (Digital Operational Resilience Act), Regulation (EU) 2022/2554 (applies since 17 January 2025). https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en</p>
+<p><strong>Governance and board</strong>
+39. National Association of Corporate Directors (NACD). Board oversight of innovation and technology. https://www.nacdonline.org/</p>
+<p><strong>Executive-search insights (public)</strong>
+40. Korn Ferry Leadership Architect (public structure: 4 Factors, 12 Clusters, 38 Competencies). https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect
+41. Spencer Stuart. &quot;Product Leadership: How to Select the Right Product Leader for Your Organization&quot; (April 2024) and &quot;Anatomy of a Product Leader&quot; (May 2021). https://www.spencerstuart.com/research-and-insight/product-leadership-how-to-select-the-right-product-leader-for-your-organization
+42. Gartner. Public product-management and product-leadership research (largely client-gated). https://www.gartner.com/en/topics/product-management
+43. Russell Reynolds Associates and Heidrick &amp; Struggles. Public product-officer insights. https://www.russellreynolds.com/</p>
+<p><strong>Industry surveys and benchmarks</strong>
+44. Bessemer Venture Partners. State of the Cloud / Cloud 100 Benchmarks (2025). https://www.bvp.com/atlas/the-cloud-100-benchmarks-report
+45. OpenView. SaaS and Product Benchmarks (historical, through 2023; the firm wound down new investment in December 2023, so post-2023 successor benchmarks are published by other parties). https://openviewpartners.com/blog/category/metrics-benchmarks/</p>
+<p><strong>EU AI Act Digital Omnibus (proposed amendment)</strong>
+46. Digital Omnibus AI Regulation proposal (COM/2025/836). https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then.</p>
+<hr />
+<h3 id="limitations-and-confidence-note">Limitations and Confidence Note</h3>
+<p>Most defensible: the competency framework and its assessment instrument (Sections 3, 5, 6), the KPI formulas and worked examples (Section 7), and the product-craft crosswalk (Table D), which rests on published, citable frameworks. The regulatory map (Sections 10 and 14) was verified live on 2026-05-29 against official sources and reflects several recent changes a CPO (Chief Product Officer) might otherwise miss: the FTC &quot;click-to-cancel&quot; rule was vacated in July 2025 and is not in force; the California Age-Appropriate Design Code is enjoined; and the EU Digital Fairness Act is not yet tabled.</p>
+<p>Least defensible: the Spencer Stuart and Gartner crosswalks (Tables B and C). Public, codified product-leadership structure from both firms is genuinely thin, so nearly every row is tagged [Inferred] at Low-to-Medium confidence. Treat these as directional orientation, not as validation by those firms.</p>
+<p>Verify independently before Board, CEO, or CFO use: every metric range tagged [UNVERIFIED] in Section 7. Net Revenue Retention is the only range tied to a cited benchmark; Gross Revenue Retention, LTV:CAC, CAC payback, gross margin, DAU/MAU stickiness, expansion share, the team ratios (M-29), and product/R&amp;D intensity (M-28) are illustrative planning anchors, not benchmarks. Also confirm the EU AI Act high-risk (Annex III) timing, which may shift under the 2026 Digital Omnibus process, and the DORA (DevOps, Four Keys) performance-cluster thresholds, which are directional and move year to year.</p>
+<p>Where inferred or estimated: the proficiency-level behaviors, the weighting guidance, and every [Inferred] crosswalk row are reasoned alignments, not measured findings. The mandate-based competency weights in Section 5 are a starting point to localize, not a validated model.</p>
+</section>
+</main>
+</body>
+</html>

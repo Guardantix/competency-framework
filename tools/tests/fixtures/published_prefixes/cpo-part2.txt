@@ -1,0 +1,2 @@
+> One report in three parts. **Part 2 of 3** (Sections 5-7). This part is the assessment and metrics core: Section 7 is the single source of truth for every KPI referenced by ID (M-NN) elsewhere. Citations [n] resolve to Section 14 (References) in Part 3.
+

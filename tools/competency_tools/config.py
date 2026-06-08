@@ -18,6 +18,11 @@ class Part:
     # the first piece (cio 1; coo 2). Migrated roles set these from their committed oracle.
     piece_blanks: int = 2
     post_banner_blanks: int = 1
+    # Optional board-facing part label for the published HTML header/TOC (e.g. "Plans, Toolkits
+    # and References"). Empty -> publish derives the label from the filename slug, which is fine
+    # when the slug is grammatical but drops commas/"and" for abbreviated stems; set this to the
+    # banner's grammatical phrasing where derivation would read wrong. Publish-only; render ignores it.
+    label: str = ""
 
 
 @dataclass

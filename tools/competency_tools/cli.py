@@ -403,10 +403,10 @@ def _fit_init(args, model: _FitModel) -> int:
 
 
 def _fit_run(args, model: _FitModel) -> int:
-    import hashlib
     import os
 
     from .fit import compute_fit, load_profile, render_report, resolve_profile_dir, validate_profile
+    from .publish import sha256_12
 
     # Public model must be clean before any private run (D7 — no scoring against a broken target).
     rc = _require_clean_public_model(model, header="FIT RUN ABORTED (public model invalid):")
@@ -458,7 +458,7 @@ def _fit_run(args, model: _FitModel) -> int:
         print(f"{s.role}: no data (none of its {s.demanded} demanded capabilities assessed)")
     if args.render:
         def _h(p):
-            return hashlib.sha256(p.read_bytes()).hexdigest()[:12]
+            return sha256_12(p.read_bytes())
         prov = {"ladder": _h(model.ladder_path), "demand": _h(model.demand_path),
                 "library": _h(model.lib_path)}
         report = render_report(result, profile, prov)
@@ -495,6 +495,19 @@ def _render(args) -> int:
     # Serves both `render` and `assemble` (the same render_role pipeline).
     written = render_role(_role_yaml(args.role))
     print(f"rendered {len(written)} parts for {args.role} (+ _shared contract views)")
+    return 0
+
+
+def _publish(args) -> int:
+    from .publish import build_published, write_published
+
+    roles = ROLES if args.role == "all" else (args.role,)
+    # Build every role first so a failure (malformed output, dangling anchor) aborts before any
+    # file is written — `publish all` is all-or-nothing, never a half-republished set.
+    built = [build_published(_role_yaml(role)) for role in roles]
+    for out, html in built:
+        write_published(out, html)
+        print(f"published {out.relative_to(REPO)}")
     return 0
 
 
@@ -635,6 +648,7 @@ def _qa_fix(args) -> int:
 _DISPATCH = {
     "render": _render,
     "assemble": _render,
+    "publish": _publish,
     "prompt": _prompt,
     "audit": _audit,
     "validate": _validate,
@@ -650,7 +664,7 @@ _DISPATCH = {
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="competency")
     sub = parser.add_subparsers(dest="cmd", required=True)
-    for name in ("render", "audit", "validate", "assemble", "prompt"):
+    for name in ("render", "audit", "validate", "assemble", "prompt", "publish"):
         sp = sub.add_parser(name)
         sp.add_argument("role")
     qp = sub.add_parser("qa-prep")

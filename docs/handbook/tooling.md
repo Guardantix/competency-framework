@@ -16,14 +16,19 @@ There is no build step and no app to run. Two operations matter:
 1. **Regenerate a framework** — `make render ROLE=<role>` (spine + prose → `output/` + `_shared/`).
 2. **Render + verify** — `make check ROLE=<role>` (pytest + ruff + audit + facts check + fit validate).
 
+After rendering (and passing `make check`), publish the updated output with
+`make publish ROLE=<role>` — see [Publish](#publish) below.
+
 ## `make` targets
 
 | Target | Expands to | Purpose |
 |---|---|---|
 | `make render ROLE=<role>` | `cli render <role>` | render the three parts + `_shared/` views |
+| `make publish ROLE=<role>` | `cli publish <role>` | package `output/*.md` → `published/<role>-framework.html` |
+| `make publish-all` | `cli publish all` | publish all six roles |
 | `make prompt ROLE=<role>` | `cli prompt <role>` | assemble the master research prompt |
 | `make audit ROLE=<role>` | `cli audit <role>` | static integrity audit |
-| `make check ROLE=<role>` | `pytest -q && ruff check . && cli audit <role> && cli facts check && cli fit validate` | **the verification gate** |
+| `make check ROLE=<role>` | `pytest -q && ruff check . && cli audit <role> && cli facts check && cli fit validate` | **the verification gate** (incl. publish byte-oracle) |
 | `make facts` | `cli facts check` | validate shared facts, shared-source drift, and fact-token usage |
 | `make capabilities ROLE=<role>` | `cli capabilities validate <role>` | capability-layer validation |
 | `make qa-prep ROLE=<role>` | `cli qa-prep <role>` | build the live-QA work-list |
@@ -54,6 +59,24 @@ checkout it produces no diff — the committed output is exactly what the inputs
 run-config. Fails loudly on any unresolved `{{cfg.*}}`/`{{delta.*}}` placeholder. The
 assembled prompt is pinned byte-for-byte by `tests/test_prompt_engine.py`, so forgetting to
 re-run this after editing the core or a delta fails the suite.
+
+### Publish
+
+**`publish <role>`** — packages the role's committed `output/*.md` + the inlined
+`assets/theme.css` into one self-contained, themed HTML5 document at
+`<role>-framework/published/<role>-framework.html`. **Packaging only** — no framework content
+is generated or changed.
+
+**`publish all`** — publishes all six roles in one pass (the `make publish-all` target).
+
+The publish byte-oracle (`tools/tests/test_publish_oracle.py`) re-runs `publish_role` for all
+six roles and asserts byte-equality with the committed HTML via `git diff --exit-code`. It also
+asserts that every internal anchor link resolves. This oracle runs inside `make check`'s pytest
+invocation — no separate gate wiring is needed. The render + publish oracles compose: a clean
+`make check` certifies the full `inputs → published/` pipeline.
+
+Full treatment of the document anatomy, stitch boundary, determinism, and theme seam in
+[[publishing]].
 
 ### Static checks
 

@@ -79,6 +79,7 @@ parts:
   # as the committed oracle has them.
   - file: cto-framework-part3-plans-toolkits-references.md
     banner_id: part3
+    label: "Plans, Toolkits and References"
     prose: [sections8-13, "§14:generated", limitations]
     normalize: []
     piece_blanks: 1

@@ -1,0 +1,7 @@
+# The World-Class CAIO Competency Framework
+## Part 2 of 3: Assessment and Metrics (Sections 6 to 8)
+
+Version v1.0. Date 2026-06-01. Section 8 is the single source of truth for every metric (M-01 to M-24) referenced by ID elsewhere in the report. Metric maturity is tagged Established, Emerging or Proxy because many AI value metrics are not yet standardized.
+
+---
+

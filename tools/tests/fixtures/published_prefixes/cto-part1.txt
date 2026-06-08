@@ -1,0 +1,8 @@
+# World-Class CTO Competency Framework
+## Part 1 of 3: Framework and Crosswalks (Sections 1-4)
+Version 1.0 | 2026-05-29 | Calibrated to a blended A-01 / A-02 / A-03 CTO
+
+This report is delivered in three parts. Part 1 covers the Snapshot, Executive Summary, the 14-competency Framework, and the Crosswalk Tables. Part 2 covers Assessment, the Question Bank, and the KPI/OKR Library. Part 3 covers the 90/180-day plan, operating-model and sector modifiers, the board toolkit, failure modes, glossary, references, and limitations. KPI IDs (M-XX) cited here resolve to definitions in Part 2, Section 7. Numeric citations [n] resolve to Part 3, Section 14.
+
+---
+

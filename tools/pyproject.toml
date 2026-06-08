@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "competency-tools"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["PyYAML>=6.0"]
+dependencies = ["PyYAML>=6.0", "markdown-it-py==4.2.0"]
 
 [tool.setuptools]
 # Explicitly list the package AND its subpackages: setuptools does not auto-include
@@ -14,6 +14,13 @@ dependencies = ["PyYAML>=6.0"]
 # qa.py module) must be named here or it is dropped from an installed wheel — `from .qa import …`
 # (qa-prep/report/fix) would then ModuleNotFoundError post-install (PR #86 / Codex review).
 packages = ["competency_tools", "competency_tools.qa"]
+
+[tool.setuptools.package-data]
+# theme.css is a non-Python asset read at publish time (publish.py reads _ASSETS/"theme.css").
+# It is NOT carried by the package list above, so a wheel/sdist install drops it and `competency
+# publish` then FileNotFoundErrors post-install even though it works from a checkout — same class
+# as the dropped-subpackage fix above (Codex review, PR #102).
+competency_tools = ["assets/*.css"]
 
 [tool.ruff]
 line-length = 110

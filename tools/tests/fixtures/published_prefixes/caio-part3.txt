@@ -1,0 +1,7 @@
+# The World-Class CAIO Competency Framework
+## Part 3 of 3: Plans, Toolkits and References (Sections 9 to 15, plus Limitations)
+
+Version v1.0. Date 2026-06-01. Section 15 lists every source cited across the three parts, with access dates and volatility flags. The closing Limitations and Confidence note states what to reverify before board use.
+
+---
+

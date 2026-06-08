@@ -53,8 +53,13 @@ to `None` and can fault downstream (`term_rules`, `references`, `contract_views`
 | `banners` | `{banner_id: text}` | the header block emitted atop each part |
 
 Each **`Part`** is `{file, banner_id, prose: [...], normalize: [...]}` plus optional
-`piece_blanks` (blank lines between rendered pieces; default 2, cto uses 1) and
-`post_banner_blanks` (default 1, coo uses 2). The `prose` list names the prose IDs joined
+`piece_blanks` (blank lines between rendered pieces; default 2, cto uses 1),
+`post_banner_blanks` (default 1, coo uses 2), and `label` — the board-facing part name for the
+[published HTML](publishing.md) header and TOC. Empty (the default) means `publish` derives the
+label from the filename slug; set it to the banner's grammatical phrasing where the slug drops
+commas/"and" (every Part 3 carries `label: "Plans, Toolkits and References"`; caio Part 1 carries
+`"Role, Framework and Crosswalks"`). `render` ignores `label` — it is publish-only. The `prose`
+list names the prose IDs joined
 into the part, in order; a `§N:crosswalks` or `§N:generated` token splices the generated
 Section N (crosswalks / References) at that position. The `normalize` list names any prose IDs
 whose leading `## Section 4 …` heading `render` rewrites to the canonical
