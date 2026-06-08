@@ -7,7 +7,7 @@ and writes are confined to publish_role, the same read/assemble/write seam rende
 from __future__ import annotations
 
 import hashlib  # noqa: F401
-import re  # noqa: F401
+import re
 from dataclasses import dataclass  # noqa: F401
 from html import escape  # noqa: F401
 from pathlib import Path
@@ -42,3 +42,30 @@ def render_tokens(tokens: list[Token], env: dict) -> str:
     """Render a (possibly transformed) token stream to HTML."""
     md = _md()
     return md.renderer.render(tokens, md.options, env)
+
+
+# Our own slug algorithm (no plugin's slug in the byte path, so nothing external can drift the
+# committed bytes). Lowercase, runs of non-alphanumerics -> a single hyphen, trimmed.
+_SLUG_SUB = re.compile(r"[^a-z0-9]+")
+
+
+def slugify(text: str) -> str:
+    slug = _SLUG_SUB.sub("-", text.strip().lower()).strip("-")
+    return slug or "section"
+
+
+def _unique(slug: str, seen: dict[str, int]) -> str:
+    """First occurrence keeps the bare slug; later collisions get -1, -2, … deterministically.
+    `seen` is shared across the whole document so ids are unique across all three parts. The
+    generated suffix is itself checked against `seen` (and reserved) so a natural slug that
+    already looks like `foo-1` can never be duplicated by a later `foo` collision."""
+    if slug not in seen:
+        seen[slug] = 0
+        return slug
+    seen[slug] += 1
+    candidate = f"{slug}-{seen[slug]}"
+    while candidate in seen:
+        seen[slug] += 1
+        candidate = f"{slug}-{seen[slug]}"
+    seen[candidate] = 0  # reserve it so a future bare-slug heading can't claim it either
+    return candidate
