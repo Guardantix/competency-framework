@@ -5,6 +5,7 @@ from competency_tools.publish import (
     _MD_VERSION,
     _unique,
     md_to_tokens,
+    prepare_part,
     render_tokens,
     slugify,
     split_banner,
@@ -91,3 +92,51 @@ def test_validate_prefix_accepts_known_chrome(prefix):
 def test_validate_prefix_rejects_unrecognized_block(bad):
     with pytest.raises(ValueError, match="unexpected pre-section"):
         validate_prefix(bad, part_label="part 1")
+
+
+_PART = (
+    "# Title\n## Part 1 of 3: X\n\nVersion v1.0.\n\n---\n\n"
+    "## 1) Cover and Snapshot\n\n"
+    "# In-body Restated Title\n\n"   # CAIO/CPO restate the role title inside §1
+    "### 1.1 A subsection\n\nBody.\n\n"
+    "## 3) Another Section\n\nMore.\n"
+)
+
+
+def test_prepare_part_demotes_anchors_and_collects_numbered_sections():
+    seen: dict[str, int] = {}
+    p = prepare_part(_PART, index=1, total=3,
+                     filename="cio-framework-part1-framework-and-crosswalks.md", seen=seen)
+    # synthesized part header data
+    assert p.label == "Framework and Crosswalks"
+    assert (p.sec_lo, p.sec_hi) == (1, 3)
+    assert p.anchor == "part-1"
+    # only originally-## N) headings are collected for the TOC (the in-body title + ### subsection excluded)
+    assert [(n, t) for n, t, _ in p.sections] == [(1, "1) Cover and Snapshot"), (3, "3) Another Section")]
+    # the discarded banner prefix is captured verbatim (for the oracle pin)
+    assert p.discard.startswith("# Title\n## Part 1 of 3")
+    assert "## 1)" not in p.discard
+
+
+def test_prepare_part_demotion_levels():
+    # ## N) sections -> h3; ### subsection -> h4; a stray in-body # title -> h4 (never h2/h3).
+    seen: dict[str, int] = {}
+    p = prepare_part(_PART, index=1, total=3, filename="r-framework-part1-x.md", seen=seen)
+    tags = [(t.tag, tokens_text(p, i)) for i, t in enumerate(p.body_tokens) if t.type == "heading_open"]
+    levels = {text: tag for tag, text in tags}
+    assert levels["1) Cover and Snapshot"] == "h3"
+    assert levels["In-body Restated Title"] == "h4"
+    assert levels["1.1 A subsection"] == "h4"
+
+    # Render-level guard: the token-tag checks above don't catch a mismatched close tag.
+    # A dropped `close.tag` mutation would emit "<h3 ...>…</h2>"; pin that demoted headings
+    # open AND close at their demoted level and no body heading sits at h1/h2.
+    html = render_tokens(p.body_tokens, p.env)
+    assert "<h2" not in html and "</h2>" not in html
+    assert "</h3>" in html and "</h4>" in html
+    assert html.count("<h3") == html.count("</h3>")
+    assert html.count("<h4") == html.count("</h4>")
+
+
+def tokens_text(prepared, open_index):
+    return prepared.body_tokens[open_index + 1].content

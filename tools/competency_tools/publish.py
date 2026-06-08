@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import hashlib  # noqa: F401
 import re
-from dataclasses import dataclass  # noqa: F401
+from dataclasses import dataclass
 from html import escape  # noqa: F401
 from pathlib import Path
 
@@ -105,3 +105,74 @@ def _unique(slug: str, seen: dict[str, int]) -> str:
         candidate = f"{slug}-{seen[slug]}"
     seen[candidate] = 0  # reserve it so a future bare-slug heading can't claim it either
     return candidate
+
+
+# A numbered section's heading text starts "N)". The label small-words stay lowercase (mid-title).
+_NUM_SEC = re.compile(r"^(\d+)\)")
+_SMALL = {"and", "of", "to", "the", "for", "a", "an", "in", "on", "or"}
+
+
+@dataclass
+class PreparedPart:
+    index: int
+    total: int
+    label: str                          # title-cased from the filename, e.g. "Framework and Crosswalks"
+    sec_lo: int                         # min numbered section in the body
+    sec_hi: int                         # max numbered section in the body
+    anchor: str                         # "part-1" — the <section> id the TOC links to
+    body_tokens: list[Token]            # demoted + anchored token stream (rendered by stitch)
+    env: dict                           # the markdown-it env threaded into render_tokens
+    sections: list[tuple[int, str, str]]  # (number, heading text, anchor id) for the source-aware TOC
+    discard: str                        # the stripped banner prefix (pinned by the oracle)
+
+
+def _label_from_filename(filename: str) -> str:
+    stem = filename.rsplit("/", 1)[-1].removesuffix(".md")
+    m = re.search(r"part\d+-(.+)$", stem)
+    words = (m.group(1) if m else stem).split("-")
+    return " ".join(w if (j and w in _SMALL) else w.capitalize() for j, w in enumerate(words))
+
+
+def _demote(tag: str) -> str:
+    n = int(tag[1])
+    if n == 1:                     # a stray in-body title drops BELOW section level, never h2/h3
+        return "h4"
+    return f"h{min(n + 1, 6)}"     # every other body heading +1 (clamped at h6)
+
+
+def _demote_and_anchor(tokens: list[Token], seen: dict[str, int]) -> list[tuple[int, str, str]]:
+    """Demote every body heading (+1; a stray in-body h1 -> h4), assign a deterministic id, and
+    collect (number, text, id) for each originally-## N) section (the TOC source set)."""
+    sections: list[tuple[int, str, str]] = []
+    i = 0
+    while i < len(tokens):
+        tok = tokens[i]
+        if tok.type == "heading_open":
+            inline, close = tokens[i + 1], tokens[i + 2]   # heading is always open, inline, close
+            text, original = inline.content, tok.tag
+            tok.tag = close.tag = _demote(original)
+            slug = _unique(slugify(text), seen)
+            tok.attrSet("id", slug)
+            m = _NUM_SEC.match(text)
+            if original == "h2" and m is not None:
+                sections.append((int(m.group(1)), text, slug))
+            i += 3
+            continue
+        i += 1
+    return sections
+
+
+def prepare_part(markdown: str, *, index: int, total: int, filename: str,
+                 seen: dict[str, int]) -> PreparedPart:
+    """Strip + validate the banner, demote + anchor body headings, and compute the synthesized
+    part header data. Pure: no disk I/O (publish_role reads the file and passes the text)."""
+    label_id = f"part {index}"
+    prefix, body = split_banner(markdown, part_label=label_id)
+    validate_prefix(prefix, part_label=label_id)
+    tokens, env = md_to_tokens(body)
+    sections = _demote_and_anchor(tokens, seen)
+    if not sections:   # belt-and-suspenders: split_banner guarantees a leading "## N)"
+        raise ValueError(f"{label_id}: no '## N)' section heading found")
+    nums = [n for n, _, _ in sections]
+    return PreparedPart(index, total, _label_from_filename(filename),
+                        min(nums), max(nums), f"part-{index}", tokens, env, sections, prefix)
