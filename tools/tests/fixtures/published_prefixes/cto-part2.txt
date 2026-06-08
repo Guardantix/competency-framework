@@ -1,0 +1,8 @@
+# World-Class CTO Competency Framework
+## Part 2 of 3: Assessment and Metrics (Sections 5-7)
+Version 1.0 | 2026-05-29
+
+Part 2 covers the Assessment Rubric (Section 5), the Interview and Reflection Question Bank (Section 6, all 14 competencies C-01 to C-14), and the KPI/OKR and Formulas Library (Section 7), which is the single source of truth for every metric ID (M-XX) referenced in Part 1.
+
+---
+

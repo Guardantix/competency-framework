@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The World-Class COO Competency Framework — v1.0</title>
+<style>
+/* Restrained, print-aware board theme. Inlined at publish; the single file a future brand layer
+   replaces. System font stacks only (no web-font fetch -> self-contained + deterministic).
+   Keep this file free of literal C-NN / M-NN / [n] patterns so the anchor audit never mistakes a
+   selector for a reference token. */
+:root {
+  --ink: #1a1a1a;
+  --muted: #555;
+  --rule: #d0d0d0;
+  --accent: #2a4d69;
+  --measure: 50rem;
+}
+* { box-sizing: border-box; }
+body {
+  color: var(--ink);
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+}
+main, .cover, .toc { max-width: var(--measure); margin: 0 auto; padding: 0 1.5rem; }
+h1, h2, h3, h4, h5, h6 {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.25;
+  color: var(--accent);
+}
+.cover { text-align: center; padding-top: 4rem; padding-bottom: 3rem; border-bottom: 2px solid var(--rule); }
+.cover h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+.cover .version { color: var(--muted); font-size: 1.1rem; }
+.cover .note { color: var(--muted); font-size: 0.95rem; max-width: 36rem; margin: 1.5rem auto; }
+.cover .provenance { list-style: none; padding: 0; font-size: 0.75rem; color: var(--muted); }
+.cover .provenance code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.cover .provenance .pin { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.toc { padding-top: 2rem; padding-bottom: 1rem; }
+.toc .toc-title {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em;
+  font-size: 0.9rem;
+}
+.toc ul { list-style: none; padding-left: 1rem; }
+.toc a { color: var(--ink); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.part-title { border-bottom: 1px solid var(--rule); padding-bottom: 0.3rem; margin-top: 2.5rem; }
+.part-title .sec-span { color: var(--muted); font-weight: 400; font-size: 0.8em; }
+table { border-collapse: collapse; width: 100%; font-size: 0.85rem; margin: 1rem 0; }
+th, td { border: 1px solid var(--rule); padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+th { background: #f0f3f5; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+a { color: var(--accent); }
+@page { size: A4; margin: 2cm 1.8cm; }
+@media print {
+  .part { break-before: page; }
+  tr, h1, h2, h3 { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  .toc a, main a { text-decoration: none; color: var(--ink); }
+}
+</style>
+</head>
+<body>
+<header class="cover">
+  <h1>The World-Class COO Competency Framework</h1>
+  <p class="version">v1.0 · 2026-05-30</p>
+  <p class="note">This framework is delivered as three parts that form one document. Competency IDs (C-…), KPI IDs (M-…), and citations ([n]) are consistent across all three parts.</p>
+  <ul class="provenance">
+    <li><code>coo-framework-part1-framework-and-crosswalks.md</code> <span class="pin">cb93562d1d5a</span></li>
+    <li><code>coo-framework-part2-assessment-and-metrics.md</code> <span class="pin">c667098a5108</span></li>
+    <li><code>coo-framework-part3-plans-toolkits-references.md</code> <span class="pin">ed677cd4f3ee</span></li>
+    <li><code>theme.css</code> <span class="pin">2e699594b196</span></li>
+  </ul>
+</header>
+<nav class="toc">
+  <p class="toc-title">Contents</p>
+  <ul>
+    <li><a href="#part-1">Part 1 of 3 — Framework and Crosswalks</a>
+      <ul>
+        <li><a href="#1-cover-and-snapshot">1) Cover and Snapshot</a></li>
+        <li><a href="#2-executive-summary">2) Executive Summary</a></li>
+        <li><a href="#3-coo-competency-framework">3) COO Competency Framework</a></li>
+        <li><a href="#4-crosswalk-tables">4) Crosswalk Tables</a></li>
+      </ul>
+    </li>
+    <li><a href="#part-2">Part 2 of 3 — Assessment and Metrics</a>
+      <ul>
+        <li><a href="#5-assessment-rubric-and-self-diagnostics">5) Assessment Rubric and Self-Diagnostics</a></li>
+        <li><a href="#6-interview-and-reflection-question-bank">6) Interview and Reflection Question Bank</a></li>
+        <li><a href="#7-kpi-okr-and-formulas-library">7) KPI/OKR and Formulas Library</a></li>
+      </ul>
+    </li>
+    <li><a href="#part-3">Part 3 of 3 — Plans Toolkits References</a>
+      <ul>
+        <li><a href="#8-the-90-180-day-capability-plan">8) The 90/180-Day Capability Plan</a></li>
+        <li><a href="#9-operating-model-patterns-and-benchmarks">9) Operating Model Patterns and Benchmarks</a></li>
+        <li><a href="#10-sector-and-geography-modifiers">10) Sector and Geography Modifiers</a></li>
+        <li><a href="#11-board-and-executive-engagement-toolkit">11) Board and Executive Engagement Toolkit</a></li>
+        <li><a href="#12-failure-modes-and-anti-patterns">12) Failure Modes and Anti-Patterns</a></li>
+        <li><a href="#13-glossary-and-abbreviations">13) Glossary and Abbreviations</a></li>
+        <li><a href="#14-references">14) References</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+<main>
+<section class="part" id="part-1">
+<h2 class="part-title">Part 1 of 3 — Framework and Crosswalks <span class="sec-span">Sections 1–4</span></h2>
+<h3 id="1-cover-and-snapshot">1) Cover and Snapshot</h3>
+<p><strong>The World-Class COO Competency Framework</strong>
+Version v1.0 | 2026-05-30</p>
+<p>A board-ready model for assessing and developing Chief Operating Officers across industries, scales, operating models, and the seven published archetypes of the role.</p>
+<h4 id="what-a-world-class-coo-is">What a world-class COO is</h4>
+<p>The COO is the least standardized C-suite seat, so this framework defines the role by what the holder reliably produces, not by a fixed job description.</p>
+<ul>
+<li>Converts corporate strategy into a runnable operating plan, then closes the say-do gap between plan and delivered result (C-01).</li>
+<li>Acts as the CEO's complement and cross-functional integrator: holds clear role boundaries and breaks silos rather than creating a parallel power center (C-02).</li>
+<li>Owns operating-P&amp;L execution and the numbers that run the business (margin, cost-to-serve, working-capital operations), partnering with the CFO without reaching into treasury or capital structure (C-03).</li>
+<li>Builds a durable Operational Excellence engine and end-to-end process system, so improvement compounds rather than depending on heroics (C-05).</li>
+<li>Runs operations that are safe, resilient, and compliant by design, keeping important business services inside their impact tolerances under stress (C-10, C-11).</li>
+<li>Modernizes the operating model and workforce, deploying intelligent and agentic automation and developing frontline leaders who sustain the gains (C-08, C-12, C-14).</li>
+<li>Earns durable Board, CEO, and CFO trust, and is credible as a route-to-CEO candidate where the situation calls for one (C-04; the COO-to-CEO pipeline [51]).</li>
+</ul>
+<h4 id="differentiators-observable-outcomes-not-adjectives">Differentiators (observable outcomes, not adjectives)</h4>
+<p>The world-class operator is distinguished by results in the operating reviews, not by descriptors. Each outcome maps to a competency and the metrics expanded in Section 7.</p>
+<ul>
+<li>Delivers operating-plan attainment and expands operating margin quarter after quarter, holding the line where cost reduction would damage quality or safety (M-07, M-01, M-02; C-01, C-03).</li>
+<li>Drives throughput and on-time reliability customers feel: orders delivered on time and in full, asset effectiveness sustained at design intent (M-13, M-08; C-06, C-07).</li>
+<li>Lowers cost-to-serve and shortens the cash conversion cycle, freeing working capital without starving the operation (M-03, M-04; C-03, C-07).</li>
+<li>Improves quality and customer experience together: escaped defects fall while advocacy rises (M-09, M-16, M-14; C-06).</li>
+<li>Builds a safety record that is a culture, not a checkbox, with leading safety-culture indicators trending ahead of incident outcomes (M-30, M-25; C-11).</li>
+<li>Realizes the benefits in the business case, not just the milestones, across a healthy transformation portfolio (M-06, M-28; C-13).</li>
+<li>Raises operating-model and talent maturity toward top-quartile, world-class benchmarks for efficiency and effectiveness [43] (C-12, C-14).</li>
+<li>Sustains a high Board, CEO, and CFO operating-confidence signal, the leading indicator that the operating narrative is trusted (M-31; C-02, C-04).</li>
+</ul>
+<p>Load-bearing citations: [43], [51].</p>
+<h3 id="2-executive-summary">2) Executive Summary</h3>
+<p>The COO role resists a single template, so this framework is built to be tuned. The findings state what changes the right competency mix; the assumptions that follow state the report's defaults, both explicit so a reader can re-weight the model.</p>
+<h4 id="key-findings">Key findings</h4>
+<ul>
+<li><strong>Scale shifts the work from doing to designing.</strong> In mid-market companies the COO sits closer to hands-on execution; toward Fortune 500 scale the role becomes operating-model architecture, shared-services and Global Business Services design, and portfolio governance (C-12, C-13). Benchmarks therefore appear as ranges, not points (Section 9).</li>
+<li><strong>The operating model re-weights the whole framework.</strong> Centralized, decentralized, federated, shared-services-and-GBS, and business-unit-aligned models trade control against responsiveness differently, changing spans, layers, RACI, and where end-to-end process ownership sits (C-12; Section 9).</li>
+<li><strong>Operations context decides which competencies dominate.</strong> Physical and industrial operations weight up supply chain, safety, and asset effectiveness (C-07, C-11, C-05); service and digital operations weight up service management, service-level governance, and automation (C-06, C-08); the enterprise integrator role leads with operating model, transformation, and stakeholder integration (C-12, C-13, C-04).</li>
+<li><strong>Archetype re-weights competency emphasis, not the competency set.</strong> The COO is the least standardized C-suite seat, with no universal job; the most useful published lens is the seven Bennett and Miles archetypes [48][49]. An Executor (A-01) leans into operating performance and continuity; a Change Agent (A-02) into Operational Excellence, transformation, and automation; a Mentor (A-03) into talent and safety culture; the Other Half, Partner, and Heir Apparent (A-04, A-05, A-07) into CEO partnership and communication; the MVP (A-06) is a retention-driven blend. Most sitting COOs combine two or three.</li>
+<li><strong>The COO seat is a leading route to CEO, but a narrowing one.</strong> As of 2026, COOs and presidents remained the single largest source of S&amp;P 1500 CEO appointments, though that share has been declining [51]; readiness for the route is itself a competency dimension (C-02, C-04).</li>
+<li><strong>World-class means top-quartile, counterbalanced performance.</strong> Recognized benchmarking defines world-class as top quartile in both efficiency and effectiveness [43]; because most operating metrics are gameable alone, the framework reads them as a counterbalanced set (cost against quality, safety, and service).</li>
+<li><strong>Automation and operational resilience are now baseline, not optional.</strong> Intelligent and agentic automation has moved into the core operating model [45], and operational resilience, the regime of important business services and impact tolerances (EU DORA [22], UK PS21/3 [23]), is a board-level expectation rather than a contingency exercise (C-08, C-10).</li>
+</ul>
+<h4 id="scope-assumptions-locked-defaults-stated-so-they-can-be-re-set">Scope assumptions (locked defaults; stated so they can be re-set)</h4>
+<p>The user confirmed the general defaults, so this report runs on the assumptions below.</p>
+<ul>
+<li><strong>Assumption 1, Industry: industry-agnostic.</strong> Cross-industry by default; sector-specific tightening lives only in Section 10.</li>
+<li><strong>Assumption 2, Scale: scale-agnostic.</strong> Benchmarks appear as ranges spanning mid-market to Fortune 500, with notes on what changes by scale.</li>
+<li><strong>Assumption 3, Operating model: full spread, federated/hybrid default.</strong> Covers centralized, decentralized, federated, shared-services-and-GBS, and business-unit-aligned models, using federated/hybrid where one default is needed.</li>
+<li><strong>Assumption 4, Archetype: weighted across all seven.</strong> Weights across all seven Bennett and Miles archetypes (A-01..A-07) rather than anchoring to one; per-competency re-weighting is noted in Sections 3 and 4.</li>
+</ul>
+<h4 id="failure-mode-preview">Failure-mode preview</h4>
+<p>The role's most common failures, given full treatment in Section 12, are: role ambiguity or conflict with the CEO; the firefighter-only COO who adds no strategic value; cost-cutting that destroys capability, quality, or safety; local and silo optimization that ignores the system constraint; Operational Excellence and certification theater; under-investing in operational resilience until a crisis forces it; and neglected M&amp;A integration.</p>
+<h3 id="3-coo-competency-framework">3) COO Competency Framework</h3>
+<h4 id="domain-a-business-leadership-and-operating-strategy">Domain A: Business Leadership and Operating Strategy</h4>
+<p>Domain A covers the leadership core of the COO seat: turning strategy into a deliverable operating plan (C-01), the role clarity and complementarity that make a second-in-command effective (C-02), command of the operating numbers (C-03), and the executive communication that carries the operating story to every stakeholder (C-04). These four are the price of entry and the differentiators at once: they weight steadily across all seven Bennett and Miles archetypes (A-01 to A-07) [48], but their emphasis shifts with how the CEO and Board choose to use the role. Reference each metric by its ID; Section 7 owns every definition and formula, and benchmark ranges live in Section 9.</p>
+<h5 id="c-01-operating-strategy-and-execution">C-01 Operating Strategy and Execution</h5>
+<p><strong>Definition.</strong> Translates corporate strategy into the annual operating plan and delivers it: strategy deployment (Hoshin Kanri), ownership of the annual operating plan, and the operating cadence that closes the say-do gap between what the company commits and what it ships.</p>
+<p><strong>Archetype emphasis and operations context.</strong> Highest for the Executor (A-01) and the Change Agent (A-02), steady across all [48]. In enterprise and cross-functional operations the integration burden rises; in physical and industrial operations the plan is anchored to capacity, throughput, and the supply plan. (Delivering large-scale change itself is C-13; this competency owns the plan and the cadence that absorbs it.)</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Runs the operating cadence on schedule; tracks plan-versus-actual for an owned function; escalates variances with a corrective action.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Cascades a few measurable priorities through the organization (Hoshin-style); reconciles the operating plan to the financial plan; chairs reviews that end with owned commitments and dates.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Owns the enterprise operating plan end to end; converts a strategic shift into resourced, sequenced initiatives within a quarter; shrinks the say-do gap year over year.</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>Builds a deployment system the company runs without them; delivers commitments through demand shocks while protecting quality and safety; the operating plan becomes the Board's trusted forward view.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> The annual operating plan and its quarterly re-forecast; the operating-review and monthly/quarterly business-review (MBR/QBR) packs; the strategy-deployment (Hoshin) matrix; a CEO and Board record of commitments made and met.</p>
+<p><strong>KPIs/OKRs.</strong> Operating-Plan (AOP) Attainment (M-07, lagging); Benefits Realization Rate (M-06, lagging); Operating Margin (M-01, lagging); Transformation/Portfolio Health (M-28, leading and lagging). Read attainment and benefits together so plan delivery is not bought by deferring the change agenda.</p>
+<p><strong>Anti-patterns.</strong> Confusing activity for delivery, a busy cadence with no closed commitments; letting the operating plan drift from the financial plan into two competing truths; re-forecasting so often that no number is ever owned.</p>
+<p><strong>Practice drills.</strong> For 30 days, end every operating review with a single-page commitment log (owner, outcome, date) and open the next review against it; track the say-do ratio.</p>
+<p><strong>Try this next week.</strong> Pick your top three operating commitments and write the one metric that proves each is done; if you cannot, the commitment is not yet real.</p>
+<h5 id="c-02-ceo-partnership-and-second-in-command-effectiveness">C-02 CEO Partnership and Second-in-Command Effectiveness</h5>
+<p><strong>Definition.</strong> The COO-distinctive competency: explicit role clarity and complementarity with the CEO, the cross-functional integrator and silo-buster mandate, and managing the succession dynamics that come with the seat. (The role-ambiguity failure mode is treated in full in Section 12.)</p>
+<p><strong>Archetype emphasis and operations context.</strong> Defines the Other Half (A-04), the Partner (A-05) and the Heir Apparent (A-07); lighter for a pure Executor (A-01) [48]. Heaviest in enterprise and cross-functional operations, where the COO is the integrator across business units and functions.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Holds a regular CEO one-on-one; knows which decisions are theirs versus the CEO's; relays a consistent message downward.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Maintains a written, current division of responsibilities with the CEO; resolves cross-functional disputes without escalating each one; covers the CEO's known gaps.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Acts as the single integration point across functions; the leadership team brings systemic problems to the COO and they get resolved; the CEO delegates whole domains with confidence.</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>The CEO-COO complementarity is a visible competitive advantage; the COO de-risks succession (steps up or steps aside cleanly); Board confidence in the partnership is explicit.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> A current, written CEO-COO division of responsibilities; CEO and Board feedback on the partnership; a record of cross-functional conflicts resolved at the COO level; a succession or continuity plan that names the dynamic.</p>
+<p><strong>KPIs/OKRs.</strong> Executive/Board Operating Confidence Index (M-31, leading); Operating-Plan (AOP) Attainment (M-07, lagging); Transformation/Portfolio Health (M-28, leading and lagging). The confidence index is the leading read; sustained delivery is the proof underneath it.</p>
+<p><strong>Anti-patterns.</strong> Competing with the CEO for the same space instead of complementing; becoming a message-relay with no independent mandate; letting succession ambiguity fester until it poisons the partnership.</p>
+<p><strong>Practice drills.</strong> Over 30 days, draft a one-page &quot;who owns what&quot; with your CEO and pressure-test it against the last ten decisions; revise where reality and the document disagreed.</p>
+<p><strong>Try this next week.</strong> Ask your CEO one question: which decisions do you wish I would simply make without you? Then start making them.</p>
+<h5 id="c-03-operating-performance-and-financial-acumen">C-03 Operating Performance and Financial Acumen</h5>
+<p><strong>Definition.</strong> Owns operating-P&amp;L execution and the numbers that run the business: margin, operating expense, cost-to-serve, working-capital operations, and the operating- and business-review cadence (a balanced set of operating measures in the Balanced Scorecard tradition [15]). Partners with the CFO; does not own treasury or capital structure.</p>
+<p><strong>Archetype emphasis and operations context.</strong> Highest for the Executor (A-01); high for all archetypes as the price of entry. Cost-to-serve and working capital weight up in physical and product operations; operating expense and service unit cost weight up in service and digital operations.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Reads the operating P&amp;L fluently; explains a margin variance by driver; manages a function to its budget.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Connects operating decisions to margin and cash; runs a credible cost-to-serve view; defends the operating numbers in the business review without the CFO translating.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Owns the operating-P&amp;L outcome across the enterprise; releases working capital while protecting service; trades cost against quality and safety deliberately, not by default.</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>Delivers durable margin and working-capital gains that survive an audit and a downturn; the CFO and Board treat the COO's operating numbers as a single source of truth.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> The operating P&amp;L and the cost-to-serve model; the working-capital and inventory dashboards; the MBR/QBR financial pack; CFO sign-off and clean audit outcomes on operating data.</p>
+<p><strong>KPIs/OKRs.</strong> Operating Margin (M-01, lagging); Operating Cost/SG&amp;A as % of Revenue (M-02, lagging); Cost-to-Serve (M-03, lagging); Cash Conversion Cycle (M-04, lagging); Inventory Turns/Days Inventory Outstanding (M-05, lagging). All lagging: pair them with the leading process and service metrics so the numbers are not improved by starving capability.</p>
+<p><strong>Anti-patterns.</strong> Chasing the operating-expense line in isolation while cost-to-serve and quality quietly worsen; releasing working capital by squeezing suppliers into future failure; managing to the budget rather than to the drivers behind it.</p>
+<p><strong>Practice drills.</strong> For 60 days, walk one product or service line from revenue to fully loaded cost-to-serve; find the two drivers that move the number most and brief them at the next review.</p>
+<p><strong>Try this next week.</strong> Pick your largest cost line and ask what it buys in customer or capability terms; if the answer is unclear, you have found your next analysis.</p>
+<h5 id="c-04-stakeholder-influence-and-executive-communication">C-04 Stakeholder Influence and Executive Communication</h5>
+<p><strong>Definition.</strong> Carries the operating narrative to the Board, CEO, CFO, business-unit leaders, customers, regulators, and the frontline, and manages demand and expectations across all of them.</p>
+<p><strong>Archetype emphasis and operations context.</strong> Highest for the Other Half (A-04), the Partner (A-05) and the Heir Apparent (A-07); rising for the Change Agent (A-02) who must sell the case for change [48]. The audience mix shifts by context: regulators and safety in industrial operations, customers and service partners in service and digital operations.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Delivers a clear operating update tailored to the audience; surfaces bad news early; manages expectations on a single initiative.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Builds a Board-ready operating narrative that connects performance to strategy; handles a tough regulator or customer conversation without escalation; aligns conflicting stakeholders on one plan.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Sets the operating agenda across the Board, executive team, and frontline with one coherent story; converts a contested change into committed support; is trusted to speak for operations externally.</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>The operating narrative shapes Board and investor confidence; manages a crisis communication with stakeholders intact; the frontline and the Board hear the same truth and trust it.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> Board and operations-committee decks; the operating-review narrative; regulator and customer engagement records; an upward and downward communication cadence; 360 and Board feedback on credibility.</p>
+<p><strong>KPIs/OKRs.</strong> Executive/Board Operating Confidence Index (M-31, leading); Benefits Realization Rate (M-06, lagging); Net Promoter Score/CSAT (M-14, lagging). The confidence index leads; benefits and customer advocacy show the narrative was backed by delivery, not spin.</p>
+<p><strong>Anti-patterns.</strong> Polishing the message while the underlying delivery slips (narrative ahead of results); tailoring the story so differently per audience that versions collide; burying bad news until it detonates.</p>
+<p><strong>Practice drills.</strong> For 30 days, open every Board or executive update with the single hardest fact first; track whether trust rises rather than falls when you lead with candor.</p>
+<p><strong>Try this next week.</strong> Take your next operating deck and cut it to one page that a director with no operations background could act on.</p>
+<h4 id="domain-b-operational-excellence-and-the-value-chain">Domain B: Operational Excellence and the Value Chain</h4>
+<p>Domain B is where the COO builds and runs the machine: the improvement engine and end-to-end process system (C-05), the quality and service engine that protects the customer (C-06), the physical value chain of plan-source-make-deliver (C-07), and the automation and AI that increasingly run all three (C-08). These competencies re-weight sharply by operations context, supply chain and throughput dominate physical and industrial settings, while service management and automation dominate service and digital settings. Each references Section 7 for metric definitions and Section 9 for benchmarks.</p>
+<h5 id="c-05-operational-excellence-and-process-architecture">C-05 Operational Excellence and Process Architecture</h5>
+<p><strong>Definition.</strong> Builds the improvement engine and the end-to-end process system: Operational Excellence through Lean [11], Six Sigma [12], the Toyota Production System and Theory of Constraints [13], standard work, plus process ownership against the APQC Process Classification Framework [2], process mining, standardization, and simplification. Business Process Management (the process-discipline sense) is the operating backbone here.</p>
+<p><strong>Archetype emphasis and operations context.</strong> Highest for the Change Agent (A-02) and the Mentor (A-03, who builds the improvement culture); high for the Executor (A-01) [48]. Throughput and yield weight up in physical operations; cycle time and standardization weight up in service and digital operations.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Runs structured problem-solving on a recurring defect; maintains standard work for a core process; reads a value-stream map.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Owns an end-to-end process and its architecture; removes the system constraint, not the loudest symptom (Theory of Constraints) [13]; sustains an improvement cadence with validated savings.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Operates an enterprise improvement engine on a common process taxonomy [2]; uses process mining to target waste; standardizes across units without killing local fit.</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>Improvement is self-sustaining culture, not a program; cycle time and yield improve durably while cost falls; the process system is a defensible operational advantage.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> The process architecture and value-stream maps; standard-work documentation; the continuous-improvement pipeline and validated-savings ledger; process-mining outputs; an Operational Excellence maturity assessment.</p>
+<p><strong>KPIs/OKRs.</strong> Overall Equipment Effectiveness (M-08, lagging); First-Pass/Rolled Throughput Yield (M-09, lagging); Process Cycle Time/Throughput Time (M-10, lagging); Cost of Poor Quality (M-11, lagging); Productivity/Continuous-Improvement Savings Rate (M-12, lagging). Read savings against quality and cycle time so improvement is real, not cost shifted downstream.</p>
+<p><strong>Anti-patterns.</strong> Certification and event theater, belts and kaizens with no validated result (full treatment in Section 12); optimizing one step while the system constraint is elsewhere; standardizing so rigidly that frontline improvement stops.</p>
+<p><strong>Practice drills.</strong> For 60 days, walk one value stream weekly with the team that runs it; identify the single constraint and remove it before touching anything else.</p>
+<p><strong>Try this next week.</strong> Map your most complained-about process end to end and mark every handoff; the waste usually lives in the handoffs, not the steps.</p>
+<h5 id="c-06-quality-service-management-and-customer-experience">C-06 Quality, Service Management and Customer Experience</h5>
+<p><strong>Definition.</strong> Runs the quality system and the service engine: the ISO 9001 quality-management system [3], voice of the customer, service operations and service-level (SLA/XLA) governance, and the customer-experience outcomes operations owns.</p>
+<p><strong>Archetype emphasis and operations context.</strong> Steady across all archetypes; rises in service and digital operations where the operation is the product [48]. Quality systems and escaped-defect control weight up in manufacturing; SLA/XLA and experience weight up in service and shared-services operations.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Maintains a working quality-management system [3]; tracks complaints and defects; meets a baseline set of service levels.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Closes the loop from voice of the customer to process change; governs service levels across services with clear ownership; reduces escaped defects to the customer.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Runs an integrated quality and service system linking experience to operational drivers; shifts from service-level (SLA) to experience-level (XLA) governance; raises advocacy while holding cost.</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>Quality and experience are designed in, not inspected in; the operation sustains high advocacy and low escaped defects through volume and change; customers cite reliability as the reason they stay.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> The quality-management system and audit results; the voice-of-customer program; service and experience scorecards; complaint and escaped-defect trends; SLA/XLA governance records.</p>
+<p><strong>KPIs/OKRs.</strong> First-Pass/Rolled Throughput Yield (M-09, lagging); On-Time-In-Full/Perfect Order Rate (M-13, lagging); Net Promoter Score/CSAT (M-14, lagging); Service-Level (SLA/XLA) Attainment (M-15, lagging); Complaint/Escaped-Defect Rate (M-16, lagging). Counterbalance advocacy and service-level attainment against escaped defects so a green dashboard is not hiding customer harm.</p>
+<p><strong>Anti-patterns.</strong> Treating quality as end-of-line inspection rather than designed-in capability; meeting the letter of the SLA while the customer experience (the XLA) degrades; chasing the satisfaction score while complaint root causes go unfixed.</p>
+<p><strong>Practice drills.</strong> For 30 days, personally read a sample of customer complaints each week and trace one to its process root cause; fix the cause, not the case.</p>
+<p><strong>Try this next week.</strong> Pick one service level that is green and ask a customer whether their experience agrees; mind the gap between the SLA and the XLA.</p>
+<h5 id="c-07-supply-chain-procurement-and-logistics">C-07 Supply Chain, Procurement and Logistics</h5>
+<p><strong>Definition.</strong> Plans and runs the physical value chain: the ASCM SCOR Digital Standard processes [1], Sales and Operations Planning and Integrated Business Planning (S&amp;OP/IBP) [14], sourcing, inventory, fulfillment, and network design. Weights heavily for product and physical operations.</p>
+<p><strong>Archetype emphasis and operations context.</strong> Highest for the Executor (A-01); heavy in physical and industrial operations and comparatively light in pure digital operations [48][1]. In service operations the analogue is capacity and vendor-service planning.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Runs a functional supply process (plan, source, or deliver) to target; tracks supplier delivery; manages inventory to a turns goal.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Operates a disciplined S&amp;OP/IBP cycle that reconciles demand, supply, and finance [14]; manages the value chain across SCOR processes [1]; balances service, cost, and working capital.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Designs the network and sourcing strategy for resilience and cost; lifts forecast accuracy and supplier performance together; releases working capital without starving service.</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>The supply chain is a strategic weapon, reliable through disruption, cost-competitive, and capital-efficient; S&amp;OP/IBP drives one enterprise plan that the Board trusts.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> The S&amp;OP/IBP cycle records and one-number plan; the supply-chain scorecard across SCOR attributes [1]; supplier performance and risk reports; network-design and inventory analyses.</p>
+<p><strong>KPIs/OKRs.</strong> On-Time-In-Full/Perfect Order Rate (M-13, lagging); Forecast Accuracy and Schedule Adherence (M-17, leading); Supplier On-Time Delivery/Performance (M-18, lagging); Inventory Turns/Days Inventory Outstanding (M-05, lagging); Cash Conversion Cycle (M-04, lagging). Forecast accuracy is the leading driver; OTIF, turns, and the cash cycle are the lagging outcomes it moves.</p>
+<p><strong>Anti-patterns.</strong> Optimizing one node (a plant or warehouse) while total landed cost and service worsen; cutting inventory below the buffer the demand variability requires; an S&amp;OP/IBP process that produces decks but no committed single plan.</p>
+<p><strong>Practice drills.</strong> For 60 days, attend the full S&amp;OP/IBP cycle and trace one demand signal from forecast to fulfillment; find where the plan breaks and who owns the break.</p>
+<p><strong>Try this next week.</strong> Compare last quarter's forecast to actuals for your top SKUs or services; the bias you find is the cheapest inventory you can recover.</p>
+<h5 id="c-08-digital-operations-automation-and-ai">C-08 Digital Operations, Automation and AI</h5>
+<p><strong>Definition.</strong> Deploys intelligent and agentic automation and AI-enabled operations and governs them operationally. Partners with the CIO, CDO, and CAIO; references but does not own the technology platform or IT strategy.</p>
+<p><strong>Archetype emphasis and operations context.</strong> Highest for the Change Agent (A-02); rising for all archetypes as automation scales [48]. Straight-through processing and AI-enabled service weight up in service, digital, and shared-services operations; in physical operations the frontier is sensing, robotics, and predictive maintenance.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Automates a discrete manual task and tracks the touch reduction; uses an operational dashboard built on clean data.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Targets automation by process value, not novelty; raises the straight-through-processing rate on a core flow; applies AI-risk governance to a deployed use case [27][28].</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Runs an automation and AI portfolio tied to cost-to-serve and service; operationalizes AI governance (NIST AI RMF [27][28], ISO/IEC 42001 [10]) so deployments are controlled, not shadow; redeploys freed capacity.</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>Intelligent and agentic automation is a durable operating advantage delivered safely; AI-enabled operations scale without losing control, quality, or accountability; the human-and-machine operating model is deliberate.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> The automation and AI roadmap mapped to processes; straight-through-processing and adoption metrics; an AI governance and model-risk register aligned to NIST AI RMF [27][28] or ISO/IEC 42001 [10]; before-and-after cost-to-serve and cycle-time results.</p>
+<p><strong>KPIs/OKRs.</strong> Automation/Straight-Through-Processing Rate (M-19, leading); Process Cycle Time/Throughput Time (M-10, lagging); Service-Level (SLA/XLA) Attainment (M-15, lagging); Cost-to-Serve (M-03, lagging). Straight-through processing is the leading adoption signal; cycle time, service level, and cost-to-serve confirm the automation paid off.</p>
+<p><strong>Anti-patterns.</strong> Automating a broken process and scaling the defect faster; deploying AI into operations without governance, accuracy, or accountability (ungoverned shadow operations); counting automations built rather than work eliminated and capacity redeployed.</p>
+<p><strong>Practice drills.</strong> For 30 days, pick one high-volume transaction and chart its straight-through rate; remove one source of manual touch each week and watch cycle time fall.</p>
+<p><strong>Try this next week.</strong> List your top five automation efforts and ask which removed work versus added a tool; fund the ones that removed work.</p>
+<h4 id="domain-c-risk-resilience-and-continuity">Domain C: Risk, Resilience and Continuity</h4>
+<p>Domain C is where the COO protects the operating engine: the operational risk appetite and control system (C-09), the continuity of important business services through disruption (C-10), and the safety record plus the operational execution of decarbonization and product-safety obligations (C-11). The regulation catalogue behind all three lives in Section 10; this section maps the behaviors, not the rule text. Domain D is where the COO shapes the engine itself: the operating model and shared-services design (C-12), the transformation portfolio that moves the organization between states (C-13), and the operational workforce and culture that run it day to day (C-14).</p>
+<h5 id="c-09-operational-risk-management-and-internal-control">C-09 Operational Risk Management and Internal Control</h5>
+<p><strong>Definition.</strong> Owns operational risk appetite, control design, and risk quantification across the operation: the COSO Enterprise Risk Management framework [19], ISO 31000 [5], and the three-lines model, with compliance fluency threaded through. (The regulation catalogue lives in Section 10.)</p>
+<p><strong>Archetype emphasis and operations context.</strong> Steady across all seven archetypes and a baseline for the Executor (A-01); it rises sharply in regulated-sector and critical-infrastructure contexts, where control evidence and audit closure become board-visible.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Maintains a control inventory and a risk register; closes audit findings before they age past target; runs first-line controls but defers risk appetite to others.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Sets operational risk appetite statements tied to the operating plan; quantifies the top operational risks by likelihood and loss; aligns first and second lines so a control owner and a risk owner exist for every material exposure.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Embeds risk-based decision-making into operating reviews so capital and capacity bets carry an explicit risk read; demonstrates declining loss-event frequency and severity while throughput holds; passes external audit and regulatory examination without material findings.</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>Runs a forward-looking control system where emerging operational risks (concentration, third-party, automation) surface before they crystallize; the Board treats the operating-risk narrative as decision-grade, not a compliance recap.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> Risk register and appetite statements, control-testing results, internal-audit and regulator outcomes, loss-event and near-miss logs, and the operational-risk section of the board or risk-committee pack.</p>
+<p><strong>KPIs/OKRs.</strong> M-20 Operational Risk / Loss-Event Rate (lagging), M-21 Control Effectiveness / Audit-Finding Closure (leading), M-22 Impact-Tolerance Attainment (leading), M-29 Regretted Operational Attrition (lagging, read as a control-environment and key-person risk signal). Read M-20 against M-21: a falling loss rate with weak control coverage is luck, not control. Definitions live in Section 7.
+Load-bearing citations: [19], [5], [20].</p>
+<p><strong>Anti-patterns.</strong> Treating the risk register as a compliance artifact that no operating decision ever consults; closing audit findings cosmetically while the underlying control gap persists; concentrating a critical process in one supplier, site, or person with no quantified exposure.</p>
+<p><strong>Practice drills.</strong> For 60 days, open each operating review with the one operational risk most likely to break the plan, its current control, and the owner; retire the slide only when the action closes.</p>
+<p><strong>Try this next week.</strong> Pick your single largest concentration risk (supplier, site, or person) and write the one sentence that says what breaks if it fails and who owns the mitigation.</p>
+<h5 id="c-10-business-continuity-and-operational-resilience">C-10 Business Continuity and Operational Resilience</h5>
+<p><strong>Definition.</strong> Keeps important business services running through disruption: ISO 22301 [4] business continuity management, crisis management and disaster recovery, and the operational resilience regulatory regime (impact tolerances for important business services under EU DORA [22] and UK PS21/3 [23]) where it applies. Here &quot;operational resilience&quot; names that specific regime, not resilience used loosely.</p>
+<p><strong>Archetype emphasis and operations context.</strong> Highest for the Executor (A-01); it rises sharply in regulated financial-services and critical-infrastructure contexts, where impact tolerances and recovery evidence are supervised. In service and digital operations the binding constraint is usually a critical-service or third-party outage; in physical and industrial operations it is a site, supply, or asset disruption.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Maintains business continuity and disaster-recovery plans and a call tree; runs recovery exercises on a calendar; can name the critical processes but not their tolerances.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Defines important business services and sets impact tolerances for each; maps the people, processes, technology, and third parties each service depends on; rehearses recovery against the tolerance, not just the plan.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Demonstrates that important business services stay within impact tolerance under severe-but-plausible scenarios in a board-tested exercise; shows recovery performance meeting recovery-time and recovery-point targets in a real incident; manages third-party and concentration dependencies as resilience exposures.</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>Resilience is engineered into the operating design (substitutable suppliers, recoverable architecture, rehearsed playbooks) so disruptions degrade gracefully; the organization recovers from a live incident inside tolerance and the Board sees it as proof, not promise.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> Important-business-service register and impact-tolerance statements, scenario-test and tabletop results, post-incident reviews, recovery metrics from real events, and the operational-resilience attestation in the board or risk-committee pack.</p>
+<p><strong>KPIs/OKRs.</strong> M-22 Impact-Tolerance Attainment (leading), M-23 Recovery Performance, RTO/RPO (lagging), M-24 Business-Continuity Test Coverage and Pass Rate (leading), M-20 Operational Risk / Loss-Event Rate (lagging). Treat M-24 as the leading proof that M-23 will hold when a real event arrives. Definitions live in Section 7.
+Load-bearing citations: [4], [22], [23].</p>
+<p><strong>Anti-patterns.</strong> Writing continuity plans that pass an audit but were never exercised against a real tolerance; equating disaster recovery with operational resilience and ignoring people, premises, and third-party dependencies; testing only benign scenarios so the severe-but-plausible case never gets rehearsed.</p>
+<p><strong>Practice drills.</strong> Over 90 days, run one tabletop on a different important business service each month (a supply shock, a critical-service outage, a key-site loss) and convert every gap surfaced into a tracked action with an owner and a date.</p>
+<p><strong>Try this next week.</strong> Name your top three important business services and state, for each, the longest outage the business can absorb before the harm becomes intolerable.</p>
+<h5 id="c-11-health-safety-environment-and-sustainability-operations">C-11 Health, Safety, Environment and Sustainability Operations</h5>
+<p><strong>Definition.</strong> Owns the safety record and the operational execution of decarbonization and ESG obligations: ISO 45001 [6] occupational health and safety, ISO 14001 [7] environmental management, EHS performance, and supply-chain due-diligence and sustainability operations. The COO owns operational execution and the underlying operational data; the CFO and Chief Sustainability Officer own the external sustainability and financial reporting (for example under CSRD [30] and ISSB IFRS S1/S2 [32]).</p>
+<p><strong>Archetype emphasis and operations context.</strong> Highest for the Executor (A-01) and, for safety culture, the Mentor (A-03); it weights heavily in industrial, energy, and regulated-manufacturing contexts where injury rates, emissions, and product-safety findings are material and supervised.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Tracks recordable incidents and meets statutory EHS obligations; reports emissions when asked; treats safety as a set of rules to enforce.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Runs a managed safety system with leading indicators (near-miss, observation, corrective-action closure); owns auditable operational data for emissions, energy, and due-diligence so the CFO/CSO can report it; embeds environmental and product-safety controls into standard work.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Shows a sustained fall in recordable injury rate alongside rising leading-indicator activity; delivers verifiable operational decarbonization against a target rather than offsets; passes EHS, product-safety, and supply-chain due-diligence checks with few open findings.</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>Safety is a visible operating value owned by line leaders, not a compliance function, and the injury and emissions trends prove it; the operational sustainability data is investor-grade and survives external assurance without restatement.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> Incident and near-miss records, EHS audit and inspection outcomes, the operational emissions and energy dataset feeding the external report, product-safety and due-diligence findings logs, and the safety-and-sustainability section of the operating review.</p>
+<p><strong>KPIs/OKRs.</strong> M-25 Total Recordable Incident Rate, TRIR (lagging), M-26 GHG Emissions Intensity / Decarbonization Progress (lagging), M-27 EHS / Product-Safety Compliance and Findings (leading), M-30 Employee Engagement / Safety-Culture Index (leading). Read the leading pair (M-27, M-30) as the early signal behind the lagging safety and emissions outcomes. Definitions live in Section 7.
+Load-bearing citations: [6], [7], [32].</p>
+<p><strong>Anti-patterns.</strong> Treating safety and quality as a compliance checkbox rather than a line-owned culture; chasing the injury number through under-reporting instead of fewer incidents; claiming decarbonization through accounting and offsets while operational emissions hold flat.</p>
+<p><strong>Practice drills.</strong> For 60 days, start each site or operations review with a safety moment and one leading indicator (near-miss or observation closure), and personally close one corrective action before the meeting ends.</p>
+<p><strong>Try this next week.</strong> Walk one operating site or critical workflow, ask the frontline what unsafe condition they have stopped reporting, and fix one thing they name.</p>
+<h4 id="domain-d-organization-transformation-and-people">Domain D: Organization, Transformation and People</h4>
+<h5 id="c-12-operating-model-shared-services-and-organization-design">C-12 Operating Model, Shared Services and Organization Design</h5>
+<p><strong>Definition.</strong> Designs how operations are structured and delivered: the centralized, decentralized, federated, shared-services-and-GBS, or embedded choice, spans and layers, RACI, process-owner structures, and the design and run of shared services and Global Business Services. (Section 9 owns the operating-model patterns and benchmarks; cross-reference there.)</p>
+<p><strong>Archetype emphasis and operations context.</strong> Highest for the Change Agent (A-02); the model choice itself re-weights by scale, moving from a single embedded team in mid-market toward federated and Global Business Services structures at Fortune 500 scale. Service and digital operations lean toward shared services and automation; physical and industrial operations toward end-to-end process ownership across plants and the network.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Keeps the org chart current and resolves reporting gaps; documents who does what; runs the existing model without challenging its fit to strategy.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Chooses an operating model deliberately against strategy and scale, with explicit centralize-versus-embed trade-offs; defines process owners and a clean RACI so accountability does not fall between functions; rationalizes spans and layers.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Stands up or reshapes shared services and Global Business Services that lower cost-to-serve while service levels hold or improve; lifts automation and straight-through processing across transactional work; shows the model flexing as the business scales without a disruptive reorganization.</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>The operating model is a deliberate source of advantage (speed, cost, and adaptability together), and an outside operator can see why it is shaped that way; structural change lands with minimal disruption because process ownership and decision rights were designed first.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> Operating-model and organization-design decision memos, RACI and process-ownership maps, shared-services and Global Business Services scorecards, span-and-layer analyses, and the design rationale tying structure to strategy.</p>
+<p><strong>KPIs/OKRs.</strong> M-02 Operating Cost or SG&amp;A as % of Revenue (lagging), M-03 Cost-to-Serve (lagging), M-15 Service-Level, SLA/XLA, Attainment (lagging), M-19 Automation / Straight-Through-Processing Rate (leading). Read M-19 as the leading driver of the lagging cost and service outcomes; never trade M-02 down at the cost of M-15. Definitions live in Section 7; benchmarks live in Section 9.
+Load-bearing citations: [45], [40], [2].</p>
+<p><strong>Anti-patterns.</strong> Reorganizing the boxes while leaving decision rights and process ownership unchanged; centralizing for cost until service and responsiveness collapse, then re-decentralizing; standing up shared services without service-level governance, so cost falls and the internal customer revolts.</p>
+<p><strong>Practice drills.</strong> Over 60 days, pick one cross-functional process that repeatedly stalls, name a single process owner, write its RACI, and measure the cycle-time change.</p>
+<p><strong>Try this next week.</strong> Find one decision that routinely escalates to you because no one owns it, and assign the decision right to the role closest to the work.</p>
+<h5 id="c-13-transformation-program-and-portfolio-leadership">C-13 Transformation, Program and Portfolio Leadership</h5>
+<p><strong>Definition.</strong> Leads large-scale operational transformation and the program and portfolio that delivers it: program-management-office and portfolio governance, mergers-and-acquisitions integration (post-merger integration), benefits realization, and change management.</p>
+<p><strong>Archetype emphasis and operations context.</strong> Defines the Change Agent (A-02) and weights high for the Heir Apparent (A-07); it rises in enterprise and cross-functional contexts, where the value is the integrator and silo-buster moving the whole organization between operating states.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Runs projects to plan and reports status; tracks scope, schedule, and budget; treats benefits as a business-case formality once funding is approved.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Governs a transformation portfolio against capacity and strategy, killing or resequencing work that no longer earns its place; owns benefits realization to the run-rate, not just to go-live; runs change management so adoption, not deployment, is the bar.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Delivers complex programs and post-merger integrations on time and on budget with benefits realized and verified in the operating P&amp;L; sustains the change after the program closes so the organization does not revert; keeps the portfolio honest with leading health indicators, not optimistic narratives.</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>Builds a transformation capability the organization keeps after any single program, so change is a standing competence rather than a heroic event; the Board sees a portfolio that consistently converts investment into realized, durable operating benefit.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> Portfolio dashboards and stage-gate decisions, benefits-realization tracking against the business case, post-merger-integration plans and synergy capture, change-adoption metrics, and the transformation narrative in the board pack.</p>
+<p><strong>KPIs/OKRs.</strong> M-28 Transformation / Portfolio Health (both leading and lagging), M-06 Benefits Realization Rate (lagging), M-07 Operating-Plan, AOP, Attainment (lagging), M-12 Productivity / Continuous-Improvement Savings Rate (lagging). Treat M-28 as the leading health read that should predict the lagging M-06; a green portfolio with weak benefits is reporting theater. Definitions live in Section 7.
+Load-bearing citations: [18], [40], [42].</p>
+<p><strong>Anti-patterns.</strong> Declaring victory at go-live while the promised benefits never reach the P&amp;L; running so many concurrent initiatives that none finish and the organization fatigues; serial reorganization that resets the baseline before any change compounds.</p>
+<p><strong>Practice drills.</strong> For 90 days, hold a monthly portfolio triage that forces a stop, continue, or accelerate decision on every initiative against capacity, and track benefits to run-rate, not to launch.</p>
+<p><strong>Try this next week.</strong> Take your largest in-flight program and write the single number in the operating P&amp;L that will move if it succeeds, and the date it should start moving.</p>
+<h5 id="c-14-talent-culture-and-frontline-leadership">C-14 Talent, Culture and Frontline Leadership</h5>
+<p><strong>Definition.</strong> Builds the operational workforce and culture: workforce planning, frontline and field leadership, safety and continuous-improvement culture, succession, engagement, and span management. The COO owns frontline and operational workforce execution and safety culture; the CHRO owns enterprise HR strategy, policy, and the talent system.</p>
+<p><strong>Archetype emphasis and operations context.</strong> Defines the Mentor (A-03) and weights high for the Other Half (A-04) and the Heir Apparent (A-07). In physical and industrial operations the frontline and field-leadership and safety-culture load is heaviest; in service and digital operations, capability-building for automation-adjacent roles rises.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Fills operational vacancies and tracks headcount; runs engagement surveys; relies on HR for development and succession of operational leaders.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Plans the operational workforce against demand and the automation roadmap; builds frontline and field leadership capability deliberately; manages spans so first-line leaders can actually coach; partners with the CHRO so operational succession is real, not nominal.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Shows low regretted attrition in critical operational and frontline roles alongside rising engagement and safety-culture scores; demonstrates a frontline-leadership bench that promotes from within; embeds a continuous-improvement and safety culture that the workforce sustains without central push.</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>The operation is a talent magnet and a leadership academy: it develops operators others try to hire, and its safety and improvement culture is self-reinforcing at the frontline; succession for key operating roles is deep enough that no single departure threatens delivery.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> Workforce and capacity plans, succession and bench-strength reviews for operational roles, engagement and safety-culture survey trends, regretted-attrition analysis, span-of-control data, and frontline development and certification records.</p>
+<p><strong>KPIs/OKRs.</strong> M-29 Regretted Operational Attrition (lagging), M-30 Employee Engagement / Safety-Culture Index (leading), M-25 Total Recordable Incident Rate, TRIR (lagging, as the hard outcome of safety culture), M-12 Productivity / Continuous-Improvement Savings Rate (lagging, as the output of an engaged improvement culture). Read M-30 as the leading signal behind the lagging M-29 and M-25. Definitions live in Section 7.
+Load-bearing citations: [41], [6], [42].</p>
+<p><strong>Anti-patterns.</strong> Cutting frontline supervision and training to hit a cost target, then absorbing the attrition, quality, and safety cost later; treating engagement scores as a survey to administer rather than a condition to change; running spans so wide that first-line leaders manage by exception and never coach.</p>
+<p><strong>Practice drills.</strong> For 60 days, spend scheduled time on the frontline each week, name the next two successors for every critical operating role, and close one capability gap surfaced on the floor.</p>
+<p><strong>Try this next week.</strong> Identify the one frontline role whose turnover hurts most, talk to the people doing it, and act on the single retention driver they name.</p>
+<h3 id="4-crosswalk-tables">4) Crosswalk Tables</h3>
+<p>These tables map the 14 COO competencies (C-01..C-14) to four external reference systems. They exist to let you reconcile this framework with instruments your Board, search partners, and operating standards already use. Integrity governs this section: we map only to publicly documented structure, paraphrase public summaries within fair use, reproduce no proprietary definitions, and prefer a stated &quot;no public basis&quot; over an invented cell. Every mapped cell carries a one-line alignment note, a Confidence rating (High/Med/Low), and either [Public-documented] with the source number or [Inferred] with a rationale.</p>
+<p>An integrity note specific to Korn Ferry: the four factors (Thought, Results, People, Self) and the 4-factor / 12-cluster / 38-competency plus career stallers-and-stoppers (derailers) architecture are publicly documented [50], but the twelve cluster names and the 38-competency definitions sit behind the gated technical manual and certification. Table A therefore maps to the public factor level only; finer cluster-level fit is marked [Inferred], and we do not name clusters we cannot source.</p>
+<h4 id="table-a-coo-competencies-to-korn-ferry-leadership-architect-public-structure-50">Table A. COO competencies to Korn Ferry Leadership Architect public structure [50]</h4>
+<p>Korn Ferry publishes no COO-competency-to-factor mapping, so the factor names are public [50] but the alignment in every cell below is our own reasoned judgment. Each cell therefore tags the public structure and marks the alignment [Inferred]; Confidence tracks how cleanly the competency sits in the factor(s), not how public the factor name is.</p>
+<table>
+<thead>
+<tr>
+<th>Competency</th>
+<th>KF factor (public)</th>
+<th>Alignment note</th>
+<th>Confidence</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01 Operating Strategy and Execution</td>
+<td>Thought, Results</td>
+<td>Strategic framing translated into delivered outcomes straddles two factors.</td>
+<td>Low</td>
+<td>[Public-documented] factors [50]; alignment [Inferred]</td>
+</tr>
+<tr>
+<td>C-02 CEO Partnership and Second-in-Command Effectiveness</td>
+<td>People, Self</td>
+<td>Complementarity and managing up are interpersonal and self-aware behaviors.</td>
+<td>Med</td>
+<td>[Public-documented] factors [50]; alignment [Inferred]</td>
+</tr>
+<tr>
+<td>C-03 Operating Performance and Financial Acumen</td>
+<td>Results</td>
+<td>Drive-for-outcomes and business acumen sit cleanly in one factor.</td>
+<td>High</td>
+<td>[Public-documented] factor [50]; alignment [Inferred]</td>
+</tr>
+<tr>
+<td>C-04 Stakeholder Influence and Executive Communication</td>
+<td>People</td>
+<td>Communication and influence are core People-factor behaviors.</td>
+<td>High</td>
+<td>[Public-documented] factor [50]; alignment [Inferred]</td>
+</tr>
+<tr>
+<td>C-05 Operational Excellence and Process Architecture</td>
+<td>Thought, Results</td>
+<td>Systems thinking applied to optimize delivery; spans understanding and execution.</td>
+<td>Low</td>
+<td>[Public-documented] factors [50]; alignment [Inferred]</td>
+</tr>
+<tr>
+<td>C-06 Quality, Service Management and Customer Experience</td>
+<td>Results</td>
+<td>Customer-focused outcome delivery aligns cleanly to one factor.</td>
+<td>High</td>
+<td>[Public-documented] factor [50]; alignment [Inferred]</td>
+</tr>
+<tr>
+<td>C-07 Supply Chain, Procurement and Logistics</td>
+<td>Results</td>
+<td>Value-chain execution is outcome-oriented and sits in one factor.</td>
+<td>High</td>
+<td>[Public-documented] factor [50]; alignment [Inferred]</td>
+</tr>
+<tr>
+<td>C-08 Digital Operations, Automation and AI</td>
+<td>Thought, Results</td>
+<td>Understanding automation plus executing its outcomes straddles two factors.</td>
+<td>Low</td>
+<td>[Public-documented] factors [50]; alignment [Inferred]</td>
+</tr>
+<tr>
+<td>C-09 Operational Risk Management and Internal Control</td>
+<td>Thought, Self</td>
+<td>Risk decisioning and disciplined judgment under ambiguity straddle two factors.</td>
+<td>Low</td>
+<td>[Public-documented] factors [50]; alignment [Inferred]</td>
+</tr>
+<tr>
+<td>C-10 Business Continuity and Operational Resilience</td>
+<td>Self, Results</td>
+<td>Composure and adaptability that still deliver recovery outcomes.</td>
+<td>Low</td>
+<td>[Public-documented] factors [50]; alignment [Inferred]</td>
+</tr>
+<tr>
+<td>C-11 Health, Safety, Environment and Sustainability Operations</td>
+<td>Results, People</td>
+<td>Drives safety and ESG outcomes through people and culture.</td>
+<td>Med</td>
+<td>[Public-documented] factors [50]; alignment [Inferred]</td>
+</tr>
+<tr>
+<td>C-12 Operating Model, Shared Services and Organization Design</td>
+<td>Thought, People</td>
+<td>Organizational judgment plus structural design straddle two factors.</td>
+<td>Low</td>
+<td>[Public-documented] factors [50]; alignment [Inferred]</td>
+</tr>
+<tr>
+<td>C-13 Transformation, Program and Portfolio Leadership</td>
+<td>Results, People</td>
+<td>Managing change to delivered benefits, through and with others.</td>
+<td>Med</td>
+<td>[Public-documented] factors [50]; alignment [Inferred]</td>
+</tr>
+<tr>
+<td>C-14 Talent, Culture and Frontline Leadership</td>
+<td>People</td>
+<td>Developing and leading the operational workforce sits cleanly in one factor.</td>
+<td>High</td>
+<td>[Public-documented] factor [50]; alignment [Inferred]</td>
+</tr>
+</tbody>
+</table>
+<p>Load-bearing citations: [50].</p>
+<h4 id="table-b-coo-competencies-to-spencer-stuart-51-and-heidrick-and-struggles-52-public-coo-and-route-to-ceo-write-ups">Table B. COO competencies to Spencer Stuart [51] and Heidrick and Struggles [52] public COO and route-to-CEO write-ups</h4>
+<table>
+<thead>
+<tr>
+<th>Competency</th>
+<th>Public theme</th>
+<th>Alignment note</th>
+<th>Confidence</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01 Operating Strategy and Execution</td>
+<td>Run-the-company delivery mandate</td>
+<td>Public COO write-ups define the seat by execution against plan.</td>
+<td>Med</td>
+<td>[Inferred] from public role definitions [51][52]</td>
+</tr>
+<tr>
+<td>C-02 CEO Partnership and Second-in-Command Effectiveness</td>
+<td>Second-in-command and route-to-CEO</td>
+<td>The COO-to-CEO pipeline is documented: COOs/presidents were the largest (declining) share of S&amp;P 1500 CEO appointments [51].</td>
+<td>High</td>
+<td>[Public-documented] [51][52]</td>
+</tr>
+<tr>
+<td>C-03 Operating Performance and Financial Acumen</td>
+<td>Operating and commercial credibility</td>
+<td>Board-readiness write-ups stress P&amp;L and operating fluency.</td>
+<td>Med</td>
+<td>[Inferred] from route-to-top traits [52]</td>
+</tr>
+<tr>
+<td>C-04 Stakeholder Influence and Executive Communication</td>
+<td>Board-readiness and external presence</td>
+<td>Route-to-CEO traits emphasize stakeholder and board communication.</td>
+<td>Med</td>
+<td>[Inferred] from public traits [52]</td>
+</tr>
+<tr>
+<td>C-05 Operational Excellence and Process Architecture</td>
+<td>Operational rigor</td>
+<td>Public profiles cite process discipline as a COO hallmark.</td>
+<td>Low</td>
+<td>[Inferred] thematic, not named</td>
+</tr>
+<tr>
+<td>C-06 Quality, Service Management and Customer Experience</td>
+<td>Customer and service outcomes</td>
+<td>Service-industry COO write-ups (for example fintech) foreground experience.</td>
+<td>Med</td>
+<td>[Inferred] from sector write-up [52]</td>
+</tr>
+<tr>
+<td>C-07 Supply Chain, Procurement and Logistics</td>
+<td>Value-chain ownership</td>
+<td>Industrial COO profiles center supply-chain accountability.</td>
+<td>Low</td>
+<td>[Inferred] thematic</td>
+</tr>
+<tr>
+<td>C-08 Digital Operations, Automation and AI</td>
+<td>Role redefinition for digital</td>
+<td>Heidrick fintech-COO work frames the role redefined for a digital industry [52]; the competency fit is thematic.</td>
+<td>Med</td>
+<td>[Inferred] from public role-redefinition theme [52]</td>
+</tr>
+<tr>
+<td>C-09 Operational Risk Management and Internal Control</td>
+<td>Operating-risk stewardship</td>
+<td>Board-readiness implies risk command; not separately codified.</td>
+<td>Low</td>
+<td>[Inferred] thematic</td>
+</tr>
+<tr>
+<td>C-10 Business Continuity and Operational Resilience</td>
+<td>Continuity accountability</td>
+<td>Implied in operating mandate; no distinct public COO codification.</td>
+<td>Low</td>
+<td>[Inferred] thematic</td>
+</tr>
+<tr>
+<td>C-11 Health, Safety, Environment and Sustainability Operations</td>
+<td>Safety and ESG stewardship</td>
+<td>Industrial-COO expectation; no distinct public codification.</td>
+<td>Low</td>
+<td>[Inferred] thematic</td>
+</tr>
+<tr>
+<td>C-12 Operating Model, Shared Services and Organization Design</td>
+<td>Operating-model architect</td>
+<td>Public profiles credit COOs with operating-model design.</td>
+<td>Med</td>
+<td>[Inferred] from role definitions [51]</td>
+</tr>
+<tr>
+<td>C-13 Transformation, Program and Portfolio Leadership</td>
+<td>Transformation leadership</td>
+<td>A common COO mandate in transition-era write-ups.</td>
+<td>Med</td>
+<td>[Inferred] from public profiles [51][52]</td>
+</tr>
+<tr>
+<td>C-14 Talent, Culture and Frontline Leadership</td>
+<td>Organization and people leadership</td>
+<td>Route-to-top stresses team-building and culture.</td>
+<td>Med</td>
+<td>[Inferred] from public traits [52]</td>
+</tr>
+</tbody>
+</table>
+<p>Load-bearing citations: [51], [52].</p>
+<h4 id="table-c-coo-competencies-to-bennett-and-miles-archetypes-a-01-a-07-48-49">Table C. COO competencies to Bennett and Miles archetypes (A-01..A-07) [48][49]</h4>
+<p>The seven archetype names are published [48][49], so existence is [Public-documented]; the per-competency weighting is reasoned and inherently softer (archetypes blend), so weighting is [Inferred]. There is no widely published COO &quot;agenda,&quot; so this table replaces a Gartner-style agenda mapping. A-06 (the MVP) is a why-appointed archetype (a high performer promoted partly for retention) rather than a competency-weighting driver, so it anchors no single competency here; an MVP COO inherits the weighting of whichever operating mandate they are given.</p>
+<table>
+<thead>
+<tr>
+<th>Competency</th>
+<th>Archetype(s) most served</th>
+<th>How it re-weights</th>
+<th>Confidence</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01 Operating Strategy and Execution</td>
+<td>A-01 Executor, A-02 Change Agent</td>
+<td>Highest for the run-the-company Executor; rises for a Change Agent (A-02) resetting the plan.</td>
+<td>Med</td>
+<td>[Public-documented] names [48]; weighting [Inferred]</td>
+</tr>
+<tr>
+<td>C-02 CEO Partnership and Second-in-Command Effectiveness</td>
+<td>A-04 Other Half, A-05 Partner, A-07 Heir Apparent</td>
+<td>The published definitions of the complementary, two-in-a-box, and successor archetypes are themselves about this competency; lighter for a pure Executor (A-01).</td>
+<td>High</td>
+<td>[Public-documented] definitional link [48][49]; marginal weighting [Inferred]</td>
+</tr>
+<tr>
+<td>C-03 Operating Performance and Financial Acumen</td>
+<td>A-01 Executor</td>
+<td>Price of entry for all; weights highest where the mandate is delivery (A-01).</td>
+<td>Med</td>
+<td>[Inferred] weighting</td>
+</tr>
+<tr>
+<td>C-04 Stakeholder Influence and Executive Communication</td>
+<td>A-04 Other Half, A-05 Partner, A-07 Heir Apparent</td>
+<td>Rises where the COO is externally paired or being tested for succession; also for Change Agent (A-02) selling change.</td>
+<td>Med</td>
+<td>[Inferred] weighting</td>
+</tr>
+<tr>
+<td>C-05 Operational Excellence and Process Architecture</td>
+<td>A-02 Change Agent, A-03 Mentor</td>
+<td>Central to a transformation mandate; a Mentor (A-03) institutionalizes the discipline.</td>
+<td>Med</td>
+<td>[Inferred] weighting</td>
+</tr>
+<tr>
+<td>C-06 Quality, Service Management and Customer Experience</td>
+<td>A-01 Executor</td>
+<td>Steady across archetypes; anchors to the day-to-day Executor and rises in service operations.</td>
+<td>Low</td>
+<td>[Inferred] weighting; soft</td>
+</tr>
+<tr>
+<td>C-07 Supply Chain, Procurement and Logistics</td>
+<td>A-01 Executor</td>
+<td>Heaviest for the Executor in physical and industrial operations.</td>
+<td>Med</td>
+<td>[Inferred] weighting</td>
+</tr>
+<tr>
+<td>C-08 Digital Operations, Automation and AI</td>
+<td>A-02 Change Agent</td>
+<td>A transformation-and-automation mandate; rises for all as automation scales.</td>
+<td>Med</td>
+<td>[Inferred] weighting</td>
+</tr>
+<tr>
+<td>C-09 Operational Risk Management and Internal Control</td>
+<td>A-01 Executor</td>
+<td>Steady; weights up in regulated-sector Executor mandates.</td>
+<td>Low</td>
+<td>[Inferred] weighting; soft</td>
+</tr>
+<tr>
+<td>C-10 Business Continuity and Operational Resilience</td>
+<td>A-01 Executor</td>
+<td>Highest for the Executor; rises sharply in critical-infrastructure contexts.</td>
+<td>Med</td>
+<td>[Inferred] weighting</td>
+</tr>
+<tr>
+<td>C-11 Health, Safety, Environment and Sustainability Operations</td>
+<td>A-01 Executor, A-03 Mentor</td>
+<td>Executor owns the record; the Mentor (A-03) drives safety culture; heavy in industrial sectors.</td>
+<td>Med</td>
+<td>[Inferred] weighting</td>
+</tr>
+<tr>
+<td>C-12 Operating Model, Shared Services and Organization Design</td>
+<td>A-02 Change Agent</td>
+<td>A redesign mandate; the model choice re-weights by scale (see Section 9).</td>
+<td>Med</td>
+<td>[Inferred] weighting</td>
+</tr>
+<tr>
+<td>C-13 Transformation, Program and Portfolio Leadership</td>
+<td>A-02 Change Agent, A-07 Heir Apparent</td>
+<td>The published Change-Agent definition is itself about leading transformation; high for an Heir Apparent (A-07) proving range.</td>
+<td>High</td>
+<td>[Public-documented] definitional link [48]; marginal weighting [Inferred]</td>
+</tr>
+<tr>
+<td>C-14 Talent, Culture and Frontline Leadership</td>
+<td>A-03 Mentor, A-04 Other Half, A-07 Heir Apparent</td>
+<td>Defines the Mentor; high where the COO complements or succeeds the CEO.</td>
+<td>Med</td>
+<td>[Inferred] weighting</td>
+</tr>
+</tbody>
+</table>
+<p>Load-bearing citations: [48], [49].</p>
+<h4 id="table-d-coo-competencies-to-open-operations-quality-risk-and-process-standards">Table D. COO competencies to open operations, quality, risk and process standards</h4>
+<p>These are open or standards-body frameworks, so mappings are [Public-documented] at High confidence unless noted. Abbreviations: SCOR DS = ASCM SCOR Digital Standard [1]; PCF = APQC Process Classification Framework [2]; COSO ERM = COSO Enterprise Risk Management [19].</p>
+<table>
+<thead>
+<tr>
+<th>Competency</th>
+<th>Primary standard mapping</th>
+<th>Alignment note</th>
+<th>Confidence</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01 Operating Strategy and Execution</td>
+<td>SCOR DS Orchestrate and Plan [1]; PCF &quot;Develop Vision and Strategy&quot; [2]; EFQM Direction [17]</td>
+<td>Strategy deployment and the operating plan map to orchestration, planning, and the Direction area.</td>
+<td>High</td>
+<td>[Public-documented] [1][2][17]</td>
+</tr>
+<tr>
+<td>C-02 CEO Partnership and Second-in-Command Effectiveness</td>
+<td>EFQM Direction and leadership [17]; Baldrige Leadership theme [16]</td>
+<td>Executive leadership and governance themes; role complementarity itself has no standard.</td>
+<td>Med</td>
+<td>[Inferred] leadership-theme fit [16][17]</td>
+</tr>
+<tr>
+<td>C-03 Operating Performance and Financial Acumen</td>
+<td>SCOR DS Cost and Asset Management attributes [1]; PCF &quot;Manage Financial Resources&quot; [2]</td>
+<td>Cost-to-serve and working-capital operations map to cost and asset-efficiency attributes.</td>
+<td>High</td>
+<td>[Public-documented] [1][2]</td>
+</tr>
+<tr>
+<td>C-04 Stakeholder Influence and Executive Communication</td>
+<td>Baldrige Leadership and customer themes [16]; EFQM Direction [17]</td>
+<td>Stakeholder engagement sits in leadership and stakeholder criteria.</td>
+<td>Med</td>
+<td>[Inferred] theme-level fit [16][17]</td>
+</tr>
+<tr>
+<td>C-05 Operational Excellence and Process Architecture</td>
+<td>Lean and Toyota Production System [11]; ASQ Six Sigma [12]; ISO 13053 quantitative methods [8] and ISO 18404 competence [9]; PCF taxonomy [2]</td>
+<td>The improvement engine and end-to-end process system map directly to Lean, Six Sigma methods and competence, and PCF process ownership.</td>
+<td>High</td>
+<td>[Public-documented] [8][9][11][12][2]</td>
+</tr>
+<tr>
+<td>C-06 Quality, Service Management and Customer Experience</td>
+<td>ISO 9001 [3]; PCF &quot;Manage Customer Service&quot; and &quot;Deliver Services&quot; [2]</td>
+<td>The quality system and service operations map to ISO 9001 and PCF service categories.</td>
+<td>High</td>
+<td>[Public-documented] [3][2]</td>
+</tr>
+<tr>
+<td>C-07 Supply Chain, Procurement and Logistics</td>
+<td>SCOR DS Source, Transform, Fulfill, Return [1]; PCF &quot;Manage Supply Chain&quot; [2]</td>
+<td>The physical value chain maps one-to-one to SCOR DS execution processes.</td>
+<td>High</td>
+<td>[Public-documented] [1][2]</td>
+</tr>
+<tr>
+<td>C-08 Digital Operations, Automation and AI</td>
+<td>MIT CISR Future-Ready capabilities [40]; PCF &quot;Manage Information Technology&quot; [2]</td>
+<td>Operational automation and AI deployment map to digital-operating capabilities and the IT-management category.</td>
+<td>High</td>
+<td>[Public-documented] [40][2]</td>
+</tr>
+<tr>
+<td>C-09 Operational Risk Management and Internal Control</td>
+<td>COSO ERM components [19]; ISO 31000 [5]</td>
+<td>Risk appetite, control design, and quantification map to COSO ERM and ISO 31000.</td>
+<td>High</td>
+<td>[Public-documented] [19][5]</td>
+</tr>
+<tr>
+<td>C-10 Business Continuity and Operational Resilience</td>
+<td>ISO 22301 [4]; SCOR DS Agility and Responsiveness attributes [1]</td>
+<td>Continuity management maps to ISO 22301; responsiveness and agility attributes reinforce recovery.</td>
+<td>High</td>
+<td>[Public-documented] [4][1]</td>
+</tr>
+<tr>
+<td>C-11 Health, Safety, Environment and Sustainability Operations</td>
+<td>ISO 45001 [6]; SCOR DS Sustainability/Environmental attribute [1]</td>
+<td>EHS management maps to ISO 45001; the SCOR DS environmental attribute covers operational sustainability.</td>
+<td>High</td>
+<td>[Public-documented] [6][1]</td>
+</tr>
+<tr>
+<td>C-12 Operating Model, Shared Services and Organization Design</td>
+<td>MIT CISR operating-model archetypes [40]; PCF taxonomy as process-owner structure [2]</td>
+<td>Operating-model and shared-services design map to CISR archetypes and PCF-based process ownership (benchmarks: Section 9).</td>
+<td>High</td>
+<td>[Public-documented] [40][2]</td>
+</tr>
+<tr>
+<td>C-13 Transformation, Program and Portfolio Leadership</td>
+<td>PMI program and portfolio standards [18]; EFQM Execution [17]</td>
+<td>Program and portfolio governance and benefits realization map to PMI standards and the Execution area.</td>
+<td>High</td>
+<td>[Public-documented] [18][17]</td>
+</tr>
+<tr>
+<td>C-14 Talent, Culture and Frontline Leadership</td>
+<td>PCF &quot;Develop and Manage Human Capital&quot; [2]; Baldrige Workforce theme [16]; ISO 45001 culture clauses [6]</td>
+<td>Workforce planning and safety culture map to the human-capital category, the workforce theme, and ISO 45001 participation requirements.</td>
+<td>High</td>
+<td>[Public-documented] [2][16][6]</td>
+</tr>
+</tbody>
+</table>
+<p>Load-bearing citations: [1], [2], [19], [9], [40].</p>
+</section>
+<section class="part" id="part-2">
+<h2 class="part-title">Part 2 of 3 — Assessment and Metrics <span class="sec-span">Sections 5–7</span></h2>
+<h3 id="5-assessment-rubric-and-self-diagnostics">5) Assessment Rubric and Self-Diagnostics</h3>
+<p>This rubric scores every competency (C-01 through C-14) on a single 0 to 4 behavioral scale, then weights the scores to the COO's archetype, operations context, and sector. Use it for structured self-assessment, for a CEO and Board calibration, and as the input to the 90/180-day plan in Section 8. Score on observed evidence, not intent: a level is earned only when the artifacts and outcomes below exist.</p>
+<h4 id="the-0-to-4-behavioral-scale-applies-to-all-competencies">The 0 to 4 behavioral scale (applies to all competencies)</h4>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Label</th>
+<th>Behavioral anchor (what is observably true at this level)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Absent</td>
+<td>No ownership, no artifact, no metric. The capability is missing or fully delegated with no oversight; the COO cannot speak to outcomes when asked.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Reactive</td>
+<td>Acts only when a problem surfaces. Metrics exist but are tracked inconsistently; firefighting dominates; outcomes are anecdotal and not reproducible across the operation.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Practitioner</td>
+<td>Runs a standard, documented approach with a defined cadence. Targets are set and mostly met for the core of the operation; performance is stable but not yet systematically improving.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Advanced</td>
+<td>Drives sustained improvement against a counterbalanced metric set (for example cost against quality, safety, and service). Owns a closed-loop operating rhythm; results hold across sites, services, or business units, not just pilots.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>World-Class</td>
+<td>Sets the benchmark others calibrate to: top-quartile, durable outcomes verified by external benchmarking [43], anticipates rather than reacts, and the capability survives a leadership change because it is embedded in the system and the people. Evidence is independently auditable.</td>
+</tr>
+</tbody>
+</table>
+<p>A useful tie-break between 2 and 3 is reproducibility: a Practitioner gets a good result; an Advanced operator gets it again, predictably, somewhere else. Between 3 and 4 the tie-break is durability under stress and absence of key-person dependency.</p>
+<h4 id="weighted-scoring-guidance">Weighted-scoring guidance</h4>
+<p>Raw scores are not comparable across roles. Assign each competency a weight (sum to 100 percent), then report a weighted index alongside the raw heatmap so a strength in a low-priority area does not mask a gap in a critical one.</p>
+<ul>
+<li><strong>By archetype (A-01 through A-07).</strong> Tilt weight toward the competencies the archetype exists to deliver. A Change Agent (A-02) over-weights C-13 (Transformation), C-05 (Operational Excellence), and C-08 (Digital Operations). A pure Executor (A-01) over-weights C-01, C-03, and C-07, and can carry a lighter C-02. An Other Half, Partner, or Heir Apparent (A-04, A-05, A-07) raises C-02 (CEO Partnership) and C-04 (Stakeholder Influence) toward the top weights. A Mentor (A-03) raises C-14 (Talent, Culture). Section 4 Table C details the full re-weighting; most sitting COOs blend two or three archetypes, so blend the weights.</li>
+<li><strong>By operations context.</strong> Physical and industrial operations weight up C-07 (Supply Chain), C-11 (Health, Safety, Environment), and the OEE and throughput side of C-05. Service and digital operations weight up C-06 (Service Management), C-08 (Digital Operations), and C-12 (Operating Model, shared services and Global Business Services). Enterprise and cross-functional mandates weight up C-02, C-04, C-12, and C-13.</li>
+<li><strong>By sector.</strong> Regulated and critical-infrastructure sectors weight up C-09 (Operational Risk), C-10 (Business Continuity and operational resilience), and C-11; see Section 10 for what tightens. A scoring floor is useful here: in those sectors treat any C-09, C-10, or C-11 score below 2 as a board-level finding regardless of the weighted total, because the downside is non-linear.</li>
+</ul>
+<h4 id="competency-heatmap-template">Competency heatmap template</h4>
+<p>Enter a 0 to 4 score and one evidence note per competency; color or shade for the board read.</p>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Competency</th>
+<th>Score (0-4)</th>
+<th>Target</th>
+<th>Gap</th>
+<th>Evidence note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>C-01 Operating Strategy and Execution</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>A</td>
+<td>C-02 CEO Partnership and Second-in-Command Effectiveness</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>A</td>
+<td>C-03 Operating Performance and Financial Acumen</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>A</td>
+<td>C-04 Stakeholder Influence and Executive Communication</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>B</td>
+<td>C-05 Operational Excellence and Process Architecture</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>B</td>
+<td>C-06 Quality, Service Management and Customer Experience</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>B</td>
+<td>C-07 Supply Chain, Procurement and Logistics</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>B</td>
+<td>C-08 Digital Operations, Automation and AI</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C</td>
+<td>C-09 Operational Risk Management and Internal Control</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C</td>
+<td>C-10 Business Continuity and Operational Resilience</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C</td>
+<td>C-11 Health, Safety, Environment and Sustainability Operations</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>D</td>
+<td>C-12 Operating Model, Shared Services and Organization Design</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>D</td>
+<td>C-13 Transformation, Program and Portfolio Leadership</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>D</td>
+<td>C-14 Talent, Culture and Frontline Leadership</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="gap-to-goal-plan-template">Gap-to-goal plan template</h4>
+<p>For each competency scoring below its target, complete one row. Sequence by weighted gap (weight x gap), not raw gap, so effort lands where it moves the index most.</p>
+<table>
+<thead>
+<tr>
+<th>Competency</th>
+<th>Current</th>
+<th>Target</th>
+<th>Weighted gap</th>
+<th>Root cause</th>
+<th>Key action(s)</th>
+<th>Owner</th>
+<th>KPI to move (M-ID)</th>
+<th>Milestone date</th>
+<th>Status (RAG)</th>
+</tr>
+</thead>
+</table>
+<p>Pair each action with the metric it should move, by ID (for example a C-07 action targeting M-13 On-Time-In-Full, a leading-flagged S&amp;OP action targeting M-17). Do not restate the formula here; Section 7 owns the definitions. Review the plan in the monthly operating review and refresh the heatmap quarterly.</p>
+<h4 id="artifacts-to-review-assessment-evidence-checklist">Artifacts to review (assessment evidence checklist)</h4>
+<p>Score on documents and outcomes, not interviews alone. Request and review:</p>
+<ul>
+<li>the annual operating plan, and the operating-review, monthly-business-review (MBR), and quarterly-business-review (QBR) packs (cadence, owner, action closure)</li>
+<li>process maps and the end-to-end process architecture (APQC PCF alignment [2]), plus any process-mining output</li>
+<li>Sales and Operations Planning and Integrated Business Planning (S&amp;OP/IBP) records: forecast accuracy, the executive S&amp;OP decision log [14]</li>
+<li>quality and safety reports: nonconformance and complaint logs, audit results, the incident and recordable-injury record [35]</li>
+<li>supply-chain and service scorecards: supplier performance, On-Time-In-Full, service-level (SLA/XLA) attainment</li>
+<li>business-continuity and operational-resilience documentation: important business services map, impact tolerances, test and exercise results [4][23]</li>
+<li>transformation and program-portfolio decks: benefits-realization tracking, stage-gate and RAG history</li>
+<li>Board and CEO/CFO decks and minutes (how operations are narrated and challenged)</li>
+<li>talent and workforce plans: span-of-control data, succession bench, attrition and engagement results</li>
+</ul>
+<hr />
+<h3 id="6-interview-and-reflection-question-bank">6) Interview and Reflection Question Bank</h3>
+<p>For each competency (C-01 through C-14) below: 5 to 7 questions tagged (B) behavioral, (S) situational, or (C) case; then &quot;What a great answer includes&quot;, &quot;Red-flag answers&quot;, and &quot;Evidence to request&quot;. Use the same set for hiring, for 360 calibration, and as reflection prompts (read the questions in the first person). Probe for the system behind the story, not the anecdote.</p>
+<h4 id="c-01-operating-strategy-and-execution-1">C-01 Operating Strategy and Execution</h4>
+<ol>
+<li>(B) Walk me through how you turned last year's corporate strategy into an operating plan people could execute.</li>
+<li>(B) Describe a time the say-do gap on a major commitment widened. How did you detect and close it?</li>
+<li>(S) A strategic priority and the current operating plan conflict mid-year. How do you re-deploy?</li>
+<li>(C) You inherit an operation hitting roughly 80 percent of plan with no clear pattern of misses. Design your first operating cadence.</li>
+<li>(S) The CEO wants a new initiative added without removing anything. What do you do?</li>
+<li>(B) Tell me about a strategy that was sound but failed in execution under your watch. What did you change in the system?</li>
+</ol>
+<p><strong>What a great answer includes:</strong> a clear line from strategy to a small set of operating priorities (strategy deployment, Hoshin Kanri), a named operating rhythm that surfaces variance early, explicit trade-offs and capacity choices, and outcomes tied to M-07 (Lag) and M-06 (Lag) with M-28 (leading) as the early read.</p>
+<p><strong>Red-flag answers:</strong> strategy as a slide deck never decomposed into operations; &quot;we executed everything&quot;; no mechanism to catch drift until quarter-end; confusing activity with attainment.</p>
+<p><strong>Evidence to request:</strong> the operating plan and its priority cascade, operating-review pack and action log, plan-attainment trend.</p>
+<h4 id="c-02-ceo-partnership-and-second-in-command-effectiveness-1">C-02 CEO Partnership and Second-in-Command Effectiveness</h4>
+<ol>
+<li>(B) How did you and your CEO divide the role? Give a concrete example of the boundary working and one of it failing.</li>
+<li>(S) The CEO publicly commits the company to something operations cannot deliver on the stated timeline. What do you do, in the room and after?</li>
+<li>(B) Describe breaking a silo or turf conflict between two functions that did not report to you.</li>
+<li>(S) You and the CEO disagree on a major operating call the night before a Board meeting. Walk me through your approach.</li>
+<li>(C) You are appointed as a potential CEO successor. How do you build credibility without threatening the incumbent?</li>
+<li>(B) Tell me about complementing a CEO weakness. How did you make the partnership additive rather than duplicative?</li>
+</ol>
+<p><strong>What a great answer includes:</strong> explicit role clarity and complementarity, candor in private paired with unity in public, the integrator and silo-buster mandate exercised through influence not just authority, healthy handling of succession dynamics, and trust evidenced by M-31 (leading). (Role ambiguity as a failure mode: Section 12.)</p>
+<p><strong>Red-flag answers:</strong> undermining the CEO to the questioner; no defined division of labor; &quot;we never disagree&quot;; treating succession as a threat to manage rather than a duty.</p>
+<p><strong>Evidence to request:</strong> a written CEO/COO operating agreement or charter, 360 or Board-pulse input, examples of cross-functional decisions the COO brokered.</p>
+<h4 id="c-03-operating-performance-and-financial-acumen-1">C-03 Operating Performance and Financial Acumen</h4>
+<ol>
+<li>(B) Walk me through the operating P&amp;L you ran. Which two or three levers moved margin most?</li>
+<li>(C) Margin is down 200 basis points year over year. Diagnose it across volume, mix, cost-to-serve, and working capital.</li>
+<li>(S) The CFO asks for a fast cost reduction. How do you protect quality, safety, and service while delivering it?</li>
+<li>(B) Tell me about a working-capital improvement you led. What did you change operationally?</li>
+<li>(S) A business unit's cost-to-serve looks good but customer churn is rising there. How do you reconcile that?</li>
+<li>(B) Describe your operating-review cadence and a decision it drove.</li>
+</ol>
+<p><strong>What a great answer includes:</strong> fluency with the operating-P&amp;L set M-01, M-02, M-03, M-04, and M-05 (all lagging), read as a counterbalanced whole; cost reduction that preserves capability; and a clear CFO partnership boundary (operating-P&amp;L and working-capital operations, not treasury or capital structure).</p>
+<p><strong>Red-flag answers:</strong> numbers without operational cause; cost-cutting framed with no quality, safety, or service guardrail; cannot explain cost-to-serve or the cash conversion cycle in plain terms.</p>
+<p><strong>Evidence to request:</strong> operating-P&amp;L bridge, cost-to-serve model, working-capital trend, the MBR/QBR financial pack.</p>
+<h4 id="c-04-stakeholder-influence-and-executive-communication-1">C-04 Stakeholder Influence and Executive Communication</h4>
+<ol>
+<li>(B) Tell me about carrying an unpopular operating message to the Board. How did you land it?</li>
+<li>(S) A regulator, a major customer, and the frontline each need a different version of the same operational bad news this week. How do you sequence and frame it?</li>
+<li>(B) Describe managing demand or expectations you knew operations could not fully meet.</li>
+<li>(C) You must present a stalled transformation to the Board. Outline the narrative.</li>
+<li>(B) Give an example of influencing peers with no authority over them to change an operating behavior.</li>
+<li>(S) Frontline morale is dropping over a top-down change. How do you communicate to rebuild trust?</li>
+</ol>
+<p><strong>What a great answer includes:</strong> audience-tailored, outcome-led narrative; bad news delivered early with a credible plan; expectation management upstream rather than apology downstream; trust evidenced by M-31 (leading), delivery credibility via M-06 (Lag), and the customer read M-14 (Lag).</p>
+<p><strong>Red-flag answers:</strong> one message for all audiences; spin or hidden bad news; &quot;I told them and that's their problem&quot;; jargon over clarity.</p>
+<p><strong>Evidence to request:</strong> a Board or CEO/CFO deck the COO authored, a stakeholder map, examples of expectation-setting communications.</p>
+<h4 id="c-05-operational-excellence-and-process-architecture-1">C-05 Operational Excellence and Process Architecture</h4>
+<ol>
+<li>(B) Describe an Operational Excellence program you built. What made it stick after you stopped pushing?</li>
+<li>(C) A core end-to-end process has long cycle time and high rework. Apply Lean, Six Sigma, and Theory of Constraints to diagnose where to start.</li>
+<li>(S) Two sites run the same process very differently and both claim better results. How do you standardize without losing local strength?</li>
+<li>(B) Tell me about using process mining or data to find an improvement leaders had missed.</li>
+<li>(S) Your Lean program is producing certificates and events but flat results. What do you change?</li>
+<li>(B) Describe establishing process ownership (Business Process Management, the process discipline) across functional boundaries.</li>
+</ol>
+<p><strong>What a great answer includes:</strong> a real improvement engine (standard work, the Toyota Production System, the system constraint addressed first), end-to-end ownership via the APQC PCF [2], and durable gains across M-08, M-09, M-10, M-11, and M-12 (all lagging).</p>
+<p><strong>Red-flag answers:</strong> Lean as events and belts with no validated savings (certification theater); local optimization that worsens the whole; tools cited with no constraint logic; improvements that evaporate when attention moves.</p>
+<p><strong>Evidence to request:</strong> process architecture and maps, CI savings validated with finance, before-and-after metric trends, process-owner RACI.</p>
+<h4 id="c-06-quality-service-management-and-customer-experience-1">C-06 Quality, Service Management and Customer Experience</h4>
+<ol>
+<li>(B) Walk me through the quality management system you ran (for example ISO 9001 [3]). What did it actually prevent?</li>
+<li>(C) Escaped defects to customers are rising while internal yield looks fine. Diagnose the gap.</li>
+<li>(S) A high-revenue customer is missing its service-level targets. How do you respond this week and structurally?</li>
+<li>(B) Tell me about building or fixing a voice-of-the-customer loop that changed operations.</li>
+<li>(S) Cost pressure tempts the team to relax a quality check. How do you decide and communicate?</li>
+<li>(B) Describe moving a service organization from output-based SLAs toward experience-level (XLA) outcomes.</li>
+</ol>
+<p><strong>What a great answer includes:</strong> a closed-loop quality system, service-level governance, and customer outcomes owned by operations, evidenced by M-09, M-13, M-14, M-15, and M-16 (all lagging), read against cost so quality is not quietly traded away.</p>
+<p><strong>Red-flag answers:</strong> quality as inspection and a binder for audits (compliance checkbox); SLAs met on paper while customers churn; no link from complaints to root cause; voice of the customer collected and ignored.</p>
+<p><strong>Evidence to request:</strong> QMS audit results, complaint and escaped-defect trends, SLA/XLA scorecards, voice-of-the-customer-to-action examples.</p>
+<h4 id="c-07-supply-chain-procurement-and-logistics-1">C-07 Supply Chain, Procurement and Logistics</h4>
+<ol>
+<li>(B) Walk me through an S&amp;OP or Integrated Business Planning process you owned and a decision it forced.</li>
+<li>(C) A key supplier fails; a product line is at risk in two weeks. Lead the response and the structural fix.</li>
+<li>(S) Service levels demand more inventory; the CFO demands less working capital. How do you resolve it?</li>
+<li>(B) Tell me about a network or sourcing redesign you led. What were the trade-offs?</li>
+<li>(S) Forecast accuracy is poor and everyone blames sales. How do you improve it across the chain?</li>
+<li>(B) Describe building supplier performance management that changed supplier behavior.</li>
+</ol>
+<p><strong>What a great answer includes:</strong> command of the plan-source-make-deliver chain (ASCM SCOR DS [1]), a genuine cross-functional S&amp;OP/IBP [14], and the service-versus-working-capital trade-off managed explicitly through M-13 (Lag), M-17 (leading), M-18 (Lag), M-05 (Lag), and M-04 (Lag).</p>
+<p><strong>Red-flag answers:</strong> inventory cut with no service or risk view; S&amp;OP as a forecast meeting with no decisions; single-sourcing with no resilience plan; blaming one function for chain-wide forecast error.</p>
+<p><strong>Evidence to request:</strong> S&amp;OP/IBP decision log, supplier scorecards, On-Time-In-Full and forecast-accuracy trends, a network or sourcing business case.</p>
+<h4 id="c-08-digital-operations-automation-and-ai-1">C-08 Digital Operations, Automation and AI</h4>
+<ol>
+<li>(B) Describe an automation or AI deployment in operations that delivered measured value. How did you govern it?</li>
+<li>(C) Leadership wants agentic AI across operations in a year. Scope a deployment and its guardrails.</li>
+<li>(S) A deployed model degrades and starts producing bad operational decisions. How do you detect, contain, and recover?</li>
+<li>(B) Tell me about an automation that failed or was abandoned. Why, and what did you learn?</li>
+<li>(S) The CIO owns the platform; you own the operational outcome. How do you partner without blurring accountability?</li>
+<li>(B) Describe governing automation risk operationally (for example via NIST AI RMF [27] or ISO/IEC 42001 [10]).</li>
+</ol>
+<p><strong>What a great answer includes:</strong> automation tied to operational outcomes, a clear CIO/CDO/CAIO partnership (operational deployment and governance, not the platform or IT strategy), and value plus control evidenced by M-19 (leading), M-10 (Lag), M-15 (Lag), and M-03 (Lag), with explicit human-in-the-loop and model-risk guardrails.</p>
+<p><strong>Red-flag answers:</strong> automation for its own sake with no value case; ignoring model risk, drift, or governance; claiming the technology platform that belongs to the CIO; pilots that never scale or are never measured.</p>
+<p><strong>Evidence to request:</strong> automation roadmap and value tracking, straight-through-processing rate trend, an AI governance or model-risk record, a post-mortem on an abandoned effort.</p>
+<h4 id="c-09-operational-risk-management-and-internal-control-1">C-09 Operational Risk Management and Internal Control</h4>
+<ol>
+<li>(B) How did you set and operationalize operational risk appetite? Give an example of it changing a decision.</li>
+<li>(C) A material control failure surfaces in an audit. Lead the response and the redesign.</li>
+<li>(S) The business wants to ship faster; a key control slows it. How do you resolve the tension?</li>
+<li>(B) Tell me about running the three-lines model so the second line added value, not just friction.</li>
+<li>(S) An audit finding has lingered past its due date twice. How do you fix the closure system?</li>
+<li>(B) Describe quantifying an operational risk to make a real investment trade-off (COSO ERM [19], ISO 31000 [5]).</li>
+</ol>
+<p><strong>What a great answer includes:</strong> risk appetite that actually constrains choices, control design integrated with operations, the three-lines model used well, and outcomes via M-20 (Lag), M-21 (leading), M-22 (leading), and the people-risk read M-29 (Lag). The regulation catalogue lives in Section 10.</p>
+<p><strong>Red-flag answers:</strong> controls as a checklist disconnected from real risk; risk as the second line's problem alone; findings reopened or closed cosmetically; no quantification, so risk loses every trade-off to growth.</p>
+<p><strong>Evidence to request:</strong> risk appetite statement, control-effectiveness and finding-closure data, loss-event log, a risk-quantified investment case.</p>
+<h4 id="c-10-business-continuity-and-operational-resilience-1">C-10 Business Continuity and Operational Resilience</h4>
+<ol>
+<li>(B) How did you identify your important business services and set impact tolerances?</li>
+<li>(C) A critical site or service goes down with no warning. Run the first 24 hours and the post-incident hardening.</li>
+<li>(S) A severe-but-plausible scenario shows a service cannot stay within tolerance. How do you close the gap and what do you tell the Board?</li>
+<li>(B) Tell me about a continuity exercise that exposed a real weakness. What changed?</li>
+<li>(S) A critical third party (or under EU DORA [22], an ICT provider) is your single point of failure. How do you manage it?</li>
+<li>(B) Describe maturing continuity from a binder (ISO 22301 [4]) into tested operational resilience.</li>
+</ol>
+<p><strong>What a great answer includes:</strong> the operational-resilience regime handled precisely (important business services, impact tolerances, EU DORA [22], UK PS21/3 [23] where they apply), real scenario testing, and outcomes via M-22 (leading), M-23 (Lag), M-24 (leading), and M-20 (Lag). Distinguish the regime from loose &quot;resilience&quot;.</p>
+<p><strong>Red-flag answers:</strong> a continuity plan never exercised; &quot;resilience&quot; used loosely with no important-business-service or impact-tolerance concept; recovery targets asserted but never proven; under-investing until a crisis forces it.</p>
+<p><strong>Evidence to request:</strong> important-business-services map and impact tolerances, exercise and test results, a real incident after-action review, recovery-time evidence.</p>
+<h4 id="c-11-health-safety-environment-and-sustainability-operations-1">C-11 Health, Safety, Environment and Sustainability Operations</h4>
+<ol>
+<li>(B) Walk me through how you improved a safety record. What changed in the culture, not just the rules?</li>
+<li>(C) A serious safety incident occurs at a site. Lead the response, the investigation, and the systemic prevention.</li>
+<li>(S) A production target and a safety concern collide on the floor. How do you decide and what does it signal?</li>
+<li>(B) Tell me about delivering an operational decarbonization or environmental improvement (ISO 14001 [7]).</li>
+<li>(S) Supply-chain due-diligence obligations (for example CSDDD [31], LkSG [38]) flag a supplier risk. How do you operationalize the response?</li>
+<li>(B) Describe building safety leading indicators that actually predicted and prevented harm.</li>
+</ol>
+<p><strong>What a great answer includes:</strong> safety as culture and leadership (ISO 45001 [6]), operational execution of decarbonization and due diligence, and the CFO/CSO reporting boundary (operations owns the data and execution, not the external report), evidenced by M-25 (Lag), M-26 (Lag), M-27 (leading), and the leading culture read M-30.</p>
+<p><strong>Red-flag answers:</strong> safety as a compliance checkbox or a poster campaign; production consistently chosen over safety; sustainability claimed but no operational data or change; lagging injury counts only, with no leading indicators.</p>
+<p><strong>Evidence to request:</strong> incident and recordable-rate trends, safety-culture survey results, emissions-intensity progress, EHS and due-diligence findings logs.</p>
+<h4 id="c-12-operating-model-shared-services-and-organization-design-1">C-12 Operating Model, Shared Services and Organization Design</h4>
+<ol>
+<li>(B) Describe an operating-model change you led (for example to shared services or Global Business Services). What did it deliver?</li>
+<li>(C) The company is scaling fast and the operating model is straining. Diagnose centralized versus federated versus business-unit-aligned options.</li>
+<li>(S) Business units resist a shared-services move, citing lost control. How do you proceed?</li>
+<li>(B) Tell me about redesigning spans and layers or end-to-end process ownership. What was the effect?</li>
+<li>(S) A shared-services center cuts cost but service quality drops. How do you rebalance?</li>
+<li>(B) Describe matching the operating model to strategy when the two had drifted apart.</li>
+</ol>
+<p><strong>What a great answer includes:</strong> deliberate trade-offs across centralized, decentralized, federated, shared-services-and-GBS, and embedded models; end-to-end process ownership and sound spans and layers; outcomes via M-02 (Lag), M-03 (Lag), M-15 (Lag), and M-19 (leading). Benchmarks and patterns live in Section 9.</p>
+<p><strong>Red-flag answers:</strong> reorganization as a reflex (serial reorganization); shared services chasing cost while service collapses; an org chart with no process-ownership logic; a model that no longer fits the strategy.</p>
+<p><strong>Evidence to request:</strong> target operating model and design rationale, shared-services or GBS cost-and-service scorecard, span-of-control data, a before-and-after service comparison.</p>
+<h4 id="c-13-transformation-program-and-portfolio-leadership-1">C-13 Transformation, Program and Portfolio Leadership</h4>
+<ol>
+<li>(B) Walk me through the largest transformation you led. What did it actually deliver against the business case?</li>
+<li>(C) A flagship program is red on cost, schedule, and benefits. Run the recovery or the stop decision.</li>
+<li>(S) The portfolio has more programs than capacity. How do you prioritize and what do you kill?</li>
+<li>(B) Tell me about an M&amp;A integration (post-merger integration) you led. What made the synergies real or not?</li>
+<li>(S) Change fatigue is rising and adoption is stalling. How do you respond?</li>
+<li>(B) Describe running benefits realization so benefits were tracked to the P&amp;L, not just declared at go-live.</li>
+</ol>
+<p><strong>What a great answer includes:</strong> portfolio governance with real stage-gates and the discipline to stop programs, change management that drives adoption, and benefits tracked to the P&amp;L, evidenced by M-28 (leading and lagging), M-06 (Lag), M-07 (Lag), and M-12 (Lag).</p>
+<p><strong>Red-flag answers:</strong> benefits declared at go-live and never verified; no program ever stopped (sunk-cost momentum); transformation fatigue from serial launches; integration as a checklist with no operating-model decision.</p>
+<p><strong>Evidence to request:</strong> portfolio dashboard and stage-gate history, benefits-realization tracking versus business cases, a post-merger integration plan and result, a documented stop or reset decision.</p>
+<h4 id="c-14-talent-culture-and-frontline-leadership-1">C-14 Talent, Culture and Frontline Leadership</h4>
+<ol>
+<li>(B) How did you build the operational and frontline leadership bench? Give a concrete succession example.</li>
+<li>(C) A key region has high regretted attrition and weak frontline leadership. Diagnose and act.</li>
+<li>(S) Engagement is high but safety culture is weak (or the reverse). How do you reconcile and respond?</li>
+<li>(B) Tell me about a continuous-improvement culture you built so the frontline drove improvement themselves.</li>
+<li>(S) The CHRO owns enterprise HR; you own the operational workforce. How do you partner on a frontline talent crisis?</li>
+<li>(B) Describe a workforce-planning decision that aligned capacity to operational demand.</li>
+</ol>
+<p><strong>What a great answer includes:</strong> workforce planning, frontline and field leadership development, a genuine continuous-improvement and safety culture, and the CHRO boundary respected (operational workforce execution and safety culture, not enterprise HR), evidenced by M-29 (Lag), M-30 (leading), M-25 (Lag), and M-12 (Lag) as the culture-to-results link.</p>
+<p><strong>Red-flag answers:</strong> talent treated as solely the CHRO's job; no succession bench; engagement scores with no action; a culture of compliance and fear rather than ownership and continuous improvement.</p>
+<p><strong>Evidence to request:</strong> workforce and succession plans, regretted-attrition and engagement trends, frontline-leadership development records, examples of frontline-led improvements.</p>
+<h3 id="7-kpi-okr-and-formulas-library">7) KPI/OKR and Formulas Library</h3>
+<p>These 31 metrics (M-01 through M-31) are the single source of truth for every measure referenced by ID in Section 3; that section names a metric and tags it leading or lagging, but never redefines a formula. Read them as a counterbalanced set, not as single numbers: most operating metrics are gameable in isolation (cost against quality, safety, and service), so a world-class operating scorecard pairs a cost or speed metric with a quality, safety, or service metric and reviews them together. Benchmarks vary widely by sector and scale; where no defensible cited range exists, the metric is stated qualitatively and tagged [UNVERIFIED - confirm before use] rather than given an invented number. The worked examples use illustrative numbers with stated assumptions; they demonstrate the arithmetic, not an industry benchmark.</p>
+<h4 id="domain-a-metrics-operating-p-l-and-plan-delivery">Domain A metrics: operating-P&amp;L and plan delivery</h4>
+<h5 id="m-01-operating-margin-ebit-margin">M-01 Operating Margin (EBIT margin)</h5>
+<ul>
+<li><strong>Definition:</strong> Operating profit as a share of revenue; the headline operating-P&amp;L outcome the COO co-owns with the CFO.</li>
+<li><strong>Formula:</strong> Operating margin = Operating profit (EBIT) / Revenue. Numerator = revenue minus cost of goods sold minus operating expense (operating expense, before interest and tax). Denominator = total revenue for the same period.</li>
+<li><strong>Unit:</strong> percent.</li>
+<li><strong>Data source:</strong> financial system / general ledger; management P&amp;L. Benchmark database [42].</li>
+<li><strong>Leading vs lagging:</strong> lagging.</li>
+<li><strong>Typical range / benchmark:</strong> highly sector-dependent (asset-heavy industrials run thin, software runs high); compare to sector peer quartiles rather than a single figure [42]. A specific cross-industry number is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-02-operating-cost-or-sg-a-as-of-revenue">M-02 Operating Cost or SG&amp;A as % of Revenue</h5>
+<ul>
+<li><strong>Definition:</strong> Run-rate operating expense (operating expense, OpEx) or selling, general and administrative cost over revenue; the cost line a COO is most often asked to reduce without harming capability.</li>
+<li><strong>Formula:</strong> SG&amp;A ratio = SG&amp;A (or total operating expense) / Revenue. Numerator = the chosen cost base for the period. Denominator = revenue for the same period.</li>
+<li><strong>Unit:</strong> percent.</li>
+<li><strong>Data source:</strong> general ledger / cost-center reporting; process-cost benchmarking [43].</li>
+<li><strong>Leading vs lagging:</strong> lagging.</li>
+<li><strong>Typical range / benchmark:</strong> top-quartile (&quot;world-class&quot;) performers run materially lower SG&amp;A and process cost than the median, per process-cost benchmarking [43][42]; the exact percentage is process- and sector-specific, so a single number is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-03-cost-to-serve">M-03 Cost-to-Serve</h5>
+<ul>
+<li><strong>Definition:</strong> Fully loaded cost to serve one unit, order, customer, channel, or transaction; exposes unprofitable segments that an average margin hides.</li>
+<li><strong>Formula:</strong> Cost-to-serve (per unit) = Total fully loaded service cost for a segment / Number of units (orders, customers, transactions) served. Fully loaded means direct plus allocated supply-chain, fulfillment, service, and overhead cost.</li>
+<li><strong>Unit:</strong> currency per unit (per order, per customer, per transaction).</li>
+<li><strong>Data source:</strong> activity-based costing model; ERP / order and service systems; process benchmarking [42].</li>
+<li><strong>Leading vs lagging:</strong> lagging.</li>
+<li><strong>Typical range / benchmark:</strong> no single cross-industry range; benchmark by activity against process peers [42]. A universal figure is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-04-cash-conversion-cycle-ccc">M-04 Cash Conversion Cycle (CCC)</h5>
+<ul>
+<li><strong>Definition:</strong> The number of days cash is tied up between paying suppliers and collecting from customers; the core working-capital-operations efficiency measure.</li>
+<li><strong>Formula:</strong> CCC = DIO + DSO - DPO [1], where DIO (Days Inventory Outstanding) = average inventory / cost of goods sold x 365; DSO (Days Sales Outstanding) = average accounts receivable / revenue x 365; DPO (Days Payables Outstanding) = average accounts payable / cost of goods sold x 365.</li>
+<li><strong>Unit:</strong> days.</li>
+<li><strong>Data source:</strong> balance sheet and P&amp;L; supply-chain and order-to-cash systems [1].</li>
+<li><strong>Leading vs lagging:</strong> lagging (DSO and DPO trends are leading indicators of it).</li>
+<li><strong>Typical range / benchmark:</strong> lower is better and can be negative for businesses that collect before they pay; compare within sector and business model [1]. A universal target is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-05-inventory-turns-days-inventory-outstanding">M-05 Inventory Turns / Days Inventory Outstanding</h5>
+<ul>
+<li><strong>Definition:</strong> How many times inventory is sold and replaced in a period (turns), or its days equivalent (DIO); a working-capital and supply-chain efficiency measure.</li>
+<li><strong>Formula:</strong> Inventory turns = Cost of goods sold / Average inventory. DIO = 365 / inventory turns, equivalently Average inventory / Cost of goods sold x 365.</li>
+<li><strong>Unit:</strong> turns (per year) or days.</li>
+<li><strong>Data source:</strong> ERP / inventory and finance systems [1].</li>
+<li><strong>Leading vs lagging:</strong> lagging.</li>
+<li><strong>Typical range / benchmark:</strong> strongly sector-specific (grocery turns fast, heavy equipment slowly); benchmark within sector [1]. A cross-industry number is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-06-benefits-realization-rate">M-06 Benefits Realization Rate</h5>
+<ul>
+<li><strong>Definition:</strong> The share of business-case benefits actually realized versus the benefits approved at sanction; the truth test of transformation value.</li>
+<li><strong>Formula:</strong> Benefits realization rate = Benefits actually realized (validated) / Benefits approved in the business case, for the same scope and period.</li>
+<li><strong>Unit:</strong> percent.</li>
+<li><strong>Data source:</strong> PMO / portfolio benefits register; finance validation [18].</li>
+<li><strong>Leading vs lagging:</strong> lagging (in-flight forecast-to-complete is a leading proxy).</li>
+<li><strong>Typical range / benchmark:</strong> disciplined portfolios validate benefits against the approved case rather than self-reporting [18]; a defensible universal percentage is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-07-operating-plan-aop-attainment">M-07 Operating-Plan (AOP) Attainment</h5>
+<ul>
+<li><strong>Definition:</strong> Actual operating performance versus the approved annual operating plan; the headline measure of the say-do gap.</li>
+<li><strong>Formula:</strong> AOP attainment = Actual result / AOP target, for the metric(s) in the plan (volume, output, cost, margin, service), reported as percent of plan; or, for a composite, the share of plan commitments met.</li>
+<li><strong>Unit:</strong> percent.</li>
+<li><strong>Data source:</strong> operating-review / monthly business review pack; financial and operational reporting [42].</li>
+<li><strong>Leading vs lagging:</strong> lagging.</li>
+<li><strong>Typical range / benchmark:</strong> the target is reliable delivery on commitment; persistent over- or under-attainment signals a planning problem, not just performance [42]. A universal range is [UNVERIFIED - confirm before use].</li>
+</ul>
+<p>Load-bearing citations for Domain A: [1], [42], [43], [18].</p>
+<h4 id="domain-b-metrics-operational-excellence-quality-service-supply-chain-automation">Domain B metrics: Operational Excellence, quality, service, supply chain, automation</h4>
+<h5 id="m-08-overall-equipment-effectiveness-oee">M-08 Overall Equipment Effectiveness (OEE)</h5>
+<ul>
+<li><strong>Definition:</strong> The product of asset Availability, Performance, and Quality for a machine, line, or cell; the standard productivity measure for physical and industrial operations.</li>
+<li><strong>Formula:</strong> OEE = Availability x Performance x Quality, where Availability = Run time / Planned production time; Performance = (Ideal cycle time x Total count) / Run time; Quality = Good count / Total count [11].</li>
+<li><strong>Unit:</strong> percent.</li>
+<li><strong>Data source:</strong> manufacturing execution system (MES) / machine data; production logs [11].</li>
+<li><strong>Leading vs lagging:</strong> lagging.</li>
+<li><strong>Typical range / benchmark:</strong> an &quot;85% OEE&quot; world-class benchmark is widely cited in practitioner literature but is not anchored to a primary standards source here, so treat 85% as [UNVERIFIED - confirm before use]; the rigorous reading is to trend each of the three factors and attack the largest loss [11].</li>
+</ul>
+<h5 id="m-09-first-pass-yield-rolled-throughput-yield">M-09 First-Pass Yield / Rolled Throughput Yield</h5>
+<ul>
+<li><strong>Definition:</strong> First-pass yield is the share of units that pass without rework at a step; rolled throughput yield (RTY) compounds first-pass yield across all steps to show the true probability a unit passes the whole process untouched.</li>
+<li><strong>Formula:</strong> First-pass yield (step) = Units passing first time / Units entering the step. RTY = product of the first-pass yields of every step (FPY_1 x FPY_2 x ... x FPY_n) [12].</li>
+<li><strong>Unit:</strong> percent.</li>
+<li><strong>Data source:</strong> quality / MES systems; process-step inspection data [12].</li>
+<li><strong>Leading vs lagging:</strong> lagging.</li>
+<li><strong>Typical range / benchmark:</strong> higher is better; RTY falls sharply as steps multiply, which is why hidden rework is a Six Sigma focus [12]. A universal numeric target is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-10-process-cycle-time-throughput-time">M-10 Process Cycle Time / Throughput Time</h5>
+<ul>
+<li><strong>Definition:</strong> Elapsed time for an end-to-end process or order to complete, from trigger to delivery; a core speed and flow measure.</li>
+<li><strong>Formula:</strong> Process cycle time = Completion timestamp - Start timestamp, averaged (mean or median) over the items processed in the period. (Reported as elapsed duration; the operator is a difference of timestamps, not a subtraction-sign metric.)</li>
+<li><strong>Unit:</strong> time (hours, days).</li>
+<li><strong>Data source:</strong> process-mining tools; workflow / ERP timestamps; APQC measures [2].</li>
+<li><strong>Leading vs lagging:</strong> lagging.</li>
+<li><strong>Typical range / benchmark:</strong> process-specific; benchmark the same process against peers via a process taxonomy [2]. A cross-industry figure is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-11-cost-of-poor-quality-copq">M-11 Cost of Poor Quality (COPQ)</h5>
+<ul>
+<li><strong>Definition:</strong> The total cost of internal failure, external failure, appraisal, and prevention attributable to quality, expressed as a share of revenue; quantifies what poor quality actually costs.</li>
+<li><strong>Formula:</strong> COPQ ratio = (Internal failure cost + External failure cost + Appraisal cost + Prevention cost) / Revenue, for the period.</li>
+<li><strong>Unit:</strong> percent (of revenue).</li>
+<li><strong>Data source:</strong> quality cost accounting; finance and quality systems [12].</li>
+<li><strong>Leading vs lagging:</strong> lagging.</li>
+<li><strong>Typical range / benchmark:</strong> practitioner literature places COPQ in a meaningful multi-percent share of revenue at low maturity, falling with capability [12]; a precise universal percentage is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-12-productivity-continuous-improvement-savings-rate">M-12 Productivity / Continuous-Improvement Savings Rate</h5>
+<ul>
+<li><strong>Definition:</strong> Validated annual productivity or continuous-improvement savings as a share of the relevant cost base; the run-rate output of the Operational Excellence engine.</li>
+<li><strong>Formula:</strong> CI savings rate = Validated annual savings (finance-signed) / Addressable cost base, for the period.</li>
+<li><strong>Unit:</strong> percent.</li>
+<li><strong>Data source:</strong> continuous-improvement / Operational Excellence program tracker; finance validation; benchmarking [42].</li>
+<li><strong>Leading vs lagging:</strong> lagging (project pipeline value is the leading proxy).</li>
+<li><strong>Typical range / benchmark:</strong> mature programs sustain a recurring validated savings rate; insist on finance validation rather than claimed savings [42]. A universal percentage is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-13-on-time-in-full-otif-perfect-order-rate">M-13 On-Time-In-Full (OTIF) / Perfect Order Rate</h5>
+<ul>
+<li><strong>Definition:</strong> The share of orders delivered on time and in full; the perfect-order variant adds damage-free and accurately documented, so it is the product of several order-quality conditions.</li>
+<li><strong>Formula:</strong> OTIF = Orders delivered on time AND in full / Total orders. Perfect order rate = On-time rate x In-full rate x Damage-free rate x Correct-documentation rate (or, equivalently, orders meeting all conditions / total orders) [1].</li>
+<li><strong>Unit:</strong> percent.</li>
+<li><strong>Data source:</strong> ERP / transportation and warehouse management systems; supply-chain scorecard [1].</li>
+<li><strong>Leading vs lagging:</strong> lagging.</li>
+<li><strong>Typical range / benchmark:</strong> because the perfect-order rate multiplies several near-perfect rates, it sits well below any single component; leading supply chains are recognized for sustained order reliability [1][44]. A universal numeric target is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-14-net-promoter-score-nps-csat">M-14 Net Promoter Score (NPS) / CSAT</h5>
+<ul>
+<li><strong>Definition:</strong> Customer advocacy (NPS) or satisfaction (CSAT) for the operation's outputs; the customer-felt outcome operations co-owns.</li>
+<li><strong>Formula:</strong> NPS = % Promoters (score 9-10) - % Detractors (score 0-6), on the 0-10 &quot;would you recommend&quot; scale; reported as a number from -100 to +100. CSAT = Satisfied responses (for example 4-5 on a 5-point scale) / Total responses x 100.</li>
+<li><strong>Unit:</strong> index (NPS, -100 to +100) or percent (CSAT).</li>
+<li><strong>Data source:</strong> voice-of-customer surveys; service / CX platforms [46].</li>
+<li><strong>Leading vs lagging:</strong> lagging (relationship NPS lags; transactional CSAT is a faster signal).</li>
+<li><strong>Typical range / benchmark:</strong> benchmarks are sector- and methodology-specific and not standardized across providers, so a universal &quot;good&quot; NPS is [UNVERIFIED - confirm before use]; track trend and close the loop on detractors [46].</li>
+</ul>
+<h5 id="m-15-service-level-sla-xla-attainment">M-15 Service-Level (SLA/XLA) Attainment</h5>
+<ul>
+<li><strong>Definition:</strong> The share of service-level targets met across services (SLA), or experience-level targets (XLA) where the operation manages to outcomes rather than ticket mechanics.</li>
+<li><strong>Formula:</strong> SLA attainment = Service interactions (or services) meeting their SLA / Total in scope, for the period; XLA attainment uses experience-outcome targets in place of mechanical SLAs.</li>
+<li><strong>Unit:</strong> percent.</li>
+<li><strong>Data source:</strong> service-management / ITSM and shared-services platforms; GBS reporting [45].</li>
+<li><strong>Leading vs lagging:</strong> lagging.</li>
+<li><strong>Typical range / benchmark:</strong> mature shared-services and Global Business Services operations report against committed SLAs and increasingly XLAs [45]; a single universal attainment target is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-16-complaint-escaped-defect-rate">M-16 Complaint / Escaped-Defect Rate</h5>
+<ul>
+<li><strong>Definition:</strong> Customer complaints, or defects that reach the customer, per unit of volume; the external-failure signal of the quality system.</li>
+<li><strong>Formula:</strong> Escaped-defect (or complaint) rate = Defects (or complaints) reaching the customer / Units shipped or served, in the same period; often expressed per million (defects per million opportunities, DPMO) or per thousand orders.</li>
+<li><strong>Unit:</strong> rate (for example per million, per thousand).</li>
+<li><strong>Data source:</strong> complaint-management and quality systems; warranty and returns data [3].</li>
+<li><strong>Leading vs lagging:</strong> lagging.</li>
+<li><strong>Typical range / benchmark:</strong> lower is better; a robust quality management system requires monitoring of nonconformity and customer feedback [3]. A universal numeric target is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-17-forecast-accuracy-and-schedule-adherence">M-17 Forecast Accuracy and Schedule Adherence</h5>
+<ul>
+<li><strong>Definition:</strong> How accurate the S&amp;OP/IBP demand forecast is (or its inverse, bias and MAPE) and how closely actual production or service execution follows the agreed schedule; the leading discipline behind reliable delivery.</li>
+<li><strong>Formula:</strong> Forecast accuracy = 1 - MAPE, where MAPE (mean absolute percentage error) = average over items of |Actual - Forecast| / Actual. Schedule adherence = Scheduled units (or jobs) completed as planned / Total scheduled, for the period.</li>
+<li><strong>Unit:</strong> percent.</li>
+<li><strong>Data source:</strong> S&amp;OP/IBP and demand-planning systems; MES / scheduling systems [14].</li>
+<li><strong>Leading vs lagging:</strong> leading.</li>
+<li><strong>Typical range / benchmark:</strong> accuracy is product-, horizon-, and granularity-specific (slow-moving stock-keeping units forecast worse than aggregates), so a single benchmark misleads; a mature integrated business planning process tracks accuracy and bias by segment [14]. A universal number is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-18-supplier-on-time-delivery-performance">M-18 Supplier On-Time Delivery / Performance</h5>
+<ul>
+<li><strong>Definition:</strong> Supplier delivery reliability and overall supplier performance score; the inbound mirror of OTIF and a key supply-risk indicator.</li>
+<li><strong>Formula:</strong> Supplier on-time delivery = Supplier deliveries received on time (and in full where measured) / Total supplier deliveries. Composite supplier performance score weights delivery, quality, cost, and responsiveness per the scorecard.</li>
+<li><strong>Unit:</strong> percent (score for the composite).</li>
+<li><strong>Data source:</strong> ERP / procurement and supplier-management systems; supplier scorecard [1].</li>
+<li><strong>Leading vs lagging:</strong> lagging (a leading risk indicator for downstream OTIF).</li>
+<li><strong>Typical range / benchmark:</strong> higher is better; reliability is a SCOR DS performance attribute benchmarked across the network [1]. A universal numeric target is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-19-automation-straight-through-processing-rate">M-19 Automation / Straight-Through-Processing Rate</h5>
+<ul>
+<li><strong>Definition:</strong> The share of transactions processed end to end without manual touch, including intelligent and agentic automation and AI-enabled processing; a leading indicator of digital-operations maturity and unit-cost trajectory.</li>
+<li><strong>Formula:</strong> Straight-through-processing (STP) rate = Transactions completed with no manual intervention / Total transactions, for the period.</li>
+<li><strong>Unit:</strong> percent.</li>
+<li><strong>Data source:</strong> workflow / robotic and intelligent-automation platforms; service-management and GBS reporting [45].</li>
+<li><strong>Leading vs lagging:</strong> leading.</li>
+<li><strong>Typical range / benchmark:</strong> adoption of automation and generative AI in shared services and Global Business Services is rising rapidly, with a majority of organizations beginning or planning a generative-AI journey [45]; a universal STP-rate target is [UNVERIFIED - confirm before use].</li>
+</ul>
+<p>Load-bearing citations for Domain B: [1], [11], [12], [14], [45].</p>
+<h4 id="domain-c-metrics-risk-control-resilience-continuity">Domain C metrics: risk, control, resilience, continuity</h4>
+<h5 id="m-20-operational-risk-loss-event-rate">M-20 Operational Risk / Loss-Event Rate</h5>
+<ul>
+<li><strong>Definition:</strong> The frequency and severity of operational-risk events and the losses they cause; the core operational-risk outcome measure.</li>
+<li><strong>Formula:</strong> Loss-event frequency = Number of operational-risk events / Exposure (period, volume, or unit). Loss severity = Total operational-loss amount / Number of loss events. Track both; aggregate annual operational loss is the headline currency figure.</li>
+<li><strong>Unit:</strong> count (frequency) and currency (severity / total loss).</li>
+<li><strong>Data source:</strong> operational-risk and loss-event database; incident management [19].</li>
+<li><strong>Leading vs lagging:</strong> lagging (near-miss and key-risk-indicator trends are leading).</li>
+<li><strong>Typical range / benchmark:</strong> read within an enterprise-risk-management appetite rather than against a universal external number [19]; a cross-industry benchmark is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-21-control-effectiveness-audit-finding-closure">M-21 Control Effectiveness / Audit-Finding Closure</h5>
+<ul>
+<li><strong>Definition:</strong> The share of controls operating effectively, and on-time closure of audit and regulatory findings; the health of the internal-control system and the second and third lines.</li>
+<li><strong>Formula:</strong> Control effectiveness = Controls tested and operating effectively / Controls tested. Audit-finding closure (on time) = Findings closed by due date / Findings due in the period.</li>
+<li><strong>Unit:</strong> percent.</li>
+<li><strong>Data source:</strong> governance-risk-compliance (GRC) and internal-audit systems; control-testing results [20].</li>
+<li><strong>Leading vs lagging:</strong> leading.</li>
+<li><strong>Typical range / benchmark:</strong> the goal is high and rising effectiveness with timely remediation, read against a control framework [20]; a universal numeric target is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-22-impact-tolerance-attainment">M-22 Impact-Tolerance Attainment</h5>
+<ul>
+<li><strong>Definition:</strong> The share of important business services able to remain within their defined impact tolerances under severe-but-plausible scenarios; the headline operational-resilience-regime measure (EU DORA, UK PS21/3).</li>
+<li><strong>Formula:</strong> Impact-tolerance attainment = Important business services that stay within impact tolerance in tested severe-but-plausible scenarios / Total important business services in scope.</li>
+<li><strong>Unit:</strong> percent.</li>
+<li><strong>Data source:</strong> operational-resilience self-assessment; scenario-testing results; service mapping [23].</li>
+<li><strong>Leading vs lagging:</strong> leading.</li>
+<li><strong>Typical range / benchmark:</strong> UK firms were required to be able to remain within impact tolerances for important business services by 31 March 2025 [23]; the supervisory expectation is full attainment for in-scope services rather than a market average, so any &quot;typical&quot; percentage is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-23-recovery-performance-rto-rpo">M-23 Recovery Performance (RTO / RPO)</h5>
+<ul>
+<li><strong>Definition:</strong> Achieved recovery time (RTO, how fast a service is restored) and recovery point (RPO, how much data or work is lost) against targets after a disruption; the continuity-execution measure.</li>
+<li><strong>Formula:</strong> RTO achieved = Time from disruption to service restoration; RPO achieved = Time between the last usable recovery point and the disruption (data/work lost). Report each as achieved-versus-target, and the share of services meeting target as (services meeting RTO and RPO targets / services tested or impacted).</li>
+<li><strong>Unit:</strong> time (and percent meeting target).</li>
+<li><strong>Data source:</strong> business-continuity / disaster-recovery exercises and incident records; recovery tooling [4].</li>
+<li><strong>Leading vs lagging:</strong> lagging (achieved values are post-event; tested values inform readiness).</li>
+<li><strong>Typical range / benchmark:</strong> targets are set per service by criticality under the continuity management system rather than a universal value [4]; a cross-industry RTO/RPO number is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-24-business-continuity-test-coverage-and-pass-rate">M-24 Business-Continuity Test Coverage and Pass Rate</h5>
+<ul>
+<li><strong>Definition:</strong> The share of critical services exercised in the period and the share of exercises that pass their objectives; the readiness measure behind continuity claims.</li>
+<li><strong>Formula:</strong> Test coverage = Critical services exercised in the period / Total critical services. Test pass rate = Exercises meeting their objectives / Exercises run.</li>
+<li><strong>Unit:</strong> percent.</li>
+<li><strong>Data source:</strong> business-continuity management system; exercise and test records [4].</li>
+<li><strong>Leading vs lagging:</strong> leading.</li>
+<li><strong>Typical range / benchmark:</strong> a continuity management system expects a planned exercise programme with documented results [4]; a universal coverage or pass-rate target is [UNVERIFIED - confirm before use].</li>
+</ul>
+<p>Load-bearing citations for Domain C: [4], [19], [20], [23].</p>
+<h4 id="domain-d-metrics-safety-sustainability-transformation-people-trust">Domain D metrics: safety, sustainability, transformation, people, trust</h4>
+<h5 id="m-25-total-recordable-incident-rate-trir">M-25 Total Recordable Incident Rate (TRIR)</h5>
+<ul>
+<li><strong>Definition:</strong> Recordable work-related injuries and illnesses normalized to a standard exposure of 200,000 hours worked (roughly 100 full-time workers for a year); the standard safety-outcome measure.</li>
+<li><strong>Formula:</strong> TRIR = (Number of recordable cases x 200,000) / Total hours worked [35].</li>
+<li><strong>Unit:</strong> rate (cases per 200,000 hours).</li>
+<li><strong>Data source:</strong> OSHA 300 / safety incident log; payroll hours [35].</li>
+<li><strong>Leading vs lagging:</strong> lagging (leading-indicator safety measures live in M-30).</li>
+<li><strong>Typical range / benchmark:</strong> lower is better; published industry-average incidence rates exist by sector (US Bureau of Labor Statistics), so compare to your sector rather than a single number [35]. A specific cross-industry value is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-26-ghg-emissions-intensity-decarbonization-progress">M-26 GHG Emissions Intensity / Decarbonization Progress</h5>
+<ul>
+<li><strong>Definition:</strong> Operational greenhouse-gas emissions (Scope 1 and Scope 2) per unit of output, and progress toward the reduction target; the operational decarbonization measure (the COO owns the operational data; the CFO/Chief Sustainability Officer owns the external report).</li>
+<li><strong>Formula:</strong> GHG intensity = (Scope 1 + Scope 2 emissions, in tonnes CO2-equivalent) / Unit of output (production volume, revenue, or floor area). Progress to target = (Baseline intensity - Current intensity) / (Baseline intensity - Target intensity).</li>
+<li><strong>Unit:</strong> tCO2e per unit of output (progress in percent).</li>
+<li><strong>Data source:</strong> energy and emissions accounting per GHG Protocol; operational meters and utility data [34].</li>
+<li><strong>Leading vs lagging:</strong> lagging.</li>
+<li><strong>Typical range / benchmark:</strong> measured and reported per the GHG Protocol Corporate Standard [34]; intensity is sector- and output-specific, so a universal value is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-27-ehs-product-safety-compliance-and-findings">M-27 EHS / Product-Safety Compliance and Findings</h5>
+<ul>
+<li><strong>Definition:</strong> The compliance rate and count of open findings across environment, health and safety, product-safety, and supply-chain due-diligence obligations; the compliance-execution measure for the EHS and product domain.</li>
+<li><strong>Formula:</strong> Compliance rate = Requirements met (or audits passed) / Requirements in scope (or audits conducted). Open-findings count = number of unresolved findings, tracked with ageing and severity.</li>
+<li><strong>Unit:</strong> percent (and count of open findings).</li>
+<li><strong>Data source:</strong> EHS management system; audit and inspection records; due-diligence systems [6].</li>
+<li><strong>Leading vs lagging:</strong> leading.</li>
+<li><strong>Typical range / benchmark:</strong> an occupational-health-and-safety management system drives toward full conformance with legal and other requirements and timely corrective action [6]; a universal numeric target is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-28-transformation-portfolio-health">M-28 Transformation / Portfolio Health</h5>
+<ul>
+<li><strong>Definition:</strong> A composite of on-time, on-budget, and benefits delivery across the transformation portfolio; the single roll-up of program-portfolio status for the Board.</li>
+<li><strong>Formula:</strong> Portfolio health = a weighted composite (or RAG roll-up) of three components: schedule adherence (milestones met / milestones due), budget adherence (programs within budget tolerance / total), and benefits delivery (links to M-06). Each component is a ratio; the composite weighting is set by the PMO.</li>
+<li><strong>Unit:</strong> percent or RAG (red / amber / green).</li>
+<li><strong>Data source:</strong> program / portfolio management office (PMO) reporting; portfolio dashboards [18].</li>
+<li><strong>Leading vs lagging:</strong> leading and lagging (schedule and budget lead; benefits delivery lags).</li>
+<li><strong>Typical range / benchmark:</strong> read against a program and portfolio management standard rather than a universal pass rate [18]; a cross-industry benchmark is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-29-regretted-operational-attrition">M-29 Regretted Operational Attrition</h5>
+<ul>
+<li><strong>Definition:</strong> Annualized voluntary loss of operational and frontline talent the organization wanted to keep; the retention-of-critical-capability measure (distinct from total turnover).</li>
+<li><strong>Formula:</strong> Regretted attrition rate = Regretted voluntary leavers in the period (annualized) / Average headcount in the relevant population.</li>
+<li><strong>Unit:</strong> percent per year.</li>
+<li><strong>Data source:</strong> human-resources information system; leaver classification and exit data [41].</li>
+<li><strong>Leading vs lagging:</strong> lagging (engagement, M-30, is the leading indicator).</li>
+<li><strong>Typical range / benchmark:</strong> interpret against your labor market and operating context; turnover and skills churn are rising structurally per workforce research [41]. A universal benchmark is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-30-employee-engagement-safety-culture-index">M-30 Employee Engagement / Safety-Culture Index</h5>
+<ul>
+<li><strong>Definition:</strong> Survey-based engagement and safety-culture score for the operational workforce; a leading indicator of both retention (ahead of M-29) and safety outcomes (ahead of M-25).</li>
+<li><strong>Formula:</strong> Engagement / safety-culture index = composite survey score, typically the percent favorable across the relevant item set (favorable responses / total responses), or a normalized index; safety-culture items are scored separately and tracked as a leading safety measure.</li>
+<li><strong>Unit:</strong> index (commonly percent favorable).</li>
+<li><strong>Data source:</strong> engagement and safety-climate surveys; consultation and participation processes [6].</li>
+<li><strong>Leading vs lagging:</strong> leading.</li>
+<li><strong>Typical range / benchmark:</strong> an occupational-health-and-safety management system emphasises worker participation and a positive safety culture as leading indicators [6]; survey norms are provider-specific, so a universal score is [UNVERIFIED - confirm before use].</li>
+</ul>
+<h5 id="m-31-executive-board-operating-confidence-index">M-31 Executive / Board Operating Confidence Index</h5>
+<ul>
+<li><strong>Definition:</strong> A structured Board, CEO, and CFO pulse on operating delivery and trust in the COO; the relationship and credibility measure for the COO-distinctive mandate.</li>
+<li><strong>Formula:</strong> Operating confidence index = average of structured pulse-survey ratings from Board, CEO, and CFO respondents on defined dimensions (delivery reliability, candor, risk transparency, trust), normalized to a 0-100 scale.</li>
+<li><strong>Unit:</strong> index, 0-100.</li>
+<li><strong>Data source:</strong> structured Board / CEO / CFO pulse survey; governance feedback aligned to board-oversight guidance [39].</li>
+<li><strong>Leading vs lagging:</strong> leading.</li>
+<li><strong>Typical range / benchmark:</strong> no external benchmark exists for this internal instrument; track trend and the spread across respondents, informed by director risk-oversight guidance [39]. Any external comparison is [UNVERIFIED - confirm before use].</li>
+</ul>
+<p>Load-bearing citations for Domain D: [6], [18], [34], [35], [39], [41].</p>
+<h4 id="worked-examples-illustrative-numbers-assumptions-stated">Worked examples (illustrative numbers; assumptions stated)</h4>
+<p>The following ten worked calculations use illustrative figures with explicit assumptions to demonstrate the arithmetic. They are not benchmarks.</p>
+<p><strong>Example 1, OEE (M-08).</strong> Assume a line with planned production time of 8 hours (480 minutes); 60 minutes lost to changeovers and breakdowns, so run time = 420 minutes. Ideal cycle time = 1.0 minute per unit; total count produced = 380 units; good count = 361 units.</p>
+<ul>
+<li>Availability = 420 / 480 = 0.875 (87.5%).</li>
+<li>Performance = (1.0 x 380) / 420 = 0.905 (90.5%).</li>
+<li>Quality = 361 / 380 = 0.950 (95.0%).</li>
+<li>OEE = 0.875 x 0.905 x 0.950 = 0.752, i.e. <strong>75.2%</strong>. The largest loss is availability, so changeover and breakdown reduction is the priority.</li>
+</ul>
+<p><strong>Example 2, Cash Conversion Cycle (M-04).</strong> Assume average inventory = 50 currency units, average accounts receivable = 40, average accounts payable = 30; cost of goods sold = 365 and revenue = 500 for the year.</p>
+<ul>
+<li>DIO = 50 / 365 x 365 = 50.0 days.</li>
+<li>DSO = 40 / 500 x 365 = 29.2 days.</li>
+<li>DPO = 30 / 365 x 365 = 30.0 days.</li>
+<li>CCC = 50.0 + 29.2 - 30.0 = <strong>49.2 days</strong> [1]. Cutting DIO by improving inventory turns is the fastest lever here.</li>
+</ul>
+<p><strong>Example 3, OTIF and Perfect Order Rate (M-13).</strong> Assume 10,000 orders: 9,400 on time, 9,600 in full, 9,300 both on time and in full; among those, 99% damage-free and 98% documented correctly.</p>
+<ul>
+<li>OTIF = 9,300 / 10,000 = <strong>93.0%</strong>.</li>
+<li>Perfect order rate (multiplicative) approximates 0.93 x 0.99 x 0.98 = 0.902, i.e. about <strong>90.2%</strong>. The perfect-order rate sits below OTIF because each added condition can only reduce it [1].</li>
+</ul>
+<p><strong>Example 4, Rolled Throughput Yield (M-09).</strong> Assume a four-step process with first-pass yields of 99%, 98%, 97%, and 95%.</p>
+<ul>
+<li>RTY = 0.99 x 0.98 x 0.97 x 0.95 = 0.894, i.e. <strong>89.4%</strong> [12]. Although each step looks healthy, only about 89 of every 100 units pass all four untouched, exposing hidden rework.</li>
+</ul>
+<p><strong>Example 5, Cost-to-Serve (M-03).</strong> Assume a customer segment incurs 1,200,000 currency units of fully loaded supply-chain, fulfillment, service, and allocated overhead cost and receives 80,000 orders in the year.</p>
+<ul>
+<li>Cost-to-serve per order = 1,200,000 / 80,000 = <strong>15.0 currency units per order</strong>. If that segment's average order margin is below 15.0, it is unprofitable to serve despite positive gross margin [42].</li>
+</ul>
+<p><strong>Example 6, TRIR (M-25).</strong> Assume 5 OSHA-recordable cases and 1,000,000 total hours worked in the year.</p>
+<ul>
+<li>TRIR = (5 x 200,000) / 1,000,000 = <strong>1.0</strong> recordable case per 200,000 hours [35]. Compare to the sector incidence rate, not a single universal target.</li>
+</ul>
+<p><strong>Example 7, Benefits Realization Rate (M-06).</strong> Assume a program's approved business case promised 20,000,000 currency units of annual benefit; finance validated 14,000,000 of realized benefit for the same scope.</p>
+<ul>
+<li>Benefits realization rate = 14,000,000 / 20,000,000 = <strong>70.0%</strong> [18]. The 30% shortfall is the gap between sanctioned and delivered value to investigate.</li>
+</ul>
+<p><strong>Example 8, SG&amp;A as % of Revenue (M-02).</strong> Assume SG&amp;A (operating expense, OpEx) of 90,000,000 currency units on revenue of 600,000,000.</p>
+<ul>
+<li>SG&amp;A ratio = 90,000,000 / 600,000,000 = <strong>15.0%</strong> [43]. Read it against the process-cost peer quartile, and never cut it in a way that degrades quality (M-11, M-16) or safety (M-25).</li>
+</ul>
+<p><strong>Example 9, Forecast Accuracy (M-17).</strong> Assume three products with actuals of 100, 200, and 300 units and forecasts of 90, 210, and 330 units.</p>
+<ul>
+<li>Absolute percentage errors = |100-90|/100 = 10%; |200-210|/200 = 5%; |300-330|/300 = 10%.</li>
+<li>MAPE = (10% + 5% + 10%) / 3 = 8.33%; forecast accuracy = 1 - 0.0833 = <strong>91.7%</strong> [14]. Track bias separately, since the second and third items over-forecast.</li>
+</ul>
+<p><strong>Example 10, Impact-Tolerance Attainment and RTO/RPO (M-22 / M-23).</strong> Assume 12 important business services; under severe-but-plausible scenario testing, 10 stayed within their defined impact tolerances.</p>
+<ul>
+<li>Impact-tolerance attainment = 10 / 12 = <strong>83.3%</strong> [23]. For one failing service, RTO target = 4 hours but achieved restoration took 7 hours, and RPO target = 15 minutes but 60 minutes of data was lost (M-23) [4]; both gaps feed the remediation plan toward full attainment for in-scope services.</li>
+</ul>
+<p>Load-bearing citations for the worked examples: [1], [11], [12], [14], [18], [23], [35], [42], [43].</p>
+</section>
+<section class="part" id="part-3">
+<h2 class="part-title">Part 3 of 3 — Plans Toolkits References <span class="sec-span">Sections 8–14</span></h2>
+<h3 id="8-the-90-180-day-capability-plan">8) The 90/180-Day Capability Plan</h3>
+<p>This plan sequences a COO's first six months around evidence, not activity. The logic is deliberate: diagnose before you redesign, stabilize the operating rhythm before you touch the operating model, and earn the right to systemic change by banking visible quick wins first. The cadence below assumes the federated/hybrid reference operating model; compress the timeline for a single-site physical operation and extend it for a multi-business-unit global footprint.</p>
+<h4 id="first-30-days-quick-wins-and-the-diagnostic">First 30 days: quick wins and the diagnostic</h4>
+<p>Your first month is for listening, instrumenting, and removing a small number of obvious frictions. Resist the urge to reorganize.</p>
+<ul>
+<li><strong>Stand up the operating rhythm you will run.</strong> Confirm or reset the operating-review cadence (monthly business review, quarterly business review) and the Sales and Operations Planning or Integrated Business Planning (S&amp;OP/IBP) executive cycle [14]. Walk the gemba: visit the highest-volume site, service tower, or customer-operations floor in person.</li>
+<li><strong>Build the stakeholder map.</strong> Name your CEO, CFO, CHRO, business-unit leaders, key regulators, top suppliers, and frontline leaders, and capture from each what &quot;good&quot; looks like and where they think operations is failing. This is the raw material for C-02 and C-04.</li>
+<li><strong>Take a baseline.</strong> Pull the current numbers for Operating-Plan (AOP) Attainment (M-07), Operating Margin (M-01), Service-Level (SLA/XLA) Attainment (M-15), On-Time-In-Full (M-13), and Total Recordable Incident Rate (M-25). You are establishing a starting line, not yet setting targets.</li>
+<li><strong>Bank two or three quick wins.</strong> Clear a stalled decision, fix one chronic service or safety irritant, or close a visible backlog. Small, real, and fast builds the credibility the systemic work will need.</li>
+</ul>
+<h4 id="by-60-days-foundational-enablers">By 60 days: foundational enablers</h4>
+<p>Month two converts listening into shared instrumentation and a published point of view.</p>
+<ul>
+<li><strong>Calibrate the operating plan.</strong> Pressure-test AOP assumptions against live demand and capacity, and reconcile the S&amp;OP/IBP forecast with the financial plan so operations and finance run off one set of numbers [14].</li>
+<li><strong>Set the metric spine.</strong> Agree the counterbalanced operating scorecard with the CEO and CFO (cost against quality, safety, and service; never a single number) and lock definitions to Section 7 so the Board sees one consistent set.</li>
+<li><strong>Run a structured talent read.</strong> Assess your direct reports against C-14, identify two or three critical-role gaps and any flight risks (a leading read on Regretted Operational Attrition, M-29), and agree interim coverage with the CHRO.</li>
+<li><strong>Establish the reporting cadence.</strong> Confirm what the Board, CEO, and CFO see monthly versus quarterly, and pilot the Executive/Board Operating Confidence Index (M-31) as a structured pulse rather than anecdote.</li>
+</ul>
+<h4 id="by-90-180-days-systemic-changes-numbered-action-plan">By 90/180 days: systemic changes (numbered action plan)</h4>
+<p>These are the structural moves that should not start before the diagnostic is complete. Treat each as a chartered initiative with an owner, a benefits case, and a place in the transformation portfolio (M-28).</p>
+<ol>
+<li><strong>Publish a 12-month operating thesis.</strong> A short, board-endorsed statement of the operating strategy, the two or three constraints you will attack, and the say-do commitments you will be measured on (C-01).</li>
+<li><strong>Re-baseline the operating model where it is misaligned to strategy.</strong> Decide, with evidence, where to centralize, federate, or embed, and where shared services or Global Business Services (GBS) belong (C-12; patterns and benchmarks in Section 9). Sequence changes; do not big-bang the whole estate.</li>
+<li><strong>Charter the Operational Excellence engine.</strong> Stand up the improvement system (Lean, Six Sigma, Theory of Constraints) against the named constraints, with a validated savings pipeline tracked as Productivity/CI Savings Rate (M-12), not a slogan (C-05).</li>
+<li><strong>Close the highest control and resilience gaps.</strong> Triage operational-risk and control findings (M-21) and confirm impact tolerances for the most important business services under the operational-resilience regime where it applies (M-22; Section 10) (C-09, C-10).</li>
+<li><strong>Lock the transformation portfolio governance.</strong> Install stage gates, a single portfolio view, and benefits realization tracking (M-06, M-28) so change is governed rather than accumulated (C-13).</li>
+<li><strong>Commit a 12 to 18 month talent and culture plan.</strong> Succession for critical operational roles, a frontline-leadership uplift, and a safety-and-improvement culture program with a leading Engagement/Safety-Culture Index (M-30) (C-14).</li>
+<li><strong>Set the automation and AI operating roadmap.</strong> With the CIO/CDO/CAIO, prioritize two or three high-volume processes for intelligent automation and agentic deployment, governed operationally, and tracked as Automation/Straight-Through-Processing Rate (M-19) (C-08).</li>
+</ol>
+<p>Try this in your first week: ask your CEO and CFO each, separately, &quot;What is the one operating outcome that would most change your confidence in six months?&quot; and write both answers at the top of your 180-day plan.</p>
+<p>Most load-bearing citations: [14], [42], [45].</p>
+<h3 id="9-operating-model-patterns-and-benchmarks">9) Operating Model Patterns and Benchmarks</h3>
+<p>This section owns the operating-model patterns and the quantitative benchmarks; C-12 references here rather than repeating them. Read every benchmark as a range, not a target: &quot;world-class&quot; is conventionally defined as top-quartile performance on both efficiency and effectiveness, not lowest cost alone [43].</p>
+<h4 id="the-five-structural-patterns-and-their-trade-offs">The five structural patterns and their trade-offs</h4>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>What it optimizes</th>
+<th>Cost to watch</th>
+<th>Best fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Centralized</td>
+<td>Standardization, scale economics, control</td>
+<td>Distance from the market; slow local response</td>
+<td>Single dominant business; heavy compliance</td>
+</tr>
+<tr>
+<td>Decentralized</td>
+<td>Local speed, market fit, P&amp;L ownership</td>
+<td>Duplication, fragmented data, weak scale leverage</td>
+<td>Diverse, autonomous business units</td>
+</tr>
+<tr>
+<td>Federated (hybrid)</td>
+<td>Common where it pays, local where it matters</td>
+<td>Governance overhead; constant boundary disputes</td>
+<td>Multi-business global firms (the reference default)</td>
+</tr>
+<tr>
+<td>Shared services and GBS</td>
+<td>Cost, consistency, and a platform for automation</td>
+<td>Service distance; under-investment in experience</td>
+<td>Repeatable, high-volume transactional work</td>
+</tr>
+<tr>
+<td>Business-unit-aligned</td>
+<td>Accountability and end-to-end ownership</td>
+<td>Reinventing the wheel across units</td>
+<td>Distinct customer bases per unit</td>
+</tr>
+</tbody>
+</table>
+<p>The enduring debate is centralized shared services versus embedded business-unit operations. The practical resolution is rarely all-or-nothing: standardize the transactional and platform layers, keep judgment and customer intimacy close to the unit, and make the federation rules explicit so the model does not relitigate itself every quarter [46][47].</p>
+<h4 id="functional-versus-end-to-end-process-ownership">Functional versus end-to-end process ownership</h4>
+<p>Functional structures (the classic departmental silo) optimize each function but leave the white space between them unowned, which is where cost, delay, and defects accumulate. End-to-end process ownership overlays accountable process owners on the value chain so a single leader is answerable for an outcome across functions. Most large operations run a matrix: functional lines for capability and depth, end-to-end process owners for flow. Anchor the process architecture to a recognized taxonomy, the ASCM SCOR DS plan-source-make/transform-deliver structure for the physical chain [1] and the APQC Process Classification Framework for cross-industry process categories [2], so ownership maps to a defined process rather than an org chart.</p>
+<h4 id="raci-spans-and-layers">RACI, spans, and layers</h4>
+<p>Use RACI to make decision rights unambiguous (one accountable owner per decision, consultation kept deliberate and small). Two structural levers dominate cost and speed: span of control (direct reports per manager) and layers (levels from CEO to frontline). Flatter structures with wider spans cut cost and shorten decisions but demand capable managers and clear standard work; over-layering is a classic driver of slow, expensive operations. Set spans by work type, narrower for novel or high-risk judgment work, wider for stable, well-instrumented process work, rather than applying one ratio across the estate.</p>
+<h4 id="budget-team-and-sourcing-benchmarks">Budget, team, and sourcing benchmarks</h4>
+<p>Cite and bound; do not present any figure as a universal target.</p>
+<ul>
+<li><strong>Operating cost and SG&amp;A.</strong> Benchmark run-rate operating expense and SG&amp;A as a percentage of revenue (M-02) against industry peers using a recognized benchmark database; APQC Open Standards Benchmarking [42] and The Hackett Group [43] are the standard references for process cost and staffing. World-class is the top quartile on both efficiency and effectiveness, not cost alone [43].</li>
+<li><strong>Shared services and GBS outcomes.</strong> In the Deloitte 2025 Global Business Services survey, about 55% of organizations with a dedicated global GBS leader achieved over 20% average savings, and about 58% had begun or planned to begin their generative-AI journey [45]. Use these as directional, not as a promise.</li>
+<li><strong>Supply-chain maturity.</strong> The Gartner Supply Chain Top 25 (2025) is the reference benchmark for leading end-to-end supply-chain operating practice; use it to calibrate ambition for the physical value chain rather than as a scorecard [44].</li>
+<li><strong>Sourcing mix.</strong> Treat the in-house FTE, managed-services and business-process-outsourcing (BPO), and automation split as a portfolio decision: retain judgment-intensive and differentiating work, outsource scalable non-differentiating work, and automate high-volume rule-based work (tracked as M-19). Benchmark the mix against peers via APQC/Hackett [42][43] rather than copying a competitor's ratio.</li>
+</ul>
+<p>The integrity discipline here is to label every number with its source and its context (physical/industrial versus service/digital versus enterprise/cross-functional). A median that fits a manufacturer can badly mislead a digital-services operation.</p>
+<p>Most load-bearing citations: [42], [43], [44], [45], [1].</p>
+<h3 id="10-sector-and-geography-modifiers">10) Sector and Geography Modifiers</h3>
+<p>This section owns the regulation catalogue; C-09, C-10, and C-11 reference here. The base framework is industry-agnostic; below are the modifiers that tighten or loosen specific competencies by sector and geography. Every regulatory entry carries its status and date as verified for this report; confirm currency before relying on any date in a live decision.</p>
+<h4 id="what-changes-by-sector">What changes by sector</h4>
+<ul>
+<li><strong>Manufacturing and industrial.</strong> Supply chain (C-07), Operational Excellence and OEE (C-05, M-08), and safety (C-11, M-25) weight up sharply. Regulated manufacturing adds Good Manufacturing Practice and GxP regimes; product safety obligations apply at the point of sale (EU GPSR, applicable from 13 December 2024 [37]).</li>
+<li><strong>Healthcare and life sciences.</strong> Quality systems, GxP, traceability, and patient-safety reporting dominate; quality (C-06) and risk/control (C-09) tighten, and resilience of critical clinical services rises.</li>
+<li><strong>Financial services.</strong> The operational-resilience regime is mandatory, not optional: important business services, impact tolerances, and third-party oversight (C-09, C-10, M-22) carry board-level scrutiny. See the regulatory modifiers below.</li>
+<li><strong>Retail and consumer.</strong> Cost-to-serve (M-03), fulfillment reliability (M-13), peak-season scalability, and product safety dominate; service operations and customer experience (C-06) weight up.</li>
+<li><strong>Technology and SaaS.</strong> Service-level and experience-level governance (C-06, M-15), automation and straight-through processing (C-08, M-19), and digital service resilience weight up; physical-chain competencies weight down.</li>
+<li><strong>Logistics and transportation.</strong> Network design, asset utilization, and on-time performance (C-07) dominate; safety (C-11) is core, and resilience to disruption is existential.</li>
+<li><strong>Energy and utilities (critical infrastructure and operational technology).</strong> Safety (C-11), continuity of essential services (C-10), and operational-technology risk (C-09) carry the highest stakes and the heaviest regulation; treat these as critical-infrastructure operations.</li>
+<li><strong>Public sector.</strong> Procurement rules, transparency, and service-equity obligations tighten; transformation (C-13) runs under heavier governance and slower cadence.</li>
+</ul>
+<h4 id="regulatory-modifiers-status-and-date-as-verified-for-this-report">Regulatory modifiers (status and date as verified for this report)</h4>
+<ul>
+<li><strong>Operational resilience (regulated financial services).</strong> EU DORA (Digital Operational Resilience Act), Regulation (EU) 2022/2554, applies from 17 January 2025 [22]. In the UK, FCA PS21/3 and PRA SS1/21 required firms to operate important business services within impact tolerances by 31 March 2025 [23]; the Critical Third Parties regime (PRA PS16/24 / FCA PS24/16) took effect 1 January 2025 [24]; and operational-incident and third-party reporting rules (PRA PS7/26 / FCA PS26/2, published 18 March 2026) come into force 18 March 2027 [25].</li>
+<li><strong>Occupational health and safety.</strong> In the US, OSHA recordkeeping governs recordable-incident computation (M-25) [35]; in the EU, the OSH Framework Directive 89/391/EEC sets the baseline employer duty of care [36].</li>
+<li><strong>Product safety.</strong> EU General Product Safety Regulation (GPSR), Regulation (EU) 2023/988, applicable from 13 December 2024 [37].</li>
+<li><strong>Supply-chain due diligence.</strong> EU Corporate Sustainability Due Diligence Directive (CSDDD/CS3D), as amended by the Omnibus I package [31], with national laws already in force such as the German Supply Chain Due Diligence Act (LkSG), in force since 1 January 2023 [38].</li>
+<li><strong>Sustainability operational requirements.</strong> EU CSRD as amended by the Omnibus I simplification directive (Council adopted 24 February 2026; published in the Official Journal 26 February 2026; revised European Sustainability Reporting Standards targeted for FY2027 application with a voluntary FY2026 option) [30]; the ISSB standards IFRS S1 and S2, effective for annual periods beginning on or after 1 January 2024 [32]; and the UK Sustainability Reporting Standards (UK SRS S1 and S2), published 25 February 2026 for voluntary use [33]. The COO owns the operational execution and the underlying data; the CFO and Chief Sustainability Officer own the external report.</li>
+<li><strong>EU AI Act (operational deployment of automation and AI).</strong> The original EU AI Act, Regulation (EU) 2024/1689, entered into force on 1 August 2024 with a staged timeline: prohibited practices from 2 February 2025, general-purpose AI model obligations from 2 August 2025, and (originally) high-risk Annex III obligations and Article 50 transparency obligations from 2 August 2026 [53]. Under the Digital Omnibus provisional agreement of 7 May 2026, high-risk obligations for Annex III systems are deferred from that original 2 August 2026 date to 2 December 2027, high-risk obligations for AI embedded in Annex I regulated products move to 2 August 2028, and watermarking and transparency obligations move to 2 December 2026. This is a political agreement, pending formal adoption; treat the revised dates as provisional and confirm before relying on them [29].</li>
+<li><strong>Data residency.</strong> Sector and jurisdiction data-localization requirements constrain where operational and customer data may be processed; design the operating model and shared-services footprint accordingly (CIO/CDO partnership; the COO owns operational deployment).</li>
+</ul>
+<h4 id="uk-and-apac-highlights">UK and APAC highlights</h4>
+<p>The UK now runs a distinct, mature operational-resilience and reporting stack (impact-tolerance operation since 31 March 2025 [23], Critical Third Parties oversight [24], incident reporting from 18 March 2027 [25], and voluntary UK SRS [33]); a COO operating in or into the UK should treat these as live obligations, not future ones. Across APAC, expect heterogeneous data-residency rules and sector regulators; standardize the operating model globally but localize the control and residency layer by jurisdiction.</p>
+<p>Most load-bearing citations: [22], [23], [29], [30], [37].</p>
+<h3 id="11-board-and-executive-engagement-toolkit">11) Board and Executive Engagement Toolkit</h3>
+<p>A world-class COO earns operating confidence (M-31) by making the operation legible to the Board and the executive team: clear narrative, counterbalanced metrics, and decisions framed for a governance audience. The templates below are reusable skeletons; populate them from Section 7 metrics by ID and keep the story to outcomes, not activity.</p>
+<h4 id="quarterly-board-operations-or-risk-committee-deck-outline">Quarterly board / operations- or risk-committee deck outline</h4>
+<ol>
+<li><strong>Operating headline.</strong> AOP attainment (M-07) and operating margin (M-01) against plan, with the two or three drivers of variance.</li>
+<li><strong>Counterbalanced scorecard.</strong> Cost (M-02, M-03) read against quality (M-09, M-16), service (M-13, M-15), and safety (M-25), so no single number can be gamed in isolation.</li>
+<li><strong>Risk and resilience.</strong> Top operational risks (M-20), control and audit-finding closure (M-21), and impact-tolerance posture for important business services (M-22).</li>
+<li><strong>Transformation.</strong> Portfolio health (M-28) and benefits realization (M-06) against the business case.</li>
+<li><strong>People.</strong> Regretted operational attrition (M-29) and engagement/safety-culture index (M-30).</li>
+<li><strong>Decisions requested.</strong> A short, explicit list of what the Board is being asked to approve or note. Align risk-committee content to recognized director-oversight expectations [39].</li>
+</ol>
+<h4 id="operating-review-mbr-qbr-and-s-op-ibp-executive-cadence-pack">Operating-review (MBR/QBR) and S&amp;OP/IBP executive-cadence pack</h4>
+<p>Run a single connected cadence: the monthly business review reconciles last period's say-do gap; the S&amp;OP/IBP executive meeting balances demand, supply, and the financial plan forward [14]. The pack should show forecast accuracy and schedule adherence (M-17) as the leading signal, then the resulting service (M-13, M-15) and inventory/working-capital (M-04, M-05) consequences, with a clear set of decisions and owners.</p>
+<h4 id="operational-risk-and-resilience-narrative-template">Operational-risk-and-resilience narrative template</h4>
+<p>State the most important business services, the impact tolerances set for each, the severe-but-plausible scenarios tested, where the operation stayed within tolerance and where it did not (M-22), recovery performance against RTO/RPO targets (M-23), and the remediation plan with dates. Name the regime explicitly (operational resilience, see Section 10) rather than using &quot;resilience&quot; loosely.</p>
+<h4 id="transformation-and-program-portfolio-status-narrative">Transformation and program-portfolio status narrative</h4>
+<p>For each major program: outcome being bought, stage gate reached, on-time/on-budget/benefits RAG (M-28), benefits realized to date versus business case (M-06), top risks, and the go/no-go decision pending. Keep the portfolio view on one page so the Board sees the whole, not a parade of projects.</p>
+<h4 id="quality-and-safety-story">Quality-and-safety story</h4>
+<p>Lead with the safety record (M-25) and the leading culture signal (M-30), then quality outcomes (first-pass/rolled throughput yield M-09, escaped-defect/complaint rate M-16, cost of poor quality M-11). Treat a near-miss trend as a leading indicator, not a footnote, and show the corrective-action system, not just the chart.</p>
+<h4 id="scenario-and-tabletop-outline">Scenario and tabletop outline</h4>
+<p>Run two exercises annually with the executive team and, for the major one, the relevant board committee.</p>
+<ul>
+<li><strong>Major operational disruption.</strong> Choose a supply shock, a site or critical-service outage, or a product recall. Test the decision chain, communications, impact-tolerance attainment (M-22), and recovery (M-23) against the documented plan, and capture the gaps.</li>
+<li><strong>Major-program go/no-go.</strong> Walk a live stage-gate decision: benefits case (M-06), portfolio health (M-28), capacity to absorb the change, and the explicit kill criteria. The output is a decision and a documented rationale, not a discussion.</li>
+</ul>
+<p>Try this next quarter: open your board operations review with the single say-do number (M-07) before any slide of activity, and let the Board hold you to it.</p>
+<p>Most load-bearing citations: [14], [39], [23].</p>
+<h3 id="12-failure-modes-and-anti-patterns">12) Failure Modes and Anti-Patterns</h3>
+<p>This section owns the failure modes (Section 2 only previews them). Each is stated as symptom, then consequence, then corrective move. These are systemic patterns; the competency-specific anti-patterns in Section 3 are narrower behaviors.</p>
+<ul>
+<li><strong>Role ambiguity and conflict with the CEO.</strong> Symptom: undefined decision rights, the COO and CEO duplicating or contradicting each other. Consequence: the organization triangulates, decisions stall, and the partnership erodes (C-02). Corrective move: write an explicit role-and-decision charter with the CEO, refreshed when strategy shifts, and review it openly.</li>
+<li><strong>The firefighter-only COO.</strong> Symptom: all energy on today's incidents, none on the operating thesis. Consequence: the operation never improves structurally and the COO adds no strategic value (C-01). Corrective move: protect time for systemic work, delegate incident command, and commit to a small set of structural outcomes.</li>
+<li><strong>Cost-cutting that destroys capability, quality, or safety.</strong> Symptom: cost falls while quality, service, or safety quietly degrades. Consequence: rework, churn, incidents, and a larger long-run cost. Corrective move: govern cost on the counterbalanced scorecard (M-02/M-03 read against M-09, M-13, M-25) so no saving is booked that breaks an outcome.</li>
+<li><strong>Local and silo optimization that ignores the system constraint.</strong> Symptom: each function hits its target while end-to-end flow worsens. Consequence: inventory, delay, and cost pile up in the white space. Corrective move: manage to the system constraint (Theory of Constraints) with end-to-end process owners accountable for flow (C-05).</li>
+<li><strong>Lean and certification theater.</strong> Symptom: kaizen events and certificates with no durable result. Consequence: improvement fatigue and a discredited program. Corrective move: tie the improvement system to a validated savings pipeline (M-12) and standard work that holds the gain (C-05).</li>
+<li><strong>Activity-metrics and dashboard theater.</strong> Symptom: dashboards full of activity counts that no decision depends on. Consequence: false comfort and unmanaged real risk. Corrective move: cut to a counterbalanced outcome set tied to decisions (Section 11), each defined once in Section 7.</li>
+<li><strong>Serial reorganization and transformation fatigue.</strong> Symptom: repeated restructures, none finished or benefits-tracked. Consequence: change exhaustion and falling delivery. Corrective move: govern change as one portfolio with stage gates and benefits realization (M-28, M-06), and sequence rather than stack (C-13).</li>
+<li><strong>Under-investing in resilience until a crisis forces it.</strong> Symptom: continuity treated as a paper exercise; tests skipped. Consequence: a disruption breaches impact tolerances and the Board learns the gap the hard way. Corrective move: set and test impact tolerances for important business services on a real cadence (M-22, M-24; operational-resilience regime, Section 10) (C-10).</li>
+<li><strong>Ungoverned process and shadow-operations sprawl.</strong> Symptom: undocumented workarounds and shadow tools proliferate. Consequence: hidden risk, inconsistency, and unscalable cost. Corrective move: install process-owner governance against a defined architecture (APQC PCF [2]) and bring shadow operations into the light (C-05, C-12).</li>
+<li><strong>Failure to modernize with automation and AI.</strong> Symptom: high-volume manual work persists while peers automate. Consequence: structural cost and speed disadvantage. Corrective move: prioritize a small automation roadmap with the CIO/CDO/CAIO, governed operationally and tracked as straight-through processing (M-19) (C-08).</li>
+<li><strong>Safety and quality treated as a compliance checkbox.</strong> Symptom: safety and quality run for audit, not as culture. Consequence: leading indicators ignored until a serious incident. Corrective move: lead with leading culture signals (M-30) and a live corrective-action system, and hold safety as a value, not a form (C-11, C-14).</li>
+<li><strong>Neglected M&amp;A integration.</strong> Symptom: deals close, integration drifts, synergies are assumed not delivered. Consequence: value leaks and operating complexity compounds. Corrective move: treat post-merger integration as a governed program with explicit benefits realization (M-06, M-28) (C-13).</li>
+<li><strong>Operating model misaligned with strategy.</strong> Symptom: a structure (centralized, federated, or embedded) inherited rather than chosen, working against the strategy. Consequence: chronic friction, duplicated cost, and slow response. Corrective move: re-baseline the model deliberately against strategy (C-12; patterns and benchmarks in Section 9), sequencing the change.</li>
+</ul>
+<p>Most load-bearing citations: [2], [23], [18].</p>
+<h3 id="13-glossary-and-abbreviations">13) Glossary and Abbreviations</h3>
+<p>Terms used across this report, alphabetical. Definitions are scoped to operating usage; metric formulas live in Section 7.</p>
+<ul>
+<li><strong>APQC PCF (Process Classification Framework).</strong> A cross-industry taxonomy of business processes used to define process ownership and benchmark process cost and performance [2].</li>
+<li><strong>ASCM SCOR DS (Supply Chain Operations Reference, Digital Standard).</strong> A reference model of supply-chain processes (Orchestrate, Plan, Order, Source, Transform, Fulfill, Return) and performance attributes, used to structure and benchmark the physical value chain [1].</li>
+<li><strong>BPM (Business Process Management).</strong> The discipline of designing, governing, and improving end-to-end business processes. (Distinct from Business Performance Management, the planning and analytics sense.)</li>
+<li><strong>Cash Conversion Cycle (CCC).</strong> A working-capital efficiency measure combining Days Inventory Outstanding, Days Sales Outstanding, and Days Payables Outstanding (M-04, defined in Section 7).</li>
+<li><strong>CSAT.</strong> Customer satisfaction, a survey-based measure of satisfaction with an operation's outputs (M-14).</li>
+<li><strong>DIO / DSO / DPO.</strong> Days Inventory Outstanding, Days Sales Outstanding, and Days Payables Outstanding; the components of the Cash Conversion Cycle.</li>
+<li><strong>EU DORA (Digital Operational Resilience Act).</strong> The EU regulation on digital operational resilience for financial entities, applying from 17 January 2025 [22]. In this report &quot;DORA&quot; always means EU DORA.</li>
+<li><strong>GBS (Global Business Services).</strong> A maturity of shared services that delivers multiple functions across geographies on a common platform and governance model [45].</li>
+<li><strong>Hoshin Kanri.</strong> A strategy-deployment method that cascades a small number of breakthrough objectives into aligned operating plans and the review cadence that closes the say-do gap (C-01).</li>
+<li><strong>IBP (Integrated Business Planning).</strong> An advanced, financially integrated evolution of S&amp;OP that balances demand, supply, and the financial plan in one executive cycle [14].</li>
+<li><strong>Impact tolerances.</strong> The maximum tolerable level of disruption to an important business service, set under the operational-resilience regime (Section 10) [23].</li>
+<li><strong>Important business services.</strong> Services whose disruption would cause intolerable harm to customers or market integrity; the unit of analysis in the operational-resilience regime [23].</li>
+<li><strong>Lean.</strong> A management system, rooted in the Toyota Production System, focused on maximizing customer value while eliminating waste [11].</li>
+<li><strong>NPS (Net Promoter Score).</strong> A measure of customer advocacy for an operation's outputs (M-14).</li>
+<li><strong>OEE (Overall Equipment Effectiveness).</strong> A composite measure of how effectively an asset, line, or cell runs (M-08, defined in Section 7) [11].</li>
+<li><strong>Operational Excellence.</strong> The continuous-improvement discipline (Lean, Six Sigma, Theory of Constraints, standard work) by which a COO builds a durable improvement engine. (Distinct from OpEx, operating expense, the cost line.)</li>
+<li><strong>Operational resilience.</strong> The regulatory regime built on important business services, impact tolerances, and severe-but-plausible scenario testing (EU DORA [22], UK PS21/3 [23]); distinct from &quot;resilience&quot; used loosely.</li>
+<li><strong>OpEx (operating expense).</strong> The run-rate operating spend a COO is often asked to reduce, benchmarked as a share of revenue (M-02). (Distinct from Operational Excellence, the capability.)</li>
+<li><strong>OTIF (On-Time-In-Full).</strong> The share of orders delivered on time and complete (M-13, defined in Section 7) [1].</li>
+<li><strong>Perfect Order.</strong> An order delivered on time, in full, damage-free, and accurately documented; a stricter standard than OTIF (M-13) [1].</li>
+<li><strong>RACI (Responsible, Accountable, Consulted, Informed).</strong> A decision-rights matrix used to make accountability unambiguous (one accountable owner per decision).</li>
+<li><strong>RTO / RPO (Recovery Time Objective / Recovery Point Objective).</strong> Targets for how quickly a service is restored and how much data or work can be lost after disruption (M-23, defined in Section 7) [4].</li>
+<li><strong>Six Sigma.</strong> A data-driven methodology for reducing process variation and defects, often combined with Lean as Lean Six Sigma [12].</li>
+<li><strong>S&amp;OP (Sales and Operations Planning).</strong> The executive process that balances demand and supply on a rolling horizon; its financially integrated evolution is IBP [14].</li>
+<li><strong>SLA / XLA (Service-Level Agreement / Experience-Level Agreement).</strong> Committed targets for service performance (SLA) and for the experience delivered (XLA), governed across services (M-15).</li>
+<li><strong>Theory of Constraints.</strong> A management approach (Goldratt) that improves system throughput by identifying and managing the single binding constraint rather than optimizing locally [13].</li>
+<li><strong>TRIR (Total Recordable Incident Rate).</strong> A normalized rate of recordable workplace injuries and illnesses, the headline operational safety measure (M-25, defined in Section 7) [35].</li>
+</ul>
+<p>Most load-bearing citations: [1], [11], [22], [23].</p>
+<h3 id="14-references">14) References</h3>
+<p>All URLs accessed 2026-05-30. Entries marked &quot;corroborated&quot; had their official page confirmed via the official URL plus independent reputable sources on that date, because the official page blocks automated retrieval. At least half of the list is primary or official (standards bodies, regulators, official journals, peer-recognized research).</p>
+<h4 id="standards-and-frameworks-operations-quality-process-performance">Standards and frameworks (operations, quality, process, performance)</h4>
+<ul>
+<li><strong>1.</strong> ASCM, SCOR Digital Standard (SCOR DS), version 14.0 (2025). https://www.ascm.org/corporate-solutions/standards-tools/scor-ds/</li>
+<li><strong>2.</strong> APQC, Process Classification Framework (PCF), Cross-Industry version 7.4 (August 2024). https://www.apqc.org/process-frameworks</li>
+<li><strong>3.</strong> ISO, ISO 9001:2015 Quality management systems (current); ISO/FDIS 9001 at Final Draft stage, publication expected September 2026, three-year transition. https://www.iso.org/standard/62085.html and https://www.iso.org/standard/88464.html (corroborated)</li>
+<li><strong>4.</strong> ISO, ISO 22301:2019 Security and resilience, Business continuity management systems. https://www.iso.org/standard/75106.html (corroborated)</li>
+<li><strong>5.</strong> ISO, ISO 31000:2018 Risk management, Guidelines. https://www.iso.org/standard/65694.html (corroborated)</li>
+<li><strong>6.</strong> ISO, ISO 45001:2018 Occupational health and safety management systems. https://www.iso.org/standard/63787.html (corroborated)</li>
+<li><strong>7.</strong> ISO, ISO 14001:2026 Environmental management systems (4th edition, published 15 April 2026; three-year transition). https://www.iso.org/standard/14001 ; https://www.iso.org/news/2026/04/iso-14001-2026-published (corroborated)</li>
+<li><strong>8.</strong> ISO, ISO 13053:2011 Quantitative methods in process improvement, Six Sigma (Parts 1 and 2). https://www.iso.org/standard/52901.html (corroborated)</li>
+<li><strong>9.</strong> ISO, ISO 18404:2015 Quantitative methods in process improvement, Six Sigma and Lean, competencies. https://www.iso.org/standard/62405.html (corroborated)</li>
+<li><strong>10.</strong> ISO/IEC, ISO/IEC 42001:2023 Information technology, Artificial intelligence, Management system. https://www.iso.org/standard/81230.html (corroborated)</li>
+<li><strong>11.</strong> Lean Enterprise Institute, &quot;What Is Lean&quot; (Lean and the Toyota Production System). https://www.lean.org/explore-lean/what-is-lean/</li>
+<li><strong>12.</strong> ASQ (American Society for Quality), &quot;What Is Six Sigma? / Lean Six Sigma.&quot; https://asq.org/quality-resources/six-sigma</li>
+<li><strong>13.</strong> Theory of Constraints (E. Goldratt, &quot;The Goal,&quot; 1984); TOCICO. https://www.tocico.org/</li>
+<li><strong>14.</strong> Oliver Wight, Integrated Business Planning and advanced Sales and Operations Planning. https://www.oliverwight-americas.com/services/integrated-business-planning-advanced-sales-operations-planning/</li>
+<li><strong>15.</strong> R. Kaplan and D. Norton, &quot;The Balanced Scorecard: Measures That Drive Performance,&quot; Harvard Business Review, January-February 1992. https://hbr.org/1992/01/the-balanced-scorecard-measures-that-drive-performance-2</li>
+<li><strong>16.</strong> NIST Baldrige Performance Excellence Program, Baldrige Excellence Framework (2025-2026 edition; Maturity Pathways: Establishing, Developing, Maturing). https://www.nist.gov/baldrige and https://baldrigefoundation.org/what-we-do/baldrige-excellence-framework/about-baldrige-framework.html</li>
+<li><strong>17.</strong> EFQM, The EFQM Model 2025 (Direction, Execution, Results; seven criteria). https://efqm.org/the-efqm-model/</li>
+<li><strong>18.</strong> Project Management Institute, The Standard for Program Management and The Standard for Portfolio Management (4th editions, 2017). https://www.pmi.org/standards</li>
+</ul>
+<h4 id="risk-resilience-continuity-and-regulators">Risk, resilience, continuity and regulators</h4>
+<ul>
+<li><strong>19.</strong> COSO, Enterprise Risk Management, Integrating with Strategy and Performance (2017). https://www.coso.org/guidance-erm</li>
+<li><strong>20.</strong> COSO, Internal Control, Integrated Framework (2013). https://www.coso.org/guidance-on-ic</li>
+<li><strong>21.</strong> Basel Committee on Banking Supervision (BIS), Principles for Operational Resilience (March 2021). https://www.bis.org/bcbs/publ/d516.htm</li>
+<li><strong>22.</strong> EU, Digital Operational Resilience Act (EU DORA), Regulation (EU) 2022/2554; applies from 17 January 2025. ESMA. https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora</li>
+<li><strong>23.</strong> FCA, PS21/3 &quot;Building operational resilience&quot; (2021) and PRA SS1/21; important business services within impact tolerances by 31 March 2025. https://www.fca.org.uk/publications/policy-statements/ps21-3-building-operational-resilience</li>
+<li><strong>24.</strong> Bank of England / PRA / FCA, Critical Third Parties oversight regime: PRA PS16/24 and FCA PS24/16, SS6/24 (final rules 12 November 2024; effective 1 January 2025). https://www.bankofengland.co.uk/prudential-regulation/publication/2024/november/operational-resilience-critical-third-parties-to-the-uk-financial-sector-policy-statement</li>
+<li><strong>25.</strong> Bank of England / PRA / FCA, Operational incident and third-party reporting: PRA PS7/26 and FCA PS26/2 (published 18 March 2026; in force 18 March 2027). https://www.bankofengland.co.uk/prudential-regulation/publication/2026/march/operational-incident-and-third-party-reporting-policy-statement</li>
+<li><strong>26.</strong> Financial Stability Board, Format for Incident Reporting Exchange (FIRE), final report (15 April 2025). https://www.fsb.org/2025/04/format-for-incident-reporting-exchange-fire-final-report/</li>
+<li><strong>27.</strong> NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023. https://www.nist.gov/itl/ai-risk-management-framework Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference.</li>
+<li><strong>28.</strong> NIST, AI RMF Generative AI Profile (NIST AI 600-1, July 2024). https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence</li>
+<li><strong>29.</strong> Digital Omnibus AI Regulation proposal (COM/2025/836). https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then.</li>
+<li><strong>53.</strong> EU AI Act (Regulation (EU) 2024/1689). https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates would be deferred by the pending Digital Omnibus; see separate entry.</li>
+</ul>
+<h4 id="sustainability-and-ehs-operations">Sustainability and EHS operations</h4>
+<ul>
+<li><strong>30.</strong> EU, Corporate Sustainability Reporting Directive (CSRD) as amended by Omnibus I (Council adopted 24 February 2026; Official Journal 26 February 2026; revised ESRS targeted for FY2027 application). European Parliament Legislative Train. https://www.europarl.europa.eu/legislative-train/package-simplification-business/file-first-omnibus-package-on-sustainability-proposal-amending-csrd-and-csddd (corroborated)</li>
+<li><strong>31.</strong> EU, Corporate Sustainability Due Diligence Directive (CSDDD / CS3D) as amended by Omnibus I. European Commission. https://commission.europa.eu/business-economy-euro/doing-business-eu/sustainability-due-diligence-responsible-business/corporate-sustainability-due-diligence_en (corroborated)</li>
+<li><strong>32.</strong> IFRS Foundation / ISSB, IFRS S1 and IFRS S2 (issued 26 June 2023; effective annual reporting periods beginning on or after 1 January 2024). https://www.ifrs.org/news-and-events/news/2023/06/issb-issues-ifrs-s1-ifrs-s2/</li>
+<li><strong>33.</strong> UK Department for Business and Trade, UK Sustainability Reporting Standards (UK SRS S1 and S2), final versions published 25 February 2026 for voluntary use. https://www.gov.uk/government/publications/uk-sustainability-reporting-standards-uk-srs-s1-and-uk-srs-s2</li>
+<li><strong>34.</strong> GHG Protocol (WRI / WBCSD), Corporate Accounting and Reporting Standard (revision in progress). https://ghgprotocol.org/corporate-standard</li>
+<li><strong>35.</strong> US OSHA / Department of Labor, recordkeeping and incidence-rate computation (TRIR = recordable cases x 200,000 / hours worked). https://www.osha.gov/recordkeeping</li>
+<li><strong>36.</strong> EU-OSHA, OSH Framework Directive 89/391/EEC. https://osha.europa.eu/en/legislation/directives/the-osh-framework-directive/the-osh-framework-directive-introduction</li>
+<li><strong>37.</strong> EU, General Product Safety Regulation (GPSR), Regulation (EU) 2023/988; applicable from 13 December 2024. EUR-Lex. https://eur-lex.europa.eu/eli/reg/2023/988/oj</li>
+<li><strong>38.</strong> BAFA, German Supply Chain Due Diligence Act (LkSG); in force since 1 January 2023. https://www.bafa.de/EN/Supply_Chain_Act/supply_chain_act_node.html</li>
+</ul>
+<h4 id="governance-board-and-research">Governance, board and research</h4>
+<ul>
+<li><strong>39.</strong> NACD (National Association of Corporate Directors), board risk-oversight guidance (&quot;A Call to Action: Elevate Board Risk Oversight,&quot; 2024). https://www.nacdonline.org/</li>
+<li><strong>40.</strong> MIT CISR, &quot;Ten Capabilities to Accelerate Your Digital Transformation&quot; / Future Ready research (Woerner, Sebastian, Weill, 2022). https://cisr.mit.edu/publication/2022_0901_TenCapabilities_WoernerSebastianWeill</li>
+<li><strong>41.</strong> World Economic Forum, Future of Jobs Report 2025 (January 2025). https://www.weforum.org/publications/the-future-of-jobs-report-2025/ (corroborated)</li>
+</ul>
+<h4 id="research-analyst-and-benchmark-industry-surveys">Research, analyst and benchmark (industry surveys)</h4>
+<ul>
+<li><strong>42.</strong> APQC, Open Standards Benchmarking. https://www.apqc.org/resources/benchmarking/open-standards-benchmarking</li>
+<li><strong>43.</strong> The Hackett Group, process benchmarking and world-class performance (top-quartile efficiency and effectiveness). https://www.thehackettgroup.com/process-benchmarking-hackett/</li>
+<li><strong>44.</strong> Gartner, Supply Chain Top 25 (2025; announced 18 June 2025). https://www.gartner.com/en/supply-chain/research/supply-chain-top-25 (corroborated)</li>
+<li><strong>45.</strong> Deloitte, 2025 Global Business Services (GBS) Survey (14th edition; about 55% of organizations with a global GBS leader achieved over 20% average savings; about 58% on a GenAI journey). https://www.deloitte.com/us/en/services/consulting/services/shared-services-survey.html</li>
+<li><strong>46.</strong> Bain &amp; Company, operating-model and operations research (&quot;Winning Operating Models,&quot; 2014; &quot;Procurement, Redesigned for Uncertainty,&quot; July 2025). https://www.bain.com/insights/</li>
+<li><strong>47.</strong> BCG (Boston Consulting Group), &quot;If You're a Global Business, You Need a New Operating Model&quot; (October 2025). https://www.bcg.com/publications/2025/global-businesses-need-new-operating-model (corroborated)</li>
+</ul>
+<h4 id="executive-search-and-leadership-public">Executive-search and leadership (public)</h4>
+<ul>
+<li><strong>48.</strong> N. Bennett and S. A. Miles, &quot;Second in Command: The Misunderstood Role of the Chief Operating Officer,&quot; Harvard Business Review, May 2006. https://hbr.org/2006/05/second-in-command-the-misunderstood-role-of-the-chief-operating-officer</li>
+<li><strong>49.</strong> N. Bennett and S. A. Miles, &quot;Riding Shotgun: The Role of the COO,&quot; Stanford University Press (2006; later editions). https://www.sup.org/books/business/riding-shotgun-0</li>
+<li><strong>50.</strong> Korn Ferry Leadership Architect (public structure: 4 Factors, 12 Clusters, 38 Competencies). https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect</li>
+<li><strong>51.</strong> Spencer Stuart, &quot;2024 CEO Transitions&quot; (February 2025; COOs/presidents = 40% of S&amp;P 1500 CEO appointments) and &quot;Fortune 500 C-Suite Snapshot 2024.&quot; https://www.spencerstuart.com/research-and-insight/2024-ceo-transitions</li>
+<li><strong>52.</strong> Heidrick &amp; Struggles, &quot;Route to the Top 2025&quot; (April 2025) and &quot;Fintech COOs: Redefining the role for a new industry.&quot; https://www.heidrick.com/en/insights/chief-executive-officer/route-to-the-top-2025-interactive-dashboard</li>
+</ul>
+<h3 id="limitations-and-confidence-note">Limitations and Confidence Note</h3>
+<p><strong>Most defensible:</strong> the competency architecture (Sections 3, 5, 6), the KPI formulas (Section 7), and the open-standards crosswalk (Table D). These rest on primary standards verified on 2026-05-30: ASCM SCOR DS [1], APQC PCF [2], the ISO management-system standards [3] through [10], COSO [19][20], and the operational-resilience regimes [21] through [26].</p>
+<p><strong>Least defensible:</strong> the proprietary-instrument crosswalks. Table A maps to Korn Ferry's public four-factor level only and is tagged [Inferred] throughout, because the twelve clusters and thirty-eight competencies are gated [50]. Tables B and C are softer than the CIO or CISO equivalents for a structural reason: the COO role has no single published &quot;agenda,&quot; and the Bennett and Miles archetypes [48][49] describe why a COO is hired, not a competency taxonomy, so the archetype-to-competency weightings are reasoned alignments rather than documented mappings.</p>
+<p><strong>Independently verify before using with your Board, CEO, or CFO:</strong> the mid-revision items, several confirmed by corroboration because the official page blocks automated retrieval. Specifically: ISO/FDIS 9001 (publication expected September 2026) [3]; ISO 14001:2026 [7]; the 2025-2026 Baldrige edition [16]; the EU AI Act Digital Omnibus dates, which are a 7 May 2026 political agreement pending formal adoption [29][53]; and the CSRD and CSDDD Omnibus I and revised ESRS timeline [30][31]. Benchmark ranges in Section 7 are tagged [UNVERIFIED] wherever no single primary source publishes a cross-industry figure: treat those as indicative and calibrate to your sector and your own baseline before quoting them.</p>
+</section>
+</main>
+</body>
+</html>

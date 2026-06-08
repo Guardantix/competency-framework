@@ -1,0 +1,2396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The World-Class CIO Competency Framework — v1.0</title>
+<style>
+/* Restrained, print-aware board theme. Inlined at publish; the single file a future brand layer
+   replaces. System font stacks only (no web-font fetch -> self-contained + deterministic).
+   Keep this file free of literal C-NN / M-NN / [n] patterns so the anchor audit never mistakes a
+   selector for a reference token. */
+:root {
+  --ink: #1a1a1a;
+  --muted: #555;
+  --rule: #d0d0d0;
+  --accent: #2a4d69;
+  --measure: 50rem;
+}
+* { box-sizing: border-box; }
+body {
+  color: var(--ink);
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+}
+main, .cover, .toc { max-width: var(--measure); margin: 0 auto; padding: 0 1.5rem; }
+h1, h2, h3, h4, h5, h6 {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.25;
+  color: var(--accent);
+}
+.cover { text-align: center; padding-top: 4rem; padding-bottom: 3rem; border-bottom: 2px solid var(--rule); }
+.cover h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+.cover .version { color: var(--muted); font-size: 1.1rem; }
+.cover .note { color: var(--muted); font-size: 0.95rem; max-width: 36rem; margin: 1.5rem auto; }
+.cover .provenance { list-style: none; padding: 0; font-size: 0.75rem; color: var(--muted); }
+.cover .provenance code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.cover .provenance .pin { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.toc { padding-top: 2rem; padding-bottom: 1rem; }
+.toc .toc-title {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em;
+  font-size: 0.9rem;
+}
+.toc ul { list-style: none; padding-left: 1rem; }
+.toc a { color: var(--ink); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.part-title { border-bottom: 1px solid var(--rule); padding-bottom: 0.3rem; margin-top: 2.5rem; }
+.part-title .sec-span { color: var(--muted); font-weight: 400; font-size: 0.8em; }
+table { border-collapse: collapse; width: 100%; font-size: 0.85rem; margin: 1rem 0; }
+th, td { border: 1px solid var(--rule); padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+th { background: #f0f3f5; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+a { color: var(--accent); }
+@page { size: A4; margin: 2cm 1.8cm; }
+@media print {
+  .part { break-before: page; }
+  tr, h1, h2, h3 { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  .toc a, main a { text-decoration: none; color: var(--ink); }
+}
+</style>
+</head>
+<body>
+<header class="cover">
+  <h1>The World-Class CIO Competency Framework</h1>
+  <p class="version">v1.0 · 2026-05-29</p>
+  <p class="note">This framework is delivered as three parts that form one document. Competency IDs (C-…), KPI IDs (M-…), and citations ([n]) are consistent across all three parts.</p>
+  <ul class="provenance">
+    <li><code>cio-framework-part1-framework-and-crosswalks.md</code> <span class="pin">0a5cebcc90b3</span></li>
+    <li><code>cio-framework-part2-assessment-and-metrics.md</code> <span class="pin">0954ad19af4a</span></li>
+    <li><code>cio-framework-part3-plans-toolkits-references.md</code> <span class="pin">82845543cd1d</span></li>
+    <li><code>theme.css</code> <span class="pin">2e699594b196</span></li>
+  </ul>
+</header>
+<nav class="toc">
+  <p class="toc-title">Contents</p>
+  <ul>
+    <li><a href="#part-1">Part 1 of 3 — Framework and Crosswalks</a>
+      <ul>
+        <li><a href="#1-cover-and-snapshot">1) Cover and Snapshot</a></li>
+        <li><a href="#2-executive-summary">2) Executive Summary</a></li>
+        <li><a href="#3-cio-competency-framework">3) CIO Competency Framework</a></li>
+        <li><a href="#4-crosswalk-tables">4) Crosswalk Tables</a></li>
+      </ul>
+    </li>
+    <li><a href="#part-2">Part 2 of 3 — Assessment and Metrics</a>
+      <ul>
+        <li><a href="#5-assessment-rubric-and-self-diagnostics">5) Assessment Rubric and Self-Diagnostics</a></li>
+        <li><a href="#6-interview-and-reflection-question-bank">6) Interview and Reflection Question Bank</a></li>
+        <li><a href="#7-kpi-okr-and-formulas-library">7) KPI/OKR and Formulas Library</a></li>
+      </ul>
+    </li>
+    <li><a href="#part-3">Part 3 of 3 — Plans Toolkits References</a>
+      <ul>
+        <li><a href="#8-90-180-day-capability-plan">8) 90/180-Day Capability Plan</a></li>
+        <li><a href="#9-operating-model-patterns-and-benchmarks">9) Operating Model Patterns and Benchmarks</a></li>
+        <li><a href="#10-sector-and-geography-modifiers">10) Sector and Geography Modifiers</a></li>
+        <li><a href="#11-board-and-executive-engagement-toolkit">11) Board and Executive Engagement Toolkit</a></li>
+        <li><a href="#12-failure-modes-and-anti-patterns">12) Failure Modes and Anti-Patterns</a></li>
+        <li><a href="#13-glossary-and-abbreviations">13) Glossary and Abbreviations</a></li>
+        <li><a href="#14-references">14) References</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+<main>
+<section class="part" id="part-1">
+<h2 class="part-title">Part 1 of 3 — Framework and Crosswalks <span class="sec-span">Sections 1–4</span></h2>
+<h3 id="1-cover-and-snapshot">1) Cover and Snapshot</h3>
+<p><strong>The World-Class CIO Competency Framework</strong>
+Version v1.0. Date 2026-05-29.</p>
+<p>A structured self-assessment and development instrument for a sitting CIO, built for alignment with the CEO, Board, CFO, and CHRO. It defines fourteen competencies across four domains (C-01 to C-14), references a locked metric registry (M-01 to M-31), and grades proficiency by observable outcomes rather than adjectives.</p>
+<h4 id="what-world-class-cio-means">What &quot;world-class CIO&quot; means</h4>
+<ul>
+<li>Runs technology as a business: every major commitment carries a value case, and benefits are proven against it (C-02; M-03 benefits realization, lagging).</li>
+<li>Co-owns enterprise strategy rather than taking orders: the technology roadmap is set with business leaders and the Board and shapes where the company competes (C-01, C-04).</li>
+<li>Converts digital and AI ambition into realized revenue or cost outcomes, moving initiatives out of pilot purgatory into production value (C-03; M-07, M-08, M-09).</li>
+<li>Delivers as a continuous product-and-platform engine with measured throughput and reliability, not a queue of projects (C-09; DORA (DevOps, Four Keys) metrics M-15 to M-18).</li>
+<li>Governs risk, resilience, and compliance as a peer of the CISO and the regulators, so audits, incidents, and recovery are managed, not feared (C-12, C-13).</li>
+<li>Builds the workforce, leadership bench, and culture the operating model needs, with successors ready and critical skills covered (C-14; M-30 succession coverage, leading).</li>
+<li>Holds executive trust earned through credible delivery and a clear value narrative, measured rather than assumed (C-04; M-31 business-partner satisfaction, lagging).</li>
+</ul>
+<h4 id="differentiators-what-great-looks-like-versus-the-median">Differentiators: what great looks like versus the median</h4>
+<p>Each line is an observable signal, top-decile versus typical, not a trait.</p>
+<ol>
+<li><strong>Value proven, not promised.</strong> Reports realized benefits against approved business cases each cycle (M-03); the median reports activity and spend with no trace back to the case.</li>
+<li><strong>Digital and AI initiatives that land.</strong> A majority of initiatives meet or exceed predefined business targets (M-08); the cross-industry benchmark sits near 48 percent, so clearing that bar consistently is the differentiator [37].</li>
+<li><strong>Digital revenue visible in the P&amp;L.</strong> Digital channels, products, or models contribute a rising, board-reported share of revenue (M-07); the median cannot separate digital revenue from the rest.</li>
+<li><strong>Elite delivery throughput and stability.</strong> Lead time (M-16) and deployment frequency (M-15) sit in the upper tier while change failure rate (M-17) and recovery time (M-18) stay low; roughly 19 percent of teams reached the elite tier in 2024, so sustained elite performance is rare and visible [9].</li>
+<li><strong>Reliability the Board can read.</strong> Critical-service availability holds to a top-quartile target with a standing reliability report (M-20, lagging); the median surfaces reliability only after a major incident.</li>
+<li><strong>Cost-to-value transparency.</strong> Spend is mapped to outcomes via TBM and FinOps, with unit cost and cloud waste actively driven down (M-01, M-05, M-06); self-reported cloud waste runs in the high-twenties-percent range industry-wide, so a measurably lower figure is the signal [42][49].</li>
+<li><strong>An estate that gets simpler.</strong> Applications are retired and consolidated on a published cadence and technical debt is burned down on plan (M-10, M-11); the median estate grows and ages.</li>
+<li><strong>Stakeholder trust, measured.</strong> Business-partner satisfaction or IT NPS is tracked and rising (M-31); the median relies on anecdote and the last escalation.</li>
+<li><strong>Strategic mandate, recognized.</strong> Peers and the Board treat the CIO as a business leader shaping outcomes; in current survey data a minority of CIOs are seen this way, so the recognition itself is the signal [46].</li>
+<li><strong>Talent depth that holds.</strong> Critical roles have ready successors and engagement is high with low regretted attrition (M-29, M-30); the median runs on key-person risk.</li>
+<li><strong>Resilience that is exercised.</strong> Recovery-time and recovery-point objectives are met and tested (M-27) and audit and regulatory findings close on time (M-26); the median discovers gaps during the event or the audit.</li>
+<li><strong>Above-peer enterprise performance.</strong> Firms that complete genuine digital-business transformation show revenue growth and net margins materially above their industry average, on the order of 17 and 14 percentage points in MIT CISR research [20]; the world-class CIO is a primary engine of that gap.</li>
+</ol>
+<h3 id="2-executive-summary">2) Executive Summary</h3>
+<h4 id="key-findings">Key findings</h4>
+<ul>
+<li>The role has split into run-the-business and transform-the-business mandates, and competency weightings shift with it; the framework flags those shifts per competency rather than assuming one posture.</li>
+<li>Execution, not ambition, is the binding constraint. With roughly 48 percent of digital initiatives meeting or exceeding targets across the market [37], the differentiator is a disciplined value chain from business case to realized benefit (C-01, C-02, C-03; M-03, M-08).</li>
+<li>Delivery performance is now a leadership metric, not an engineering one. The DORA (DevOps, Four Keys) measures (M-15 to M-18) and reliability (M-20) belong on the Board page, and only about 19 percent of teams reach the elite tier [9].</li>
+<li>Cost-to-value transparency is table stakes for credibility. TBM plus FinOps connect spend to outcomes and expose waste (M-01, M-02, M-05, M-06); cloud waste in the high-twenties-percent range is common, so disciplined optimization shows [42][49].</li>
+<li>The CIO increasingly owns AI enablement with the CDO or CAIO, including AI governance coverage (M-14), making C-08 and C-13 fast-rising competencies.</li>
+<li>Trust is an outcome you can measure. Business-partner satisfaction (M-31) and the share of CIOs recognized as strategic business leaders [46] track whether IT has moved from order-taker to partner (C-04).</li>
+<li>Talent and operating-model maturity gate everything else. Without ready successors, covered critical skills (M-30), and an operating model matched to the mandate, the other competencies cannot compound (C-09, C-14).</li>
+<li>Security and resilience are governance and partnership competencies, referenced through NIST CSF 2.0 and ISO/IEC 27001:2022 with the CISO as peer or report, not re-derived as the spine of the role (C-12).</li>
+</ul>
+<h4 id="what-changes-across-scale-operating-model-and-mandate">What changes across scale, operating model, and mandate</h4>
+<p>Across <strong>scale</strong>, mid-market CIOs run leaner portfolios, broader personal spans, and benchmarks toward the higher end of IT-spend-as-percent-of-revenue ranges, while Fortune 500 CIOs manage federation, decision rights, and concentration risk at far greater complexity; benchmarks are therefore given as ranges, not points. Across <strong>operating model</strong>, the centralized pattern optimizes control and standards, the business-unit-aligned pattern optimizes local responsiveness, the federated pattern balances the two, and the product-and-platform pattern optimizes flow and ownership; each shifts the RACI, spans and layers, and the weighting of C-09. Across <strong>mandate</strong>, a run-the-business tilt raises reliability, cost, and service competencies (C-06, C-10, C-12), while a transform-the-business tilt raises strategy, digital, data and AI, and delivery-operating-model competencies (C-01, C-03, C-08, C-09); most CIOs sit on a spread, and the rubric is meant to be re-weighted to match.</p>
+<h4 id="scope-assumptions-adjustable-defaults">Scope assumptions (adjustable defaults)</h4>
+<p>The commissioning CIO did not specify industry, scale, operating model, or mandate, so this framework runs on documented defaults that the reader should adjust to their context:</p>
+<ul>
+<li><strong>Industry: agnostic.</strong> General and cross-industry; sector-specific tightening lives only in Section 10.</li>
+<li><strong>Scale: agnostic.</strong> Benchmarks are presented as ranges spanning mid-market to Fortune 500, not single figures.</li>
+<li><strong>Operating model: all four covered.</strong> Centralized, federated, business-unit-aligned, and product-and-platform, with federated/hybrid as the reference default where one is needed.</li>
+<li><strong>Mandate: balanced.</strong> A balanced run-the-business and transform-the-business posture, with per-competency notes where the weighting shifts.</li>
+</ul>
+<p>Treat each as a dial: set your industry, scale, operating model, and mandate, then re-weight the rubric in Section 5 accordingly.</p>
+<p>Failure modes, previewed here and detailed in Section 12, are: keep-the-lights-on with no business value, order-taker IT, big-bang transformation or ERP failure, shadow IT and ungoverned SaaS sprawl, project-centric delivery, AI pilot purgatory, and a misaligned operating model.</p>
+<h3 id="3-cio-competency-framework">3) CIO Competency Framework</h3>
+<p>Domain A (Business Leadership and Value) covers how the CIO sets technology direction, runs IT as an investment portfolio, drives digital growth, and commands the executive room. Domain B (Technology and Architecture) covers the engineering substance behind that direction: the reference architecture, the cloud and platform foundation, the application estate, and the data and AI capability. Together they separate CIOs who can articulate intent from those who can also build the machine that delivers it.</p>
+<p>A boundary worth stating up front: C-01 owns the &quot;where and why&quot; (the technology vision, the sequenced roadmap, the named bets), while C-03 owns the &quot;build and prove&quot; (executing new digital business models and running the experimentation portfolio that converts pilots into realized outcomes). Setting the roadmap is C-01; graduating a funded experiment into scaled revenue or cost benefit is C-03.</p>
+<hr />
+<h4 id="domain-a-business-leadership-and-value">Domain A: Business Leadership and Value</h4>
+<h5 id="c-01-enterprise-technology-strategy-and-roadmapping">C-01 Enterprise Technology Strategy and Roadmapping</h5>
+<p><strong>Definition.</strong> Translates enterprise strategy into a coherent, sequenced technology vision, roadmap, and set of bets owned with the business, not for it. This competency governs the &quot;where and why,&quot; not the build (see C-03). Weighting: balanced, tilting transform-the-business for bets and digital strategy.</p>
+<p><strong>Proficiency levels</strong></p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Maintains a 12-month roadmap mapped to stated business objectives; can name the sponsoring strategy behind each initiative; refreshes the roadmap on a fixed cadence rather than ad hoc.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Runs a multi-horizon roadmap (now, next, later) with explicit sequencing logic and dependency mapping; defers or kills initiatives that lose strategic fit and states the diagnosis behind the call [37].</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Frames 3-5 named technology bets with predefined success criteria and review gates; uses MIT CISR operating-model and pathway logic [20] to align the roadmap to enterprise strategy; the roadmap survives a CFO challenge on opportunity cost.</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>Sets a technology strategy the board adopts as enterprise strategy, not an IT annex; reallocates capital across horizons as bets pay off or fail; analysts and peers cite the firm's technology stance as a market signal [37][45].</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> Board-endorsed strategy with an explicit point of view; roadmap traceability matrix linking every funded initiative to a business objective; documented bet theses with success criteria and post-review verdicts; CEO and chair referencing the strategy in off-sites; analyst commentary on the firm's technology posture; the rising share of CIOs reporting a primarily strategic remit as context [46].</p>
+<p><strong>KPIs / OKRs.</strong> Reference these locked IDs (formulas live in Section 7; never redefined here): M-01 IT spend as % of revenue (lagging; is direction-setting disciplined against cost intensity), M-08 Digital and AI initiative success rate (lagging; do the chosen bets meet target outcomes), M-07 Digital revenue contribution (lagging; the strategy's growth payoff over time), M-03 Benefits realization rate (lagging; did approved strategic cases deliver).</p>
+<p><strong>Anti-patterns.</strong> A roadmap that is a backlog in disguise, with no sequencing logic or kill criteria. Technology bets with no falsifiable success criteria, so none can ever be judged wrong. A strategy refreshed annually as a slide ritual while quarterly capital allocation ignores it.</p>
+<p><strong>Practice drill (30-60 days).</strong> Take your three largest funded initiatives and write a one-page bet thesis for each: the strategic objective served, the falsifiable success criterion, the review date, and the evidence that would make you stop. Walk all three past your CFO and capture the objections.</p>
+<p><strong>Try this next week:</strong> Pull your funded-initiative list and flag every item that cannot name the strategic objective it serves; that traceability gap is where strategy and roadmap have drifted apart.</p>
+<hr />
+<h5 id="c-02-it-financial-management-and-value-realization">C-02 IT Financial Management and Value Realization</h5>
+<p><strong>Definition.</strong> Runs technology as an investment portfolio with transparent cost-to-value, using TBM [7] and FinOps [8] to connect spend to business outcomes and to prove benefits against approved cases. Weighting: cost-discipline metrics tilt run-the-business; value tilts transform-the-business.</p>
+<p><strong>Proficiency levels</strong></p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Produces a service-level cost view using a TBM taxonomy [7]; tracks budget to actuals; reports unit cost for at least the top cost-driving services.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Manages the run, grow, and transform spend mix as a steering lever, not an outcome; applies FinOps practice [8] to cloud spend with showback to consuming teams; defends unit-cost trends against external benchmarks [48].</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Operates benefits realization as a closed loop: every approved business case has a named owner and a post-implementation review against benefit targets; reallocates from underperforming investments mid-cycle; drives down cloud waste with FinOps [49].</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>The CFO treats the technology portfolio as a board-grade capital portfolio; cost-to-serve falls year over year while transform capacity rises; benefits realization is trusted enough to gate future funding.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> Service cost transparency report with unit-cost trends; run, grow, and transform mix tracked against a stated target; benefits realization register with post-implementation verdicts; FinOps showback or chargeback with a falling waste figure; CFO attestation that technology spend is among the most transparent in the enterprise; clean audit of capital-versus-operating treatment.</p>
+<p><strong>KPIs / OKRs.</strong> Reference these locked IDs (see Section 7): M-01 IT spend as % of revenue (lagging; headline cost intensity), M-02 Run/Grow/Transform spend mix (lagging; the deliberate portfolio balance), M-03 Benefits realization rate (lagging; did approved cases hit benefits), M-05 Unit cost / cost-per-transaction (leading; early signal of efficiency), M-06 Cloud cost efficiency, waste % (leading; FinOps discipline). Cross-reference Section 9 for budget benchmarks.</p>
+<p><strong>Anti-patterns.</strong> Declaring victory at go-live and never measuring whether the business case benefits materialized. Treating the run, grow, and transform mix as a number you report rather than a lever you set. Cloud cost reported as a single opaque line with no showback, so no consuming team owns its consumption.</p>
+<p><strong>Practice drill (30-60 days).</strong> Select five business cases approved 6-18 months ago and run a benefits post-mortem against their stated targets. Publish the hit-and-miss verdict to the steering committee and propose one reallocation away from a misser.</p>
+<p><strong>Try this next week:</strong> Ask for the run, grow, and transform split of this year's spend; if no one can state the deliberate target behind it, you have found your first financial-management gap.</p>
+<hr />
+<h5 id="c-03-digital-transformation-and-innovation">C-03 Digital Transformation and Innovation</h5>
+<p><strong>Definition.</strong> Builds and governs an innovation and digital-business portfolio (new models, experimentation, emerging-tech and AI adoption) that converts pilots into realized revenue or cost outcomes. This is the &quot;build and prove&quot; counterpart to C-01's direction-setting. Weighting: strongly transform-the-business.</p>
+<p><strong>Proficiency levels</strong></p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Runs time-boxed experiments with explicit hypotheses and kill criteria; ships at least one digital product increment per quarter; tracks which pilots met their predefined target outcomes.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Operates a staged innovation funnel (explore, validate, scale) with funding gates; retires experiments that fail validation without sunk-cost drag; reports pilot-to-production conversion to the steering committee.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Converts a measurable share of funded experiments into scaled production; builds new digital revenue lines, not just internal efficiencies; partners with business units so the P&amp;L owner co-signs each scale decision [20][47].</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>Digital products contribute a material and growing share of enterprise revenue; the innovation operating model is repeatable and externally benchmarked [37]; the firm crosses from pilots to mainstream on at least one new digital business.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> Experiment portfolio dashboard with hypotheses, gates, and graduation verdicts; digital product launches with adoption and revenue data; pipeline conversion reporting; P&amp;L owners attesting to digital revenue contribution; case studies of experiments both scaled and deliberately killed.</p>
+<p><strong>KPIs / OKRs.</strong> Reference these locked IDs (see Section 7): M-07 Digital revenue contribution (lagging; the business outcome of transformation), M-08 Digital and AI initiative success rate (lagging; do initiatives meet predefined targets), M-09 Innovation pipeline conversion (leading; share of funded experiments reaching production with measured value), M-03 Benefits realization rate (lagging; realized benefits versus the case made to fund the work).</p>
+<p><strong>Anti-patterns.</strong> An innovation lab that generates demos and prototypes but graduates nothing to production (theatre over throughput). No kill criteria, so failed experiments persist as zombie projects consuming funding. Counting internal efficiency pilots as digital-revenue innovation, inflating the story to the board.</p>
+<p><strong>Practice drill (30-60 days).</strong> Force-rank every active experiment against its own success criterion. Kill the bottom two outright, redirect their funding to the top one, and set an explicit dated graduation gate for the survivors.</p>
+<p><strong>Try this next week:</strong> Pick one stalled prototype and either set it a dated scale-or-kill gate or end it; ambiguity is the enemy of pipeline conversion.</p>
+<hr />
+<h5 id="c-04-stakeholder-influence-and-executive-communication">C-04 Stakeholder Influence and Executive Communication</h5>
+<p><strong>Definition.</strong> Earns trust and shapes decisions across the board, CEO, CFO, business-unit leaders, and customers through narrative, demand management, and credible delivery, turning IT from order-taker to partner. Board engagement mechanics are detailed in Section 11 (cross-reference, do not duplicate). Weighting: balanced, foundational to both mandates.</p>
+<p><strong>Proficiency levels</strong></p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Tailors messages to the audience; runs structured stakeholder updates; translates technical status into business impact without jargon.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Lands board-grade narratives that drive a decision in the room, not just an FYI; manages a named stakeholder map with a relationship cadence; recovers trust deliberately after a setback.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Is consulted on enterprise decisions beyond technology; reframes contentious trade-offs (risk versus speed, build versus buy) so peers reach consensus; measured business-partner satisfaction rises over successive cycles [44][45].</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>Holds informal proposal and veto power at board level on strategic questions; is the executive peers route disputes through; business advocacy for IT is top-quartile and durable across leadership changes.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> Board materials that prompt decisions, with minutes recording the decision; business-partner satisfaction and NPS trends; 360 feedback from CEO, CFO, and business peers; documented instances of the CIO reframing a stalled decision to consensus; invitations to lead non-technology enterprise initiatives.</p>
+<p><strong>KPIs / OKRs.</strong> Reference these locked IDs (see Section 7): M-31 Business-partner satisfaction, IT NPS (lagging; the direct trust signal), M-03 Benefits realization rate (lagging; supporting proxy, delivery credibility earns trust), M-08 Digital and AI initiative success rate (lagging; supporting proxy), M-21 SLA / XLA attainment (lagging; supporting proxy, experience underpins advocacy), M-24 Vendor performance attainment (lagging; supporting proxy, partner delivery reflects on IT). Per the registry, M-31 is the direct signal and the rest are proxies.</p>
+<p><strong>Anti-patterns.</strong> Briefing the board in system and project language so directors disengage and defer. Confusing volume of updates with influence: many reports, few decisions moved. Surfacing bad news late or pre-spun, which is the fastest way to forfeit the trust this competency exists to build.</p>
+<p><strong>Practice drill (30-60 days).</strong> Before your next board or executive session, write the single decision you want made and the one-sentence business case for it, then design the whole pack backward from that ask. Afterward, log whether the decision was actually made.</p>
+<p><strong>Try this next week:</strong> Rewrite your next status update to lead with the business outcome and the decision required, and cut every sentence a non-technical director would skip.</p>
+<hr />
+<h4 id="domain-b-technology-and-architecture">Domain B: Technology and Architecture</h4>
+<h5 id="c-05-enterprise-and-solution-architecture">C-05 Enterprise and Solution Architecture</h5>
+<p><strong>Definition.</strong> Sets architecture standards, interoperability, and platform strategy (TOGAF-informed [5]) and governs technical debt so the estate stays coherent, secure, and changeable, while enabling rather than blocking delivery. Weighting: balanced; debt management tilts run-the-business, platform strategy tilts transform-the-business.</p>
+<p><strong>Proficiency levels</strong></p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Maintains reference architectures and standards (TOGAF-aligned [5]); reviews major solutions for conformance; documents current and target state with a transition plan.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Runs lightweight, fast architecture governance that raises conformance without becoming a delivery bottleneck; quantifies technical debt and tracks a remediation burn-down; enforces standards through paved-path defaults, not gatekeeping alone.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Architecture choices demonstrably increase delivery speed and reduce integration cost; debt is managed to a deliberate ceiling tied to value at risk [40]; the reference architecture anticipates the strategic shifts set in C-01.</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>The architecture is a durable competitive asset: new capabilities compose from existing building blocks at low marginal cost; conformance is high without heavy policing because the easy path is the compliant path.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> Current-state and target-state architecture with a transition plan; standards conformance trend; technical debt register with a remediation burn-down; architecture decision records; reuse metrics showing capabilities composed from existing components; delivery teams citing architecture as an accelerant.</p>
+<p><strong>KPIs / OKRs.</strong> Reference these locked IDs (see Section 7): M-10 Application rationalization rate (lagging; estate simplification enabled by target architecture), M-11 Technical debt remediation (leading; progress reducing prioritized debt), M-12 Target-platform migration progress (leading; movement to the target state), M-08 Digital and AI initiative success rate (lagging; architecture's enabling effect on initiative outcomes).</p>
+<p><strong>Anti-patterns.</strong> Ivory-tower architecture: elaborate target-state diagrams no delivery team uses. Governance as a gate that delays releases without measurably improving outcomes. Letting technical debt accrue invisibly with no register and no ceiling, so it surfaces only as outage or cost.</p>
+<p><strong>Practice drill (30-60 days).</strong> Instrument one paved path: pick a common solution pattern, make the compliant choice the default and easiest option, and measure conformance before and after against the prior gate-based approach.</p>
+<p><strong>Try this next week:</strong> Ask whether technical debt is quantified anywhere; if there is no register tied to value at risk, stand up a one-page version for your top three systems.</p>
+<hr />
+<h5 id="c-06-infrastructure-cloud-and-platform-engineering">C-06 Infrastructure, Cloud and Platform Engineering</h5>
+<p><strong>Definition.</strong> Delivers resilient, cost-efficient hybrid and multi-cloud infrastructure with infrastructure-as-code, site-reliability practice, and internal platform engineering, infrastructure as a product for delivery teams. Weighting: tilts run-the-business for reliability and cost; platform engineering enables transform-the-business.</p>
+<p><strong>Proficiency levels</strong></p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Operates governed landing zones and infrastructure-as-code; meets availability targets for tier-1 services; tracks cloud spend against budget.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Runs an internal platform as a product with self-service provisioning; applies FinOps [8] so cloud spend tracks utilization and workload value; uses site-reliability practice to hold availability under load.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Platform engineering measurably lifts delivery throughput and reliability at once; cloud cost efficiency improves while scale grows; resilience patterns are engineered in, so availability holds through real incidents.</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>The platform is a force multiplier: new services reach production on paved paths in days with reliability and cost guardrails inherited by default; infrastructure economics and reliability are both top-quartile and improving.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> Landing-zone and paved-path catalog with adoption rates; availability dashboards against targets; cloud cost efficiency and utilization trends; target-platform migration progress; platform NPS from delivery teams; evidence that new services inherit security and cost guardrails by default.</p>
+<p><strong>KPIs / OKRs.</strong> Reference these locked IDs (see Section 7): M-05 Unit cost / cost-per-transaction (leading; infrastructure efficiency per unit of work), M-06 Cloud cost efficiency, waste % (leading; FinOps discipline on cloud spend), M-12 Target-platform migration progress (leading; share of workloads on the target platform), M-20 Service availability (lagging; reliability headline for tier-1 services). Day-to-day service management, incident, and recovery operations are owned by C-10; this competency owns the engineered foundation beneath them.</p>
+<p><strong>Anti-patterns.</strong> Lift-and-shift to cloud with no operating-model change, importing data-center habits and cost. A platform team that builds tools no one adopts because self-service is harder than raising a ticket. Optimizing cost so aggressively that reliability and security guardrails are stripped, trading outage risk for a lower bill.</p>
+<p><strong>Practice drill (30-60 days).</strong> Pick your most-requested infrastructure change and convert it to a self-service paved path with guardrails baked in. Measure provisioning lead time and cloud waste before and after.</p>
+<p><strong>Try this next week:</strong> Review whether new workloads inherit cost and security guardrails automatically or bolt them on later; the gap is where efficiency and reliability quietly erode.</p>
+<hr />
+<h5 id="c-07-application-portfolio-management-and-modernization">C-07 Application Portfolio Management and Modernization</h5>
+<p><strong>Definition.</strong> Rationalizes and modernizes the application and core-systems estate (ERP, legacy, SaaS) to cut cost and risk while raising business fit, so the estate gets simpler, safer, and cheaper to run over time. Weighting: balanced; modernization tilts transform-the-business.</p>
+<p><strong>Proficiency levels</strong></p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Maintains an application inventory with business value, cost, and technical health; identifies redundant and aging applications; tracks legacy and end-of-life exposure.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Runs a rationalization program with a retirement pipeline (the classic retain, retire, re-platform, re-architect choices); sets a modernization throughput target and reports against it [47].</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Reduces redundant and end-of-life applications year over year while holding or cutting estate cost; sequences modernization by value and risk, not by loudest sponsor; estate technical debt trends down [40].</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>The estate is materially smaller, younger, and cheaper than peers of comparable scale; modernization is steady funded throughput rather than crisis-driven rip-and-replace; end-of-life exposure is held near zero by design.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> Application portfolio register with value, cost, and health; rationalization roadmap with a retirement pipeline; modernization throughput and end-of-life exposure trends; decommissioning log with realized run-cost savings; reduced technical debt attributable to estate work.</p>
+<p><strong>KPIs / OKRs.</strong> Reference these locked IDs (see Section 7): M-10 Application rationalization rate (lagging; share of estate retired, consolidated, or replaced), M-11 Technical debt remediation (leading; debt burned down across the estate), M-01 IT spend as % of revenue (lagging; estate cost intensity the work should reduce), M-12 Target-platform migration progress (leading; modernization movement to target platforms).</p>
+<p><strong>Anti-patterns.</strong> Endless modernization in flight with nothing decommissioned, so the estate grows and cost compounds. Modernizing the easy, low-value applications for quick wins while the risky end-of-life core is untouched. No retirement pipeline, so every legacy system is debated case by case under sponsor pressure.</p>
+<p><strong>Practice drill (30-60 days).</strong> Identify three redundant or end-of-life applications and drive at least one to a committed decommission date with a named owner. Document the run-cost and risk reduction the retirement delivers.</p>
+<p><strong>Try this next week:</strong> Pull the share of your estate on unsupported or end-of-life technology; if that exposure number is not known, that is the first gap to close.</p>
+<hr />
+<h5 id="c-08-data-analytics-and-ai-enablement">C-08 Data, Analytics and AI Enablement</h5>
+<p><strong>Definition.</strong> Builds the governed data foundation and analytics and AI capability (data management, AI strategy, model and AI risk) in partnership with the CDO and CAIO, so the enterprise can act on data responsibly and turn it into realized value. AI regulatory obligations are cross-referenced to C-13 and Section 10. Weighting: strongly transform-the-business; the governance component is balanced.</p>
+<p><strong>Proficiency levels</strong></p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Operates data governance and quality management for key domains (DAMA-aligned [10]); deploys analytics and AI use cases; measures data quality for critical domains.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Assesses and lifts data management maturity systematically [11]; shortens the path from validated model to production; brings AI use cases under formal governance aligned to NIST AI RMF [14] and ISO/IEC 42001 [16].</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Deployed AI and analytics use cases deliver measured business value, not just accuracy; AI governance coverage approaches full across material use cases; data and AI risk is managed without throttling delivery [15].</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>Data is a governed, trusted enterprise asset that compounds in value; AI is deployed at scale with value and risk both managed; full governance coverage is achieved with governance acting as an enabler of speed, not a brake.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence signals.</strong> Data governance operating model with domain ownership; data quality and governance maturity trend for critical domains; AI use-case value register with realized benefits; AI governance inventory and coverage by risk tier; clean outcomes on AI-related audits or regulatory reviews.</p>
+<p><strong>KPIs / OKRs.</strong> Reference these locked IDs (see Section 7): M-13 Data quality and governance maturity (leading; trust in the data foundation), M-14 AI governance coverage (leading; share of AI use cases under formal oversight), M-08 Digital and AI initiative success rate (lagging; do AI and analytics initiatives meet target outcomes), M-07 Digital revenue contribution (lagging; data and AI translated into business growth).</p>
+<p><strong>Anti-patterns.</strong> AI pilots reported on model accuracy with no line to business value, so the board cannot tell which use cases pay. Governance bolted on after deployment, leaving material AI systems outside oversight until an incident or audit. Treating data quality as a project that ends, rather than a maturity that must be sustained for critical domains.</p>
+<p><strong>Practice drill (30-60 days).</strong> Take your three most-cited AI or analytics use cases and attach a realized-value figure to each, validated by the business owner. Where value cannot be evidenced, mark the use case for review.</p>
+<p><strong>Try this next week:</strong> Inventory your AI use cases and mark which are under formal governance; the uncovered share is your AI governance coverage baseline and likely your largest near-term risk.</p>
+<h4 id="domains-c-and-d-delivery-operations-sourcing-governance-risk-and-people">Domains C and D: Delivery, Operations, Sourcing, Governance, Risk and People</h4>
+<p>Domain C (Delivery, Operations and Sourcing) covers how technology actually ships, runs,
+and is supplied: the delivery engine and engineering culture (C-09), the service that
+keeps the enterprise running (C-10), and the partner ecosystem that extends internal
+capacity (C-11). Domain D (Risk, Governance and People) covers the guardrails and the
+human system: protecting and steadying the enterprise (C-12), holding decision rights and
+regulatory posture (C-13), and building the workforce that delivers everything else
+(C-14). Together these six competencies turn strategy and architecture into dependable,
+governed, well-staffed execution.</p>
+<p>KPIs are referenced by ID with a leading or lagging note; formulas live in Section 7 and
+are never restated here. Operating-model pattern detail, spans, layers, and benchmarks
+live in Section 9; the regulation catalogue lives in Section 10; both are cross-referenced
+rather than repeated.</p>
+<hr />
+<h5 id="c-09-delivery-operating-model-and-engineering-culture">C-09 Delivery Operating Model and Engineering Culture</h5>
+<p>Definition: shape how IT is organized and delivers (the shift from project and
+plan-build-run toward product and platform), agile and DevOps practice, and the
+engineering culture that lifts throughput and quality. Two views coexist and a world-class
+CIO chooses by context rather than dogma: the project and plan-build-run view (temporary
+funding, fixed scope, work handed across plan, build, and run teams) and the product
+operating model view (durable, funded teams that plan, build, and run their own slice).
+State both, and the practical implication: projects suit bounded, one-time change, while a
+product model suits long-lived capabilities where flow and ownership compound. Scaled-delivery
+frameworks such as SAFe [12] and PMI Disciplined Agile [13] offer portfolio and product
+structures to adapt selectively rather than adopt wholesale.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Runs team-level agile or Kanban with visible work-in-progress limits; reports the DORA (DevOps, Four Keys) metrics [9] for owned teams and can state each definition; removes obvious bottlenecks in a single team's flow.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Stands up durable product teams with stable funding and explicit ownership; introduces trunk-based development and CI/CD; uses DORA (DevOps, Four Keys) trends [9] to target the next constraint and retires at least one cross-team handoff per quarter.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Migrates the parts of the estate that fit from a project to a product operating model; aligns funding, architecture, and team topology (stream-aligned and platform teams); stands up platform engineering that measurably lowers team cognitive load; sustains elite DORA (DevOps, Four Keys) bands [9] across portfolios.</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>The operating model is a stated competitive advantage and a talent draw; teams self-improve without central push; funding is governed by outcomes rather than output; the project versus product choice is made deliberately per initiative with evidence. Pattern trade-offs and benchmarks: see Section 9.</td>
+</tr>
+</tbody>
+</table>
+<p>Evidence signals: team-topology map, funding-model documentation, CI/CD adoption rate, a
+working internal developer platform, value-stream maps, and live DORA (DevOps, Four Keys)
+dashboards [9].</p>
+<p>KPIs/OKRs: M-15 deployment frequency (leading), M-16 lead time for changes (leading), M-19
+flow efficiency and throughput (leading), M-17 change failure rate (lagging), M-18
+failed-deployment recovery time (lagging). An OKR pattern: raise M-15 and M-16 while
+holding M-17 inside target, so speed does not buy instability.
+Load-bearing citations: DORA (DevOps, Four Keys) Accelerate State of DevOps 2024, Google
+Cloud, 2024, accessed 2026-05-29 [9].</p>
+<p>Anti-patterns: relabeling projects as &quot;products&quot; while leaving funding and ownership
+unchanged; using the DORA (DevOps, Four Keys) metrics [9] as individual performance
+targets, which invites gaming; running a permanent &quot;transformation&quot; with no defined end
+state.</p>
+<p>Practice drill (30 to 60 days): pick one value stream, instrument the four keys weekly,
+hold a fortnightly flow review, and remove one handoff per cycle.</p>
+<p>Try this next week: trace one product's funding to a business outcome and pick a single
+approval gate you can remove.</p>
+<hr />
+<h5 id="c-10-it-service-management-and-operational-excellence">C-10 IT Service Management and Operational Excellence</h5>
+<p>Definition: run services reliably at a defined experience level (ITIL incident, problem,
+and change practices [1], aligned to ISO/IEC 20000-1 [4]) with strong availability, fast
+recovery, and both service-level and experience-level agreements. This competency weights
+heavily toward run-the-business.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Operates incident, request, and change practices per ITIL 4 [1]; meets baseline SLAs; maintains a configuration record for critical services.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Uses problem management to retire recurring incidents; adds experience-level agreements alongside SLAs; raises change success through change enablement; introduces service-level objectives and error-budget thinking (the SRE bridge to C-09).</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Runs a service management system aligned to ISO/IEC 20000-1 [4]; operates proactively with observability and selective automation of detection and remediation; rehearses major-incident command; a continual-improvement register drives measurable availability and recovery gains.</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>Services anticipate demand; self-healing and automated remediation are routine; experience-led agreements tie to business outcomes; unit cost of operations falls while availability holds top-quartile, evidenced in a board-visible reliability report.</td>
+</tr>
+</tbody>
+</table>
+<p>Evidence signals: service catalog, SLA and experience-level reports, problem records with
+confirmed elimination, configuration accuracy checks, blameless post-incident reviews, and
+availability and recovery trend lines.</p>
+<p>KPIs/OKRs: M-20 service availability (lagging), M-21 SLA and XLA attainment (lagging), M-22
+major incident rate and MTTR (lagging), M-23 ITSM change success rate (lagging). Because
+all four are lagging, pair them with a leading operational counter (for example detection
+lead time) inside the team's own OKRs.
+Load-bearing citations: ITIL 4, PeopleCert (Axelos), current generation, accessed
+2026-05-29 [1]; ISO/IEC 20000-1:2018, ISO/IEC, accessed 2026-05-29 [4].</p>
+<p>Anti-patterns: SLA theater, where dashboards are green while users are unhappy;
+blame-driven postmortems that suppress learning; a configuration database that is a stale
+system of record rather than a trusted source.</p>
+<p>Practice drill (30 to 60 days): hold blameless post-incident reviews for every SEV1 and
+SEV2 for 60 days and track action-item closure to completion.</p>
+<p>Try this next week: take the top recurring incident and open a problem record with a named
+elimination owner.</p>
+<hr />
+<h5 id="c-11-sourcing-vendor-and-ecosystem-management">C-11 Sourcing, Vendor and Ecosystem Management</h5>
+<p>Definition: architect and govern the sourcing mix (employees, managed services,
+automation) and the partner ecosystem to realize contracted value and to manage
+concentration and lock-in risk. Cost discipline weights toward run-the-business; ecosystem
+partnering weights toward transform-the-business. Market and benchmark intelligence is
+drawn from advisory sources such as the ISG Index [41].</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Runs RFx and contracting to policy; tracks spend and baseline vendor SLAs; maintains a current vendor inventory.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Builds category strategies; runs structured quarterly business reviews; writes contracts with service credits and outcome terms; manages renewals ahead of expiry; gains basic fourth-party visibility.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Forms strategic partnerships with co-innovation; balances the sourcing mix deliberately across employees, managed services, and automation; tracks realized value against the contracted case; actively manages concentration and lock-in (linked to C-12 resilience); calibrates against benchmarks such as the ISG Index [41].</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>The ecosystem is a source of speed and differentiation; vendors compete to bring innovation; the portfolio is resilient by provider and geographic diversity; exit and step-in rights are tested, not merely contracted.</td>
+</tr>
+</tbody>
+</table>
+<p>Evidence signals: vendor segmentation, a contract and obligations register, QBR records,
+benchmark reports, documented realized value, and tested exit plans.</p>
+<p>KPIs/OKRs: M-25 sourcing mix ratio (leading), M-06 cloud cost efficiency or waste percent
+(leading), M-24 vendor performance attainment (lagging), M-01 IT spend as a percent of
+revenue (lagging, shared with C-02 as a cost-intensity anchor).
+Load-bearing citations: ISG Index, ISG (Information Services Group), quarterly, accessed
+2026-05-29 [41].</p>
+<p>Anti-patterns: awarding on lowest price while lifecycle cost rises; single-vendor lock-in
+with no exit plan; &quot;set and forget&quot; contracts with no QBR governance.</p>
+<p>Practice drill (30 to 60 days): take the top five vendors by spend and complete a one-page
+risk and exit-readiness sheet for each.</p>
+<p>Try this next week: identify your single largest concentration risk and write down its exit
+trigger.</p>
+<hr />
+<h5 id="c-12-cybersecurity-technology-risk-and-resilience">C-12 Cybersecurity, Technology Risk and Resilience</h5>
+<p>Definition: govern technology and cyber risk in partnership with the CISO (peer or report),
+own business continuity and disaster recovery, and build operational resilience. This is a
+governance and partnership competency referenced through NIST CSF 2.0 [17] and ISO/IEC
+27001:2022 [18], not a security program re-derived here. It weights toward
+run-the-business, while resilience is a board-level concern for both mandates. EU DORA
+(Digital Operational Resilience Act) [25] obligations cross-reference C-13 and Section 10.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Understands the NIST CSF 2.0 functions including GOVERN [17]; supports the CISO; tracks coverage of key controls; holds a tested recovery runbook for critical services.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Maintains a risk register tied to business impact; defines the ISO/IEC 27001:2022 ISMS scope with the CISO [18]; runs tabletop exercises; sets and tests RTO and RPO for tier-1 services; co-owns board risk reporting.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Runs an enterprise resilience program spanning continuity, recovery, and cyber, with scenario-based testing that includes third parties; quantifies risk in business terms; maps EU DORA [25] and other obligations (see Section 10); recovers tier-1 services within target under live test.</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>Resilience is designed in, with continuity and failure testing run routinely; the board is risk-fluent; security enables speed through paved-road controls (linked to C-09); recovery from real disruption is demonstrated with minimal business impact.</td>
+</tr>
+</tbody>
+</table>
+<p>Evidence signals: risk register, CSF and ISMS posture reports, RTO and RPO test results,
+tabletop and red-team findings, third-party resilience attestations, and a board risk pack.</p>
+<p>KPIs/OKRs: M-28 security posture, cyber maturity plus critical-vulnerability remediation
+time (leading), M-27 operational resilience, RTO and RPO attainment (lagging), M-26 audit
+and regulatory findings (lagging, shared with C-13), M-20 service availability (lagging,
+shared with C-10 as the reliability anchor).
+Load-bearing citations: NIST CSF 2.0, NIST, 2024, accessed 2026-05-29 [17]; ISO/IEC
+27001:2022, ISO/IEC, accessed 2026-05-29 [18]; EU DORA (Digital Operational Resilience
+Act, Regulation (EU) 2022/2554), European Union, applies since 2025, accessed 2026-05-29
+[25].</p>
+<p>Anti-patterns: treating security as a CISO-only silo with no CIO ownership of risk
+acceptance; recovery plans that are never tested under load; compliance-as-security, where
+controls exist on paper only.</p>
+<p>Practice drill (30 to 60 days): run one cross-functional tabletop covering a cyber event
+and an outage, then convert findings into a tracked remediation list.</p>
+<p>Try this next week: confirm the RTO and RPO for your single most critical service and the
+date it was last tested.</p>
+<hr />
+<h5 id="c-13-governance-compliance-and-regulatory-fluency">C-13 Governance, Compliance and Regulatory Fluency</h5>
+<p>Definition: set IT governance, decision rights, and investment and portfolio
+prioritization (informed by COBIT 2019 [2] and ISO/IEC 38500:2024 [3]), and stay fluent in
+the regulations the CIO must operate under. Compliance weights toward run-the-business. The
+specific regulations (EU AI Act, GDPR, EU DORA, NIS2, SEC, accessibility, residency) get
+full sector and geography treatment in Section 10 and are cross-referenced here, not
+catalogued.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Works within governance forums and policies; keeps decision logs; understands applicable obligations at a high level (see Section 10).</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Sets clear decision rights and investment governance per COBIT 2019 [2]; applies the ISO/IEC 38500:2024 Evaluate, Direct, Monitor principles to board oversight [3]; keeps the policy framework current; maintains audit-ready evidence.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Runs governance that accelerates rather than blocks, with risk-based tiered approvals; monitors regulatory change and maps it to controls (see Section 10); delivers clean audits; balances conformance and performance in the COBIT 2019 sense [2].</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>Governance is lightweight and trusted; the organization self-governs to principles; auditors and regulators treat the function as a reference; decisions are fast, transparent, and defensible.</td>
+</tr>
+</tbody>
+</table>
+<p>Evidence signals: enterprise-level decision rights and RACI (structural patterns sit in
+C-09 and Section 9), investment-governance records, a policy register, audit results, and a
+regulatory-change log mapped to controls.</p>
+<p>KPIs/OKRs: M-14 AI governance coverage (leading, shared with C-08), M-26 audit and
+regulatory findings (lagging), M-03 benefits realization rate (lagging, the value side of
+investment governance), M-04 portfolio ROI or NPV (lagging).
+Load-bearing citations: ISACA COBIT 2019, ISACA, current generation, accessed 2026-05-29
+[2]; ISO/IEC 38500:2024, ISO/IEC, 3rd edition 2024, accessed 2026-05-29 [3].</p>
+<p>Anti-patterns: governance theater, where forums rubber-stamp; shadow IT created by
+approvals that are too slow; treating compliance as a one-time project rather than a
+standing capability.</p>
+<p>Practice drill (30 to 60 days): risk-tier and time-box your approval gates for 60 days and
+measure decision latency before and after.</p>
+<p>Try this next week: pick one slow approval path and define a delegated, risk-based fast lane
+for it.</p>
+<hr />
+<h5 id="c-14-talent-culture-and-org-design">C-14 Talent, Culture and Org Design</h5>
+<p>Definition: build the workforce, skills, leadership bench, and culture (a SFIA 9 informed
+skills strategy [6], plus succession, hiring, and engagement), and design the organization
+to deliver the operating model. This competency is foundational to both mandates.
+Structural operating-model patterns sit in C-09 and Section 9 and are cross-referenced
+here.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Observable behaviors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practitioner</td>
+<td>Fills roles to job descriptions; tracks attrition and engagement; uses SFIA 9 [6] to define roles consistently.</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Maintains a skills inventory and gap analysis via SFIA 9 [6]; runs targeted hiring and upskilling; publishes career paths; manages engagement actively; plans succession for key roles.</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Ties a workforce plan to strategy across build, buy, and borrow (linked to C-11 sourcing); shapes and measures culture deliberately; holds a deep leadership bench; aligns org design to the operating model (C-09) with healthy spans and layers (see Section 9).</td>
+</tr>
+<tr>
+<td>World-Class</td>
+<td>The function is a talent magnet with a strong, adaptive culture; internal mobility and reskilling run at scale; org redesigns are smooth and frequent; the leadership pipeline is self-sustaining.</td>
+</tr>
+</tbody>
+</table>
+<p>Evidence signals: a SFIA 9 based skills matrix [6], workforce and succession plans,
+engagement and attrition trends, internal-mobility rate, representation data, and
+leadership-bench depth.</p>
+<p>KPIs/OKRs: M-30 critical-skills and succession coverage (leading), M-19 flow efficiency and
+throughput (leading, shared with C-09 as the people-to-output link), M-29 engagement and
+regretted attrition (lagging), M-24 vendor performance attainment (lagging, the borrow side
+of the workforce mix, shared with C-11).
+Load-bearing citations: SFIA 9, SFIA Foundation, October 2024, accessed 2026-05-29 [6].</p>
+<p>Anti-patterns: hiring for headcount rather than capability; culture as a poster, where
+stated values are not the lived behaviors; using reorganizations as a substitute for fixing
+the operating model.</p>
+<p>Practice drill (30 to 60 days): build a SFIA 9 skills heatmap [6] for one critical team,
+then identify the top two gaps and a closure plan.</p>
+<p>Try this next week: name your top single-point-of-failure role and start a succession
+conversation.</p>
+<h3 id="4-crosswalk-tables">4) Crosswalk Tables</h3>
+<p>These tables map the 14 competencies (C-01 to C-14) to four external reference families: two gated executive-leadership instruments (Korn Ferry, Spencer Stuart), one gated analyst body of work (Gartner), and a set of open standards. They let a CIO, a CHRO, and a board connect this framework to instruments their organization may already license.</p>
+<p>Integrity protocol for the three gated families (Tables A, B, C): we map ONLY to publicly documented structure (named factors, public role themes, public agenda pillars) and reproduce no proprietary competency definitions, full lists, scoring rubrics, or maturity-level descriptors. Each mapped cell carries a one-line note, a Confidence rating (High, Med, Low), and a provenance tag: <code>[Public-documented]</code> (the cited source publicly describes that structure) or <code>[Inferred]</code> (a reasoned alignment beyond explicit public text, with a one-line rationale). The two tags are independent of confidence. Where a vendor's public structure does not support a mapping, the cell reads &quot;no public basis&quot; rather than an invented label. Table D maps to openly published frameworks, so those cells are <code>[Public-documented]</code> and largely High confidence.</p>
+<h4 id="table-a-competency-to-korn-ferry-leadership-architect-public-structure">Table A: Competency to Korn Ferry Leadership Architect (public structure)</h4>
+<p>Korn Ferry publicly describes the Leadership Architect as four factors (Thought, Results, People, Self), with twelve clusters and a deeper proprietary competency set, plus the stallers and derailers concept [44]. We map at the factor level only: the four factor names are public, but the cluster labels and the proprietary competency definitions are gated, so we do not reproduce them. The vendor publishes no CIO-competency crosswalk, so the per-competency factor assignment is our reading, noted inline. The derailers concept maps to Section 12 (Failure Modes), not to a single competency.</p>
+<table>
+<thead>
+<tr>
+<th>Competency</th>
+<th>Korn Ferry factor (public)</th>
+<th>Note</th>
+<th>Confidence</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01 Enterprise Technology Strategy and Roadmapping</td>
+<td>Thought</td>
+<td>Strategy and roadmap setting sit in the Thought factor.</td>
+<td>High</td>
+<td>[Inferred] vendor names factors only</td>
+</tr>
+<tr>
+<td>C-02 IT Financial Management and Value Realization</td>
+<td>Results</td>
+<td>Cost-to-value discipline and benefits delivery align to Results.</td>
+<td>High</td>
+<td>[Inferred] factor fit, no public crosswalk</td>
+</tr>
+<tr>
+<td>C-03 Digital Transformation and Innovation</td>
+<td>Thought, Results</td>
+<td>Vision plus conversion of pilots to outcomes spans both factors.</td>
+<td>Med</td>
+<td>[Inferred] split across two factors</td>
+</tr>
+<tr>
+<td>C-04 Stakeholder Influence and Executive Communication</td>
+<td>People</td>
+<td>Executive influence and trust-building map to the People factor.</td>
+<td>High</td>
+<td>[Inferred] factor fit, no public crosswalk</td>
+</tr>
+<tr>
+<td>C-05 Enterprise and Solution Architecture</td>
+<td>Thought</td>
+<td>Technical and systems judgment sits in the Thought factor.</td>
+<td>Med</td>
+<td>[Inferred] factor fit, no public crosswalk</td>
+</tr>
+<tr>
+<td>C-06 Infrastructure, Cloud and Platform Engineering</td>
+<td>Results</td>
+<td>Resilient, cost-efficient delivery aligns to Results.</td>
+<td>Med</td>
+<td>[Inferred] factor fit, no public crosswalk</td>
+</tr>
+<tr>
+<td>C-07 Application Portfolio Management and Modernization</td>
+<td>Results</td>
+<td>Rationalization and modernization outcomes align to Results.</td>
+<td>Med</td>
+<td>[Inferred] factor fit, no public crosswalk</td>
+</tr>
+<tr>
+<td>C-08 Data, Analytics and AI Enablement</td>
+<td>Thought, Results</td>
+<td>Foundation-building plus value delivery spans both factors.</td>
+<td>Med</td>
+<td>[Inferred] split across two factors</td>
+</tr>
+<tr>
+<td>C-09 Delivery Operating Model and Engineering Culture</td>
+<td>Results, People</td>
+<td>Throughput and engineering culture span both factors.</td>
+<td>Med</td>
+<td>[Inferred] split across two factors</td>
+</tr>
+<tr>
+<td>C-10 IT Service Management and Operational Excellence</td>
+<td>Results</td>
+<td>Reliability and recovery at a defined level align to Results.</td>
+<td>High</td>
+<td>[Inferred] factor fit, no public crosswalk</td>
+</tr>
+<tr>
+<td>C-11 Sourcing, Vendor and Ecosystem Management</td>
+<td>Results, People</td>
+<td>Contracted-value realization plus partnering span both factors.</td>
+<td>Med</td>
+<td>[Inferred] split across two factors</td>
+</tr>
+<tr>
+<td>C-12 Cybersecurity, Technology Risk and Resilience</td>
+<td>Results, Self</td>
+<td>Risk stewardship plus composure under incident span both factors.</td>
+<td>Med</td>
+<td>[Inferred] split across two factors</td>
+</tr>
+<tr>
+<td>C-13 Governance, Compliance and Regulatory Fluency</td>
+<td>Thought, Results</td>
+<td>Decision rights and prioritization span both factors.</td>
+<td>Med</td>
+<td>[Inferred] split across two factors</td>
+</tr>
+<tr>
+<td>C-14 Talent, Culture and Org Design</td>
+<td>People</td>
+<td>Workforce, bench, and culture map to the People factor.</td>
+<td>High</td>
+<td>[Inferred] factor fit, no public crosswalk</td>
+</tr>
+</tbody>
+</table>
+<p><em>Load-bearing citations:</em> [44] Korn Ferry, Leadership Architect public structure (four factors, twelve clusters, stallers and derailers), Korn Ferry, current as of 2026, accessed 2026-05-29.</p>
+<h4 id="table-b-competency-to-spencer-stuart-public-cio-themes">Table B: Competency to Spencer Stuart public CIO themes</h4>
+<p>Spencer Stuart publishes insight articles, not a competency model. Their public CIO commentary centers on a few themes: the CIO's evolution from operator to enterprise strategist and value creator, the CIO-to-board path, and board-readiness behaviors such as executive presence and enterprise framing [45]. We map only to those public themes and use no proprietary archetype names. Where their public commentary does not reach a competency (the deep-engineering and run-the-estate competencies), the cell reads &quot;no public basis&quot;.</p>
+<table>
+<thead>
+<tr>
+<th>Competency</th>
+<th>Spencer Stuart public theme</th>
+<th>Note</th>
+<th>Confidence</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01 Enterprise Technology Strategy and Roadmapping</td>
+<td>CIO as enterprise strategist</td>
+<td>Central to the operator-to-strategist evolution theme.</td>
+<td>Med</td>
+<td>[Public-documented] [45]</td>
+</tr>
+<tr>
+<td>C-02 IT Financial Management and Value Realization</td>
+<td>Value-creator framing</td>
+<td>Cost-to-value features in the value-creation theme.</td>
+<td>Low</td>
+<td>[Inferred] implied in role articles, not a discrete theme</td>
+</tr>
+<tr>
+<td>C-03 Digital Transformation and Innovation</td>
+<td>Digital-growth leadership</td>
+<td>The transformation and growth narrative is a core public theme.</td>
+<td>Med</td>
+<td>[Public-documented] [45]</td>
+</tr>
+<tr>
+<td>C-04 Stakeholder Influence and Executive Communication</td>
+<td>Board readiness, executive presence</td>
+<td>Directly matches the board-readiness and CIO-to-board theme.</td>
+<td>High</td>
+<td>[Public-documented] [45]</td>
+</tr>
+<tr>
+<td>C-05 Enterprise and Solution Architecture</td>
+<td>no public basis</td>
+<td>Architecture is not a distinct Spencer Stuart public CIO theme.</td>
+<td>n/a</td>
+<td>no public basis</td>
+</tr>
+<tr>
+<td>C-06 Infrastructure, Cloud and Platform Engineering</td>
+<td>no public basis</td>
+<td>Run-the-estate engineering is below their board-level commentary.</td>
+<td>n/a</td>
+<td>no public basis</td>
+</tr>
+<tr>
+<td>C-07 Application Portfolio Management and Modernization</td>
+<td>no public basis</td>
+<td>Application rationalization is not a named public theme.</td>
+<td>n/a</td>
+<td>no public basis</td>
+</tr>
+<tr>
+<td>C-08 Data, Analytics and AI Enablement</td>
+<td>Data and AI leadership</td>
+<td>Data and AI feature in recent value-creation commentary.</td>
+<td>Med</td>
+<td>[Inferred] recurs in role commentary, not a stable discrete theme</td>
+</tr>
+<tr>
+<td>C-09 Delivery Operating Model and Engineering Culture</td>
+<td>no public basis</td>
+<td>Operating-model mechanics are not a public CIO theme.</td>
+<td>n/a</td>
+<td>no public basis</td>
+</tr>
+<tr>
+<td>C-10 IT Service Management and Operational Excellence</td>
+<td>no public basis</td>
+<td>Service operations is not a distinct board-level public theme.</td>
+<td>n/a</td>
+<td>no public basis</td>
+</tr>
+<tr>
+<td>C-11 Sourcing, Vendor and Ecosystem Management</td>
+<td>no public basis</td>
+<td>Sourcing strategy is not a named public CIO theme.</td>
+<td>n/a</td>
+<td>no public basis</td>
+</tr>
+<tr>
+<td>C-12 Cybersecurity, Technology Risk and Resilience</td>
+<td>Board-readiness, risk oversight</td>
+<td>Cyber and resilience oversight feature in board-readiness commentary.</td>
+<td>Med</td>
+<td>[Inferred] implied in board-readiness, not CIO-specific</td>
+</tr>
+<tr>
+<td>C-13 Governance, Compliance and Regulatory Fluency</td>
+<td>Board-readiness, governance fluency</td>
+<td>Governance literacy is part of the board-readiness narrative.</td>
+<td>Med</td>
+<td>[Inferred] implied in board-readiness, not a discrete theme</td>
+</tr>
+<tr>
+<td>C-14 Talent, Culture and Org Design</td>
+<td>CIO-to-board path, leadership</td>
+<td>Building the leadership bench is part of the progression narrative.</td>
+<td>Med</td>
+<td>[Inferred] implied in progression articles, not a discrete theme</td>
+</tr>
+</tbody>
+</table>
+<p><em>Load-bearing citations:</em> [45] Spencer Stuart, public CIO-role and board-readiness insights (research and insight hub; specific article URLs rotate), Spencer Stuart, current as of 2026, accessed 2026-05-29.</p>
+<h4 id="table-c-competency-to-gartner-public-cio-constructs">Table C: Competency to Gartner public CIO constructs</h4>
+<p>Three Gartner constructs are public in framing: the 2026 CIO Agenda &quot;A.R.T.&quot; pillars, namely Agile realignment, Risk readiness, and Tenacity [37]; the IT Score function-maturity diagnostic, whose existence and framing are public but whose level descriptors are gated [38]; and Outcome-Driven Metrics (ODM), an approach linking IT metrics to business outcomes whose public framing is documented but whose metric trees are gated [39]. We map to the named public pillars and constructs only. We do not reproduce IT Score level descriptors or ODM metric trees.</p>
+<table>
+<thead>
+<tr>
+<th>Competency</th>
+<th>Gartner construct (public)</th>
+<th>Note</th>
+<th>Confidence</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01 Enterprise Technology Strategy and Roadmapping</td>
+<td>A.R.T.: Agile realignment</td>
+<td>Reprioritizing the plan as conditions shift is the public pillar.</td>
+<td>High</td>
+<td>[Public-documented] [37]</td>
+</tr>
+<tr>
+<td>C-02 IT Financial Management and Value Realization</td>
+<td>Outcome-Driven Metrics</td>
+<td>Spend-to-outcome linkage is the public purpose of ODM.</td>
+<td>High</td>
+<td>[Public-documented] [39]</td>
+</tr>
+<tr>
+<td>C-03 Digital Transformation and Innovation</td>
+<td>A.R.T.: Agile realignment</td>
+<td>The public 48% digital-initiative success stat sits in this framing.</td>
+<td>High</td>
+<td>[Public-documented] [37]</td>
+</tr>
+<tr>
+<td>C-04 Stakeholder Influence and Executive Communication</td>
+<td>A.R.T.: Tenacity</td>
+<td>Persistence with stakeholders through change fits Tenacity.</td>
+<td>Med</td>
+<td>[Inferred] pillar named, per-competency link inferred</td>
+</tr>
+<tr>
+<td>C-05 Enterprise and Solution Architecture</td>
+<td>IT Score (function maturity)</td>
+<td>Architecture is a diagnosable function; descriptors gated, not used.</td>
+<td>Med</td>
+<td>[Inferred] construct public, mapping inferred</td>
+</tr>
+<tr>
+<td>C-06 Infrastructure, Cloud and Platform Engineering</td>
+<td>IT Score (function maturity)</td>
+<td>Infrastructure is a diagnosable function; descriptors gated.</td>
+<td>Med</td>
+<td>[Inferred] construct public, mapping inferred</td>
+</tr>
+<tr>
+<td>C-07 Application Portfolio Management and Modernization</td>
+<td>IT Score (function maturity)</td>
+<td>Applications are a diagnosable function; descriptors gated.</td>
+<td>Med</td>
+<td>[Inferred] construct public, mapping inferred</td>
+</tr>
+<tr>
+<td>C-08 Data, Analytics and AI Enablement</td>
+<td>A.R.T.: Agile realignment</td>
+<td>AI is central to the public 2026 agenda framing.</td>
+<td>High</td>
+<td>[Public-documented] [37]</td>
+</tr>
+<tr>
+<td>C-09 Delivery Operating Model and Engineering Culture</td>
+<td>A.R.T.: Agile realignment</td>
+<td>Reorganizing how IT delivers under change fits the pillar.</td>
+<td>Med</td>
+<td>[Inferred] pillar named, per-competency link inferred</td>
+</tr>
+<tr>
+<td>C-10 IT Service Management and Operational Excellence</td>
+<td>IT Score (function maturity)</td>
+<td>Service management is a diagnosable function; descriptors gated.</td>
+<td>Med</td>
+<td>[Inferred] construct public, mapping inferred</td>
+</tr>
+<tr>
+<td>C-11 Sourcing, Vendor and Ecosystem Management</td>
+<td>no public basis</td>
+<td>No A.R.T. pillar or named public CIO-agenda construct maps cleanly.</td>
+<td>n/a</td>
+<td>no public basis</td>
+</tr>
+<tr>
+<td>C-12 Cybersecurity, Technology Risk and Resilience</td>
+<td>A.R.T.: Risk readiness</td>
+<td>Cyber and resilience are the core of the public Risk-readiness pillar.</td>
+<td>High</td>
+<td>[Public-documented] [37]</td>
+</tr>
+<tr>
+<td>C-13 Governance, Compliance and Regulatory Fluency</td>
+<td>A.R.T.: Risk readiness</td>
+<td>Regulatory and governance risk sits inside Risk readiness.</td>
+<td>Med</td>
+<td>[Inferred] within a named pillar, link inferred</td>
+</tr>
+<tr>
+<td>C-14 Talent, Culture and Org Design</td>
+<td>A.R.T.: Tenacity</td>
+<td>Building durable teams aligns to the public Tenacity pillar.</td>
+<td>Med</td>
+<td>[Inferred] pillar named, per-competency link inferred</td>
+</tr>
+</tbody>
+</table>
+<p><em>Load-bearing citations:</em> [37] Gartner, 2026 CIO Agenda (&quot;A.R.T.&quot;), Gartner, 2026, accessed 2026-05-29; [38] Gartner, IT Score function-maturity diagnostic (public framing), Gartner, current, accessed 2026-05-29; [39] Gartner, Outcome-Driven Metrics (public framing), Gartner, current, accessed 2026-05-29.</p>
+<h4 id="table-d-competency-to-open-and-standards-frameworks">Table D: Competency to open and standards frameworks</h4>
+<p>These frameworks are openly published, so mappings are <code>[Public-documented]</code> and largely High confidence. Cells name the relevant construct: SFIA 9 skills [6]; COBIT 2019 governance (EDM) and management (APO, BAI, DSS, MEA) objectives [2]; ITIL 4 practices [1]; TOGAF 10 ADM phases and architecture domains [5]; ISO/IEC 38500:2024 principles [3]; and MIT CISR operating-model archetypes [20] where useful. We name the domain or practice family, not every object, to stay within fair use.</p>
+<table>
+<thead>
+<tr>
+<th>Competency</th>
+<th>Open-framework anchor (public)</th>
+<th>Confidence</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01 Enterprise Technology Strategy and Roadmapping</td>
+<td>TOGAF 10 ADM Phases A and B [5]; COBIT 2019 APO02 alignment [2]; ISO/IEC 38500 strategy principle [3]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-02 IT Financial Management and Value Realization</td>
+<td>COBIT 2019 EDM02 (benefits) and APO06 (budget and cost) [2]; SFIA 9 financial-management skills [6]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-03 Digital Transformation and Innovation</td>
+<td>COBIT 2019 APO04 (managed innovation) [2]; MIT CISR transformation pathways [20]; SFIA 9 innovation skills [6]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-04 Stakeholder Influence and Executive Communication</td>
+<td>COBIT 2019 EDM05 (stakeholder transparency) [2]; SFIA 9 relationship and stakeholder skills [6]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-05 Enterprise and Solution Architecture</td>
+<td>TOGAF 10 ADM phases B, C, D and the four architecture domains [5]; SFIA 9 architecture skills [6]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-06 Infrastructure, Cloud and Platform Engineering</td>
+<td>ITIL 4 deployment and service-availability practices [1]; SFIA 9 systems and infrastructure skills [6]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-07 Application Portfolio Management and Modernization</td>
+<td>TOGAF 10 ADM Phase C (application architecture) [5]; SFIA 9 portfolio and application skills [6]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-08 Data, Analytics and AI Enablement</td>
+<td>TOGAF 10 data architecture [5]; SFIA 9 data and AI skills [6]; COBIT 2019 APO14 (managed data) [2]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-09 Delivery Operating Model and Engineering Culture</td>
+<td>MIT CISR operating-model archetypes [20]; SFIA 9 delivery and methods skills [6]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-10 IT Service Management and Operational Excellence</td>
+<td>ITIL 4 practices (incident, problem, change enablement, service level) [1]; COBIT 2019 DSS domain [2]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-11 Sourcing, Vendor and Ecosystem Management</td>
+<td>ITIL 4 supplier management [1]; COBIT 2019 APO09 and APO10 [2]; SFIA 9 sourcing and supplier skills [6]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-12 Cybersecurity, Technology Risk and Resilience</td>
+<td>COBIT 2019 APO12 (risk), APO13 (security), DSS04 (continuity) [2]; ISO/IEC 38500:2024 (cybersecurity) [3]; SFIA 9 security skills [6]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-13 Governance, Compliance and Regulatory Fluency</td>
+<td>ISO/IEC 38500:2024 six principles [3]; COBIT 2019 EDM and MEA domains [2]; SFIA 9 governance skills [6]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+<tr>
+<td>C-14 Talent, Culture and Org Design</td>
+<td>SFIA 9 (the skills framework itself) [6]; COBIT 2019 APO07 (managed human resources) [2]</td>
+<td>High</td>
+<td>[Public-documented]</td>
+</tr>
+</tbody>
+</table>
+<p><em>Load-bearing citations:</em> [2] ISACA, COBIT 2019 (governance EDM and management objective domains), ISACA, 2018/2019, accessed 2026-05-29; [5] The Open Group, TOGAF Standard 10th Edition (ADM phases and architecture domains), The Open Group, 2022, accessed 2026-05-29; [6] SFIA Foundation, SFIA 9 (skills framework), SFIA Foundation, 2024, accessed 2026-05-29; [3] ISO/IEC, ISO/IEC 38500:2024 (governance of IT principles), ISO/IEC, 2024, accessed 2026-05-29; [1] PeopleCert (Axelos), ITIL 4 (service-management practices), PeopleCert, 2019-2023, accessed 2026-05-29.</p>
+<p>How to read these crosswalks: for the gated families, treat a <code>[Public-documented]</code> cell as a structural anchor you can defend in public, an <code>[Inferred]</code> cell as a reasoned bridge to validate against the licensed instrument before quoting it to the Board, and a &quot;no public basis&quot; cell as an honest gap, not a deficiency in the model. Table D is the load-bearing crosswalk for audit and certification conversations, because every mapping resolves to a published structure.</p>
+</section>
+<section class="part" id="part-2">
+<h2 class="part-title">Part 2 of 3 — Assessment and Metrics <span class="sec-span">Sections 5–7</span></h2>
+<h3 id="5-assessment-rubric-and-self-diagnostics">5) Assessment Rubric and Self-Diagnostics</h3>
+<p>This section turns the 14 competencies into a scored self-assessment. Score each competency on a single 0 to 4 scale, weight the scores to your mandate and operating model, then convert the gap to a plan. The behavioral anchors below are deliberately generic so they apply across all competencies. When you score a specific competency (C-01 to C-14), read the anchor through that competency's outcomes and the relevant KPI IDs.</p>
+<h4 id="5-1-the-0-to-4-scale-with-behavioral-anchors">5.1 The 0 to 4 scale with behavioral anchors</h4>
+<p>Each level is defined by what is observably true, not by how skilled someone feels. Score on evidence you could put in front of the Board, not on intent.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Band</th>
+<th>Behavioral anchor (applies across competencies)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Absent / ad hoc</td>
+<td>No defined approach. Activity is reactive and personality-dependent. No owned metric, no artifact a reviewer could inspect. Outcomes are unpredictable and undefended.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Practitioner (emerging)</td>
+<td>A basic approach exists but is inconsistent and locally owned. Some artifacts exist but are stale or siloed. Metrics are tracked occasionally, not targeted. Results vary by team and depend on individual heroics.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Advanced (consistent)</td>
+<td>A defined, repeatable approach is in place across most of IT. Artifacts are current and reviewed on a cadence. The competency's primary KPIs are measured against targets and trending the right way. Outcomes are reliable, not yet differentiating.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Expert (integrated)</td>
+<td>The approach is integrated with the business, governed, and benchmarked externally. KPIs sit in or near the top quartile of the relevant peer range. The CIO can show cause and effect between actions and business outcomes. Other functions adopt the practice.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>World-class (shaping)</td>
+<td>Outcomes are top-decile and durable through leadership and market change. The practice is a source of enterprise advantage, is studied or copied by peers, and the CIO shapes the external standard. As an external calibration point, only about one in five delivery organizations reaches the elite tier on the four delivery metrics M-15 to M-18 [9], so reserve level 4 for evidence at that altitude.</td>
+</tr>
+</tbody>
+</table>
+<p>Scoring rule: a competency cannot score above 2 without a current artifact and a measured KPI, and cannot score 4 on assertion alone. Half-points are allowed (for example 2.5) when a competency is clearly past one anchor but not fully at the next.</p>
+<h4 id="5-2-weighting-by-mandate-and-operating-model">5.2 Weighting by mandate and operating model</h4>
+<p>Equal weighting hides the truth. A run-heavy mandate should reward reliability and cost competencies; a transform-heavy mandate should reward strategy, digital, and data. Assign each competency a weight so the 14 weights sum to 100. Two adjustments drive the weights:</p>
+<ol>
+<li>Mandate. Use the run-the-business (RtB) versus transform-the-business (TtB) tilt recorded for each competency in the locked competency contract. Run-heavy: lift C-06, C-07, C-10, C-12. Transform-heavy: lift C-01, C-03, C-08. Balanced: keep weights close to even with a modest lift on the foundational pair C-04 and C-14.</li>
+<li>Operating model. In a centralized model, weight C-09 and C-13 (decision rights, delivery model) higher. In a federated or business-unit-aligned model, weight C-04 (stakeholder influence) and C-11 (sourcing) higher because coordination and contracts carry more load. In a product-and-platform model, weight C-09, C-06 (platform engineering), and C-14 higher.</li>
+</ol>
+<p>Worked example. Assume a transform-heavy mandate in a federated operating model (the reference default in the style contract). Illustrative weights that sum to 100:</p>
+<table>
+<thead>
+<tr>
+<th>Competency</th>
+<th style="text-align:right">Weight</th>
+<th>Rationale (one line)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01</td>
+<td style="text-align:right">11</td>
+<td>Transform mandate; strategy is the spine</td>
+</tr>
+<tr>
+<td>C-02</td>
+<td style="text-align:right">8</td>
+<td>Value proof funds the transformation</td>
+</tr>
+<tr>
+<td>C-03</td>
+<td style="text-align:right">11</td>
+<td>Core of a transform mandate</td>
+</tr>
+<tr>
+<td>C-04</td>
+<td style="text-align:right">10</td>
+<td>Federated model raises influence load</td>
+</tr>
+<tr>
+<td>C-05</td>
+<td style="text-align:right">7</td>
+<td>Architecture enables change</td>
+</tr>
+<tr>
+<td>C-06</td>
+<td style="text-align:right">6</td>
+<td>Run weight, platform enables transform</td>
+</tr>
+<tr>
+<td>C-07</td>
+<td style="text-align:right">5</td>
+<td>Modernization supports, not lead</td>
+</tr>
+<tr>
+<td>C-08</td>
+<td style="text-align:right">10</td>
+<td>Data and AI are the transform engine</td>
+</tr>
+<tr>
+<td>C-09</td>
+<td style="text-align:right">7</td>
+<td>Throughput matters; not the headline</td>
+</tr>
+<tr>
+<td>C-10</td>
+<td style="text-align:right">5</td>
+<td>Run floor, kept stable</td>
+</tr>
+<tr>
+<td>C-11</td>
+<td style="text-align:right">6</td>
+<td>Federated sourcing coordination</td>
+</tr>
+<tr>
+<td>C-12</td>
+<td style="text-align:right">6</td>
+<td>Board-level floor, not the tilt</td>
+</tr>
+<tr>
+<td>C-13</td>
+<td style="text-align:right">4</td>
+<td>Governance present, lighter weight</td>
+</tr>
+<tr>
+<td>C-14</td>
+<td style="text-align:right">4</td>
+<td>Foundational, modest in this cut</td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align:right">100</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Weighted score for a competency is its 0 to 4 score multiplied by its weight. Because the weights sum to 100 and the scale tops out at 4, the maximum weighted total is 400, so the portfolio score is the sum of (score multiplied by weight) across all 14 divided by 400, expressed as a percentage of world-class. Recalibrate weights whenever the mandate or operating model shifts, and record the weighting basis so the Board sees why priorities ranked as they did.</p>
+<h4 id="5-3-competency-heatmap-template">5.3 Competency heatmap template</h4>
+<p>Fill Current and Target on the 0 to 4 scale, carry Weight from 5.2, compute Gap (Target minus Current), and set Priority from the Priority score, where Priority score = Gap x Weight. Bands are monotonic: High when the Priority score is 12 or above, Med when 6 to 11, Low when below 6. Scores below are illustrative placeholders, replace them.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Competency</th>
+<th style="text-align:center">Current</th>
+<th style="text-align:center">Target</th>
+<th style="text-align:center">Gap</th>
+<th style="text-align:center">Weight</th>
+<th style="text-align:center">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01</td>
+<td>Enterprise Technology Strategy and Roadmapping</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">11</td>
+<td style="text-align:center">High</td>
+</tr>
+<tr>
+<td>C-02</td>
+<td>IT Financial Management and Value Realization</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center">Med</td>
+</tr>
+<tr>
+<td>C-03</td>
+<td>Digital Transformation and Innovation</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">11</td>
+<td style="text-align:center">High</td>
+</tr>
+<tr>
+<td>C-04</td>
+<td>Stakeholder Influence and Executive Communication</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">10</td>
+<td style="text-align:center">Med</td>
+</tr>
+<tr>
+<td>C-05</td>
+<td>Enterprise and Solution Architecture</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">7</td>
+<td style="text-align:center">Med</td>
+</tr>
+<tr>
+<td>C-06</td>
+<td>Infrastructure, Cloud and Platform Engineering</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">6</td>
+<td style="text-align:center">Low</td>
+</tr>
+<tr>
+<td>C-07</td>
+<td>Application Portfolio Management and Modernization</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">Low</td>
+</tr>
+<tr>
+<td>C-08</td>
+<td>Data, Analytics and AI Enablement</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">10</td>
+<td style="text-align:center">High</td>
+</tr>
+<tr>
+<td>C-09</td>
+<td>Delivery Operating Model and Engineering Culture</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">7</td>
+<td style="text-align:center">Med</td>
+</tr>
+<tr>
+<td>C-10</td>
+<td>IT Service Management and Operational Excellence</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">Low</td>
+</tr>
+<tr>
+<td>C-11</td>
+<td>Sourcing, Vendor and Ecosystem Management</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">6</td>
+<td style="text-align:center">Med</td>
+</tr>
+<tr>
+<td>C-12</td>
+<td>Cybersecurity, Technology Risk and Resilience</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">6</td>
+<td style="text-align:center">High</td>
+</tr>
+<tr>
+<td>C-13</td>
+<td>Governance, Compliance and Regulatory Fluency</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">Low</td>
+</tr>
+<tr>
+<td>C-14</td>
+<td>Talent, Culture and Org Design</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">Low</td>
+</tr>
+</tbody>
+</table>
+<h4 id="5-4-gap-to-goal-plan-template">5.4 Gap-to-goal plan template</h4>
+<p>For each competency above its priority threshold, complete one row. Keep actions specific and time-boxed, name a single accountable owner, and define evidence as a moved KPI or a delivered artifact, not as effort.</p>
+<table>
+<thead>
+<tr>
+<th>Competency</th>
+<th style="text-align:center">Current</th>
+<th style="text-align:center">Target</th>
+<th>Key actions</th>
+<th>Owner</th>
+<th>Timeframe</th>
+<th>Evidence of progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-08 Data, Analytics and AI Enablement</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">4</td>
+<td>Stand up AI inventory and risk tiering; appoint data product owners; publish data quality baseline</td>
+<td>CIO with CDO/CAIO</td>
+<td>2 quarters</td>
+<td>M-14 coverage rises; M-13 baseline set and trending</td>
+</tr>
+<tr>
+<td>C-03 Digital Transformation and Innovation</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">3</td>
+<td>Fund a ringfenced experiment portfolio; define stage gates; kill or scale at each gate</td>
+<td>CIO with BU leaders</td>
+<td>3 quarters</td>
+<td>M-09 conversion improves; M-07 contribution defined</td>
+</tr>
+<tr>
+<td>C-01 Enterprise Technology Strategy and Roadmapping</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">4</td>
+<td>Co-author roadmap with business owners; sequence bets; publish a board-facing one-page strategy</td>
+<td>CIO</td>
+<td>1 quarter</td>
+<td>M-08 success rate trends up; roadmap signed by business</td>
+</tr>
+</tbody>
+</table>
+<h4 id="5-5-artifacts-to-review-checklist">5.5 Artifacts to review checklist</h4>
+<p>Use this checklist to gather evidence before scoring. A competency scoring 3 or above must be backed by a current, dated artifact a reviewer could open.</p>
+<ul>
+<li>[ ] IT strategy and the technology roadmap, with explicit links to enterprise strategy</li>
+<li>[ ] Architecture roadmap, standards, and the technical-debt register</li>
+<li>[ ] Portfolio and investment decks, including stage gates and approved business cases</li>
+<li>[ ] Service and reliability reports (availability, incidents, change success)</li>
+<li>[ ] Board and CEO/CFO decks from the last two cycles</li>
+<li>[ ] Value and benefits-realization reports against approved cases</li>
+<li>[ ] Vendor and managed-service scorecards</li>
+<li>[ ] Talent and skills plans, succession map, and engagement results</li>
+</ul>
+<hr />
+<h3 id="6-interview-and-reflection-question-bank">6) Interview and Reflection Question Bank</h3>
+<p>Use these as interview prompts for a CIO candidate or peer, or as reflection prompts for your own self-assessment. Each competency carries targeted questions (behavioral, situational, and case), markers of a strong answer, red flags, and the evidence to request. Reference the named KPI IDs when probing, and ask the respondent to show how they moved the metric, not just that they track it.</p>
+<h4 id="c-01-enterprise-technology-strategy-and-roadmapping-1">C-01 Enterprise Technology Strategy and Roadmapping</h4>
+<ol>
+<li>Walk me through your current technology roadmap. How is it sequenced, and who owns each bet with you?</li>
+<li>Describe a time enterprise strategy shifted and you had to re-cut the roadmap. What did you keep, kill, and add?</li>
+<li>Case: the CEO wants a three-year plan in two weeks. How do you produce something credible and not just a wish list?</li>
+<li>How do you decide which bets are funded versus parked? What is your test for a defensible bet?</li>
+<li>How do you measure whether the strategy is working, and which signal moves first?</li>
+</ol>
+<p>What a great answer includes:</p>
+<ul>
+<li>Roadmap co-owned with named business sponsors, not authored for them.</li>
+<li>Explicit sequencing and trade-off logic tied to outcomes (references M-08, M-01).</li>
+<li>A leading signal watched before lagging results land.</li>
+</ul>
+<p>Red-flag answers:</p>
+<ul>
+<li>A technology shopping list with no business owners or outcomes.</li>
+<li>&quot;The strategy never changed&quot; or no example of being wrong.</li>
+</ul>
+<p>Evidence to request:</p>
+<ul>
+<li>The current roadmap and a board-facing one-page strategy.</li>
+<li>Minutes or sign-off showing joint business ownership.</li>
+</ul>
+<h4 id="c-02-it-financial-management-and-value-realization-1">C-02 IT Financial Management and Value Realization</h4>
+<ol>
+<li>How is your IT spend split across run, grow, and transform, and how has that mix moved (M-02)?</li>
+<li>Tell me about a business case where you proved benefits after the fact. What did M-03 show?</li>
+<li>Case: the CFO says IT is too expensive. How do you respond with data in one meeting?</li>
+<li>How do you use TBM or FinOps to connect spend to business outcomes?</li>
+<li>Where have you cut unit cost (M-05) or cloud waste (M-06), and by how much?</li>
+<li>What do you do when promised benefits do not materialize?</li>
+</ol>
+<p>What a great answer includes:</p>
+<ul>
+<li>Transparent cost-to-value view, spend mapped to outcomes (M-01, M-02).</li>
+<li>A real benefits-realization story with numbers, including a miss owned.</li>
+<li>FinOps or TBM used as a discipline, not a label.</li>
+</ul>
+<p>Red-flag answers:</p>
+<ul>
+<li>Benefits &quot;assumed realized&quot; at go-live, never re-checked.</li>
+<li>Cost talked about only as budget, never as unit economics.</li>
+</ul>
+<p>Evidence to request:</p>
+<ul>
+<li>A benefits-realization report against approved cases.</li>
+<li>The run/grow/transform spend breakdown.</li>
+</ul>
+<h4 id="c-03-digital-transformation-and-innovation-1">C-03 Digital Transformation and Innovation</h4>
+<ol>
+<li>How is your innovation portfolio funded and governed? What are the stage gates?</li>
+<li>Tell me about a pilot you killed. What signal triggered it?</li>
+<li>Case: a promising AI pilot stalls at production. Diagnose and act.</li>
+<li>What share of funded experiments reach production and deliver value (M-09)?</li>
+<li>How do you measure digital revenue contribution (M-07) in your context?</li>
+<li>How do you protect experimental funding from being raided for run work?</li>
+</ol>
+<p>What a great answer includes:</p>
+<ul>
+<li>A governed portfolio with gates and a real kill discipline.</li>
+<li>Pilots converted to measured revenue or cost outcomes (M-09, M-07, M-03).</li>
+<li>Funding ringfenced and defended.</li>
+</ul>
+<p>Red-flag answers:</p>
+<ul>
+<li>Innovation theater: many pilots, no production conversions.</li>
+<li>&quot;We never kill anything&quot; or no measured outcome.</li>
+</ul>
+<p>Evidence to request:</p>
+<ul>
+<li>The experiment portfolio with stage-gate decisions.</li>
+<li>Conversion and value figures for the last year.</li>
+</ul>
+<h4 id="c-04-stakeholder-influence-and-executive-communication-1">C-04 Stakeholder Influence and Executive Communication</h4>
+<ol>
+<li>How do you measure whether the business sees IT as a partner (M-31)?</li>
+<li>Tell me about a decision you reversed by influence, not authority.</li>
+<li>Case: a powerful BU leader is going around IT to buy shadow systems. What do you do?</li>
+<li>How do you manage demand when requests exceed capacity?</li>
+<li>Describe your last board interaction. What did you ask the directors to decide?</li>
+<li>When did you lose a room, and what did you change afterward?</li>
+</ol>
+<p>What a great answer includes:</p>
+<ul>
+<li>A tracked partner signal (M-31) with an action taken on it.</li>
+<li>Influence through narrative and credible delivery, not mandate.</li>
+<li>Demand managed transparently, IT positioned as partner not order-taker.</li>
+</ul>
+<p>Red-flag answers:</p>
+<ul>
+<li>IT framed as an order-taker or blocker.</li>
+<li>No measure of stakeholder trust; &quot;they like us&quot; with no signal.</li>
+</ul>
+<p>Evidence to request:</p>
+<ul>
+<li>A recent board or CEO/CFO deck.</li>
+<li>Business-partner satisfaction results and the follow-up plan.</li>
+</ul>
+<h4 id="c-05-enterprise-and-solution-architecture-1">C-05 Enterprise and Solution Architecture</h4>
+<ol>
+<li>How do you set and enforce architecture standards without becoming a bottleneck?</li>
+<li>Tell me about a major technical-debt decision. How did you prioritize it (M-11)?</li>
+<li>Case: two divisions want incompatible platforms. How do you resolve it?</li>
+<li>How do you keep the estate changeable as it grows, and where did an architecture choice of yours age badly?</li>
+<li>How is architecture governance structured, and where does it sit in delivery?</li>
+</ol>
+<p>What a great answer includes:</p>
+<ul>
+<li>Standards that enable speed, with a clear exception path.</li>
+<li>Technical debt governed and burned down deliberately (M-11).</li>
+<li>Platform strategy that keeps the estate coherent and secure.</li>
+</ul>
+<p>Red-flag answers:</p>
+<ul>
+<li>Architecture as an ivory-tower gate that slows everyone.</li>
+<li>Technical debt unmeasured or perpetually deferred.</li>
+</ul>
+<p>Evidence to request:</p>
+<ul>
+<li>Architecture standards and the technical-debt register.</li>
+<li>A recent architecture decision record.</li>
+</ul>
+<h4 id="c-06-infrastructure-cloud-and-platform-engineering-1">C-06 Infrastructure, Cloud and Platform Engineering</h4>
+<ol>
+<li>Describe your hybrid or multi-cloud posture and the reasoning behind it.</li>
+<li>How far has infrastructure-as-code and site-reliability practice penetrated?</li>
+<li>Case: cloud spend jumped 30% in a quarter. Find the cause and the fix.</li>
+<li>What is your target-platform migration progress (M-12), and what is blocking the rest?</li>
+<li>How does your platform engineering team reduce friction for product teams?</li>
+<li>Tell me about a reliability or cost trade-off you got wrong.</li>
+</ol>
+<p>What a great answer includes:</p>
+<ul>
+<li>Resilient, cost-efficient infrastructure with codified provisioning.</li>
+<li>Migration progress tracked (M-12) with named blockers.</li>
+<li>Internal platform that demonstrably speeds delivery teams.</li>
+</ul>
+<p>Red-flag answers:</p>
+<ul>
+<li>Cloud treated as someone else's data center, no cost discipline.</li>
+<li>&quot;Lift and shift, done&quot; with no optimization or reliability story.</li>
+</ul>
+<p>Evidence to request:</p>
+<ul>
+<li>Migration progress and cloud cost-efficiency reporting (M-06, M-12).</li>
+<li>Platform adoption metrics from product teams.</li>
+</ul>
+<h4 id="c-07-application-portfolio-management-and-modernization-1">C-07 Application Portfolio Management and Modernization</h4>
+<ol>
+<li>How do you decide what to retire, consolidate, or replace (M-10)?</li>
+<li>Tell me about a legacy or ERP modernization you led. What was the business outcome?</li>
+<li>Case: a critical legacy system is end-of-life but business-critical. Plan the path.</li>
+<li>How do you measure business fit of the application estate, and where did a rationalization decision backfire?</li>
+<li>How do you fund modernization without a big-bang program?</li>
+</ol>
+<p>What a great answer includes:</p>
+<ul>
+<li>A live rationalization rate with real retirements (M-10).</li>
+<li>Modernization tied to cost, risk, and business-fit outcomes.</li>
+<li>Incremental funding, not a single high-risk program.</li>
+</ul>
+<p>Red-flag answers:</p>
+<ul>
+<li>Estate growing unchecked; nothing ever retired.</li>
+<li>Modernization justified by technology alone, no business case.</li>
+</ul>
+<p>Evidence to request:</p>
+<ul>
+<li>The application inventory with rationalization status.</li>
+<li>A modernization business case and its realized outcome.</li>
+</ul>
+<h4 id="c-08-data-analytics-and-ai-enablement-1">C-08 Data, Analytics and AI Enablement</h4>
+<ol>
+<li>How mature is your data foundation, and how do you measure it (M-13)?</li>
+<li>What share of AI/ML use cases sit under formal governance (M-14)?</li>
+<li>Case: a business team wants to deploy a high-risk model fast. How do you enable safely?</li>
+<li>How do you split responsibilities with the CDO or CAIO?</li>
+<li>Tell me about an analytics or AI use case that delivered measured value.</li>
+<li>How do you handle model risk and AI risk without freezing the business?</li>
+</ol>
+<p>What a great answer includes:</p>
+<ul>
+<li>A governed data foundation with a measured quality baseline (M-13).</li>
+<li>AI use cases inventoried, risk-tiered, and controlled (M-14).</li>
+<li>A clear partnership split with the CDO/CAIO, and safe enablement.</li>
+</ul>
+<p>Red-flag answers:</p>
+<ul>
+<li>AI experiments with no inventory, risk tiering, or controls.</li>
+<li>Data governance claimed but no quality measurement.</li>
+</ul>
+<p>Evidence to request:</p>
+<ul>
+<li>The AI use-case inventory with risk tiers.</li>
+<li>A data quality and governance maturity score.</li>
+</ul>
+<h4 id="c-09-delivery-operating-model-and-engineering-culture-1">C-09 Delivery Operating Model and Engineering Culture</h4>
+<ol>
+<li>Where are you on the shift from project-and-plan-build-run toward product-and-platform?</li>
+<li>How do your DORA (DevOps, Four Keys) metrics look: deployment frequency (M-15), lead time (M-16), change failure rate (M-17), recovery time (M-18)?</li>
+<li>Case: throughput is high but quality is slipping. Diagnose and act.</li>
+<li>How have you moved M-16 lead time, and what unlocked it?</li>
+<li>How do you organize teams, and how do spans, layers, and RACI support delivery?</li>
+<li>Tell me about an engineering-culture change that did not take. Why?</li>
+</ol>
+<p>What a great answer includes:</p>
+<ul>
+<li>A deliberate shift toward product and platform, with evidence.</li>
+<li>Balanced delivery metrics, throughput and stability together (M-15 to M-19).</li>
+<li>A specific lever that moved M-16 lead time.</li>
+</ul>
+<p>Red-flag answers:</p>
+<ul>
+<li>Speed celebrated while change failure rate (M-17) climbs unmanaged.</li>
+<li>&quot;Agile&quot; as a label with no flow or stability data.</li>
+</ul>
+<p>Evidence to request:</p>
+<ul>
+<li>The current delivery-metric dashboard (M-15 to M-19).</li>
+<li>The operating-model design and team topology.</li>
+</ul>
+<h4 id="c-10-it-service-management-and-operational-excellence-1">C-10 IT Service Management and Operational Excellence</h4>
+<ol>
+<li>What is your service availability against target (M-20), and how do you defend it?</li>
+<li>How do SLAs and experience-level agreements differ in your shop, and how do you attain both (M-21)?</li>
+<li>Case: a sev-1 outage hits a revenue system at peak. Walk me through the first hour.</li>
+<li>What is your major-incident rate and MTTR trend (M-22)?</li>
+<li>How healthy is your change practice, and what is the change success rate (M-23)?</li>
+<li>Tell me about a recurring problem you eliminated at the root.</li>
+</ol>
+<p>What a great answer includes:</p>
+<ul>
+<li>Reliability run to a defined experience level, not just uptime (M-20, M-21).</li>
+<li>Fast, rehearsed incident response with a falling MTTR (M-22).</li>
+<li>Problem management that removes root causes, not just symptoms.</li>
+</ul>
+<p>Red-flag answers:</p>
+<ul>
+<li>Availability quoted with no experience-level view of the user.</li>
+<li>Repeated major incidents with no problem-management follow-through.</li>
+</ul>
+<p>Evidence to request:</p>
+<ul>
+<li>A service and reliability report (M-20 to M-23).</li>
+<li>A recent major-incident post-incident review.</li>
+</ul>
+<h4 id="c-11-sourcing-vendor-and-ecosystem-management-1">C-11 Sourcing, Vendor and Ecosystem Management</h4>
+<ol>
+<li>How is your sourcing mix balanced across FTE, managed services, and automation (M-25)?</li>
+<li>How do you hold vendors to contracted value (M-24)?</li>
+<li>Case: a strategic vendor underdelivers but switching is costly. What do you do?</li>
+<li>How do you manage concentration and lock-in risk in the ecosystem?</li>
+<li>Tell me about a partnership that created value beyond the contract.</li>
+<li>Where did a sourcing decision cost you more than expected?</li>
+</ol>
+<p>What a great answer includes:</p>
+<ul>
+<li>An intentional sourcing mix tied to capability needs (M-25).</li>
+<li>Vendors governed to scorecards with real consequences (M-24).</li>
+<li>Concentration and lock-in risk actively managed.</li>
+</ul>
+<p>Red-flag answers:</p>
+<ul>
+<li>Vendors managed by relationship only, no scorecard.</li>
+<li>No view of lock-in or concentration exposure.</li>
+</ul>
+<p>Evidence to request:</p>
+<ul>
+<li>Vendor and managed-service scorecards (M-24).</li>
+<li>The sourcing-mix breakdown and rationale.</li>
+</ul>
+<h4 id="c-12-cybersecurity-technology-risk-and-resilience-1">C-12 Cybersecurity, Technology Risk and Resilience</h4>
+<ol>
+<li>How is your relationship with the CISO structured (peer or report), and how do you divide accountability?</li>
+<li>What is your security posture and critical-vulnerability remediation time (M-28)?</li>
+<li>Case: a ransomware attack encrypts a core platform. Lead the response and recovery.</li>
+<li>How do you test business continuity and disaster recovery against RTO and RPO targets (M-27)?</li>
+<li>For regulated financial operations, how do you address EU DORA (Digital Operational Resilience Act) obligations? (Cross-reference C-13.)</li>
+<li>Where did a resilience assumption fail a real test?</li>
+</ol>
+<p>What a great answer includes:</p>
+<ul>
+<li>Clear CISO partnership and divided accountability, referencing NIST CSF 2.0.</li>
+<li>Resilience proven by tested RTO/RPO, not paper plans (M-27).</li>
+<li>Security posture measured and improving (M-28).</li>
+</ul>
+<p>Red-flag answers:</p>
+<ul>
+<li>Security framed as wholly the CISO's problem, not a CIO governance duty.</li>
+<li>Continuity plans never tested under realistic conditions.</li>
+</ul>
+<p>Evidence to request:</p>
+<ul>
+<li>The latest continuity/disaster-recovery test results (M-27).</li>
+<li>Security posture reporting and remediation-time trend (M-28).</li>
+</ul>
+<h4 id="c-13-governance-compliance-and-regulatory-fluency-1">C-13 Governance, Compliance and Regulatory Fluency</h4>
+<ol>
+<li>How are IT decision rights and investment prioritization structured (COBIT or ISO/IEC 38500 informed)?</li>
+<li>How do you stay fluent in the regulations you must operate under? (Catalogue in Section 10.)</li>
+<li>Case: a new regulation lands with a tight compliance deadline. How do you mobilize?</li>
+<li>What is your audit and regulatory findings trend, and your closure rate (M-26)?</li>
+<li>How do you prioritize the investment portfolio when demand exceeds funds (M-04)?</li>
+<li>Tell me about a governance call that was unpopular but right.</li>
+</ol>
+<p>What a great answer includes:</p>
+<ul>
+<li>Clear decision rights and a working prioritization mechanism.</li>
+<li>Findings tracked to closure with a falling trend (M-26).</li>
+<li>Regulatory fluency that anticipates, not reacts.</li>
+</ul>
+<p>Red-flag answers:</p>
+<ul>
+<li>Governance as bureaucracy with no decision-rights clarity.</li>
+<li>Audit findings recurring or closed slowly.</li>
+</ul>
+<p>Evidence to request:</p>
+<ul>
+<li>The decision-rights matrix and portfolio prioritization model.</li>
+<li>The audit and regulatory findings register (M-26).</li>
+</ul>
+<h4 id="c-14-talent-culture-and-org-design-1">C-14 Talent, Culture and Org Design</h4>
+<ol>
+<li>How do you map and close critical-skills gaps (SFIA-informed)? What is your coverage (M-30)?</li>
+<li>What is your regretted attrition and engagement trend (M-29)?</li>
+<li>Case: you must build an AI-capable workforce in a tight market. What is your plan?</li>
+<li>How deep is your succession bench for critical roles (M-30)?</li>
+<li>How does your org design support the operating model, and where does it fight it?</li>
+<li>Tell me about a culture change you led that stuck. What made it durable?</li>
+</ol>
+<p>What a great answer includes:</p>
+<ul>
+<li>A skills strategy with measured critical-skills and succession coverage (M-30).</li>
+<li>Engagement and regretted attrition tracked and acted on (M-29).</li>
+<li>Org design deliberately aligned to the operating model.</li>
+</ul>
+<p>Red-flag answers:</p>
+<ul>
+<li>Talent treated as recruiting only, no skills or succession map.</li>
+<li>Org structure inherited and never questioned against the model.</li>
+</ul>
+<p>Evidence to request:</p>
+<ul>
+<li>The skills and succession plan with coverage figures (M-30).</li>
+<li>Engagement results and the regretted-attrition trend (M-29).</li>
+</ul>
+<hr />
+<h3 id="7-kpi-okr-and-formulas-library">7) KPI/OKR and Formulas Library</h3>
+<p>These 31 metrics (M-01 to M-31) are referenced by ID throughout Section 3 and the competency tables; they are defined once here, in full, so no formula is restated elsewhere.</p>
+<p>Citation convention for this section: a bracketed source number ([n], valid range [1] to [49]) appears on a typical range or benchmark only where a credible public figure exists in the master source list. Many operational targets (availability tiers, MTTR, attrition) are organization-specific and have no single authoritative public benchmark; for those the metric is stated qualitatively and tagged [UNVERIFIED - confirm before use], which is the deliberate, honest outcome rather than a stretched citation. The disambiguation rule is observed throughout: M-15 to M-18 are always written as DORA (DevOps, Four Keys) per source [9], and the unrelated EU regulation is written as EU DORA (Digital Operational Resilience Act) [25].</p>
+<p>Each block carries: name (bold), definition, formula (explicit numerator/denominator or computation), unit, data source, leading or lagging, and a typical range or benchmark with a citation or an [UNVERIFIED] tag.</p>
+<hr />
+<h4 id="domain-a-metrics-business-leadership-and-value-c-01-to-c-04">Domain A metrics: Business Leadership and Value (C-01 to C-04)</h4>
+<p><strong>M-01 IT spend as % of revenue.</strong> Definition: the headline technology cost-intensity ratio for the enterprise.
+Formula: total IT spend (run + grow + transform, including labor, vendors, cloud, depreciation) / total enterprise revenue, same period.
+Unit: %. Data source: finance system (general ledger) plus a TBM/IT financial-management model [7] to fully load IT cost; revenue from finance. Lead/lag: lagging.
+Typical range: cross-industry IT spend commonly falls in a low-single-digit to high-single-digit percent of revenue, varying sharply by sector (financial services and software run materially higher than asset-heavy industries). The authoritative percent-of-revenue benchmark set (Gartner IT Key Metrics Data) is subscription-gated and was not viewable this session, so a precise universal ratio is [UNVERIFIED - confirm before use]; use your sector cut from that data set or a TBM peer panel [48] before quoting a number to the Board. McKinsey frames enterprise technology as a large and growing spend line [40], qualitatively supporting that the ratio rises with digital intensity.</p>
+<p><strong>M-02 Run/Grow/Transform spend mix.</strong> Definition: how the IT budget splits across keeping the lights on (run), incremental growth, and transformation.
+Formula: run % = run spend / total IT spend; grow % = grow spend / total IT spend; transform % = transform spend / total IT spend (the three sum to 100%).
+Unit: % split. Data source: TBM taxonomy mapping of the IT general ledger [7]; cost pools tagged run/grow/transform. Lead/lag: lagging.
+Typical range: many enterprises still spend the majority on run (often well over half), with the strategic intent being to shift share toward grow and transform. The exact split is organization-specific; TBM adopters report this transparency drives reallocation toward innovation [48]. No single public split is authoritative, so a target ratio is [UNVERIFIED - confirm before use]; set it against your own TBM peer cohort.</p>
+<p><strong>M-03 Benefits realization rate.</strong> Definition: the share of promised business-case benefits actually realized.
+Formula: realized benefits / benefits committed in approved business cases, measured at a defined post-implementation checkpoint (numerator and denominator in the same currency or benefit unit).
+Unit: %. Data source: finance system plus the investment/portfolio management tool that holds approved business cases and post-implementation reviews. Lead/lag: lagging.
+Typical range: benefits realization is widely under-tracked, and a substantial share of initiatives fall short of their committed business case. Gartner's public CIO data point that only 48% of digital initiatives meet or exceed their business targets [37] is a directional proxy for how often promised value is realized. A precise organization-agnostic realization-rate band is [UNVERIFIED - confirm before use].</p>
+<p><strong>M-04 Portfolio ROI / NPV.</strong> Definition: the risk-adjusted return or net present value of the active investment book.
+Formula: ROI = (net benefit over the appraisal horizon) / (investment cost); or NPV = sum over t of (cash flow_t / (1 + discount rate)^t) minus initial investment, aggregated across the active portfolio.
+Unit: ratio (ROI) or currency (NPV). Data source: finance system and the portfolio management tool; discount rate from the CFO. Lead/lag: lagging.
+Typical range: hurdle rates and target returns are set by enterprise finance and vary by risk appetite and cost of capital, so there is no public cross-industry benchmark; [UNVERIFIED - confirm before use]. Govern against your own hurdle rate.</p>
+<p><strong>M-05 Unit cost / cost-per-transaction.</strong> Definition: IT cost per unit of business work delivered.
+Formula: IT cost of a service / number of business units processed (for example cost per transaction, per active user, per order, per invoice) over the period.
+Unit: currency per unit. Data source: TBM/IT financial-management cost model [7] for the service cost; business volume from the relevant operational system. Lead/lag: leading.
+Typical range: unit cost is meaningful only as an internal trend (downward is the goal as scale and automation improve); absolute values are entirely workload-specific, so a public benchmark is [UNVERIFIED - confirm before use].</p>
+<p><strong>M-06 Cloud cost efficiency (waste %).</strong> Definition: the share of cloud spend that is unused, idle, or unoptimized (a FinOps measure).
+Formula: wasted cloud spend (idle, oversized, orphaned, unattached, or committed-but-unused resources) / total cloud spend, same period.
+Unit: %. Data source: FinOps tooling and cloud provider cost-and-usage reports, mapped under the FinOps framework [8]. Lead/lag: leading.
+Typical range: Flexera's 2025 report finds that estimated wasted cloud spend is falling, even as managing cloud spend remains a top cloud challenge [42]. Self-reported waste has run in roughly the 27% to 32% range across recent industry self-reports (around 27% lately, down from a peak near 32%); the exact percentage is not printed on the cited public page, so treat it as directional (it moves year to year) and confirm against the current report before Board use. Waste reduction is consistently the top FinOps priority [49].</p>
+<p><strong>M-07 Digital revenue contribution.</strong> Definition: the share of enterprise revenue generated through digital channels, products, or business models.
+Formula: revenue from digital channels/products/models / total enterprise revenue, same period.
+Unit: %. Data source: finance system with revenue tagged by channel/product; definitions agreed with the CFO and business units. Lead/lag: lagging.
+Typical range: highly sector-dependent and definition-sensitive (what counts as digital revenue varies), so a universal benchmark is [UNVERIFIED - confirm before use]. Track the trend and the definition consistently.</p>
+<p><strong>M-08 Digital and AI initiative success rate.</strong> Definition: the share of digital and AI initiatives that meet their predefined target outcomes.
+Formula: number of initiatives meeting or exceeding predefined target outcomes / total initiatives assessed in the period.
+Unit: %. Data source: portfolio/PMO tooling holding each initiative's predefined success criteria and outcome assessment. Lead/lag: lagging.
+Typical range: Gartner's public CIO data point is that 48% of digital initiatives meet or exceed their business targets [37], a useful directional anchor; define success ex ante to avoid grading on a curve. What counts as a digital-initiative success is itself debated (output delivered versus business outcome realized), so state your definition.</p>
+<p><strong>M-09 Innovation pipeline conversion.</strong> Definition: the share of funded experiments that reach production and deliver measured value.
+Formula: experiments reaching production with measured value / total funded experiments entering the pipeline in the period (a funnel conversion).
+Unit: %. Data source: innovation/portfolio management tooling tracking the experiment funnel from intake to production. Lead/lag: leading.
+Typical range: conversion is expected to be low by design (a portfolio of bets, most of which are killed early); a single public benchmark is not authoritative, so [UNVERIFIED - confirm before use]. Manage the funnel shape, not a single number.</p>
+<hr />
+<h4 id="domain-b-metrics-technology-and-architecture-c-05-to-c-08">Domain B metrics: Technology and Architecture (C-05 to C-08)</h4>
+<p><strong>M-10 Application rationalization rate.</strong> Definition: the share of the application estate retired, consolidated, or replaced over a period.
+Formula: applications retired + consolidated + replaced during the period / total applications in the estate at the start of the period.
+Unit: %. Data source: CMDB or application portfolio management (APM) tool holding the authoritative application inventory. Lead/lag: lagging.
+Typical range: organization-specific and tied to the maturity of the estate and the modernization mandate; no single public rate is authoritative, so [UNVERIFIED - confirm before use]. Set an annual target against the estate's redundancy profile.</p>
+<p><strong>M-11 Technical debt remediation.</strong> Definition: progress in reducing prioritized technical debt.
+Formula: either backlog burndown (remediated debt items / total prioritized debt backlog) or share of engineering effort allocated to debt reduction (debt-remediation effort / total engineering effort) over the period.
+Unit: %. Data source: engineering backlog tooling (for example the work-tracking system) and architecture debt register. Lead/lag: leading.
+Typical range: McKinsey frames technical debt at roughly 20% to 40% of the value of the technology estate [40], which sizes the problem rather than the remediation rate; the remediation pace itself is organization-specific, so the target burndown is [UNVERIFIED - confirm before use].</p>
+<p><strong>M-12 Target-platform migration progress.</strong> Definition: the share of workloads or applications moved to the target cloud or platform.
+Formula: workloads (or applications) running on the target platform / total workloads (or applications) in scope for migration.
+Unit: %. Data source: CMDB/APM and cloud migration tracking; the target-state architecture defines the denominator. Lead/lag: leading.
+Typical range: program-specific against a defined migration wave plan; no public benchmark applies, so [UNVERIFIED - confirm before use]. Track against the program's own glide path.</p>
+<p><strong>M-13 Data quality and governance maturity.</strong> Definition: a composite of data quality scores and data-governance maturity.
+Formula: composite index combining data quality dimension scores (for example completeness, accuracy, timeliness, consistency, each as conformant records / total records) with a governance maturity rating (DAMA-DMBOK or DCAM informed) [10][11].
+Unit: index or score. Data source: data quality tooling and a governance maturity assessment against DAMA-DMBOK [10] or DCAM [11]. Lead/lag: leading.
+Typical range: scored on the chosen model's scale (for example a 1 to 5 maturity rating); there is no single public target value, so [UNVERIFIED - confirm before use]. Use the framework's own level descriptors.</p>
+<p><strong>M-14 AI governance coverage.</strong> Definition: the share of AI and machine-learning use cases under formal governance.
+Formula: AI/ML use cases with a completed inventory entry, risk tier, and required controls / total identified AI/ML use cases.
+Unit: %. Data source: an AI/model inventory or governance register, structured per NIST AI RMF [14] and ISO/IEC 42001 [16]. Lead/lag: leading.
+Typical range: a maturing discipline; near-complete coverage is the governance aspiration as AI use proliferates, but a public coverage benchmark is [UNVERIFIED - confirm before use]. Drive toward full inventory coverage of identified use cases.</p>
+<hr />
+<h4 id="domain-c-metrics-delivery-operations-and-sourcing-c-09-to-c-11">Domain C metrics: Delivery, Operations and Sourcing (C-09 to C-11)</h4>
+<p><strong>M-15 Deployment frequency. DORA (DevOps, Four Keys).</strong> Definition: how often the organization deploys changes to production.
+Formula: count of production deployments / unit of time (per day, per week). Often reported as a distribution (median and tail) rather than a single mean.
+Unit: count per time. Data source: CI/CD pipeline and deployment tooling. Lead/lag: leading.
+Typical range: per the DORA (DevOps, Four Keys) 2024 tiers [9], elite performers (about 19% of teams in 2024) deploy on demand, multiple times per day; lower tiers deploy weekly to monthly or less often.</p>
+<p><strong>M-16 Lead time for changes. DORA (DevOps, Four Keys).</strong> Definition: the time from code committed to that code running in production.
+Formula: timestamp(change live in production) minus timestamp(code committed), aggregated as a median across changes in the period.
+Unit: duration. Data source: version control plus CI/CD pipeline (commit and deploy timestamps). Lead/lag: leading.
+Typical range: per the DORA (DevOps, Four Keys) tiers [9], elite teams achieve lead times under one day (often hours), while lower tiers range from weeks to months.</p>
+<p><strong>M-17 Change failure rate. DORA (DevOps, Four Keys).</strong> Definition: the share of deployments that cause a degraded service requiring remediation (hotfix, rollback, patch).
+Formula: deployments causing a degraded service needing remediation / total deployments, same period.
+Unit: %. Data source: CI/CD pipeline joined to incident/change records (which deployments triggered remediation). Lead/lag: lagging.
+Typical range: per the DORA (DevOps, Four Keys) framing [9], stronger performers keep change failure rate low (a low double-digit percent or better); the report cautions against treating throughput and stability as a trade-off, since elite teams achieve both.</p>
+<p><strong>M-18 Failed-deployment recovery time. DORA (DevOps, Four Keys).</strong> Definition: the time to restore service after a failed deployment.
+Formula: timestamp(service restored) minus timestamp(failed deployment detected), aggregated as a median across failures in the period.
+Unit: duration. Data source: incident management and CI/CD tooling. Lead/lag: lagging.
+Typical range: per the DORA (DevOps, Four Keys) tiers [9], elite teams restore service in under one hour; lower tiers take a day or longer.</p>
+<p><strong>M-19 Flow efficiency / throughput.</strong> Definition: active work time as a share of total lead time, or delivered units per period.
+Formula: flow efficiency = active (value-adding) work time / total lead time (active plus wait time); or throughput = delivered work items (or story points) / period.
+Unit: % (flow efficiency) or count (throughput). Data source: value-stream or work-tracking tooling with state timestamps. Lead/lag: leading.
+Typical range: flow efficiency is frequently low (a large share of lead time is wait time), so improvement targets are set against your own baseline; a public benchmark is [UNVERIFIED - confirm before use].</p>
+<p><strong>M-20 Service availability.</strong> Definition: uptime of critical services against target (the reliability headline).
+Formula: (total scheduled service time minus unplanned downtime) / total scheduled service time, per critical service, over the period.
+Unit: %. Data source: monitoring/observability platform and the incident record for downtime. Lead/lag: lagging.
+Typical range: targets are commonly expressed in &quot;nines&quot; (for example 99.9% allows about 8.76 hours of downtime per year; 99.99% allows about 52.6 minutes per year). The right target is service-specific and tied to business criticality, so a single universal benchmark is [UNVERIFIED - confirm before use]; set per service in the service catalogue.</p>
+<p><strong>M-21 SLA / XLA attainment.</strong> Definition: the share of service-level and experience-level targets met.
+Formula: SLA/XLA targets met / total SLA/XLA targets in scope, over the period (experience-level agreements add user-perceived measures to the technical SLAs).
+Unit: %. Data source: ITSM platform (SLA tracking) and experience measurement (surveys, digital experience monitoring) for XLAs. Lead/lag: lagging.
+Typical range: most organizations target high attainment (commonly 95% or higher of committed targets met), but the contracted level is organization-specific, so a precise benchmark is [UNVERIFIED - confirm before use].</p>
+<p><strong>M-22 Major incident rate and MTTR.</strong> Definition: the frequency of major incidents and the mean time to restore service.
+Formula: major incident rate = count of major (high-severity) incidents / period; MTTR = sum of restore durations / number of incidents.
+Unit: count plus duration. Data source: ITSM incident management platform. Lead/lag: lagging.
+Typical range: both are driven down over time against an internal baseline; absolute targets depend on service criticality and severity definitions, so a public benchmark is [UNVERIFIED - confirm before use].</p>
+<p><strong>M-23 ITSM change success rate.</strong> Definition: the share of changes implemented without failure or rollback (the ITIL change practice) [1].
+Formula: successful changes (no failure, no rollback, no emergency remediation) / total changes implemented, over the period.
+Unit: %. Data source: ITSM change management module [1]. Lead/lag: lagging.
+Typical range: mature change practices target a high success rate (commonly the high-90s percent); the exact target is organization-specific, so [UNVERIFIED - confirm before use]. Note this is the ITSM/ITIL view of change quality, complementary to M-17 (the DORA (DevOps, Four Keys) change failure rate for deployments).</p>
+<p><strong>M-24 Vendor performance attainment.</strong> Definition: the share of vendor and managed-service scorecard and SLA targets met.
+Formula: vendor scorecard and SLA targets met / total contracted targets, per vendor and aggregated, over the period.
+Unit: %. Data source: vendor management / contract management system and the governance scorecard. Lead/lag: lagging.
+Typical range: contracted thresholds are negotiated per agreement, so there is no public cross-vendor benchmark; [UNVERIFIED - confirm before use]. Govern against each contract's service credits and targets. The sourcing market context (deal volumes and managed-services demand) is tracked by the ISG Index [41].</p>
+<p><strong>M-25 Sourcing mix ratio.</strong> Definition: the balance of delivery capacity across internal FTE, managed services, and automation.
+Formula: capacity (or cost) attributable to each channel / total delivery capacity (or cost), expressed as an FTE : managed-services : automation ratio.
+Unit: ratio. Data source: workforce/resource management plus vendor and automation-platform data. Lead/lag: leading.
+Typical range: the target mix is a strategic choice (cost, control, lock-in, and resilience trade-offs) and varies widely, so a benchmark mix is [UNVERIFIED - confirm before use]. Market direction on sourced versus as-a-service capacity is visible in the ISG Index [41].</p>
+<hr />
+<h4 id="domain-d-metrics-governance-risk-and-people-c-12-to-c-14">Domain D metrics: Governance, Risk and People (C-12 to C-14)</h4>
+<p><strong>M-26 Audit and regulatory findings.</strong> Definition: the count, severity, and closure rate of audit and regulator findings.
+Formula: findings logged by severity (count); closure rate = findings closed within target / total findings due, over the period.
+Unit: count plus %. Data source: GRC (governance, risk, compliance) tooling and internal audit tracking. Lead/lag: lagging.
+Typical range: the target is zero open high-severity findings and timely closure of the rest; absolute counts are organization-specific, so a public benchmark is [UNVERIFIED - confirm before use]. Regulatory scope is set by applicable regimes (see Section 10).</p>
+<p><strong>M-27 Operational resilience (RTO/RPO).</strong> Definition: the share of critical services meeting recovery-time and recovery-point objectives.
+Formula: critical services meeting both their recovery-time objective (RTO) and recovery-point objective (RPO) in a test or actual event / total critical services with defined objectives.
+Unit: %. Data source: business-continuity and disaster-recovery test records, mapped to the service catalogue. Lead/lag: lagging.
+Typical range: RTO and RPO targets are set per service by business impact analysis, so there is no universal value; the aspiration is 100% of critical services meeting their objectives. A public benchmark is [UNVERIFIED - confirm before use]. For EU financial entities, resilience testing and objectives are shaped by EU DORA (Digital Operational Resilience Act) [25].</p>
+<p><strong>M-28 Security posture.</strong> Definition: cyber maturity and critical-vulnerability remediation time.
+Formula: maturity score against NIST CSF 2.0 functions [17] (a rated assessment) plus mean time to remediate critical vulnerabilities = sum of remediation durations / number of critical vulnerabilities.
+Unit: score plus duration. Data source: a NIST CSF 2.0 maturity assessment [17] and vulnerability management tooling; governed in partnership with the CISO. Lead/lag: leading.
+Typical range: maturity is scored on the assessment's scale and remediation time is driven down against an internal baseline and risk appetite; specific public targets are [UNVERIFIED - confirm before use]. Referenced via NIST CSF 2.0 [17] and ISO/IEC 27001 [18] rather than re-derived (cybersecurity is a CIO governance and partnership competency).</p>
+<p><strong>M-29 Engagement and regretted attrition.</strong> Definition: the workforce engagement score and the rate of regretted (unwanted) attrition.
+Formula: engagement score from the survey instrument; regretted attrition rate = regretted leavers / average headcount, annualized.
+Unit: score plus %. Data source: engagement survey platform and HRIS (human resources information system). Lead/lag: lagging.
+Typical range: engagement is read against the survey vendor's normative benchmark and regretted attrition against your own trend and labor market; a single public IT-specific figure is [UNVERIFIED - confirm before use]. Broader workforce-skills disruption context is in the WEF Future of Jobs Report 2025 [22].</p>
+<p><strong>M-30 Critical-skills and succession coverage.</strong> Definition: the share of critical roles with ready successors and required skills covered.
+Formula: succession coverage = critical roles with at least one ready-now successor / total critical roles; skills coverage = required critical skills met / required critical skills identified (SFIA informed) [6].
+Unit: %. Data source: talent management / succession planning system and a SFIA-based skills inventory [6]. Lead/lag: leading.
+Typical range: the aspiration is full coverage of critical roles and skills; specific public targets are [UNVERIFIED - confirm before use]. Use SFIA 9 [6] to define the skills denominator consistently.</p>
+<p><strong>M-31 Business-partner satisfaction (IT NPS).</strong> Definition: the satisfaction or net promoter score of business stakeholders toward IT as a partner.
+Formula: net promoter score = % promoters minus % detractors (from an 0 to 10 likelihood-to-recommend question), or a mean satisfaction score from a stakeholder survey.
+Unit: score or NPS. Data source: a business-stakeholder survey (periodic relationship survey or transactional pulse). Lead/lag: lagging.
+Typical range: NPS scales run from -100 to +100; positive and improving is the goal, and the right target is set against your own baseline and any internal-IT survey norms, so a universal benchmark is [UNVERIFIED - confirm before use]. M-31 is the direct signal for C-04 (stakeholder influence), with M-03, M-08, M-21, and M-24 as supporting proxies.</p>
+<p>Most load-bearing citations for the metric blocks: Accelerate State of DevOps Report 2024, DORA (DevOps, Four Keys) / Google Cloud [9] (accessed 2026-05-29); Flexera State of the Cloud 2025 [42] (accessed 2026-05-29); FinOps Foundation State of FinOps 2025 [49] (accessed 2026-05-29); Gartner 2026 CIO Agenda [37] (accessed 2026-05-29); McKinsey tech debt [40] (2020, accessed 2026-05-29).</p>
+<hr />
+<h4 id="worked-example-calculations">Worked example calculations</h4>
+<p>All input numbers below are illustrative and labeled as such; they are not benchmarks. Only the comparison ranges carry citations.</p>
+<p><strong>Worked example 1: M-16 lead time for changes. DORA (DevOps, Four Keys).</strong>
+Illustrative assumptions: for a product team in one month, four representative changes have commit-to-production durations of 3 hours, 9 hours, 30 hours, and 6 hours.
+Formula: median of the per-change (production-live time minus commit time).
+Ordered durations: 3, 6, 9, 30 hours. Median = (6 + 9) / 2 = 7.5 hours.
+Result: median lead time for changes = 7.5 hours. Interpretation: under one day, which aligns with the elite tier in the DORA (DevOps, Four Keys) 2024 results [9] (about 19% of teams reached elite in 2024).</p>
+<p><strong>Worked example 2: M-01 and M-02, IT spend as a percent of revenue and the run/grow/transform split.</strong>
+Illustrative assumptions: enterprise revenue = $2,000,000,000; total IT spend = $120,000,000, split as run = $78,000,000, grow = $30,000,000, transform = $12,000,000.
+M-01 formula: total IT spend / revenue = 120,000,000 / 2,000,000,000 = 0.06 = 6.0%.
+M-02 formula: run % = 78 / 120 = 65.0%; grow % = 30 / 120 = 25.0%; transform % = 12 / 120 = 10.0% (sums to 100%).
+Result: IT spend = 6.0% of revenue; mix = 65% run / 25% grow / 10% transform. Interpretation: the percent-of-revenue figure should be read against your sector cut from the gated Gartner IT Key Metrics data or a TBM peer panel [48] before Board use, since the cross-industry ratio is [UNVERIFIED - confirm before use]; the run-heavy split signals headroom to reallocate toward transform.</p>
+<p><strong>Worked example 3: M-06 cloud cost efficiency (waste %). FinOps.</strong>
+Illustrative assumptions: monthly cloud spend = $4,000,000; identified waste = $640,000 idle/oversized instances + $200,000 orphaned storage and unattached resources + $360,000 committed-but-unused capacity = $1,200,000 total waste.
+Formula: wasted cloud spend / total cloud spend = 1,200,000 / 4,000,000 = 0.30 = 30%.
+Result: cloud waste = 30%, toward the upper end of the roughly 27% to 32% self-reported range noted above for M-06 (a directional figure). Interpretation: a FinOps optimization backlog targeting rightsizing and commitment coverage is warranted; waste reduction is the leading FinOps priority [49].</p>
+<p><strong>Worked example 4: M-03 benefits realization rate.</strong>
+Illustrative assumptions: a portfolio of completed initiatives committed $50,000,000 in annual benefits in their approved business cases; the post-implementation review measured $36,000,000 realized.
+Formula: realized benefits / committed benefits = 36,000,000 / 50,000,000 = 0.72 = 72%.
+Result: benefits realization rate = 72%. Interpretation: nearly a third of committed value did not land, consistent with the broad pattern that a meaningful share of initiatives miss their business targets (Gartner reports 48% of digital initiatives meet or exceed targets [37]). A precise realization-rate benchmark is [UNVERIFIED - confirm before use]; track the trend and tighten business-case discipline.</p>
+<p><strong>Worked example 5: M-10 application rationalization rate.</strong>
+Illustrative assumptions: the estate held 800 applications at the start of the year; during the year 40 were retired, 25 were consolidated into other systems, and 15 were replaced by a strategic platform.
+Formula: (retired + consolidated + replaced) / starting estate = (40 + 25 + 15) / 800 = 80 / 800 = 0.10 = 10%.
+Result: application rationalization rate = 10% for the year. Interpretation: read against the estate's redundancy profile; no universal target exists, so the goal is set internally [UNVERIFIED - confirm before use].</p>
+<p><strong>Worked example 6: M-20 service availability and M-21 SLA attainment.</strong>
+Illustrative assumptions (M-20): a critical service had 43,200 scheduled minutes in a 30-day month and 26 minutes of unplanned downtime.
+M-20 formula: (scheduled minutes minus downtime) / scheduled minutes = (43,200 - 26) / 43,200 = 43,174 / 43,200 = 0.99940 = 99.94%.
+Result (M-20): availability = 99.94%, between the 99.9% and 99.99% &quot;nines&quot; targets. The appropriate target is service-specific [UNVERIFIED - confirm before use].
+Illustrative assumptions (M-21): across the service portfolio, 47 of 50 committed SLA and XLA targets were met in the period.
+M-21 formula: targets met / total targets = 47 / 50 = 0.94 = 94%.
+Result (M-21): SLA/XLA attainment = 94%, just under a common 95%-plus aspiration; the contracted level is organization-specific [UNVERIFIED - confirm before use].</p>
+<p><strong>Worked example 7: M-08 digital and AI initiative success rate.</strong>
+Illustrative assumptions: 30 digital and AI initiatives were assessed against predefined target outcomes; 16 met or exceeded their targets, 14 did not.
+Formula: initiatives meeting or exceeding targets / total assessed = 16 / 30 = 0.533 = 53.3%.
+Result: digital and AI initiative success rate = 53.3%. Interpretation: modestly above Gartner's public figure that 48% of digital initiatives meet or exceed their business targets [37], a reasonable directional anchor. Defining success criteria before launch is what makes this metric honest, since what counts as a digital-initiative success is itself contested.</p>
+<p>Most load-bearing citations for the worked examples: Accelerate State of DevOps Report 2024, DORA (DevOps, Four Keys) / Google Cloud [9] (accessed 2026-05-29); Flexera State of the Cloud 2025 [42] (accessed 2026-05-29); FinOps Foundation State of FinOps 2025 [49] (accessed 2026-05-29); Gartner 2026 CIO Agenda [37] (accessed 2026-05-29).</p>
+</section>
+<section class="part" id="part-3">
+<h2 class="part-title">Part 3 of 3 — Plans Toolkits References <span class="sec-span">Sections 8–14</span></h2>
+<h3 id="8-90-180-day-capability-plan">8) 90/180-Day Capability Plan</h3>
+<p>This plan turns the competency model into a sequenced agenda for a CIO entering or resetting a mandate. It assumes the federated/hybrid reference operating model and a balanced run-the-business and transform-the-business posture. Calibrate the pace to your context: a turnaround compresses it, a stable estate lets you invest earlier in transformation.</p>
+<h4 id="quick-wins-first-30-days">Quick wins (first 30 days)</h4>
+<p>Spend the first month listening and instrumenting, not restructuring. Concrete moves:</p>
+<ul>
+<li>Run a structured listening tour: CEO, CFO, every business-unit leader, the CISO, the CDO/CAIO, and your direct reports. Capture each stakeholder's definition of success and their single biggest frustration with IT.</li>
+<li>Stand up a baseline scorecard from data you already have: IT spend as a share of revenue (M-01), the run/grow/transform split (M-02), service availability and major-incident trend (M-20, M-22), and current business-partner sentiment (M-31). A rough baseline beats a perfect one delayed.</li>
+<li>Triage the live risk and delivery picture: open audit and regulator findings (M-26), at-risk major programs, and any operational-resilience gaps (M-27).</li>
+<li>Deliver one visible reliability or experience improvement that the business already feels, to buy credibility for the harder work ahead.</li>
+</ul>
+<h4 id="foundational-enablers-by-day-60">Foundational enablers (by day 60)</h4>
+<ul>
+<li>Publish a value-and-cost transparency view framed in TBM [7] and FinOps [8] terms, connecting spend to services and outcomes (M-01, M-02, M-03). This is the spine of every later board conversation (see Section 11).</li>
+<li>Establish decision rights and an investment/portfolio intake so demand is prioritized, not absorbed (C-13). Calibrate the portfolio against the run/grow/transform target you will defend with the CFO (M-02).</li>
+<li>Confirm the architecture and technical-debt baseline (C-05), the application-estate map (C-07), and the data/AI inventory with its governance coverage (M-13, M-14).</li>
+<li>Set the operating rhythm and reporting cadence below. Name accountable owners for each competency domain.</li>
+</ul>
+<h4 id="systemic-changes-90-and-180-days-as-a-numbered-action-plan">Systemic changes (90 and 180 days), as a numbered action plan</h4>
+<ol>
+<li><strong>Reset the operating model toward product and platform</strong> where value density is highest, keeping plan-build-run where it still fits (C-09; pattern trade-offs in Section 9). Stand up the first two or three durable product teams with named business owners.</li>
+<li><strong>Rebalance the portfolio</strong> to the agreed run/grow/transform mix (M-02) and kill or descope low-value work, redirecting funding to the bets on the roadmap (C-01, M-08).</li>
+<li><strong>Launch a modernization and rationalization wave</strong>: a prioritized application-retirement and technical-debt program (M-10, M-11) with funding ring-fenced so it survives the next budget cycle.</li>
+<li><strong>Industrialize delivery and reliability</strong>: instrument the DORA (DevOps, Four Keys) metrics (M-15 to M-18), set experience-level alongside service-level targets (M-21), and close the highest-severity resilience gaps to RTO/RPO (M-27).</li>
+<li><strong>Move AI from pilots to governed value</strong>: a tiered AI use-case inventory under formal governance (M-14, C-08) with two or three use cases instrumented for realized ROI (M-09), aligned to the regulatory obligations in Section 10.</li>
+<li><strong>Re-architect the sourcing mix</strong> (FTE, managed services, automation) to the target balance (M-25) and renegotiate the vendor scorecard against contracted value (M-24, C-11).</li>
+<li><strong>Execute the talent plan</strong> below: close the most acute critical-skills and succession gaps (M-30) and act on the engagement and regretted-attrition signal (M-29).</li>
+</ol>
+<h4 id="stakeholder-map">Stakeholder map</h4>
+<table>
+<thead>
+<tr>
+<th>Stakeholder</th>
+<th>What they need from you</th>
+<th>Primary signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Board / technology committee</td>
+<td>Risk assurance, value story, digital-ambition trajectory</td>
+<td>M-26, M-03, M-27</td>
+</tr>
+<tr>
+<td>CEO</td>
+<td>Strategy enablement, growth bets, credible delivery</td>
+<td>M-08, M-07</td>
+</tr>
+<tr>
+<td>CFO</td>
+<td>Cost transparency, benefits proof, portfolio discipline</td>
+<td>M-01, M-02, M-03</td>
+</tr>
+<tr>
+<td>Business-unit leaders</td>
+<td>Responsiveness, partnership, outcomes</td>
+<td>M-31, M-21</td>
+</tr>
+<tr>
+<td>CISO (peer or report)</td>
+<td>Aligned risk posture, resilience investment</td>
+<td>M-28, M-27</td>
+</tr>
+<tr>
+<td>CDO / CAIO</td>
+<td>Governed data and AI foundation</td>
+<td>M-13, M-14</td>
+</tr>
+<tr>
+<td>CHRO</td>
+<td>Workforce, skills, org design</td>
+<td>M-29, M-30</td>
+</tr>
+</tbody>
+</table>
+<h4 id="operating-rhythm-and-reporting-cadence">Operating rhythm and reporting cadence</h4>
+<ul>
+<li><strong>Weekly:</strong> leadership team on delivery flow, incidents, and at-risk programs.</li>
+<li><strong>Monthly:</strong> business-relationship reviews with each unit (demand, satisfaction, value); a financial and portfolio review with finance.</li>
+<li><strong>Quarterly:</strong> board or technology-committee update (Section 11), a portfolio re-prioritization, and a resilience/risk review.</li>
+<li><strong>CEO/CFO:</strong> a standing monthly CEO touchpoint and a monthly CFO review of spend, benefits realization (M-03), and the run/grow/transform trajectory (M-02), feeding the quarterly board deck.</li>
+</ul>
+<h4 id="investment-and-portfolio-calibration">Investment and portfolio calibration</h4>
+<p>Anchor the portfolio to a defensible spend envelope (M-01) and a target run/grow/transform split (M-02), then prove benefits against approved cases (M-03) and report risk-adjusted portfolio return (M-04). Shift the mix toward grow and transform only as reliability and cost discipline earn the headroom.</p>
+<h4 id="talent-actions">Talent actions</h4>
+<p>Map critical roles and successor readiness (M-30) against the target operating model, act fast on regretted attrition (M-29), and open the highest-leverage hires (product leadership, platform engineering, data and AI) early, since they gate everything in the numbered plan above (C-14).</p>
+<hr />
+<h3 id="9-operating-model-patterns-and-benchmarks">9) Operating Model Patterns and Benchmarks</h3>
+<p>This section owns the operating-model benchmark detail that C-09 cross-references. It covers the structural patterns, the delivery-model shift, decision rights, and the budget and team benchmarks a CIO is expected to defend.</p>
+<h4 id="structural-patterns-and-trade-offs">Structural patterns and trade-offs</h4>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Strength</th>
+<th>Weakness</th>
+<th>Best fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Centralized</td>
+<td>Scale economies, standards, control, easier compliance</td>
+<td>Slow to local needs, can become an order-taker bottleneck</td>
+<td>Cost-led mandates, heavy regulation, shared-service core</td>
+</tr>
+<tr>
+<td>Federated (hybrid)</td>
+<td>Balances enterprise standards with local autonomy</td>
+<td>Ambiguous decision rights if RACI is weak</td>
+<td>The reference default for most multi-unit enterprises</td>
+</tr>
+<tr>
+<td>Business-unit-aligned</td>
+<td>Maximum responsiveness and business ownership</td>
+<td>Duplication, fragmented estate, weak leverage</td>
+<td>Diversified groups with very different unit economics</td>
+</tr>
+<tr>
+<td>Product-and-platform</td>
+<td>Durable teams, fast flow, clear ownership of outcomes</td>
+<td>Demands platform investment and culture change</td>
+<td>Digital-intensive businesses; the modern target state</td>
+</tr>
+</tbody>
+</table>
+<p>The federated/hybrid model is the working default (see Section 8). Most enterprises run a blend: a centralized platform and standards core with federated or product-aligned delivery at the edge. MIT CISR's operating-model and &quot;Future Ready&quot; research frames this archetype choice and the pathways between them [20].</p>
+<h4 id="plan-build-run-vs-the-product-operating-model-both-views">Plan-build-run vs the product operating model (both views)</h4>
+<ul>
+<li><strong>Plan-build-run (project-centric):</strong> funds and staffs temporary projects, hands work to a separate run organization. Strong for discrete, bounded change and traditional capital governance; weak on continuity, ownership, and flow.</li>
+<li><strong>Product operating model:</strong> funds durable, business-owned products end to end, with platform teams providing self-service capability. Strong on flow, ownership, and outcomes; demands platform investment, a funding model that survives annual cycles, and a culture shift (C-09).</li>
+<li><strong>Practical implication:</strong> few enterprises flip wholesale. The defensible move is selective: product-and-platform where value density and change rate are high, plan-build-run where work is bounded and stable. State which model governs which estate, and instrument the shift with the DORA (DevOps, Four Keys) metrics (M-15 to M-19).</li>
+</ul>
+<h4 id="raci-spans-and-layers">RACI, spans and layers</h4>
+<p>Make decision rights explicit (architecture standards, investment approval, vendor selection, data and AI governance) using a RACI that names a single accountable owner per decision; ambiguity here is the most common failure of the federated model. On structure, the working heuristic is to widen managerial spans of control and reduce layers between the CIO and the engineer (commonly toward the mid-single-digits in layer count for mid-to-large IT organizations), favoring durable teams over deep hierarchies. Treat specific span and layer targets as design choices, not universal benchmarks. [UNVERIFIED - confirm before use]</p>
+<h4 id="budget-and-team-benchmarks">Budget and team benchmarks</h4>
+<p>Present all of these as ranges and confirm exact figures against the current source before board use.</p>
+<ul>
+<li><strong>IT spend as a share of revenue (M-01):</strong> varies widely by sector, commonly low single digits in asset-heavy industries and higher in information-intensive sectors such as financial services, software, and technology. Use peer-set and sector benchmarks rather than a single cross-industry number, and treat any precise public figure as directional. [40][48] [UNVERIFIED - confirm exact public range before board use]</li>
+<li><strong>Run/grow/transform split (M-02):</strong> the persistent pattern is that the majority of spend remains run (keep-the-lights-on), with the strategic objective to shift share toward grow and transform over time. Set your own target and trend it; do not anchor to a fixed cross-industry ratio. [48] [UNVERIFIED - confirm exact split before board use]</li>
+<li><strong>FTE-to-contractor ratio:</strong> a deliberate balance of permanent staff for core capability and contingent labor for flex and specialist scarcity; the right ratio is mandate-specific. Trend it as a sourcing-mix signal (M-25). [UNVERIFIED]</li>
+<li><strong>Sourcing mix (FTE / managed services / automation):</strong> the structural shift is from staff augmentation toward managed services and as-a-service, with automation absorbing repeatable work. The ISG Index tracks this market trend toward managed and as-a-service sourcing; use it directionally rather than for a specific dollar figure [41]. Govern the mix as M-25 and vendor value as M-24.</li>
+<li><strong>Cloud cost efficiency:</strong> self-reported cloud waste sits in roughly the 27-32% range in recent industry surveys, which is why FinOps optimization is a standing priority (M-06) [42][49]. Confirm the exact figure before board use.</li>
+</ul>
+<p>Load-bearing citations: MIT Sloan CISR, operating-model archetypes and Future Ready research, accessed 2026-05-29 [20]; ISG, ISG Index sourcing benchmark, accessed 2026-05-29 [41]; Flexera, State of the Cloud 2025, accessed 2026-05-29 [42]; TBM Council, State of TBM, accessed 2026-05-29 [48].</p>
+<hr />
+<h3 id="10-sector-and-geography-modifiers">10) Sector and Geography Modifiers</h3>
+<p>This section owns the regulation catalogue that C-13 cross-references. The 14 competencies are stable across contexts; what changes is the weighting and the regulatory load. Below, what tightens or loosens by sector, then the regulatory modifiers with status and dates.</p>
+<h4 id="what-tightens-or-loosens-by-sector">What tightens or loosens by sector</h4>
+<ul>
+<li><strong>Financial services:</strong> resilience, third-party risk, and governance tighten hardest. EU DORA (Digital Operational Resilience Act) [25] sets ICT resilience and concentration-risk obligations; cyber and audit scrutiny is intense (C-12, C-13). Innovation continues but inside heavy control.</li>
+<li><strong>Healthcare and life sciences:</strong> privacy, security, and data interoperability dominate. HIPAA [28] governs health-data privacy and security; US interoperability and info-blocking rules [29] push data sharing. Validation and patient safety raise the change-control bar (C-10, C-12).</li>
+<li><strong>Critical infrastructure and OT:</strong> availability, safety, and network-and-information-system security tighten. NIS2 [26] expands in-scope sectors and management accountability in the EU; IT/OT convergence raises resilience stakes (C-12, M-27). Change is conservative by design.</li>
+<li><strong>Retail and consumer:</strong> payment-data security and digital experience lead. PCI DSS v4.0.1 [30] governs cardholder data; accessibility and customer experience are competitive and legal pressures (C-10, C-08).</li>
+<li><strong>Manufacturing:</strong> OT security, supply-chain data, and platform standardization matter most; modernization of legacy and ERP estates is the recurring program (C-07). Resilience of connected operations rises with digitization.</li>
+<li><strong>Public sector:</strong> procurement rules, accessibility, and sovereignty tighten. Accessibility obligations (Section 508 [33], ADA Title II [34] in the US) and cloud-authorization regimes (such as FedRAMP [35] in the US) apply; transformation pace is governance-bound (C-13).</li>
+</ul>
+<h4 id="regulatory-modifiers-status-and-dates">Regulatory modifiers (status and dates)</h4>
+<ul>
+<li><strong>EU AI Act (Regulation (EU) 2024/1689) [23]:</strong> phased application. In force 1 August 2024; prohibited-practice bans apply since 2 February 2025; general-purpose AI (GPAI) obligations since 2 August 2025. The high-risk timeline has been deferred by the &quot;Digital Omnibus&quot; [50] (European Commission proposal 19 November 2025; provisional Council and Parliament agreement 7 May 2026): standalone Annex III high-risk obligations move from 2 August 2026 to 2 December 2027, and high-risk AI embedded in regulated products (Annex I) to 2 August 2028. As of 2026-05-29 this deferral is provisional, pending formal adoption and publication in the Official Journal, so confirm the final text before relying on the 2 December 2027 date. [UNVERIFIED - confirm final adoption before use]</li>
+<li><strong>GDPR (Regulation (EU) 2016/679) [24]:</strong> the EU data-protection baseline, applicable since 25 May 2018. Governs personal-data processing across all sectors operating in the EU.</li>
+<li><strong>EU DORA (Digital Operational Resilience Act, Regulation (EU) 2022/2554) [25]:</strong> applies since 17 January 2025 to EU financial entities and their ICT third-party providers. ICT risk management, incident reporting, resilience testing, and third-party oversight.</li>
+<li><strong>NIS2 Directive (Directive (EU) 2022/2555) [26]:</strong> transposition deadline was 17 October 2024, but uptake is uneven across member states (some still transposing through 2025, with infringement procedures opened). Expands cybersecurity obligations and management accountability across more sectors.</li>
+<li><strong>US SEC cybersecurity disclosure rules [27]:</strong> effective 5 September 2023. Form 8-K Item 1.05 requires disclosure of a material cyber incident within four business days; Regulation S-K Item 106 requires annual disclosure of risk management, strategy, and governance.</li>
+<li><strong>Digital accessibility:</strong> the EU Accessibility Act (Directive (EU) 2019/882) [31] applies from 28 June 2025; WCAG 2.2 is the current W3C Recommendation [32]; US Section 508 [33] governs federal ICT; ADA Title II's 2024 web rule [34] phases in for state and local government (large entities by about 24 April 2026).</li>
+<li><strong>PCI DSS v4.0.1 [30]:</strong> current (June 2024); the future-dated v4.0 requirements became mandatory on 31 March 2025. Applies wherever cardholder data is handled.</li>
+<li><strong>HIPAA [28] and US health interoperability [29]:</strong> HIPAA Privacy and Security Rules govern health data (a Security Rule strengthening was proposed but not final as of 2026-05-29); HTI-1, info-blocking enforcement, and TEFCA drive interoperability.</li>
+<li><strong>Data residency and sovereignty [36]:</strong> a multi-jurisdiction concern shaping cloud and data-platform choices; treat the EU data-strategy framing as orientation and localize the analysis per jurisdiction.</li>
+</ul>
+<h4 id="uk-and-apac-highlights">UK and APAC highlights</h4>
+<p>The UK operates UK GDPR alongside domestic data-protection reform that has moved through successive bills aimed at simplification; confirm the specific instrument and its status before reliance [UNVERIFIED - confirm before use]. Across APAC, the broad trend is toward stronger data-protection regimes and data-localization requirements in several major economies; treat this as a directional planning signal and localize per country rather than assuming a single standard [UNVERIFIED - confirm before use].</p>
+<p>Load-bearing citations: EU AI Act implementation timeline, accessed 2026-05-29 [23]; EU DORA (Digital Operational Resilience Act), EIOPA, accessed 2026-05-29 [25]; NIS2 Directive, EUR-Lex, accessed 2026-05-29 [26]; US SEC cybersecurity disclosure press release, accessed 2026-05-29 [27].</p>
+<hr />
+<h3 id="11-board-and-executive-engagement-toolkit">11) Board and Executive Engagement Toolkit</h3>
+<p>Use these as reusable templates. They connect the competency model and KPI registry to the language the board, CEO, and CFO use. Board engagement mechanics referenced by C-04 are detailed here.</p>
+<h4 id="quarterly-board-technology-committee-deck-outline">Quarterly board / technology-committee deck outline</h4>
+<ol>
+<li><strong>Headline and asks:</strong> the two or three decisions you need, stated first.</li>
+<li><strong>Value and cost:</strong> spend trajectory and benefits realized (M-01, M-02, M-03).</li>
+<li><strong>Risk and resilience:</strong> posture, open findings, resilience readiness (M-28, M-26, M-27).</li>
+<li><strong>Delivery and reliability:</strong> flow and stability trend (M-15 to M-19) and availability and experience (M-20, M-21).</li>
+<li><strong>Digital ambition and bets:</strong> initiative success and digital contribution (M-08, M-07).</li>
+<li><strong>People:</strong> critical-skills and engagement signal (M-30, M-29).</li>
+<li><strong>Appendix:</strong> the transparency pack and scenario material below.</li>
+</ol>
+<h4 id="value-and-cost-transparency-pack-tbm-finops-framed">Value-and-cost transparency pack (TBM / FinOps framed)</h4>
+<p>A standing pack, framed in TBM [7] and FinOps [8] terms, that shows: spend as a share of revenue (M-01); the run/grow/transform split and its trend (M-02); benefits realized against approved cases (M-03); and cloud cost efficiency (M-06). The message: every dollar maps to a service and an outcome, and value is proven, not asserted.</p>
+<h4 id="technology-risk-narrative-template">Technology-risk narrative template</h4>
+<p>Structure the risk story on NIST CSF 2.0 [17] (Govern, Identify, Protect, Detect, Respond, Recover) and align the board-facing framing to the NACD director cyber-risk oversight principles [19]: here is our posture and maturity (M-28), here are the top residual risks and their owners, here is our operational-resilience readiness (M-27) framed against EU DORA (Digital Operational Resilience Act) [25] expectations where in scope, and here is the trend in audit and regulator findings (M-26). Tie each material risk to a decision or investment ask.</p>
+<h4 id="investment-and-portfolio-narrative">Investment and portfolio narrative</h4>
+<p>Present the active book as a portfolio: risk-adjusted return or NPV (M-04), the run/grow/transform allocation (M-02), and benefits realization (M-03). Show what you funded, what you stopped, and why, so the board sees active management rather than a wish list.</p>
+<h4 id="digital-ambition-and-maturity-story">Digital-ambition and maturity story</h4>
+<p>Tell a trajectory story: current function maturity and target, framed qualitatively with Gartner IT Score [38] and MIT CISR [20] (operating-model archetype and transformation pathway), and the digital ambition the bets are meant to deliver (M-08, M-07). Where the board itself is the audience, reinforce the case that board digital savvy correlates with company performance [21]. Keep maturity descriptors qualitative; the detailed level descriptors are gated.</p>
+<h4 id="scenario-and-tabletop-outline">Scenario and tabletop outline</h4>
+<ul>
+<li><strong>Operational-resilience event:</strong> a major outage or cyber incident in a critical service. Walk decision rights, incident command, RTO/RPO performance (M-27), regulator and disclosure obligations (US SEC [27], EU DORA [25] where in scope), and communications. Capture lessons against the resilience plan (C-12).</li>
+<li><strong>Major-program go/no-go:</strong> a stage gate on a large transformation or ERP program. Test the business case and benefits assumptions (M-03), delivery health (M-15 to M-19), risk and dependency exposure, and a pre-agreed set of stop, continue, or descope criteria so the decision is evidence-based, not sunk-cost driven.</li>
+</ul>
+<p>A one-page executive dashboard (an ASCII or simple table summarizing M-01, M-02, M-03, M-20, M-27, M-28, M-08, M-29 against target and trend) works well as the standing cover page.</p>
+<p>Load-bearing citations: NIST CSF 2.0, NIST, accessed 2026-05-29 [17]; TBM Taxonomy v5.0.1, TBM Council, accessed 2026-05-29 [7]; FinOps Framework 2025, FinOps Foundation, accessed 2026-05-29 [8]; MIT Sloan CISR, accessed 2026-05-29 [20].</p>
+<hr />
+<h3 id="12-failure-modes-and-anti-patterns">12) Failure Modes and Anti-Patterns</h3>
+<p>This section owns the full treatment of the failure modes that Section 2 only previews. Each follows symptom, consequence, corrective move.</p>
+<ul>
+<li><strong>Keep-the-lights-on with no business value.</strong> Symptom: nearly all spend and attention on run, little on grow or transform (M-02 skewed). Consequence: IT is a cost center the business routes around. Corrective move: rebalance the portfolio and publish a value story tied to outcomes (M-03, C-02).</li>
+<li><strong>Order-taker IT.</strong> Symptom: IT executes requests without shaping demand or challenging value. Consequence: low partner trust and a fragmented estate. Corrective move: install demand management and decision rights, and measure partner satisfaction (M-31, C-04).</li>
+<li><strong>Big-bang transformation or ERP failure.</strong> Symptom: a multi-year monolith program with deferred value and rising scope. Consequence: budget overrun, business disruption, abandonment. Corrective move: stage-gate with go/no-go criteria, deliver incrementally, and test benefits assumptions early (M-03, Section 11).</li>
+<li><strong>Shadow IT and ungoverned SaaS sprawl.</strong> Symptom: business units buy and run technology outside governance, and asset visibility erodes (a pattern Flexera's IT asset-management research tracks [43]). Consequence: security, compliance, and cost exposure. Corrective move: a sanctioned, fast intake plus a SaaS inventory and governance (C-13, M-26), making the governed path the easy path.</li>
+<li><strong>Project-centric instead of product-centric delivery.</strong> Symptom: temporary teams, hand-offs to run, no durable ownership. Consequence: weak flow and continuity. Corrective move: shift high-value estates to product and platform and instrument flow (M-15 to M-19, C-09, Section 9).</li>
+<li><strong>Unmanaged technical debt.</strong> Symptom: debt accrues invisibly; change slows and risk rises. Consequence: brittle estate, rising cost of change (McKinsey frames tech debt as roughly 20-40% of estate value [40], confirm before board use). Corrective move: make debt visible, prioritize it, and ring-fence remediation funding (M-11, C-05).</li>
+<li><strong>Tool and vendor sprawl with lock-in.</strong> Symptom: overlapping tools and concentrated dependence on few vendors. Consequence: wasted spend and weak negotiating leverage. Corrective move: rationalize the portfolio, score vendors against value, and manage concentration risk (M-24, M-25, C-11).</li>
+<li><strong>Activity metrics and dashboard theater.</strong> Symptom: reporting busyness (tickets closed, story points) rather than outcomes. Consequence: misallocated effort and eroded board trust. Corrective move: adopt outcome-driven metrics and report value, not activity (M-03, M-08, C-02).</li>
+<li><strong>Under-investing in reliability and experience.</strong> Symptom: deferred reliability work; SLAs met on paper while users suffer. Consequence: outages, attrition of goodwill, lost revenue. Corrective move: fund reliability and add experience-level alongside service-level targets (M-20, M-21, C-10).</li>
+<li><strong>AI pilot purgatory with no realized ROI.</strong> Symptom: many pilots, little production value, no governance. Consequence: spend without return and rising AI risk. Corrective move: a governed, tiered use-case inventory and a path from pilot to measured value (M-14, M-09, C-08, Section 10).</li>
+<li><strong>Misaligned operating model.</strong> Symptom: structure, funding, and decision rights contradict the strategy (for example, product ambition on a project funding model). Consequence: friction, slow delivery, accountability gaps. Corrective move: redesign the operating model and RACI to match the mandate (C-09, C-14, Section 9).</li>
+</ul>
+<hr />
+<h3 id="13-glossary-and-abbreviations">13) Glossary and Abbreviations</h3>
+<ul>
+<li><strong>ADM</strong>: Architecture Development Method; the iterative process at the core of TOGAF [5].</li>
+<li><strong>CAIO</strong>: Chief AI Officer; executive accountable for AI strategy, governance, and adoption.</li>
+<li><strong>CDO</strong>: Chief Data Officer; executive accountable for the data strategy and governance foundation.</li>
+<li><strong>CISO</strong>: Chief Information Security Officer; leads information security, peer or report to the CIO.</li>
+<li><strong>COBIT</strong>: Control Objectives for Information and Related Technologies; ISACA's governance and management framework for enterprise IT [2].</li>
+<li><strong>DCAM</strong>: Data Management Capability Assessment Model; the EDM Council's data-management maturity model [11].</li>
+<li><strong>DAMA-DMBOK</strong>: DAMA International's Data Management Body of Knowledge, the reference for data-management practice [10].</li>
+<li><strong>DORA (DevOps, Four Keys)</strong>: DevOps Research and Assessment delivery-performance metrics: deployment frequency, lead time for changes, change failure rate, failed-deployment recovery time, plus reliability [9].</li>
+<li><strong>EU DORA (Digital Operational Resilience Act)</strong>: EU regulation on ICT operational resilience for financial entities and their ICT providers [25].</li>
+<li><strong>EU AI Act</strong>: Regulation (EU) 2024/1689; the EU's risk-based regulation of artificial intelligence [23].</li>
+<li><strong>FinOps</strong>: the operational practice and framework for managing and optimizing cloud and technology spend [8].</li>
+<li><strong>ITIL</strong>: the service-management framework of best-practice ITSM processes and practices [1].</li>
+<li><strong>ITSM</strong>: IT Service Management; the discipline of designing, delivering, and operating IT services.</li>
+<li><strong>NIST CSF</strong>: NIST Cybersecurity Framework (version 2.0 adds the Govern function) [17].</li>
+<li><strong>NIST AI RMF</strong>: NIST AI Risk Management Framework; functions Govern, Map, Measure, Manage [14].</li>
+<li><strong>ODM</strong>: Outcome-Driven Metrics; Gartner's approach linking IT metrics to business outcomes [39].</li>
+<li><strong>OKR</strong>: Objectives and Key Results; a goal-setting method pairing an objective with measurable results.</li>
+<li><strong>RACI</strong>: Responsible, Accountable, Consulted, Informed; a model for assigning decision and task roles.</li>
+<li><strong>RTO/RPO</strong>: Recovery Time Objective and Recovery Point Objective; the maximum tolerable downtime and data loss for a service.</li>
+<li><strong>SFIA</strong>: Skills Framework for the Information Age; a global skills and competency framework [6].</li>
+<li><strong>SLA</strong>: Service-Level Agreement; a committed level of service (for example, availability) between provider and consumer.</li>
+<li><strong>SRE</strong>: Site Reliability Engineering; an engineering discipline applying software practice to operations and reliability.</li>
+<li><strong>TBM</strong>: Technology Business Management; the taxonomy and discipline connecting technology cost to business value [7].</li>
+<li><strong>TOGAF</strong>: The Open Group Architecture Framework; an enterprise-architecture framework and method [5].</li>
+<li><strong>XLA</strong>: Experience-Level Agreement; a target for the experienced quality of a service, complementing the SLA.</li>
+<li><strong>Run/grow/transform</strong>: a categorization of IT spend across keeping the business running, growing it, and transforming it (M-02).</li>
+</ul>
+<h3 id="14-references">14) References</h3>
+<p>Numbered endnotes, grouped by type. Every citation used in this report resolves to an entry here. All URLs were fetched or resolved live on the access date shown. Where a primary catalogue page (notably iso.org) intermittently blocked automated retrieval, the edition was cross-confirmed against the standards committee listing or another authoritative source. Access date for all entries: 2026-05-29.</p>
+<h4 id="standards-and-frameworks-it-leadership-and-delivery">Standards and frameworks (IT leadership and delivery)</h4>
+<ol>
+<li>ITIL 4, PeopleCert (Axelos). https://www.peoplecert.org/itil-4 (accessed 2026-05-29). Current generation; see the Limitations note on the emerging next generation.</li>
+<li>COBIT 2019, ISACA. https://www.isaca.org/resources/cobit (accessed 2026-05-29). Governance and management of enterprise IT, including the Evaluate, Direct, Monitor (EDM) domain.</li>
+<li>ISO/IEC 38500:2024, ISO/IEC. https://www.iso.org/standard/81684.html (accessed 2026-05-29). Edition 3, February 2024; corporate governance of IT.</li>
+<li>ISO/IEC 20000-1:2018, ISO/IEC. https://www.iso.org/standard/70636.html (accessed 2026-05-29). IT service management system requirements.</li>
+<li>TOGAF Standard, 10th Edition, The Open Group. https://www.opengroup.org/togaf/10thedition (accessed 2026-05-29). Released April 2022; enterprise architecture and the ADM.</li>
+<li>SFIA 9, SFIA Foundation. https://sfia-online.org/en/sfia-9/sfia-9 (accessed 2026-05-29). October 2024; skills and competency framework.</li>
+<li>TBM Taxonomy v5.0.1, TBM Council. https://www.tbmcouncil.org/learn-tbm/tbm-taxonomy/ (accessed 2026-05-29). Technology Business Management cost-and-value taxonomy.</li>
+<li>FinOps Framework 2025 (Scopes / Cloud+), FinOps Foundation. https://www.finops.org/insights/2025-finops-framework/ (accessed 2026-05-29). Extends FinOps to broader technology spend.</li>
+<li>Accelerate State of DevOps Report 2024, DORA (DevOps, Four Keys) / Google Cloud. https://dora.dev/research/2024/dora-report/ (accessed 2026-05-29). The four delivery metrics plus reliability.</li>
+<li>DAMA-DMBOK2, DAMA International. https://www.dama.org/cpages/body-of-knowledge (accessed 2026-05-29). Data Management Body of Knowledge, 2nd edition.</li>
+<li>EDM Council DCAM, EDM Council. https://edmcouncil.org/frameworks/dcam/ (accessed 2026-05-29). Data Management Capability Assessment Model; v3 (2025), v3.1 current point release.</li>
+<li>SAFe 6.0, Scaled Agile, Inc. https://framework.scaledagile.com/ (accessed 2026-05-29). Scaled agile delivery framework.</li>
+<li>PMI Disciplined Agile, Project Management Institute. https://www.pmi.org/disciplined-agile (accessed 2026-05-29). Scaled and portfolio agile toolkit.</li>
+<li>NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023, NIST. https://www.nist.gov/itl/ai-risk-management-framework (accessed 2026-05-29). Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference.</li>
+<li>NIST AI 600-1, Generative AI Profile, NIST. https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf (accessed 2026-05-29). July 2024 companion profile.</li>
+<li>ISO/IEC 42001:2023, ISO/IEC. https://www.iso.org/standard/42001 (accessed 2026-05-29). AI management system, December 2023.</li>
+<li>NIST CSF 2.0, NIST. https://www.nist.gov/cyberframework (accessed 2026-05-29). Cybersecurity Framework 2.0, February 2024; adds the GOVERN function.</li>
+<li>ISO/IEC 27001:2022, ISO/IEC. https://www.iso.org/standard/27001 (accessed 2026-05-29). Information security management systems, October 2022.</li>
+</ol>
+<h4 id="governance-and-board">Governance and board</h4>
+<ol start="19">
+<li>NACD Director's Handbook on Cyber-Risk Oversight, National Association of Corporate Directors. https://www.nacdonline.org/all-governance/governance-resources/governance-research/director-handbooks/2026-cyber-risk-oversight/ (accessed 2026-05-29). Fifth edition (2026), with the Internet Security Alliance.</li>
+<li>MIT CISR, operating-model archetypes and Future Ready research, MIT Sloan Center for Information Systems Research. https://cisr.mit.edu/ (accessed 2026-05-29). The four operating-model archetypes and four transformation pathways.</li>
+<li>MIT CISR, digitally savvy boards and executives, MIT Sloan CISR. https://cisr.mit.edu/publication (accessed 2026-05-29). Research linking board digital savvy to performance.</li>
+<li>WEF Future of Jobs Report 2025, World Economic Forum. https://www.weforum.org/publications/the-future-of-jobs-report-2025/ (accessed 2026-05-29). Skills and technology outlook.</li>
+</ol>
+<h4 id="regulators-and-authorities">Regulators and authorities</h4>
+<ol start="23">
+<li>EU AI Act (Regulation (EU) 2024/1689), European Union. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai (accessed 2026-05-29). In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates would be deferred by the pending Digital Omnibus; see separate entry.</li>
+<li>GDPR (Regulation (EU) 2016/679), European Union. https://eur-lex.europa.eu/eli/reg/2016/679/oj (accessed 2026-05-29). Applies since 25 May 2018.</li>
+<li>EU DORA (Digital Operational Resilience Act, Regulation (EU) 2022/2554), European Union. https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en (accessed 2026-05-29). Applies since 17 January 2025.</li>
+<li>EU NIS2 Directive (Directive (EU) 2022/2555), European Union. https://eur-lex.europa.eu/eli/dir/2022/2555/oj (accessed 2026-05-29). Transposition deadline 17 October 2024; uneven national transposition.</li>
+<li>US SEC cybersecurity disclosure rules (2023), US Securities and Exchange Commission. https://www.sec.gov/newsroom/press-releases/2023-139 (accessed 2026-05-29). Form 8-K Item 1.05 and Regulation S-K Item 106.</li>
+<li>HIPAA, US HHS Office for Civil Rights. https://www.hhs.gov/hipaa/index.html (accessed 2026-05-29). Privacy and Security Rules; a Security Rule update is proposed, not final.</li>
+<li>US health-data interoperability (ONC/ASTP HTI-1, CMS info-blocking, TEFCA), US HHS. https://www.healthit.gov/topic/information-blocking (accessed 2026-05-29).</li>
+<li>PCI DSS v4.0.1, PCI Security Standards Council. https://www.pcisecuritystandards.org/document_library/ (accessed 2026-05-29). Future-dated v4.0 requirements mandatory since 31 March 2025.</li>
+<li>EU Accessibility Act (Directive (EU) 2019/882), European Union. https://eur-lex.europa.eu/eli/dir/2019/882/oj (accessed 2026-05-29). Applies from 28 June 2025.</li>
+<li>WCAG 2.2 (and 2.1), W3C. https://www.w3.org/TR/WCAG22/ (accessed 2026-05-29). Current web content accessibility guidelines.</li>
+<li>US Section 508, US GSA. https://www.section508.gov/ (accessed 2026-05-29). Federal ICT accessibility, aligned to WCAG.</li>
+<li>ADA Title II web rule (2024), US Department of Justice. https://www.ada.gov/resources/2024-03-08-web-rule/ (accessed 2026-05-29). State and local government web and app accessibility.</li>
+<li>FedRAMP, US GSA. https://www.fedramp.gov/ (accessed 2026-05-29). Federal cloud authorization; FedRAMP 20x modernization underway.</li>
+<li>Data residency and sovereignty (EU data strategy), European Commission. https://digital-strategy.ec.europa.eu/en/policies/data-act (accessed 2026-05-29). Orientation source on a multi-jurisdiction topic.</li>
+</ol>
+<h4 id="research-and-analyst">Research and analyst</h4>
+<ol start="37">
+<li>Gartner 2026 CIO Agenda (&quot;A.R.T.&quot;), Gartner. https://www.gartner.com/en/articles/cio-agenda (accessed 2026-05-29). Publicly described pillars: Agile realignment, Risk readiness, Tenacity.</li>
+<li>Gartner IT Score, Gartner. https://www.gartner.com/en/information-technology/products/it-score (accessed 2026-05-29). Function maturity diagnostic; detailed descriptors gated.</li>
+<li>Gartner Outcome-Driven Metrics (ODM), Gartner. https://www.gartner.com/en/information-technology/glossary/outcome-driven-metrics (accessed 2026-05-29). Links IT metrics to business outcomes; metric trees gated.</li>
+<li>McKinsey, tech debt and technology value, McKinsey and Company. https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/tech-debt-reclaiming-tech-equity (accessed 2026-05-29). Tech debt framed as a share of the technology estate.</li>
+<li>ISG Index, Information Services Group. https://isg-one.com/research/isg-index (accessed 2026-05-29). Quarterly sourcing and managed-services benchmark.</li>
+<li>Flexera 2025 State of the Cloud, Flexera. https://www.flexera.com/about-us/press-center/new-flexera-report-finds-84-percent-of-organizations-struggle-to-manage-cloud-spend (accessed 2026-05-29). Press release announces the Flexera 2025 State of the Cloud report and states that estimated wasted cloud spend is falling; the specific self-reported waste percentage (a directional figure in the roughly 27 to 32 percent range) is not printed on the public page, so confirm the exact number against the current report.</li>
+<li>Flexera 2025 State of ITAM, Flexera. https://www.flexera.com/ (accessed 2026-05-29). IT asset management trends.</li>
+</ol>
+<h4 id="executive-search-insights-public-only">Executive-search insights (public only)</h4>
+<ol start="44">
+<li>Korn Ferry Leadership Architect (public structure), Korn Ferry. https://www.kornferry.com/capabilities/talent-suite/korn-ferry-assess/leadership-architect (accessed 2026-05-29). Public structure described as four factors, twelve clusters, plus stallers and derailers.</li>
+<li>Spencer Stuart, CIO role and board readiness, Spencer Stuart. https://www.spencerstuart.com/research-and-insight (accessed 2026-05-29). Public insight articles on the CIO role and the route to the boardroom.</li>
+</ol>
+<h4 id="industry-surveys">Industry surveys</h4>
+<ol start="46">
+<li>Foundry State of the CIO 2026, Foundry (an IDG company). https://www.foundryco.com/tools-for-marketers/state-of-the-cio/ (accessed 2026-05-29). CIO role and priorities survey.</li>
+<li>Deloitte Global Technology Leadership Study, Deloitte. https://www.deloitte.com/us/en/insights/topics/leadership/global-technology-leadership-study.html (accessed 2026-05-29). Formerly the Global CIO Survey.</li>
+<li>TBM Council State of TBM, TBM Council. https://www.tbmcouncil.org/ (accessed 2026-05-29). Annual TBM adoption benchmark.</li>
+<li>FinOps Foundation State of FinOps 2025, FinOps Foundation. https://data.finops.org/2025-report/ (accessed 2026-05-29). FinOps priorities and waste-reduction focus.</li>
+</ol>
+<h4 id="eu-ai-act-digital-omnibus-proposed-amendment">EU AI Act Digital Omnibus (proposed amendment)</h4>
+<ol start="50">
+<li>Digital Omnibus AI Regulation proposal (COM/2025/836), European Commission. https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal (accessed 2026-05-29). Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then.</li>
+</ol>
+<h3 id="limitations-and-confidence-note">Limitations and Confidence Note</h3>
+<p>This framework is a synthesis of public sources, not an audited benchmark study. Read it as a defensible starting point, and verify the items below before you use specific figures or mappings with your Board, CEO, or CFO.</p>
+<p><strong>Most defensible.</strong> The competency architecture (Section 3), the metric definitions and formulas (Section 7), and the open-standards crosswalk (Section 4, Table D) rest on published, primary frameworks (TOGAF, COBIT 2019, ITIL 4, SFIA 9, ISO/IEC 38500:2024, DORA (DevOps, Four Keys)) and are high confidence. The regulation catalogue (Section 10) was verified live against primary sources on 2026-05-29.</p>
+<p><strong>Least defensible.</strong> The proprietary crosswalks (Section 4, Tables A, B, C) map to publicly documented structure only. Most Korn Ferry and Spencer Stuart cells are reasoned alignments tagged <code>[Inferred]</code>, because neither firm publishes a CIO-competency crosswalk; validate these against the licensed instrument before quoting them. Benchmark figures (cloud waste, IT spend as a percent of revenue, tech-debt share, the run/grow/transform split) are directional and self-reported; treat them as ranges, not targets, and confirm exact numbers against the cited report.</p>
+<p><strong>Verify before reliance.</strong> First, the EU AI Act high-risk timeline: the deferral to 2 December 2027 (Annex III) and 2 August 2028 (Annex I) comes from the Digital Omnibus, a provisional Council and Parliament agreement dated 7 May 2026 that was not yet adopted in the Official Journal on the access date. Confirm the final text before planning to it. Second, ITIL 4 remains current, but a next generation is emerging; confirm before certification decisions. Worked-example calculations in Section 7 use illustrative assumptions, which are labeled. Where a figure could not be verified, it is tagged <code>[UNVERIFIED - confirm before use]</code> rather than estimated.</p>
+</section>
+</main>
+</body>
+</html>

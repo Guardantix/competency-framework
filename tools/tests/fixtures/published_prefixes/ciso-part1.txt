@@ -1,0 +1,10 @@
+# World-Class CISO Competency Framework
+
+**Version:** v1.0  |  **Date:** 2026-05-29
+
+**Part 1 of 3: Framework and Crosswalks (Sections 1 to 4)**
+
+This is Part 1 of a three-part report that forms one document. Part 2 covers the assessment rubric, question bank, and KPI/OKR library (Sections 5 to 7). Part 3 covers plans, toolkits, references, and the closing limitations note (Sections 8 to 14). KPI IDs (M-xx) cited here resolve to full definitions in Part 2, Section 7; competency IDs (C-xx) are defined in Section 3.
+
+---
+
