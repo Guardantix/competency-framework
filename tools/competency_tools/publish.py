@@ -122,7 +122,7 @@ class PreparedPart:
     anchor: str                         # "part-1" — the <section> id the TOC links to
     body_tokens: list[Token]            # demoted + anchored token stream (rendered by stitch)
     env: dict                           # the markdown-it env threaded into render_tokens
-    sections: list[tuple[int, str, str]]  # (number, heading text, anchor id) for the source-aware TOC
+    sections: list[tuple[int | None, str, str]]  # (number|None, text, id); None = unnumbered closing h2
     discard: str                        # the stripped banner prefix (pinned by the oracle)
 
 
@@ -140,10 +140,12 @@ def _demote(tag: str) -> str:
     return f"h{min(n + 1, 6)}"     # every other body heading +1 (clamped at h6)
 
 
-def _demote_and_anchor(tokens: list[Token], seen: dict[str, int]) -> list[tuple[int, str, str]]:
+def _demote_and_anchor(tokens: list[Token], seen: dict[str, int]) -> list[tuple[int | None, str, str]]:
     """Demote every body heading (+1; a stray in-body h1 -> h4), assign a deterministic id, and
-    collect (number, text, id) for each originally-## N) section (the TOC source set)."""
-    sections: list[tuple[int, str, str]] = []
+    collect (number, text, id) for each originally-h2 section: the numbered "## N)" sections plus
+    any unnumbered closing h2 such as "## Limitations and Confidence Note" (number None). The
+    in-body restated *title* is an h1, so it stays excluded — the outline never doubles the title."""
+    sections: list[tuple[int | None, str, str]] = []
     i = 0
     while i < len(tokens):
         tok = tokens[i]
@@ -153,9 +155,9 @@ def _demote_and_anchor(tokens: list[Token], seen: dict[str, int]) -> list[tuple[
             tok.tag = close.tag = _demote(original)
             slug = _unique(slugify(text), seen)
             tok.attrSet("id", slug)
-            m = _NUM_SEC.match(text)
-            if original == "h2" and m is not None:
-                sections.append((int(m.group(1)), text, slug))
+            if original == "h2":
+                m = _NUM_SEC.match(text)
+                sections.append((int(m.group(1)) if m is not None else None, text, slug))
             i += 3
             continue
         i += 1
@@ -163,18 +165,19 @@ def _demote_and_anchor(tokens: list[Token], seen: dict[str, int]) -> list[tuple[
 
 
 def prepare_part(markdown: str, *, index: int, total: int, filename: str,
-                 seen: dict[str, int]) -> PreparedPart:
+                 label: str = "", seen: dict[str, int]) -> PreparedPart:
     """Strip + validate the banner, demote + anchor body headings, and compute the synthesized
-    part header data. Pure: no disk I/O (publish_role reads the file and passes the text)."""
+    part header data. The curated role.yaml `label` wins; an empty label falls back to the
+    filename slug. Pure: no disk I/O (publish_role reads the file and passes the text)."""
     label_id = f"part {index}"
     prefix, body = split_banner(markdown, part_label=label_id)
     validate_prefix(prefix, part_label=label_id)
     tokens, env = md_to_tokens(body)
     sections = _demote_and_anchor(tokens, seen)
-    if not sections:   # belt-and-suspenders: split_banner guarantees a leading "## N)"
+    nums = [n for n, _, _ in sections if n is not None]
+    if not nums:   # belt-and-suspenders: split_banner guarantees a leading numbered "## N)"
         raise ValueError(f"{label_id}: no '## N)' section heading found")
-    nums = [n for n, _, _ in sections]
-    return PreparedPart(index, total, _label_from_filename(filename),
+    return PreparedPart(index, total, label or _label_from_filename(filename),
                         min(nums), max(nums), f"part-{index}", tokens, env, sections, prefix)
 
 
@@ -202,10 +205,11 @@ def _part_header_html(p: PreparedPart) -> str:
 
 
 def build_toc(prepared: list[PreparedPart]) -> str:
-    """A nested TOC built ONLY from the synthesized part headers + the originally-## N) sections
-    (a demoted in-body title is excluded, so the outline never shows duplicate role-title
-    entries; spec §3.3). Every entry is an in-document anchor link. The "Contents" label is a <p>,
-    not a heading, so part titles stay the only <h2>s."""
+    """A nested TOC built ONLY from the synthesized part headers + the originally-h2 sections
+    (every numbered "## N)" section plus an unnumbered closing h2 like the Limitations note; a
+    demoted in-body *title* is h1, so it's excluded and the outline never shows duplicate
+    role-title entries; spec §3.3). Every entry is an in-document anchor link. The "Contents"
+    label is a <p>, not a heading, so part titles stay the only <h2>s."""
     lines = ['<nav class="toc">', '  <p class="toc-title">Contents</p>', '  <ul>']
     for p in prepared:
         lines.append(f'    <li><a href="#{p.anchor}">{escape(_part_header_text(p))}</a>')
@@ -248,9 +252,12 @@ def stitch(rc: RoleConfig, theme_css: str, cover_html: str, toc_html: str,
 
 
 # Every internal href ("#x") resolves to a matching id="x". The M1 slice of the broken-anchor
-# check; M2 adds correct-target + coverage over the cross-reference links (spec §6).
-_ID_RE = re.compile(r'\bid="([^"]+)"')
-_HREF_RE = re.compile(r'href="#([^"]+)"')
+# check; M2 adds correct-target + coverage over the cross-reference links (spec §6). The leading
+# (?<![\w-]) guard pins the match to a real attribute start (preceded by '<', a space, or a quote)
+# so a hyphenated cousin like data-id="…"/data-href="…" can't be harvested as a phantom id/link
+# and silently mask a genuinely dangling internal reference.
+_ID_RE = re.compile(r'(?<![\w-])id="([^"]+)"')
+_HREF_RE = re.compile(r'(?<![\w-])href="#([^"]+)"')
 # The inlined theme <style> can carry CSS attribute selectors (a[href="#x"], [id="y"]) that are NOT
 # real links/ids; strip it before scanning so the swappable theme can never false-trip the check.
 _STYLE_RE = re.compile(r"<style[^>]*>.*?</style>", re.DOTALL)
@@ -277,7 +284,7 @@ def publish_role(role_yaml: Path) -> Path:
     for i, part in enumerate(rc.parts, start=1):
         data = rc.output_path(part.file).read_bytes()
         prepared.append(prepare_part(data.decode("utf-8"), index=i, total=total,
-                                     filename=part.file, seen=seen))
+                                     filename=part.file, label=part.label, seen=seen))
         pins.append((part.file, _pin(data)))
     pins.append(("theme.css", _pin(theme_bytes)))
     cover = build_cover(rc, pins)

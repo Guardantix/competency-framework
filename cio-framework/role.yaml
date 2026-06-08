@@ -21,6 +21,7 @@ parts:
     normalize: []
   - file: cio-framework-part3-plans-toolkits-references.md
     banner_id: part3
+    label: "Plans, Toolkits and References"
     prose: [sections8-13, "§14:generated", limitations]
     normalize: []
 banners:

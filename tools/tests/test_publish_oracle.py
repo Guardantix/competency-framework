@@ -36,6 +36,12 @@ def test_discarded_banner_prefix_matches_committed_pin(role):
 def test_published_html_is_byte_pinned(role):
     publish_role(_role_yaml(role))
     rel = f"{role}-framework/published/{role}-framework.html"
+    # `git diff` is blind to never-added files, so first assert the artifact is actually tracked
+    # (an onboarded role whose published/*.html was never committed would otherwise pass unseen),
+    # then assert it has not drifted from the committed bytes.
+    tracked = subprocess.run(["git", "ls-files", "--error-unmatch", "--", rel],
+                             cwd=REPO, capture_output=True, text=True)
+    assert tracked.returncode == 0, f"{role} published HTML is untracked — commit it: {rel}"
     r = subprocess.run(["git", "diff", "--exit-code", "--", rel],
                        cwd=REPO, capture_output=True, text=True)
     assert r.returncode == 0, f"{role} published HTML drifted from committed:\n{r.stdout}"

@@ -152,6 +152,16 @@ def tokens_text(prepared, open_index):
     return prepared.body_tokens[open_index + 1].content
 
 
+def test_prepare_part_label_prefers_curated_over_filename():
+    # A curated role.yaml label (board-grammatical) overrides the lossy filename-derived label;
+    # an empty label falls back to the filename derivation (back-compat for roles without one).
+    fn = "r-framework-part3-plans-toolkits-references.md"
+    over = prepare_part(_PART, index=3, total=3, filename=fn, label="Plans, Toolkits and References", seen={})
+    assert over.label == "Plans, Toolkits and References"
+    fallback = prepare_part(_PART, index=3, total=3, filename=fn, label="", seen={})
+    assert fallback.label == "Plans Toolkits References"   # filename slug drops the comma and "and"
+
+
 def test_build_cover_is_deterministic_and_uses_role_date(tmp_path):
     role_yaml = make_role(tmp_path, id="t", title="The T Framework", version="v2.0", date="2026-01-15")
     rc = load_role(role_yaml)
@@ -198,6 +208,27 @@ def test_build_toc_is_source_aware():
         assert f'href="#{sid}"' in toc
 
 
+# A part ending in the unnumbered closing "## Limitations and Confidence Note" h2 (5 of 6 roles
+# carry one; every banner advertises it as the closing section).
+_PART_WITH_CLOSING = (
+    "# Title\n## Part 3 of 3: X\n\nv1.\n\n---\n\n"
+    "## 8) Plans\n\nBody.\n\n"
+    "## 14) References\n\n1. A source.\n\n"
+    "## Limitations and Confidence Note\n\nWhat to verify before board use.\n"
+)
+
+
+def test_toc_includes_unnumbered_closing_section_without_skewing_span():
+    p = _prep(_PART_WITH_CLOSING, 3, "r-framework-part3-plans-toolkits-references.md")
+    texts = [t for _, t, _ in p.sections]
+    assert "Limitations and Confidence Note" in texts        # the closing note is a TOC section now
+    assert (p.sec_lo, p.sec_hi) == (8, 14)                   # unnumbered -> excluded from the span
+    toc = build_toc([p])
+    assert ">Limitations and Confidence Note</a>" in toc
+    # the in-body restated title (h1) and numbered sections still behave as before
+    assert ">8) Plans</a>" in toc and ">14) References</a>" in toc
+
+
 def test_stitch_is_self_contained_single_h1_and_resolvable(tmp_path):
     rc = load_role(make_role(tmp_path, id="t", title="T", version="v1", date="2026-01-01"))
     p = _prep(_PART, 1, "r-framework-part1-framework-and-crosswalks.md")
@@ -227,6 +258,13 @@ def test_check_published_anchors_ignores_css_attribute_selectors_in_style():
         '<a href="https://example.com/#frag">ext</a>'  # external href must also be ignored
     )
     assert check_published_anchors(html) == []
+
+
+def test_check_published_anchors_ignores_hyphenated_id_and_href_attributes():
+    # `data-id="x"` / `data-href="#x"` are NOT real ids/links — the word-boundary guard must not
+    # let a hyphenated cousin harvest a phantom id (masking a real dangling link) or a phantom link.
+    html = '<span data-id="ghost"></span><a data-href="#decoy">d</a><a href="#ghost">y</a>'
+    assert check_published_anchors(html) == ["dangling internal link #ghost (no matching id)"]
 
 
 # A 3-part mini role exercising the heterogeneous banners (## Part H2, bold part line, blockquote)

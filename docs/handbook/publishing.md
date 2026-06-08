@@ -30,12 +30,14 @@ The generated file is one HTML5 document:
    `version`, and `date` (no wall-clock) plus SHA-256[:12] provenance pins of each part file
    and the theme, so the cover identifies exactly which inputs produced it.
 2. **Source-aware table of contents** — built from the synthesized part headers and the
-   originally-`## N)` numbered section headings only (demoted in-body headings are excluded, so
-   the outline is never cluttered by sub-headings). Every entry is a live in-document anchor
-   link.
+   originally-`## ` section headings: every numbered `## N)` section plus an unnumbered closing
+   h2 such as the **Limitations and Confidence Note**. A demoted in-body *title* is an `h1`, so
+   it is excluded and the outline never doubles the role title. Every entry is a live
+   in-document anchor link.
 3. **Three `<section class="part">` blocks** — one per `output/` part, each wrapped in a
-   generated `<h2>` part header. The body headings inside each part are demoted +1 so the
-   generated cover is the sole `<h1>` in the document.
+   generated `<h2>` part header reading *Part N of M — &lt;label&gt;*, where the label comes from
+   `role.yaml`'s per-part `label` (falling back to the filename slug when unset). The body
+   headings inside each part are demoted +1 so the generated cover is the sole `<h1>`.
 
 ## The stitch boundary and non-lossy strip
 
