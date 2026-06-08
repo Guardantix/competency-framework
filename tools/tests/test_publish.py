@@ -1,6 +1,14 @@
 import markdown_it
+import pytest
 
-from competency_tools.publish import _MD_VERSION, _unique, md_to_tokens, render_tokens, slugify
+from competency_tools.publish import (
+    _MD_VERSION,
+    _unique,
+    md_to_tokens,
+    render_tokens,
+    slugify,
+    split_banner,
+)
 
 
 def test_renderer_version_is_pinned():
@@ -43,3 +51,21 @@ def test_unique_never_emits_an_already_reserved_id():
     seen2: dict[str, int] = {}
     out = [_unique(s, seen2) for s in ["a", "a", "a-1", "a", "a-2", "a"]]
     assert len(out) == len(set(out)), f"duplicate id emitted: {out}"
+
+
+# One representative of each heterogeneous banner style (header note above lists all six roles).
+_CIO = "# Title\n## Part 1 of 3: X (Sections 1 to 4)\n\nVersion v1.0.\n\n---\n\n## 1) Cover\n\nBody.\n"
+_COO = "# Title\n\n**Part 1 of 3: X.** Version 1.0.\n\n\n## 1) Cover\n\nBody.\n"
+_CPO = "> One report in three parts. **Part 1 of 3**.\n\n## 1) Cover\n\n# In-body Title\n\nBody.\n"
+
+
+@pytest.mark.parametrize("src", [_CIO, _COO, _CPO])
+def test_split_banner_keys_off_first_numbered_section(src):
+    prefix, body = split_banner(src, part_label="part 1")
+    assert body.startswith("## 1) Cover")
+    assert "## 1)" not in prefix  # the boundary line is the start of the body, never the prefix
+
+
+def test_split_banner_fails_fast_without_numbered_section():
+    with pytest.raises(ValueError, match="no '## N\\)' section heading"):
+        split_banner("# Title\n\nJust prose, no numbered section.\n", part_label="part 2")

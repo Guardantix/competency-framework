@@ -54,6 +54,20 @@ def slugify(text: str) -> str:
     return slug or "section"
 
 
+# The issue-#42 canonical section marker: real content begins at the first "## N)" heading.
+_SECTION_RE = re.compile(r"(?m)^## \d+\)")
+
+
+def split_banner(markdown: str, *, part_label: str) -> tuple[str, str]:
+    """Return (discarded banner prefix, body). The body begins at the first "## N)" heading;
+    everything above it is legacy banner chrome the cover replaces. Fail fast if a part has no
+    numbered section at all (far more robust than a banner-shape match; spec §3.4)."""
+    m = _SECTION_RE.search(markdown)
+    if m is None:
+        raise ValueError(f"{part_label}: no '## N)' section heading found")
+    return markdown[: m.start()], markdown[m.start():]
+
+
 def _unique(slug: str, seen: dict[str, int]) -> str:
     """First occurrence keeps the bare slug; later collisions get -1, -2, … deterministically.
     `seen` is shared across the whole document so ids are unique across all three parts. The
