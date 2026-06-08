@@ -6,7 +6,6 @@ import pytest
 from competency_tools.config import load_role
 from competency_tools.publish import (
     _MD_VERSION,
-    _pin,
     _unique,
     build_cover,
     build_published,
@@ -16,6 +15,7 @@ from competency_tools.publish import (
     prepare_part,
     publish_role,
     render_tokens,
+    sha256_12,
     slugify,
     split_banner,
     stitch,
@@ -198,8 +198,8 @@ def test_build_cover_escapes_html_special_chars(tmp_path):
     assert "CTO & <CISO>" not in out
 
 
-def test_pin_is_sha256_first12():
-    assert _pin(b"hello") == hashlib.sha256(b"hello").hexdigest()[:12]
+def test_sha256_12_is_first12():
+    assert sha256_12(b"hello") == hashlib.sha256(b"hello").hexdigest()[:12]
 
 
 def _prep(src, idx, filename):

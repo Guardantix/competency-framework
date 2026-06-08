@@ -70,8 +70,15 @@ The published HTML is **byte-deterministic**:
 
 **`tools/tests/test_publish_oracle.py`** is the drift gate: it re-runs `publish_role` for
 all six roles and asserts byte-equality with the committed `published/*.html` (using `git diff
---exit-code`). It also asserts that all internal anchor links resolve. This oracle runs inside
-`make check`'s pytest invocation — no separate gate wiring is needed.
+--exit-code`, plus a tracked-file check so an uncommitted artifact can't slip the gate). It also
+asserts that all internal anchor links resolve. This oracle runs inside `make check`'s pytest
+invocation — no separate gate wiring is needed.
+
+Beyond the test gate, `publish` **self-validates at build time**: it confirms every internal
+anchor resolves and that no discarded banner stranded a CommonMark link-reference definition,
+raising *before* writing — so `competency publish` can never emit a document with a dead anchor
+or a broken `[label]` link. `publish all` builds every role before writing any, so a failure
+leaves the committed set untouched (all-or-nothing, never a half-republished set).
 
 The render oracle (`inputs → output/`) and the publish oracle (`output/ → published/`) compose
 to certify the full pipeline: `inputs → published/`.

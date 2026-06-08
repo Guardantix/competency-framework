@@ -28,7 +28,9 @@ _ASSETS = Path(__file__).parent / "assets"
 def _md() -> MarkdownIt:
     # CommonMark + the GFM table rule; html:false escapes raw-HTML/angle-bracket prose to
     # literal text; linkify stays off (it would auto-linkify URLs non-deterministically). This
-    # is the single library-swap point and the pinned configuration (spec §5).
+    # is the single library-swap point and the pinned configuration (spec §5). Constructed fresh
+    # per call by design: a one-shot CLI tool's ~3 ms aggregate over `publish all` is immaterial,
+    # and a fresh instance keeps parses deterministic with no shared parser state to leak.
     return MarkdownIt("commonmark", {"html": False}).enable("table")
 
 
@@ -60,7 +62,11 @@ def slugify(text: str) -> str:
     return slug or "section"
 
 
-# The issue-#42 canonical section marker: real content begins at the first "## N)" heading.
+# The issue-#42 canonical section marker: real content begins at the first "## N)" heading. This
+# is a line-based scan, not markdown-structure-aware: a "## N)"-shaped line inside a fenced code
+# block in a banner would mis-split — but validate_prefix's chrome allowlist then rejects the stray
+# fence loudly, so that pathological input fails fast rather than silently (a tokenize-first split
+# is deliberately not worth the complexity for a case the allowlist already catches).
 _SECTION_RE = re.compile(r"(?m)^## \d+\)")
 
 
@@ -129,14 +135,24 @@ _SMALL = {"and", "of", "to", "the", "for", "a", "an", "in", "on", "or"}
 class PreparedPart:
     index: int
     total: int
-    label: str                          # title-cased from the filename, e.g. "Framework and Crosswalks"
-    sec_lo: int                         # min numbered section in the body
-    sec_hi: int                         # max numbered section in the body
-    anchor: str                         # "part-1" — the <section> id the TOC links to
+    label: str                          # board-facing part name (role.yaml label or filename-derived)
     body_tokens: list[Token]            # demoted + anchored token stream (rendered by stitch)
     env: dict                           # the markdown-it env threaded into render_tokens
     sections: list[tuple[int | None, str, str]]  # (number|None, text, id); None = unnumbered closing h2
     discard: str                        # the stripped banner prefix (pinned by the oracle)
+
+    # Derived, not stored — properties so they can never drift from index/sections.
+    @property
+    def anchor(self) -> str:            # "part-1" — the <section> id the TOC links to
+        return f"part-{self.index}"
+
+    @property
+    def sec_lo(self) -> int:            # min numbered section in the body
+        return min(n for n, _, _ in self.sections if n is not None)
+
+    @property
+    def sec_hi(self) -> int:            # max numbered section in the body
+        return max(n for n, _, _ in self.sections if n is not None)
 
 
 def _label_from_filename(filename: str) -> str:
@@ -202,7 +218,7 @@ def prepare_part(markdown: str, *, index: int, total: int, filename: str,
     if not nums:   # belt-and-suspenders: split_banner guarantees a leading numbered "## N)"
         raise ValueError(f"{label_id}: no '## N)' section heading found")
     return PreparedPart(index, total, label or _label_from_filename(filename),
-                        min(nums), max(nums), f"part-{index}", tokens, env, sections, prefix)
+                        tokens, env, sections, prefix)
 
 
 # The note the heterogeneous part banners already state — authored once here (never parsed from a
@@ -213,8 +229,8 @@ _COVER_NOTE = ("This framework is delivered as three parts that form one documen
                "all three parts.")
 
 
-def _pin(data: bytes) -> str:
-    """SHA-256[:12] of bytes — the exact provenance idiom fit run already uses."""
+def sha256_12(data: bytes) -> str:
+    """SHA-256[:12] of bytes — the shared provenance-pin idiom (cli's fit-run handler reuses it)."""
     return hashlib.sha256(data).hexdigest()[:12]
 
 
@@ -281,6 +297,8 @@ def stitch(rc: RoleConfig, theme_css: str, cover_html: str, toc_html: str,
 # so a hyphenated cousin like data-id="…"/data-href="…" can't be harvested as a phantom id/link
 # and silently mask a genuinely dangling internal reference.
 _ID_RE = re.compile(r'(?<![\w-])id="([^"]+)"')
+# [^"]+ requires a non-empty fragment, so a bare href="#" is intentionally ignored: an empty
+# fragment is a valid "top of document" link, not a dangling internal reference.
 _HREF_RE = re.compile(r'(?<![\w-])href="#([^"]+)"')
 # The inlined theme <style> can carry CSS attribute selectors (a[href="#x"], [id="y"]) that are NOT
 # real links/ids; strip it before scanning so the swappable theme can never false-trip the check.
@@ -309,8 +327,8 @@ def build_published(role_yaml: Path) -> tuple[Path, str]:
         data = rc.output_path(part.file).read_bytes()
         prepared.append(prepare_part(data.decode("utf-8"), index=i, total=total,
                                      filename=part.file, label=part.label, seen=seen))
-        pins.append((part.file, _pin(data)))
-    pins.append(("theme.css", _pin(theme_bytes)))
+        pins.append((part.file, sha256_12(data)))
+    pins.append(("theme.css", sha256_12(theme_bytes)))
     cover = build_cover(rc, pins)
     toc = build_toc(prepared)
     html = stitch(rc, theme_css, cover, toc, prepared)

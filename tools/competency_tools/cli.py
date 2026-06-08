@@ -403,10 +403,10 @@ def _fit_init(args, model: _FitModel) -> int:
 
 
 def _fit_run(args, model: _FitModel) -> int:
-    import hashlib
     import os
 
     from .fit import compute_fit, load_profile, render_report, resolve_profile_dir, validate_profile
+    from .publish import sha256_12
 
     # Public model must be clean before any private run (D7 — no scoring against a broken target).
     rc = _require_clean_public_model(model, header="FIT RUN ABORTED (public model invalid):")
@@ -458,7 +458,7 @@ def _fit_run(args, model: _FitModel) -> int:
         print(f"{s.role}: no data (none of its {s.demanded} demanded capabilities assessed)")
     if args.render:
         def _h(p):
-            return hashlib.sha256(p.read_bytes()).hexdigest()[:12]
+            return sha256_12(p.read_bytes())
         prov = {"ladder": _h(model.ladder_path), "demand": _h(model.demand_path),
                 "library": _h(model.lib_path)}
         report = render_report(result, profile, prov)
