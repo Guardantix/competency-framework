@@ -191,6 +191,33 @@ def _pin(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()[:12]
 
 
+def _part_header_text(p: PreparedPart) -> str:
+    return f"Part {p.index} of {p.total} — {p.label}"
+
+
+def _part_header_html(p: PreparedPart) -> str:
+    span = f"Sections {p.sec_lo}–{p.sec_hi}"   # en-dash; published HTML is not audited for dashes
+    return (f'<h2 class="part-title">{escape(_part_header_text(p))} '
+            f'<span class="sec-span">{escape(span)}</span></h2>')
+
+
+def build_toc(prepared: list[PreparedPart]) -> str:
+    """A nested TOC built ONLY from the synthesized part headers + the originally-## N) sections
+    (a demoted in-body title is excluded, so the outline never shows duplicate role-title
+    entries; spec §3.3). Every entry is an in-document anchor link. The "Contents" label is a <p>,
+    not a heading, so part titles stay the only <h2>s."""
+    lines = ['<nav class="toc">', '  <p class="toc-title">Contents</p>', '  <ul>']
+    for p in prepared:
+        lines.append(f'    <li><a href="#{p.anchor}">{escape(_part_header_text(p))}</a>')
+        lines.append('      <ul>')
+        for _, text, sid in p.sections:
+            lines.append(f'        <li><a href="#{sid}">{escape(text)}</a></li>')
+        lines.append('      </ul>')
+        lines.append('    </li>')
+    lines += ['  </ul>', '</nav>']
+    return "\n".join(lines)
+
+
 def build_cover(rc: RoleConfig, pins: list[tuple[str, str]]) -> str:
     """The deterministic cover: role.yaml's title/version/date + the provenance pins. The sole
     <h1>. No wall-clock — the date is the framework's authored date (spec §3.2/D8)."""

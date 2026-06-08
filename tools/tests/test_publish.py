@@ -9,6 +9,7 @@ from competency_tools.publish import (
     _pin,
     _unique,
     build_cover,
+    build_toc,
     md_to_tokens,
     prepare_part,
     render_tokens,
@@ -171,3 +172,24 @@ def test_build_cover_escapes_html_special_chars(tmp_path):
 
 def test_pin_is_sha256_first12():
     assert _pin(b"hello") == hashlib.sha256(b"hello").hexdigest()[:12]
+
+
+def _prep(src, idx, filename):
+    return prepare_part(src, index=idx, total=3, filename=filename, seen={})
+
+
+def test_build_toc_is_source_aware():
+    p = _prep(_PART, 1, "r-framework-part1-framework-and-crosswalks.md")
+    toc = build_toc([p])
+    # part header + its originally-## N) sections are present...
+    assert 'href="#part-1"' in toc
+    assert "Part 1 of 3 — Framework and Crosswalks" in toc
+    assert ">1) Cover and Snapshot</a>" in toc
+    assert ">3) Another Section</a>" in toc
+    # ...but the demoted in-body title and the ### subsection are NOT (no duplicate role-title entries)
+    assert "Restated Title" not in toc
+    assert "1.1 A subsection" not in toc
+    # every section href points at a real collected id
+    ids = {sid for _, _, sid in p.sections}
+    for sid in ids:
+        assert f'href="#{sid}"' in toc
