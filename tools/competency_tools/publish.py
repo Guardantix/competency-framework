@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import unicodedata
 from dataclasses import dataclass
 from html import escape
 from pathlib import Path
@@ -45,11 +46,16 @@ def render_tokens(tokens: list[Token], env: dict) -> str:
 
 
 # Our own slug algorithm (no plugin's slug in the byte path, so nothing external can drift the
-# committed bytes). Lowercase, runs of non-alphanumerics -> a single hyphen, trimmed.
+# committed bytes). NFKD-fold so accented Latin transliterates ("Résumé" -> "resume", not
+# "r-sum"); then lowercase, runs of non-alphanumerics -> a single hyphen, trimmed. Scripts with no
+# ASCII decomposition (e.g. CJK) fold to nothing and fall back to "section" — acceptable for the
+# English C-suite corpus; transliteration of non-Latin scripts is intentionally out of scope.
 _SLUG_SUB = re.compile(r"[^a-z0-9]+")
 
 
 def slugify(text: str) -> str:
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(c for c in text if not unicodedata.combining(c))
     slug = _SLUG_SUB.sub("-", text.strip().lower()).strip("-")
     return slug or "section"
 
@@ -147,22 +153,33 @@ def _demote(tag: str) -> str:
     return f"h{min(n + 1, 6)}"     # every other body heading +1 (clamped at h6)
 
 
+def _heading_text(inline: Token) -> str:
+    """The heading's display text: the concatenated content of its inline children, so a heading
+    with inline markup yields plain text (`**bold**` -> `bold`) for the TOC label and the slug,
+    while the rendered body keeps the markup. Falls back to the raw content if the inline token was
+    not expanded into children. Literal text the corpus uses (citation `[43]`, `->`) is unchanged."""
+    if inline.children is None:
+        return inline.content
+    return "".join(c.content for c in inline.children)
+
+
 def _demote_and_anchor(tokens: list[Token], seen: dict[str, int]) -> list[tuple[int | None, str, str]]:
     """Demote every body heading (+1; a stray in-body h1 -> h4), assign a deterministic id, and
-    collect (number, text, id) for each originally-h2 section: the numbered "## N)" sections plus
-    any unnumbered closing h2 such as "## Limitations and Confidence Note" (number None). The
-    in-body restated *title* is an h1, so it stays excluded — the outline never doubles the title."""
+    collect (number, text, id) for each TOP-LEVEL originally-h2 section: the numbered "## N)"
+    sections plus any unnumbered closing h2 such as "## Limitations and Confidence Note" (number
+    None). A heading nested in a blockquote/list (tok.level > 0) is still demoted + anchored but is
+    NOT a TOC section. The in-body restated *title* is an h1, so it stays excluded too."""
     sections: list[tuple[int | None, str, str]] = []
     i = 0
     while i < len(tokens):
         tok = tokens[i]
         if tok.type == "heading_open":
             inline, close = tokens[i + 1], tokens[i + 2]   # heading is always open, inline, close
-            text, original = inline.content, tok.tag
+            text, original = _heading_text(inline), tok.tag
             tok.tag = close.tag = _demote(original)
             slug = _unique(slugify(text), seen)
             tok.attrSet("id", slug)
-            if original == "h2":
+            if original == "h2" and tok.level == 0:
                 m = _NUM_SEC.match(text)
                 sections.append((int(m.group(1)) if m is not None else None, text, slug))
             i += 3

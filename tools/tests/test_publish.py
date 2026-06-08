@@ -47,6 +47,12 @@ def test_slugify_known_headings():
     assert slugify("   ") == "section"  # empty -> stable fallback
 
 
+def test_slugify_normalizes_accented_unicode():
+    # NFKD-fold accented Latin to ASCII so a heading anchor stays meaningful (not "r-sum").
+    assert slugify("Résumé and Naïve") == "resume-and-naive"
+    assert slugify("Café Strategy") == "cafe-strategy"
+
+
 def test_unique_collision_suffixing_is_deterministic():
     seen: dict[str, int] = {}
     assert _unique("dup", seen) == "dup"
@@ -236,6 +242,29 @@ def test_toc_includes_unnumbered_closing_section_without_skewing_span():
     assert ">Limitations and Confidence Note</a>" in toc
     # the in-body restated title (h1) and numbered sections still behave as before
     assert ">8) Plans</a>" in toc and ">14) References</a>" in toc
+
+
+def test_heading_inline_markup_normalizes_toc_text_and_slug():
+    # TOC label + slug come from the heading's rendered plain text, not the raw markdown source.
+    src = ("# T\n## Part 1 of 3: X\n\nv1.\n\n---\n\n"
+           "## 5) Risk **and** `Controls`\n\nBody.\n")
+    p = _prep(src, 1, "r-part1-x.md")
+    assert [t for _, t, _ in p.sections] == ["5) Risk and Controls"]   # no literal ** or backticks
+    assert p.sections[0][2] == "5-risk-and-controls"                   # slug from the plain text
+    html = render_tokens(p.body_tokens, p.env)
+    assert "<strong>and</strong>" in html and "<code>Controls</code>" in html  # body keeps the markup
+
+
+def test_toc_skips_headings_nested_in_blockquote():
+    # A "## N)" nested in a blockquote is not a real section: it must not be collected (or skew span).
+    src = ("# T\n## Part 1 of 3: X\n\nv1.\n\n---\n\n"
+           "## 1) Real Section\n\n> ## 2) Quoted Heading\n\nBody.\n")
+    p = _prep(src, 1, "r-part1-x.md")
+    assert [n for n, _, _ in p.sections] == [1]   # the blockquoted "## 2)" is excluded
+    assert (p.sec_lo, p.sec_hi) == (1, 1)
+    # it is still demoted + anchored in the body (only the TOC collection is gated)
+    html = render_tokens(p.body_tokens, p.env)
+    assert "Quoted Heading" in html
 
 
 def test_stitch_is_self_contained_single_h1_and_resolvable(tmp_path):
