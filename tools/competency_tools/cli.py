@@ -498,6 +498,16 @@ def _render(args) -> int:
     return 0
 
 
+def _publish(args) -> int:
+    from .publish import publish_role
+
+    roles = ROLES if args.role == "all" else (args.role,)
+    for role in roles:
+        out = publish_role(_role_yaml(role))
+        print(f"published {out.relative_to(REPO)}")
+    return 0
+
+
 def _prompt(args) -> int:
     from .prompt_engine import assemble_prompt
 
@@ -635,6 +645,7 @@ def _qa_fix(args) -> int:
 _DISPATCH = {
     "render": _render,
     "assemble": _render,
+    "publish": _publish,
     "prompt": _prompt,
     "audit": _audit,
     "validate": _validate,
@@ -650,7 +661,7 @@ _DISPATCH = {
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="competency")
     sub = parser.add_subparsers(dest="cmd", required=True)
-    for name in ("render", "audit", "validate", "assemble", "prompt"):
+    for name in ("render", "audit", "validate", "assemble", "prompt", "publish"):
         sp = sub.add_parser(name)
         sp.add_argument("role")
     qp = sub.add_parser("qa-prep")

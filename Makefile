@@ -1,5 +1,5 @@
 ROLE ?= cio
-.PHONY: render prompt audit check capabilities facts qa-prep qa-report qa-fix fit fit-validate
+.PHONY: render prompt audit check capabilities facts qa-prep qa-report qa-fix fit fit-validate publish publish-all
 render:
 	cd tools && python3 -m competency_tools.cli render $(ROLE)
 prompt:
@@ -22,3 +22,7 @@ fit:
 	cd tools && python3 -m competency_tools.cli fit run --render
 fit-validate:
 	cd tools && python3 -m competency_tools.cli fit validate
+publish:
+	cd tools && python3 -m competency_tools.cli publish $(ROLE)
+publish-all:
+	cd tools && python3 -m competency_tools.cli publish all
