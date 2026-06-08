@@ -15,7 +15,7 @@ from pathlib import Path
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
-from .config import RoleConfig, load_role  # noqa: F401
+from .config import RoleConfig, load_role
 
 # The exact renderer version the committed published bytes were generated against. Asserted in
 # the test (never embedded in committed bytes, which would self-inflict environment drift). A
@@ -261,6 +261,32 @@ def check_published_anchors(html: str) -> list[str]:
     ids = set(_ID_RE.findall(scannable))
     return [f"dangling internal link #{h} (no matching id)"
             for h in _HREF_RE.findall(scannable) if h not in ids]
+
+
+def publish_role(role_yaml: Path) -> Path:
+    """Read a role's committed output/*.md + the theme, build the document, write
+    published/<id>-framework.html, and return its path. The only disk-touching function (the
+    read/assemble/write seam render_role uses). Mirrors render_role's data->artifact posture."""
+    rc = load_role(role_yaml)
+    theme_bytes = (_ASSETS / "theme.css").read_bytes()
+    theme_css = theme_bytes.decode("utf-8")
+    seen: dict[str, int] = {}
+    prepared: list[PreparedPart] = []
+    pins: list[tuple[str, str]] = []
+    total = len(rc.parts)
+    for i, part in enumerate(rc.parts, start=1):
+        data = rc.output_path(part.file).read_bytes()
+        prepared.append(prepare_part(data.decode("utf-8"), index=i, total=total,
+                                     filename=part.file, seen=seen))
+        pins.append((part.file, _pin(data)))
+    pins.append(("theme.css", _pin(theme_bytes)))
+    cover = build_cover(rc, pins)
+    toc = build_toc(prepared)
+    html = stitch(rc, theme_css, cover, toc, prepared)
+    out = rc.role_dir / "published" / f"{rc.id}-framework.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+    return out
 
 
 def build_cover(rc: RoleConfig, pins: list[tuple[str, str]]) -> str:

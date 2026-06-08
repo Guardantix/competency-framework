@@ -13,6 +13,7 @@ from competency_tools.publish import (
     check_published_anchors,
     md_to_tokens,
     prepare_part,
+    publish_role,
     render_tokens,
     slugify,
     split_banner,
@@ -226,3 +227,42 @@ def test_check_published_anchors_ignores_css_attribute_selectors_in_style():
         '<a href="https://example.com/#frag">ext</a>'  # external href must also be ignored
     )
     assert check_published_anchors(html) == []
+
+
+# A 3-part mini role exercising the heterogeneous banners (## Part H2, bold part line, blockquote)
+# and the M2 home shapes (a #### C-NN heading, a **M-NN …** def, a numbered reference list).
+_MINI_OUTPUT = {
+    "p1.md": ("# T\n## Part 1 of 3: Framework and Crosswalks (Sections 1 to 4)\n\nv1.\n\n---\n\n"
+              "## 1) Cover and Snapshot\n\n# In-body Restated Title\n\nIntro mentions C-01.\n\n"
+              "## 3) Competency Framework\n\n#### C-01 Strategy\n\nDefinition of C-01.\n"),
+    "p2.md": ("# T\n\n**Part 2 of 3: Assessment and Metrics (Sections 5-7).** v1.\n\n\n"
+              "## 5) Rubric\n\nUses M-01 early.\n\n## 7) KPI Library\n\n**M-01 Spend.** Definition.\n"),
+    "p3.md": ("> One report in three parts. **Part 3 of 3** (Sections 8-14).\n\n"
+              "## 8) Plans\n\nSee [1].\n\n## 14) References\n\n1. A Source. http://x (accessed y).\n"),
+}
+
+
+def _mini_role(tmp_path):
+    parts = [{"file": f"p{n}.md", "banner_id": f"b{n}", "prose": [], "normalize": []} for n in (1, 2, 3)]
+    banners = {f"b{n}": "# T\n" for n in (1, 2, 3)}
+    # source_count=1 matches the single reference entry in _MINI_OUTPUT's p3 — it is publish-irrelevant
+    # in M1 but bounds M2's _anchor_ref_homes (this helper is reused by the M2 link test).
+    return make_role(tmp_path, id="t", title="The T Framework", version="v1", date="2026-01-01",
+                     source_count=1, parts=parts, banners=banners, output=_MINI_OUTPUT)
+
+
+def test_publish_role_writes_self_contained_doc(tmp_path):
+    out = publish_role(_mini_role(tmp_path))
+    assert out.name == "t-framework.html"
+    assert out.parent.name == "published"
+    html = out.read_text(encoding="utf-8")
+    assert html.count("<h1>") == 1
+    assert "<style>" in html and "<link" not in html
+    assert check_published_anchors(html) == []
+
+
+def test_publish_role_is_deterministic(tmp_path):
+    a = publish_role(_mini_role(tmp_path)).read_text(encoding="utf-8")
+    b = publish_role(_mini_role(tmp_path / "second")).read_text(encoding="utf-8")
+    # identical inputs (different dir) -> byte-identical output (no clock/order leak)
+    assert a == b
