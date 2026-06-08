@@ -89,11 +89,12 @@ One file — **`tools/competency_tools/assets/theme.css`** — is inlined at pub
 the single file a future brand layer replaces. Nothing in `publish.py` hardcodes presentation
 choices; swap the CSS file and republish to change the entire look.
 
-> **Packaging note.** The repo currently runs from source, so reading the theme relative to the
-> module suffices today. If this package is ever installed as a wheel, `assets/` must be
+> **Packaging note.** `publish` reads the theme relative to its module, which resolves from a
+> checkout or an editable install. So that a non-editable wheel/sdist ships it too, `assets/*.css` is
 > declared as setuptools package-data (`[tool.setuptools.package-data] competency_tools =
-> ["assets/*.css"]`) — the same subpackage-inclusion gotcha PR #86 hit. This is deferred until
-> wheel packaging is needed.
+> ["assets/*.css"]`); without that the asset is dropped from the wheel and `publish`
+> `FileNotFoundError`s post-install — the same package-inclusion gotcha PR #86 hit for the qa
+> subpackage.
 
 ## Committed and never hand-edited
 
@@ -101,13 +102,15 @@ choices; swap the CSS file and republish to change the entire look.
 The update path is:
 
 1. Edit `role.yaml` / `spine/*.yaml` / `prose/*.md`.
-2. `make render ROLE=<role>` — regenerate `output/` (the verification gate, `make check`,
-   must pass).
-3. `make publish ROLE=<role>` — package the updated output into `published/`.
-4. Commit both `output/` and `published/` in the same branch (staleness is the branch's job).
+2. `make render ROLE=<role>` — regenerate `output/`.
+3. `make publish ROLE=<role>` — package the updated `output/` into `published/`.
+4. `make check ROLE=<role>` — the verification gate, run **after** the republish: its publish
+   oracle re-runs `publish` and byte-compares against the committed `published/*.html`, so a
+   not-yet-republished `published/` fails it.
+5. Commit `output/` and `published/` together in the same branch (staleness is the branch's job).
 
-A theme-only change skips steps 1–2: edit `assets/theme.css`, then `make publish-all` and
-commit.
+A theme-only change skips steps 1–2: edit `assets/theme.css`, then `make publish-all`, run
+`make check`, and commit.
 
 ## M2 (fast-follow)
 
