@@ -499,11 +499,14 @@ def _render(args) -> int:
 
 
 def _publish(args) -> int:
-    from .publish import publish_role
+    from .publish import build_published, write_published
 
     roles = ROLES if args.role == "all" else (args.role,)
-    for role in roles:
-        out = publish_role(_role_yaml(role))
+    # Build every role first so a failure (malformed output, dangling anchor) aborts before any
+    # file is written — `publish all` is all-or-nothing, never a half-republished set.
+    built = [build_published(_role_yaml(role)) for role in roles]
+    for out, html in built:
+        write_published(out, html)
         print(f"published {out.relative_to(REPO)}")
     return 0
 

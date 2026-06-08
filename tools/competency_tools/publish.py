@@ -83,11 +83,18 @@ def validate_prefix(prefix: str, *, part_label: str) -> None:
     """Validate the discarded banner prefix is only recognized chrome (spec §3.4). Raise on the
     first unrecognized block. Coarse node-TYPE validation only — the per-role pinned prefix
     fixture (the oracle) catches a chrome-SHAPED prose change."""
-    for tok in _md().parse(prefix, {}):
+    env: dict = {}
+    for tok in _md().parse(prefix, env):
         if tok.type not in _ALLOWED_PREFIX:
             raise ValueError(f"unexpected pre-section {tok.type} in {part_label}")
         if tok.type == "heading_open" and tok.tag not in ("h1", "h2"):
             raise ValueError(f"unexpected pre-section <{tok.tag}> heading in {part_label}")
+    # A CommonMark link-reference definition (`[label]: url`) parses into env and is then discarded
+    # with the prefix; a body `[label]` use would render as broken literal text. Fail loudly so the
+    # latent break can never ship silently (the corpus cites numbered registry [n], never ref-links).
+    if env.get("references"):
+        labels = sorted(env["references"])
+        raise ValueError(f"{part_label}: banner defines link reference(s) {labels} — move them into the body")
 
 
 def _unique(slug: str, seen: dict[str, int]) -> str:
@@ -270,10 +277,10 @@ def check_published_anchors(html: str) -> list[str]:
             for h in _HREF_RE.findall(scannable) if h not in ids]
 
 
-def publish_role(role_yaml: Path) -> Path:
-    """Read a role's committed output/*.md + the theme, build the document, write
-    published/<id>-framework.html, and return its path. The only disk-touching function (the
-    read/assemble/write seam render_role uses). Mirrors render_role's data->artifact posture."""
+def build_published(role_yaml: Path) -> tuple[Path, str]:
+    """Build (output_path, html) for a role WITHOUT writing. Reads the role's committed output/*.md
+    + the theme, assembles the document, and self-validates it. Splitting build from write lets a
+    batch (`publish all`) build every role first, so a failure writes nothing (all-or-nothing)."""
     rc = load_role(role_yaml)
     theme_bytes = (_ASSETS / "theme.css").read_bytes()
     theme_css = theme_bytes.decode("utf-8")
@@ -290,10 +297,27 @@ def publish_role(role_yaml: Path) -> Path:
     cover = build_cover(rc, pins)
     toc = build_toc(prepared)
     html = stitch(rc, theme_css, cover, toc, prepared)
-    out = rc.role_dir / "published" / f"{rc.id}-framework.html"
+    # Publish self-validates its OWN output: every internal href must resolve to an id. This is the
+    # generated document's intrinsic referential integrity (unlike `audit`, a separate semantic gate
+    # on output/), so we fail here rather than write a document carrying a dead anchor.
+    errs = check_published_anchors(html)
+    if errs:
+        raise ValueError(f"{rc.id}: unresolved internal anchors: {errs}")
+    return rc.role_dir / "published" / f"{rc.id}-framework.html", html
+
+
+def write_published(out: Path, html: str) -> Path:
+    """Write a built document to disk and return its path (the sole disk-write seam)."""
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
     return out
+
+
+def publish_role(role_yaml: Path) -> Path:
+    """Build + write one role's published/<id>-framework.html (the back-compat single-shot path).
+    For a batch, cli._publish builds every role first, then writes (mid-batch failure writes none)."""
+    out, html = build_published(role_yaml)
+    return write_published(out, html)
 
 
 def build_cover(rc: RoleConfig, pins: list[tuple[str, str]]) -> str:

@@ -9,6 +9,7 @@ from competency_tools.publish import (
     _pin,
     _unique,
     build_cover,
+    build_published,
     build_toc,
     check_published_anchors,
     md_to_tokens,
@@ -19,6 +20,7 @@ from competency_tools.publish import (
     split_banner,
     stitch,
     validate_prefix,
+    write_published,
 )
 from tests.conftest import make_role
 
@@ -102,6 +104,13 @@ def test_validate_prefix_accepts_known_chrome(prefix):
 def test_validate_prefix_rejects_unrecognized_block(bad):
     with pytest.raises(ValueError, match="unexpected pre-section"):
         validate_prefix(bad, part_label="part 1")
+
+
+def test_validate_prefix_rejects_banner_link_reference_definition():
+    # A `[label]: url` definition stranded in the banner is parsed into env then discarded with the
+    # prefix; a body `[label]` use would render as broken literal text. Reject it loudly.
+    with pytest.raises(ValueError, match="link reference"):
+        validate_prefix("# Title\n\n[ref]: https://example.com\n\n", part_label="part 1")
 
 
 _PART = (
@@ -304,3 +313,22 @@ def test_publish_role_is_deterministic(tmp_path):
     b = publish_role(_mini_role(tmp_path / "second")).read_text(encoding="utf-8")
     # identical inputs (different dir) -> byte-identical output (no clock/order leak)
     assert a == b
+
+
+def test_build_published_returns_html_without_writing(tmp_path):
+    # The build seam is pure: it returns (path, html) but touches no disk, so cli._publish can
+    # build every role before writing any (publish-all is all-or-nothing).
+    out, html = build_published(_mini_role(tmp_path))
+    assert out.name == "t-framework.html" and out.parent.name == "published"
+    assert not out.exists()                                   # build wrote nothing
+    assert html.count("<h1>") == 1 and check_published_anchors(html) == []
+    written = write_published(out, html)
+    assert written == out and out.read_text(encoding="utf-8") == html
+
+
+def test_build_published_fails_fast_on_unresolved_anchor(tmp_path, monkeypatch):
+    # publish self-validates its own output: a dangling internal link raises before any write.
+    monkeypatch.setattr("competency_tools.publish.check_published_anchors",
+                        lambda html: ["dangling internal link #ghost (no matching id)"])
+    with pytest.raises(ValueError, match="unresolved internal anchors"):
+        build_published(_mini_role(tmp_path))
