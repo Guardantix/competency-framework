@@ -68,6 +68,28 @@ def split_banner(markdown: str, *, part_label: str) -> tuple[str, str]:
     return markdown[: m.start()], markdown[m.start():]
 
 
+# The block token types allowed above the first "## N)": headings (constrained to h1/h2 below),
+# paragraphs, a blockquote, and thematic-break rules. Anything else — a table, list, code block,
+# image, or a heading that is neither the title H1 nor the part-label H2 — is a hard error, so
+# authored content placed before the first numbered section FAILS publish (never silently dropped).
+_ALLOWED_PREFIX = {
+    "heading_open", "heading_close", "inline",
+    "paragraph_open", "paragraph_close",
+    "blockquote_open", "blockquote_close", "hr",
+}
+
+
+def validate_prefix(prefix: str, *, part_label: str) -> None:
+    """Validate the discarded banner prefix is only recognized chrome (spec §3.4). Raise on the
+    first unrecognized block. Coarse node-TYPE validation only — the per-role pinned prefix
+    fixture (the oracle) catches a chrome-SHAPED prose change."""
+    for tok in _md().parse(prefix, {}):
+        if tok.type not in _ALLOWED_PREFIX:
+            raise ValueError(f"unexpected pre-section {tok.type} in {part_label}")
+        if tok.type == "heading_open" and tok.tag not in ("h1", "h2"):
+            raise ValueError(f"unexpected pre-section <{tok.tag}> heading in {part_label}")
+
+
 def _unique(slug: str, seen: dict[str, int]) -> str:
     """First occurrence keeps the bare slug; later collisions get -1, -2, … deterministically.
     `seen` is shared across the whole document so ids are unique across all three parts. The

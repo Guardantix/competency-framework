@@ -8,6 +8,7 @@ from competency_tools.publish import (
     render_tokens,
     slugify,
     split_banner,
+    validate_prefix,
 )
 
 
@@ -69,3 +70,24 @@ def test_split_banner_keys_off_first_numbered_section(src):
 def test_split_banner_fails_fast_without_numbered_section():
     with pytest.raises(ValueError, match="no '## N\\)' section heading"):
         split_banner("# Title\n\nJust prose, no numbered section.\n", part_label="part 2")
+
+
+# Chrome above the first ## N): a single H1 title, the ## Part H2 label, a leading blockquote,
+# paragraphs, --- rules. All must validate clean.
+@pytest.mark.parametrize("prefix", [
+    "# Title\n## Part 1 of 3: X\n\nVersion v1.0.\n\n---\n\n",   # cio/cto/caio
+    "# Title\n\n**Part 1 of 3: X.** Version 1.0.\n\n\n",          # coo/ciso
+    "> One report in three parts. **Part 1 of 3**.\n\n",         # cpo
+])
+def test_validate_prefix_accepts_known_chrome(prefix):
+    validate_prefix(prefix, part_label="part 1")  # does not raise
+
+
+@pytest.mark.parametrize("bad", [
+    "# Title\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n",   # a table above the first section
+    "# Title\n\n- a bullet list\n- second item\n\n",    # a list
+    "# Title\n\n### A stray H3\n\n",                     # a heading that isn't title H1 / part H2
+])
+def test_validate_prefix_rejects_unrecognized_block(bad):
+    with pytest.raises(ValueError, match="unexpected pre-section"):
+        validate_prefix(bad, part_label="part 1")
