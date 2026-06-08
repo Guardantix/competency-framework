@@ -10,11 +10,13 @@ from competency_tools.publish import (
     _unique,
     build_cover,
     build_toc,
+    check_published_anchors,
     md_to_tokens,
     prepare_part,
     render_tokens,
     slugify,
     split_banner,
+    stitch,
     validate_prefix,
 )
 from tests.conftest import make_role
@@ -193,3 +195,34 @@ def test_build_toc_is_source_aware():
     ids = {sid for _, _, sid in p.sections}
     for sid in ids:
         assert f'href="#{sid}"' in toc
+
+
+def test_stitch_is_self_contained_single_h1_and_resolvable(tmp_path):
+    rc = load_role(make_role(tmp_path, id="t", title="T", version="v1", date="2026-01-01"))
+    p = _prep(_PART, 1, "r-framework-part1-framework-and-crosswalks.md")
+    cover = build_cover(rc, [("part1.md", "a" * 12)])
+    toc = build_toc([p])
+    html = stitch(rc, "body { color: #222; }\n", cover, toc, [p])
+    assert html.count("<h1>") == 1                     # the cover is the sole <h1>
+    assert "<style>" in html and "<link" not in html   # theme inlined, no external fetch
+    assert '<section class="part" id="part-1">' in html
+    assert check_published_anchors(html) == []         # every TOC/heading href resolves (M1 slice)
+
+
+def test_check_published_anchors_flags_dangling_link():
+    assert check_published_anchors('<a href="#nope">x</a><h3 id="real">y</h3>') == \
+        ["dangling internal link #nope (no matching id)"]
+
+
+def test_check_published_anchors_ignores_css_attribute_selectors_in_style():
+    # The inlined theme <style> can carry CSS attribute selectors (a[href="#x"], [id="y"]) that are
+    # NOT real links/ids — they must not produce false dangling-link errors (the theme is swappable).
+    html = (
+        '<style>\n'
+        'a[href="#ghost"] { color: red; }\n'
+        '[id="phantom"] { font-weight: bold; }\n'
+        '</style>\n'
+        '<a href="#real">x</a><h3 id="real">y</h3>\n'
+        '<a href="https://example.com/#frag">ext</a>'  # external href must also be ignored
+    )
+    assert check_published_anchors(html) == []

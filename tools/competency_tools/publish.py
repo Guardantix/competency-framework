@@ -218,6 +218,51 @@ def build_toc(prepared: list[PreparedPart]) -> str:
     return "\n".join(lines)
 
 
+def stitch(rc: RoleConfig, theme_css: str, cover_html: str, toc_html: str,
+           prepared: list[PreparedPart]) -> str:
+    """Assemble the single self-contained document: <html> + inlined theme + cover (sole <h1>) +
+    TOC + each prepared part rendered and wrapped in <section class="part">."""
+    sections = []
+    for p in prepared:
+        body = render_tokens(p.body_tokens, p.env)
+        sections.append(f'<section class="part" id="{p.anchor}">\n{_part_header_html(p)}\n{body}</section>')
+    title = f"{escape(rc.title)} — {escape(rc.version)}"
+    return (
+        '<!DOCTYPE html>\n'
+        '<html lang="en">\n'
+        '<head>\n'
+        '<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        f'<title>{title}</title>\n'
+        f'<style>\n{theme_css}</style>\n'
+        '</head>\n'
+        '<body>\n'
+        f'{cover_html}\n'
+        f'{toc_html}\n'
+        '<main>\n'
+        + "\n".join(sections)
+        + '\n</main>\n'
+        '</body>\n'
+        '</html>\n'
+    )
+
+
+# Every internal href ("#x") resolves to a matching id="x". The M1 slice of the broken-anchor
+# check; M2 adds correct-target + coverage over the cross-reference links (spec §6).
+_ID_RE = re.compile(r'\bid="([^"]+)"')
+_HREF_RE = re.compile(r'href="#([^"]+)"')
+# The inlined theme <style> can carry CSS attribute selectors (a[href="#x"], [id="y"]) that are NOT
+# real links/ids; strip it before scanning so the swappable theme can never false-trip the check.
+_STYLE_RE = re.compile(r"<style[^>]*>.*?</style>", re.DOTALL)
+
+
+def check_published_anchors(html: str) -> list[str]:
+    scannable = _STYLE_RE.sub("", html)
+    ids = set(_ID_RE.findall(scannable))
+    return [f"dangling internal link #{h} (no matching id)"
+            for h in _HREF_RE.findall(scannable) if h not in ids]
+
+
 def build_cover(rc: RoleConfig, pins: list[tuple[str, str]]) -> str:
     """The deterministic cover: role.yaml's title/version/date + the provenance pins. The sole
     <h1>. No wall-clock — the date is the framework's authored date (spec §3.2/D8)."""
