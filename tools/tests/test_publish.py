@@ -11,7 +11,9 @@ from competency_tools.publish import (
     build_published,
     build_toc,
     check_published_anchors,
+    demote_level,
     md_to_tokens,
+    part_header_text,
     prepare_part,
     publish_role,
     render_tokens,
@@ -23,6 +25,16 @@ from competency_tools.publish import (
     write_published,
 )
 from tests.conftest import make_role
+
+
+def test_demote_level_rule():
+    # A stray in-body h1 drops to h4 (below section level); every other heading +1, clamped at h6.
+    assert demote_level(1) == 4
+    assert [demote_level(n) for n in (2, 3, 4, 5, 6)] == [3, 4, 5, 6, 6]
+
+
+def test_part_header_text_format():
+    assert part_header_text(1, 3, "Framework and Crosswalks") == "Part 1 of 3 — Framework and Crosswalks"
 
 
 def test_renderer_version_is_pinned():

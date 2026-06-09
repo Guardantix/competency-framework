@@ -162,11 +162,15 @@ def _label_from_filename(filename: str) -> str:
     return " ".join(w if (j and w in _SMALL) else w.capitalize() for j, w in enumerate(words))
 
 
+def demote_level(n: int) -> int:
+    """A body heading's demoted level: a stray in-body h1 drops to h4 (below section level); every
+    other heading goes +1, clamped at h6. Shared by the HTML token demoter and the Markdown text
+    demoter so both outlines match."""
+    return 4 if n == 1 else min(n + 1, 6)
+
+
 def _demote(tag: str) -> str:
-    n = int(tag[1])
-    if n == 1:                     # a stray in-body title drops BELOW section level, never h2/h3
-        return "h4"
-    return f"h{min(n + 1, 6)}"     # every other body heading +1 (clamped at h6)
+    return f"h{demote_level(int(tag[1]))}"
 
 
 def _heading_text(inline: Token) -> str:
@@ -234,8 +238,14 @@ def sha256_12(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()[:12]
 
 
+def part_header_text(index: int, total: int, label: str) -> str:
+    """`Part i of n — {label}` — the synthesized part-header text shared by the HTML <h2> and the
+    Markdown `## ` header so both read identically (em-dash separator kept on purpose)."""
+    return f"Part {index} of {total} — {label}"
+
+
 def _part_header_text(p: PreparedPart) -> str:
-    return f"Part {p.index} of {p.total} — {p.label}"
+    return part_header_text(p.index, p.total, p.label)
 
 
 def _part_header_html(p: PreparedPart) -> str:
