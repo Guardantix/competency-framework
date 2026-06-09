@@ -2,10 +2,12 @@ import pytest
 
 from competency_tools.publish_md import (
     Heading,
+    Homes,
     demote_headings,
     detect_homes,
     gh_slugify,
     iter_headings,
+    linkify_refs,
 )
 
 
@@ -128,3 +130,60 @@ def test_detect_homes_fails_loud_on_missing_or_duplicate_section():
             _h(2, "14) References", "14-references"),
             _h(2, "15) References", "15-references"),
         ])
+
+
+_HOMES = Homes(
+    competency={"C-01": "c-01-vision", "C-02": "c-02-arch"},
+    kpi_section="7-kpiokr-and-formulas-library",
+    references_section="14-references",
+)
+
+
+def test_linkify_single_tokens():
+    body = "A bet (C-01) measured by M-18 and M-26, cited [1].\n"
+    out, missing = linkify_refs(body, _HOMES)
+    assert out == (
+        "A bet ([C-01](#c-01-vision)) measured by [M-18](#7-kpiokr-and-formulas-library) and "
+        "[M-26](#7-kpiokr-and-formulas-library), cited [[1]](#14-references).\n"
+    )
+    assert missing == []
+
+
+def test_linkify_skips_ranges_in_every_family():
+    body = "Spans C-01 to C-14, M-01 through M-31, and [1] to [49] stay plain.\n"
+    out, missing = linkify_refs(body, _HOMES)
+    assert out == body                       # nothing rewritten
+    assert missing == []
+
+
+def test_linkify_skips_code_spans_fences_and_existing_links():
+    body = (
+        "Inline `M-01` and `[1]` stay plain.\n"
+        "An [existing M-02 link](#elsewhere) is untouched.\n"
+        "\n"
+        "```\nM-01 and [1] in a fence stay plain\n```\n"
+        "\n"
+        "#### M-01 Heading line is never linkified\n"
+    )
+    out, missing = linkify_refs(body, _HOMES)
+    assert "`M-01`" in out and "`[1]`" in out
+    assert "[existing M-02 link](#elsewhere)" in out
+    assert "M-01 and [1] in a fence stay plain" in out
+    assert "#### M-01 Heading line is never linkified" in out
+    assert missing == []
+
+
+def test_linkify_skips_indented_code_block():
+    # A 4-space indented code block (markdown-it `code_block`, distinct from a fenced block) is
+    # also located via the token map and never linkified.
+    body = "Para before.\n\n    M-01 indented code stays plain\n\nAfter.\n"
+    out, missing = linkify_refs(body, _HOMES)
+    assert "    M-01 indented code stays plain" in out   # token inside the code block untouched
+    assert missing == []
+
+
+def test_linkify_collects_missing_competency_home():
+    body = "Reference to C-99 has no definition heading.\n"
+    out, missing = linkify_refs(body, _HOMES)
+    assert out == body                       # left plain, never linked to a guess
+    assert missing == ["C-99"]

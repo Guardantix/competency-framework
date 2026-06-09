@@ -134,3 +134,71 @@ def detect_homes(headings: list[Heading]) -> Homes:
     if len(refs) != 1:
         raise ValueError(f"expected exactly one '{_REFS_TITLE}' section heading, found {len(refs)}")
     return Homes(competency=competency, kpi_section=kpi[0], references_section=refs[0])
+
+
+# Protected inline spans, left verbatim: code spans (backtick runs) and existing inline
+# links/images. Reference-style links are forbidden in the body (validate_prefix rejects banner
+# ref-defs), so a flat `[text](url)` / `![alt](url)` match is complete. One capturing group so
+# re.split keeps the protected spans at odd indices.
+_PROTECT = re.compile(r"(`+[^`]*`+|!?\[[^\]]*\]\([^)]*\))")
+# Range shorthand in any family — BOTH endpoints stay plain text (a span, not a single target).
+# `to` and `through` both occur in the corpus, across C, M, and citations. One capturing group.
+_RANGE = re.compile(
+    r"([CM]-\d{2}\s+(?:to|through)\s+[CM]-\d{2}|\[\d+\]\s+(?:to|through)\s+\[\d+\])"
+)
+# A single linkable token: a competency id, a metric id, or a bracketed numeric citation. `M-XX`
+# placeholders (literal uppercase X) and `A-NN` archetypes never match (digits / no `A` arm).
+_TOKEN = re.compile(r"C-\d{2}|M-\d{2}|\[\d+\]")
+
+
+def _link_token(tok: str, homes: Homes, missing: list[str]) -> str:
+    if tok[0] == "C":
+        slug = homes.competency.get(tok)
+        if slug is None:
+            missing.append(tok)             # no definition heading -> never linked to a guess
+            return tok
+        return f"[{tok}](#{slug})"           # deep link to the competency definition
+    if tok[0] == "M":
+        return f"[{tok}](#{homes.kpi_section})"          # section-level
+    return f"[{tok}](#{homes.references_section})"        # citation [n], section-level
+
+
+def _linkify_line(line: str, homes: Homes, missing: list[str]) -> str:
+    out: list[str] = []
+    for j, seg in enumerate(_PROTECT.split(line)):
+        if j % 2 == 1:                       # a protected code span / existing link
+            out.append(seg)
+            continue
+        for k, sub in enumerate(_RANGE.split(seg)):
+            if k % 2 == 1:                   # a protected range shorthand
+                out.append(sub)
+                continue
+            out.append(_TOKEN.sub(lambda m: _link_token(m.group(0), homes, missing), sub))
+    return "".join(out)
+
+
+def linkify_refs(body: str, homes: Homes) -> tuple[str, list[str]]:
+    """Wrap every qualifying inline C-NN / M-NN / [n] occurrence in `[token](#home-slug)`. Skips
+    heading lines and fenced code blocks (located via the token map), inline code spans and existing
+    links (regex-protected), and range shorthand in every family. A C-NN whose definition heading is
+    missing is collected (never linked to a guess) and returned so the build fails; M-NN and [n]
+    always resolve to their section home (detect_homes already proved both sections exist).
+
+    A `[n]` becomes `[[n]](#refs)` — CommonMark allows balanced brackets in link text, so GitHub
+    renders a clickable `[n]`. Regular `[text](#slug)` links render inside GitHub table cells, so
+    cross-references in crosswalk/registry tables (e.g. CPO's M-NN table) link normally."""
+    tokens, _ = md_to_tokens(body)
+    protected_lines: set[int] = set()
+    for tok in tokens:
+        if tok.map is None:
+            continue
+        if tok.type in ("fence", "code_block"):
+            protected_lines.update(range(tok.map[0], tok.map[1]))   # map end is exclusive
+        elif tok.type == "heading_open":
+            protected_lines.add(tok.map[0])
+    missing: list[str] = []
+    lines = body.split("\n")
+    for i, line in enumerate(lines):
+        if i not in protected_lines:
+            lines[i] = _linkify_line(line, homes, missing)
+    return "\n".join(lines), missing
