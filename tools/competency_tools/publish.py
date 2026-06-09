@@ -358,11 +358,18 @@ def write_published(out: Path, html: str) -> Path:
     return out
 
 
-def publish_role(role_yaml: Path) -> Path:
-    """Build + write one role's published/<id>-framework.html (the back-compat single-shot path).
-    For a batch, cli._publish builds every role first, then writes (mid-batch failure writes none)."""
-    out, html = build_published(role_yaml)
-    return write_published(out, html)
+def publish_role(role_yaml: Path) -> list[Path]:
+    """Build + write BOTH published artifacts (.html and .md) for one role, all-or-nothing within
+    the role: build both first (a failure in either writes neither), then write both. Returns the
+    two written paths. `publish all` (cli._publish) builds every role's pair before writing any, so
+    a mid-batch failure leaves the whole committed set untouched."""
+    from .publish_md import build_published_md  # lazy: publish_md imports from publish (avoid cycle)
+
+    html_out, html = build_published(role_yaml)
+    md_out, md = build_published_md(role_yaml)
+    write_published(html_out, html)
+    write_published(md_out, md)
+    return [html_out, md_out]
 
 
 def build_cover(rc: RoleConfig, pins: list[tuple[str, str]]) -> str:

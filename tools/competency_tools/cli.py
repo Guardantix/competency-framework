@@ -500,13 +500,19 @@ def _render(args) -> int:
 
 def _publish(args) -> int:
     from .publish import build_published, write_published
+    from .publish_md import build_published_md
 
     roles = ROLES if args.role == "all" else (args.role,)
-    # Build every role first so a failure (malformed output, dangling anchor) aborts before any
-    # file is written — `publish all` is all-or-nothing, never a half-republished set.
-    built = [build_published(_role_yaml(role)) for role in roles]
-    for out, html in built:
-        write_published(out, html)
+    # Build BOTH artifacts for every role first, so any failure (malformed output, dangling anchor,
+    # unhomed cross-reference) aborts before a single write — `publish all` stays all-or-nothing
+    # across roles, and within a role it is both files or neither.
+    built: list[tuple[Path, str]] = []
+    for role in roles:
+        ry = _role_yaml(role)
+        built.append(build_published(ry))
+        built.append(build_published_md(ry))
+    for out, content in built:
+        write_published(out, content)
         print(f"published {out.relative_to(REPO)}")
     return 0
 

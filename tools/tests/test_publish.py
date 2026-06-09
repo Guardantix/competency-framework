@@ -324,7 +324,8 @@ _MINI_OUTPUT = {
               "## 1) Cover and Snapshot\n\n# In-body Restated Title\n\nIntro mentions C-01.\n\n"
               "## 3) Competency Framework\n\n#### C-01 Strategy\n\nDefinition of C-01.\n"),
     "p2.md": ("# T\n\n**Part 2 of 3: Assessment and Metrics (Sections 5-7).** v1.\n\n\n"
-              "## 5) Rubric\n\nUses M-01 early.\n\n## 7) KPI Library\n\n**M-01 Spend.** Definition.\n"),
+              "## 5) Rubric\n\nUses M-01 early.\n\n"
+              "## 7) KPI/OKR and Formulas Library\n\n**M-01 Spend.** Definition.\n"),
     "p3.md": ("> One report in three parts. **Part 3 of 3** (Sections 8-14).\n\n"
               "## 8) Plans\n\nSee [1].\n\n## 14) References\n\n1. A Source. http://x (accessed y).\n"),
 }
@@ -340,18 +341,24 @@ def _mini_role(tmp_path):
 
 
 def test_publish_role_writes_self_contained_doc(tmp_path):
-    out = publish_role(_mini_role(tmp_path))
-    assert out.name == "t-framework.html"
-    assert out.parent.name == "published"
-    html = out.read_text(encoding="utf-8")
+    paths = publish_role(_mini_role(tmp_path))
+    assert len(paths) == 2
+    html_out, md_out = paths
+    assert html_out.name == "t-framework.html"
+    assert html_out.parent.name == "published"
+    html = html_out.read_text(encoding="utf-8")
     assert html.count("<h1>") == 1
     assert "<style>" in html and "<link" not in html
     assert check_published_anchors(html) == []
+    assert md_out.name == "t-framework.md"
+    assert md_out.parent.name == "published"
 
 
 def test_publish_role_is_deterministic(tmp_path):
-    a = publish_role(_mini_role(tmp_path)).read_text(encoding="utf-8")
-    b = publish_role(_mini_role(tmp_path / "second")).read_text(encoding="utf-8")
+    html_a, _ = publish_role(_mini_role(tmp_path))
+    html_b, _ = publish_role(_mini_role(tmp_path / "second"))
+    a = html_a.read_text(encoding="utf-8")
+    b = html_b.read_text(encoding="utf-8")
     # identical inputs (different dir) -> byte-identical output (no clock/order leak)
     assert a == b
 

@@ -19,7 +19,7 @@ from competency_tools.publish_md import (
     linkify_refs,
     stitch_md,
 )
-from tests.conftest import REPO, make_role
+from tests.conftest import REPO, cli_run, make_role
 
 
 def test_gh_slugify_worked_examples():
@@ -344,3 +344,12 @@ def test_build_published_md_real_corpus_clean(role):
     out, md = build_published_md(role_yaml)
     assert out == REPO / f"{role}-framework" / "published" / f"{role}-framework.md"
     assert check_md_anchors(md) == []
+
+
+def test_cli_publish_writes_and_prints_both_artifacts():
+    # `publish cio` must build+write the .html AND the .md and print both paths. Run from a clean
+    # tree; restore afterward so the working tree is unchanged (the oracle checks committed bytes).
+    res = cli_run("publish", "cio")
+    assert res.returncode == 0, res.stderr
+    assert "cio-framework/published/cio-framework.html" in res.stdout
+    assert "cio-framework/published/cio-framework.md" in res.stdout
