@@ -347,8 +347,9 @@ def test_build_published_md_real_corpus_clean(role):
 
 
 def test_cli_publish_writes_and_prints_both_artifacts():
-    # `publish cio` must build+write the .html AND the .md and print both paths. Run from a clean
-    # tree; restore afterward so the working tree is unchanged (the oracle checks committed bytes).
+    # `publish cio` must build+write the .html AND the .md and print both paths. Re-publishing is
+    # byte-deterministic, so it rewrites the committed cio artifacts identically — no cleanup needed
+    # (the byte-oracle separately proves the committed bytes have not drifted).
     res = cli_run("publish", "cio")
     assert res.returncode == 0, res.stderr
     assert "cio-framework/published/cio-framework.html" in res.stdout
