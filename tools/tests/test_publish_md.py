@@ -9,11 +9,13 @@ from competency_tools.publish_md import (
     _MdPart,
     build_contents_md,
     build_cover_md,
+    check_md_anchors,
     demote_headings,
     detect_homes,
     gh_slugify,
     iter_headings,
     linkify_refs,
+    stitch_md,
 )
 
 
@@ -222,3 +224,44 @@ def test_build_contents_md_bold_label_parts_and_nested_sections():
     assert "- [Part 1 of 3 — Framework](#part-1-of-3--framework)" in out
     assert "  - [1) Cover and Snapshot](#1-cover-and-snapshot)" in out
     assert "  - [Limitations and Confidence Note](#limitations-and-confidence-note)" in out
+
+
+def test_stitch_md_layout():
+    cover = "# Title\nv1.0 · 2026-05-29\n"
+    contents = "**Contents**\n\n- [Part 1 of 1 — F](#part-1-of-1--f)\n"
+    part = _MdPart(index=1, label="F", header_text="Part 1 of 1 — F", orig_headings=[],
+                   demoted_body="", sec_lo=1, sec_hi=4, body="### 1) Cover\n\nProse.\n")
+    out = stitch_md(cover, contents, [part])
+    assert out == (
+        "# Title\n"
+        "v1.0 · 2026-05-29\n"
+        "\n"
+        "**Contents**\n"
+        "\n"
+        "- [Part 1 of 1 — F](#part-1-of-1--f)\n"
+        "\n"
+        "## Part 1 of 1 — F\n"
+        "\n"
+        "*Sections 1–4*\n"
+        "\n"
+        "### 1) Cover\n"
+        "\n"
+        "Prose.\n"
+    )
+
+
+def test_check_md_anchors_passes_when_every_href_resolves():
+    md = (
+        "# Title\n\n"
+        "- [Go](#1-cover)\n\n"
+        "### 1) Cover\n\n"
+        "See [M-01](#7-kpiokr-and-formulas-library).\n\n"
+        "## 7) KPI/OKR and Formulas Library\n"
+    )
+    assert check_md_anchors(md) == []
+
+
+def test_check_md_anchors_reports_dangling_link():
+    md = "# Title\n\n[broken](#nope)\n\n### 1) Cover\n"
+    errs = check_md_anchors(md)
+    assert errs == ["dangling internal link #nope (no matching heading slug)"]

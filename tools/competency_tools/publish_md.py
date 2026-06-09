@@ -251,3 +251,40 @@ def build_contents_md(parts: list[_MdPart]) -> str:
         for _num, text, slug in p.sections:
             lines.append(f"  - [{text}](#{slug})")
     return "\n".join(lines) + "\n"
+
+
+def stitch_md(cover: str, contents: str, parts: list[_MdPart]) -> str:
+    """Assemble the file: cover + Contents + each prepared part (a synthesized `## Part i of n —
+    {label}` header, a `*Sections X–Y*` line below it (a separate line so it never changes the
+    header slug), then the demoted, linkified body). Blocks are single-blank-line separated; the
+    file ends in exactly one newline. Deterministic byte layout."""
+    chunks = [cover.rstrip("\n"), contents.rstrip("\n")]
+    for p in parts:
+        header = f"## {p.header_text}"
+        span = f"*Sections {p.sec_lo}–{p.sec_hi}*"        # en-dash; published artifacts are not dash-audited
+        chunks.append("\n\n".join([header, span, p.body.rstrip("\n")]))
+    return "\n\n".join(chunks) + "\n"
+
+
+def check_md_anchors(markdown: str) -> list[str]:
+    """The Markdown analog of publish.check_published_anchors: every emitted `](#slug)` must resolve
+    to a heading slug gh_slugify generates for THIS document (internal resolvability + correct-home;
+    spec §6). Re-parses the final stitched markdown with markdown-it (so fenced code is ignored and
+    only real links count), gh_slugifies all ATX headings in document order under one shared `seen`
+    — the same sequence and dedup the build used — and reports every internal href with no matching
+    heading slug. Scope honesty: this proves internal consistency + determinism, NOT GitHub-side
+    rendering correctness (that rests on gh_slugify's faithfulness + the §3.2 manual spot-check)."""
+    tokens, _ = md_to_tokens(markdown)
+    seen: dict[str, int] = {}
+    valid: set[str] = set()
+    hrefs: list[str] = []
+    for i, tok in enumerate(tokens):
+        if tok.type == "heading_open":
+            valid.add(gh_slugify(_heading_text(tokens[i + 1]), seen))
+        elif tok.type == "inline" and tok.children:
+            for child in tok.children:
+                if child.type == "link_open":
+                    href = child.attrGet("href") or ""
+                    if href.startswith("#") and len(href) > 1:   # ignore a bare "#" top-of-doc link
+                        hrefs.append(href[1:])
+    return [f"dangling internal link #{h} (no matching heading slug)" for h in hrefs if h not in valid]
