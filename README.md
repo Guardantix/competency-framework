@@ -57,6 +57,7 @@ _shared/*.md       the locked contract views          ← regenerated, never dri
         │
         ▼  publish
 published/*.html   one self-contained, themed HTML per role   ← packaged deliverable
+published/*.md     one GitHub-rendered combined Markdown per role   ← packaged deliverable
 ```
 
 The master research prompt that *generates* a role is itself assembled from a shared
@@ -92,7 +93,7 @@ directly from `tools/`:
 ```bash
 make render  ROLE=cio    # spine + prose  ->  output/ three parts + _shared/ views
 make check   ROLE=cio    # pytest + ruff + audit + facts + fit  (the local verification path)
-make publish ROLE=cio    # output/*.md  ->  published/<role>-framework.html
+make publish ROLE=cio    # output/*.md  ->  published/<role>-framework.html + published/<role>-framework.md
 make publish-all         # publish all six roles
 ```
 
@@ -103,7 +104,9 @@ make publish-all         # publish all six roles
   the publish byte-oracle), `ruff`, the integrity `audit`, the shared-`facts check`, and the
   public scoring-model `fit validate`. **There is no test CI** — `make check` is the gate.
 - **`make publish ROLE=<role>`** (or `make publish-all`) packages the committed `output/*.md`
-  into one self-contained, themed HTML at `<role>-framework/published/<role>-framework.html`.
+  into two artifacts per seat — `published/<role>-framework.html` (self-contained themed HTML,
+  board/print-to-PDF) and `published/<role>-framework.md` (GitHub-rendered combined Markdown,
+  reading/review surface) — written together so they can never drift apart.
   Packaging only — no framework content is changed. After editing and re-rendering, re-publish
   in the same branch before opening a PR.
 
@@ -120,6 +123,7 @@ See [getting started](docs/handbook/getting-started.md) for setup and
   _shared/*.md           rendered locked contracts (competencies, kpi-registry, sources, style, …)
   output/*.md            the three rendered board parts + _RUN-SUMMARY.md
   published/*.html       the self-contained themed HTML (generated; do not hand-edit)
+  published/*.md         the GitHub-rendered combined Markdown (generated; do not hand-edit)
 capabilities/            the role-agnostic capability library (SFIA 9 / O*NET anchored)
 facts/
   facts-library.yaml     shared cross-role facts + shared source metadata ({{fact:…}} tokens)

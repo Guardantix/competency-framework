@@ -162,11 +162,15 @@ def _label_from_filename(filename: str) -> str:
     return " ".join(w if (j and w in _SMALL) else w.capitalize() for j, w in enumerate(words))
 
 
+def demote_level(n: int) -> int:
+    """A body heading's demoted level: a stray in-body h1 drops to h4 (below section level); every
+    other heading goes +1, clamped at h6. Shared by the HTML token demoter and the Markdown text
+    demoter so both outlines match."""
+    return 4 if n == 1 else min(n + 1, 6)
+
+
 def _demote(tag: str) -> str:
-    n = int(tag[1])
-    if n == 1:                     # a stray in-body title drops BELOW section level, never h2/h3
-        return "h4"
-    return f"h{min(n + 1, 6)}"     # every other body heading +1 (clamped at h6)
+    return f"h{demote_level(int(tag[1]))}"
 
 
 def _heading_text(inline: Token) -> str:
@@ -234,8 +238,14 @@ def sha256_12(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()[:12]
 
 
+def part_header_text(index: int, total: int, label: str) -> str:
+    """`Part i of n — {label}` — the synthesized part-header text shared by the HTML <h2> and the
+    Markdown `## ` header so both read identically (em-dash separator kept on purpose)."""
+    return f"Part {index} of {total} — {label}"
+
+
 def _part_header_text(p: PreparedPart) -> str:
-    return f"Part {p.index} of {p.total} — {p.label}"
+    return part_header_text(p.index, p.total, p.label)
 
 
 def _part_header_html(p: PreparedPart) -> str:
@@ -348,11 +358,18 @@ def write_published(out: Path, html: str) -> Path:
     return out
 
 
-def publish_role(role_yaml: Path) -> Path:
-    """Build + write one role's published/<id>-framework.html (the back-compat single-shot path).
-    For a batch, cli._publish builds every role first, then writes (mid-batch failure writes none)."""
-    out, html = build_published(role_yaml)
-    return write_published(out, html)
+def publish_role(role_yaml: Path) -> list[Path]:
+    """Build + write BOTH published artifacts (.html and .md) for one role, all-or-nothing within
+    the role: build both first (a failure in either writes neither), then write both. Returns the
+    two written paths. `publish all` (cli._publish) builds every role's pair before writing any, so
+    a mid-batch failure leaves the whole committed set untouched."""
+    from .publish_md import build_published_md  # lazy: publish_md imports from publish (avoid cycle)
+
+    html_out, html = build_published(role_yaml)
+    md_out, md = build_published_md(role_yaml)
+    write_published(html_out, html)
+    write_published(md_out, md)
+    return [html_out, md_out]
 
 
 def build_cover(rc: RoleConfig, pins: list[tuple[str, str]]) -> str:
