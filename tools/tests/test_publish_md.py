@@ -1,8 +1,14 @@
+from types import SimpleNamespace
+
 import pytest
 
+from competency_tools.publish import _COVER_NOTE
 from competency_tools.publish_md import (
     Heading,
     Homes,
+    _MdPart,
+    build_contents_md,
+    build_cover_md,
     demote_headings,
     detect_homes,
     gh_slugify,
@@ -187,3 +193,32 @@ def test_linkify_collects_missing_competency_home():
     out, missing = linkify_refs(body, _HOMES)
     assert out == body                       # left plain, never linked to a guess
     assert missing == ["C-99"]
+
+
+def test_build_cover_md_h1_version_note_and_part_pins_only():
+    rc = SimpleNamespace(title="World-Class CTO Competency Framework", version="v1.0", date="2026-05-29")
+    pins = [("cto-framework-part1-x.md", "a1b2c3d4e5f6"),
+            ("cto-framework-part2-x.md", "0f0f0f0f0f0f"),
+            ("cto-framework-part3-x.md", "121212121212")]
+    out = build_cover_md(rc, pins)
+    lines = out.split("\n")
+    assert lines[0] == "# World-Class CTO Competency Framework"     # the sole H1
+    assert lines[1] == "v1.0 · 2026-05-29"
+    assert f"> {_COVER_NOTE}" in out                                # the shared one-document note
+    assert "<details><summary>Provenance</summary>" in out
+    assert "- `cto-framework-part1-x.md` `a1b2c3d4e5f6`" in out
+    assert "theme.css" not in out                                  # no theme pin in the Markdown cover
+
+
+def test_build_contents_md_bold_label_parts_and_nested_sections():
+    parts = [
+        _MdPart(index=1, label="Framework", header_text="Part 1 of 3 — Framework",
+                orig_headings=[], demoted_body="", header_slug="part-1-of-3--framework",
+                sections=[(1, "1) Cover and Snapshot", "1-cover-and-snapshot"),
+                          (None, "Limitations and Confidence Note", "limitations-and-confidence-note")]),
+    ]
+    out = build_contents_md(parts)
+    assert out.split("\n")[0] == "**Contents**"     # bold label, NOT a heading (parts stay the only H2)
+    assert "- [Part 1 of 3 — Framework](#part-1-of-3--framework)" in out
+    assert "  - [1) Cover and Snapshot](#1-cover-and-snapshot)" in out
+    assert "  - [Limitations and Confidence Note](#limitations-and-confidence-note)" in out

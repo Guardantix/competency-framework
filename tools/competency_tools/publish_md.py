@@ -10,9 +10,10 @@ build_published_md.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
-from .publish import _heading_text, demote_level, md_to_tokens
+from .config import RoleConfig
+from .publish import _COVER_NOTE, _heading_text, demote_level, md_to_tokens
 
 # github-slugger removes a fixed punctuation set, then maps each space to a hyphen. It does NOT
 # transliterate (accented Latin survives), NOT collapse repeated hyphens, and NOT trim edges — the
@@ -202,3 +203,51 @@ def linkify_refs(body: str, homes: Homes) -> tuple[str, list[str]]:
         if i not in protected_lines:
             lines[i] = _linkify_line(line, homes, missing)
     return "\n".join(lines), missing
+
+
+@dataclass
+class _MdPart:
+    """One prepared part, filled progressively across build_published_md's passes."""
+    index: int
+    label: str
+    header_text: str
+    orig_headings: list[Heading]
+    demoted_body: str
+    header_slug: str = ""
+    sections: list[tuple[int | None, str, str]] = field(default_factory=list)  # (number|None, text, slug)
+    sec_lo: int = 0
+    sec_hi: int = 0
+    body: str = ""                                                             # demoted + linkified
+
+
+def build_cover_md(rc: RoleConfig, pins: list[tuple[str, str]]) -> str:
+    """The Markdown cover: the sole H1 title, the version·date line, the shared one-document note as
+    a blockquote, and a collapsible <details> provenance block of the three part sha256[:12] pins
+    (NO theme pin — the Markdown inlines no theme). Pure: data in, text out, no clock."""
+    rows = "\n".join(f"- `{name}` `{h}`" for name, h in pins)
+    return "\n".join([
+        f"# {rc.title}",
+        f"{rc.version} · {rc.date}",
+        "",
+        f"> {_COVER_NOTE}",
+        "",
+        "<details><summary>Provenance</summary>",
+        "",
+        rows,
+        "",
+        "</details>",
+        "",
+    ])
+
+
+def build_contents_md(parts: list[_MdPart]) -> str:
+    """The Contents block — a bold `**Contents**` line (NOT a heading, so Parts stay the only H2s
+    and the platform outline is clean), then each part as a top-level bullet linking to its
+    synthesized header, with its numbered sections (and any unnumbered closing h2) nested beneath,
+    each an in-document GitHub-slug link."""
+    lines = ["**Contents**", ""]
+    for p in parts:
+        lines.append(f"- [{p.header_text}](#{p.header_slug})")
+        for _num, text, slug in p.sections:
+            lines.append(f"  - [{text}](#{slug})")
+    return "\n".join(lines) + "\n"
