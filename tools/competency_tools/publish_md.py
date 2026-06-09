@@ -90,3 +90,47 @@ def demote_headings(body: str) -> str:
         indent, _hashes, rest = m.group(1), m.group(2), m.group(3)
         lines[h.line] = f"{indent}{'#' * demote_level(h.level)}{rest}"
     return "\n".join(lines)
+
+
+# A numbered section heading: "N) {title}". A competency heading: "C-NN …". Section homes are keyed
+# by TITLE (number-agnostic, so CAIO's §8/§15 offset is generic), never by the registry's internal
+# shape (table / bold paragraph / #### heading — all three occur; see ground-truth facts).
+_SECTION_TITLE = re.compile(r"^\d+\)\s+(.*)$")
+_COMP_HEADING = re.compile(r"^(C-\d{2})\b")
+_KPI_TITLE = "KPI/OKR and Formulas Library"
+_REFS_TITLE = "References"
+
+
+@dataclass
+class Homes:
+    competency: dict[str, str]   # "C-01" -> slug of its FIRST definition heading
+    kpi_section: str             # slug of the "N) KPI/OKR and Formulas Library" section heading
+    references_section: str      # slug of the "N) References" section heading
+
+
+def detect_homes(headings: list[Heading]) -> Homes:
+    """Structural, slug-agnostic canonical-home detection (spec §3.3/D10). `headings` must already
+    carry the slug the caller's slugger produced (gh_slugify here; the deferred HTML M2 linker calls
+    this with publish.slugify-filled slugs and maps the homes to its own id scheme). Returns the
+    home slug for each C-NN (first definition heading, document order) and for the KPI-library and
+    References sections (found BY TITLE — number- and shape-agnostic). Fails loudly if either
+    section title is absent or matches more than one heading, so a future title drift is a hard
+    error, never silently-missing navigation."""
+    competency: dict[str, str] = {}
+    kpi: list[str] = []
+    refs: list[str] = []
+    for h in headings:
+        cm = _COMP_HEADING.match(h.text)
+        if cm is not None:
+            competency.setdefault(cm.group(1), h.slug)   # first occurrence wins
+        sm = _SECTION_TITLE.match(h.text)
+        if sm is not None:
+            if sm.group(1) == _KPI_TITLE:
+                kpi.append(h.slug)
+            elif sm.group(1) == _REFS_TITLE:
+                refs.append(h.slug)
+    if len(kpi) != 1:
+        raise ValueError(f"expected exactly one '{_KPI_TITLE}' section heading, found {len(kpi)}")
+    if len(refs) != 1:
+        raise ValueError(f"expected exactly one '{_REFS_TITLE}' section heading, found {len(refs)}")
+    return Homes(competency=competency, kpi_section=kpi[0], references_section=refs[0])

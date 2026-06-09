@@ -1,6 +1,12 @@
 import pytest
 
-from competency_tools.publish_md import Heading, demote_headings, gh_slugify, iter_headings
+from competency_tools.publish_md import (
+    Heading,
+    demote_headings,
+    detect_homes,
+    gh_slugify,
+    iter_headings,
+)
 
 
 def test_gh_slugify_worked_examples():
@@ -81,3 +87,44 @@ def test_demote_headings_mirrors_html_rule_and_leaves_code():
 def test_iter_headings_raises_on_setext():
     with pytest.raises(ValueError, match="non-ATX"):
         iter_headings("Title\n---\n\nbody\n")
+
+
+def _h(level, text, slug):
+    return Heading(level=level, nesting=0, text=text, line=0, slug=slug)
+
+
+def test_detect_homes_first_competency_and_section_titles():
+    # Shape-agnostic: the KPI registry below is a #### heading (COO/CAIO shape); detect_homes finds
+    # the M home by the SECTION TITLE, never the per-metric heading.
+    headings = [
+        _h(4, "C-01 Vision", "c-01-vision"),            # first def -> the home
+        _h(2, "7) KPI/OKR and Formulas Library", "7-kpiokr-and-formulas-library"),
+        _h(4, "M-01 Operating Margin", "m-01-operating-margin"),  # per-metric heading: NOT a home
+        _h(2, "14) References", "14-references"),
+        _h(4, "C-01 Vision", "c-01-vision-1"),          # part-2 rubric duplicate: ignored (first wins)
+    ]
+    homes = detect_homes(headings)
+    assert homes.competency == {"C-01": "c-01-vision"}
+    assert homes.kpi_section == "7-kpiokr-and-formulas-library"
+    assert homes.references_section == "14-references"
+
+
+def test_detect_homes_number_agnostic_for_caio_offset():
+    headings = [
+        _h(2, "8) KPI/OKR and Formulas Library", "8-kpiokr-and-formulas-library"),
+        _h(2, "15) References", "15-references"),
+    ]
+    homes = detect_homes(headings)
+    assert homes.kpi_section == "8-kpiokr-and-formulas-library"
+    assert homes.references_section == "15-references"
+
+
+def test_detect_homes_fails_loud_on_missing_or_duplicate_section():
+    with pytest.raises(ValueError, match="KPI/OKR and Formulas Library"):
+        detect_homes([_h(2, "14) References", "14-references")])  # no KPI section
+    with pytest.raises(ValueError, match="References"):
+        detect_homes([                                            # two References sections
+            _h(2, "7) KPI/OKR and Formulas Library", "7-kpiokr-and-formulas-library"),
+            _h(2, "14) References", "14-references"),
+            _h(2, "15) References", "15-references"),
+        ])
