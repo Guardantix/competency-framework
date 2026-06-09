@@ -24,7 +24,7 @@ After rendering (and passing `make check`), publish the updated output with
 | Target | Expands to | Purpose |
 |---|---|---|
 | `make render ROLE=<role>` | `cli render <role>` | render the three parts + `_shared/` views |
-| `make publish ROLE=<role>` | `cli publish <role>` | package `output/*.md` → `published/<role>-framework.html` |
+| `make publish ROLE=<role>` | `cli publish <role>` | package `output/*.md` → `published/<role>-framework.html` (board HTML) + `published/<role>-framework.md` (GitHub/Obsidian Markdown) |
 | `make publish-all` | `cli publish all` | publish all six roles |
 | `make prompt ROLE=<role>` | `cli prompt <role>` | assemble the master research prompt |
 | `make audit ROLE=<role>` | `cli audit <role>` | static integrity audit |
@@ -63,17 +63,24 @@ re-run this after editing the core or a delta fails the suite.
 ### Publish
 
 **`publish <role>`** — packages the role's committed `output/*.md` + the inlined
-`assets/theme.css` into one self-contained, themed HTML5 document at
-`<role>-framework/published/<role>-framework.html`. **Packaging only** — no framework content
-is generated or changed.
+`assets/theme.css` into **two artifacts per seat** (all-or-nothing — they can never drift):
+
+- `<role>-framework/published/<role>-framework.html` — the board/print-to-PDF deliverable:
+  self-contained, themed HTML5.
+- `<role>-framework/published/<role>-framework.md` — the GitHub/Obsidian reading surface:
+  a combined Markdown that renders and navigates natively on GitHub (links click on GitHub; in
+  Obsidian it renders without clickable links — navigate via the outline pane).
+
+**Packaging only** — no framework content is generated or changed.
 
 **`publish all`** — publishes all six roles in one pass (the `make publish-all` target).
 
 The publish byte-oracle (`tools/tests/test_publish_oracle.py`) re-runs `publish_role` for all
-six roles and asserts byte-equality with the committed HTML via `git diff --exit-code`. It also
-asserts that every internal anchor link resolves. This oracle runs inside `make check`'s pytest
-invocation — no separate gate wiring is needed. The render + publish oracles compose: a clean
-`make check` certifies the full `inputs → published/` pipeline.
+six roles and asserts byte-equality with the committed `published/*.html` **and**
+`published/*.md` via `git diff --exit-code`. It also asserts that every internal anchor link
+resolves. This oracle runs inside `make check`'s pytest invocation — no separate gate wiring is
+needed. The render + publish oracles compose: a clean `make check` certifies the full
+`inputs → published/` pipeline.
 
 Full treatment of the document anatomy, stitch boundary, determinism, and theme seam in
 [[publishing]].

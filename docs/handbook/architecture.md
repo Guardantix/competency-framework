@@ -50,6 +50,7 @@ flowchart TD
     parts --> pub["competency publish {role}"]
     theme --> pub
     pub --> html["published/{role}-framework.html<br/>(self-contained themed HTML)"]
+    pub --> md["published/{role}-framework.md<br/>(GitHub-rendered Markdown)"]
 
     spine -. "maps_to" .-> caps["capabilities/<br/>role-agnostic capability library<br/>(SFIA 9 / O*NET anchored)"]
 
@@ -115,9 +116,16 @@ Protocol — are covered in [[methodology]].
 
 `competency publish <role>` (a.k.a. `make publish ROLE=<role>`, or `publish all` /
 `make publish-all` for all six) reads the role's already-rendered `output/*.md` parts and
-`tools/competency_tools/assets/theme.css`, and writes
-`<role>-framework/published/<role>-framework.html` — one self-contained, themed, printable
-HTML5 document per seat. **Packaging only** — no framework content is generated or changed.
+`tools/competency_tools/assets/theme.css`, and writes **two artifacts per seat** —
+all-or-nothing so they can never drift apart:
+
+- **`<role>-framework/published/<role>-framework.html`** — a self-contained, themed, printable
+  HTML5 document (board hand-off / print-to-PDF).
+- **`<role>-framework/published/<role>-framework.md`** — a GitHub-rendered combined Markdown
+  (reading/review surface for GitHub PRs and the Obsidian vault; links click on GitHub,
+  renders without clickable links in Obsidian).
+
+**Packaging only** — no framework content is generated or changed.
 
 The render oracle (`inputs → output/`) and the publish oracle (`output/ → published/`) compose
 to certify the full pipeline: `inputs → published/`.
@@ -126,12 +134,12 @@ Key properties:
 
 - **Byte-deterministic.** No wall-clock; `markdown-it-py==4.2.0` exact-pinned. The
   `test_publish_oracle.py` test re-runs `publish_role` for all six roles and asserts
-  byte-equality with the committed `published/*.html` via `git diff --exit-code`. This oracle
-  runs inside `make check`'s pytest — no separate gate wiring.
+  byte-equality with the committed `published/*.html` **and** `published/*.md` via
+  `git diff --exit-code`. This oracle runs inside `make check`'s pytest — no separate gate wiring.
 - **Stitch boundary.** Each part's legacy banner is stripped at the first `## N)` heading
   (issue-#42 convention); the banner type is validated against a chrome allowlist and the
   exact discarded text is pinned per role/part in `tools/tests/fixtures/published_prefixes/`.
-- **Theme seam.** `assets/theme.css` is the single swappable brand file, inlined at publish;
+- **Theme seam.** `assets/theme.css` is the single swappable brand file, inlined at HTML publish;
   nothing in `publish.py` hardcodes presentation.
 
 Full treatment in [[publishing]].
