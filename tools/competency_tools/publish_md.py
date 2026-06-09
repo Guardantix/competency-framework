@@ -10,6 +10,9 @@ build_published_md.
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
+
+from .publish import _heading_text, demote_level, md_to_tokens
 
 # github-slugger removes a fixed punctuation set, then maps each space to a hyphen. It does NOT
 # transliterate (accented Latin survives), NOT collapse repeated hyphens, and NOT trim edges — the
@@ -37,3 +40,53 @@ def gh_slugify(text: str, seen: dict[str, int]) -> str:
         candidate = f"{base}-{seen[base]}"
     seen[candidate] = 0  # reserve it so a later bare-slug heading can't claim it either
     return candidate
+
+
+@dataclass
+class Heading:
+    level: int          # original markdown level 1-6 (pre-demotion)
+    nesting: int        # markdown-it block nesting (0 = top-level; >0 = inside a blockquote/list)
+    text: str           # plain heading text (inline markup flattened, via publish._heading_text)
+    line: int           # 0-based source line in the part body
+    slug: str = ""      # filled by the gh_slugify document pass (build_published_md)
+
+
+def iter_headings(body: str) -> list[Heading]:
+    """Every ATX heading in a part body, in document order, with its original level, block nesting,
+    plain text, and 0-based source line. A `#`-leading line inside a fenced code block is not a
+    heading (markdown-it emits no heading_open for it) so it is never collected. Raises on a Setext
+    heading — the corpus is ATX-only (verified), and failing loud beats silently mishandling the
+    underline form."""
+    tokens, _ = md_to_tokens(body)
+    out: list[Heading] = []
+    for i, tok in enumerate(tokens):
+        if tok.type != "heading_open":
+            continue
+        if set(tok.markup) != {"#"}:
+            raise ValueError(f"non-ATX (Setext) heading at line {tok.map[0]}: markup {tok.markup!r}")
+        inline = tokens[i + 1]
+        out.append(Heading(level=int(tok.tag[1]), nesting=tok.level,
+                           text=_heading_text(inline), line=tok.map[0]))
+    return out
+
+
+# An ATX heading line: up to 3 leading spaces, a run of '#', then the rest. The run is located on
+# the line (not assumed at column 0) so a future indented heading is handled too.
+_ATX = re.compile(r"^(\s{0,3})(#+)(.*)$")
+
+
+def demote_headings(body: str) -> str:
+    """Add one level to every body heading (mirrors publish._demote via demote_level: a stray
+    in-body h1 drops to h4; every other heading +1, clamped at h6) by rewriting the `#` run on each
+    heading line. Heading lines are located via the parsed token map, so a `#`-leading line inside a
+    fenced code block is never touched. Line count is preserved (only the `#` prefix changes)."""
+    lines = body.split("\n")  # split/join round-trips exactly: only `#` prefixes change
+    for h in iter_headings(body):
+        m = _ATX.match(lines[h.line])
+        if m is None or len(m.group(2)) != h.level:
+            raise ValueError(
+                f"heading line {h.line} did not match its token markup: {lines[h.line]!r}"
+            )
+        indent, _hashes, rest = m.group(1), m.group(2), m.group(3)
+        lines[h.line] = f"{indent}{'#' * demote_level(h.level)}{rest}"
+    return "\n".join(lines)

@@ -1,4 +1,6 @@
-from competency_tools.publish_md import gh_slugify
+import pytest
+
+from competency_tools.publish_md import Heading, demote_headings, gh_slugify, iter_headings
 
 
 def test_gh_slugify_worked_examples():
@@ -32,3 +34,50 @@ def test_gh_slugify_dedup_against_natural_collision():
     assert gh_slugify("Foo", seen) == "foo"
     assert gh_slugify("Foo 1", seen) == "foo-1"
     assert gh_slugify("Foo", seen) == "foo-2"
+
+
+_BODY = (
+    "## 1) Cover and Snapshot\n"
+    "\n"
+    "# Restated Title\n"
+    "\n"
+    '### What "world-class" means\n'
+    "\n"
+    "Prose with a `## not a heading` code span.\n"
+    "\n"
+    "```text\n"
+    "## also not a heading\n"
+    "#### nor this\n"
+    "```\n"
+    "\n"
+    "#### C-01 Technology Vision\n"
+)
+
+
+def test_iter_headings_levels_text_and_skips_code():
+    hs = iter_headings(_BODY)
+    assert [(h.level, h.text) for h in hs] == [
+        (2, "1) Cover and Snapshot"),
+        (1, "Restated Title"),
+        (3, 'What "world-class" means'),
+        (4, "C-01 Technology Vision"),
+    ]
+    # The fenced `## also not a heading` / `#### nor this` lines are NOT headings.
+    assert all(isinstance(h, Heading) for h in hs)
+
+
+def test_demote_headings_mirrors_html_rule_and_leaves_code():
+    out = demote_headings(_BODY)
+    lines = out.split("\n")
+    assert lines[0] == "### 1) Cover and Snapshot"        # h2 -> h3
+    assert lines[2] == "#### Restated Title"              # stray in-body h1 -> h4
+    assert lines[4] == '#### What "world-class" means'    # h3 -> h4
+    assert lines[-2] == "##### C-01 Technology Vision"    # h4 -> h5 (lines[-1] is "" from the trailing \n)
+    assert out.endswith("\n")                             # round-trip preserves the body's trailing newline
+    assert "## also not a heading" in out                 # fenced code untouched
+    assert "Prose with a `## not a heading` code span." in out
+
+
+def test_iter_headings_raises_on_setext():
+    with pytest.raises(ValueError, match="non-ATX"):
+        iter_headings("Title\n---\n\nbody\n")
