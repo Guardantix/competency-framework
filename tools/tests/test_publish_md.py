@@ -167,6 +167,25 @@ def test_linkify_skips_ranges_in_every_family():
     assert missing == []
 
 
+def test_linkify_leaves_multipart_ids_unlinked():
+    # A multi-part identifier whose first two digits look like a KPI id must stay WHOLE: an OMB
+    # memorandum (M-YY-NN, which the CAIO corpus cites and embeds in PDF URLs) and a future 3-digit
+    # id both collide with the M-NN shape. The `(?![\d-])` boundary (mirroring the audit's KPI-ref
+    # scan) leaves them plain — a bare `[M-25](...)` would both mis-link AND corrupt the reference
+    # URL it sits inside — while a real adjacent KPI ref still links.
+    body = (
+        "OMB Memorandum M-25-21 and M-24-10 govern this; metric M-18 still links.\n"
+        "URL .../uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI.pdf stays intact.\n"
+        "A future M-100 is left whole, not mangled.\n"
+    )
+    out, missing = linkify_refs(body, _HOMES)
+    assert "[M-25]" not in out and "[M-24]" not in out and "[M-10]" not in out
+    assert "M-25-21" in out and "M-24-10" in out and "M-100" in out
+    assert "/uploads/2025/02/M-25-21-Accelerating" in out          # reference URL uncorrupted
+    assert "[M-18](#7-kpiokr-and-formulas-library)" in out         # real KPI ref still links
+    assert missing == []
+
+
 def test_linkify_skips_code_spans_fences_and_existing_links():
     body = (
         "Inline `M-01` and `[1]` stay plain.\n"

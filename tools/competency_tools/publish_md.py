@@ -19,6 +19,7 @@ from .publish import (
     _NUM_SEC,
     _heading_text,
     _label_from_filename,
+    _unique,
     demote_level,
     md_to_tokens,
     part_header_text,
@@ -39,20 +40,13 @@ _GH_REMOVE = re.compile(r"[^\w\- ]")
 
 def gh_slugify(text: str, seen: dict[str, int]) -> str:
     """Replicate github-slugger: lowercase, strip the punctuation set, spaces -> hyphens, then
-    de-duplicate in document order via the shared `seen` counter (the first occurrence of a
-    repeated heading keeps the bare slug; later ones get -1, -2, …). `seen` is threaded across the
-    whole stitched document so ids are unique across all three parts."""
+    de-duplicate in document order via the shared `seen` counter (the first occurrence of a repeated
+    heading keeps the bare slug; later ones get -1, -2, …). `seen` is threaded across the whole
+    stitched document so ids are unique across all three parts. Only the BASE differs from
+    publish.slugify (github-slugger's char strip, not NFKD); the first-wins/-N-suffix/reserve dedup
+    is identical to the HTML slugger's, so it shares publish._unique rather than re-deriving it."""
     base = _GH_REMOVE.sub("", text.lower()).replace(" ", "-")
-    if base not in seen:
-        seen[base] = 0
-        return base
-    seen[base] += 1
-    candidate = f"{base}-{seen[base]}"
-    while candidate in seen:
-        seen[base] += 1
-        candidate = f"{base}-{seen[base]}"
-    seen[candidate] = 0  # reserve it so a later bare-slug heading can't claim it either
-    return candidate
+    return _unique(base, seen)
 
 
 @dataclass
@@ -88,13 +82,15 @@ def iter_headings(body: str) -> list[Heading]:
 _ATX = re.compile(r"^(\s{0,3})(#+)(.*)$")
 
 
-def demote_headings(body: str) -> str:
+def demote_headings(body: str, headings: list[Heading] | None = None) -> str:
     """Add one level to every body heading (mirrors publish._demote via demote_level: a stray
     in-body h1 drops to h4; every other heading +1, clamped at h6) by rewriting the `#` run on each
     heading line. Heading lines are located via the parsed token map, so a `#`-leading line inside a
-    fenced code block is never touched. Line count is preserved (only the `#` prefix changes)."""
+    fenced code block is never touched. Line count is preserved (only the `#` prefix changes). Pass
+    `headings` (already parsed from this same `body`) to reuse them; otherwise the body is parsed
+    here."""
     lines = body.split("\n")  # split/join round-trips exactly: only `#` prefixes change
-    for h in iter_headings(body):
+    for h in (iter_headings(body) if headings is None else headings):
         m = _ATX.match(lines[h.line])
         if m is None or len(m.group(2)) != h.level:
             raise ValueError(
@@ -103,6 +99,19 @@ def demote_headings(body: str) -> str:
         indent, _hashes, rest = m.group(1), m.group(2), m.group(3)
         lines[h.line] = f"{indent}{'#' * demote_level(h.level)}{rest}"
     return "\n".join(lines)
+
+
+def flatten_heading_text(raw: str) -> str:
+    """Flatten a SYNTHESIZED heading's text (the cover H1 from role.yaml `title`, a part-header H2
+    from `part_header_text`) through the same markdown-it + _heading_text path iter_headings applies
+    to body headings. build_published_md emits these as `# {title}` / `## {header_text}` verbatim,
+    so slugging the flattened text makes the build slug-pass and check_md_anchors agree on an
+    IDENTICAL string for EVERY heading — body headings already agree (both route through
+    _heading_text); without this the two synthesized headings were slugged from the raw author
+    string, which diverges from the rendered GitHub anchor the moment a title/label carries inline
+    markup (emphasis, an HTML entity) or edge whitespace."""
+    flattened = iter_headings(f"# {raw}")
+    return flattened[0].text if flattened else raw
 
 
 # A numbered section heading: "N) {title}". A competency heading: "C-NN …". Section homes are keyed
@@ -160,8 +169,13 @@ _RANGE = re.compile(
     r"([CM]-\d{2}\s+(?:to|through)\s+[CM]-\d{2}|\[\d+\]\s+(?:to|through)\s+\[\d+\])"
 )
 # A single linkable token: a competency id, a metric id, or a bracketed numeric citation. `M-XX`
-# placeholders (literal uppercase X) and `A-NN` archetypes never match (digits / no `A` arm).
-_TOKEN = re.compile(r"C-\d{2}|M-\d{2}|\[\d+\]")
+# placeholders (literal uppercase X) and `A-NN` archetypes never match (digits / no `A` arm). The
+# `(?![\d-])` after each 2-digit id forbids matching a 2-digit PREFIX of a longer identifier: a
+# multi-part number like an OMB memo `M-25-21` / `M-24-10` (M-YY-NN, which the CAIO corpus cites) or
+# a future `M-100` is left whole, never mangled into `[M-25](…)-21` (which also corrupted the
+# reference PDF URLs). This mirrors the audit's KPI-ref scan (audit.py `M-0*(\d+)(?![\d-])`), so
+# publish and audit agree on what a KPI id is. Citations use unbounded `\d+`, consuming all digits.
+_TOKEN = re.compile(r"C-\d{2}(?![\d-])|M-\d{2}(?![\d-])|\[\d+\]")
 
 
 def _link_token(tok: str, homes: Homes, missing: list[str]) -> str:
@@ -326,20 +340,22 @@ def build_published_md(role_yaml: Path) -> tuple[Path, str]:
         prefix, body = split_banner(data.decode("utf-8"), part_label=label_id)
         validate_prefix(prefix, part_label=label_id)
         label = part.label or _label_from_filename(part.file)
+        headings = iter_headings(body)   # parsed once; reused by demote_headings (no second parse)
         parts.append(_MdPart(index=i, label=label,
                              header_text=part_header_text(i, total, label),
-                             orig_headings=iter_headings(body),
-                             demoted_body=demote_headings(body)))
+                             orig_headings=headings,
+                             demoted_body=demote_headings(body, headings)))
 
     # 2) Slug the whole final document in document order under ONE shared `seen`: the cover H1,
-    #    then each part's synthesized header H2 + its body headings. Heading TEXT is unchanged by
-    #    demotion, so these slugs match what check_md_anchors re-derives from the final markdown.
+    #    then each part's synthesized header H2 + its body headings. The synthesized headings are
+    #    flattened via flatten_heading_text and demotion changes only the `#` run (not heading TEXT),
+    #    so every slug here matches what check_md_anchors re-derives from the final markdown.
     seen: dict[str, int] = {}
-    cover_h = Heading(level=1, nesting=0, text=rc.title, line=-1)
+    cover_h = Heading(level=1, nesting=0, text=flatten_heading_text(rc.title), line=-1)
     cover_h.slug = gh_slugify(cover_h.text, seen)
     all_headings = [cover_h]
     for p in parts:
-        ph = Heading(level=2, nesting=0, text=p.header_text, line=-1)
+        ph = Heading(level=2, nesting=0, text=flatten_heading_text(p.header_text), line=-1)
         ph.slug = gh_slugify(ph.text, seen)
         p.header_slug = ph.slug
         all_headings.append(ph)
