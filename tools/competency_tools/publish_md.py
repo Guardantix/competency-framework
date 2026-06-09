@@ -11,9 +11,21 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from pathlib import Path
 
-from .config import RoleConfig
-from .publish import _COVER_NOTE, _heading_text, demote_level, md_to_tokens
+from .config import RoleConfig, load_role
+from .publish import (
+    _COVER_NOTE,
+    _NUM_SEC,
+    _heading_text,
+    _label_from_filename,
+    demote_level,
+    md_to_tokens,
+    part_header_text,
+    sha256_12,
+    split_banner,
+    validate_prefix,
+)
 
 # github-slugger removes a fixed punctuation set, then maps each space to a hyphen. It does NOT
 # transliterate (accented Latin survives), NOT collapse repeated hyphens, and NOT trim edges — the
@@ -288,3 +300,77 @@ def check_md_anchors(markdown: str) -> list[str]:
                     if href.startswith("#") and len(href) > 1:   # ignore a bare "#" top-of-doc link
                         hrefs.append(href[1:])
     return [f"dangling internal link #{h} (no matching heading slug)" for h in hrefs if h not in valid]
+
+
+def _section_number(text: str) -> int | None:
+    m = _NUM_SEC.match(text)
+    return int(m.group(1)) if m is not None else None
+
+
+def build_published_md(role_yaml: Path) -> tuple[Path, str]:
+    """Build (output_path, markdown) for a role WITHOUT writing. Reads the role's committed
+    output/*.md, strips+validates each banner (shared with the HTML), demotes headings, gh-slugs the
+    whole document in one pass, detects the cross-reference homes, linkifies, and stitches a single
+    GitHub-rendered document, then self-validates (no dangling anchor, no unhomed reference) before
+    returning. Splitting build from write lets a batch build every role first (all-or-nothing)."""
+    rc = load_role(role_yaml)
+    total = len(rc.parts)
+
+    # 1) Read + prepare each part (banner strip/validate, demote, collect original headings).
+    pins: list[tuple[str, str]] = []
+    parts: list[_MdPart] = []
+    for i, part in enumerate(rc.parts, start=1):
+        data = rc.output_path(part.file).read_bytes()
+        pins.append((part.file, sha256_12(data)))
+        label_id = f"part {i}"
+        prefix, body = split_banner(data.decode("utf-8"), part_label=label_id)
+        validate_prefix(prefix, part_label=label_id)
+        label = part.label or _label_from_filename(part.file)
+        parts.append(_MdPart(index=i, label=label,
+                             header_text=part_header_text(i, total, label),
+                             orig_headings=iter_headings(body),
+                             demoted_body=demote_headings(body)))
+
+    # 2) Slug the whole final document in document order under ONE shared `seen`: the cover H1,
+    #    then each part's synthesized header H2 + its body headings. Heading TEXT is unchanged by
+    #    demotion, so these slugs match what check_md_anchors re-derives from the final markdown.
+    seen: dict[str, int] = {}
+    cover_h = Heading(level=1, nesting=0, text=rc.title, line=-1)
+    cover_h.slug = gh_slugify(cover_h.text, seen)
+    all_headings = [cover_h]
+    for p in parts:
+        ph = Heading(level=2, nesting=0, text=p.header_text, line=-1)
+        ph.slug = gh_slugify(ph.text, seen)
+        p.header_slug = ph.slug
+        all_headings.append(ph)
+        for h in p.orig_headings:
+            h.slug = gh_slugify(h.text, seen)
+            all_headings.append(h)
+
+    # 3) Cross-reference homes (fails loudly on a missing/duplicate section title).
+    homes = detect_homes(all_headings)
+
+    # 4) Per-part Contents sections (originally-h2, top-level only — the stray in-body title is h1,
+    #    so it is excluded; an unnumbered closing Limitations h2 is included with number None) + span.
+    for p in parts:
+        p.sections = [(_section_number(h.text), h.text, h.slug)
+                      for h in p.orig_headings if h.level == 2 and h.nesting == 0]
+        nums = [n for n, _, _ in p.sections if n is not None]
+        if not nums:                       # split_banner guarantees a leading "## N)"
+            raise ValueError(f"part {p.index}: no '## N)' section heading found")
+        p.sec_lo, p.sec_hi = min(nums), max(nums)
+
+    # 5) Linkify each demoted body; a C-NN with no definition heading fails the build.
+    missing: list[str] = []
+    for p in parts:
+        p.body, part_missing = linkify_refs(p.demoted_body, homes)
+        missing += part_missing
+    if missing:
+        raise ValueError(f"{rc.id}: cross-reference tokens with no home: {sorted(set(missing))}")
+
+    # 6) Assemble + self-validate.
+    markdown = stitch_md(build_cover_md(rc, pins), build_contents_md(parts), parts)
+    errs = check_md_anchors(markdown)
+    if errs:
+        raise ValueError(f"{rc.id}: unresolved internal anchors: {errs}")
+    return rc.role_dir / "published" / f"{rc.id}-framework.md", markdown

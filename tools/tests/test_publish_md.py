@@ -2,6 +2,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from competency_tools.models import ROLES
 from competency_tools.publish import _COVER_NOTE
 from competency_tools.publish_md import (
     Heading,
@@ -9,6 +10,7 @@ from competency_tools.publish_md import (
     _MdPart,
     build_contents_md,
     build_cover_md,
+    build_published_md,
     check_md_anchors,
     demote_headings,
     detect_homes,
@@ -17,6 +19,7 @@ from competency_tools.publish_md import (
     linkify_refs,
     stitch_md,
 )
+from tests.conftest import REPO, make_role
 
 
 def test_gh_slugify_worked_examples():
@@ -265,3 +268,79 @@ def test_check_md_anchors_reports_dangling_link():
     md = "# Title\n\n[broken](#nope)\n\n### 1) Cover\n"
     errs = check_md_anchors(md)
     assert errs == ["dangling internal link #nope (no matching heading slug)"]
+
+
+def _fixture_role(tmp_path):
+    # Two parts: §1 with a competency def + an inline ref, §2 with the two required section homes.
+    part1 = (
+        "# Banner Title\n"
+        "## Part 1 of 2: F\n"
+        "\n"
+        "## 1) Cover and Snapshot\n"
+        "\n"
+        "Bet C-01 measured by M-01, cited [1]. Range C-01 to C-01 stays plain.\n"
+        "\n"
+        "#### C-01 Vision and Strategy\n"
+        "\n"
+        "Definition prose.\n"
+    )
+    part2 = (
+        "# Banner Title\n"
+        "## Part 2 of 2: M\n"
+        "\n"
+        "## 7) KPI/OKR and Formulas Library\n"
+        "\n"
+        "**M-01 Spend.** Definition.\n"
+        "\n"
+        "## 14) References\n"
+        "\n"
+        "1. A source.\n"
+        "\n"
+        "## Limitations and Confidence Note\n"
+        "\n"
+        "Reverify before board use.\n"
+    )
+    return make_role(
+        tmp_path / "t-framework", id="t", title="Test Framework", version="v1.0", date="2026-05-29",
+        kpi_range={"prefix": "M", "first": 1, "last": 1},
+        competency_range={"prefix": "C", "first": 1, "last": 1},
+        parts=[
+            {"file": "t-framework-part1-f.md", "banner_id": "b1", "prose": [], "normalize": [], "label": "F"},
+            {"file": "t-framework-part2-m.md", "banner_id": "b2", "prose": [], "normalize": [], "label": "M"},
+        ],
+        banners={"b1": "# Banner Title\n", "b2": "# Banner Title\n"},
+        output={"t-framework-part1-f.md": part1, "t-framework-part2-m.md": part2},
+    )
+
+
+def test_build_published_md_end_to_end(tmp_path):
+    role_yaml = _fixture_role(tmp_path)
+    out, md = build_published_md(role_yaml)
+    assert out.name == "t-framework.md"
+    assert out.parent.name == "published"
+    # Cover H1 + part headers are the only H1/H2 structure; sections demote to H3.
+    assert md.startswith("# Test Framework\nv1.0 · 2026-05-29\n")
+    assert "## Part 1 of 2 — F" in md and "## Part 2 of 2 — M" in md
+    assert "### 1) Cover and Snapshot" in md
+    assert "##### C-01 Vision and Strategy" in md          # h4 def -> h5 after demotion
+    # Cross-references: C deep-links to its definition, M/[n] to their section homes.
+    assert "[C-01](#c-01-vision-and-strategy)" in md
+    assert "[M-01](#7-kpiokr-and-formulas-library)" in md
+    assert "[[1]](#14-references)" in md
+    assert "C-01 to C-01 stays plain" in md                # range untouched
+
+
+def test_build_published_md_is_deterministic(tmp_path):
+    role_yaml = _fixture_role(tmp_path)
+    _, a = build_published_md(role_yaml)
+    _, b = build_published_md(role_yaml)
+    assert a == b
+
+
+@pytest.mark.parametrize("role", ROLES)
+def test_build_published_md_real_corpus_clean(role):
+    # Every real role builds with no dangling anchor and no unhomed cross-reference.
+    role_yaml = REPO / f"{role}-framework" / "role.yaml"
+    out, md = build_published_md(role_yaml)
+    assert out == REPO / f"{role}-framework" / "published" / f"{role}-framework.md"
+    assert check_md_anchors(md) == []
