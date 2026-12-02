@@ -1,6 +1,6 @@
 # _shared/sources.md — Master Verified Source List (LOCKED)
 
-The single source of truth for citations. Every numbered citation `[n]` used anywhere in the report MUST resolve to an entry below. The orchestrator verified each entry live (WebSearch and/or WebFetch) on **2026-05-30**; several official catalog pages (iso.org `/standard/`, consilium.europa.eu, weforum.org, gartner.com, apqc.org) block automated fetch with HTTP 403, so their status was confirmed from the official URL plus independent corroboration on the same date (noted inline). Access date for all entries: **2026-05-30**.
+The single source of truth for citations. Every numbered citation `[n]` used anywhere in the report MUST resolve to an entry below. The orchestrator verified each entry live (WebSearch and/or WebFetch) on **2026-05-30**; several official catalog pages (iso.org `/standard/`, consilium.europa.eu, weforum.org, gartner.com, apqc.org) block automated fetch with HTTP 403, so their status was confirmed from the official URL plus independent corroboration on the same date (noted inline). Baseline access date: **2026-05-30**, unless a source notes a later verification.
 
 Cite ONLY from this list, by bracketed number (for example `[22]`). The valid range is **[1] to [53]**. Do not cite a number outside this range. Never fabricate a URL, date, or statistic; tag anything that cannot be verified live as `[UNVERIFIED - confirm before use]`.
 
@@ -10,7 +10,7 @@ Cite ONLY from this list, by bracketed number (for example `[22]`). The valid ra
 
 - **1.** **ASCM, SCOR Digital Standard (SCOR DS), version 14.0 (2025).** — ASCM (Association for Supply Chain Management). https://www.ascm.org/corporate-solutions/standards-tools/scor-ds/ Confidence: High.
 - **2.** **APQC, Process Classification Framework (PCF), Cross-Industry version 7.4 (August 2024).** — APQC. https://www.apqc.org/process-frameworks Confidence: High.
-- **3.** **ISO, ISO 9001:2015 Quality management systems (current); ISO/FDIS 9001 at Final Draft stage, publication expected September 2026, three-year transition.** — ISO. https://www.iso.org/standard/62085.html and https://www.iso.org/standard/88464.html — (corroborated) Confidence: High.
+- **3.** **ISO 9001:2026 Quality management systems - Requirements, sixth edition.** — ISO. https://www.iso.org/standard/9001 — ISO catalogue verified 2 December 2026; published 16 September 2026. Check certification transition arrangements separately. Confidence: High.
 - **4.** **ISO, ISO 22301:2019 Security and resilience, Business continuity management systems.** — ISO. https://www.iso.org/standard/75106.html — (corroborated) Confidence: High.
 - **5.** **ISO, ISO 31000:2018 Risk management, Guidelines.** — ISO. https://www.iso.org/standard/65694.html — (corroborated) Confidence: High.
 - **6.** **ISO, ISO 45001:2018 Occupational health and safety management systems.** — ISO. https://www.iso.org/standard/63787.html — (corroborated) Confidence: High.
@@ -82,4 +82,4 @@ Cite ONLY from this list, by bracketed number (for example `[22]`). The valid ra
 ## NOTES (orchestrator)
 - Source 53 (EU AI Act regulatory framework) was promoted from Agent F's `[NEW-1]` at reconciliation; it is numbered 53 but listed in group B (Risk, resilience and regulators) after entry 29.
 - Proprietary instruments [50] (Korn Ferry), [51] (Spencer Stuart), [52] (Heidrick & Struggles): map to PUBLIC structure only, tagged [Public-documented] or [Inferred]. The Bennett and Miles seven-archetype model [48][49] is published, so the archetype names may be used and mapped with citation.
-- Several mid-revision items (ISO/FDIS 9001 [3], ISO 14001:2026 [7], Baldrige [16], EU AI Act Digital Omnibus [29][53], CSRD/CSDDD Omnibus I [30][31]) carry "provisional/pending" caveats; the Limitations note tells the reader to confirm before reliance.
+- ISO 9001:2026 [3] is published; confirm certification transition arrangements separately. The Limitations note identifies where standards or regulatory applicability should be checked before reliance.

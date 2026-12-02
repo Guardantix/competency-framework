@@ -5,7 +5,7 @@
 # uses `{sid}`. The title carries its own trailing punctuation; the _shared view uses
 # title/publisher/url.
 access_date: '2026-05-30'
-intro: All URLs accessed 2026-05-30. Entries marked "corroborated" had their official page confirmed via the official URL plus independent reputable sources on that date, because the official page blocks automated retrieval. At least half of the list is primary or official (standards bodies, regulators, official journals, peer-recognized research).
+intro: Baseline URL access date 2026-05-30, unless otherwise noted. Entries marked "corroborated" had their official page confirmed via the official URL plus independent reputable sources on that date, because the official page blocks automated retrieval. At least half of the list is primary or official (standards bodies, regulators, official journals, peer-recognized research).
 groups:
 - name: Standards and frameworks (operations, quality, process, performance)
   sources:
@@ -25,10 +25,11 @@ groups:
     confidence: High
   - key: iso-9001
     sid: 3
-    title: ISO, ISO 9001:2015 Quality management systems (current); ISO/FDIS 9001 at Final Draft stage, publication expected September 2026, three-year transition.
+    title: ISO 9001:2026 Quality management systems - Requirements, sixth edition.
     publisher: ISO
-    url: https://www.iso.org/standard/62085.html and https://www.iso.org/standard/88464.html
-    ref_note: (corroborated)
+    url: https://www.iso.org/standard/9001
+    accessed: '2026-12-02'
+    ref_note: ISO catalogue verified 2 December 2026; published 16 September 2026. Check certification transition arrangements separately.
     confidence: High
   - key: iso-22301
     sid: 4

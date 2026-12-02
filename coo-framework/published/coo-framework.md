@@ -7,7 +7,7 @@ v1.0 · 2026-05-30
 
 - `coo-framework-part1-framework-and-crosswalks.md` `cb93562d1d5a`
 - `coo-framework-part2-assessment-and-metrics.md` `c667098a5108`
-- `coo-framework-part3-plans-toolkits-references.md` `ffd943ac51be`
+- `coo-framework-part3-plans-toolkits-references.md` `46c45f19975a`
 
 </details>
 
@@ -1343,12 +1343,12 @@ Most load-bearing citations: [[1]](#14-references), [[11]](#14-references), [[22
 
 ### 14) References
 
-All URLs accessed 2026-05-30. Entries marked "corroborated" had their official page confirmed via the official URL plus independent reputable sources on that date, because the official page blocks automated retrieval. At least half of the list is primary or official (standards bodies, regulators, official journals, peer-recognized research).
+Baseline URL access date 2026-05-30, unless otherwise noted. Entries marked "corroborated" had their official page confirmed via the official URL plus independent reputable sources on that date, because the official page blocks automated retrieval. At least half of the list is primary or official (standards bodies, regulators, official journals, peer-recognized research).
 
 #### Standards and frameworks (operations, quality, process, performance)
 - **1.** ASCM, SCOR Digital Standard (SCOR DS), version 14.0 (2025). https://www.ascm.org/corporate-solutions/standards-tools/scor-ds/
 - **2.** APQC, Process Classification Framework (PCF), Cross-Industry version 7.4 (August 2024). https://www.apqc.org/process-frameworks
-- **3.** ISO, ISO 9001:2015 Quality management systems (current); ISO/FDIS 9001 at Final Draft stage, publication expected September 2026, three-year transition. https://www.iso.org/standard/62085.html and https://www.iso.org/standard/88464.html (corroborated)
+- **3.** ISO 9001:2026 Quality management systems - Requirements, sixth edition. https://www.iso.org/standard/9001 ISO catalogue verified 2 December 2026; published 16 September 2026. Check certification transition arrangements separately.
 - **4.** ISO, ISO 22301:2019 Security and resilience, Business continuity management systems. https://www.iso.org/standard/75106.html (corroborated)
 - **5.** ISO, ISO 31000:2018 Risk management, Guidelines. https://www.iso.org/standard/65694.html (corroborated)
 - **6.** ISO, ISO 45001:2018 Occupational health and safety management systems. https://www.iso.org/standard/63787.html (corroborated)
@@ -1412,8 +1412,8 @@ All URLs accessed 2026-05-30. Entries marked "corroborated" had their official p
 
 ### Limitations and Confidence Note
 
-**Most defensible:** the competency architecture (Sections 3, 5, 6), the KPI formulas (Section 7), and the open-standards crosswalk (Table D). These rest on primary standards verified on 2026-05-30: ASCM SCOR DS [[1]](#14-references), APQC PCF [[2]](#14-references), the ISO management-system standards [3] through [10], COSO [[19]](#14-references)[[20]](#14-references), and the operational-resilience regimes [21] through [26].
+**Most defensible:** the competency architecture (Sections 3, 5, 6), the KPI formulas (Section 7), and the open-standards crosswalk (Table D). These rest on primary standards; the baseline research dates to 2026-05-30, with the ISO 9001 edition updated from the publisher on 2026-12-02: ASCM SCOR DS [[1]](#14-references), APQC PCF [[2]](#14-references), the ISO management-system standards [3] through [10], COSO [[19]](#14-references)[[20]](#14-references), and the operational-resilience regimes [21] through [26].
 
 **Least defensible:** the proprietary-instrument crosswalks. Table A maps to Korn Ferry's public four-factor level only and is tagged [Inferred] throughout, because the twelve clusters and thirty-eight competencies are gated [[50]](#14-references). Tables B and C are softer than the CIO or CISO equivalents for a structural reason: the COO role has no single published "agenda," and the Bennett and Miles archetypes [[48]](#14-references)[[49]](#14-references) describe why a COO is hired, not a competency taxonomy, so the archetype-to-competency weightings are reasoned alignments rather than documented mappings.
 
-**Independently verify before using with your Board, CEO, or CFO:** the mid-revision items, several confirmed by corroboration because the official page blocks automated retrieval. Specifically: ISO/FDIS 9001 (publication expected September 2026) [[3]](#14-references); ISO 14001:2026 [[7]](#14-references); the 2025-2026 Baldrige edition [[16]](#14-references); the applicability of the enacted EU AI Act high-risk timetable to your systems and operator role [[29]](#14-references)[[53]](#14-references); and the CSRD and CSDDD Omnibus I and revised ESRS timeline [[30]](#14-references)[[31]](#14-references). Benchmark ranges in Section 7 are tagged [UNVERIFIED] wherever no single primary source publishes a cross-industry figure: treat those as indicative and calibrate to your sector and your own baseline before quoting them.
+**Independently verify before using with your Board, CEO, or CFO:** the mid-revision items, several confirmed by corroboration because the official page blocks automated retrieval. Specifically: the certification transition arrangements applicable to your organization under the published ISO 9001:2026 edition [[3]](#14-references); ISO 14001:2026 [[7]](#14-references); the 2025-2026 Baldrige edition [[16]](#14-references); the applicability of the enacted EU AI Act high-risk timetable to your systems and operator role [[29]](#14-references)[[53]](#14-references); and the CSRD and CSDDD Omnibus I and revised ESRS timeline [[30]](#14-references)[[31]](#14-references). Benchmark ranges in Section 7 are tagged [UNVERIFIED] wherever no single primary source publishes a cross-industry figure: treat those as indicative and calibrate to your sector and your own baseline before quoting them.
