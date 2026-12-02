@@ -149,8 +149,10 @@ contract_views:
       example `[5]`. **Valid citation range: [1] to [48].** Section 15 (References) is built from
       this file during reconciliation.
 
-      Access date for every entry: **2026-06-01**, except the Digital Omnibus on AI (Regulation (EU) 2026/1744), accessed 2026-12-02 after its Official Journal publication. Every URL was fetched or resolved live this
-      session. Because this role and its standards and regulations move on a timescale of months,
+      Default access date: **2026-06-01**. The Digital Omnibus on AI (Regulation (EU) 2026/1744)
+      and the revised interagency guidance on model risk management (Federal Reserve SR 26-2
+      [48]) were accessed **2026-12-02**. Because this role and its standards and regulations move
+      on a timescale of months,
       volatile items carry a `[Volatile - verified June 2026, reverify before use]` flag.
 
       Integrity rules for content agents:
