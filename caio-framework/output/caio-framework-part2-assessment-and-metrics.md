@@ -284,7 +284,7 @@ For evidence, request the artifacts listed in Section 6.5 and map the candidate'
 
 **What a great answer includes.** Model risk management practice articulated as a lifecycle -- not just pre-deployment validation but ongoing monitoring, drift thresholds, and retirement criteria (M-15, M-16). Adaptation of practice for generative and agentic systems: the candidate knows that classical statistical drift detection does not fully apply to LLM outputs and explains the difference. AI TRiSM [35] or an equivalent framework cited with its components understood, not just its name. A tiering methodology that connects to the governance framework in C-09 (M-11). Honest acknowledgment of where AI risk practice is still forming, especially for agentic systems.
 
-**Red flags.** Model risk management described as "testing before deployment" with no monitoring layer. No distinction between risk management for classical ML and for generative/agentic systems. Treating an AI incident log as a sufficient substitute for a model risk framework. Relying entirely on the enterprise risk function with no AI-specific technical layer. Claiming the SR 11-7 model risk guidance applies directly to LLMs without articulating the adaptation required.
+**Red flags.** Model risk management described as "testing before deployment" with no monitoring layer. No distinction between risk management for classical ML and for generative/agentic systems. Treating an AI incident log as a sufficient substitute for a model risk framework. Relying entirely on the enterprise risk function with no AI-specific technical layer. Treating the revised bank guidance as directly applicable to generative or agentic models, or failing to define validation and oversight for those models [48].
 
 **Portfolio of evidence to request.** Model risk management framework or policy; validation reports for in-scope models; monitoring dashboards; drift thresholds and remediation records (M-16); AI incident log (M-11).
 
@@ -522,7 +522,7 @@ A note on ranges. Where a credible public benchmark exists, it is cited with its
 - **Unit:** percent (%).
 - **Leading/Lagging:** Leading.
 - **Maturity:** Emerging.
-- **Data source:** The model inventory, the model-validation register, and the monitoring platform; in regulated contexts, the model-risk-management function (SR 11-7 by analogy).
+- **Data source:** The model inventory, the model-validation register, and the monitoring platform; for in-scope banking models, independent model-risk management records [48]; for generative or agentic systems, the relevant risk-based evaluation and oversight records.
 - **Typical range:** No credible public benchmark as a percentage. In regulated financial-services model-risk practice the expectation is effectively full coverage of in-scope models; outside regulated contexts, set the in-scope definition deliberately and drive coverage up. No public AI-specific coverage range exists.
 
 #### M-16 Drift detection and remediation rate

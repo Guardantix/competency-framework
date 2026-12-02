@@ -24,7 +24,7 @@ see [[methodology]].
 | **cpo** | Tech & product | M-01–30 | 45 | — | `[n]` | 14 | 7 | 14 |
 | **ciso** | Tech & product | M-01–29 | 36 | — | `[n]` | 14 | 7 | 14 |
 | **coo** | Operations | M-01–31 | 53 | 7 (Bennett & Miles, embedded) | `[n]` + decoupled `sid` | 14 | 7 | 14 |
-| **caio** | AI | M-01–24 | 47 | 4 (`A-01`–`04`, role-definition view) | `[n]` | 15 | 8 | 15 |
+| **caio** | AI | M-01–24 | 48 | 4 (`A-01`–`04`, role-definition view) | `[n]` | 15 | 8 | 15 |
 
 cio is the **canonical baseline**: it sets no per-role rendering knobs, so its layout is the
 default every other role's `role.yaml` measures against. ciso is the closest to that baseline
@@ -74,7 +74,7 @@ competencies, pushing competency tables to §4, crosswalks to §5, the KPI/OKR l
 References to §15 (`kpi_section: 8`, `references_section: 15`). A **6th `_shared/` contract**,
 `role-definition.md`, embeds the four archetypes (`view: role_definition`). Each metric carries a
 **maturity tag** (`Established`/`Emerging`/`Proxy`) — AI value metrics are immature — rendered as a
-Maturity column. 24 metrics, 47 sources. **No `term_rules`** (the bare-"CAIO" and AI-governance
+Maturity column. 24 metrics, 48 sources. **No `term_rules`** (the bare-"CAIO" and AI-governance
 disambiguations are too pervasive to hard-ban, so they stay soft style/delta prose, like cto's
 Platform/Architecture sense). Prompt delta overrides all three DEFAULT regions (`deliverables`,
 `shared_contracts`, `output_spec`). See [[adding-a-role]] for how caio's native authoring works.

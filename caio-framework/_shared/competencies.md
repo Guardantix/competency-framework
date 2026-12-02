@@ -67,7 +67,7 @@ Primary KPI refs: M-13, M-14, M-17, M-18. Weighting: Very High for A-01; High fo
 Merges candidate #4 (AI Governance and Policy, enterprise sense) with candidate #6 (Regulatory, Legal and IP Fluency). Uses the enterprise-vs-model-governance disambiguation rule. Regulation catalogue lives in Section 11.
 
 ### C-10 AI Risk and Model Risk Management
-Definition: Tier AI risk, validate and monitor models, manage drift and evaluation, and apply model risk management (AI TRiSM; SR 11-7 by analogy in regulated contexts) to generative and agentic systems.
+Definition: Tier AI risk, validate and monitor models, manage drift and evaluation, and apply model governance and assurance suited to the model type, use case, and supervisory scope.
 Primary KPI refs: M-15, M-16, M-11. Weighting: Very High for A-01; High for A-04; Medium for A-02 and A-03. Model risk management rigor rises sharply in regulated sectors (Section 11).
 Candidate #5. Distinct from enterprise governance (C-09): this is the model and AI lifecycle control layer, the model-governance/MLOps sense of the disambiguation rule.
 

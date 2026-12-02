@@ -61,7 +61,7 @@ Domain C is where the CAIO earns trust as a steward rather than an advocate. It 
 
 #### C-10 AI Risk and Model Risk Management
 
-**Definition.** Tiers AI risk, validates and monitors models, manages drift and evaluation failure, and applies model risk management discipline -- aligned to the AI TRiSM framework [gartner-ai-trism] and, in regulated sectors, SR 11-7 by analogy -- to generative and agentic systems whose outputs are probabilistic and context-dependent. This is the model-governance / MLOps layer: distinct from enterprise governance (C-09) and distinct from security (C-11).
+**Definition.** Tiers AI risk, validates and monitors models, and manages drift and evaluation failure. Apply model-risk management to the model type and context: use the interagency guidance for models within its banking scope [fed-sr-26-2], and adapt evaluation and oversight for generative and agentic systems, drawing on the voluntary NIST generative AI profile where relevant [nist-ai-genai-profile] and the public AI TRiSM framing [gartner-ai-trism]. This is the model-governance / MLOps layer, distinct from enterprise governance (C-09) and security (C-11).
 
 **Archetype weighting.** Very High for A-01 (Governance-and-Risk-Led), where model risk management rigor is a Board expectation; High for A-04 (CDAO variant), whose consolidated remit includes the model-monitoring layer; Medium for A-02 and A-03, where model risk is real but owned through the MLOps partnership with C-06.
 
@@ -69,7 +69,7 @@ Domain C is where the CAIO earns trust as a steward rather than an advocate. It 
 |---|---|
 | Practitioner | Classifies a model into a risk tier; tracks model performance against a defined threshold; flags a drift event and escalates it with context. |
 | Advanced | Maintains a model inventory with validation status and monitoring coverage; runs pre-deployment validation against documented acceptance criteria; applies NIST AI RMF Map/Measure functions [nist-ai-rmf] and ISO/IEC 23894 risk-management guidance [iso-23894] to new deployments; detects and remediates drift within a target window. |
-| Expert | Designs the model-risk management program end to end -- tiering, validation gates, monitoring cadence, incident response -- for both predictive and generative/agentic models; extends SR 11-7 principles [nist-ai-rmf] by analogy to LLM and agentic systems; the risk program satisfies the Board's risk committee and an external auditor. |
+| Expert | Designs tiering, validation, monitoring, and incident response for each model type. Can produce an inventory with applicability decisions, validation and monitoring records, and named owners for exceptions. Separates the scope of bank supervisory guidance [fed-sr-26-2] from voluntary generative AI practices [nist-ai-genai-profile] and can explain both to the board risk committee or an independent reviewer. |
 | World-Class | Model risk management is an embedded, automated discipline -- drift detection triggers remediation without manual escalation; the organization publishes model-risk governance practices that regulators and peers reference; the CAIO and CRO co-own a unified AI risk taxonomy that the Board uses for enterprise risk reporting. |
 
 **Evidence signals.** The model inventory with tiering and validation status; validation reports and their sign-off trail; model-monitoring dashboards (drift, accuracy degradation, anomaly rates); incident logs for model failures; a documented remediation-and-retraining cadence; AI risk reporting into the Board's risk committee; alignment artifacts with NIST AI RMF or ISO/IEC 23894 [nist-ai-rmf][iso-23894].
@@ -79,7 +79,7 @@ Domain C is where the CAIO earns trust as a steward rather than an advocate. It 
 - M-16 Drift detection and remediation rate (% of monitored models where drift is detected and remediated within the target time) -- leading; Emerging maturity. Operational discipline, not just detection.
 - M-11 AI incident rate (count of AI incidents per usage period) -- lagging; Emerging maturity. The outcome signal for the model-risk program; rising incidents with stable coverage means the validation gate has gaps.
 
-**Anti-patterns.** Treating model validation as a one-time pre-launch activity rather than a continuous monitoring function; applying SR 11-7 verbatim to generative models without adapting the framework to probabilistic outputs and context sensitivity; measuring only model accuracy in isolation while fairness and adversarial robustness go unmonitored.
+**Anti-patterns.** Treating model validation as a one-time pre-launch activity rather than a continuous monitoring function; assuming the revised interagency guidance directly covers generative or agentic systems, or interpreting that scope exclusion as a reason not to govern them; measuring only model accuracy in isolation while fairness and adversarial robustness go unmonitored.
 
 **Practice drill.** For 45 to 60 days, review one monitored model's performance dashboard each week; assess whether the drift signal, threshold, and remediation trigger are calibrated to the actual business consequence of a bad output -- not just a statistical threshold.
 

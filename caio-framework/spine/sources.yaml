@@ -324,3 +324,12 @@ groups:
         ref_note: "May 2025; about 70% of CDAOs own AI strategy and the operating model, and while a majority of organizations have a head of AI most lack an explicit CAIO title; useful for the CAIO/CDAO consolidation debate. [Volatile - verified June 2026, reverify before use.]"
         confidence: Medium
         claim_anchor: true
+  - name: Supplemental sector-specific guidance
+    sources:
+      - key: fed-sr-26-2
+        title: "Revised Guidance on Model Risk Management (Federal Reserve SR 26-2)"
+        publisher: Federal Reserve, OCC and FDIC
+        url: https://www.federalreserve.gov/frrs/guidance/supervisory-guidance-on-model-risk-management.htm
+        accessed: '2026-12-02'
+        ref_note: "Interagency supervisory guidance issued 17 April 2026. See purpose and scope and footnote 3 for banking context and model coverage."
+        confidence: High
