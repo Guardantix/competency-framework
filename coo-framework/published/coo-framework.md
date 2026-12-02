@@ -7,7 +7,7 @@ v1.0 · 2026-05-30
 
 - `coo-framework-part1-framework-and-crosswalks.md` `cb93562d1d5a`
 - `coo-framework-part2-assessment-and-metrics.md` `c667098a5108`
-- `coo-framework-part3-plans-toolkits-references.md` `51115d2fdbe0`
+- `coo-framework-part3-plans-toolkits-references.md` `46c45f19975a`
 
 </details>
 
@@ -1343,7 +1343,7 @@ Most load-bearing citations: [[1]](#14-references), [[11]](#14-references), [[22
 
 ### 14) References
 
-All URLs accessed 2026-05-30. Entries marked "corroborated" had their official page confirmed via the official URL plus independent reputable sources on that date, because the official page blocks automated retrieval. At least half of the list is primary or official (standards bodies, regulators, official journals, peer-recognized research).
+Baseline URL access date 2026-05-30, unless otherwise noted. Entries marked "corroborated" had their official page confirmed via the official URL plus independent reputable sources on that date, because the official page blocks automated retrieval. At least half of the list is primary or official (standards bodies, regulators, official journals, peer-recognized research).
 
 #### Standards and frameworks (operations, quality, process, performance)
 - **1.** ASCM, SCOR Digital Standard (SCOR DS), version 14.0 (2025). https://www.ascm.org/corporate-solutions/standards-tools/scor-ds/

@@ -1,6 +1,6 @@
 # _shared/sources.md — Master Verified Source List (LOCKED)
 
-The single source of truth for citations. Every numbered citation `[n]` used anywhere in the report MUST resolve to an entry below. The orchestrator verified each entry live (WebSearch and/or WebFetch) on **2026-05-30**; several official catalog pages (iso.org `/standard/`, consilium.europa.eu, weforum.org, gartner.com, apqc.org) block automated fetch with HTTP 403, so their status was confirmed from the official URL plus independent corroboration on the same date (noted inline). Access date for all entries: **2026-05-30**.
+The single source of truth for citations. Every numbered citation `[n]` used anywhere in the report MUST resolve to an entry below. The orchestrator verified each entry live (WebSearch and/or WebFetch) on **2026-05-30**; several official catalog pages (iso.org `/standard/`, consilium.europa.eu, weforum.org, gartner.com, apqc.org) block automated fetch with HTTP 403, so their status was confirmed from the official URL plus independent corroboration on the same date (noted inline). Baseline access date: **2026-05-30**, unless a source notes a later verification.
 
 Cite ONLY from this list, by bracketed number (for example `[22]`). The valid range is **[1] to [53]**. Do not cite a number outside this range. Never fabricate a URL, date, or statistic; tag anything that cannot be verified live as `[UNVERIFIED - confirm before use]`.
 
@@ -82,4 +82,4 @@ Cite ONLY from this list, by bracketed number (for example `[22]`). The valid ra
 ## NOTES (orchestrator)
 - Source 53 (EU AI Act regulatory framework) was promoted from Agent F's `[NEW-1]` at reconciliation; it is numbered 53 but listed in group B (Risk, resilience and regulators) after entry 29.
 - Proprietary instruments [50] (Korn Ferry), [51] (Spencer Stuart), [52] (Heidrick & Struggles): map to PUBLIC structure only, tagged [Public-documented] or [Inferred]. The Bennett and Miles seven-archetype model [48][49] is published, so the archetype names may be used and mapped with citation.
-- Several mid-revision items (ISO/FDIS 9001 [3], ISO 14001:2026 [7], Baldrige [16], EU AI Act Digital Omnibus [29][53], CSRD/CSDDD Omnibus I [30][31]) carry "provisional/pending" caveats; the Limitations note tells the reader to confirm before reliance.
+- ISO 9001:2026 [3] is published; confirm certification transition arrangements separately. The Limitations note identifies where standards or regulatory applicability should be checked before reliance.

@@ -205,7 +205,7 @@ Most load-bearing citations: [1], [11], [22], [23].
 
 ## 14) References
 
-All URLs accessed 2026-05-30. Entries marked "corroborated" had their official page confirmed via the official URL plus independent reputable sources on that date, because the official page blocks automated retrieval. At least half of the list is primary or official (standards bodies, regulators, official journals, peer-recognized research).
+Baseline URL access date 2026-05-30, unless otherwise noted. Entries marked "corroborated" had their official page confirmed via the official URL plus independent reputable sources on that date, because the official page blocks automated retrieval. At least half of the list is primary or official (standards bodies, regulators, official journals, peer-recognized research).
 
 ### Standards and frameworks (operations, quality, process, performance)
 - **1.** ASCM, SCOR Digital Standard (SCOR DS), version 14.0 (2025). https://www.ascm.org/corporate-solutions/standards-tools/scor-ds/
