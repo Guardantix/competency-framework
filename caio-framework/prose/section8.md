@@ -153,7 +153,7 @@ A note on ranges. Where a credible public benchmark exists, it is cited with its
 - **Unit:** percent (%).
 - **Leading/Lagging:** Leading.
 - **Maturity:** Emerging.
-- **Data source:** The model inventory, the model-validation register, and the monitoring platform; in regulated contexts, the model-risk-management function (SR 11-7 by analogy).
+- **Data source:** The model inventory, the model-validation register, and the monitoring platform; for in-scope banking models, independent model-risk management records [fed-sr-26-2]; for generative or agentic systems, the relevant risk-based evaluation and oversight records.
 - **Typical range:** No credible public benchmark as a percentage. In regulated financial-services model-risk practice the expectation is effectively full coverage of in-scope models; outside regulated contexts, set the in-scope definition deliberately and drive coverage up. No public AI-specific coverage range exists.
 
 #### M-16 Drift detection and remediation rate

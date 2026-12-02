@@ -1,7 +1,7 @@
 # _shared/sources.md — Master Verified Source List (LOCKED)
 
 Single source of truth for every citation in the report. Cite by bracketed number, for
-example `[5]`. **Valid citation range: [1] to [47].** Section 15 (References) is built from
+example `[5]`. **Valid citation range: [1] to [48].** Section 15 (References) is built from
 this file during reconciliation.
 
 Access date for every entry: **2026-06-01**, except the Digital Omnibus on AI (Regulation (EU) 2026/1744), accessed 2026-12-02 after its Official Journal publication. Every URL was fetched or resolved live this
@@ -10,7 +10,7 @@ volatile items carry a `[Volatile - verified June 2026, reverify before use]` fl
 
 Integrity rules for content agents:
 - Do NOT edit or append to this file (concurrent agents would corrupt it). If you need a
-  source outside [1]-[47], verify it live, cite inline as `[NEW-1]`, `[NEW-2]`, and record
+  source outside [1]-[48], verify it live, cite inline as `[NEW-1]`, `[NEW-2]`, and record
   the full entry in your manifest. The orchestrator assigns permanent numbers in reconciliation.
 - Never fabricate. Tag anything you cannot verify live as `[UNVERIFIED - confirm before use]`.
 
@@ -86,6 +86,10 @@ Integrity rules for content agents:
 45. **Russell Reynolds, leading through AI transformation (RRA Systems View)** — Russell Reynolds Associates. https://www.russellreynolds.com/en/insights/articles/the-rra-systems-view-on-leading-through-ai-transformation — August 2024; a public systems view of C-suite AI leadership and AI-leadership career pathways; public framing only. Confidence: High.
 46. **Heidrick & Struggles, 2025 AI, Data and Analytics Officers report** — Heidrick & Struggles. https://www.heidrick.com/en/insights/data-analytics-artificial-intelligence/2025-ai-data-analytics-officers-ai-report — February 2026; public reporting on how organizations structure, govern and reward AI leadership (operating models, compensation, governance). Public structure and data only. [Volatile - verified June 2026, reverify before use.] Confidence: High.
 47. **Gartner, survey on CDAO responsibility for AI strategy** — Gartner. https://www.gartner.com/en/newsroom/press-releases/2025-05-12-gartner-survey-finds-seventy-percent-of-cdaos-are-responsible-for-artificial-intelligence-strategy-and-operating-model — May 2025; about 70% of CDAOs own AI strategy and the operating model, and while a majority of organizations have a head of AI most lack an explicit CAIO title; useful for the CAIO/CDAO consolidation debate. [Volatile - verified June 2026, reverify before use.] Confidence: Medium.
+
+## Group 9 — Supplemental sector-specific guidance
+
+48. **Revised Guidance on Model Risk Management (Federal Reserve SR 26-2)** — Federal Reserve, OCC and FDIC. https://www.federalreserve.gov/frrs/guidance/supervisory-guidance-on-model-risk-management.htm — Interagency supervisory guidance issued 17 April 2026. See purpose and scope and footnote 3 for banking context and model coverage. Confidence: High.
 
 ---
 

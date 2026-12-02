@@ -5,9 +5,9 @@ v1.0 · 2026-06-01
 
 <details><summary>Provenance</summary>
 
-- `caio-framework-part1-role-framework-and-crosswalks.md` `b0665f6b2040`
-- `caio-framework-part2-assessment-and-metrics.md` `ab7b8a0ebc0a`
-- `caio-framework-part3-plans-toolkits-references.md` `51dea31da58d`
+- `caio-framework-part1-role-framework-and-crosswalks.md` `3886eabff6ac`
+- `caio-framework-part2-assessment-and-metrics.md` `3b18981c6060`
+- `caio-framework-part3-plans-toolkits-references.md` `60df9824d0d5`
 
 </details>
 
@@ -525,7 +525,7 @@ Domain C is where the CAIO earns trust as a steward rather than an advocate. It 
 
 ##### C-10 AI Risk and Model Risk Management
 
-**Definition.** Tiers AI risk, validates and monitors models, manages drift and evaluation failure, and applies model risk management discipline -- aligned to the AI TRiSM framework [[35]](#15-references) and, in regulated sectors, SR 11-7 by analogy -- to generative and agentic systems whose outputs are probabilistic and context-dependent. This is the model-governance / MLOps layer: distinct from enterprise governance ([C-09](#c-09-ai-governance-policy-and-regulatory-fluency)) and distinct from security ([C-11](#c-11-ai-security-and-adversarial-resilience)).
+**Definition.** Tiers AI risk, validates and monitors models, and manages drift and evaluation failure. Apply model-risk management to the model type and context: use the interagency guidance for models within its banking scope [[48]](#15-references), and adapt evaluation and oversight for generative and agentic systems, drawing on the voluntary NIST generative AI profile where relevant [[2]](#15-references) and the public AI TRiSM framing [[35]](#15-references). This is the model-governance / MLOps layer, distinct from enterprise governance ([C-09](#c-09-ai-governance-policy-and-regulatory-fluency)) and security ([C-11](#c-11-ai-security-and-adversarial-resilience)).
 
 **Archetype weighting.** Very High for A-01 (Governance-and-Risk-Led), where model risk management rigor is a Board expectation; High for A-04 (CDAO variant), whose consolidated remit includes the model-monitoring layer; Medium for A-02 and A-03, where model risk is real but owned through the MLOps partnership with [C-06](#c-06-ai-engineering-mlopsllmops-and-operations).
 
@@ -533,7 +533,7 @@ Domain C is where the CAIO earns trust as a steward rather than an advocate. It 
 |---|---|
 | Practitioner | Classifies a model into a risk tier; tracks model performance against a defined threshold; flags a drift event and escalates it with context. |
 | Advanced | Maintains a model inventory with validation status and monitoring coverage; runs pre-deployment validation against documented acceptance criteria; applies NIST AI RMF Map/Measure functions [[1]](#15-references) and ISO/IEC 23894 risk-management guidance [[5]](#15-references) to new deployments; detects and remediates drift within a target window. |
-| Expert | Designs the model-risk management program end to end -- tiering, validation gates, monitoring cadence, incident response -- for both predictive and generative/agentic models; extends SR 11-7 principles [[1]](#15-references) by analogy to LLM and agentic systems; the risk program satisfies the Board's risk committee and an external auditor. |
+| Expert | Designs tiering, validation, monitoring, and incident response for each model type. Can produce an inventory with applicability decisions, validation and monitoring records, and named owners for exceptions. Separates the scope of bank supervisory guidance [[48]](#15-references) from voluntary generative AI practices [[2]](#15-references) and can explain both to the board risk committee or an independent reviewer. |
 | World-Class | Model risk management is an embedded, automated discipline -- drift detection triggers remediation without manual escalation; the organization publishes model-risk governance practices that regulators and peers reference; the CAIO and CRO co-own a unified AI risk taxonomy that the Board uses for enterprise risk reporting. |
 
 **Evidence signals.** The model inventory with tiering and validation status; validation reports and their sign-off trail; model-monitoring dashboards (drift, accuracy degradation, anomaly rates); incident logs for model failures; a documented remediation-and-retraining cadence; AI risk reporting into the Board's risk committee; alignment artifacts with NIST AI RMF or ISO/IEC 23894 [[1]](#15-references)[[5]](#15-references).
@@ -543,7 +543,7 @@ Domain C is where the CAIO earns trust as a steward rather than an advocate. It 
 - [M-16](#8-kpiokr-and-formulas-library) Drift detection and remediation rate (% of monitored models where drift is detected and remediated within the target time) -- leading; Emerging maturity. Operational discipline, not just detection.
 - [M-11](#8-kpiokr-and-formulas-library) AI incident rate (count of AI incidents per usage period) -- lagging; Emerging maturity. The outcome signal for the model-risk program; rising incidents with stable coverage means the validation gate has gaps.
 
-**Anti-patterns.** Treating model validation as a one-time pre-launch activity rather than a continuous monitoring function; applying SR 11-7 verbatim to generative models without adapting the framework to probabilistic outputs and context sensitivity; measuring only model accuracy in isolation while fairness and adversarial robustness go unmonitored.
+**Anti-patterns.** Treating model validation as a one-time pre-launch activity rather than a continuous monitoring function; assuming the revised interagency guidance directly covers generative or agentic systems, or interpreting that scope exclusion as a reason not to govern them; measuring only model accuracy in isolation while fairness and adversarial robustness go unmonitored.
 
 **Practice drill.** For 45 to 60 days, review one monitored model's performance dashboard each week; assess whether the drift signal, threshold, and remediation trigger are calibrated to the actual business consequence of a bad output -- not just a statistical threshold.
 
@@ -1052,7 +1052,7 @@ For evidence, request the artifacts listed in Section 6.5 and map the candidate'
 
 **What a great answer includes.** Model risk management practice articulated as a lifecycle -- not just pre-deployment validation but ongoing monitoring, drift thresholds, and retirement criteria ([M-15](#8-kpiokr-and-formulas-library), [M-16](#8-kpiokr-and-formulas-library)). Adaptation of practice for generative and agentic systems: the candidate knows that classical statistical drift detection does not fully apply to LLM outputs and explains the difference. AI TRiSM [[35]](#15-references) or an equivalent framework cited with its components understood, not just its name. A tiering methodology that connects to the governance framework in [C-09](#c-09-ai-governance-policy-and-regulatory-fluency) ([M-11](#8-kpiokr-and-formulas-library)). Honest acknowledgment of where AI risk practice is still forming, especially for agentic systems.
 
-**Red flags.** Model risk management described as "testing before deployment" with no monitoring layer. No distinction between risk management for classical ML and for generative/agentic systems. Treating an AI incident log as a sufficient substitute for a model risk framework. Relying entirely on the enterprise risk function with no AI-specific technical layer. Claiming the SR 11-7 model risk guidance applies directly to LLMs without articulating the adaptation required.
+**Red flags.** Model risk management described as "testing before deployment" with no monitoring layer. No distinction between risk management for classical ML and for generative/agentic systems. Treating an AI incident log as a sufficient substitute for a model risk framework. Relying entirely on the enterprise risk function with no AI-specific technical layer. Treating the revised bank guidance as directly applicable to generative or agentic models, or failing to define validation and oversight for those models [[48]](#15-references).
 
 **Portfolio of evidence to request.** Model risk management framework or policy; validation reports for in-scope models; monitoring dashboards; drift thresholds and remediation records ([M-16](#8-kpiokr-and-formulas-library)); AI incident log ([M-11](#8-kpiokr-and-formulas-library)).
 
@@ -1290,7 +1290,7 @@ A note on ranges. Where a credible public benchmark exists, it is cited with its
 - **Unit:** percent (%).
 - **Leading/Lagging:** Leading.
 - **Maturity:** Emerging.
-- **Data source:** The model inventory, the model-validation register, and the monitoring platform; in regulated contexts, the model-risk-management function (SR 11-7 by analogy).
+- **Data source:** The model inventory, the model-validation register, and the monitoring platform; for in-scope banking models, independent model-risk management records [[48]](#15-references); for generative or agentic systems, the relevant risk-based evaluation and oversight records.
 - **Typical range:** No credible public benchmark as a percentage. In regulated financial-services model-risk practice the expectation is effectively full coverage of in-scope models; outside regulated contexts, set the in-scope definition deliberately and drive coverage up. No public AI-specific coverage range exists.
 
 ##### M-16 Drift detection and remediation rate
@@ -1526,7 +1526,7 @@ The base framework is global and industry-agnostic. This section names where spe
 
 #### Financial Services
 
-Model risk management is a formal regulatory discipline in financial services, with the US Federal Reserve and OCC's SR 11-7 (model risk management) the most-cited analogue for AI/ML model validation, monitoring, and governance ([C-10](#c-10-ai-risk-and-model-risk-management)). Banks, asset managers, and payment processors applying SR 11-7 by analogy to AI systems face a higher evidentiary bar for model documentation, validation, and drift monitoring than general-enterprise organizations. Fair-lending compliance (Equal Credit Opportunity Act, Fair Housing Act, and ECOA) adds a specific layer to any credit or underwriting AI: disparate-impact analysis is mandatory, and model outputs must be explainable to applicants and regulators ([C-08](#c-08-responsible-ai-ethics-and-trust), [C-09](#c-09-ai-governance-policy-and-regulatory-fluency)). The EU Digital Operational Resilience Act (EU DORA, Regulation (EU) 2022/2554) creates ICT and AI-system risk management, testing, and incident reporting obligations for EU financial-sector entities; note the disambiguation -- EU DORA (Digital Operational Resilience Act) is a distinct regime from DORA (DevOps, Four Keys) research metrics, which this framework does not use.
+Use the revised interagency supervisory guidance for banking models within its scope [[48]](#15-references) ([C-10](#c-10-ai-risk-and-model-risk-management)). It is most relevant to banks with more than $30 billion in assets and may be relevant to smaller banks with significant model risk. It covers traditional quantitative models and non-generative, non-agentic AI; it does not directly cover generative or agentic AI. Maintain risk-appropriate governance and evaluation for those systems, using voluntary references such as NIST AI 600-1 for generative AI where useful [[2]](#15-references). For credit or underwriting AI, document the model’s intended use and work with legal and compliance to identify and evidence applicable fair-lending, adverse-action and other obligations for the specific product and jurisdiction ([C-08](#c-08-responsible-ai-ethics-and-trust), [C-09](#c-09-ai-governance-policy-and-regulatory-fluency)). Separately, review ICT risk, testing and reporting obligations that apply to the entity under EU DORA (Digital Operational Resilience Act); distinguish them from DORA (DevOps, Four Keys) research metrics.
 
 #### Healthcare and Life Sciences
 
@@ -1666,7 +1666,7 @@ This glossary defines terms used in a technical or disambiguated sense throughou
 
 **MLOps.** Machine Learning Operations. The engineering discipline for reliably deploying, operating, monitoring, and maintaining machine-learning models in production, including CI/CD for models, evaluation pipelines, drift detection, and rollback. A component of [C-06](#c-06-ai-engineering-mlopsllmops-and-operations).
 
-**Model risk management (MRM).** A formal risk-management discipline for identifying, measuring, and managing risks arising from the use of quantitative models, with SR 11-7 (Federal Reserve / OCC, 2011) the most-cited standard. Applied by analogy in this framework to AI and ML models, especially in regulated sectors ([C-10](#c-10-ai-risk-and-model-risk-management)). Distinct from enterprise AI governance (enterprise sense) and from model governance / MLOps.
+**Model risk management (MRM).** The discipline of identifying, assessing, and controlling risks from model use. Where applicable, the US interagency banking guidance provides a supervisory reference for traditional quantitative and non-generative, non-agentic AI models [[48]](#15-references). Generative and agentic AI need risk-appropriate model governance outside the scope of that specific guidance ([C-10](#c-10-ai-risk-and-model-risk-management)). Distinct from enterprise AI governance ([C-09](#c-09-ai-governance-policy-and-regulatory-fluency)).
 
 **NIST AI RMF.** The NIST AI Risk Management Framework (AI 100-1, January 2023): a voluntary US framework structured around four functions -- Govern, Map, Measure, Manage -- for identifying and managing AI risks [[1]](#15-references).
 
@@ -1755,6 +1755,10 @@ Numbered endnotes, grouped by type. Every citation in this report resolves to an
 45. Russell Reynolds, leading through AI transformation (RRA Systems View), Russell Reynolds Associates. https://www.russellreynolds.com/en/insights/articles/the-rra-systems-view-on-leading-through-ai-transformation (accessed 2026-06-01). August 2024; a public systems view of C-suite AI leadership and AI-leadership career pathways; public framing only.
 46. Heidrick & Struggles, 2025 AI, Data and Analytics Officers report, Heidrick & Struggles. https://www.heidrick.com/en/insights/data-analytics-artificial-intelligence/2025-ai-data-analytics-officers-ai-report (accessed 2026-06-01). February 2026; public reporting on how organizations structure, govern and reward AI leadership (operating models, compensation, governance). Public structure and data only. [Volatile - verified June 2026, reverify before use.]
 47. Gartner, survey on CDAO responsibility for AI strategy, Gartner. https://www.gartner.com/en/newsroom/press-releases/2025-05-12-gartner-survey-finds-seventy-percent-of-cdaos-are-responsible-for-artificial-intelligence-strategy-and-operating-model (accessed 2026-06-01). May 2025; about 70% of CDAOs own AI strategy and the operating model, and while a majority of organizations have a head of AI most lack an explicit CAIO title; useful for the CAIO/CDAO consolidation debate. [Volatile - verified June 2026, reverify before use.]
+
+#### Supplemental sector-specific guidance
+
+48. Revised Guidance on Model Risk Management (Federal Reserve SR 26-2), Federal Reserve, OCC and FDIC. https://www.federalreserve.gov/frrs/guidance/supervisory-guidance-on-model-risk-management.htm (accessed 2026-12-02). Interagency supervisory guidance issued 17 April 2026. See purpose and scope and footnote 3 for banking context and model coverage.
 
 
 **Defensibility.** Section 5 Table D (AI standards crosswalk: NIST AI RMF, ISO/IEC 42001, EU AI Act, OECD AI Principles) carries the greatest evidentiary weight -- these are fully public, versioned instruments. Tables A-C (Korn Ferry, Spencer Stuart / Russell Reynolds / Heidrick, Gartner) are inherently weaker for an emergent role: no firm yet publishes a mature CAIO-specific competency instrument, so mappings to general leadership constructs or adjacent-role (CDAO/CTO/CDO) public write-ups are tagged [Inferred] or [Proxy-adjacent]. Table D is the anchor; Tables A-C are supporting context with explicit emergence caveats.

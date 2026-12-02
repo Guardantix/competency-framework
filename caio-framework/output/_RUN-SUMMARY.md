@@ -10,10 +10,10 @@ caio (Chief AI Officer) is the **first role authored natively** in the spine + p
 
 ## Structure
 - 14 competencies (C-01..C-14) in 4 domains; 24 metrics (M-01..M-24), each carrying a maturity tag (Established / Emerging / Proxy — most are Emerging or Proxy because AI value metrics are immature); 4 archetypes (A-01 Governance-and-Risk-Led, A-02 Value-and-Transformation-Led, A-03 Build-and-Technical-Led, A-04 Consolidated Chief Data and AI Officer); 4 crosswalk tables.
-- The role is generated from the spine (`spine/{sources,kpi-registry,competencies,archetypes,crosswalks}.yaml`) + manifest-free prose (`prose/*.md`) via `tools/competency_tools`. Citations are keyed in prose by source key and numbered `[1]..[47]` at render time.
+- The role is generated from the spine (`spine/{sources,kpi-registry,competencies,archetypes,crosswalks}.yaml`) + manifest-free prose (`prose/*.md`) via `tools/competency_tools`. Citations are keyed in prose by source key and numbered `[1]..[48]` at render time.
 
 ## Sources
-- 47 verified sources, all live-checked on 2026-06-01, grouped by type (AI standards; AI security; regulation and law; public-sector/federal AI policy; governance/board/global research; benchmarks and market; profession and credentials; executive-search and leadership). The large majority are primary/official (NIST, ISO/IEC, OWASP, MITRE, the EU AI Office, OMB/White House, OECD, UNESCO) or recognized research bodies.
+- 48 sources, with the baseline checked on 2026-06-01 and the supplemental bank guidance checked on 2026-12-02, grouped by type (AI standards; AI security; regulation and law; public-sector/federal AI policy; governance/board/global research; benchmarks and market; profession and credentials; executive-search and leadership). The large majority are primary/official (NIST, ISO/IEC, OWASP, MITRE, the EU AI Office, OMB/White House, OECD, UNESCO) or recognized research bodies.
 
 ## Integrity checks (all PASS)
 - `render caio`, `audit caio`, `validate caio` clean; `capabilities validate` passes Tier B with caio included (the library stays `stable`; the corpus is now 84 competencies across 6 roles, A9 coverage extended to caio); `prompt caio` assembles the 15-section research prompt with no unresolved placeholders.
