@@ -12,7 +12,7 @@ git clone git@github.com:Guardantix/competency-framework.git
 cd competency-framework
 ```
 
-The remote is **private** (`Guardantix/competency-framework`, SSH `origin`), default branch
+The remote is **public** (`Guardantix/competency-framework`, SSH `origin`), default branch
 `main`.
 
 ## 2. Open in Obsidian (optional but recommended)

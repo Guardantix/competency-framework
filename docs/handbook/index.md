@@ -16,6 +16,11 @@ This handbook serves three audiences with cross-linked notes:
 2. **Human contributors** — how to set up, work in, and extend the vault.
 3. **AI sessions** — `CLAUDE.md` carries the non-negotiable rules and points here for the why.
 
+## Use and improve the framework
+
+- [Assessment field guide](assessment-field-guide.md) — seat success profiles, evidence, calibration and development.
+- [Improvement roadmap](improvement-roadmap.md) — source verification, six-seat coverage, and criteria for expansion.
+
 ## Orientation
 
 - [[getting-started]] — clone, open in Obsidian, set up the Python tooling, run your first

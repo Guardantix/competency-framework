@@ -5,7 +5,7 @@ the lint/verification gate. For the commands themselves see [[tooling]].
 
 ## Version control
 
-The vault is a git repo with a **private** remote at `Guardantix/competency-framework` (SSH
+The vault is a git repo with a **public** remote at `Guardantix/competency-framework` (SSH
 `origin`), default branch `main`. `.gitignore` excludes only Obsidian UI state
 (`.obsidian/workspace.json`) and Python caches (`__pycache__/`, `*.pyc`) — the rest of
 `.obsidian/` config and the `_scratch/` working dirs are **intentionally tracked**.
