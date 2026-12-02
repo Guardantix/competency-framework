@@ -83,7 +83,7 @@ contract_views:
     preamble: |
       Single source of truth for every citation in the report. Cite by bracketed number, for example `[5]`. **Valid citation range: [1] to [50].** Section 14 (References) is built from this file during reconciliation.
 
-      Access date for every entry: **2026-05-29.** Every URL was fetched or resolved live this session by the orchestrator or a verification sub-agent. Where a primary catalogue page (notably iso.org) intermittently blocked automated fetch, the edition was cross-confirmed via the standards committee listing or another authoritative source and is noted.
+      Access date for every entry: **2026-05-29**, except the Digital Omnibus on AI (Regulation (EU) 2026/1744), accessed 2026-12-02 after its Official Journal publication. Every URL was fetched or resolved live this session by the orchestrator or a verification sub-agent. Where a primary catalogue page (notably iso.org) intermittently blocked automated fetch, the edition was cross-confirmed via the standards committee listing or another authoritative source and is noted.
 
       Integrity rules for content agents:
       - Do NOT edit or append to this file (concurrent agents would corrupt it). If you need a source outside [1]-[50], verify it live, cite inline as `[NEW-1]`, `[NEW-2]`, and record the full entry in your manifest. The orchestrator assigns permanent numbers in reconciliation.

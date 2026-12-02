@@ -147,7 +147,7 @@ contract_views:
     preamble: |
       Single source of truth for every citation in the report. Cite by the stable **source key** (for example `[dora-2025]`); render assigns each source a positional endnote number so inline citations appear as `[n]`. **53 sources total**; cite only the keys listed here.
 
-      Access date for every entry: **2026-05-29.** Every URL was fetched or resolved live this session. Type = Primary/Official (P) or Secondary (S).
+      Access date for every entry: **2026-05-29**, except the Digital Omnibus on AI (Regulation (EU) 2026/1744), accessed 2026-12-02 after its Official Journal publication. Every URL was fetched or resolved live this session. Type = Primary/Official (P) or Secondary (S).
 
       Integrity rules for content agents:
       - Do NOT edit or append to this file (concurrent agents would corrupt it). To add a source, `WebFetch` the page, confirm the fact, record the access date 2026-05-29, then add a new source key row (set Type P or S); never cite ad hoc.

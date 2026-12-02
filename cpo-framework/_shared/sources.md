@@ -48,7 +48,7 @@ DORA disambiguation: the DORA (DevOps, Four Keys) delivery source and the EU DOR
 22. **NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023** — NIST. https://www.nist.gov/itl/ai-risk-management-framework — Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference. Confidence: High.
 23. **NIST. Generative AI Profile (NIST AI 600-1), July 2024.** — NIST. https://www.nist.gov/itl/ai-risk-management-framework Confidence: High.
 24. **ISO/IEC 42001:2023, Artificial intelligence management system.** — ISO/IEC. https://www.iso.org/standard/81230.html Confidence: High.
-25. **EU AI Act (Regulation (EU) 2024/1689)** — European Union. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai — In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates would be deferred by the pending Digital Omnibus; see separate entry. Confidence: High.
+25. **EU AI Act (Regulation (EU) 2024/1689)** — European Union. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai — In force since 1 August 2024, with phased application. For the amended Chapter III high-risk schedule, see Regulation (EU) 2026/1744. Confidence: High.
 
 ## Group 6 — Regulators: consumer protection, privacy, accessibility, children
 
@@ -82,9 +82,9 @@ DORA disambiguation: the DORA (DevOps, Four Keys) delivery source and the EU DOR
 44. **Bessemer Venture Partners. State of the Cloud / Cloud 100 Benchmarks (2025).** — Bessemer Venture Partners. https://www.bvp.com/atlas/the-cloud-100-benchmarks-report Confidence: High.
 45. **OpenView. SaaS and Product Benchmarks (historical, through 2023; the firm wound down new investment in December 2023, so post-2023 successor benchmarks are published by other parties).** — OpenView. https://openviewpartners.com/blog/category/metrics-benchmarks/ Confidence: Medium.
 
-## Group 10 — EU AI Act Digital Omnibus (proposed amendment)
+## Group 10 — EU AI Act Digital Omnibus (enacted amendment)
 
-46. **Digital Omnibus AI Regulation proposal (COM/2025/836)** — European Commission. https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal — Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then. Confidence: High.
+46. **Digital Omnibus on AI (Regulation (EU) 2026/1744)** — European Union. https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng — Published in the Official Journal on 24 July 2026; entered into force on 27 July 2026. Article 1(40)(b) amends the dates for Chapter III, Sections 1, 2 and 3, except Article 6(5); Article 1(2)(a) limits the provisions applicable to products under Annex I, Section B. Confidence: High.
 
 ---
 

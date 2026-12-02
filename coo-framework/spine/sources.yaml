@@ -209,17 +209,17 @@ groups:
     confidence: High
   - key: eu-ai-act-digital-omnibus
     sid: 29
-    title: Digital Omnibus AI Regulation proposal (COM/2025/836)
-    publisher: European Commission
-    url: https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal
-    ref_note: Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then.
+    title: Digital Omnibus on AI (Regulation (EU) 2026/1744)
+    publisher: European Union
+    url: https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng
+    ref_note: Published in the Official Journal on 24 July 2026; entered into force on 27 July 2026. Article 1(40)(b) amends the dates for Chapter III, Sections 1, 2 and 3, except Article 6(5); Article 1(2)(a) limits the provisions applicable to products under Annex I, Section B.
     confidence: High
   - key: eu-ai-act
     sid: 53
     title: EU AI Act (Regulation (EU) 2024/1689)
     publisher: European Union
     url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
-    ref_note: In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates would be deferred by the pending Digital Omnibus; see separate entry.
+    ref_note: In force since 1 August 2024, with phased application. For the amended Chapter III high-risk schedule, see Regulation (EU) 2026/1744.
     confidence: High
 - name: Sustainability and EHS operations
   sources:

@@ -118,6 +118,7 @@ defaults. See [[research-qa]].
 | `verification_note` | | authoring metadata |
 | `sid` | | explicit citation number, decoupled from list position (coo) |
 | `marker` | | per-entry §14 label (cto's `[P]`/`[S]`) |
+| `accessed` | | per-entry access date (`YYYY-MM-DD`) rendered as `{date}` in place of the role-wide `access_date`; use only when one source was verified after the rest (e.g. a regulation published later) |
 | `claim_anchor` | | QA gate: does an adjacent figure count as an external claim? `true`/`false`/absent (see [[research-qa]]) |
 
 ```yaml
@@ -136,7 +137,7 @@ groups:
 > `title` / `url` / `publisher` / `ref_note` are single-sourced in `facts/facts-library.yaml`
 > and stamped into each role's `sources.yaml` by `facts sync` — **do not hand-edit those four
 > fields here for a shared source** (the next `facts check` flags the drift). The role still
-> owns `key`, `confidence`, `verification_note`, `sid`, `marker`, and `claim_anchor`. See §7.
+> owns `key`, `confidence`, `verification_note`, `sid`, `marker`, `accessed`, and `claim_anchor`. See §7.
 
 ### 2.2 `kpi-registry.yaml`
 

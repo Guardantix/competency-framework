@@ -83,7 +83,7 @@ The competency set is constant; what tightens or loosens is the weighting and th
 - **Public sector:** Procurement cycles, accessibility mandates, and transparency requirements dominate; outcomes are defined by public value and equity, not revenue.
 
 **Regulatory modifiers (current status).**
-- **EU AI Act [25]:** Article 5 prohibitions (including manipulative and deceptive techniques) have applied since 2 February 2025; general-purpose AI (GPAI) obligations since 2 August 2025; high-risk (Annex III) obligations were scheduled from 2 August 2026 under the base Regulation, which the Digital Omnibus (political agreement 7 May 2026, not yet adopted in the Official Journal) would defer to 2 December 2027 [Volatile - verified June 2026, reverify before use] [46].
+- **EU AI Act [25]:** Article 5 prohibitions have applied since 2 February 2025 and GPAI obligations since 2 August 2025. Under the enacted Digital Omnibus [46], Chapter III, Sections 1, 2 and 3 (except Article 6(5)) apply from 2 December 2027 for high-risk systems under Article 6(2) and Annex III. [Volatile - verified December 2026, reverify before use]
 - **GDPR [26]:** Privacy by design and by default (Art. 25) is a standing obligation; bake it into definition of done, not a late legal gate.
 - **EU DSA [28]:** The Art. 25 prohibition on deceptive or manipulative interface design has been applicable since the DSA became fully applicable on 17 February 2024.
 - **EU DMA [29]:** Gatekeeper obligations (consent, anti-circumvention) have applied since 7 March 2024; relevant to large platforms and their ecosystem partners.
@@ -223,7 +223,7 @@ Numbered endnotes, grouped by type. All URLs accessed 2026-05-29. Volatile regul
 22. NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1), January 2023. https://www.nist.gov/itl/ai-risk-management-framework Voluntary framework structured around Govern, Map, Measure, Manage; the de facto US AI governance baseline cited by reference.
 23. NIST. Generative AI Profile (NIST AI 600-1), July 2024. https://www.nist.gov/itl/ai-risk-management-framework
 24. ISO/IEC 42001:2023, Artificial intelligence management system. https://www.iso.org/standard/81230.html
-25. EU AI Act (Regulation (EU) 2024/1689). https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates would be deferred by the pending Digital Omnibus; see separate entry.
+25. EU AI Act (Regulation (EU) 2024/1689). https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai In force since 1 August 2024, with phased application. For the amended Chapter III high-risk schedule, see Regulation (EU) 2026/1744.
 
 **Regulators: consumer protection, privacy, accessibility, children**
 26. GDPR, Regulation (EU) 2016/679, Article 25 (data protection by design and by default). https://eur-lex.europa.eu/eli/reg/2016/679/oj
@@ -253,8 +253,8 @@ Numbered endnotes, grouped by type. All URLs accessed 2026-05-29. Volatile regul
 44. Bessemer Venture Partners. State of the Cloud / Cloud 100 Benchmarks (2025). https://www.bvp.com/atlas/the-cloud-100-benchmarks-report
 45. OpenView. SaaS and Product Benchmarks (historical, through 2023; the firm wound down new investment in December 2023, so post-2023 successor benchmarks are published by other parties). https://openviewpartners.com/blog/category/metrics-benchmarks/
 
-**EU AI Act Digital Omnibus (proposed amendment)**
-46. Digital Omnibus AI Regulation proposal (COM/2025/836). https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then.
+**EU AI Act Digital Omnibus (enacted amendment)**
+46. Digital Omnibus on AI (Regulation (EU) 2026/1744). https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng Published in the Official Journal on 24 July 2026; entered into force on 27 July 2026. Article 1(40)(b) amends the dates for Chapter III, Sections 1, 2 and 3, except Article 6(5); Article 1(2)(a) limits the provisions applicable to products under Annex I, Section B.
 
 ---
 
@@ -264,6 +264,6 @@ Most defensible: the competency framework and its assessment instrument (Section
 
 Least defensible: the Spencer Stuart and Gartner crosswalks (Tables B and C). Public, codified product-leadership structure from both firms is genuinely thin, so nearly every row is tagged [Inferred] at Low-to-Medium confidence. Treat these as directional orientation, not as validation by those firms.
 
-Verify independently before Board, CEO, or CFO use: every metric range tagged [UNVERIFIED] in Section 7. Net Revenue Retention is the only range tied to a cited benchmark; Gross Revenue Retention, LTV:CAC, CAC payback, gross margin, DAU/MAU stickiness, expansion share, the team ratios (M-29), and product/R&D intensity (M-28) are illustrative planning anchors, not benchmarks. Also confirm the EU AI Act high-risk (Annex III) timing, which may shift under the 2026 Digital Omnibus process, and the DORA (DevOps, Four Keys) performance-cluster thresholds, which are directional and move year to year.
+Verify independently before Board, CEO, or CFO use: every metric range tagged [UNVERIFIED] in Section 7. Net Revenue Retention is the only range tied to a cited benchmark; Gross Revenue Retention, LTV:CAC, CAC payback, gross margin, DAU/MAU stickiness, expansion share, the team ratios (M-29), and product/R&D intensity (M-28) are illustrative planning anchors, not benchmarks. Also confirm which EU AI Act obligations apply to your products under the enacted timetable [46], and the DORA (DevOps, Four Keys) performance-cluster thresholds, which are directional and move year to year.
 
 Where inferred or estimated: the proficiency-level behaviors, the weighting guidance, and every [Inferred] crosswalk row are reasoned alignments, not measured findings. The mandate-based competency weights in Section 5 are a starting point to localize, not a validated model.

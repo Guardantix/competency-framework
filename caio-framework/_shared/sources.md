@@ -4,7 +4,7 @@ Single source of truth for every citation in the report. Cite by bracketed numbe
 example `[5]`. **Valid citation range: [1] to [47].** Section 15 (References) is built from
 this file during reconciliation.
 
-Access date for every entry: **2026-06-01.** Every URL was fetched or resolved live this
+Access date for every entry: **2026-06-01**, except the Digital Omnibus on AI (Regulation (EU) 2026/1744), accessed 2026-12-02 after its Official Journal publication. Every URL was fetched or resolved live this
 session. Because this role and its standards and regulations move on a timescale of months,
 volatile items carry a `[Volatile - verified June 2026, reverify before use]` flag.
 
@@ -37,8 +37,8 @@ Integrity rules for content agents:
 
 ## Group 3 — Regulation and law
 
-14. **EU AI Act (Regulation (EU) 2024/1689)** — European Union. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai — In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates would be deferred by the pending Digital Omnibus; see separate entry. Confidence: High.
-15. **Digital Omnibus AI Regulation proposal (COM/2025/836)** — European Commission. https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal — Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then. Confidence: High.
+14. **EU AI Act (Regulation (EU) 2024/1689)** — European Union. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai — In force since 1 August 2024, with phased application. For the amended Chapter III high-risk schedule, see Regulation (EU) 2026/1744. Confidence: High.
+15. **Digital Omnibus on AI (Regulation (EU) 2026/1744)** — European Union. https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng — Published in the Official Journal on 24 July 2026; entered into force on 27 July 2026. Article 1(40)(b) amends the dates for Chapter III, Sections 1, 2 and 3, except Article 6(5); Article 1(2)(a) limits the provisions applicable to products under Annex I, Section B. Confidence: High.
 16. **EU General-Purpose AI (GPAI) Code of Practice** — European Commission / EU AI Office. https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai — Final voluntary code, 10 July 2025; transparency, copyright and safety/security for GPAI model providers under Article 56; Commission enforcement of GPAI obligations from 2 Aug 2026. Confidence: High.
 17. **GDPR, Regulation (EU) 2016/679** — European Parliament and Council of the EU. https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679 — Applies fully to AI processing personal data; AI Act Article 10(5) permits limited special-category processing for bias testing under conditions. The two regimes are complementary. Confidence: High.
 18. **Colorado SB 26-189, Automated Decision-Making Technology Act** — Colorado General Assembly. https://leg.colorado.gov/bills/sb26-189 — Signed 14 May 2026; ADMT obligations apply from 1 Jan 2027 (replacing the original Act's 30 June 2026 date); repeals and reenacts the original Colorado AI Act (SB 24-205) as a narrower notice-and-transparency framework. [Volatile - verified June 2026, reverify before use: effective date reported variously (the act takes effect Aug 2026, the obligations 1 Jan 2027); AG rulemaking pending; cite SB 26-189, not the superseded SB 24-205.] Confidence: High.
@@ -90,7 +90,7 @@ Integrity rules for content agents:
 ---
 
 ## NOTES (orchestrator; carry these into the Limitations note)
-- **EU AI Act Digital Omnibus (Volatile):** the deferred high-risk dates (Annex III to 2 Dec 2027) come from a 7 May 2026 political agreement NOT yet in the Official Journal as of 1 June 2026; the base-Regulation 2 Aug 2026 date is legally binding until then. Present both with the "provisional, pending adoption" caveat.
+- **EU AI Act Digital Omnibus (Volatile):** enacted as Regulation (EU) 2026/1744, published in the Official Journal on 24 July 2026 and in force since 27 July 2026. Chapter III, Sections 1, 2 and 3 (except Article 6(5)) apply from 2 Dec 2027 for Article 6(2)/Annex III systems and 2 Aug 2028 for Article 6(1)/Annex I systems. Use the shared facts for the dates and tell readers to confirm which duties apply to their systems and operator role.
 - **IBM CAIO prevalence:** cite each figure ONLY with its sample and date (76% in the 2026 CEO study, n=2,000; 26% in the 2025 CAIO study, n=600+). Never the bare number.
 - **Gartner "50% improvement by 2026":** a 2023 forward forecast, not a measured outcome; tag `[UNVERIFIED - Gartner analyst forecast]` if used.
 - **MITRE ATLAS:** never cite a specific tactic/technique count; the matrix changes every release.

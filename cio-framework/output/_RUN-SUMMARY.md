@@ -17,7 +17,7 @@
 - Crosswalk Integrity Protocol honored: Korn Ferry and Spencer Stuart mapped to public structure only, mostly [Inferred], with 7 honest "no public basis" cells; no proprietary content reproduced.
 
 ## [UNVERIFIED] items to confirm before Board / CEO / CFO use (40 tags total; the load-bearing ones)
-1. EU AI Act high-risk timeline: the deferral to 2 December 2027 (Annex III) and 2 August 2028 (Annex I) comes from the Digital Omnibus, a PROVISIONAL Council and Parliament agreement dated 7 May 2026, not yet adopted in the Official Journal. Confirm the final text before planning to it.
+1. EU AI Act high-risk timeline: the enacted Digital Omnibus (Regulation (EU) 2026/1744) sets 2 December 2027 for Article 6(2)/Annex III and 2 August 2028 for Article 6(1)/Annex I under amended Article 113(c). Verify applicability, including the Annex I, Section B limitation.
 2. Benchmark figures are directional and self-reported: cloud waste (~27-32%), IT spend as a percent of revenue, and the run/grow/transform split. Confirm exact numbers against the current cited report.
 3. Most Section 7 metric benchmark ranges are organization-specific and tagged [UNVERIFIED] where no single public benchmark exists; set your own targets.
 4. Crosswalk Tables A and B (Korn Ferry, Spencer Stuart) are largely [Inferred]; validate against the licensed instruments before quoting.

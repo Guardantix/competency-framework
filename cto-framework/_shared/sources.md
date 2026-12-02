@@ -2,7 +2,7 @@
 
 Single source of truth for every citation in the report. Cite by the stable **source key** (for example `[dora-2025]`); render assigns each source a positional endnote number so inline citations appear as `[n]`. **53 sources total**; cite only the keys listed here.
 
-Access date for every entry: **2026-05-29.** Every URL was fetched or resolved live this session. Type = Primary/Official (P) or Secondary (S).
+Access date for every entry: **2026-05-29**, except the Digital Omnibus on AI (Regulation (EU) 2026/1744), accessed 2026-12-02 after its Official Journal publication. Every URL was fetched or resolved live this session. Type = Primary/Official (P) or Secondary (S).
 
 Integrity rules for content agents:
 - Do NOT edit or append to this file (concurrent agents would corrupt it). To add a source, `WebFetch` the page, confirm the fact, record the access date 2026-05-29, then add a new source key row (set Type P or S); never cite ad hoc.
@@ -61,7 +61,7 @@ DORA disambiguation: dora-2025 (DORA 2025) and dora-dev (DORA core program) are 
 
 ## Group 7 — Regulators / authorities (CTO awareness/partnership)
 
-30. **EU AI Act (Regulation (EU) 2024/1689)** — European Union. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai [P] — In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates would be deferred by the pending Digital Omnibus; see separate entry.
+30. **EU AI Act (Regulation (EU) 2024/1689)** — European Union. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai [P] — In force since 1 August 2024, with phased application. For the amended Chapter III high-risk schedule, see Regulation (EU) 2026/1744.
 31. **EU DORA - Digital Operational Resilience Act (Reg (EU) 2022/2554)** https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora [P]
 32. **EU Cyber Resilience Act (Reg (EU) 2024/2847)** https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act [P]
 33. **GDPR (Regulation (EU) 2016/679)** https://gdpr.eu/ [P]
@@ -100,9 +100,9 @@ DORA disambiguation: dora-2025 (DORA 2025) and dora-dev (DORA core program) are 
 51. **Fournier - The Manager's Path** https://www.oreilly.com/library/view/the-managers-path/9781491973882/ [S]
 52. **IP strategy: USPTO & WIPO public guidance** https://www.uspto.gov/ [P]
 
-## Group 13 — EU AI Act Digital Omnibus (proposed amendment)
+## Group 13 — EU AI Act Digital Omnibus (enacted amendment)
 
-53. **Digital Omnibus AI Regulation proposal (COM/2025/836)** — European Commission. https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal [P] — Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then.
+53. **Digital Omnibus on AI (Regulation (EU) 2026/1744)** — European Union. https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng [P] — Published in the Official Journal on 24 July 2026; entered into force on 27 July 2026. Article 1(40)(b) amends the dates for Chapter III, Sections 1, 2 and 3, except Article 6(5); Article 1(2)(a) limits the provisions applicable to products under Annex I, Section B.
 
 ---
 

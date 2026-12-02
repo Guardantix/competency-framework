@@ -1,5 +1,5 @@
 access_date: 2026-06-01
-intro: "Numbered endnotes, grouped by type. Every citation in this report resolves to an entry here. All URLs were fetched or resolved live on the access date shown (2026-06-01). Because the Chief AI Officer role and its surrounding standards and regulations move on a timescale of months, items that can plausibly change within 6 to 12 months carry a [Volatile - verified June 2026, reverify before use] flag. Prevalence and adoption figures are cited with their sample and date; where two reputable sources disagree, the spread is reported rather than an average."
+intro: "Numbered endnotes, grouped by type. Every citation in this report resolves to an entry here. All URLs were fetched or resolved live on the access date shown (2026-06-01, except where an entry shows a later date). Because the Chief AI Officer role and its surrounding standards and regulations move on a timescale of months, items that can plausibly change within 6 to 12 months carry a [Volatile - verified June 2026, reverify before use] flag. Prevalence and adoption figures are cited with their sample and date; where two reputable sources disagree, the spread is reported rather than an average."
 groups:
   - name: AI risk, management and governance standards
     sources:
@@ -91,14 +91,15 @@ groups:
         title: EU AI Act (Regulation (EU) 2024/1689)
         publisher: European Union
         url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
-        ref_note: In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates would be deferred by the pending Digital Omnibus; see separate entry.
+        ref_note: In force since 1 August 2024, with phased application. For the amended Chapter III high-risk schedule, see Regulation (EU) 2026/1744.
         confidence: High
         claim_anchor: true
       - key: eu-ai-act-digital-omnibus
-        title: Digital Omnibus AI Regulation proposal (COM/2025/836)
-        publisher: European Commission
-        url: https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal
-        ref_note: Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then.
+        title: Digital Omnibus on AI (Regulation (EU) 2026/1744)
+        publisher: European Union
+        url: https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng
+        accessed: 2026-12-02   # published after the role-wide access date; verified on this date
+        ref_note: Published in the Official Journal on 24 July 2026; entered into force on 27 July 2026. Article 1(40)(b) amends the dates for Chapter III, Sections 1, 2 and 3, except Article 6(5); Article 1(2)(a) limits the provisions applicable to products under Annex I, Section B.
         confidence: High
         claim_anchor: true
       - key: eu-gpai-code
