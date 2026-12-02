@@ -32,7 +32,7 @@ the staleness rule). Most relevant for working sessions:
 
 ## Version control
 
-Private remote `Guardantix/competency-framework` (SSH `origin`), default branch `main`.
+Public remote `Guardantix/competency-framework` (SSH `origin`), default branch `main`.
 `.gitignore` excludes machine-local/volatile state — `.obsidian/workspace.json`, Python caches,
 and the setuptools `tools/build/` + `*.egg-info/` output (unmaintained artifacts, never a source
 of truth; the source package + run target is `tools/competency_tools/`); the rest of `.obsidian/`

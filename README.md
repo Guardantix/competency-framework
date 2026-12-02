@@ -12,6 +12,11 @@ renders, audits, and validates them.
 
 > **New here?** Start with the handbook: **[docs/handbook/index.md](docs/handbook/index.md)**.
 
+## Use the framework
+
+- **[Executive assessment field guide](docs/handbook/assessment-field-guide.md):** define role expectations, collect and rate evidence, and turn the findings into a development plan.
+- **[Improvement roadmap](docs/handbook/improvement-roadmap.md):** source verification, deeper assessment coverage, and the next executive seats.
+
 ## The six roles
 
 | Seat | Role | Family |
