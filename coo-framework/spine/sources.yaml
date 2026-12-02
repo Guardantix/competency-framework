@@ -25,10 +25,10 @@ groups:
     confidence: High
   - key: iso-9001
     sid: 3
-    title: ISO, ISO 9001:2015 Quality management systems (current); ISO/FDIS 9001 at Final Draft stage, publication expected September 2026, three-year transition.
+    title: ISO 9001:2026 Quality management systems - Requirements, sixth edition.
     publisher: ISO
-    url: https://www.iso.org/standard/62085.html and https://www.iso.org/standard/88464.html
-    ref_note: (corroborated)
+    url: https://www.iso.org/standard/9001
+    ref_note: ISO catalogue verified 2 December 2026; published 16 September 2026. Check certification transition arrangements separately.
     confidence: High
   - key: iso-22301
     sid: 4

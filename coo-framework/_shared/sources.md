@@ -10,7 +10,7 @@ Cite ONLY from this list, by bracketed number (for example `[22]`). The valid ra
 
 - **1.** **ASCM, SCOR Digital Standard (SCOR DS), version 14.0 (2025).** — ASCM (Association for Supply Chain Management). https://www.ascm.org/corporate-solutions/standards-tools/scor-ds/ Confidence: High.
 - **2.** **APQC, Process Classification Framework (PCF), Cross-Industry version 7.4 (August 2024).** — APQC. https://www.apqc.org/process-frameworks Confidence: High.
-- **3.** **ISO, ISO 9001:2015 Quality management systems (current); ISO/FDIS 9001 at Final Draft stage, publication expected September 2026, three-year transition.** — ISO. https://www.iso.org/standard/62085.html and https://www.iso.org/standard/88464.html — (corroborated) Confidence: High.
+- **3.** **ISO 9001:2026 Quality management systems - Requirements, sixth edition.** — ISO. https://www.iso.org/standard/9001 — ISO catalogue verified 2 December 2026; published 16 September 2026. Check certification transition arrangements separately. Confidence: High.
 - **4.** **ISO, ISO 22301:2019 Security and resilience, Business continuity management systems.** — ISO. https://www.iso.org/standard/75106.html — (corroborated) Confidence: High.
 - **5.** **ISO, ISO 31000:2018 Risk management, Guidelines.** — ISO. https://www.iso.org/standard/65694.html — (corroborated) Confidence: High.
 - **6.** **ISO, ISO 45001:2018 Occupational health and safety management systems.** — ISO. https://www.iso.org/standard/63787.html — (corroborated) Confidence: High.

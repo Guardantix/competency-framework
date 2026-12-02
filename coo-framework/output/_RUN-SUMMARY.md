@@ -25,8 +25,8 @@ Word counts are raw token counts; markdown tables inflate them, so readable pros
 - At least half of the 53 sources are primary or official (standards bodies, regulators, official journals, peer-recognized research).
 
 ## Items to confirm before using with your Board, CEO, or CFO
-**Mid-revision frameworks (status verified 2026-05-30; some confirmed via corroboration because the official page blocks automated fetch):**
-- ISO/FDIS 9001: at Final Draft stage, publication expected September 2026, three-year transition [3].
+**Frameworks and regulations to check before reliance (baseline research 2026-05-30; later corrections are noted separately):**
+- ISO 9001:2026: sixth edition published 16 September 2026, checked against the ISO catalogue on 2 December 2026. Confirm the organization-specific certification transition separately [3].
 - ISO 14001:2026: published 15 April 2026 (4th edition), three-year transition from the 2015 edition [7].
 - Baldrige Excellence Framework 2025-2026 edition: reorganized as a maturity-model guide with Maturity Pathways (Establishing, Developing, Maturing); business/nonprofit released fall 2025, education and health care due summer 2026 [16].
 - EU AI Act Digital Omnibus: enacted and in force since 27 July 2026. Amended Article 113(c) sets 2 December 2027 for Article 6(2)/Annex III and 2 August 2028 for Article 6(1)/Annex I for the specified high-risk provisions [29][53].
