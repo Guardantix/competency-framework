@@ -38,6 +38,12 @@ class Source:
     # ~16) — a per-source datum, not a fixed template literal. Default empty + a
     # template that omits ``{marker}`` (cio/coo) renders byte-identically to before.
     marker: str = ""
+    # Optional per-source access date (ISO YYYY-MM-DD), threaded into the §14 entry
+    # template as ``{date}`` in place of the role-wide ``Sources.access_date``. Needed
+    # when one entry was verified after the rest of the list (e.g. a regulation published
+    # after the role's access date, which must not show an earlier access date).
+    # Absent -> the role-wide access date, so every other entry renders as before.
+    accessed: str = ""
     # QA claim gate (issue #31/#33): does a dated/numbered figure whose clause cites this
     # source count as an EXTERNAL claim to re-verify? Three states, read only by qa.py:
     #   True  -> a benchmark/report/regulation that publishes verifiable figures or windows
@@ -85,12 +91,19 @@ class Sources:
         return {src.key: src for src in self.iter_sources()}
 
 
+def _coerce_accessed(src: dict) -> dict:
+    # YAML parses an unquoted 2026-12-02 as a date; keep the ISO string the template expects.
+    if "accessed" in src:
+        src = {**src, "accessed": str(src["accessed"])}
+    return src
+
+
 def load_sources(path: Path) -> Sources:
     raw = load_yaml_mapping(path)
     groups = [
         SourceGroup(
             name=g["name"],
-            sources=[Source(**drop_nulls(src)) for src in g["sources"]],
+            sources=[Source(**_coerce_accessed(drop_nulls(src))) for src in g["sources"]],
         )
         for g in raw["groups"]
     ]

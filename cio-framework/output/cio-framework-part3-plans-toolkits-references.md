@@ -205,7 +205,7 @@ This section owns the full treatment of the failure modes that Section 2 only pr
 
 ## 14) References
 
-Numbered endnotes, grouped by type. Every citation used in this report resolves to an entry here. All URLs were fetched or resolved live on the access date shown. Where a primary catalogue page (notably iso.org) intermittently blocked automated retrieval, the edition was cross-confirmed against the standards committee listing or another authoritative source. Access date for all entries: 2026-05-29.
+Numbered endnotes, grouped by type. Every citation used in this report resolves to an entry here. All URLs were fetched or resolved live on the access date shown. Where a primary catalogue page (notably iso.org) intermittently blocked automated retrieval, the edition was cross-confirmed against the standards committee listing or another authoritative source. Access date for all entries: 2026-05-29, except where an entry shows a later date.
 
 ### Standards and frameworks (IT leadership and delivery)
 
@@ -276,7 +276,7 @@ Numbered endnotes, grouped by type. Every citation used in this report resolves 
 
 ### EU AI Act Digital Omnibus (enacted amendment)
 
-50. Digital Omnibus on AI (Regulation (EU) 2026/1744), European Union. https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng (accessed 2026-05-29). Published in the Official Journal on 24 July 2026; entered into force on 27 July 2026. Article 1(40)(b) amends the dates for Chapter III, Sections 1, 2 and 3, except Article 6(5); Article 1(2)(a) limits the provisions applicable to products under Annex I, Section B.
+50. Digital Omnibus on AI (Regulation (EU) 2026/1744), European Union. https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng (accessed 2026-12-02). Published in the Official Journal on 24 July 2026; entered into force on 27 July 2026. Article 1(40)(b) amends the dates for Chapter III, Sections 1, 2 and 3, except Article 6(5); Article 1(2)(a) limits the provisions applicable to products under Annex I, Section B.
 
 
 ## Limitations and Confidence Note

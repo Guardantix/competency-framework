@@ -260,7 +260,7 @@ Load-bearing sources: [18], [27], [29].
 
 ## 14) References
 
-Numbered endnotes grouped by source type. Inline citations throughout this report use the endnote number (for example [7]); each endnote below is numbered so any inline citation traces directly here. All URLs accessed 2026-05-29. Type: P = primary/official or recognized standards body; S = secondary.
+Numbered endnotes grouped by source type. Inline citations throughout this report use the endnote number (for example [7]); each endnote below is numbered so any inline citation traces directly here. All URLs accessed 2026-05-29, except where an entry shows a later date. Type: P = primary/official or recognized standards body; S = secondary.
 
 
 **Developer-productivity & delivery research**
@@ -353,7 +353,7 @@ Numbered endnotes grouped by source type. Inline citations throughout this repor
 
 **EU AI Act Digital Omnibus (enacted amendment)**
 
-53. Digital Omnibus on AI (Regulation (EU) 2026/1744). https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng [P] Accessed 2026-05-29. Published in the Official Journal on 24 July 2026; entered into force on 27 July 2026. Article 1(40)(b) amends the dates for Chapter III, Sections 1, 2 and 3, except Article 6(5); Article 1(2)(a) limits the provisions applicable to products under Annex I, Section B.
+53. Digital Omnibus on AI (Regulation (EU) 2026/1744). https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng [P] Accessed 2026-12-02. Published in the Official Journal on 24 July 2026; entered into force on 27 July 2026. Article 1(40)(b) amends the dates for Chapter III, Sections 1, 2 and 3, except Article 6(5); Article 1(2)(a) limits the provisions applicable to products under Annex I, Section B.
 
 ---
 

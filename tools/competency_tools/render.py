@@ -95,12 +95,13 @@ def render_references(sources: Sources, ref_cfg: dict | None = None) -> str:
             # {n} is the positional §14 list numeral; {sid} is the source's explicit
             # citation id (decoupled from position; defaults to {n}); {marker} is the
             # source's per-entry label ([P]/[S] for cto). A role whose entry_template
-            # omits {sid}/{marker} renders byte-identically to before.
+            # omits {sid}/{marker} renders byte-identically to before. {date} is the
+            # source's own `accessed` date when set, else the role-wide access date.
             entry = tmpl.format(
                 n=n, sid=src.sid if src.sid is not None else n,
                 title=src.title, title_terminated=_terminate_title(src.title),
                 publisher=src.publisher,
-                url=src.url, date=sources.access_date, marker=src.marker,
+                url=src.url, date=src.accessed or sources.access_date, marker=src.marker,
             )
             if src.ref_note:
                 entry += f" {src.ref_note}"

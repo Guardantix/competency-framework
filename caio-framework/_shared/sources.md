@@ -4,7 +4,7 @@ Single source of truth for every citation in the report. Cite by bracketed numbe
 example `[5]`. **Valid citation range: [1] to [47].** Section 15 (References) is built from
 this file during reconciliation.
 
-Access date for every entry: **2026-06-01.** Every URL was fetched or resolved live this
+Access date for every entry: **2026-06-01**, except the Digital Omnibus on AI (Regulation (EU) 2026/1744), accessed 2026-12-02 after its Official Journal publication. Every URL was fetched or resolved live this
 session. Because this role and its standards and regulations move on a timescale of months,
 volatile items carry a `[Volatile - verified June 2026, reverify before use]` flag.
 
@@ -90,7 +90,7 @@ Integrity rules for content agents:
 ---
 
 ## NOTES (orchestrator; carry these into the Limitations note)
-- **EU AI Act Digital Omnibus (Volatile):** the deferred high-risk dates (Annex III to 2 Dec 2027) come from a 7 May 2026 political agreement NOT yet in the Official Journal as of 1 June 2026; the base-Regulation 2 Aug 2026 date is legally binding until then. Present both with the "provisional, pending adoption" caveat.
+- **EU AI Act Digital Omnibus (Volatile):** enacted as Regulation (EU) 2026/1744, published in the Official Journal on 24 July 2026 and in force since 27 July 2026. Chapter III, Sections 1, 2 and 3 (except Article 6(5)) apply from 2 Dec 2027 for Article 6(2)/Annex III systems and 2 Aug 2028 for Article 6(1)/Annex I systems. Use the shared facts for the dates and tell readers to confirm which duties apply to their systems and operator role.
 - **IBM CAIO prevalence:** cite each figure ONLY with its sample and date (76% in the 2026 CEO study, n=2,000; 26% in the 2025 CAIO study, n=600+). Never the bare number.
 - **Gartner "50% improvement by 2026":** a 2023 forward forecast, not a measured outcome; tag `[UNVERIFIED - Gartner analyst forecast]` if used.
 - **MITRE ATLAS:** never cite a specific tactic/technique count; the matrix changes every release.

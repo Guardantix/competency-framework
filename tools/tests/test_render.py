@@ -232,3 +232,24 @@ def test_apply_citations_raises_on_positional_token():
     assert "positional" in str(exc.value)
     with pytest.raises(ValueError):
         apply_citations("stale [S-07] ref", {})
+
+
+def test_render_references_per_source_accessed_overrides_role_date(tmp_path):
+    # A source verified after the role-wide access date (e.g. a regulation published
+    # later) carries its own `accessed`; every other entry keeps the role-wide date.
+    p = tmp_path / "sources.yaml"
+    p.write_text(
+        "access_date: 2026-05-29\n"
+        "intro: Intro.\n"
+        "groups:\n"
+        "  - name: G\n"
+        "    sources:\n"
+        "      - {key: a, title: A, publisher: P, url: https://a.example}\n"
+        "      - {key: b, title: B, publisher: P, url: https://b.example, accessed: 2026-12-02}\n",
+        encoding="utf-8",
+    )
+    s = load_sources(p)
+    assert s.by_key["b"].accessed == "2026-12-02"  # unquoted YAML date coerced to ISO str
+    out = render_references(s)
+    assert "1. A, P. https://a.example (accessed 2026-05-29)." in out
+    assert "2. B, P. https://b.example (accessed 2026-12-02)." in out

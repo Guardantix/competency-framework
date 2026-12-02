@@ -1,5 +1,5 @@
 access_date: 2026-06-01
-intro: "Numbered endnotes, grouped by type. Every citation in this report resolves to an entry here. All URLs were fetched or resolved live on the access date shown (2026-06-01). Because the Chief AI Officer role and its surrounding standards and regulations move on a timescale of months, items that can plausibly change within 6 to 12 months carry a [Volatile - verified June 2026, reverify before use] flag. Prevalence and adoption figures are cited with their sample and date; where two reputable sources disagree, the spread is reported rather than an average."
+intro: "Numbered endnotes, grouped by type. Every citation in this report resolves to an entry here. All URLs were fetched or resolved live on the access date shown (2026-06-01, except where an entry shows a later date). Because the Chief AI Officer role and its surrounding standards and regulations move on a timescale of months, items that can plausibly change within 6 to 12 months carry a [Volatile - verified June 2026, reverify before use] flag. Prevalence and adoption figures are cited with their sample and date; where two reputable sources disagree, the spread is reported rather than an average."
 groups:
   - name: AI risk, management and governance standards
     sources:
@@ -98,6 +98,7 @@ groups:
         title: Digital Omnibus on AI (Regulation (EU) 2026/1744)
         publisher: European Union
         url: https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng
+        accessed: 2026-12-02   # published after the role-wide access date; verified on this date
         ref_note: Published in the Official Journal on 24 July 2026; entered into force on 27 July 2026. Article 1(40)(b) amends the dates for Chapter III, Sections 1, 2 and 3, except Article 6(5); Article 1(2)(a) limits the provisions applicable to products under Annex I, Section B.
         confidence: High
         claim_anchor: true

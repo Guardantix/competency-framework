@@ -2,7 +2,7 @@ access_date: 2026-05-29
 # The cto §14 intro carries a trailing blank line in the committed oracle (two blank
 # lines separate the intro from the first bold group label), so the intro string ends
 # with an explicit newline; render then adds the per-group blank.
-intro: "Numbered endnotes grouped by source type. Inline citations throughout this report use the endnote number (for example [7]); each endnote below is numbered so any inline citation traces directly here. All URLs accessed 2026-05-29. Type: P = primary/official or recognized standards body; S = secondary.\n"
+intro: "Numbered endnotes grouped by source type. Inline citations throughout this report use the endnote number (for example [7]); each endnote below is numbered so any inline citation traces directly here. All URLs accessed 2026-05-29, except where an entry shows a later date. Type: P = primary/official or recognized standards body; S = secondary.\n"
 groups:
   - name: "Developer-productivity & delivery research"
     sources:
@@ -347,4 +347,5 @@ groups:
         title: Digital Omnibus on AI (Regulation (EU) 2026/1744)
         publisher: European Union
         url: https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng
+        accessed: 2026-12-02   # published after the role-wide access date; verified on this date
         ref_note: Published in the Official Journal on 24 July 2026; entered into force on 27 July 2026. Article 1(40)(b) amends the dates for Chapter III, Sections 1, 2 and 3, except Article 6(5); Article 1(2)(a) limits the provisions applicable to products under Annex I, Section B.
