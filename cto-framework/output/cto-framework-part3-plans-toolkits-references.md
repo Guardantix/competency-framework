@@ -119,7 +119,7 @@ The base calibration (blended A-01 / A-02 / A-03, A-04 modifier) tightens or loo
 
 ### Regulatory modifiers (the clocks to watch as of 2025)
 
-- **EU AI Act (Regulation (EU) 2024/1689):** in force since 1 August 2024; prohibited practices and AI-literacy duties from 2 February 2025, general-purpose AI rules from 2 August 2025, high-risk (Annex III) and transparency obligations originally from 2 August 2026 under the base Regulation. The Digital Omnibus (European Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026) would defer the Annex III high-risk date to 2 December 2027 [Volatile - verified June 2026, reverify before use], but as of the access date it is not yet adopted or published in the Official Journal, so confirm the final text before relying on the deferred date [30] [53]. Track via AI governance coverage (M-28) and regulatory readiness (M-29).
+- **EU AI Act (Regulation (EU) 2024/1689) [30]:** in force since 1 August 2024, with phased duties including prohibited practices and AI literacy from 2 February 2025 and GPAI rules from 2 August 2025. Under the enacted Digital Omnibus [53], Chapter III, Sections 1, 2 and 3 (except Article 6(5)) apply from 2 December 2027 for high-risk systems under Article 6(2) and Annex III. [Volatile - verified December 2026, reverify before use] Track via AI governance coverage (M-28) and regulatory readiness (M-29).
 - **GDPR (Regulation (EU) 2016/679):** the cross-sector privacy baseline for any EU personal data; drives data-protection-by-design and minimization in the SDLC [33].
 - **EU DORA (Digital Operational Resilience Act):** financial-sector operational resilience, applicable from 17 January 2025 [31] (see fintech above).
 - **EU Cyber Resilience Act (Regulation (EU) 2024/2847):** for products with digital elements; vulnerability and incident reporting obligations from 11 September 2026 and main obligations from 11 December 2027, so security-by-design and SBOM (M-13) become product-market-access requirements, not optional hygiene [32].
@@ -312,7 +312,7 @@ Numbered endnotes grouped by source type. Inline citations throughout this repor
 
 **Regulators / authorities (CTO awareness/partnership)**
 
-30. EU AI Act (Regulation (EU) 2024/1689). https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai [P] Accessed 2026-05-29. In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates would be deferred by the pending Digital Omnibus; see separate entry.
+30. EU AI Act (Regulation (EU) 2024/1689). https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai [P] Accessed 2026-05-29. In force since 1 August 2024, with phased application. For the amended Chapter III high-risk schedule, see Regulation (EU) 2026/1744.
 31. EU DORA - Digital Operational Resilience Act (Reg (EU) 2022/2554). https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora [P] Accessed 2026-05-29.
 32. EU Cyber Resilience Act (Reg (EU) 2024/2847). https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act [P] Accessed 2026-05-29.
 33. GDPR (Regulation (EU) 2016/679). https://gdpr.eu/ [P] Accessed 2026-05-29.
@@ -351,9 +351,9 @@ Numbered endnotes grouped by source type. Inline citations throughout this repor
 51. Fournier - The Manager's Path. https://www.oreilly.com/library/view/the-managers-path/9781491973882/ [S] Accessed 2026-05-29.
 52. IP strategy: USPTO & WIPO public guidance. https://www.uspto.gov/ [P] Accessed 2026-05-29.
 
-**EU AI Act Digital Omnibus (proposed amendment)**
+**EU AI Act Digital Omnibus (enacted amendment)**
 
-53. Digital Omnibus AI Regulation proposal (COM/2025/836). https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal [P] Accessed 2026-05-29. Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then.
+53. Digital Omnibus on AI (Regulation (EU) 2026/1744). https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng [P] Accessed 2026-05-29. Published in the Official Journal on 24 July 2026; entered into force on 27 July 2026. Article 1(40)(b) amends the dates for Chapter III, Sections 1, 2 and 3, except Article 6(5); Article 1(2)(a) limits the provisions applicable to products under Annex I, Section B.
 
 ---
 

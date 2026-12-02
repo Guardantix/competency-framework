@@ -29,7 +29,7 @@ Word counts are raw token counts; markdown tables inflate them, so readable pros
 - ISO/FDIS 9001: at Final Draft stage, publication expected September 2026, three-year transition [3].
 - ISO 14001:2026: published 15 April 2026 (4th edition), three-year transition from the 2015 edition [7].
 - Baldrige Excellence Framework 2025-2026 edition: reorganized as a maturity-model guide with Maturity Pathways (Establishing, Developing, Maturing); business/nonprofit released fall 2025, education and health care due summer 2026 [16].
-- EU AI Act Digital Omnibus: the deferral of high-risk obligations (Annex III to 2 December 2027, embedded to 2 August 2028) is a 7 May 2026 political agreement, pending formal adoption [29][53].
+- EU AI Act Digital Omnibus: enacted and in force since 27 July 2026. Amended Article 113(c) sets 2 December 2027 for Article 6(2)/Annex III and 2 August 2028 for Article 6(1)/Annex I for the specified high-risk provisions [29][53].
 - EU CSRD and CSDDD Omnibus I: Council adopted 24 February 2026; revised ESRS by delegated act targeted for FY2027 application [30][31]. UK SRS S1/S2 published 25 February 2026 for voluntary use [33].
 - SCOR Digital Standard v14.0 (2025) [1]; APQC PCF Cross-Industry v7.4 (2024) [2]; EFQM Model 2025 [17].
 

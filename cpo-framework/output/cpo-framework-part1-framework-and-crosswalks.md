@@ -223,7 +223,7 @@ Fourteen competencies span four domains: A (Product Strategy and Business Leader
 
 **Conflict to navigate.** Teams trade speed against responsible-AI governance, and build against buy: foundation-model APIs ship fast but commoditize the experience and expose margin and data-control risk, while owned or fine-tuned models cost more and slow launch but build a moat. Practical implication: a Chief Product Officer ties the model choice to where proprietary data and evaluation create defensibility, and treats governance as a launch gate, not a brake (NIST AI RMF Govern function) [22].
 
-**Regulatory note.** The EU AI Act prohibits manipulative and deceptive techniques (Art. 5, applied 2 Feb 2025) and sets GPAI obligations (2 Aug 2025) [25]; high-risk (Annex III) timing is in flux pending the Digital Omnibus and is **[UNVERIFIED - confirm before use]**. Full regulatory map lives in C-14 and Section 10.
+**Regulatory note.** The EU AI Act prohibits manipulative and deceptive techniques (Art. 5, applied 2 Feb 2025) and sets GPAI obligations (2 Aug 2025) [25]; the enacted Digital Omnibus [46] sets 2 December 2027 for the Annex III high-risk provisions described in Section 10. Full regulatory map lives in C-14 and Section 10.
 
 **Anti-patterns.** Shipping AI features with no offline evaluation or guardrail; treating model accuracy as the product when the job is user trust; adding AI for novelty without a measured outcome. (See Section 12.)
 
@@ -381,7 +381,7 @@ Builds privacy-by-design, safety, accessibility, and avoidance of dark patterns 
 - **Expert:** Runs governance as a product capability: accessibility, safety, and trust have owners, metrics, and reviews; maps the product's exposure across the regulatory landscape and designs for the strictest applicable regime.
 - **World-Class:** Trust is a differentiator: the product is accessible, safe, and honest by construction, governance scales with the portfolio, and the org anticipates regulation rather than reacting to it.
 
-**Regulatory one-liners (current status; sector breakdown in Section 10):** European Accessibility Act applies since 28 June 2025, WCAG 2.1 AA baseline via EN 301 549 [31][32]; EU DSA Art. 25 dark-patterns prohibition applicable since 17 Feb 2024 [28]; EU AI Act Art. 5 manipulative-technique prohibitions applied 2 Feb 2025, high-risk timing [UNVERIFIED - confirm before use] per Digital Omnibus [25]; FTC "click-to-cancel" rule was VACATED in July 2025 and is NOT in force, ROSCA and state laws still apply [33]; COPPA 2025 amendments in force, full compliance by 22 Apr 2026 [34]; California AADC is enjoined and contested, largely not enforceable [37].
+**Regulatory one-liners (current status; sector breakdown in Section 10):** European Accessibility Act applies since 28 June 2025, WCAG 2.1 AA baseline via EN 301 549 [31][32]; EU DSA Art. 25 dark-patterns prohibition applicable since 17 Feb 2024 [28]; EU AI Act Art. 5 manipulative-technique prohibitions applied 2 Feb 2025, Annex III high-risk timetable amended by the enacted Digital Omnibus [46] (see Section 10 for scope); FTC "click-to-cancel" rule was VACATED in July 2025 and is NOT in force, ROSCA and state laws still apply [33]; COPPA 2025 amendments in force, full compliance by 22 Apr 2026 [34]; California AADC is enjoined and contested, largely not enforceable [37].
 
 **Evidence signals:** Privacy-by-design and accessibility in definition of done; WCAG conformance report [32]; dark-pattern design review; regulatory exposure map; trust/safety incident log.
 

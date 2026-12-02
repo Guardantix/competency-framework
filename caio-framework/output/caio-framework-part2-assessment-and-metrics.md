@@ -553,7 +553,7 @@ A note on ranges. Where a credible public benchmark exists, it is cited with its
 - **Leading/Lagging:** Lagging.
 - **Maturity:** Emerging.
 - **Data source:** The regulatory-obligation mapping (Section 11 catalogue) against the AI inventory (M-13), maintained by the governance and legal functions.
-- **Typical range:** No credible public benchmark. The obligation set itself is in flux: under the EU AI Act [14], standalone Annex III high-risk obligations apply from 2 August 2026 under the base Regulation, while the Digital Omnibus proposal [15] would defer them to 2 December 2027 but, as of 1 June 2026, is not yet adopted or published in the Official Journal, so the 2 August 2026 date remains legally binding until then [Volatile - verified June 2026, reverify before use]. Target full coverage and reverify the dates before relying on them.
+- **Typical range:** No credible public benchmark. Under the enacted Digital Omnibus [15], Chapter III, Sections 1, 2 and 3 (except Article 6(5)) apply from 2 December 2027 for high-risk systems under Article 6(2) and Annex III. [Volatile - verified December 2026, reverify before use] Target full coverage of applicable duties and reverify the timeline before relying on it.
 
 #### M-19 AI security test coverage
 

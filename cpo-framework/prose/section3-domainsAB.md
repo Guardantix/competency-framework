@@ -152,7 +152,7 @@ Fourteen competencies span four domains: A (Product Strategy and Business Leader
 
 **Conflict to navigate.** Teams trade speed against responsible-AI governance, and build against buy: foundation-model APIs ship fast but commoditize the experience and expose margin and data-control risk, while owned or fine-tuned models cost more and slow launch but build a moat. Practical implication: a Chief Product Officer ties the model choice to where proprietary data and evaluation create defensibility, and treats governance as a launch gate, not a brake (NIST AI RMF Govern function) [nist-ai-rmf].
 
-**Regulatory note.** The EU AI Act prohibits manipulative and deceptive techniques (Art. 5, applied 2 Feb 2025) and sets GPAI obligations (2 Aug 2025) [eu-ai-act]; high-risk (Annex III) timing is in flux pending the Digital Omnibus and is **[UNVERIFIED - confirm before use]**. Full regulatory map lives in C-14 and Section 10.
+**Regulatory note.** The EU AI Act prohibits manipulative and deceptive techniques (Art. 5, applied 2 Feb 2025) and sets GPAI obligations (2 Aug 2025) [eu-ai-act]; the enacted Digital Omnibus [eu-ai-act-digital-omnibus] sets {{fact:eu-ai-act-annex3-date}} for the Annex III high-risk provisions described in Section 10. Full regulatory map lives in C-14 and Section 10.
 
 **Anti-patterns.** Shipping AI features with no offline evaluation or guardrail; treating model accuracy as the product when the job is user trust; adding AI for novelty without a measured outcome. (See Section 12.)
 

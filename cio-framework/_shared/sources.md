@@ -42,7 +42,7 @@ DORA disambiguation: source [9] is **DORA (DevOps, Four Keys)**; source [25] is 
 
 ## Group 3 — Regulators and authorities
 
-23. **EU AI Act (Regulation (EU) 2024/1689)** — European Union. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai — In force August 2024; phased application, with Annex III high-risk obligations from 2 August 2026 under the base Regulation. High-risk dates would be deferred by the pending Digital Omnibus; see separate entry. Confidence: High.
+23. **EU AI Act (Regulation (EU) 2024/1689)** — European Union. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai — In force since 1 August 2024, with phased application. For the amended Chapter III high-risk schedule, see Regulation (EU) 2026/1744. Confidence: High.
 24. **GDPR (Regulation (EU) 2016/679)** — European Union. https://eur-lex.europa.eu/eli/reg/2016/679/oj — Applies since 25 May 2018. Confidence: High.
 25. **EU DORA (Digital Operational Resilience Act, Regulation (EU) 2022/2554)** — European Union. https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en — Applies since 17 January 2025. Confidence: High.
 26. **EU NIS2 Directive (Directive (EU) 2022/2555)** — European Union. https://eur-lex.europa.eu/eli/dir/2022/2555/oj — Transposition deadline 17 October 2024; uneven national transposition. Confidence: High.
@@ -79,9 +79,9 @@ DORA disambiguation: source [9] is **DORA (DevOps, Four Keys)**; source [25] is 
 48. **TBM Council State of TBM** — TBM Council. https://www.tbmcouncil.org/ — Annual TBM adoption benchmark. Confidence: High.
 49. **FinOps Foundation State of FinOps 2025** — FinOps Foundation. https://data.finops.org/2025-report/ — FinOps priorities and waste-reduction focus. Confidence: High.
 
-## Group 7 — EU AI Act Digital Omnibus (proposed amendment)
+## Group 7 — EU AI Act Digital Omnibus (enacted amendment)
 
-50. **Digital Omnibus AI Regulation proposal (COM/2025/836)** — European Commission. https://digital-strategy.ec.europa.eu/en/library/digital-omnibus-ai-regulation-proposal — Commission proposal 19 November 2025; Council and Parliament political agreement 7 May 2026 to defer the high-risk application dates; not yet adopted or published in the Official Journal as of June 2026, so the base-Regulation dates remain legally binding until then. Confidence: High.
+50. **Digital Omnibus on AI (Regulation (EU) 2026/1744)** — European Union. https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng — Published in the Official Journal on 24 July 2026; entered into force on 27 July 2026. Article 1(40)(b) amends the dates for Chapter III, Sections 1, 2 and 3, except Article 6(5); Article 1(2)(a) limits the provisions applicable to products under Annex I, Section B. Confidence: High.
 
 ---
 
